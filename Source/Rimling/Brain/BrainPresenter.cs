@@ -65,7 +65,7 @@ namespace Rimling.Brain
         public CreatureActivity Resting()
         {
             var s = S;
-            if (s != null && s.mode == CompanionMode.Autopilot && brain.Store.InGame) return CreatureActivity.Autopilot;
+            if (s != null && (s.mode == CompanionMode.Autopilot || brain.Modes.TempActive) && brain.Store.InGame) return CreatureActivity.Autopilot;
             return CreatureActivity.Idle;
         }
 
@@ -244,6 +244,39 @@ namespace Rimling.Brain
         {
             Entry("error", "Rimling.Brain.AutopilotNoBackend".Translate().Resolve());
             Bubble("Rimling.Brain.NoBackend.Bubble".Translate().Resolve());
+        }
+
+        // ---------- temporary autopilot ----------
+
+        public void TempAutopilotStarted(float minutes, string goal)
+        {
+            string m = BrainText.Inv(minutes, "0.#");
+            string text = string.IsNullOrEmpty(goal)
+                ? "Rimling.Brain.TempAutopilot.Started".Translate(m).Resolve()
+                : "Rimling.Brain.TempAutopilot.StartedGoal".Translate(m, BrainText.OneLine(goal, 200)).Resolve();
+            Entry("system", text);
+            brain.Store.AddTurn("action", text);   // the model (and the chat after a reload) knows it took over
+            Bubble("Rimling.Brain.TempAutopilot.StartedBubble".Translate().Resolve(), 5f);
+            React(CreatureMood.Proud, 2f);
+            if (!brain.Busy) SetActivity(CreatureActivity.Autopilot);
+        }
+
+        public void TempAutopilotEnded(TempStop why, string reason)
+        {
+            string text;
+            switch (why)
+            {
+                case TempStop.TimeUp: text = "Rimling.Brain.TempAutopilot.TimeUp".Translate().Resolve(); break;
+                case TempStop.GoalReached:
+                    text = string.IsNullOrEmpty(reason)
+                        ? "Rimling.Brain.TempAutopilot.GoalReached".Translate().Resolve()
+                        : "Rimling.Brain.TempAutopilot.GoalReachedWhy".Translate(BrainText.OneLine(BrainText.StripControl(reason), 200)).Resolve();
+                    break;
+                default: text = "Rimling.Brain.TempAutopilot.Stopped".Translate().Resolve(); break;
+            }
+            Entry("system", text);
+            Bubble("Rimling.Brain.TempAutopilot.EndedBubble".Translate().Resolve(), 5f);
+            brain.Store.AddTurn("action", text);
         }
 
         public void AutopilotThreat(string label)

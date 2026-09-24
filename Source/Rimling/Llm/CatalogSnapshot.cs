@@ -19,6 +19,8 @@ namespace Rimling.Llm
         public readonly Dictionary<string, List<string>> Efforts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         public readonly HashSet<ModelKind> Widened = new HashSet<ModelKind>();
         public long LoadedAtUnix;
+        // Read from an older cache format that lacks some facts (e.g. image input): refresh in the background.
+        public bool NeedsRefresh;
 
         public List<ModelInfo> Of(ModelKind kind)
         {
@@ -39,7 +41,7 @@ namespace Rimling.Llm
         // Efforts lists are shared: they are never changed after parsing.
         public CatalogSnapshot Clone()
         {
-            var copy = new CatalogSnapshot { LoadedAtUnix = LoadedAtUnix };
+            var copy = new CatalogSnapshot { LoadedAtUnix = LoadedAtUnix, NeedsRefresh = NeedsRefresh };
             var map = new Dictionary<ModelInfo, ModelInfo>(ReferenceComparer.Instance);
             foreach (ModelKind kind in new[] { ModelKind.Text, ModelKind.Tts, ModelKind.Stt })
                 foreach (var m in Of(kind)) copy.Of(kind).Add(CopyOf(m, map));

@@ -84,4 +84,5 @@
   <Rimling.Llm.Key.Ok>Der Schlüssel funktioniert. Bisher verbraucht: {0}. Noch verfügbar: {1}.</Rimling.Llm.Key.Ok>
   <Rimling.Llm.Key.OkNoLimit>Der Schlüssel funktioniert. Bisher verbraucht: {0}. Dieser Schlüssel hat kein eigenes Ausgabenlimit.</Rimling.Llm.Key.OkNoLimit>
   <Rimling.Llm.Key.Failed>Der Schlüssel konnte nicht geprüft werden: {0}</Rimling.Llm.Key.Failed>
+  <Rimling.Llm.Cli.ClaudeCompatible>Claude Code (anderer Anbieter)</Rimling.Llm.Cli.ClaudeCompatible>
 </LanguageData>

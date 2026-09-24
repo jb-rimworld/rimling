@@ -68,9 +68,14 @@ namespace Rimling.UI
                 LabelColored(new Rect(top.x, top.y, top.width - 230f, 30f), StatusLine(s), s.HasChatBackendConfigured() ? Good : Warn);
                 Text.Anchor = TextAnchor.UpperLeft;
 
+                // second row, same on every tab: "Thinking: … · Listening: … · Speaking: …"
+                float sumH = Mathf.Min(EngineSummary.Height(s, inRect.width), 40f);
+                EngineSummary.Draw(new Rect(inRect.x, top.y + 32f, inRect.width, sumH), s);
+                float headH = 32f + sumH + 8f;
+
                 int rows = inRect.width < 760f ? 2 : 1;
                 float tabsH = TabDrawer.TabHeight + (rows - 1) * 31f;
-                var body = new Rect(inRect.x, inRect.y + 40f + tabsH, inRect.width, inRect.height - 40f - tabsH);
+                var body = new Rect(inRect.x, inRect.y + headH + tabsH, inRect.width, inRect.height - headH - tabsH);
                 Widgets.DrawMenuSection(body);
                 if (rows > 1) TabDrawer.DrawTabs(body, tabs, rows, null);
                 else TabDrawer.DrawTabs(body, tabs);
@@ -96,7 +101,11 @@ namespace Rimling.UI
             {
                 case BillingPath.OpenRouter:
                     return string.IsNullOrEmpty(s.openRouterKey) ? T("Rimling.UI.Settings.StatusOrNoKey") : T("Rimling.UI.Settings.StatusOr");
-                case BillingPath.Cli: return T("Rimling.UI.Settings.StatusCli", SubscriptionName(s.cliKind));
+                case BillingPath.Cli:
+                    // Qwen Code and other providers behind Claude Code are accounts, not subscriptions.
+                    if (s.cliKind == CliKind.QwenCode || s.cliKind == CliKind.ClaudeCompatible)
+                        return T("Rimling.UI.S2.StatusCliAccount", SubscriptionName(s.cliKind));
+                    return T("Rimling.UI.Settings.StatusCli", SubscriptionName(s.cliKind));
                 case BillingPath.Custom:
                     return s.HasChatBackendConfigured() ? T("Rimling.UI.Settings.StatusCustom") : T("Rimling.UI.Custom.TextMissing");
                 default: return T("Rimling.UI.Settings.StatusNone");
@@ -111,7 +120,8 @@ namespace Rimling.UI
                     DrawPathChooser(l, s);
                     l.GapLine(14f);
                     Header(l, T("Rimling.UI.Settings.OrTitle"));
-                    Note(l, T("Rimling.UI.Settings.OrIntro"));
+                    Note(l, MicSupported ? T("Rimling.UI.Settings.OrIntro") : T("Rimling.UI.S2.OrIntroNoMic"));
+                    if (OpenRouterSection.ThinkingLocked(s)) Note(l, OpenRouterSection.ThinkingLockedText(s), Warn);
                     OpenRouterSection.DrawKey(l, s);
                     l.GapLine(14f);
                     OpenRouterSection.DrawQuality(l, s);
@@ -138,14 +148,20 @@ namespace Rimling.UI
                     CustomSection.Draw(l, s, false);
                     break;
                 case Tab.Voice:
-                    Header(l, T("Rimling.UI.Settings.VoiceTitle"));
+                    Header(l, MicSupported ? T("Rimling.UI.Settings.VoiceTitle") : T("Rimling.UI.S2.Voice.TitleNoMic"));
                     VoiceSection.Draw(l, s, false);
                     break;
                 case Tab.Behaviour:
                     Header(l, T("Rimling.UI.Settings.BehaviourTitle"));
                     BehaviourSection.DrawMode(l, s);
+                    l.GapLine(14f);
+                    BehaviourSection.DrawApproval(l, s, false);
+                    l.GapLine(14f);
                     BehaviourSection.DrawPermissions(l, s);
-                    BehaviourSection.DrawConfirm(l, s);
+                    l.GapLine(14f);
+                    BehaviourSection.DrawPersonality(l, s);
+                    l.GapLine(14f);
+                    BehaviourSection.DrawOffers(l, s, false);
                     l.GapLine(14f);
                     BehaviourSection.DrawAdvanced(l, s);
                     break;

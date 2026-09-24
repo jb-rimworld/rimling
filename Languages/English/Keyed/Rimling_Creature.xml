@@ -3,7 +3,6 @@
 
   <!-- ===== Creature: hover help and small bubbles ===== -->
   <Rimling.Creature.Tooltip>Click: chat with me\nRight-click: menu\nDrag: move me somewhere else</Rimling.Creature.Tooltip>
-  <Rimling.Creature.PlanHint>I have a plan – click me!</Rimling.Creature.PlanHint>
   <Rimling.Creature.ChatUnavailable>My chat window isn't ready yet. Try again in a moment!</Rimling.Creature.ChatUnavailable>
   <Rimling.Creature.ListeningHint>I'm listening... click me when you're done talking.</Rimling.Creature.ListeningHint>
   <Rimling.Creature.GiveUp>Okay, okay, you caught me!</Rimling.Creature.GiveUp>
@@ -13,9 +12,29 @@
   <Rimling.Creature.SkinHello>Hi! I'm {0}.</Rimling.Creature.SkinHello>
   <Rimling.Creature.HiddenMessage>Rimling is hiding for now and will be back the next time you start RimWorld. Want it back sooner? In the mod settings, switch "Show Rimling on screen" off and on again.</Rimling.Creature.HiddenMessage>
 
+  <!-- ===== Plan bubble at the creature (approval with buttons) ===== -->
+  <Rimling.Creature.PlanAsk>May I do this?</Rimling.Creature.PlanAsk>
+  <Rimling.Creature.PlanAskForeign>Another AI program wants to do this:</Rimling.Creature.PlanAskForeign>
+  <Rimling.Creature.PlanAskOffer>My suggestion:</Rimling.Creature.PlanAskOffer>
+  <Rimling.Creature.PlanMore>...and {0} more</Rimling.Creature.PlanMore>
+  <Rimling.Creature.PlanTextTip>Click here to see the whole plan in the chat.</Rimling.Creature.PlanTextTip>
+  <Rimling.Creature.PlanYes>Do it</Rimling.Creature.PlanYes>
+  <Rimling.Creature.PlanNo>Not now</Rimling.Creature.PlanNo>
+  <Rimling.Creature.PlanTrust>Allow all {0} min</Rimling.Creature.PlanTrust>
+  <Rimling.Creature.PlanTrustTip>Do this, and for the next {0} minutes let me do everything else without asking you first.
+
+You can take it back anytime: right-click me.</Rimling.Creature.PlanTrustTip>
+  <Rimling.Creature.TrustGranted>Thanks! For the next {0} minutes I'll just get on with it.</Rimling.Creature.TrustGranted>
+  <Rimling.Creature.TrustRevoked>Okay! From now on I'll ask you first again.</Rimling.Creature.TrustRevoked>
+
+  <!-- ===== Offer bubble (e.g. "Should I suggest a trade?") ===== -->
+  <Rimling.Creature.OfferYes>Yes, please</Rimling.Creature.OfferYes>
+  <Rimling.Creature.OfferNo>No, thanks</Rimling.Creature.OfferNo>
+
   <!-- ===== Autopilot STOP chip ===== -->
   <Rimling.Creature.Stop>STOP</Rimling.Creature.Stop>
   <Rimling.Creature.StopTip>Stop the autopilot. Rimling goes back to only acting when you ask.</Rimling.Creature.StopTip>
+  <Rimling.Creature.StopTipTemp>Stop the autopilot now ({0} min left). Rimling goes back to only acting when you ask.</Rimling.Creature.StopTipTemp>
   <Rimling.Creature.AutopilotOff>Autopilot off. I'll only act when you ask me.</Rimling.Creature.AutopilotOff>
   <Rimling.Creature.AutopilotConfirm>On autopilot, Rimling looks after your colony on its own: it can change work, research, bills and more without asking first. It also uses your AI service regularly, which can cost money.\n\nYou can stop it anytime with the red STOP button next to the creature.\n\nTurn on autopilot?</Rimling.Creature.AutopilotConfirm>
 
@@ -27,9 +46,11 @@
   <Rimling.Creature.MenuMode>Mode...</Rimling.Creature.MenuMode>
   <Rimling.Creature.MenuModeTitle>How active should I be?</Rimling.Creature.MenuModeTitle>
   <Rimling.Creature.MenuStopAutopilot>Stop autopilot</Rimling.Creature.MenuStopAutopilot>
+  <Rimling.Creature.MenuRevokeTrust>Ask me first again ({0} min left)</Rimling.Creature.MenuRevokeTrust>
   <Rimling.Creature.MenuSleep>Take a nap</Rimling.Creature.MenuSleep>
   <Rimling.Creature.MenuWake>Wake up</Rimling.Creature.MenuWake>
   <Rimling.Creature.MenuSkin>Change creature...</Rimling.Creature.MenuSkin>
+  <Rimling.Creature.SkinCurrent>{0} (that's me)</Rimling.Creature.SkinCurrent>
   <Rimling.Creature.MenuHide>Hide until next start</Rimling.Creature.MenuHide>
   <Rimling.Creature.MenuSettings>Settings</Rimling.Creature.MenuSettings>
 

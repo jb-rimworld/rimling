@@ -102,6 +102,23 @@
   <Rimling.Colony.PreviewRoom>Build a {0}x{1} room at {2}: walls of {3}, door facing {4}.</Rimling.Colony.PreviewRoom>
   <Rimling.Colony.PreviewRoomFurniture>Furniture: {0}.</Rimling.Colony.PreviewRoomFurniture>
   <Rimling.Colony.ChangeRoom>Planned a {0}x{1} room at {2} ({3} blueprints)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>(Rimling picked the spot. It is outlined on the map.)</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>Build {0} rooms as one building ({1}x{2} cells) at {3}: {4}. Walls of {5}.</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>Build a room ({0}x{1} cells) at {2}: {3}. Walls of {4}.</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>{0} pieces of furniture.</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>Planned {0} rooms ({1}x{2}) at {3} ({4} blueprints)</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>bedroom</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>barracks</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>kitchen</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>freezer</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>dining room</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>hospital</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>storage room</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>workshop</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>lab</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>prison</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>room</Rimling.Colony.Role_other>
 
   <!-- zones and home area -->
   <Rimling.Colony.PreviewStockpile>Create a stockpile with {0} cells at {1}</Rimling.Colony.PreviewStockpile>

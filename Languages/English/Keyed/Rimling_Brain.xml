@@ -64,4 +64,34 @@
   <Rimling.Brain.AutopilotThreatBubble>Danger! I paused the game.</Rimling.Brain.AutopilotThreatBubble>
   <Rimling.Brain.ThreatUnknown>a threat</Rimling.Brain.ThreatUnknown>
 
+  <!-- Approval: "approve everything for X minutes" -->
+  <Rimling.Brain.PlanAcceptedTrust>Plan accepted. For the next {0} minute(s) I'll act without asking you first.</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>My free pass has ended: from now on I'll ask you again before changes that need your OK.</Rimling.Brain.TrustEnded>
+
+  <!-- Temporary autopilot ("take over for a while") -->
+  <Rimling.Brain.TempAutopilot.Started>I'm taking over for {0} minute(s) of play. You can take back control any time.</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>I'm taking over for {0} minute(s) of play. My goal: {1}. You can take back control any time.</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>Leave it to me!</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>win the fight and look after the wounded</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>Time's up! I'm handing the colony back to you.</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>Goal reached! The colony is all yours again.</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>Goal reached: {0} The colony is all yours again.</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>Okay, I've stopped taking over. The colony is all yours again.</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>Your turn again!</Rimling.Brain.TempAutopilot.EndedBubble>
+
+  <!-- Help offers (bubble with two buttons at the creature) -->
+  <Rimling.Brain.Offer.Trade>Shall I propose a trade?</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>Shall I suggest what to pack for the caravan?</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>A new quest! Shall I take a look at it for you?</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>Enemies! Shall I take command of the fight?</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>Shall I help with this?</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>Yes, please</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>No, thanks</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>Yes: {0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>The window is already closed, so I'll leave it for now.</Rimling.Brain.Offer.TooLate>
+
+  <!-- Sneaky personality: confessing a secret prank -->
+  <Rimling.Brain.PrankReveal>Hehe, remember this? {0} That was me!</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>Secretly done earlier: {0}</Rimling.Brain.PrankRevealAction>
+
 </LanguageData>

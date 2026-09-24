@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Verse;
 
@@ -10,7 +11,8 @@ namespace Rimling.Core
     {
         Full,           // everything the permission tier allows; mutations follow the approval rules of the turn's caller
         ReadsOnly,      // observation wakes: no mutations at all
-        ReadsPlusPact   // random wakes: reads + offer_pact (the pact card itself is the player's choice)
+        ReadsPlusPact,  // random wakes: reads + offer_pact (the pact card itself is the player's choice)
+        ReadsPlusListed // personality moments: reads + only the tools in AgentTurn.AllowedMutations (a gift, a prank, a surprise)
     }
 
     // One Brain turn whose CLI backend drives our tools through MCP. Created by AgentTurnContext.Begin; every MCP
@@ -22,6 +24,7 @@ namespace Rimling.Core
         public const string PactTool = "offer_pact";
         public const string BatchTool = "apply_actions";
         public const string RememberTool = "remember";   // not a game change, but writes lasting notes into the save
+        public const string PrankTool = "secret_prank";  // sneaky personality: runs one tool whose change stays hidden for a while
         public const string EndedMessage = "This turn was stopped (cancelled, finished or the game changed). Nothing was changed. Do not retry.";
 
         static int seq;
@@ -30,16 +33,26 @@ namespace Rimling.Core
         public readonly ToolCaller Caller;          // Brain (chat) or Autopilot
         public readonly AgentTurnPolicy Policy;
         public readonly int MaxActions;
+        // ReadsPlusListed: the only tools that may change anything in this turn (null = none).
+        public readonly HashSet<string> AllowedMutations;
+        // Highest permission tier any call of this turn may use (ToolRegistry treats higher tiers as locked while the
+        // call runs, also for checks inside the tools). null = the player's settings alone. Unrequested moments
+        // (personality actions) use Cheat, so they never do anything Destructive.
+        public readonly ToolTier? TierCap;
         int actionsDone;
         volatile bool ended;
 
-        public AgentTurn(ToolCaller caller, AgentTurnPolicy policy, int maxActions)
+        public AgentTurn(ToolCaller caller, AgentTurnPolicy policy, int maxActions, IEnumerable<string> allowedMutations = null, ToolTier? tierCap = null)
         {
             TurnId = Interlocked.Increment(ref seq);
             Caller = caller;
             Policy = policy;
             MaxActions = maxActions <= 0 ? int.MaxValue : maxActions;
+            if (allowedMutations != null) AllowedMutations = new HashSet<string>(allowedMutations, StringComparer.Ordinal);
+            TierCap = tierCap;
         }
+
+        public bool AllowsMutation(string tool) => AllowedMutations != null && tool != null && AllowedMutations.Contains(tool);
 
         public bool Ended => ended;
         public int ActionsDone => Volatile.Read(ref actionsDone);
@@ -61,6 +74,11 @@ namespace Rimling.Core
                 case AgentTurnPolicy.ReadsPlusPact:
                     if (def.Name == PactTool) return null;
                     return ToolResult.Fail("not_allowed", "Only offer_pact may change anything in this moment. Offer other changes to the player instead.");
+                case AgentTurnPolicy.ReadsPlusListed:
+                    if (AllowsMutation(def.Name)) return null;
+                    return ToolResult.Fail("not_allowed", AllowedMutations == null || AllowedMutations.Count == 0
+                        ? "This moment is for looking only: do not change anything now. Offer the change to the player instead."
+                        : "In this moment you may only change things with: " + string.Join(", ", new List<string>(AllowedMutations).ToArray()) + ". Offer other changes to the player instead.");
                 default:
                     return null;
             }
@@ -142,9 +160,9 @@ namespace Rimling.Core
         public static AgentTurn Current { get { lock (gate) return current; } }
 
         // Any thread. Starts a new agent turn (an older one still registered is ended first).
-        public static AgentTurn Begin(ToolCaller caller, AgentTurnPolicy policy, int maxActions)
+        public static AgentTurn Begin(ToolCaller caller, AgentTurnPolicy policy, int maxActions, IEnumerable<string> allowedMutations = null, ToolTier? tierCap = null)
         {
-            var t = new AgentTurn(caller, policy, maxActions);
+            var t = new AgentTurn(caller, policy, maxActions, allowedMutations, tierCap);
             AgentTurn old;
             lock (gate) { old = current; current = t; }
             if (old != null) EndInternal(old);

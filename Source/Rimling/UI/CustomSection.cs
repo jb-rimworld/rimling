@@ -23,11 +23,15 @@ namespace Rimling.UI
             if (string.IsNullOrEmpty(s.customTextBaseUrl) || string.IsNullOrEmpty(s.customTextModel))
                 Note(l, T("Rimling.UI.Custom.TextMissing"), Warn);
 
-            SubHeader(l, T("Rimling.UI.Custom.SttTitle"));
-            Note(l, T("Rimling.UI.Custom.OptionalNote"));
-            Field(l, "custom.stt.url", T("Rimling.UI.Custom.BaseUrl"), ref s.customSttBaseUrl, "https://api.openai.com/v1", true);
-            Secret(l, ref s.customSttKey, ref showSttKey, true);
-            Field(l, "custom.stt.model", T("Rimling.UI.Custom.Model"), ref s.customSttModel, "whisper-1", true);
+            // Listening only matters with a microphone (none on macOS).
+            if (MicSupported)
+            {
+                SubHeader(l, T("Rimling.UI.Custom.SttTitle"));
+                Note(l, T("Rimling.UI.Custom.OptionalNote"));
+                Field(l, "custom.stt.url", T("Rimling.UI.Custom.BaseUrl"), ref s.customSttBaseUrl, "https://api.openai.com/v1", true);
+                Secret(l, ref s.customSttKey, ref showSttKey, true);
+                Field(l, "custom.stt.model", T("Rimling.UI.Custom.Model"), ref s.customSttModel, "whisper-1", true);
+            }
 
             SubHeader(l, T("Rimling.UI.Custom.TtsTitle"));
             Note(l, T("Rimling.UI.Custom.OptionalNote"));

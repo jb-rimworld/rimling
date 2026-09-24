@@ -7,8 +7,9 @@ using static Rimling.UI.UiUtil;
 
 namespace Rimling.UI
 {
-    // The chat window: header (portrait, name, mode, speaker, busy + cancel), tabs Chat | What Rimling did,
-    // plan card above the input, text input with Send and hold-to-talk mic, cost footer.
+    // The chat window: header (portrait, name, mode, speaker, "via <brain>" line, busy + cancel, trust/autopilot rows),
+    // tabs Chat | What Rimling did, plan card above the input, text input with Send and hold-to-talk mic, cost footer.
+    // Layer SubSuper: stays usable on top of pages and dialogs (see Chat2_Layering for the window-stack details).
     public class Window_RimlingChat : Window
     {
         public const string InputName = "RimlingChatInput";
@@ -28,6 +29,13 @@ namespace Rimling.UI
 
         readonly ChatTranscriptDrawer transcript = new ChatTranscriptDrawer();
         readonly ActionLogDrawer actions = new ActionLogDrawer();
+        readonly Chat2_StatusStrip statusStrip = new Chat2_StatusStrip();
+
+        // Plan card attention: the plan id this window has already pointed out, and until when the card pulses.
+        string seenPlanId;
+        float planHighlightUntil;
+        const float PlanHighlightSeconds = 3.5f;
+        const float HeaderH = 56f;
         readonly List<TabRecord> tabs = new List<TabRecord>();
         TabRecord actionsTab;
         int actionsTabCount = -1;
@@ -37,6 +45,7 @@ namespace Rimling.UI
         double costSession = -1, costToday = -1;
         BillingPath costPath;
         CliKind costCli;
+        string costCompatPreset;
         string modeTip, speakerTip, modeLabel, speakerLabel;
         CompanionMode modeTipFor;
         VoiceOutput speakerTipFor;
@@ -54,7 +63,11 @@ namespace Rimling.UI
 
         public Window_RimlingChat()
         {
-            layer = WindowLayer.GameUI;
+            // Above every page and dialog, below float menus/tooltips/the Esc menu (Chat2_Layering explains why).
+            layer = WindowLayer.SubSuper;
+            // Opening (also automatically, for a plan card) never takes the keyboard from the window the player is
+            // typing in; a click into the chat or the chat key (UI.FocusControl) gives it the keyboard.
+            focusWhenOpened = false;
             doCloseX = true;
             draggable = true;
             resizeable = true;
@@ -112,6 +125,23 @@ namespace Rimling.UI
             ActionLog.Changed -= OnActionsChanged;
             ActionLog.Changed += OnActionsChanged;
             transcript.ScrollToBottom();
+            seenPlanId = null;   // a plan that is already waiting gets pointed out on the first frame
+            planHighlightUntil = 0f;
+        }
+
+        // Every OnGUI pass, before the windows are drawn (WindowStack iterates a copy, so re-sorting is safe here).
+        // Rimling's own settings-like dialogs go above the chat; everything else stays below it.
+        public override void ExtraOnGUI()
+        {
+            base.ExtraOnGUI();
+            var ev = Event.current;
+            if (ev == null || ev.type != EventType.Repaint) return;
+            try
+            {
+                var want = Chat2_Layering.AnySettingsDialogOpen() ? WindowLayer.GameUI : WindowLayer.SubSuper;
+                if (layer != want) Chat2_Layering.SetLayer(this, want);
+            }
+            catch (Exception e) { UiLog.Warn("chat layer", e); }
         }
 
         public override void PreClose()
@@ -215,14 +245,32 @@ namespace Rimling.UI
             }
         }
 
-        // Enter while typing sends the message (and never closes other windows underneath).
+        // The player is typing in the chat right now: our text field has the keyboard and the chat is the window that
+        // receives key presses.
+        bool TypingNow()
+        {
+            try { return GUI.GetNameOfFocusedControl() == InputName && Chat2_Layering.IsFocused(this); } catch { return false; }
+        }
+
+        // Enter while typing sends the message (and never closes other windows underneath). Otherwise the chat sits on
+        // top of pages and dialogs only to stay usable, so Enter goes to the window below as if the chat were not there.
         public override void OnAcceptKeyPressed()
         {
-            if (GUI.GetNameOfFocusedControl() == InputName)
+            if (TypingNow())
             {
                 TrySend();
                 Event.current.Use();
+                return;
             }
+            Chat2_Layering.PassKeyBelow(this, false);
+        }
+
+        // Esc closes the chat while the player works in it (typing, or the chat was the last window clicked). Otherwise
+        // it goes to the window below (storyteller page "back", a letter, the work tab...); with none, the chat closes.
+        public override void OnCancelKeyPressed()
+        {
+            if (!TypingNow() && !Chat2_Layering.IsFocused(this) && Chat2_Layering.PassKeyBelow(this, true)) return;
+            base.OnCancelKeyPressed();
         }
 
         bool TrySend()
@@ -252,7 +300,17 @@ namespace Rimling.UI
             if (actionsDirty) { actionsDirty = false; actions.MarkDirty(); }
             if (Event.current.type == EventType.Repaint)
             {
-                inputFocused = GUI.GetNameOfFocusedControl() == InputName;
+                bool named = GUI.GetNameOfFocusedControl() == InputName;
+                if (named && !Chat2_Layering.IsFocused(this))
+                {
+                    // Our field still holds the keyboard but key presses go to another window. If that "window" is a
+                    // closed one or a tooltip (RimWorld hands focus to the top window when the focused one closes, e.g.
+                    // after a float menu), take it back so typing keeps working; if a real window took it (a dialog
+                    // opened on top), let go so the chat never blocks its keys.
+                    if (Chat2_Layering.FocusIsStray()) Chat2_Layering.Focus(this);
+                    else { named = false; try { Verse.UI.UnfocusCurrentControl(); } catch { } }
+                }
+                inputFocused = named;
                 if (inputFocused) inputFocusFrame = Time.frameCount;
                 absorbInputAroundWindow = inputFocused;   // typing must not trigger game hotkeys
                 preventCameraMotion = inputFocused;       // WASD goes into the text, not the camera
@@ -260,8 +318,8 @@ namespace Rimling.UI
             Text.Font = GameFont.Small;
             GUI.color = Color.white;
 
-            DrawHeader(new Rect(0f, 0f, inRect.width, 40f), s);
-            float y = 44f;
+            DrawHeader(new Rect(0f, 0f, inRect.width, HeaderH), s);
+            float y = HeaderH + 4f;
             var brain = RimlingServices.Brain;
             var voice = RimlingServices.Voice;
             bool busy = false, listening = false;
@@ -271,6 +329,13 @@ namespace Rimling.UI
                 DrawBusyRow(new Rect(0f, y, inRect.width, 24f), brain, busy, listening || holdingMic);
                 y += 26f;
             }
+            float stripH = statusStrip.Height(brain);
+            if (stripH > 0f)
+            {
+                statusStrip.Draw(new Rect(0f, y, inRect.width, stripH), brain, SetStatus);
+                y += stripH;
+            }
+            NoticePendingPlan();
 
             UpdateActionsTabLabel();
             float footerH = 22f;
@@ -311,7 +376,28 @@ namespace Rimling.UI
             actionsTab.label = n > 0 ? T("Rimling.UI.Chat.TabActions") + " (" + n + ")" : T("Rimling.UI.Chat.TabActions");
         }
 
+        // A plan waiting for the player (the chat just opened with one, or a new one arrived): show the chat tab,
+        // scroll to the newest line and let the card pulse for a moment.
+        void NoticePendingPlan()
+        {
+            PendingPlan plan;
+            try { plan = PlanBroker.Current; } catch { plan = null; }
+            if (!PlanCardDrawer.IsPending(plan) || plan.Id == seenPlanId) return;
+            seenPlanId = plan.Id;
+            planHighlightUntil = Time.realtimeSinceStartup + PlanHighlightSeconds;
+            tab = ChatTab.Chat;
+            transcript.ScrollToBottom();
+        }
+
+        float PlanHighlight()
+        {
+            float left = planHighlightUntil - Time.realtimeSinceStartup;
+            return left <= 0f ? 0f : Mathf.Clamp01(left / 1f);   // full strength, fading out over the last second
+        }
+
         // ---------------- header ----------------
+        // Row 1: portrait, name, mode and sound buttons. Row 2 (under the name): which brain answers ("via Claude Code
+        // · sonnet"), so it is always clear who bills the replies.
         void DrawHeader(Rect r, RimlingSettings s)
         {
             var tex = SkinUtil.Portrait(s);
@@ -324,17 +410,19 @@ namespace Rimling.UI
             Text.Font = GameFont.Medium;
             Text.Anchor = TextAnchor.MiddleLeft;
             Text.WordWrap = false;
-            Widgets.Label(new Rect(x, r.y, nameW, 40f), SkinUtil.CreatureName(s));
+            Widgets.Label(new Rect(x, r.y, nameW, 34f), SkinUtil.CreatureName(s));
             Text.WordWrap = true;
             Text.Anchor = TextAnchor.UpperLeft;
             Text.Font = GameFont.Small;
 
-            var modeRect = new Rect(right - speakerW - modeW - 6f, r.y + 7f, modeW, 26f);
+            DrawBrainLine(new Rect(x, r.y + 36f, r.xMax - x, 18f), s);
+
+            var modeRect = new Rect(right - speakerW - modeW - 6f, r.y + 4f, modeW, 26f);
             if (modeTip == null || modeTipFor != s.mode) { modeTipFor = s.mode; modeTip = T("Rimling.UI.Chat.ModeTip") + "\n\n" + ModeDesc(s.mode); modeLabel = ModeLabel(s.mode); }
             TooltipHandler.TipRegion(modeRect, modeTip);
             if (Widgets.ButtonText(modeRect, modeLabel)) OpenModeMenu(s);
 
-            var spRect = new Rect(right - speakerW, r.y + 7f, speakerW, 26f);
+            var spRect = new Rect(right - speakerW, r.y + 4f, speakerW, 26f);
             if (speakerTip == null || speakerTipFor != s.voiceOutput) { speakerTipFor = s.voiceOutput; speakerTip = T("Rimling.UI.Chat.SpeakerTip") + "\n\n" + T("Rimling.UI.VoiceOut." + s.voiceOutput + ".Desc"); speakerLabel = T("Rimling.UI.Chat.Speaker." + s.voiceOutput); }
             TooltipHandler.TipRegion(spRect, speakerTip);
             if (Widgets.ButtonText(spRect, speakerLabel))
@@ -345,6 +433,31 @@ namespace Rimling.UI
             }
         }
 
+        string brainLineTrunc, brainLineSrc;
+        float brainLineW;
+
+        void DrawBrainLine(Rect r, RimlingSettings s)
+        {
+            Chat2_BrainLine.Get(s, out var line, out var tip);
+            if (string.IsNullOrEmpty(line)) return;
+            Text.Font = GameFont.Tiny;
+            if (!ReferenceEquals(line, brainLineSrc) || Mathf.Abs(r.width - brainLineW) > 0.5f)
+            {
+                brainLineSrc = line;
+                brainLineW = r.width;
+                brainLineTrunc = line.Truncate(r.width - 4f);
+            }
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Text.WordWrap = false;
+            GUI.color = Grey;
+            Widgets.Label(r, brainLineTrunc);
+            GUI.color = Color.white;
+            Text.WordWrap = true;
+            Text.Anchor = TextAnchor.UpperLeft;
+            Text.Font = GameFont.Small;
+            if (!string.IsNullOrEmpty(tip) && Mouse.IsOver(r)) TooltipHandler.TipRegion(r, tip);
+        }
+
         static void OpenModeMenu(RimlingSettings s)
         {
             var opts = new List<FloatMenuOption>();
@@ -352,7 +465,9 @@ namespace Rimling.UI
             {
                 var mm = m;
                 // Same path as the creature's menu: Autopilot asks first, leaving it stops a running autopilot turn.
-                var o = new FloatMenuOption((s.mode == m ? "> " : "") + ModeLabel(m) + ": " + ModeDesc(m), () => RequestMode(s, mm));
+                // Its confirmation is lifted above the chat (the chat is above normal dialogs).
+                var o = new FloatMenuOption((s.mode == m ? "> " : "") + ModeLabel(m) + ": " + ModeDesc(m),
+                    () => Chat2_Layering.RunRaisingNewWindows(() => RequestMode(s, mm)));
                 opts.Add(o);
             }
             Find.WindowStack.Add(new FloatMenu(opts));
@@ -403,7 +518,7 @@ namespace Rimling.UI
             }
             else DrawEmptyState(top, s, brain == null);
             // Plans can also come from outside agents over MCP, so the card shows even without a chat backend.
-            if (planH > 0f) PlanCardDrawer.Draw(new Rect(r.x, top.yMax + 6f, r.width, planH), plan);
+            if (planH > 0f) PlanCardDrawer.Draw(new Rect(r.x, top.yMax + 6f, r.width, planH), plan, PlanHighlight());
             if (ready) DrawInput(new Rect(r.x, r.yMax - inputH, r.width, inputH), s, voice, busy);
         }
 
@@ -424,10 +539,24 @@ namespace Rimling.UI
                 Find.WindowStack.Add(new Dialog_RimlingSetup());
         }
 
+        // No microphone on macOS (round 2): the button is not shown there at all.
+        static bool MicOnThisPlatform(IVoiceService voice)
+        {
+            try
+            {
+                if (voice != null) return voice.MicrophoneSupportedOnThisPlatform;
+                var pf = Application.platform;
+                return pf != RuntimePlatform.OSXPlayer && pf != RuntimePlatform.OSXEditor;
+            }
+            catch { return false; }
+        }
+
         void DrawInput(Rect r, RimlingSettings s, IVoiceService voice, bool busy)
         {
-            const float sendW = 72f, micW = 104f;
-            var fieldRect = new Rect(r.x, r.y, r.width - sendW - micW - 8f, r.height);
+            const float sendW = 72f;
+            bool mic = MicOnThisPlatform(voice) || holdingMic;
+            float micW = mic ? 104f : 0f;
+            var fieldRect = new Rect(r.x, r.y, r.width - sendW - micW - (mic ? 8f : 4f), r.height);
             var sendRect = new Rect(fieldRect.xMax + 4f, r.y, sendW, r.height);
             var micRect = new Rect(sendRect.xMax + 4f, r.y, micW, r.height);
 
@@ -456,7 +585,7 @@ namespace Rimling.UI
 
             bool canSend = !busy && !string.IsNullOrEmpty(input?.Trim());
             if (Button(sendRect, T("Rimling.UI.Chat.Send"), canSend, busy ? T("Rimling.UI.Chat.StillThinking") : null)) TrySend();
-            DrawMic(micRect, s, voice);
+            if (mic) DrawMic(micRect, s, voice);
         }
 
         void DrawMic(Rect r, RimlingSettings s, IVoiceService voice)
@@ -525,10 +654,11 @@ namespace Rimling.UI
             }
             double session = 0, today = 0;
             try { session = brain?.SessionCostUsd ?? 0; today = RimlingServices.Llm?.SpentTodayUsd ?? 0; } catch { }
-            if (costLine == null || session != costSession || today != costToday || s.billingPath != costPath || s.cliKind != costCli)
+            if (costLine == null || session != costSession || today != costToday || s.billingPath != costPath || s.cliKind != costCli
+                || !string.Equals(s.cliCompatPreset, costCompatPreset))
             {
-                costSession = session; costToday = today; costPath = s.billingPath; costCli = s.cliKind;
-                if (s.billingPath == BillingPath.Cli) costLine = T("Rimling.UI.Chat.CostCli", SubscriptionName(s.cliKind));
+                costSession = session; costToday = today; costPath = s.billingPath; costCli = s.cliKind; costCompatPreset = s.cliCompatPreset;
+                if (s.billingPath == BillingPath.Cli) costLine = Chat2_BrainLine.CliCostLine(s);
                 else if (s.billingPath == BillingPath.None) costLine = T("Rimling.UI.Chat.CostNone");
                 else costLine = T("Rimling.UI.Chat.Cost", FormatUsd(session), FormatUsd(today));
             }
@@ -543,7 +673,8 @@ namespace Rimling.UI
                     if (Widgets.ButtonText(new Rect(r.xMax - clearW, r.y + 1f, clearW, r.height - 2f), T("Rimling.UI.Chat.NewChat"), false))
                     {
                         var b = brain;
-                        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(T("Rimling.UI.Chat.NewChatConfirm"), () =>
+                        // The chat is above normal dialogs, so its own question goes above the chat.
+                        Chat2_Layering.AddAboveChat(Dialog_MessageBox.CreateConfirmation(T("Rimling.UI.Chat.NewChatConfirm"), () =>
                         {
                             try { b.ClearConversation(); transcript.MarkDirty(); } catch (Exception e) { UiLog.Warn("clear chat", e); }
                         }));

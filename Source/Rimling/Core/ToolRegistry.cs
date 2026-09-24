@@ -47,11 +47,105 @@ namespace Rimling.Core
         {
             var s = RimlingMod.Settings;
             why = null;
+            var cap = ambientCap;
+            if (cap.HasValue && (int)tier > (int)cap.Value)
+            {
+                why = "Not in this moment: the player did not ask for it, so Rimling may only use tools up to the '" + cap.Value + "' level right now.";
+                return false;
+            }
             if (s == null) return tier == ToolTier.Observe;
             if (tier == ToolTier.Destructive && !s.allowDestructive) { why = "Destructive powers are disabled in Rimling's settings (Behaviour → Permissions)."; return false; }
             if ((int)tier > (int)s.maxTier && tier != ToolTier.Destructive) { why = "This needs the '" + tier + "' permission, but Rimling is limited to '" + s.maxTier + "' (settings → Permissions)."; return false; }
             if (tier == ToolTier.Destructive && (int)s.maxTier < (int)ToolTier.Cheat) { why = "Destructive powers require the 'Cheat' permission level."; return false; }
             return true;
+        }
+
+        // ---------- per-turn tier cap ----------
+
+        // While a call of an agent turn with a TierCap runs (Invoke, on the main thread), every TierAllowed check -
+        // also the ones inside the tools (e.g. "a harmful incident needs Destructive") - treats higher tiers as locked.
+        // Nested Invokes (apply_actions items, a tool that runs another tool) keep the stricter cap.
+        [ThreadStatic] static ToolTier? ambientCap;
+
+        static ToolTier? Stricter(ToolTier? a, ToolTier? b)
+        {
+            if (!a.HasValue) return b;
+            if (!b.HasValue) return a;
+            return (int)a.Value <= (int)b.Value ? a : b;
+        }
+
+        // Any thread: TierAllowed plus the call's own turn cap (for code paths that do not run inside Invoke).
+        static bool TierAllowedFor(ToolTier tier, ToolContext ctx, out string why)
+        {
+            var prev = ambientCap;
+            ambientCap = Stricter(prev, ctx?.Turn?.TierCap);
+            try { return TierAllowed(tier, out why); }
+            finally { ambientCap = prev; }
+        }
+
+        // ---------- reserved arguments ----------
+
+        // Reserved argument every mutating tool accepts (added to its schema by SchemaWithReserved): the model sets
+        // "confirm": true when it is not sure the player explicitly wants this change (approvalMode Auto → the call
+        // waits for the player's OK). Never reaches a tool's Execute/Preview: Invoke strips it.
+        public const string ConfirmArg = "confirm";
+        public const string ConfirmArgDescription =
+            "Reserved. Set true when the player did not clearly ask for exactly this change, or when it is risky, costly or hard to undo: " +
+            "the call then waits for the player's approval in-game. Leave it out for changes the player clearly asked for.";
+
+        // Any thread. Removes the reserved arguments from args IN PLACE and reports whether the model asked for the
+        // player's approval. For apply_actions it also strips "confirm" from every item and from every item's args;
+        // any of them set → confirmRequested. Safe to call repeatedly (a second call finds nothing).
+        public static JsonValue StripReserved(JsonValue args, out bool confirmRequested)
+        {
+            confirmRequested = false;
+            if (args == null || !args.IsObject) return args;
+            confirmRequested |= TakeFlag(args, ConfirmArg);
+            var list = args["actions"];
+            if (list != null && list.IsArray && list.Arr != null)
+            {
+                foreach (var item in list.Arr)
+                {
+                    if (item == null || !item.IsObject) continue;
+                    confirmRequested |= TakeFlag(item, ConfirmArg);
+                    var inner = item["args"];
+                    if (inner != null && inner.IsObject) confirmRequested |= TakeFlag(inner, ConfirmArg);
+                }
+            }
+            return args;
+        }
+
+        static bool TakeFlag(JsonValue obj, string key)
+        {
+            var v = obj[key];
+            if (v == null) return false;
+            bool on = !v.IsNull && v.AsBool(false);
+            obj.Remove(key);
+            return on;
+        }
+
+        // The tool's JSON schema as sent to the model: for mutating tools (and apply_actions) with the reserved
+        // "confirm" property added. Returns a JSON string; the original def.ParametersSchema is not changed.
+        public static string SchemaWithReserved(ToolDef def)
+        {
+            if (def == null) return "{\"type\":\"object\",\"properties\":{}}";
+            var schema = JsonValue.ParseOrNull(def.ParametersSchema);
+            if (schema == null || !schema.IsObject) schema = JsonValue.NewObject().Set("type", "object");
+            if (def.Mutates) AddReservedToSchema(schema);
+            else if (schema["properties"] == null || !schema["properties"].IsObject) schema["properties"] = JsonValue.NewObject();
+            return schema.ToJson();
+        }
+
+        // Adds the reserved "confirm" property to an object schema in place (no-op when present).
+        public static JsonValue AddReservedToSchema(JsonValue schema)
+        {
+            if (schema == null || !schema.IsObject) return schema;
+            if (!schema.Has("type")) schema.Set("type", "object");
+            var props = schema["properties"];
+            if (props == null || !props.IsObject) { props = JsonValue.NewObject(); schema["properties"] = props; }
+            if (props[ConfirmArg] == null)
+                props[ConfirmArg] = JsonValue.NewObject().Set("type", "boolean").Set("description", ConfirmArgDescription);
+            return schema;
         }
 
         public const string GameBusyText = "The game is busy loading, saving or generating a map/world right now. Nothing was done; " +
@@ -95,7 +189,16 @@ namespace Rimling.Core
         public static ToolResult Invoke(string name, JsonValue args, ToolContext ctx)
         {
             ctx = ctx ?? new ToolContext();
+            var prevCap = ambientCap;
+            ambientCap = Stricter(prevCap, ctx.Turn?.TierCap);
+            try { return InvokeCore(name, args, ctx); }
+            finally { ambientCap = prevCap; }
+        }
+
+        static ToolResult InvokeCore(string name, JsonValue args, ToolContext ctx)
+        {
             args = args ?? JsonValue.NewObject();
+            StripReserved(args, out _);   // approval was decided by the caller; tools never see reserved arguments
             var def = Get(name);
             if (def == null) return ToolResult.Fail("not_found", "Unknown tool '" + name + "'.");
             if (!TierAllowed(def.Tier, out var why)) return ToolResult.Fail("forbidden", why);
@@ -137,7 +240,8 @@ namespace Rimling.Core
                 // next call already captures the new generation.
                 AgentTurnContext.RefreshGameGeneration();
             }
-            if (def.Mutates && r.Ok && def.Name != "apply_actions")   // batch items record themselves
+            // Batch items record themselves; secret_prank's inner tool records itself as a hidden (secret) entry.
+            if (def.Mutates && r.Ok && def.Name != "apply_actions" && def.Name != AgentTurn.PrankTool)
             {
                 var entry = ActionLog.Record(name, r, def.Tier, ctx.Caller, ctx.Turn);
                 r.ActionLogId = entry.Id;
@@ -155,7 +259,8 @@ namespace Rimling.Core
             {
                 ctx = ctx ?? new ToolContext();
                 args = args ?? JsonValue.NewObject();
-                if (!TierAllowed(def.Tier, out var why)) return ToolResult.Fail("forbidden", why);
+                StripReserved(args, out _);
+                if (!TierAllowedFor(def.Tier, ctx, out var why)) return ToolResult.Fail("forbidden", why);
                 var wctx = ctx;
                 bool realMutation = def.Mutates && !ctx.DryRun;
                 // Worker tools marshal their own game access; the read-only ones (UI state, wait_until_ready) are
@@ -259,7 +364,7 @@ namespace Rimling.Core
                         var d = Get(tool);
                         if (d == null) { lines.Add("? unknown tool " + tool); continue; }
                         if (!d.Mutates) continue;
-                        var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), new ToolContext { Caller = ctx.Caller, DryRun = true, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel });
+                        var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), new ToolContext { Caller = ctx.Caller, DryRun = true, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel, Confirmed = ctx.Confirmed });
                         lines.Add(r.Ok ? r.Text : ("(" + tool + ": " + r.Text + ")"));
                     }
                     return lines.Count == 0 ? "Only reads." : string.Join("\n", lines);
@@ -281,10 +386,11 @@ namespace Rimling.Core
                         // action budget and cancellation) before it runs. The game was checked once for the whole
                         // batch (it runs in one go on the main thread): an item that starts a new game must not stop
                         // the items after it.
-                        var sub = new ToolContext { Caller = ctx.Caller, DryRun = dry || ctx.DryRun, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel };
+                        var sub = new ToolContext { Caller = ctx.Caller, DryRun = dry || ctx.DryRun, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel, Confirmed = ctx.Confirmed };
                         var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), sub);
                         if (r.Ok) ok++;
                         agg.Changes.AddRange(r.Changes);
+                        if (r.HasImages) foreach (var img in r.Images) agg.WithImage(img);
                         var o = JsonValue.NewObject().Set("tool", tool).Set("ok", r.Ok);
                         if (!r.Ok) o.Set("error", r.Error ?? "failed");
                         if (!string.IsNullOrEmpty(r.Text)) o.Set("result", r.Text);

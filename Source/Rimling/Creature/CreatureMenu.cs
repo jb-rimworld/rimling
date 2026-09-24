@@ -30,7 +30,8 @@ namespace Rimling.Creature
                 try
                 {
                     listening = voice.IsListening;
-                    canListen = !listening && voice.CanListen(out _);
+                    // no microphone entry where the microphone is not offered at all (macOS)
+                    canListen = !listening && voice.MicrophoneSupportedOnThisPlatform && voice.CanListen(out _);
                 }
                 catch (Exception e) { CreatureLog.Error("voice menu", e); }
                 if (listening) opts.Add(Opt("Rimling.Creature.MenuStopListening".Translate(), c.StopListening));
@@ -38,12 +39,17 @@ namespace Rimling.Creature
             }
 
             opts.Add(Opt("Rimling.Creature.MenuMode".Translate(), () => OpenModeMenu(c)));
-            if (s.mode == CompanionMode.Autopilot)
+            if (s.mode == CompanionMode.Autopilot || c.Mind.TempAutopilot)
                 opts.Add(Opt("Rimling.Creature.MenuStopAutopilot".Translate(), c.StopAutopilot));
+            bool trusted = false;
+            double trustLeft = 0.0;
+            try { trustLeft = PlanBroker.TrustSecondsLeft; trusted = trustLeft > 0.0; } catch (Exception e) { CreatureLog.Error("trust state", e); }
+            if (trusted)
+                opts.Add(Opt("Rimling.Creature.MenuRevokeTrust".Translate(CreatureController.MinutesLeft(trustLeft)), c.RevokeTrust));
             opts.Add(c.Mind.Sleeping
                 ? Opt("Rimling.Creature.MenuWake".Translate(), c.WakeUp)
                 : Opt("Rimling.Creature.MenuSleep".Translate(), c.ToggleSleep));
-            if (DefDatabase<CompanionSkinDef>.DefCount > 1)
+            if (SkinCount() > 1)
                 opts.Add(Opt("Rimling.Creature.MenuSkin".Translate(), () => OpenSkinMenu(c)));
             opts.Add(Opt("Rimling.Creature.MenuHide".Translate(), c.HideForSession));
             if (RimlingMod.Instance != null)
@@ -83,22 +89,45 @@ namespace Rimling.Creature
             c.SetMode(mode);
         }
 
+        // Every CompanionSkinDef that has a picture (any number: other mods can add more), with its portrait.
+        // The current one is shown greyed out as "(that's me)".
         static void OpenSkinMenu(CreatureController c)
         {
             var s = RimlingMod.Settings;
             if (s == null) return;
             var opts = new List<FloatMenuOption>();
             var all = DefDatabase<CompanionSkinDef>.AllDefsListForReading;
+            string currentName = c.Skin?.Def != null ? c.Skin.Def.defName : s.skin;
             for (int i = 0; i < all.Count; i++)
             {
                 var def = all[i];
-                bool current = def.defName == s.skin;
-                var o = new FloatMenuOption(def.LabelCap, Safe(() => { if (!current) c.ChangeSkin(def.defName); }),
-                    current ? Widgets.CheckboxOnTex : BaseContent.ClearTex, Color.white);
+                var icon = Portrait(def);
+                if (icon == null) continue;
+                bool current = def.defName == currentName;
+                string label = current ? "Rimling.Creature.SkinCurrent".Translate(def.LabelCap).ToString() : def.LabelCap.ToString();
+                Action pick = current ? null : Safe(() => c.ChangeSkin(def.defName));
+                var o = new FloatMenuOption(label, pick, icon, Color.white);
                 if (!string.IsNullOrEmpty(def.description)) o.tooltip = def.description;
                 opts.Add(o);
             }
+            if (opts.Count == 0) return;
             Find.WindowStack?.Add(new FloatMenu(opts));
+        }
+
+        static int SkinCount()
+        {
+            int n = 0;
+            var all = DefDatabase<CompanionSkinDef>.AllDefsListForReading;
+            for (int i = 0; i < all.Count; i++) if (Portrait(all[i]) != null) n++;
+            return n;
+        }
+
+        // Front picture of a skin (ContentFinder caches it); null when the skin has no pictures.
+        static Texture2D Portrait(CompanionSkinDef def)
+        {
+            string p = def?.texPath?.Trim().TrimEnd('/');
+            if (string.IsNullOrEmpty(p)) return null;
+            try { return ContentFinder<Texture2D>.Get(p + "/front", false); } catch { return null; }
         }
 
         static FloatMenuOption Opt(string label, Action action) => new FloatMenuOption(label, Safe(action));

@@ -87,8 +87,9 @@ namespace Rimling.Creature
             hasSide = false;
         }
 
-        // Per frame (Update): place the bubble relative to the creature's body rect.
-        public void Layout(Rect body, float headTop, float sw, float sh)
+        // Per frame (Update): place the bubble relative to the creature's body rect. avoid: a rect the bubble must
+        // not cover (the choice bubble with the plan/offer buttons), width 0 = none.
+        public void Layout(Rect body, float headTop, float sw, float sh, Rect avoid = default(Rect))
         {
             if (!active || needsMeasure) { Panel = default(Rect); return; }
             float w = size.x, h = size.y;
@@ -110,6 +111,7 @@ namespace Rimling.Creature
                 if (clamped.Overlaps(RectUtil.Expanded(body, -4f))) cost += 1e6f;
                 cost += Vector2.Distance(clamped.position, cand.position) * 2f;
                 cost += UiOccupancy.HardOverlapArea(clamped) * 0.05f;
+                if (avoid.width > 0f && clamped.Overlaps(avoid)) cost += 1e5f + RectUtil.IntersectionArea(clamped, avoid);
                 if (hasSide && sd == side) cost -= 60f;          // hysteresis: don't flicker while walking
                 if (cost < bestCost) { bestCost = cost; bestSide = sd; bestRect = clamped; }
             }
@@ -165,7 +167,8 @@ namespace Rimling.Creature
             return shownText;
         }
 
-        static string Sanitize(string raw)
+        // Plain, safe text for our bubbles (no rich text, markdown or emoji), cut to MaxChars.
+        internal static string Sanitize(string raw)
         {
             if (string.IsNullOrEmpty(raw)) return "";
             string s = TagRx.Replace(raw, "");

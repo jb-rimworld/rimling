@@ -13,15 +13,19 @@ namespace Rimling.UI
         {
             SubHeader(l, T("Rimling.UI.Creature.SkinTitle"));
             var list = SkinUtil.Choices;
-            int n = Mathf.Max(1, list.Count);
+            // Tiles wrap into rows (at most 4 per row, at least ~110 px wide) so more skins never get squeezed.
             float gap = 10f;
-            float w = (l.ColumnWidth - gap * (n - 1)) / n;
+            int perRow = Mathf.Clamp(Mathf.FloorToInt((l.ColumnWidth + gap) / (110f + gap)), 1, 4);
+            perRow = Mathf.Min(perRow, Mathf.Max(1, list.Count));
+            float w = (l.ColumnWidth - gap * (perRow - 1)) / perRow;
             float h = Mathf.Min(170f, w + 28f);
-            var row = l.GetRect(h);
+            int rows = Mathf.Max(1, (list.Count + perRow - 1) / perRow);
+            var area = l.GetRect(rows * h + (rows - 1) * gap);
             for (int i = 0; i < list.Count; i++)
             {
                 var c = list[i];
-                var r = new Rect(row.x + i * (w + gap), row.y, w, h);
+                int col = i % perRow, rowIdx = i / perRow;
+                var r = new Rect(area.x + col * (w + gap), area.y + rowIdx * (h + gap), w, h);
                 bool sel = c.DefName == s.skin;
                 Widgets.DrawOptionBackground(r, sel);
                 var tex = SkinUtil.Texture(c);

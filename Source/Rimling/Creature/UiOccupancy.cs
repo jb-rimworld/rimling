@@ -237,7 +237,7 @@ namespace Rimling.Creature
             {
                 var w = ws[i];
                 if (w == null) continue;
-                if (w is Window_RimlingCreature || w is Window_RimlingBubble) continue;
+                if (w is Window_RimlingOverlay) continue;                               // our own body/bubble/choice windows
                 if (w is FloatMenu) continue;                                            // transient, opens at the mouse
                 if (w is ImmediateWindow && w.layer == WindowLayer.Super) continue;       // tooltips, toasts, drag icons
                 var r = w.windowRect;

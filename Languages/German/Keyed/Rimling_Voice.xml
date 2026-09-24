@@ -6,9 +6,12 @@
   <Rimling.Voice.KeyCategoryDesc>Tasten für deinen kleinen Begleiter Rimling.</Rimling.Voice.KeyCategoryDesc>
   <Rimling.Voice.PushToTalkLabel>Mit Rimling sprechen (gedrückt halten)</Rimling.Voice.PushToTalkLabel>
   <Rimling.Voice.PushToTalkDesc>Halte die Taste gedrückt und sprich. Wenn du loslässt, bekommt Rimling, was du gesagt hast.</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>Mit Rimling sprechen (gedrückt halten) – auf dem Mac nicht verfügbar</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>Spracheingabe geht auf dem Mac nicht, weil macOS RimWorld nicht ans Mikrofon lässt. Schreib Rimling einfach im Chat.</Rimling.Voice.PushToTalkDescMac>
 
   <!-- Warum die Spracheingabe gerade nicht geht -->
   <Rimling.Voice.Why.InputOff>Die Spracheingabe ist aus. Du kannst sie in den Rimling-Einstellungen einschalten.</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>Auf dem Mac kannst du nicht mit mir sprechen, weil macOS RimWorld nicht ans Mikrofon lässt. Schreib mir einfach!</Rimling.Voice.Why.MacNoMic>
   <Rimling.Voice.Why.MacMic>macOS lässt RimWorld nicht ans Mikrofon – schreib mir bitte stattdessen.</Rimling.Voice.Why.MacMic>
   <Rimling.Voice.Why.MicBroken>Dein Mikrofon hat beim letzten Mal nur Stille geschickt. Schau, ob es stummgeschaltet ist, und teste es in den Rimling-Einstellungen nochmal – oder schreib einfach.</Rimling.Voice.Why.MicBroken>
   <Rimling.Voice.Why.NoConsent>Erlaube zuerst in den Rimling-Einstellungen, dass ich das Mikrofon benutzen darf.</Rimling.Voice.Why.NoConsent>
@@ -52,6 +55,25 @@
   <Rimling.Voice.Tts.NoCustom>Für deinen eigenen Sprachdienst fehlt noch die Adresse.</Rimling.Voice.Tts.NoCustom>
   <Rimling.Voice.Tts.NoSystemVoice>Dein Computer hat keine eingebaute Stimme, die ich benutzen kann.</Rimling.Voice.Tts.NoSystemVoice>
   <Rimling.Voice.Tts.NoSystemVoiceLinux>Dein Computer hat keine eingebaute Stimme, die ich benutzen kann. Wenn du das kostenlose Programm „espeak-ng“ installierst, bekomme ich eine.</Rimling.Voice.Tts.NoSystemVoiceLinux>
+
+  <!-- Kurze Anzeigen: womit Rimling gerade spricht / zuhört (Zusammenfassung in den Einstellungen) -->
+  <Rimling.Voice.Label.Off>Aus</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>Brabbeln (kostenlos)</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>Dein eigener Sprachdienst</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>Computerstimme (kostenlos)</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>Keine Stimme eingerichtet – ich brabble stattdessen</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} – Ausgabenlimit erreicht, ich brabble gerade</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Auf dem Mac nicht verfügbar – du schreibst</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>Aus – du schreibst</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>Deine eigene Spracherkennung</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>Nicht eingerichtet – braucht einen OpenRouter-Schlüssel</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>Das Mikrofon schickt nur Stille</Rimling.Voice.Label.HearMicSilent>
+
+  <!-- Wenn die echte Stimme nicht geht und Rimling stattdessen brabbelt (höchstens alle 10 Minuten) -->
+  <Rimling.Voice.SpeechFailedBabble>Meine KI-Stimme hat nicht geklappt – {0}. Ich brabble erstmal.</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>Gerade ist keine Stimme verfügbar: {0} Ich brabble stattdessen.</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>Dein Ausgabenlimit für diese Stunde oder diesen Tag ist erreicht, darum brabble ich statt mit meiner KI-Stimme zu sprechen.</Rimling.Voice.CapBabble>
 
   <!-- Fehlergründe (werden in die Sätze oben eingesetzt) -->
   <Rimling.Voice.Err.NotConfigured>das ist noch nicht eingerichtet</Rimling.Voice.Err.NotConfigured>

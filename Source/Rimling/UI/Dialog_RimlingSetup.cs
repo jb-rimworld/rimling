@@ -7,11 +7,12 @@ using static Rimling.UI.UiUtil;
 
 namespace Rimling.UI
 {
-    // Setup assistant: Welcome -> How should Rimling think? -> Connect -> Voice -> Behaviour & look.
+    // Setup assistant: Welcome -> How should Rimling think? -> Connect -> Voice -> Behaviour -> Personality & look
+    // (ends with a "Thinking · Listening · Speaking" summary). Pet mode skips Connect and Behaviour.
     // Shown once automatically at the main menu, and from the settings ("Run setup assistant").
     public class Dialog_RimlingSetup : Window
     {
-        enum Step { Welcome, Path, Connect, Voice, Behaviour }
+        enum Step { Welcome, Path, Connect, Voice, Behaviour, Personality }
 
         readonly List<Step> steps = new List<Step>();
         int index;
@@ -39,9 +40,11 @@ namespace Rimling.UI
             steps.Clear();
             steps.Add(Step.Welcome);
             steps.Add(Step.Path);
-            if (S != null && S.billingPath != BillingPath.None) steps.Add(Step.Connect);
+            bool thinks = S != null && S.billingPath != BillingPath.None;
+            if (thinks) steps.Add(Step.Connect);
             steps.Add(Step.Voice);
-            steps.Add(Step.Behaviour);
+            if (thinks) steps.Add(Step.Behaviour);
+            steps.Add(Step.Personality);
             index = Mathf.Max(0, steps.IndexOf(cur));
         }
 
@@ -67,6 +70,9 @@ namespace Rimling.UI
                     case BillingPath.Custom: return T("Rimling.UI.Setup.StepConnectCustom");
                 }
             }
+            if (st == Step.Personality)
+                return S != null && S.billingPath == BillingPath.None ? T("Rimling.UI.S2.Setup.StepLook") : T("Rimling.UI.S2.Setup.StepPersonality");
+            if (st == Step.Voice && !MicSupported) return T("Rimling.UI.S2.Setup.StepVoiceNoMic");
             return T("Rimling.UI.Setup.Step" + st);
         }
 
@@ -101,6 +107,7 @@ namespace Rimling.UI
                     case Step.Connect: DrawConnect(l, s); break;
                     case Step.Voice: DrawVoice(l, s); break;
                     case Step.Behaviour: DrawBehaviour(l, s); break;
+                    case Step.Personality: DrawPersonality(l, s); break;
                 }
             }
             catch (Exception e) { UiLog.Warn("setup step " + step, e); }
@@ -162,6 +169,13 @@ namespace Rimling.UI
                 case BillingPath.Cli:
                     var st = CliSection.StatusOf(s.cliKind);
                     if (st != null && !st.Found) return T("Rimling.UI.Setup.WarnCliMissing", CliProgramName(s.cliKind));
+                    // Claude Code with another provider signs in with that provider's key, not with a login.
+                    if (s.cliKind == CliKind.ClaudeCompatible)
+                    {
+                        if (string.IsNullOrEmpty(CliCompatPresets.EffectiveBaseUrl(s))) return T("Rimling.UI.S2.Compat.NoAddress");
+                        if (string.IsNullOrWhiteSpace(s.cliCompatKey)) return T("Rimling.UI.S2.Setup.WarnCompatKey", CompatPresetLabel(s.cliCompatPreset));
+                        return null;
+                    }
                     // Antigravity refuses to run without the player's OK (checkbox under its card).
                     if (s.cliKind == CliKind.Antigravity && !s.cliAgyConsent) return T("Rimling.UI.Setup.WarnAgyConsent");
                     if (st != null && st.LoggedIn == false) return T("Rimling.UI.Setup.WarnCliLogin", CliProgramName(s.cliKind));
@@ -260,7 +274,7 @@ namespace Rimling.UI
 
         void DrawVoice(Listing_Standard l, RimlingSettings s)
         {
-            l.Label(T("Rimling.UI.Setup.VoiceIntro"));
+            l.Label(MicSupported ? T("Rimling.UI.Setup.VoiceIntro") : T("Rimling.UI.S2.Setup.VoiceIntroNoMic"));
             if (s.billingPath == BillingPath.None)
             {
                 // A pet without AI can still babble, but there is nobody to listen to the microphone.
@@ -274,12 +288,12 @@ namespace Rimling.UI
             }
             VoiceSection.Draw(l, s, true);
 
-            // Real voice output already falls back to the free computer voice with no key needed (see
-            // VoiceEngines.ResolveTts, Auto case), so it isn't blocked here. The microphone has no such
-            // fallback: it needs either an OpenRouter key or a custom listening server, and the subscription
-            // path offers neither by default. Let the player add the key right here instead of sending them
-            // hunting through the settings after the wizard closes.
-            if (s.billingPath == BillingPath.Cli && s.voiceInputEnabled
+            // Real voice output on Auto uses OpenRouter whenever a key is set (any billing path) and otherwise
+            // falls back to the free computer voice (see VoiceEngines.ResolveTts), so it isn't blocked here. The
+            // microphone has no such fallback: it needs either an OpenRouter key or a custom listening server,
+            // and the subscription path offers neither by default. Let the player add the key right here instead
+            // of sending them hunting through the settings after the wizard closes. (No microphone on a Mac.)
+            if (MicSupported && s.billingPath == BillingPath.Cli && s.voiceInputEnabled
                 && string.IsNullOrEmpty(s.openRouterKey) && string.IsNullOrEmpty(s.customSttBaseUrl))
             {
                 l.GapLine(14f);
@@ -288,16 +302,29 @@ namespace Rimling.UI
             }
         }
 
+        // When Rimling speaks up, whether it asks first, what it may do, help offers (only with an AI connection).
         void DrawBehaviour(Listing_Standard l, RimlingSettings s)
+        {
+            BehaviourSection.DrawMode(l, s);
+            l.GapLine(14f);
+            BehaviourSection.DrawApproval(l, s, true);
+            l.GapLine(14f);
+            BehaviourSection.DrawPermissions(l, s);
+            l.GapLine(14f);
+            BehaviourSection.DrawOffers(l, s, true);
+        }
+
+        // Last page: personality (with an AI connection), look, and what Rimling will use.
+        void DrawPersonality(Listing_Standard l, RimlingSettings s)
         {
             if (s.billingPath != BillingPath.None)
             {
-                BehaviourSection.DrawMode(l, s);
-                BehaviourSection.DrawPermissions(l, s);
-                BehaviourSection.DrawConfirm(l, s);
+                BehaviourSection.DrawPersonality(l, s);
                 l.GapLine(14f);
             }
             CreatureSection.DrawSkins(l, s);
+            l.GapLine(14f);
+            EngineSummary.DrawBlock(l, s);
         }
 
         void Finish(RimlingSettings s)

@@ -30,15 +30,17 @@ namespace Rimling.Mcp
             try { defs = RimlingMainThread.Run(() => ToolRegistry.Available(ToolScope.Any), ListTimeoutMs); }
             catch (TimeoutException) { throw new McpRpcException(McpRpc.InternalError, GameBusyMessage); }
             var s = RimlingMod.Settings;
-            bool askFirst = s != null && s.confirmMode == ConfirmMode.AskFirst;
+            var mode = s != null ? s.approvalMode : ApprovalMode.Auto;
             var tools = JsonValue.NewArray();
-            if (defs != null) foreach (var d in defs) if (d != null) tools.Add(Describe(d, askFirst));
+            if (defs != null) foreach (var d in defs) if (d != null) tools.Add(Describe(d, mode));
             return JsonValue.NewObject().Set("tools", tools);
         }
 
-        static JsonValue Describe(ToolDef d, bool askFirst)
+        // The input schema carries the reserved "confirm" argument for every changing tool (ToolRegistry.SchemaWithReserved);
+        // it is stripped again before the tool runs (CallTool).
+        static JsonValue Describe(ToolDef d, ApprovalMode mode)
         {
-            var schema = JsonValue.ParseOrNull(d.ParametersSchema);
+            var schema = JsonValue.ParseOrNull(ToolRegistry.SchemaWithReserved(d));
             if (schema == null || !schema.IsObject) schema = JsonValue.NewObject();
             if (!schema.Has("type")) schema.Set("type", "object");
             if (schema["properties"] == null || !schema["properties"].IsObject) schema["properties"] = JsonValue.NewObject();
@@ -47,7 +49,15 @@ namespace Rimling.Mcp
             string desc = d.Description ?? "";
             string where = ScopeNote(d.Scope);
             if (where != null) desc += " [" + where + "]";
-            if (d.Mutates) desc += askFirst ? " [Changes the game; waits for the player's approval in-game.]" : " [Changes the game.]";
+            if (d.Mutates && !ApprovalExempt(d.Name))
+            {
+                switch (mode)
+                {
+                    case ApprovalMode.AlwaysAsk: desc += " [Changes the game; waits for the player's approval in-game.]"; break;
+                    case ApprovalMode.AlwaysAllow: desc += " [Changes the game right away.]"; break;
+                    default: desc += " [Changes the game. Set confirm=true to ask the player first when they did not clearly ask for exactly this change or it is big or risky.]"; break;
+                }
+            }
             var annotations = JsonValue.NewObject()
                 .Set("readOnlyHint", !mayChange)
                 .Set("destructiveHint", d.Tier == ToolTier.Destructive)
@@ -92,12 +102,15 @@ namespace Rimling.Mcp
             }
             else if (!args.IsObject) throw new McpRpcException(McpRpc.InvalidParams, "Invalid params: 'arguments' must be a JSON object.");
 
+            // Reserved arguments never reach the tools: "confirm" decides the approval (approval mode Auto).
+            ToolRegistry.StripReserved(args, out bool confirmRequested);
+
             ToolResult r;
             string missing = MissingRequired(def, args);
             if (missing != null) r = ToolResult.Fail("invalid_args", "Missing required argument(s): " + missing + ". See the tool's inputSchema.");
             else
             {
-                try { r = Execute(def, args, agent) ?? ToolResult.Fail("failed", "The tool returned nothing."); }
+                try { r = Execute(def, args, agent, confirmRequested) ?? ToolResult.Fail("failed", "The tool returned nothing."); }
                 catch (TimeoutException) { r = ToolResult.Fail("failed", GameBusyMessage); }
                 catch (Exception e)
                 {
@@ -107,8 +120,26 @@ namespace Rimling.Mcp
             }
             var content = JsonValue.NewArray();
             content.Add(JsonValue.NewObject().Set("type", "text").Set("text", r.ToModelString()));
+            // Pictures a tool returned (e.g. a screenshot) as MCP image content; the CLI decides whether its model sees them.
+            if (r.HasImages)
+            {
+                int n = 0;
+                foreach (var img in r.Images)
+                {
+                    if (img == null || !img.IsValid) continue;
+                    if (++n > MaxImages) break;
+                    content.Add(JsonValue.NewObject().Set("type", "image").Set("data", img.Base64)
+                        .Set("mimeType", string.IsNullOrEmpty(img.MimeType) ? "image/png" : img.MimeType));
+                }
+            }
             return JsonValue.NewObject().Set("content", content).Set("isError", !r.Ok);
         }
+
+        const int MaxImages = 3;
+
+        // Calls whose execution is itself the player's choice or must stay secret: offer_pact shows its own deal card;
+        // secret_prank checks its own strict rules (sneaky moment only, never with "always ask").
+        static bool ApprovalExempt(string tool) => tool == AgentTurn.PactTool || tool == AgentTurn.PrankTool;
 
         // Checks the schema's "required" list before anything else, so an incomplete call never reaches the
         // player's approval card. Returns the missing names, or null when complete.
@@ -127,7 +158,7 @@ namespace Rimling.Mcp
             return missing == null ? null : string.Join(", ", missing);
         }
 
-        static ToolResult Execute(ToolDef def, JsonValue args, bool agent)
+        static ToolResult Execute(ToolDef def, JsonValue args, bool agent, bool confirmRequested)
         {
             var caller = Caller;                         // how the call is recorded (ActionLog, plan card)
             // The Brain's CLI turn this call belongs to: only calls of Rimling's own CLI session (AgentToken) are
@@ -155,12 +186,14 @@ namespace Rimling.Mcp
                 if (def.Mutates && def.Name != BatchTool && turn.OutOfActions) return turn.LimitReached();
             }
 
-            // Approval follows the turn's caller (Autopilot turns act without cards; the player opted in to that).
-            // Turns that may not change anything need no card either: forbidden changes are refused, offer_pact
-            // shows its own card (as in the in-process loop).
+            // Approval (PlanBroker.NeedsApproval, settings.approvalMode) follows the turn's caller: Rimling's own brain
+            // (Brain/Autopilot, bound turns only) may have time trust; autopilot turns only ask when the model set
+            // "confirm"; in mode Auto every caller only asks when the model set "confirm". Turns that may not change
+            // anything need no card: forbidden changes are refused, offer_pact shows its own card, secret_prank is exempt.
             var approvalCaller = turn != null ? turn.Caller : caller;
-            bool needsApproval = (turn == null || turn.Policy == AgentTurnPolicy.Full) && PlanBroker.NeedsApproval(def, approvalCaller);
-            if (needsApproval && def.Name == BatchTool) needsApproval = BatchNeedsApproval(args, approvalCaller);
+            bool policyMayAct = turn == null || turn.Policy == AgentTurnPolicy.Full || turn.Policy == AgentTurnPolicy.ReadsPlusListed;
+            bool needsApproval = policyMayAct && !ApprovalExempt(def.Name) && PlanBroker.NeedsApproval(def, approvalCaller, confirmRequested);
+            if (needsApproval && def.Name == BatchTool) needsApproval = BatchNeedsApproval(args, approvalCaller, confirmRequested);
             if (needsApproval)
             {
                 // Preview first (also enforces tier + scope, so a forbidden call never bothers the player).
@@ -186,14 +219,14 @@ namespace Rimling.Mcp
             }
 
             // ToolRegistry re-checks turn, cancellation and game on the main thread right before anything changes.
-            var result = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { Caller = caller, BatchId = batchId, Turn = turn, GameGeneration = gameGen }, CallTimeoutMs);
+            var result = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { Caller = caller, BatchId = batchId, Turn = turn, GameGeneration = gameGen, Confirmed = held != null }, CallTimeoutMs);
             if (held != null) held.Result = result;
             return result;
         }
 
         // A batch only needs the player's OK when it really changes something: not for dry_run previews and
         // not when every inner action is a read.
-        static bool BatchNeedsApproval(JsonValue args, ToolCaller caller)
+        static bool BatchNeedsApproval(JsonValue args, ToolCaller caller, bool confirmRequested)
         {
             if (args.GetBool("dry_run")) return false;
             var list = args["actions"];
@@ -202,7 +235,7 @@ namespace Rimling.Mcp
             {
                 if (item == null || !item.IsObject) continue;
                 var inner = ToolRegistry.Get(item.GetString("tool"));
-                if (inner != null && inner.Name != BatchTool && PlanBroker.NeedsApproval(inner, caller)) return true;
+                if (inner != null && inner.Name != BatchTool && !ApprovalExempt(inner.Name) && PlanBroker.NeedsApproval(inner, caller, confirmRequested)) return true;
             }
             return false;
         }

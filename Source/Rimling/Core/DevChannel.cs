@@ -59,6 +59,7 @@ namespace Rimling.Core
                         if (line == "/plan yes") { PlanBroker.Resolve(true); Out("[dev] plan accepted"); continue; }
                         if (line == "/plan all") { PlanBroker.Resolve(true, true); Out("[dev] plan accepted (all)"); continue; }
                         if (line == "/plan no") { PlanBroker.Resolve(false); Out("[dev] plan declined"); continue; }
+                        if (line.StartsWith("/plan trust")) { int m = 5; int.TryParse(line.Substring(11).Trim(), out m); PlanBroker.Resolve(true, m > 0 ? m : 5); Out("[dev] plan accepted, trust " + PlanBroker.TrustSecondsLeft.ToString("0") + " s"); continue; }
                         if (line.StartsWith("/")) { DevCommand(line); continue; }
                         if (RimlingServices.Brain == null) { Out("[dev] no brain service"); continue; }
                         Out("[dev>] " + line);
@@ -92,7 +93,9 @@ namespace Rimling.Core
         static string lastPlanId;
 
         // Test-only commands: /speak <text>, /voice off|babble|speech, /mode ondemand|curious|random|autopilot,
-        // /tier observe|help|cheat|destructive, /undo last, /signal <kind> <severity> <text>, /confirm ask|do
+        // /tier observe|help|cheat|destructive, /undo last, /signal <kind> <severity> <text>, /confirm ask|do,
+        // /approval ask|auto|allow, /trust <minutes>|off, /tempauto <minutes> [goal] | off, /personality <id>,
+        // /billing cli claude|codex|agy|qwen|compat, /shot <name> [hide], /offer <text>
         static void DevCommand(string line)
         {
             var s = RimlingMod.Settings;
@@ -113,7 +116,12 @@ namespace Rimling.Core
                         {
                             var p2 = arg.Split(' ');
                             s.billingPath = (BillingPath)Enum.Parse(typeof(BillingPath), p2[0], true);
-                            if (p2.Length > 1) s.cliKind = p2[1].StartsWith("claude") ? CliKind.ClaudeCode : p2[1].StartsWith("codex") ? CliKind.Codex : CliKind.Antigravity;
+                            if (p2.Length > 1)
+                            {
+                                string k = p2[1].ToLowerInvariant();
+                                s.cliKind = k.StartsWith("compat") ? CliKind.ClaudeCompatible : k.StartsWith("claude") ? CliKind.ClaudeCode
+                                          : k.StartsWith("codex") ? CliKind.Codex : k.StartsWith("qwen") ? CliKind.QwenCode : CliKind.Antigravity;
+                            }
                             RimlingServices.Llm?.ResetSessions();
                             Out("[dev] billing=" + s.billingPath + " cli=" + s.cliKind); break;
                         }
@@ -131,13 +139,64 @@ namespace Rimling.Core
                         foreach (var w in new System.Collections.Generic.List<Window>(Find.WindowStack.Windows))
                             if (!(w.GetType().Name.StartsWith("Window_Rimling")) && w.GetType().Name != "EditWindow_Log") w.Close(false);
                         Out("[dev] closed windows"); break;
-                    case "/confirm": s.confirmMode = arg.StartsWith("do") ? ConfirmMode.JustDoIt : ConfirmMode.AskFirst; Out("[dev] confirm=" + s.confirmMode); break;
+                    case "/confirm":
+                        s.confirmMode = arg.StartsWith("do") ? ConfirmMode.JustDoIt : ConfirmMode.AskFirst;
+                        s.approvalMode = arg.StartsWith("do") ? ApprovalMode.AlwaysAllow : ApprovalMode.AlwaysAsk;
+                        Out("[dev] approval=" + s.approvalMode); break;
+                    case "/approval":
+                        s.approvalMode = arg.StartsWith("ask") ? ApprovalMode.AlwaysAsk : arg.StartsWith("allow") ? ApprovalMode.AlwaysAllow : ApprovalMode.Auto;
+                        Out("[dev] approval=" + s.approvalMode); break;
+                    case "/trust":
+                        {
+                            if (arg.StartsWith("off")) PlanBroker.RevokeTrust();
+                            else { double.TryParse(arg, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var m); PlanBroker.GrantTrust(m > 0 ? m : s.TrustMinutesClamped); }
+                            Out("[dev] trust " + PlanBroker.TrustSecondsLeft.ToString("0") + " s"); break;
+                        }
+                    case "/tempauto":
+                        {
+                            var br = RimlingServices.Brain;
+                            if (br == null) { Out("[dev] no brain service"); break; }
+                            if (arg.StartsWith("off")) { br.StopTemporaryAutopilot(); Out("[dev] temporary autopilot stopped"); break; }
+                            var p3 = arg.Split(new[] { ' ' }, 2);
+                            float.TryParse(p3.Length > 0 ? p3[0] : "", System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var mins);
+                            br.StartTemporaryAutopilot(mins > 0 ? mins : s.TempAutopilotMinutesClamped, p3.Length > 1 ? p3[1] : null);
+                            Out("[dev] temporary autopilot " + (br.TemporaryAutopilotActive ? br.TemporaryAutopilotSecondsLeft.ToString("0") + " s" : "requested")); break;
+                        }
+                    case "/personality": s.personality = arg; s.personality = s.EffectivePersonality(); Out("[dev] personality=" + s.personality); break;
                     case "/undo":
                         {
                             ActionEntry last = null;
                             foreach (var e in ActionLog.Entries) if (e.CanUndo) last = e;
                             if (last == null) { Out("[dev] nothing to undo"); break; }
                             ActionLog.UndoEntry(last.Id, out var msg); Out("[dev] " + msg); break;
+                        }
+                    case "/shot":
+                        {
+                            // /shot <name> [hide]: full-resolution PNG via save_screenshot_file (workshop pictures). The tool
+                            // refuses the main thread, so it runs from a worker; the result goes to the outbox.
+                            var p4 = arg.Split(new[] { ' ' }, 2);
+                            var args = JsonValue.NewObject();
+                            if (p4.Length > 0 && p4[0].Length > 0) args.Set("name", p4[0]);
+                            if (p4.Length > 1 && p4[1].Trim().StartsWith("hide", StringComparison.OrdinalIgnoreCase)) args.Set("hide_rimling", true);
+                            System.Threading.Tasks.Task.Run(() =>
+                            {
+                                try
+                                {
+                                    var r = ToolRegistry.InvokeFromWorker("save_screenshot_file", args, new ToolContext { Caller = ToolCaller.User }, 20000);
+                                    string msg = "[dev] shot: " + (r == null ? "no result" : (r.Ok ? "" : r.Error + ": ") + r.Text);
+                                    RimlingMainThread.Enqueue(() => Out(msg));
+                                }
+                                catch (Exception e) { string m2 = "[dev] shot failed: " + e.Message; RimlingMainThread.Enqueue(() => Out(m2)); }
+                            });
+                            Out("[dev] shot requested"); break;
+                        }
+                    case "/offer":
+                        {
+                            // /offer <text>: shows a help offer at the creature (tests ICreatureService.ShowOffer).
+                            var cr = RimlingServices.Creature;
+                            if (cr == null) { Out("[dev] no creature service"); break; }
+                            cr.ShowOffer(arg.Length > 0 ? arg : "Test offer?", "Yes", "No", () => Out("[dev] offer: yes"), () => Out("[dev] offer: no"), 20f);
+                            Out("[dev] offer shown"); break;
                         }
                     case "/signal":
                         {

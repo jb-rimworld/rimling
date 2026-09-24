@@ -6,9 +6,12 @@
   <Rimling.Voice.KeyCategoryDesc>Keys for your little companion Rimling.</Rimling.Voice.KeyCategoryDesc>
   <Rimling.Voice.PushToTalkLabel>talk to Rimling (hold)</Rimling.Voice.PushToTalkLabel>
   <Rimling.Voice.PushToTalkDesc>Hold this key and speak. Let go to send what you said to Rimling.</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>talk to Rimling (hold) – not available on a Mac</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>Voice input doesn't work on a Mac, because macOS doesn't let RimWorld use the microphone. Just type in Rimling's chat instead.</Rimling.Voice.PushToTalkDescMac>
 
   <!-- Why voice input can't be used right now -->
   <Rimling.Voice.Why.InputOff>Voice input is turned off. You can switch it on in the Rimling settings.</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>Talking to me by voice doesn't work on a Mac, because macOS doesn't let RimWorld use the microphone. Just type to me instead!</Rimling.Voice.Why.MacNoMic>
   <Rimling.Voice.Why.MacMic>macOS doesn't give RimWorld microphone access – please type instead.</Rimling.Voice.Why.MacMic>
   <Rimling.Voice.Why.MicBroken>Your microphone only sent silence last time. Check that it isn't muted and test it again in the Rimling settings – or just type.</Rimling.Voice.Why.MicBroken>
   <Rimling.Voice.Why.NoConsent>Please allow microphone use in the Rimling settings first.</Rimling.Voice.Why.NoConsent>
@@ -52,6 +55,25 @@
   <Rimling.Voice.Tts.NoCustom>Your own voice service has no address yet.</Rimling.Voice.Tts.NoCustom>
   <Rimling.Voice.Tts.NoSystemVoice>Your computer has no built-in voice I can use.</Rimling.Voice.Tts.NoSystemVoice>
   <Rimling.Voice.Tts.NoSystemVoiceLinux>Your computer has no built-in voice I can use. Installing the free program "espeak-ng" gives me one.</Rimling.Voice.Tts.NoSystemVoiceLinux>
+
+  <!-- Short labels: what Rimling speaks / listens with right now (settings summary) -->
+  <Rimling.Voice.Label.Off>Off</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>Babble sounds (free)</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>Your own voice service</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>Computer voice (free)</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>No voice set up – babbling instead</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} – spending limit reached, babbling for now</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Not available on a Mac – you type</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>Off – you type</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>Your own speech recognition</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>Not set up – needs an OpenRouter key</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>Microphone sends only silence</Rimling.Voice.Label.HearMicSilent>
+
+  <!-- When the real voice can't be used and Rimling babbles instead (shown at most every 10 minutes) -->
+  <Rimling.Voice.SpeechFailedBabble>My AI voice didn't work – {0}. I'll babble for now.</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>No voice is available: {0} I'll babble instead.</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>Your spending limit for this hour or day is reached, so I babble instead of using my AI voice.</Rimling.Voice.CapBabble>
 
   <!-- Error reasons (used inside the sentences above) -->
   <Rimling.Voice.Err.NotConfigured>it isn't set up yet</Rimling.Voice.Err.NotConfigured>

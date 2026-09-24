@@ -176,12 +176,12 @@ namespace Rimling.Cli
             yield return Path.Combine(home, ".npm-global/bin", bin);
             yield return Path.Combine(home, ".bun/bin", bin);
             yield return Path.Combine(home, ".volta/bin", bin);
-            if (k == CliKind.ClaudeCode) yield return Path.Combine(home, ".claude/local", bin);
+            if (CliKinds.UsesClaudeBinary(k)) yield return Path.Combine(home, ".claude/local", bin);
             yield return "/usr/bin/" + bin;
             if (CliPaths.IsLinux) yield return "/snap/bin/" + bin;
             if (CliPaths.IsMac)
             {
-                if (k == CliKind.ClaudeCode)
+                if (CliKinds.UsesClaudeBinary(k))
                 {
                     // Claude Desktop bundles its own Claude Code (research §D), newest version first.
                     string d = Path.Combine(home, "Library/Application Support/Claude/claude-code");

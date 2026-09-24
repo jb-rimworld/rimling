@@ -27,22 +27,32 @@ namespace Rimling.Voice
             this.key = key; this.zdr = zdr; this.model = model; this.fallbackModel = fallback; infoMain = im; infoFallback = ifb;
         }
 
+        // Model choice from the settings (any thread), same rules as OpenRouterTts.EffectiveModel.
+        public static string EffectiveModel(RimlingSettings s, out string fallback)
+        {
+            string main = !string.IsNullOrWhiteSpace(s?.orSttModel) ? s.orSttModel.Trim()
+                : !string.IsNullOrWhiteSpace(s?.orSttFallback) ? s.orSttFallback.Trim() : DefaultModel;
+            fallback = null;
+            if (!string.IsNullOrWhiteSpace(s?.orSttModel) && !string.IsNullOrWhiteSpace(s.orSttFallback) && s.orSttFallback.Trim() != main)
+                fallback = s.orSttFallback.Trim();
+            else if (main != DefaultModel)
+                fallback = DefaultModel;
+            return main;
+        }
+
         // MAIN THREAD
         public static OpenRouterStt FromSettings(RimlingSettings s)
         {
-            string main = !string.IsNullOrWhiteSpace(s.orSttModel) ? s.orSttModel.Trim()
-                : !string.IsNullOrWhiteSpace(s.orSttFallback) ? s.orSttFallback.Trim() : DefaultModel;
-            string fb = null;
-            if (!string.IsNullOrWhiteSpace(s.orSttModel) && !string.IsNullOrWhiteSpace(s.orSttFallback) && s.orSttFallback.Trim() != main)
-                fb = s.orSttFallback.Trim();
-            else if (main != DefaultModel)
-                fb = DefaultModel;
+            string main = EffectiveModel(s, out var fb);
             ModelInfo im = null, ifb = null;
             try { im = RimlingServices.Catalog?.Find(main); if (fb != null) ifb = RimlingServices.Catalog?.Find(fb); } catch { }
             var e = new OpenRouterStt(s.openRouterKey, s.privacyZdr, main, fb, im, ifb);
-            e.DisplayName = "Rimling.Voice.Engine.OpenRouterStt".Translate().Formatted(main);
+            e.DisplayName = "Rimling.Voice.Engine.OpenRouterStt".Translate().Formatted(OpenRouterAudio.ModelLabel(main, im));
             return e;
         }
+
+        public override string LogName =>
+            "OpenRouter speech recognition " + model + (fallbackModel != null ? " (fallback " + fallbackModel + ")" : "") + (zdr ? " [privacy mode]" : "");
 
         public override bool IsReady(out string whyNot)
         {

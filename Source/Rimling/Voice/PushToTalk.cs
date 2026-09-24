@@ -8,7 +8,7 @@ namespace Rimling.Voice
 {
     // Hold-to-talk hotkey (KeyBindingDef "Rimling_PushToTalk", default key 0, remappable in RimWorld's
     // keyboard settings under "Rimling"). Polled from RimlingRuntime.OnUpdate via Input.GetKey, so it works in
-    // the main menu and in-game, also while paused. MAIN THREAD.
+    // the main menu and in-game, also while paused. MAIN THREAD. Switched off completely on macOS (no microphone).
     //
     // Typing never starts a recording. A raw "GUIUtility.keyboardControl != 0" check is NOT used: RimWorld
     // never clears it when a window with a text field closes (e.g. after renaming a pawn), which would switch
@@ -60,6 +60,8 @@ namespace Rimling.Voice
 
         public void Tick(VoiceService voice)
         {
+            // No microphone on macOS (round 2): the key does nothing there, not even a hint.
+            if (!VoiceService.MicSupported) { held = false; pending = false; active = false; return; }
             var d = Def;
             if (d == null || voice == null) { held = false; pending = false; return; }
             bool down = IsHeld(d);

@@ -18,6 +18,7 @@ namespace Rimling.Voice
             SystemTts.DetectPlatform();
             Service = new VoiceService();
             RimlingServices.Voice = Service;
+            DisableMicOnMac();
             RimlingRuntime.OnUpdate += OnUpdate;
             RimlingRuntime.OnSlowUpdate += OnSlowUpdate;
             try { keysAppliedFor = LanguageDatabase.activeLanguage; SetupKeyBindings(); }
@@ -27,11 +28,27 @@ namespace Rimling.Voice
                 // Warm the macOS voice list in the background when the free system voice may be used.
                 var s = RimlingMod.Settings;
                 if (s != null && s.voiceOutput == VoiceOutput.Speech && SystemTts.Os == SystemTts.HostOs.Mac
-                    && (s.speechProvider == SpeechProvider.System || s.speechProvider == SpeechProvider.Auto))
+                    && VoiceEngines.SpeechRoute(s, out _) == VoiceRoute.System)
                     Task.Run(() => SystemTts.Prefetch());
             }
             catch { }
+            VoiceStatus.LogStartup(RimlingMod.Settings);
             VoiceLog.Debug("voice module ready (" + SystemTts.Os + ")");
+        }
+
+        // Round 2: no microphone on macOS. A voice-input switch saved in an earlier version is turned off, so
+        // every "is voice input on?" check agrees with the platform (the consent stays, it does no harm).
+        static void DisableMicOnMac()
+        {
+            try
+            {
+                var s = RimlingMod.Settings;
+                if (VoiceService.MicSupported || s == null || !s.voiceInputEnabled) return;
+                s.voiceInputEnabled = false;
+                RimlingMod.SaveSettings();
+                RLog.Msg("[Voice] voice input switched off: there is no microphone support on macOS");
+            }
+            catch (Exception e) { VoiceLog.Exception("mac-mic", "switching voice input off on macOS", e); }
         }
 
         public static void Shutdown()
@@ -83,8 +100,13 @@ namespace Rimling.Voice
             var key = DefDatabase<KeyBindingDef>.GetNamedSilentFail(PushToTalk.DefName);
             if (key != null)
             {
-                if ("Rimling.Voice.PushToTalkLabel".CanTranslate()) key.label = "Rimling.Voice.PushToTalkLabel".Translate();
-                if ("Rimling.Voice.PushToTalkDesc".CanTranslate()) key.description = "Rimling.Voice.PushToTalkDesc".Translate();
+                // RimWorld's keyboard menu lists every binding (devModeOnly is not filtered there), so on macOS the
+                // label says that the key does nothing on this platform.
+                bool mac = !VoiceService.MicSupported;
+                string labelKey = mac ? "Rimling.Voice.PushToTalkLabelMac" : "Rimling.Voice.PushToTalkLabel";
+                string descKey = mac ? "Rimling.Voice.PushToTalkDescMac" : "Rimling.Voice.PushToTalkDesc";
+                if (labelKey.CanTranslate()) key.label = labelKey.Translate();
+                if (descKey.CanTranslate()) key.description = descKey.Translate();
                 key.ClearCachedData();
             }
             else VoiceLog.Warn("keys-missing", "KeyBindingDef " + PushToTalk.DefName + " not found – push-to-talk disabled");

@@ -59,7 +59,7 @@ namespace Rimling.Tools.Cheats
                         new PlannedCall { Tool = offer.BoonTool, Args = offer.BoonArgs, Preview = offer.BoonLine, Tier = offer.BoonTier },
                         new PlannedCall { Tool = offer.PriceTool, Args = offer.PriceArgs, Preview = offer.PriceLine, Tier = offer.PriceTier }
                     };
-                    PlanBroker.Propose(calls, caller, offer.Pitch, plan => Accept(plan, offer, mapId, caller));
+                    PlanBroker.Propose(calls, caller, offer.Pitch, plan => Accept(plan, offer, mapId, caller), isOffer: true);
 
                     return ToolResult.Success("Pact offered (\"" + CheatCommon.Trunc(offer.Pitch, 80) + "\"): boon " + offer.BoonTool + " now, price " + offer.PriceTool +
                                               " in " + offer.DelayDays.ToString("0.##") + " days — waiting for the player's answer.");

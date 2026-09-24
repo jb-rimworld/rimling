@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- The three built-in companion bodies. Other mods can add more CompanionSkinDefs
-       (textures: <texPath>/front, front_glow, front_blink, front_talk, side, side_glow, side_blink; 256x256, same canvas). -->
+  <!-- The built-in companion bodies. Any number of CompanionSkinDefs works; other mods can add more.
+       Textures under <texPath>/ (256x256, same canvas): front, front_glow, front_blink, front_talk, side, side_glow, side_blink.
+       Optional walk cycle: side_walk_0 .. side_walk_N (2 to 8 frames, + side_walk_N_glow); used while walking,
+       otherwise the single side picture bobs. -->
 
   <Rimling.Core.CompanionSkinDef>
     <defName>Rimling_Pip</defName>

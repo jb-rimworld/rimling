@@ -16,7 +16,11 @@ namespace Rimling.Brain
         public readonly BrainPresenter Presenter;
         public readonly BrainModes Modes;
         public readonly ExternalActivity External;
+        public readonly HelpOffers Offers;
+        public readonly SecretReveals Secrets;
         readonly AgentLoop loop;
+        bool trustWasActive;
+        int slowTicks;
 
         TurnJob active;          // running on a worker (Busy)
         TurnJob planJob;         // waiting for the player's decision on its plan
@@ -34,6 +38,8 @@ namespace Rimling.Brain
             Modes = new BrainModes(this);
             loop = new AgentLoop(this);
             External = new ExternalActivity(this);
+            Offers = new HelpOffers(this);
+            Secrets = new SecretReveals(this);
         }
 
         // ---------- IBrainService ----------
@@ -43,6 +49,7 @@ namespace Rimling.Brain
         public IReadOnlyList<ChatEntry> Entries => Store.Entries;
         public double SessionCostUsd => sessionCost;
         public bool HasOwnPlanPending => planJob != null;
+        internal bool ActiveIsChat => active != null && active.Kind == TurnKind.Chat;
 
         public PendingPlan CurrentPlan
         {
@@ -117,6 +124,12 @@ namespace Rimling.Brain
             catch (Exception e) { BrainLog.Exception("cancel", e); }
         }
 
+        // Silently stops a running autopilot cycle (the temporary autopilot was stopped by the player or the game changed).
+        internal void AbortActiveAutopilot()
+        {
+            if (active != null && active.Kind == TurnKind.Autopilot) AbortActiveWake();
+        }
+
         // Silently stops a running observation/random/autopilot turn (no chat entry).
         internal void AbortActiveWake()
         {
@@ -136,6 +149,69 @@ namespace Rimling.Brain
             if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(() => ResolvePlan(accept)); return; }
             try { PlanBroker.Resolve(accept); }
             catch (Exception e) { BrainLog.Exception("resolve plan", e); }
+        }
+
+        // ---------- round 2: temporary autopilot + help offers ----------
+
+        public void StartTemporaryAutopilot(float minutes, string goal) => StartTemporaryAutopilot(minutes, goal, null);
+
+        // displayGoal: the goal as the chat shows it (player's language); null = goal.
+        internal void StartTemporaryAutopilot(float minutes, string goal, string displayGoal)
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(() => StartTemporaryAutopilot(minutes, goal, displayGoal)); return; }
+            try
+            {
+                if (minutes <= 0f || float.IsNaN(minutes)) { StopTemporaryAutopilot(); return; }
+                SyncContext();
+                if (!Store.InGame) return;   // only inside a colony
+                Modes.StartTemporary(minutes, goal, displayGoal);
+                RaiseChanged();
+            }
+            catch (Exception e) { BrainLog.Exception("temp autopilot", e); }
+        }
+
+        public void StopTemporaryAutopilot()
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(StopTemporaryAutopilot); return; }
+            try { Modes.StopTemporary(TempStop.Player, null); RaiseChanged(); }
+            catch (Exception e) { BrainLog.Exception("temp autopilot stop", e); }
+        }
+
+        public bool TemporaryAutopilotActive => Modes.TempActive;
+        public float TemporaryAutopilotSecondsLeft => Modes.TempSecondsLeft;
+
+        public void OfferHelp(string situationId, string prompt)
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(() => OfferHelp(situationId, prompt)); return; }
+            try { SyncContext(); Offers.Offer(situationId, prompt); }
+            catch (Exception e) { BrainLog.Exception("offer help", e); }
+        }
+
+        // MAIN THREAD. Is a chat backend available at all (quietly, no chat entry)?
+        internal bool HasBackend()
+        {
+            try { return ResolveBackend(out _, out _) != null; } catch { return false; }
+        }
+
+        // MAIN THREAD. The player said yes to a help offer: a focused turn with the offer's prompt (English).
+        internal void StartOfferTurn(string prompt, string question)
+        {
+            SyncContext();
+            if (Busy && active.Kind != TurnKind.Chat) AbortActiveWake();   // the player's choice goes first
+            if (Busy) { Presenter.SystemEntry("Rimling.Brain.StillBusy"); return; }
+            var backend = ResolveBackend(out var fallback, out var whyNot);
+            if (backend == null) { Presenter.NoBackend(whyNot); return; }
+            Presenter.Entry("user", "Rimling.Brain.Offer.Accepted".Translate(question ?? "").Resolve());
+            var s = RimlingMod.Settings;
+            var job = NewJob(TurnKind.Chat, backend, fallback);
+            job.Source = InputSource.System;
+            job.IsOffer = true;
+            string shortText = BrainText.OneLine(prompt, 160);
+            job.HistoryUserText = shortText;
+            int turns = s != null ? Math.Max(0, s.historyTurns) : 16;
+            BuildMessages(job, prompt, backend.DrivesToolsItself ? Math.Min(turns, 8) : turns);
+            Store.AddTurn("event", shortText);
+            Launch(job);
         }
 
         public void ClearConversation()
@@ -174,7 +250,14 @@ namespace Rimling.Brain
             Launch(job);
         }
 
-        void StartWake(WakeReason reason, string detail)
+        // MAIN THREAD. A random-mode moment with a personality flavor (BrainModes).
+        internal void WakeRandom(WakeFlavor flavor)
+        {
+            try { StartWake(WakeReason.Random, flavor?.Text, flavor); }
+            catch (Exception e) { BrainLog.Exception("wake", e); }
+        }
+
+        void StartWake(WakeReason reason, string detail, WakeFlavor flavor = null)
         {
             SyncContext();
             if (Busy || planJob != null || CurrentPlan != null) return;
@@ -198,24 +281,40 @@ namespace Rimling.Brain
                     job.MaxActions = 8;
                     job.Temperature = 0.4f;
                     job.Purpose = "autopilot";
-                    prompt = PromptBuilder.AutopilotPrompt(detail);
+                    prompt = Modes.TempActive
+                        ? PromptBuilder.AutopilotPrompt(detail, Modes.TempGoal, Modes.TempSecondsLeft)
+                        : PromptBuilder.AutopilotPrompt(detail);
                     turns = Math.Min(turns, 6);
                     break;
                 case WakeReason.Random:
+                {
+                    var f = flavor ?? Personality.FromText(detail);
                     job = NewJob(TurnKind.Random, backend, fallback);
-                    job.Policy = detail == BrainModes.PactFlavor ? ToolPolicy.ReadsPlusPact : ToolPolicy.ReadsOnly;
+                    job.FlavorId = f.Id;
+                    job.Policy = f.Policy;
                     job.Purpose = "wake";
                     job.MaxRounds = Math.Min(job.MaxRounds, 4);
                     job.Temperature = 0.9f;
-                    prompt = PromptBuilder.RandomPrompt(string.IsNullOrEmpty(detail) ? BrainModes.DefaultRandomFlavor : detail);
+                    // Unrequested moments: never above Cheat, and at most one change.
+                    job.TierCap = ToolTier.Cheat;
+                    if (f.Policy == ToolPolicy.ReadsPlusListed)
+                    {
+                        job.AllowedMutations = Personality.UsableTools(f, s);
+                        job.MaxActions = 1;
+                        job.MaxRounds = 5;   // look (a def name, the colony), act once, reply
+                    }
+                    else if (f.Policy == ToolPolicy.ReadsPlusPact) job.MaxActions = 1;
+                    prompt = PromptBuilder.RandomPrompt(f, job.AllowedMutations);
                     turns = Math.Min(turns, 8);
                     break;
+                }
                 default:
                     job = NewJob(TurnKind.Observe, backend, fallback);
                     job.Policy = ToolPolicy.ReadsOnly;
                     job.Purpose = "wake";
                     job.MaxRounds = Math.Min(job.MaxRounds, 3);
-                    prompt = PromptBuilder.ObservationPrompt(detail ?? "something happened");
+                    job.TierCap = ToolTier.Cheat;
+                    prompt = PromptBuilder.ObservationPrompt(detail ?? "something happened") + Personality.ObservationTone(Personality.Current());
                     turns = Math.Min(turns, 8);
                     break;
             }
@@ -280,6 +379,10 @@ namespace Rimling.Brain
         void Launch(TurnJob job)
         {
             active = job;
+            // In-process tool calls carry the job's rules to ToolRegistry (policy, action budget, tier cap) and tell
+            // Brain tools that Rimling's own brain is calling (start_temporary_autopilot, secret_prank).
+            if (job.LocalTurn == null)
+                job.LocalTurn = new AgentTurn(job.Caller, ToAgentPolicy(job.Policy), job.MaxActions, job.AllowedMutations, job.TierCap);
             job.Cts = new CancellationTokenSource();
             busyLabel = BusyText("Rimling.Brain.Busy.Thinking", 0);
             Presenter.OnTurnStart(job);
@@ -318,7 +421,7 @@ namespace Rimling.Brain
                     return info;
                 }
             }
-            info.Tools = ToolsFor(job.Policy);
+            info.Tools = ToolsFor(job);
             if (job.IsCli) BindAgentTurn(job);
             return info;
         }
@@ -328,7 +431,7 @@ namespace Rimling.Brain
         static void BindAgentTurn(TurnJob job)
         {
             if (job.AgentTurn != null && !job.AgentTurn.Ended && ReferenceEquals(AgentTurnContext.Current, job.AgentTurn)) return;
-            job.AgentTurn = AgentTurnContext.Begin(job.Caller, ToAgentPolicy(job.Policy), job.MaxActions);
+            job.AgentTurn = AgentTurnContext.Begin(job.Caller, ToAgentPolicy(job.Policy), job.MaxActions, job.AllowedMutations, job.TierCap);
         }
 
         static AgentTurnPolicy ToAgentPolicy(ToolPolicy p)
@@ -337,6 +440,7 @@ namespace Rimling.Brain
             {
                 case ToolPolicy.Full: return AgentTurnPolicy.Full;
                 case ToolPolicy.ReadsPlusPact: return AgentTurnPolicy.ReadsPlusPact;
+                case ToolPolicy.ReadsPlusListed: return AgentTurnPolicy.ReadsPlusListed;
                 default: return AgentTurnPolicy.ReadsOnly;   // ReadsOnly, Closing
             }
         }
@@ -348,19 +452,51 @@ namespace Rimling.Brain
             if (t != null) AgentTurnContext.End(t);
         }
 
-        static List<ToolDef> ToolsFor(ToolPolicy policy)
+        // The tools the model sees in this round, with the reserved "confirm" argument in every changing tool's schema
+        // (ToolRegistry.SchemaWithReserved). Tools with a cap above the turn's TierCap are left out.
+        static List<ToolDef> ToolsFor(TurnJob job)
         {
             List<ToolDef> all;
             try { all = ToolRegistry.Available(); } catch (Exception e) { BrainLog.Exception("tool list", e); return new List<ToolDef>(); }
-            if (policy == ToolPolicy.Full || policy == ToolPolicy.Closing) return all;
+            var policy = job.Policy;
             var res = new List<ToolDef>();
             foreach (var d in all)
             {
+                if (job.TierCap.HasValue && (int)d.Tier > (int)job.TierCap.Value) continue;
+                if (d.Name == AgentTurn.PrankTool && !job.IsPrank) continue;   // only in sneaky moments
+                if (d.Name == BrainActionTools.StartTempTool && job.Kind != TurnKind.Chat) continue;   // only the player can ask for it
+                if (policy == ToolPolicy.Full || policy == ToolPolicy.Closing) { res.Add(WithReservedSchema(d)); continue; }
                 if (d.Name == ToolRunner.BatchTool) continue;
                 if (d.Name == ToolRunner.RememberTool) continue;   // lasting notes only in conversations with the player
-                if (!d.Mutates || (policy == ToolPolicy.ReadsPlusPact && d.Name == ToolRunner.PactTool)) res.Add(d);
+                if (d.Name == BrainActionTools.StartTempTool || d.Name == BrainActionTools.StopTempTool) continue;
+                if (!d.Mutates
+                    || (policy == ToolPolicy.ReadsPlusPact && d.Name == ToolRunner.PactTool)
+                    || (policy == ToolPolicy.ReadsPlusListed && job.AllowedMutations != null && job.AllowedMutations.Contains(d.Name)))
+                    res.Add(WithReservedSchema(d));
             }
             return res;
+        }
+
+        // Copies of the registered tools whose schema carries the reserved arguments (cached per tool and schema).
+        static readonly Dictionary<ToolDef, KeyValuePair<string, ToolDef>> reservedCache = new Dictionary<ToolDef, KeyValuePair<string, ToolDef>>();
+
+        static ToolDef WithReservedSchema(ToolDef d)
+        {
+            if (d == null || !d.Mutates) return d;
+            if (reservedCache.TryGetValue(d, out var kv) && ReferenceEquals(kv.Key, d.ParametersSchema) && kv.Value.Description == d.Description) return kv.Value;
+            ToolDef copy;
+            try
+            {
+                copy = new ToolDef
+                {
+                    Name = d.Name, Description = d.Description, ParametersSchema = ToolRegistry.SchemaWithReserved(d), Tier = d.Tier, Scope = d.Scope,
+                    Mutates = d.Mutates, Category = d.Category, Execute = d.Execute, ExecuteWorker = d.ExecuteWorker, Preview = d.Preview
+                };
+            }
+            catch (Exception e) { BrainLog.Exception("reserved schema", e); return d; }
+            if (reservedCache.Count > 400) reservedCache.Clear();
+            reservedCache[d] = new KeyValuePair<string, ToolDef>(d.ParametersSchema, copy);
+            return copy;
         }
 
         internal void PostStatus(TurnJob job, string key, int n)
@@ -472,7 +608,9 @@ namespace Rimling.Brain
             job.PlanResolvedByCallback = true;
             bool accepted = plan != null && plan.Decision == true;
             if (accepted && plan.AcceptAll) job.AutoApprove = true;
-            Presenter.SystemEntry(accepted ? "Rimling.Brain.PlanAccepted" : "Rimling.Brain.PlanDeclined");
+            if (accepted && plan.TrustMinutesGranted > 0)
+                Presenter.Entry("system", "Rimling.Brain.PlanAcceptedTrust".Translate(plan.TrustMinutesGranted).Resolve());
+            else Presenter.SystemEntry(accepted ? "Rimling.Brain.PlanAccepted" : "Rimling.Brain.PlanDeclined");
             if (accepted) Presenter.React(CreatureMood.Happy, 2f);
             bool withModel = active == null && ReferenceEquals(job.ContextKey, Store.ContextKey);
             job.Cts = new CancellationTokenSource();
@@ -550,7 +688,9 @@ namespace Rimling.Brain
             }
             queuedText = null;
             External.Reset();
+            Offers.Reset();
             try { RimlingServices.Llm?.ResetSessions(); } catch (Exception e) { BrainLog.Exception("reset sessions", e); }
+            Modes.StopTemporary(TempStop.GameChanged, null);
             Modes.Reset();
             Presenter.Rest();
             RaiseChanged();
@@ -562,6 +702,22 @@ namespace Rimling.Brain
             try { SyncContext(); } catch (Exception e) { BrainLog.Exception("sync", e); }
             try { Presenter.Update(); } catch (Exception e) { BrainLog.Exception("presenter", e); }
             try { Modes.SlowUpdate(); } catch (Exception e) { BrainLog.Exception("modes", e); }
+            if (++slowTicks % 4 != 0) return;   // the rest every ~2 s
+            try { CombatWatcher.Poll(); } catch (Exception e) { BrainLog.Exception("combat watch", e); }
+            try { Secrets.Poll(); } catch (Exception e) { BrainLog.Exception("secrets", e); }
+            try { CheckTrustEnded(); } catch (Exception e) { BrainLog.Exception("trust", e); }
+        }
+
+        // "Approve everything for X minutes" ran out (or the player ended it): say so once, when it mattered.
+        void CheckTrustEnded()
+        {
+            bool now = PlanBroker.TrustActive;
+            if (trustWasActive && !now)
+            {
+                var s = RimlingMod.Settings;
+                if (s != null && s.approvalMode != ApprovalMode.AlwaysAllow) Presenter.SystemEntry("Rimling.Brain.TrustEnded");
+            }
+            trustWasActive = now;
         }
 
         internal void OnSignal(GameSignal s)
@@ -571,6 +727,7 @@ namespace Rimling.Brain
                 if (s == null) return;
                 if (s.Kind == SignalKind.GameLoaded || s.Kind == SignalKind.NewGameStarted) SyncContext();
                 Modes.OnSignal(s);
+                Offers.OnSignal(s);
             }
             catch (Exception e) { BrainLog.Exception("signal", e); }
         }

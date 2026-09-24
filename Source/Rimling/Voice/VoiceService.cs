@@ -76,7 +76,7 @@ namespace Rimling.Voice
             {
                 player.ApplyVolumes();
                 var s = S;
-                if (micMode == MicMode.Listening && (s == null || !s.voiceInputEnabled || !s.micConsentGiven)) CancelListening();
+                if (micMode == MicMode.Listening && (!MicSupported || s == null || !s.voiceInputEnabled || !s.micConsentGiven)) CancelListening();
             }
             catch (Exception e) { VoiceLog.Exception("slowtick", "voice slow update", e); }
         }
@@ -102,22 +102,30 @@ namespace Rimling.Voice
                 string clean = SpeechText.Sanitize(text, LinkWord());
                 if (clean.Length == 0) return;
                 float pitch = BabblePitch(s);
-                if (s.voiceOutput == VoiceOutput.Babble) { speech.Enqueue(BabbleUtterance(clean, pitch)); return; }
+                if (s.voiceOutput == VoiceOutput.Babble)
+                {
+                    VoiceStatus.LogSpeech("babble sounds", "voice output is set to babble");
+                    speech.Enqueue(BabbleUtterance(clean, pitch));
+                    return;
+                }
 
                 string locale = LanguageCodes.CurrentLocale();
-                var engine = VoiceEngines.ResolveTts(s, locale, out var why);
+                var engine = VoiceEngines.ResolveTts(s, locale, out var why, out var reason);
                 if (engine == null)
                 {
-                    VoiceLog.Warn("tts-none", "no speech engine available (" + why + ") – using babble");
+                    VoiceStatus.LogSpeech("babble sounds (no voice available)", reason);
+                    VoiceStatus.Notice("tts-none", "Rimling.Voice.NoVoiceBabble".Translate().Formatted(why ?? ""));
                     speech.Enqueue(BabbleUtterance(clean, pitch));
                     return;
                 }
                 if (engine.IsPaid && OverCap(s))
                 {
                     VoiceLog.Warn("tts-cap", "spending cap reached – using babble instead of paid speech");
+                    VoiceStatus.Notice("tts-cap", "Rimling.Voice.CapBabble".Translate());
                     speech.Enqueue(BabbleUtterance(clean, pitch));
                     return;
                 }
+                VoiceStatus.LogSpeech(engine.LogName, reason);
                 speech.Enqueue(new Utterance { Chunks = SpeechText.SplitChunks(clean), Engine = engine, Language = locale, BabblePitch = pitch });
             }
             catch (Exception e) { VoiceLog.Exception("speak", "Speak", e); }
@@ -135,6 +143,18 @@ namespace Rimling.Voice
             if (!OnMain) { RimlingMainThread.Enqueue(() => PlaySfx(id)); return; }
             player.PlaySfx(id);
         }
+
+        // ---- round 2 ----
+        // Short translated labels ("OpenRouter · Gemini 3.8 Flash Lite TTS", "Computer voice (free)", …). MAIN THREAD,
+        // cheap: recomputed at most once per second (see VoiceStatus); other threads get the last value.
+        public string ActiveSpeechEngineLabel => VoiceStatus.SpeechLabel;
+        public string ActiveHearingEngineLabel => VoiceStatus.HearingLabel;
+
+        // Round 2 decision: no microphone on macOS at all (RimWorldMac.app has no microphone permission entry, so
+        // macOS silently delivers zeros); the UI hides voice input there. Windows/Linux keep push-to-talk.
+        // No real-time voice conversation on any platform.
+        public bool MicrophoneSupportedOnThisPlatform => MicSupported;
+        public static bool MicSupported => SystemTts.Os != SystemTts.HostOs.Mac;   // Os is detected in VoiceModule.Init
 
         public void TestSpeech(string text, Action<bool, string> onDone)
         {
@@ -156,8 +176,14 @@ namespace Rimling.Voice
                     return;
                 }
                 string locale = LanguageCodes.CurrentLocale();
-                var engine = VoiceEngines.ResolveTts(s, locale, out var why);
-                if (engine == null) { cb(false, "Rimling.Voice.TestNoEngine".Translate().Formatted(why ?? "")); return; }
+                var engine = VoiceEngines.ResolveTts(s, locale, out var why, out var reason);
+                if (engine == null)
+                {
+                    VoiceStatus.LogSpeech("nothing (voice test)", reason);
+                    cb(false, "Rimling.Voice.TestNoEngine".Translate().Formatted(why ?? ""));
+                    return;
+                }
+                VoiceStatus.LogSpeech(engine.LogName, reason);
                 string name = engine.DisplayName;
                 speech.Enqueue(new Utterance
                 {
@@ -202,6 +228,8 @@ namespace Rimling.Voice
             try { return "Rimling.Voice.LinkWord".Translate(); } catch { return "link"; }
         }
 
+        internal static bool OverCapNow(RimlingSettings s) => OverCap(s);
+
         static bool OverCap(RimlingSettings s)
         {
             var llm = RimlingServices.Llm;
@@ -235,6 +263,7 @@ namespace Rimling.Voice
         public bool CanListen(out string whyNot)
         {
             whyNot = null;
+            if (!MicSupported) { whyNot = "Rimling.Voice.Why.MacNoMic".Translate(); return false; }
             var s = S;
             if (s == null || !s.voiceInputEnabled) { whyNot = "Rimling.Voice.Why.InputOff".Translate(); return false; }
             if (s.micUnavailable) { whyNot = (SystemTts.Os == SystemTts.HostOs.Mac ? "Rimling.Voice.Why.MacMic" : "Rimling.Voice.Why.MicBroken").Translate(); return false; }
@@ -284,7 +313,8 @@ namespace Rimling.Voice
                 player.PlaySfx("pop");
                 if (held < MinPressSeconds) { VoiceFeedback.SetActivity(CreatureActivity.Idle); return; }
 
-                var stt = VoiceEngines.ResolveStt(S, out var why);
+                var stt = VoiceEngines.ResolveStt(S, out var why, out var reason);
+                VoiceStatus.LogHearing(stt != null ? stt.LogName : "nothing", reason);
                 if (stt == null) { VoiceFeedback.Notify(why, "question"); VoiceFeedback.SetActivity(CreatureActivity.Idle); return; }
                 // Paid speech recognition respects the spending caps like chat and paid speech do.
                 if (stt.IsPaid && !WithinBudget(out var budget))
@@ -445,6 +475,7 @@ namespace Rimling.Voice
             try
             {
                 var s = S;
+                if (!MicSupported) { cb(false, "Rimling.Voice.Why.MacNoMic".Translate()); return; }
                 if (micMode != MicMode.None || transcribing) { cb(false, "Rimling.Voice.ProbeBusy".Translate()); return; }
                 if (s == null || !s.micConsentGiven) { cb(false, "Rimling.Voice.Why.NoConsent".Translate()); return; }
                 if (MicRecorder.Devices.Length == 0) { cb(false, "Rimling.Voice.Why.NoDevice".Translate()); return; }

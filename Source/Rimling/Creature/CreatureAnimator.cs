@@ -2,17 +2,23 @@ using UnityEngine;
 
 namespace Rimling.Creature
 {
-    // Procedural animation (no frame sheets). Advanced ONLY on EventType.Repaint with real time, so it
-    // keeps running while the game is paused and never double-counts Layout/input events.
+    // Procedural animation plus an optional side walk cycle (skin frames side_walk_0..N). Advanced ONLY on
+    // EventType.Repaint with real time, so it keeps running while the game is paused and never double-counts
+    // Layout/input events.
     public sealed class CreatureAnimator
     {
         const float TwoPi = Mathf.PI * 2f;
+        const float BaseWalkFps = 8f;          // frames per second at the normal walking speed
+        const float BaseWalkSpeed = 90f;       // UI px/s (CreatureMotion.BaseSpeed)
+        const float MaxWalkFps = 16f;
 
         float lastT = -1f;
         float nextBlink = -1f, blinkUntil;
         float tilt;
         float squash;
         int lastStepIndex = int.MinValue;
+        float walkPhase;                       // position in the walk cycle, in frames
+        float lastWalkDistance = -1f;
         float jumpStart = -99f, jumpDur = 0.45f, jumpHeight;
         bool jumpLanded = true;
         float popStart = -99f;
@@ -20,7 +26,7 @@ namespace Rimling.Creature
         float quirkStart = -99f;
         string quirkKind;
 
-        public CreaturePose Pose = new CreaturePose { ScaleX = 1f, ScaleY = 1f, Alpha = 1f, ShadowScale = 1f };
+        public CreaturePose Pose = new CreaturePose { ScaleX = 1f, ScaleY = 1f, Alpha = 1f, ShadowScale = 1f, WalkFrame = -1 };
         public bool HasPose { get; private set; }
 
         public const float LookAroundDuration = 1.5f;
@@ -42,7 +48,7 @@ namespace Rimling.Creature
             lastT = now;
             float S = Mathf.Max(8f, inp.S);
             float k = S / 110f;
-            var p = new CreaturePose { ScaleX = 1f, ScaleY = 1f, Alpha = Mathf.Clamp01(inp.Alpha), ShadowScale = 1f };
+            var p = new CreaturePose { ScaleX = 1f, ScaleY = 1f, Alpha = Mathf.Clamp01(inp.Alpha), ShadowScale = 1f, WalkFrame = -1 };
             float offX = 0f, lift = 0f;
             float tiltTarget = inp.TiltTarget;
 
@@ -66,8 +72,28 @@ namespace Rimling.Creature
             if (inp.Floats && !inp.Dragged)
                 lift += (inp.Sleeping ? 3f : 6f + 3f * Mathf.Sin(now * TwoPi / 2.4f)) * k;
 
-            // ---- walking: |sin| hops, squash on every landing
-            if (inp.Moving && !inp.Floats)
+            // ---- walking with a frame cycle: ~8 fps scaled by the real speed and a small bob per step: lowest in the
+            //      middle of the even (contact) frames, highest in the odd (passing) ones.
+            //      Without frames: |sin| hops + squash on every landing.
+            bool walkCycle = inp.Moving && inp.WalkFrames >= 2;
+            float moved = lastWalkDistance < 0f ? 0f : Mathf.Max(0f, inp.WalkDistance - lastWalkDistance);
+            lastWalkDistance = inp.WalkDistance;
+            int walkFrame = -1;
+            if (walkCycle)
+            {
+                float speed = dt > 0.0001f ? moved / dt : 0f;
+                float fps = Mathf.Min(MaxWalkFps, BaseWalkFps * Mathf.Max(0.5f, speed / BaseWalkSpeed));
+                if (moved > 0f) walkPhase = Mathf.Repeat(walkPhase + fps * dt, inp.WalkFrames);
+                walkFrame = Mathf.Clamp(Mathf.FloorToInt(walkPhase), 0, inp.WalkFrames - 1);
+                if (!inp.Floats)
+                {
+                    float h = 0.5f - 0.5f * Mathf.Cos((walkPhase - 0.5f) * Mathf.PI);
+                    lift += h * inp.HopHeight * 0.35f * k;
+                }
+                tiltTarget += 1.5f * inp.Facing;
+                lastStepIndex = int.MinValue;
+            }
+            else if (inp.Moving && !inp.Floats)
             {
                 float stepLen = Mathf.Max(10f, 0.24f * S);
                 float phase = inp.WalkDistance / stepLen;
@@ -81,6 +107,7 @@ namespace Rimling.Creature
                 tiltTarget += 2f * inp.Facing;
             }
             else lastStepIndex = int.MinValue;
+            if (!inp.Moving) walkPhase = 0f;                                   // every walk starts on the first frame
             if (inp.Moving && inp.Floats) tiltTarget += 5f * inp.Facing;     // lean into the glide
 
             // ---- jumps (happy, surprised, quirk hops)
@@ -163,6 +190,7 @@ namespace Rimling.Creature
             if (inp.Sleeping || inp.Docked || inp.Dragged) side = false;
             p.Side = side;
             p.Flip = side && flip;
+            p.WalkFrame = side && walkCycle ? walkFrame : -1;
 
             // ---- talk overlay: level-driven when the voice reports one, else ~9 Hz flaps / glow pulse
             if (inp.Talking && !side)

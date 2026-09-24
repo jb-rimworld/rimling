@@ -6,10 +6,16 @@ using Verse;
 
 namespace Rimling.Brain
 {
+    internal enum TempStop { TimeUp, GoalReached, Asked, Player, GameChanged }
+
     // Companion modes scheduler (MAIN THREAD): decides when the model is woken without the player
     // asking. OnDemand never wakes. Curious wakes on notable signals (daily cap + real-time gap).
-    // Random wakes every randomMinutes +-50 % of unpaused play. Autopilot runs a cycle every
-    // autopilotSeconds of unpaused play and on important signals, within its own hourly budget.
+    // Random wakes every randomMinutes +-50 % of unpaused play (what it does depends on the personality preset,
+    // see Personality). Autopilot runs a cycle every autopilotSeconds of unpaused play and on important signals,
+    // within its own hourly budget.
+    // Temporary autopilot ("take over for an hour"): autopilot cycles on top of whatever mode is set, for a number of
+    // minutes of unpaused play (or until the model reports the goal reached), then the normal mode simply continues.
+    // It reacts to threats right away instead of pausing the game.
     internal sealed class BrainModes
     {
         public const string DefaultRandomFlavor = "Share one small, useful tip for this colony right now (check with a read tool first if needed).";
@@ -17,13 +23,6 @@ namespace Rimling.Brain
         const float SignalMaxAgeSeconds = 60f;
         const float RetrySeconds = 30f;
 
-        static readonly string[] Flavors =
-        {
-            DefaultRandomFlavor,
-            "Make one light, friendly joke about the colony or life on the Rim (look at the colony first if you like).",
-            "Share one curious observation about something or someone in the colony (check with a read tool first if needed).",
-            "Say something warm and encouraging about how the colony is doing, based on what you can see."
-        };
         internal const string PactFlavor = "Playfully offer the player a small pact using the offer_pact tool (a boon now for a price later), described in one short sentence.";
 
         readonly BrainService brain;
@@ -40,7 +39,49 @@ namespace Rimling.Brain
         readonly List<KeyValuePair<float, double>> autopilotSpend = new List<KeyValuePair<float, double>>();
         readonly Random rng = new Random();
 
+        // ---------- temporary autopilot ----------
+        bool tempActive;
+        bool tempKick;                   // run the first temporary cycle right away, even while the game is paused
+        float tempSecondsLeft;
+        string tempGoal;
+
+        public bool TempActive => tempActive;
+        public float TempSecondsLeft => tempActive ? Math.Max(0f, tempSecondsLeft) : 0f;
+        public string TempGoal => tempActive ? tempGoal : null;
+        public bool AutopilotRunning => tempActive || (S != null && S.mode == CompanionMode.Autopilot);
+
         public BrainModes(BrainService brain) { this.brain = brain; }
+
+        // MAIN THREAD. Starting again replaces the running one (new time and goal). goal: for the model (any language);
+        // displayGoal: what the chat shows (player's language); null = goal.
+        public void StartTemporary(float minutes, string goal, string displayGoal = null)
+        {
+            minutes = Math.Max(1f, Math.Min(240f, minutes));
+            tempActive = true;
+            tempSecondsLeft = minutes * 60f;
+            tempGoal = string.IsNullOrWhiteSpace(goal) ? null : goal.Trim();
+            threatHold = false;
+            capNotified = false;
+            autopilotAccum = 0f;
+            tempKick = true;                    // first cycle as soon as the brain is free
+            brain.Presenter.TempAutopilotStarted(minutes, string.IsNullOrWhiteSpace(displayGoal) ? tempGoal : displayGoal.Trim());
+        }
+
+        // MAIN THREAD. reason: the model's short reason (goal reached), shown to the player; may be null.
+        public void StopTemporary(TempStop why, string reason)
+        {
+            if (!tempActive) return;
+            tempActive = false;
+            tempKick = false;
+            tempSecondsLeft = 0f;
+            tempGoal = null;
+            autopilotAccum = 0f;
+            if (why != TempStop.GameChanged) brain.Presenter.TempAutopilotEnded(why, reason);
+            if (why == TempStop.Player || why == TempStop.GameChanged) brain.AbortActiveAutopilot();
+            if (!brain.Busy) brain.Presenter.Rest();
+        }
+
+        static float TempInterval(RimlingSettings s) => Math.Max(20f, Math.Min(s != null ? s.autopilotSeconds : 45f, 45f));
 
         static RimlingSettings S => RimlingMod.Settings;
         static float Now { get { try { return UnityEngine.Time.realtimeSinceStartup; } catch { return 0f; } } }
@@ -96,9 +137,15 @@ namespace Rimling.Brain
             }
             if (unpaused) threatHold = false;
 
+            if (tempActive && unpaused)
+            {
+                tempSecondsLeft -= dt;
+                if (tempSecondsLeft <= 0f) StopTemporary(TempStop.TimeUp, null);
+            }
+
             FlushSignals(now, s);
 
-            if (s.mode == CompanionMode.Random && unpaused)
+            if (s.mode == CompanionMode.Random && unpaused && !tempActive)
             {
                 if (randomNext < 0f) randomNext = NextRandomInterval(s);
                 randomAccum += dt;
@@ -108,19 +155,27 @@ namespace Rimling.Brain
                     {
                         randomAccum = 0f;
                         randomNext = NextRandomInterval(s);
-                        brain.Wake(WakeReason.Random, PickFlavor(s));
+                        brain.WakeRandom(Personality.Pick(s, rng));
                     }
                     else randomAccum = Math.Max(0f, randomNext - RetrySeconds);
                 }
             }
 
-            if (s.mode == CompanionMode.Autopilot)
+            if (s.mode == CompanionMode.Autopilot || tempActive)
             {
                 double cap = s.autopilotCapUsdPerHour;
                 if (capNotified && (cap <= 0 || AutopilotSpendLastHour() < cap * 0.9)) capNotified = false;
-                if (unpaused)
+                if (tempActive && tempKick && CanWakeNow())
                 {
-                    float interval = Math.Max(20f, s.autopilotSeconds);
+                    // The player just asked Rimling to take over (maybe while paused, e.g. right when a raid arrives).
+                    tempKick = false;
+                    autopilotAccum = 0f;
+                    if (AutopilotCapReached(s)) OnAutopilotCapReached();
+                    else brain.Wake(WakeReason.Autopilot, null);
+                }
+                else if (unpaused)
+                {
+                    float interval = tempActive ? TempInterval(s) : Math.Max(20f, s.autopilotSeconds);
                     autopilotAccum += dt;
                     if (autopilotAccum >= interval)
                     {
@@ -143,19 +198,6 @@ namespace Rimling.Brain
             return (float)(minutes * 60.0 * factor);
         }
 
-        string PickFlavor(RimlingSettings s)
-        {
-            bool pactPossible = false;
-            try
-            {
-                var pact = ToolRegistry.Get(ToolRunner.PactTool);
-                pactPossible = pact != null && ToolRegistry.TierAllowed(pact.Tier, out _) && (int)s.maxTier >= (int)ToolTier.Cheat;
-            }
-            catch { }
-            if (pactPossible && rng.NextDouble() < 0.2) return PactFlavor;
-            return Flavors[rng.Next(Flavors.Length)];
-        }
-
         // ---------- signals ----------
 
         public void OnSignal(GameSignal sig)
@@ -164,17 +206,28 @@ namespace Rimling.Brain
             if (s == null || sig == null) return;
             if (!InColony(out _)) return;
 
-            if (s.mode == CompanionMode.Autopilot && s.autopilotPauseOnThreat && sig.Kind == SignalKind.ThreatArrived)
+            // A temporary autopilot was asked to handle things (often: a fight): it reacts right away instead of pausing.
+            if (tempActive)
             {
-                PauseForThreat(sig);
-                return;
+                bool urgent = sig.Kind == SignalKind.ThreatArrived || sig.Kind == SignalKind.CombatStarted || sig.Kind == SignalKind.ColonistDowned;
+                if (!urgent && sig.Severity < 2) return;
             }
+            else
+            {
+                if (s.mode == CompanionMode.Autopilot && s.autopilotPauseOnThreat && sig.Kind == SignalKind.ThreatArrived)
+                {
+                    PauseForThreat(sig);
+                    return;
+                }
 
-            int threshold;
-            if (s.mode == CompanionMode.Curious) threshold = Math.Max(0, Math.Min(3, s.curiousMinSeverity));
-            else if (s.mode == CompanionMode.Autopilot) threshold = 2;
-            else return;
-            if (sig.Severity < threshold) return;
+                int threshold;
+                if (s.mode == CompanionMode.Curious) threshold = Math.Max(0, Math.Min(3, s.curiousMinSeverity));
+                else if (s.mode == CompanionMode.Autopilot) threshold = 2;
+                else return;
+                if (sig.Severity < threshold) return;
+                // Context signals for help offers (trade window, quest, caravan, fight) are not news for a wake.
+                if (IsOfferSignal(sig.Kind)) return;
+            }
 
             float now = Now;
             if (buffer.Count == 0) bufferStart = now;
@@ -202,10 +255,18 @@ namespace Rimling.Brain
         {
             if (buffer.Count == 0) return;
             if (now - bufferStart < SignalSettleSeconds) return;
-            if (now - bufferStart > SignalMaxAgeSeconds || (threatHold && s.mode == CompanionMode.Autopilot)) { buffer.Clear(); return; }
+            if (now - bufferStart > SignalMaxAgeSeconds || (threatHold && s.mode == CompanionMode.Autopilot && !tempActive)) { buffer.Clear(); return; }
             if (!CanWakeNow()) return;   // keep the burst until the brain is free (max 60 s)
 
-            if (s.mode == CompanionMode.Curious)
+            if (tempActive || s.mode == CompanionMode.Autopilot)
+            {
+                string text = Compose();
+                buffer.Clear();
+                autopilotAccum = 0f;
+                if (AutopilotCapReached(s)) OnAutopilotCapReached();
+                else brain.Wake(WakeReason.Autopilot, text);
+            }
+            else if (s.mode == CompanionMode.Curious)
             {
                 if (now - lastCuriousWake < Math.Max(0f, s.curiousMinGapSeconds)) return;
                 var comp = brain.Store.Component;
@@ -222,16 +283,11 @@ namespace Rimling.Brain
                 brain.Wake(WakeReason.Curious, text);          // runs synchronously on the main thread
                 if (brain.Busy && comp != null) comp.wakesToday++;   // only count wakes that really started
             }
-            else if (s.mode == CompanionMode.Autopilot)
-            {
-                string text = Compose();
-                buffer.Clear();
-                autopilotAccum = 0f;
-                if (AutopilotCapReached(s)) OnAutopilotCapReached();
-                else brain.Wake(WakeReason.Autopilot, text);
-            }
             else buffer.Clear();
         }
+
+        internal static bool IsOfferSignal(SignalKind k) =>
+            k == SignalKind.TradeOpened || k == SignalKind.CombatStarted || k == SignalKind.QuestAvailable || k == SignalKind.CaravanFormingOpened;
 
         // Most severe signal first, then up to three others.
         string Compose()

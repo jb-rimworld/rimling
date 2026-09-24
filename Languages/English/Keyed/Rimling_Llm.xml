@@ -84,4 +84,5 @@
   <Rimling.Llm.Key.Ok>The key works. Used so far: {0}. Still available: {1}.</Rimling.Llm.Key.Ok>
   <Rimling.Llm.Key.OkNoLimit>The key works. Used so far: {0}. This key has no spending limit of its own.</Rimling.Llm.Key.OkNoLimit>
   <Rimling.Llm.Key.Failed>Couldn't check the key: {0}</Rimling.Llm.Key.Failed>
+  <Rimling.Llm.Cli.ClaudeCompatible>Claude Code (other provider)</Rimling.Llm.Cli.ClaudeCompatible>
 </LanguageData>

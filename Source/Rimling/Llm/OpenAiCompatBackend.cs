@@ -64,7 +64,7 @@ namespace Rimling.Llm
         }
 
         // Main model (request override > settings > catalog suggestion) and a different backup model or null.
-        static string ResolveModels(RimlingSettings s, string requested, out string fallback)
+        internal static string ResolveModels(RimlingSettings s, string requested, out string fallback)
         {
             fallback = null;
             string main = !string.IsNullOrWhiteSpace(requested) ? requested.Trim() : (s.orTextModel ?? "").Trim();
@@ -80,6 +80,14 @@ namespace Rimling.Llm
             if (!string.IsNullOrEmpty(fb) && fb != main) fallback = fb;
             return string.IsNullOrEmpty(main) ? null : main;
         }
+
+        // Key for per-provider facts (e.g. "this model rejected images") of the custom provider. Never logged.
+        internal static string CustomProviderKey(RimlingSettings s) => "custom:" + (CustomUrl(s) ?? "");
+
+        string ProviderKey(RimlingSettings s) => IsOpenRouter ? "openrouter" : CustomProviderKey(s);
+
+        // false = the model is known not to take images (catalog, or it rejected them in this session); null = unknown.
+        bool? ImagesFor(RimlingSettings s, string model) => VisionSupport.ForModel(model, ProviderKey(s));
 
         static string CustomUrl(RimlingSettings s)
         {
@@ -120,7 +128,11 @@ namespace Rimling.Llm
         {
             var headers = OpenRouterApi.Headers(s.openRouterKey);
             string main = ResolveModels(s, req.Model, out var fb);
-            var first = SendWithRoom(OpenRouterApi.ChatUrl, headers, req, s, main, fb, null);
+            // The server-side backup would get the same images: leave it out when it is known not to take them
+            // (the manual retry below builds its own request for it, without images).
+            string serverFb = fb;
+            if (fb != null && VisionSupport.AnyImages(req.Messages) && ImagesFor(s, main) != false && ImagesFor(s, fb) == false) serverFb = null;
+            var first = SendWithRoom(OpenRouterApi.ChatUrl, headers, req, s, main, serverFb, null);
             if (first.Response.Ok) return Finish(first, req, main);
             WarnLimited("chat request failed (" + main + "): " + first.Response.Error);
             if (fb == null || !first.Retryable || req.Cancel.IsCancellationRequested) return first.Response;
@@ -165,26 +177,48 @@ namespace Rimling.Llm
 
         // Thinking models can spend the whole output budget on reasoning and return nothing ("cut off").
         // Then the same model gets one more try with more room before anything else happens.
+        // Images (screenshots) go along when the model takes them or it is unknown; a model that rejects them gets the
+        // same request once more without images and is remembered for this session.
         ChatWire.Parsed SendWithRoom(string url, Dictionary<string, string> headers, LlmRequest req, RimlingSettings s, string model, string serverFallback, Quirks q)
         {
-            var p = Send(url, headers, BuildBody(req, s, model, serverFallback, q, 0), req, model);
-            if (p.Response.Ok || p.FinishReason != "length" || req.Cancel.IsCancellationRequested) return p;
+            bool images = VisionSupport.AnyImages(req.Messages) && ImagesFor(s, model) != false;
+            var p = Send(url, headers, BuildBody(req, s, model, serverFallback, q, 0, images), req, model);
             var svc = LlmService.Instance;
+            if (!p.Response.Ok && images && !req.Cancel.IsCancellationRequested && ImagesRejected(p, out bool tooLarge))
+            {
+                if (!tooLarge) VisionSupport.MarkRejected(ProviderKey(s), model);
+                if (svc != null && !svc.CheckBudget(req.Purpose, out _)) return p;
+                RLog.Debug("request with images was refused (" + p.Status + "); retrying " + model + " without images");
+                images = false;
+                p = Send(url, headers, BuildBody(req, s, model, serverFallback, q, 0, false), req, model);
+            }
+            if (p.Response.Ok || p.FinishReason != "length" || req.Cancel.IsCancellationRequested) return p;
             if (svc != null && !svc.CheckBudget(req.Purpose, out _)) return p;
             int more = Math.Min(8000, Math.Max(2000, req.MaxTokens * 3));
             RLog.Debug("answer cut off while thinking; retrying " + model + " with " + more + " output tokens");
-            return Send(url, headers, BuildBody(req, s, model, serverFallback, q, more), req, model);
+            return Send(url, headers, BuildBody(req, s, model, serverFallback, q, more, images), req, model);
         }
 
-        JsonValue BuildBody(LlmRequest req, RimlingSettings s, string model, string serverFallback, Quirks q, int maxTokensOverride)
+        // The provider refused the request because of its images (no image input, or the request got too large).
+        static bool ImagesRejected(ChatWire.Parsed p, out bool tooLarge)
+        {
+            tooLarge = p.Status == 413;
+            if (tooLarge) return true;
+            if (p.Status != 400 && p.Status != 404 && p.Status != 415 && p.Status != 422) return false;
+            string m = (p.ProviderMessage ?? "").ToLowerInvariant();
+            return m.Contains("image") || m.Contains("vision") || m.Contains("modalit") || m.Contains("multimodal");
+        }
+
+        JsonValue BuildBody(LlmRequest req, RimlingSettings s, string model, string serverFallback, Quirks q, int maxTokensOverride, bool images)
         {
             var body = JsonValue.NewObject().Set("model", model);
             if (IsOpenRouter && !string.IsNullOrEmpty(serverFallback))
                 body["models"] = JsonValue.ArrayOf(new[] { model, serverFallback });
-            body["messages"] = ChatWire.BuildMessages(req.Messages, IsOpenRouter ? (Func<string, JsonValue>)(id => ReplayFor(id, model)) : null);
-            if (req.Tools != null && req.Tools.Count > 0)
+            body["messages"] = ChatWire.BuildMessages(req.Messages, IsOpenRouter ? (Func<string, JsonValue>)(id => ReplayFor(id, model)) : null, images);
+            var tools = OfferedTools(req.Tools, ImagesFor(s, model) == false);
+            if (tools.Count > 0)
             {
-                body["tools"] = ChatWire.BuildTools(req.Tools);
+                body["tools"] = ChatWire.BuildTools(tools);
                 if (q == null || !q.NoToolChoice) body.Set("tool_choice", "auto");   // never "required": many providers reject it
             }
             if (q == null || !q.NoTemperature) body.Set("temperature", Math.Round((double)req.Temperature, 2));
@@ -202,15 +236,40 @@ namespace Rimling.Llm
             return body;
         }
 
+        // Tools whose result is an image (VisionSupport.ToolCategory) are useless to a model without image input.
+        static List<ToolDef> OfferedTools(List<ToolDef> tools, bool modelIsBlind)
+        {
+            if (tools == null) return new List<ToolDef>();
+            if (!modelIsBlind) return tools;
+            var res = new List<ToolDef>(tools.Count);
+            foreach (var t in tools) if (t != null && t.Category != VisionSupport.ToolCategory) res.Add(t);
+            return res;
+        }
+
         ChatWire.Parsed Send(string url, Dictionary<string, string> headers, JsonValue body, LlmRequest req, string model)
         {
-            RLog.Debug("chat → " + RLog.Redact(url) + " model=" + model + " messages=" + (req.Messages?.Count ?? 0) + " tools=" + (req.Tools?.Count ?? 0) + " purpose=" + req.Purpose);
+            var toolArr = body["tools"];
+            RLog.Debug("chat → " + RLog.Redact(url) + " model=" + model + " messages=" + (req.Messages?.Count ?? 0) + " tools=" + (toolArr != null && toolArr.IsArray ? toolArr.Count : 0) +
+                       (VisionSupport.AnyImages(req.Messages) ? " images=" + (BodyHasImages(body) ? "sent" : "left out") : "") + " purpose=" + req.Purpose);
             var http = Http.PostJson(url, body.ToJson(), headers, TimeoutMs, false, req.Cancel);
             var p = ChatWire.Parse(http, IsOpenRouter);
             if (string.IsNullOrEmpty(p.Response.ModelUsed)) p.Response.ModelUsed = model;
             // Failed attempts that were still billed (e.g. cut off while thinking) count towards the caps.
             if (!p.Response.Ok && p.HasCost && p.Response.CostUsd > 0) LlmService.Instance?.RecordSpend(p.Response.CostUsd, req.Purpose);
             return p;
+        }
+
+        static bool BodyHasImages(JsonValue body)
+        {
+            var msgs = body?["messages"];
+            if (msgs == null || !msgs.IsArray) return false;
+            foreach (var m in msgs.Arr)
+            {
+                var c = m?["content"];
+                if (c == null || !c.IsArray) continue;
+                foreach (var part in c.Arr) if (part != null && part.GetString("type") == "image_url") return true;
+            }
+            return false;
         }
 
         LlmResponse Finish(ChatWire.Parsed p, LlmRequest req, string model)

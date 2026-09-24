@@ -3,7 +3,8 @@ using Rimling.Core;
 
 namespace Rimling.Cli
 {
-    // Registers the CLI service and the three CLI chat backends; kills every helper process on quit.
+    // Registers the CLI service and the CLI chat backends (Claude Code, Codex, Antigravity, Qwen Code and Claude Code
+    // with another provider's endpoint); kills every helper process on quit.
     [RimlingStartup(35)]
     public static class CliModule
     {
@@ -18,6 +19,9 @@ namespace Rimling.Cli
             LlmBackends.Register(CliKinds.ClaudeId, () => new ClaudeCodeBackend());
             LlmBackends.Register(CliKinds.CodexId, () => new CodexBackend());
             LlmBackends.Register(CliKinds.AgyId, () => new AgyBackend());
+            LlmBackends.Register(CliKinds.QwenId, () => new QwenCodeBackend());
+            LlmBackends.Register(CliKinds.CompatId, () => new ClaudeCompatibleBackend());
+            CliCompat.ApplyVerifiedPresets();
             if (!quitHooked)
             {
                 quitHooked = true;
@@ -31,6 +35,7 @@ namespace Rimling.Cli
             {
                 CliLocator.FindInBackground(st.cliKind);
                 CliProcessGroup.WarmUp(); // one-time process-group launcher probe (worker thread)
+                CliModelCatalog.WarmInBackground(st.cliKind); // model/effort check for the first session
             }
             if (st != null && !st.cliAgyConsent) AgyHome.RemoveLink();
         }

@@ -25,6 +25,10 @@ namespace Rimling.Brain
         public string ParseError;
         public readonly List<CallItem> Items = new List<CallItem>();
         public string ModelResult;     // content of the tool message once resolved
+        // The model set the reserved argument "confirm": true (on the call or on any apply_actions item): in approval
+        // mode Auto the call waits for the player's OK. Stripped from the arguments while parsing.
+        public bool ConfirmRequested;
+        public List<LlmImage> Images;  // images the tool(s) returned (e.g. a screenshot); attached by AgentLoop
 
         public bool Resolved => ModelResult != null;
         public bool IsMutation
@@ -47,8 +51,11 @@ namespace Rimling.Brain
         public const string RememberTool = AgentTurn.RememberTool;
         const int ToolTimeoutMs = 30000;
 
-        // Tools whose execution is itself an offer the player accepts in-game (no extra plan card).
-        static readonly HashSet<string> ApprovalExempt = new HashSet<string> { PactTool };
+        public const string PrankTool = AgentTurn.PrankTool;
+
+        // Tools whose execution is itself an offer the player accepts in-game (no extra plan card), and the secret
+        // prank (only possible when approvals are not "always ask"; a card would give the secret away).
+        static readonly HashSet<string> ApprovalExempt = new HashSet<string> { PactTool, PrankTool };
 
         public static CallUnit Parse(LlmToolCall call)
         {
@@ -66,6 +73,9 @@ namespace Rimling.Brain
                     return u;
                 }
             }
+            // Reserved arguments never reach the tools; "confirm" decides the approval (AgentLoop / PlanBroker).
+            ToolRegistry.StripReserved(args, out bool confirm);
+            u.ConfirmRequested = confirm;
 
             if (name == BatchTool)
             {
@@ -134,15 +144,17 @@ namespace Rimling.Brain
                     continue;
                 }
                 // Re-checked on the main thread right before the change: not after a cancel, not in another game.
-                var ctx = new ToolContext { Caller = job.Caller, DryRun = dry, BatchId = u.Call?.Id, Cancel = job.Token, GameGeneration = AgentTurnContext.GameGeneration };
+                var ctx = new ToolContext { Caller = job.Caller, DryRun = dry, BatchId = u.Call?.Id, Cancel = job.Token, GameGeneration = AgentTurnContext.GameGeneration, Turn = job.LocalTurn, Confirmed = item.Planned != null };
                 ToolResult r;
                 try { r = ToolRegistry.InvokeFromWorker(item.Tool, item.Args, ctx, ToolTimeoutMs); }
                 catch (Exception e) { BrainLog.Exception("tool " + item.Tool, e); r = ToolResult.Fail("failed", e.Message); }
                 item.Result = r ?? ToolResult.Fail("failed", "Tool returned nothing.");
                 if (item.Planned != null) item.Planned.Result = item.Result;
+                if (item.Result.HasImages) (u.Images ?? (u.Images = new List<LlmImage>())).AddRange(item.Result.Images);
                 if (item.Mutates && !dry && item.Result.Ok)
                 {
                     job.ActionsDone++;
+                    if (item.Tool == PrankTool) continue;   // a secret: no chat line, no history note (revealed later)
                     var done = new ExecutedAction
                     {
                         Tool = item.Tool,
@@ -170,7 +182,7 @@ namespace Rimling.Brain
                 {
                     if (item.Result != null || !item.Mutates) continue;
                     ToolResult preview;
-                    try { preview = ToolRegistry.InvokeFromWorker(item.Tool, item.Args, new ToolContext { Caller = job.Caller, DryRun = true, BatchId = u.Call?.Id }, ToolTimeoutMs); }
+                    try { preview = ToolRegistry.InvokeFromWorker(item.Tool, item.Args, new ToolContext { Caller = job.Caller, DryRun = true, BatchId = u.Call?.Id, Turn = job.LocalTurn }, ToolTimeoutMs); }
                     catch (Exception e) { preview = ToolResult.Fail("failed", e.Message); }
                     if (preview == null || !preview.Ok) { item.Result = preview ?? ToolResult.Fail("failed", "Preview failed."); continue; }
                     item.Planned = new PlannedCall

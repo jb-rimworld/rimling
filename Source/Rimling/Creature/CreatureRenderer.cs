@@ -101,6 +101,14 @@ namespace Rimling.Creature
             Texture2D body = pose.Side ? skin.Side : skin.Front;
             Texture2D glow = pose.Side ? skin.SideGlow : skin.FrontGlow;
             Texture2D blink = pose.Side ? skin.SideBlink : skin.FrontBlink;
+            int wf = pose.WalkFrame;
+            if (pose.Side && wf >= 0 && wf < skin.WalkFrameCount)
+            {
+                // walk cycle frame; the blink overlay only matches the static side sprite
+                body = skin.Walk[wf];
+                glow = skin.WalkGlow[wf];
+                blink = null;
+            }
             bool flip = pose.Flip;
 
             Color g = skin.Def != null ? skin.Def.glowColor : new Color(1f, 1f, 1f, 0.55f);

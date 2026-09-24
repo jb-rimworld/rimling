@@ -29,8 +29,15 @@ namespace Rimling.UI
 
         static string ListeningService(RimlingSettings s)
         {
-            if (s.hearingProvider == HearingProvider.Custom || (s.hearingProvider == HearingProvider.Auto && s.billingPath == BillingPath.Custom && !string.IsNullOrEmpty(s.customSttBaseUrl)))
-                return T("Rimling.UI.Mic.ServiceCustom");
+            // Same order as Voice/VoiceEngines.HearingRoute (Auto): own server when text runs there too, else
+            // OpenRouter when a key is set, else the own server if one is set.
+            bool hasCustom = !string.IsNullOrWhiteSpace(s.customSttBaseUrl);
+            if (s.hearingProvider == HearingProvider.Custom) return T("Rimling.UI.Mic.ServiceCustom");
+            if (s.hearingProvider == HearingProvider.Auto)
+            {
+                if (hasCustom && s.billingPath == BillingPath.Custom) return T("Rimling.UI.Mic.ServiceCustom");
+                if (!s.HasOpenRouterKey && hasCustom) return T("Rimling.UI.Mic.ServiceCustom");
+            }
             return T("Rimling.UI.Mic.ServiceOpenRouter");
         }
 

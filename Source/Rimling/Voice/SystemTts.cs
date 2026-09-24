@@ -56,6 +56,7 @@ namespace Rimling.Voice
 
         readonly string locale;
         public override string Id => "system";
+        public override string LogName => "computer voice (" + Os + ", " + locale + ")";
 
         SystemTts(string locale) { this.locale = string.IsNullOrEmpty(locale) ? "en_US" : locale; }
 
@@ -85,7 +86,23 @@ namespace Rimling.Voice
 
         public static bool Available() => ExecutablePath() != null;
 
+        // The program does not come and go while the game runs; cached after the first successful lookup
+        // (a failed lookup is retried at most every 30 s, e.g. after the player installed espeak-ng).
+        static string exeCache;
+        static DateTime exeMissUntil = DateTime.MinValue;
+
         static string ExecutablePath()
+        {
+            if (exeCache != null) return exeCache;
+            var now = DateTime.UtcNow;
+            if (now < exeMissUntil) return null;
+            string p = FindExecutable();
+            if (p != null) exeCache = p;
+            else exeMissUntil = now.AddSeconds(30);
+            return p;
+        }
+
+        static string FindExecutable()
         {
             switch (Os)
             {

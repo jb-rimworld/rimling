@@ -8,6 +8,7 @@ using static Rimling.UI.UiUtil;
 namespace Rimling.UI
 {
     // Voice output (off / babble / real voice) and microphone input. Shared by wizard step 4 and settings.
+    // Round 2: on macOS there is no microphone at all, so every microphone option is hidden there (MicSupported).
     public static class VoiceSection
     {
         static string testMsg; static bool testOk; static bool testing;
@@ -39,7 +40,11 @@ namespace Rimling.UI
             OutputRadio(l, s, VoiceOutput.Speech);
             if (s.voiceOutput == VoiceOutput.Speech)
             {
-                Note(l, "      " + SpeechEngineText(s), Accent);
+                // What really speaks right now (voice module); the plain explanation of the setting below it.
+                string active = null;
+                try { active = voice?.ActiveSpeechEngineLabel; } catch (Exception e) { UiLog.Warn("speech label", e); }
+                if (!string.IsNullOrEmpty(active)) Note(l, "      " + T("Rimling.UI.S2.Voice.ActiveNow", active), Accent);
+                Note(l, "      " + SpeechEngineText(s), string.IsNullOrEmpty(active) ? Accent : Grey);
                 var r = l.GetRect(30f);
                 if (Button(r.LeftPart(0.4f), testing ? T("Rimling.UI.Voice.Testing") : T("Rimling.UI.Voice.Test"), voice != null && !testing, voice == null ? T("Rimling.UI.Voice.NoVoice") : null))
                 {
@@ -79,24 +84,28 @@ namespace Rimling.UI
                     }
                     Find.WindowStack.Add(new FloatMenu(opts));
                 }
-                var hr = l.GetRect(28f);
-                Widgets.Label(hr.LeftPart(0.5f), T("Rimling.UI.Voice.HearingProvider"));
-                if (Widgets.ButtonText(hr.RightPart(0.5f), T("Rimling.UI.HearingProvider." + s.hearingProvider)))
+                if (MicSupported)
                 {
-                    var opts = new List<FloatMenuOption>();
-                    foreach (HearingProvider p in Enum.GetValues(typeof(HearingProvider)))
+                    var hr = l.GetRect(28f);
+                    Widgets.Label(hr.LeftPart(0.5f), T("Rimling.UI.Voice.HearingProvider"));
+                    if (Widgets.ButtonText(hr.RightPart(0.5f), T("Rimling.UI.HearingProvider." + s.hearingProvider)))
                     {
-                        var pp = p;
-                        opts.Add(new FloatMenuOption(T("Rimling.UI.HearingProvider." + p), () => { s.hearingProvider = pp; SettingsApplier.MarkVoice(); }));
+                        var opts = new List<FloatMenuOption>();
+                        foreach (HearingProvider p in Enum.GetValues(typeof(HearingProvider)))
+                        {
+                            var pp = p;
+                            opts.Add(new FloatMenuOption(T("Rimling.UI.HearingProvider." + p), () => { s.hearingProvider = pp; SettingsApplier.MarkVoice(); }));
+                        }
+                        Find.WindowStack.Add(new FloatMenu(opts));
                     }
-                    Find.WindowStack.Add(new FloatMenu(opts));
                 }
                 Note(l, T("Rimling.UI.Voice.ProviderNote"));
                 if (TrimmedTextRow(l, "voice.language", T("Rimling.UI.Voice.Language"), ref s.language, 0.5f)) SettingsApplier.MarkSave();
                 Note(l, T("Rimling.UI.Voice.LanguageNote", s.EffectiveLanguageName()));
             }
 
-            // ---- input ----
+            // ---- input (not on macOS) ----
+            if (!MicSupported) return;
             SubHeader(l, T("Rimling.UI.Voice.InTitle"));
             bool mic = s.voiceInputEnabled;
             bool before = mic;
@@ -107,7 +116,6 @@ namespace Rimling.UI
                     Find.WindowStack.Add(new Dialog_MicConsent(null));
                 else { s.voiceInputEnabled = mic; SettingsApplier.MarkSave(); }
             }
-            Note(l, T("Rimling.UI.Voice.MacNote"));
             if (s.voiceInputEnabled)
             {
                 Note(l, T("Rimling.UI.Voice.HowToTalk"));

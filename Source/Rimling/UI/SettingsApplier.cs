@@ -39,6 +39,10 @@ namespace Rimling.UI
                     LlmBackends.Invalidate("claude_code");
                     LlmBackends.Invalidate("codex");
                     LlmBackends.Invalidate("agy");
+                    // Round-2 kinds (Qwen Code, Claude Code with another provider). Unknown ids are ignored; running
+                    // sessions of any backend are reset below (ResetSessions) either way.
+                    LlmBackends.Invalidate("qwen_code");
+                    LlmBackends.Invalidate("claude_compat");
                 }
                 // Resetting sessions stops the running CLI program and loses its conversation. Changes to the
                 // OpenRouter/custom connection don't touch the chat while Rimling thinks with a subscription

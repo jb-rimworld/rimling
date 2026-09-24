@@ -39,6 +39,18 @@ namespace Rimling.Voice
             return b + "/" + path;
         }
 
+        // Host part of a server address for logs ("http://127.0.0.1:8880/v1" → "127.0.0.1:8880"); never the path,
+        // query or user info, which could carry a token.
+        public static string HostOf(string url)
+        {
+            try
+            {
+                if (Uri.TryCreate(url ?? "", UriKind.Absolute, out var u)) return u.IsDefaultPort ? u.Host : u.Host + ":" + u.Port;
+            }
+            catch { }
+            return "(address)";
+        }
+
         // Decodes a TTS response body: WAV (RIFF) or raw 16-bit LE PCM (rate/channels from Content-Type,
         // default 24 kHz mono = OpenRouter/OpenAI "pcm"). Returns null + error for MP3/Opus/JSON.
         public static TtsAudio DecodeSpeech(HttpResult r, out VoiceErrorKind kind, out string error)
@@ -148,15 +160,57 @@ namespace Rimling.Voice
 
         // Estimated USD for one TTS request. Uses the catalog's normalized cost (per 300-char reply) when
         // present, else raw per-token prices (≈4 chars per prompt token, ≈32 audio tokens per second).
-        public static double EstimateTtsCost(ModelInfo info, int chars, double seconds)
+        // Without catalog data (e.g. thinking runs via a CLI and the model list was never loaded) the verified
+        // price of the default Gemini TTS model is used for that model, so the spending caps still see the cost.
+        public static double EstimateTtsCost(ModelInfo info, string modelId, int chars, double seconds)
         {
-            if (info == null) return 0;
+            if (info == null)
+            {
+                if (string.Equals((modelId ?? "").Trim(), OpenRouterTts.DefaultModel, StringComparison.OrdinalIgnoreCase))
+                    return DefaultTtsPriceIn * Math.Max(1, chars / 4.0) + DefaultTtsPriceOut * seconds * 32.0;
+                return 0;
+            }
             if (info.IsFree) return 0;
             if (info.CostPerUse > 0) return info.CostPerUse * chars / 300.0;
             double c = 0;
             if (info.UnitPriceIn > 0) c += info.UnitPriceIn * Math.Max(1, chars / 4.0);
             if (info.UnitPriceOut > 0) c += info.UnitPriceOut * seconds * 32.0;
             return c;
+        }
+
+        // Live pricing of google/gemini-3.8-flash-lite-tts on 24.09.2026 (USD per token; research/openrouter-audio-billing.md).
+        const double DefaultTtsPriceIn = 0.0000005, DefaultTtsPriceOut = 0.000006;
+
+        // Short, human model name for labels: the catalog name without the "Author: " prefix
+        // ("Google: Gemini 3.8 Flash Lite TTS" → "Gemini 3.8 Flash Lite TTS"), else a tidied slug
+        // ("google/gemini-3.8-flash-lite-tts" → "Gemini 3.8 Flash Lite TTS"). Safe on any thread.
+        public static string ModelLabel(string modelId, ModelInfo info)
+        {
+            string name = info?.Name;
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                name = name.Trim();
+                int c = name.IndexOf(": ", StringComparison.Ordinal);
+                if (c > 0 && c < name.Length - 2) name = name.Substring(c + 2);
+                return name;
+            }
+            string id = (modelId ?? "").Trim();
+            if (id.Length == 0) return "?";
+            int slash = id.IndexOf('/');
+            if (slash >= 0) id = id.Substring(slash + 1);
+            int colon = id.IndexOf(':');
+            if (colon > 0) id = id.Substring(0, colon);
+            var parts = id.Split(new[] { '-', '_' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string p = parts[i];
+                string low = p.ToLowerInvariant();
+                if (low == "tts" || low == "stt" || low == "asr" || low == "hd" || low == "ai" || low == "mai" || low == "gpt" || low == "csm")
+                    parts[i] = p.ToUpperInvariant();
+                else if (char.IsLetter(p[0]))
+                    parts[i] = char.ToUpperInvariant(p[0]) + p.Substring(1);
+            }
+            return parts.Length == 0 ? id : string.Join(" ", parts);
         }
 
         // Estimated USD for one STT request when the provider did not report usage.cost.

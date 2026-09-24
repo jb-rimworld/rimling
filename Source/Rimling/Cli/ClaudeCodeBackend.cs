@@ -17,16 +17,23 @@ namespace Rimling.Cli
     //  - waits for control_request mcp_status == connected before the first turn (race in §A.5-1).
     //  - interrupt via control_request {subtype:"interrupt"}; cost = delta of the per-process total_cost_usd.
     //  - after a crash the same conversation is resumed with --resume <session_id>.
-    public sealed class ClaudeCodeBackend : CliBackendBase
+    //  - ClaudeCompatibleBackend reuses all of this with another provider's endpoint (only the environment differs).
+    public class ClaudeCodeBackend : CliBackendBase
     {
         const string PromptFile = "system-prompt.txt";
         const string McpFile = "mcp.json";
         double lastCumulativeCost;
         string initModel;
 
-        public ClaudeCodeBackend() : base(CliKind.ClaudeCode) { }
+        public ClaudeCodeBackend() : this(CliKind.ClaudeCode) { }
+        protected ClaudeCodeBackend(CliKind kind) : base(kind) { }
 
         protected override bool SupportsResume => true;
+
+        // Extra per-process environment (ClaudeCompatible: provider address, key, models). Never logged.
+        protected virtual void AdjustEnv(System.Collections.Generic.Dictionary<string, string> env, CliSessionSpec s) { }
+        // Claude Code prices every turn with Anthropic's prices; for other providers that number is meaningless.
+        protected virtual bool TrustsReportedCost => true;
 
         protected override bool StartSession(CliSessionSpec s, string resumeId, CancellationToken ct, out string error)
         {
@@ -66,6 +73,7 @@ namespace Rimling.Cli
             env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1";
             env["DISABLE_AUTOUPDATER"] = "1";
             env["MCP_TOOL_TIMEOUT"] = "210000"; // plan cards may hold a tool call for up to 180 s
+            AdjustEnv(env, s);
 
             var q = new CliQueue();
             var p = CliProcess.Start("claude", s.Exe, args, s.WorkDir, env,
@@ -246,7 +254,7 @@ namespace Rimling.Cli
                 r.OutputTokens = u.GetInt("output_tokens");
             }
             double total = ev.GetDouble("total_cost_usd", -1);
-            if (total >= 0)
+            if (total >= 0 && TrustsReportedCost)
             {
                 r.CostUsd = Math.Round(Math.Max(0, total - lastCumulativeCost), 6);
                 r.CostKnown = true;

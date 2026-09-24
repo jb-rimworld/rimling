@@ -12,7 +12,8 @@ namespace Rimling.Brain
         Full,           // everything the permission tier allows; mutations follow the approval rules
         ReadsOnly,      // observation wakes: no mutations at all
         ReadsPlusPact,  // random wakes: reads + offer_pact
-        Closing         // after a plan was accepted: one closing call, tools visible but never executed
+        Closing,        // after a plan was accepted: one closing call, tools visible but never executed
+        ReadsPlusListed // personality moments: reads + only TurnJob.AllowedMutations (a gift, a prank, a surprise)
     }
 
     internal enum OutcomeKind { Done, Error, Cancelled, Budget, AutopilotCap, AwaitingPlan }
@@ -61,6 +62,16 @@ namespace Rimling.Brain
         public ToolCaller Caller = ToolCaller.Brain;
         public ToolPolicy Policy = ToolPolicy.Full;
         public bool AutoApprove;               // player chose "do all of it" on a plan card of this turn
+        // ReadsPlusListed: the tools that may change things in this turn; TierCap: highest tier any call may use
+        // (unrequested personality moments: Cheat, never Destructive). Both travel to ToolRegistry in LocalTurn
+        // (in-process calls) or in the MCP AgentTurn (CLI backends).
+        public HashSet<string> AllowedMutations;
+        public ToolTier? TierCap;
+        public string FlavorId;                // random wake flavor (Personality) or null
+        public bool IsOffer;                   // a turn the player started by saying yes to a help offer
+        // In-process calls of this job carry this turn (never registered in AgentTurnContext, so MCP never binds to
+        // it): ToolRegistry applies its policy, action budget and TierCap; tools can tell Rimling's own brain apart.
+        public AgentTurn LocalTurn;
         public int ContinueNudges;             // self-check rounds used ("is anything still open?")
         public InputSource Source = InputSource.Text;
         public string Trigger;                 // signal text / wake detail (for history + entry detail)
@@ -130,5 +141,6 @@ namespace Rimling.Brain
         public AgentTurn AgentTurn;
 
         public bool IsCli => Backend != null && Backend.DrivesToolsItself;
+        public bool IsPrank => AllowedMutations != null && AllowedMutations.Contains(AgentTurn.PrankTool);
     }
 }

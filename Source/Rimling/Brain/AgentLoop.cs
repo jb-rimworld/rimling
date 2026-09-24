@@ -129,6 +129,12 @@ namespace Rimling.Brain
                         case ToolPolicy.Closing:
                             ToolRunner.Reject(u, "not_now", "No more changes in this turn. Tell the player what was done.", job);
                             break;
+                        case ToolPolicy.ReadsPlusListed:
+                            if (!OnlyListedMutations(u, job))
+                                ToolRunner.Reject(u, "not_allowed", ListedRefusal(job), job);
+                            else if (!job.AutoApprove && !ToolRunner.IsApprovalExempt(u) && NeedsApproval(u, job.Caller)) needApproval.Add(u);
+                            else ToolRunner.Execute(u, job);
+                            break;
                         default:
                             if (!job.AutoApprove && !ToolRunner.IsApprovalExempt(u) && NeedsApproval(u, job.Caller)) needApproval.Add(u);
                             else ToolRunner.Execute(u, job);
@@ -242,11 +248,27 @@ namespace Rimling.Brain
             }
         }
 
+        // settings.approvalMode via PlanBroker: AlwaysAsk = every change; Auto = only calls the model marked with
+        // "confirm": true; AlwaysAllow = never. Time trust ("approve everything for X minutes") covers Brain/Autopilot.
         static bool NeedsApproval(CallUnit u, ToolCaller caller)
         {
             foreach (var i in u.Items)
-                if (i.Mutates && PlanBroker.NeedsApproval(i.Def, caller)) return true;
+                if (i.Mutates && PlanBroker.NeedsApproval(i.Def, caller, u.ConfirmRequested)) return true;
             return false;
+        }
+
+        static bool OnlyListedMutations(CallUnit u, TurnJob job)
+        {
+            foreach (var i in u.Items)
+                if (i.Mutates && (job.AllowedMutations == null || !job.AllowedMutations.Contains(i.Tool))) return false;
+            return true;
+        }
+
+        static string ListedRefusal(TurnJob job)
+        {
+            if (job.AllowedMutations == null || job.AllowedMutations.Count == 0)
+                return "This moment is for looking only: do not change anything now. Offer the change to the player instead.";
+            return "In this moment you may only change things with: " + string.Join(", ", new List<string>(job.AllowedMutations).ToArray()) + ". Offer other changes to the player instead.";
         }
 
         const double MaxGameWaitSeconds = 180;
@@ -352,13 +374,31 @@ namespace Rimling.Brain
             }
         }
 
+        // Tool results go back as tool messages. Images a tool returned (e.g. a screenshot) stay on their tool
+        // message (LlmMessage.ToolWithImages); the backend's wire code sends them as a user message with image parts
+        // right after the tool results when the model can see images, and otherwise replaces them with a short
+        // "screenshot unavailable for this model" note (Llm/ChatWire). Older pictures are left out there too.
         static void AppendToolMessages(TurnJob job, List<CallUnit> units)
         {
             foreach (var u in units)
             {
                 string content = u.ModelResult ?? ToolResult.Fail("failed", "Not executed.").ToModelString();
-                job.Messages.Add(LlmMessage.Tool(u.Call?.Id ?? "", u.Call?.Name ?? "", content));
+                var imgs = ValidImages(u.Images);
+                if (imgs.Count > MaxImagesPerCall) imgs = imgs.GetRange(imgs.Count - MaxImagesPerCall, MaxImagesPerCall);
+                job.Messages.Add(imgs.Count > 0
+                    ? LlmMessage.ToolWithImages(u.Call?.Id ?? "", u.Call?.Name ?? "", content, imgs)
+                    : LlmMessage.Tool(u.Call?.Id ?? "", u.Call?.Name ?? "", content));
             }
+        }
+
+        const int MaxImagesPerCall = 3;
+
+        static List<LlmImage> ValidImages(List<LlmImage> src)
+        {
+            var res = new List<LlmImage>();
+            if (src == null) return res;
+            foreach (var i in src) if (i != null && i.IsValid) res.Add(i);
+            return res;
         }
 
         // Hands newly executed actions to the main thread for the transcript (snapshot, no shared list).
@@ -381,14 +421,7 @@ namespace Rimling.Brain
             foreach (var m in src)
             {
                 if (m == null) continue;
-                res.Add(new LlmMessage
-                {
-                    Role = m.Role,
-                    Content = m.Content,
-                    ToolCalls = m.ToolCalls != null ? new List<LlmToolCall>(m.ToolCalls) : null,
-                    ToolCallId = m.ToolCallId,
-                    Name = m.Name
-                });
+                res.Add(m.Clone());   // keeps Images
             }
             return res;
         }

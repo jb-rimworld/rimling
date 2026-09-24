@@ -21,7 +21,7 @@ namespace Rimling.Tools.Colony
                 Description = "Place construction blueprints (like the Architect menu) that colonists will then build: walls, doors, furniture, production benches, floors... " +
                               "Each item: def (defName or name), optional stuff (material, e.g. WoodLog, Steel, BlocksGranite; default = the allowed material you have most of), " +
                               "x, z and optional rot (north/east/south/west). All items are checked first; if any spot is invalid nothing is placed and the error says why. " +
-                              "For a whole room use build_room instead. Undo removes blueprints that are not built yet.",
+                              "For rooms use plan_rooms (several rooms as one building) or build_room (a single room) instead. Undo removes blueprints that are not built yet.",
                 ParametersSchema = Schema.Object()
                     .Prop("items", Schema.Array(Schema.Object()
                         .Prop("def", Schema.String("What to build (defName or name)."), true)

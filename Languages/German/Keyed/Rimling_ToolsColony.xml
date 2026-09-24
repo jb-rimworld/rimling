@@ -102,6 +102,23 @@
   <Rimling.Colony.PreviewRoom>Einen Raum ({0}x{1}) bei {2} bauen: Wände aus {3}, Tür nach {4}.</Rimling.Colony.PreviewRoom>
   <Rimling.Colony.PreviewRoomFurniture>Möbel: {0}.</Rimling.Colony.PreviewRoomFurniture>
   <Rimling.Colony.ChangeRoom>Raum ({0}x{1}) bei {2} geplant ({3} Baupläne)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>(Rimling hat den Platz ausgesucht. Er ist auf der Karte markiert.)</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>{0} Räume als ein Gebäude ({1}x{2} Felder) bei {3} bauen: {4}. Wände aus {5}.</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>Einen Raum ({0}x{1} Felder) bei {2} bauen: {3}. Wände aus {4}.</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>{0} Möbelstücke.</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>{0} Räume ({1}x{2}) bei {3} geplant ({4} Baupläne)</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>Schlafzimmer</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>Schlafsaal</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>Küche</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>Kühlraum</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>Speisesaal</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>Krankenstation</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>Lagerraum</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>Werkstatt</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>Labor</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>Gefängnis</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>Raum</Rimling.Colony.Role_other>
 
   <!-- Zonen und Heimatgebiet -->
   <Rimling.Colony.PreviewStockpile>Lagerzone mit {0} Feldern bei {1} anlegen</Rimling.Colony.PreviewStockpile>

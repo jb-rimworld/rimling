@@ -8,7 +8,7 @@ using Verse;
 namespace Rimling.Creature
 {
     // ICreatureService implementation and per-frame glue: skin + size, UI occupancy -> free spots,
-    // motion, mind, bubble, window management (both scenes) and the two windows' OnGUI callbacks.
+    // motion, mind, bubbles, window management (both scenes) and the windows' OnGUI callbacks.
     // Everything runs on the main thread; public service calls from other threads are marshalled.
     public sealed partial class CreatureController : ICreatureService
     {
@@ -19,6 +19,7 @@ namespace Rimling.Creature
         public readonly CreatureAnimator Anim = new CreatureAnimator();
         public readonly EmoteSet Emotes = new EmoteSet();
         public readonly SpeechBubble Bubble = new SpeechBubble();
+        public readonly ChoiceBubble Choice = new ChoiceBubble();   // pending plan / offer with buttons
         readonly SpotFinder spots = new SpotFinder();
 
         public SkinAssets Skin { get; private set; }
@@ -32,13 +33,16 @@ namespace Rimling.Creature
 
         Window_RimlingCreature bodyWindow;
         Window_RimlingBubble bubbleWindow;
+        Window_RimlingChoice choiceWindow;
         WindowStack stack;
         bool sessionHidden, shown, hovered, chipVisible, pendingGiveUp, wasPlanPending, modalOverBody;
-        string planHintShown;     // the hint text last put into the bubble (avoids re-sanitizing it every frame)
+        bool choiceOnScreen;      // the choice window was open (and drawn) this frame: offer timers only run then
+        volatile bool offerOpen;  // OfferVisible for any thread
         LoadedLanguage assetsLang;  // language the cached skin/emote textures were loaded under
         float lastUpdate = -1f;
         public Rect BodyWindowRect = new Rect(0f, 0f, 1f, 1f);
         public Rect BubbleWindowRect = new Rect(0f, 0f, 1f, 1f);
+        public Rect ChoiceWindowRect = new Rect(0f, 0f, 1f, 1f);
         public Rect ChipRect;
         public Rect BodyRectNow;
 
@@ -48,7 +52,7 @@ namespace Rimling.Creature
 
         // cached translations (refreshed when the language changes)
         LoadedLanguage textLang;
-        string txtTooltip, txtStop, txtStopTip, txtPlanHint;
+        string txtTooltip, txtStop, txtStopTip;
 
         public CreatureController()
         {
@@ -107,6 +111,73 @@ namespace Rimling.Creature
             catch (Exception e) { CreatureLog.Error("ShowBubble", e); }
         }
 
+        // ---- offers: a bubble with two buttons (ChoiceBubble) ----
+        // Exactly one of onYes/onNo runs (main thread). No answer within `seconds` of time on screen -> onNo.
+        // A new offer replaces an open one (whose onNo runs). While a plan waits for approval, the offer waits
+        // behind it (its timer paused). With the creature switched off nobody could answer: onNo runs at once.
+        public void ShowOffer(string text, string yesLabel, string noLabel, Action onYes, Action onNo, float seconds = 20f)
+        {
+            if (!RimlingMainThread.IsMainThread)
+            {
+                RimlingMainThread.Enqueue(() => ShowOffer(text, yesLabel, noLabel, onYes, onNo, seconds));
+                return;
+            }
+            try
+            {
+                float now = Now;
+                string clean = SpeechBubble.Sanitize(text);
+                var s = RimlingMod.Settings;
+                if (clean.Length == 0 || s == null || !s.creatureVisible || sessionHidden)
+                {
+                    var prev = Choice.TakeOffer();
+                    offerOpen = Choice.HasOffer;
+                    if (prev != null) RunOfferCallback(prev.OnNo, "offer replaced");
+                    RunOfferCallback(onNo, "offer no (creature off)");
+                    return;
+                }
+                var old = Choice.TakeOffer();
+                Choice.SetOffer(new CreatureOffer
+                {
+                    Text = clean,
+                    YesLabel = yesLabel,
+                    NoLabel = noLabel,
+                    OnYes = onYes,
+                    OnNo = onNo,
+                    Seconds = seconds > 0f ? Mathf.Clamp(seconds, 3f, 600f) : 20f,
+                    Created = now
+                });
+                offerOpen = true;
+                if (old != null) RunOfferCallback(old.OnNo, "offer replaced");   // may itself open a new offer
+                offerOpen = Choice.HasOffer;
+                if (Mind.Sleeping) Mind.WakeUp(now, true);
+                Mind.LastInteraction = now;
+                Anim.TriggerJump(now, 0.35f, 0.3f);
+                if (Emotes.Add("question", 2.5f, now)) Sfx("pop");
+            }
+            catch (Exception e) { CreatureLog.Error("ShowOffer", e); }
+        }
+
+        public void HideOffer()
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(HideOffer); return; }
+            try
+            {
+                Choice.TakeOffer();
+                offerOpen = Choice.HasOffer;
+                Choice.Refresh(Now);
+            }
+            catch (Exception e) { CreatureLog.Error("HideOffer", e); }
+        }
+
+        // An offer is waiting for the player's answer (shown now, or waiting behind a plan card).
+        public bool OfferVisible => offerOpen;
+
+        static void RunOfferCallback(Action a, string what)
+        {
+            if (a == null) return;
+            try { a(); } catch (Exception e) { CreatureLog.Error(what, e); }
+        }
+
         public void SetActivity(CreatureActivity activity)
         {
             if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(() => SetActivity(activity)); return; }
@@ -160,6 +231,7 @@ namespace Rimling.Creature
             Mind.Tick(now);
             Emotes.Tick(now);
             Bubble.Tick(now);
+            TickChoice(now, dt);
             UpdatePlanIndicator(now);
 
             bool show = ready && ShouldShow(s);
@@ -213,23 +285,34 @@ namespace Rimling.Creature
             loadedSkin = null;
             chipMeasured = false;
             Bubble.Remeasure();
+            Choice.Remeasure();
             CreatureLog.Debug("defs reloaded: creature textures loaded again");
         }
 
+        // Any number of CompanionSkinDefs (other mods can add more). A missing def or one without pictures falls
+        // back to the first skin that has them, so the creature never silently disappears.
         void SyncSkin(RimlingSettings s)
         {
             if (Skin != null && loadedSkin == s.skin) return;
             if (Skin == null && loadedSkin != null && loadedSkin == s.skin) return;   // known missing
             loadedSkin = s.skin;
             var def = DefDatabase<CompanionSkinDef>.GetNamedSilentFail(s.skin ?? "");
-            if (def == null)
+            var assets = def != null ? SkinAssets.Get(def) : null;
+            if (assets == null || !assets.Valid)
             {
                 var all = DefDatabase<CompanionSkinDef>.AllDefsListForReading;
-                def = all.Count > 0 ? all[0] : null;
-                if (def != null) CreatureLog.Warn("skin-missing-" + s.skin, "creature '" + s.skin + "' not found, using " + def.defName + ".");
+                for (int i = 0; i < all.Count; i++)
+                {
+                    if (all[i] == null || ReferenceEquals(all[i], def)) continue;
+                    var a = SkinAssets.Get(all[i]);
+                    if (a == null || !a.Valid) continue;
+                    CreatureLog.Warn("skin-missing-" + s.skin, "creature '" + s.skin + "' " + (def == null ? "not found" : "has no pictures") + ", using " + all[i].defName + ".");
+                    assets = a;
+                    break;
+                }
             }
-            Skin = def != null ? SkinAssets.Get(def) : null;
-            if (Skin == null) CreatureLog.Warn("no-skins", "no CompanionSkinDef available; the creature stays hidden.");
+            Skin = assets;
+            if (Skin == null || !Skin.Valid) CreatureLog.Warn("no-skins", "no CompanionSkinDef with pictures available; the creature stays hidden.");
             chipMeasured = false;
         }
 
@@ -268,32 +351,41 @@ namespace Rimling.Creature
             catch { return false; }
         }
 
+        // A new plan waits for approval: the creature hops and pops. The plan itself is shown with its buttons in
+        // the choice bubble (always, also while the chat is open: a page or dialog may cover the chat's card).
         void UpdatePlanIndicator(float now)
         {
             bool pending = Mind.PlanPending;
-            if (pending)
+            if (pending && !wasPlanPending)
             {
-                if (!wasPlanPending)
-                {
-                    if (Mind.Sleeping) Mind.WakeUp(now, true);
-                    Anim.TriggerJump(now, 0.4f, 0.3f);
-                    Sfx("pop");
-                }
-                // the hint points to the chat; while the chat is open the plan card is already visible there
-                if (Mind.ChatOpen) { if (Bubble.IsHint) Bubble.Dismiss(); }
-                else
-                {
-                    string hint = Tr().planHint;
-                    // only when it isn't showing yet (or its text changed with the language): Show sanitizes the text
-                    if (!Bubble.Active || (Bubble.IsHint && !ReferenceEquals(hint, planHintShown)))
-                    {
-                        Bubble.Show(hint, -1f, now, true);
-                        planHintShown = hint;
-                    }
-                }
+                if (Mind.Sleeping) Mind.WakeUp(now, true);
+                Anim.TriggerJump(now, 0.4f, 0.3f);
+                Sfx("pop");
             }
-            else if (Bubble.IsHint) Bubble.Dismiss();
+            if (Bubble.IsHint) Bubble.Dismiss();   // the old "click me" hint is replaced by the choice bubble
             wasPlanPending = pending;
+        }
+
+        // Offer timeouts (only counted while the bubble is really on screen) and what the choice bubble shows.
+        void TickChoice(float now, float dt)
+        {
+            // switched off or hidden for the session: nobody can answer an open offer any more
+            var s = RimlingMod.Settings;
+            if (Choice.HasOffer && (s == null || !s.creatureVisible || sessionHidden))
+            {
+                var gone = Choice.TakeOffer();
+                offerOpen = Choice.HasOffer;
+                RunOfferCallback(gone?.OnNo, "offer no (creature hidden)");
+                offerOpen = Choice.HasOffer;
+            }
+            var expired = Choice.TickOffer(now, dt, choiceOnScreen);
+            if (expired != null)
+            {
+                offerOpen = Choice.HasOffer;
+                RunOfferCallback(expired.OnNo, "offer timeout");
+                offerOpen = Choice.HasOffer;
+            }
+            Choice.Refresh(now);
         }
 
         void UpdateHover()
@@ -345,7 +437,10 @@ namespace Rimling.Creature
             }
             BodyWindowRect = win;
 
-            Bubble.Layout(body, headTop, sw, sh);
+            // choice bubble first (it has the buttons): anchored to the resting pose so it never bobs
+            Choice.Layout(CreatureFootprint.At(spotsFootprint, Metrics, Motion.Feet, sw), Metrics.BodyAt(Motion.Feet), sw, sh);
+            ChoiceWindowRect = Choice.Visible ? Choice.WindowRect : new Rect(0f, 0f, 1f, 1f);
+            Bubble.Layout(body, headTop, sw, sh, Choice.Visible ? RectUtil.Expanded(Choice.Panel, 4f) : default(Rect));
             BubbleWindowRect = Bubble.Visible ? Bubble.WindowRect : new Rect(0f, 0f, 1f, 1f);
         }
 
@@ -368,9 +463,11 @@ namespace Rimling.Creature
                 stack = ws;
                 bodyWindow = null;
                 bubbleWindow = null;
+                choiceWindow = null;
+                choiceOnScreen = false;
                 if (ws != null && show && Motion.Placed) OnAppeared();
             }
-            if (ws == null) return;
+            if (ws == null) { choiceOnScreen = false; return; }
             try
             {
                 // Our windows sit on the Super layer, above dialogs and right-click menus. A modal dialog under
@@ -405,10 +502,31 @@ namespace Rimling.Creature
                 }
                 else if (!wantBubble && bubbleOpen) ws.TryRemove(bubbleWindow, false);
 
+                // The choice bubble (plan/offer buttons) stays up over pages and modal dialogs: it is how the
+                // player answers while the chat is covered. Only a new one waits for an open right-click menu.
+                bool wantChoice = wantBody && Choice.Visible;
+                bool choiceOpen = choiceWindow != null && ws.IsOpen(choiceWindow);
+                if (wantChoice && !choiceOpen)
+                {
+                    if (!menuOpen)
+                    {
+                        choiceWindow = new Window_RimlingChoice(this);
+                        ws.Add(choiceWindow);
+                        choiceOpen = true;
+                    }
+                }
+                else if (!wantChoice && choiceOpen)
+                {
+                    ws.TryRemove(choiceWindow, false);
+                    choiceOpen = false;
+                }
+                choiceOnScreen = wantChoice && choiceOpen;
+
                 if (bodyWindow != null) bodyWindow.windowRect = BodyWindowRect;
                 if (bubbleWindow != null) bubbleWindow.windowRect = BubbleWindowRect;
+                if (choiceWindow != null) choiceWindow.windowRect = ChoiceWindowRect;
             }
-            catch (Exception e) { CreatureLog.Error("window sync", e); }
+            catch (Exception e) { choiceOnScreen = false; CreatureLog.Error("window sync", e); }
         }
 
         // A window that absorbs input around itself (a modal dialog) overlaps r.
@@ -418,7 +536,7 @@ namespace Rimling.Creature
             for (int i = 0; i < ws.Count; i++)
             {
                 var w = ws[i];
-                if (w == null || !w.absorbInputAroundWindow || w is Window_RimlingCreature || w is Window_RimlingBubble) continue;
+                if (w == null || !w.absorbInputAroundWindow || w is Window_RimlingOverlay) continue;
                 if (w.windowRect.Overlaps(r)) return true;
             }
             return false;
@@ -432,10 +550,13 @@ namespace Rimling.Creature
                 if (ws == null) return;
                 if (bodyWindow != null) ws.TryRemove(bodyWindow, false);
                 if (bubbleWindow != null) ws.TryRemove(bubbleWindow, false);
+                if (choiceWindow != null) ws.TryRemove(choiceWindow, false);
             }
             catch { }
             bodyWindow = null;
             bubbleWindow = null;
+            choiceWindow = null;
+            choiceOnScreen = false;
         }
 
         // ================= OnGUI =================
@@ -446,6 +567,7 @@ namespace Rimling.Creature
             var ev = Event.current;
             Vector2 origin = win.position;
             Bubble.MeasureIfNeeded();
+            Choice.MeasureIfNeeded();
             MeasureChip();
 
             if (ev.type == EventType.Repaint)
@@ -480,7 +602,7 @@ namespace Rimling.Creature
                 var t = Tr();
                 Rect bodyLocal = new Rect(BodyRectNow.x - origin.x, BodyRectNow.y - origin.y, BodyRectNow.width, BodyRectNow.height);
                 TooltipHandler.TipRegion(bodyLocal, t.tooltip);
-                if (chipVisible) TooltipHandler.TipRegion(new Rect(ChipRect.x - origin.x, ChipRect.y - origin.y, ChipRect.width, ChipRect.height), t.stopTip);
+                if (chipVisible) TooltipHandler.TipRegion(new Rect(ChipRect.x - origin.x, ChipRect.y - origin.y, ChipRect.width, ChipRect.height), StopTip());
             }
         }
 
@@ -500,6 +622,13 @@ namespace Rimling.Creature
             }
         }
 
+        public void OnChoiceWindowGUI(Rect win)
+        {
+            Color tint = Skin?.Def != null ? Skin.Def.bubbleTint : new Color(0.12f, 0.12f, 0.14f, 0.92f);
+            var clicked = Choice.DoGUI(win.position, Now, tint);
+            if (clicked != ChoiceButton.None) OnChoiceClicked(clicked);
+        }
+
         AnimInput BuildAnimInput(float now)
         {
             var def = Skin.Def;
@@ -512,6 +641,7 @@ namespace Rimling.Creature
                 Moving = Motion.State == MotionState.Walking,
                 Hopping = Motion.State == MotionState.Hopping,
                 WalkDistance = Motion.WalkDistance,
+                WalkFrames = Skin.WalkFrameCount,
                 Facing = Motion.Facing,
                 Floats = def != null && def.floats,
                 HopHeight = def != null ? def.hopHeight : 6f,

@@ -81,13 +81,66 @@ namespace Rimling.UI
             {
                 case CliKind.Codex: return T("Rimling.UI.Cli.SubChatGpt");
                 case CliKind.Antigravity: return T("Rimling.UI.Cli.SubGoogle");
+                case CliKind.QwenCode: return T("Rimling.UI.S2.Cli.SubQwen");
+                case CliKind.ClaudeCompatible:
+                    var s = RimlingMod.Settings;
+                    return CompatPresetLabel(s != null ? s.cliCompatPreset : null);
                 default: return T("Rimling.UI.Cli.SubClaude");
             }
         }
 
         // Same names as the Cli module's status lines and errors (Rimling.Cli.Name.*), so a card title and the
-        // status line below it never name the program differently.
-        public static string CliProgramName(CliKind k) => T("Rimling.Cli.Name." + k);
+        // status line below it never name the program differently. The UI keeps its own names for the round-2 kinds
+        // in case the Cli module's language file doesn't have them.
+        public static string CliProgramName(CliKind k)
+        {
+            string key = "Rimling.Cli.Name." + k;
+            if (key.CanTranslate()) return T(key);
+            string own = "Rimling.UI.S2.Cli.Name." + k;
+            return own.CanTranslate() ? T(own) : k.ToString();
+        }
+
+        // Display name of a CliCompatPresets id ("minimax" -> "MiniMax"); unknown ids are shown as they are.
+        public static string CompatPresetLabel(string id)
+        {
+            if (string.IsNullOrEmpty(id)) id = CliCompatPresets.Custom;
+            string key = "Rimling.UI.S2.Compat.Preset." + id;
+            return key.CanTranslate() ? T(key) : SafeText(id);
+        }
+
+        // Effort ids come from the CLI ("low", "medium", "high", ...). Known ones get a plain-language name.
+        public static string EffortLabel(string effort)
+        {
+            if (string.IsNullOrEmpty(effort)) return "";
+            string key = "Rimling.UI.S2.Effort." + effort.Trim().ToLowerInvariant();
+            return key.CanTranslate() ? T(key) : SafeText(effort);
+        }
+
+        // Personality presets (RimlingSettings.PersonalityIds): label and one-line effect.
+        public static string PersonalityLabel(string id) => T("Rimling.UI.Personality." + id);
+        public static string PersonalityDesc(string id) => T("Rimling.UI.Personality." + id + ".Desc");
+
+        // Round 2: no microphone on macOS. Everything about the microphone is hidden when this is false.
+        public static bool MicSupported
+        {
+            get
+            {
+                try
+                {
+                    var v = RimlingServices.Voice;
+                    if (v != null) return v.MicrophoneSupportedOnThisPlatform;
+                    return Application.platform != RuntimePlatform.OSXPlayer && Application.platform != RuntimePlatform.OSXEditor;
+                }
+                catch { return false; }
+            }
+        }
+
+        // "3 min" / "under a minute" for countdowns (trust, temporary autopilot).
+        public static string MinutesLeft(double seconds)
+        {
+            if (seconds < 60.0) return T("Rimling.UI.S2.TimeUnderMinute");
+            return T("Rimling.UI.S2.TimeMinutes", Mathf.CeilToInt((float)(seconds / 60.0)));
+        }
 
         public static string ModeLabel(CompanionMode m) => T("Rimling.UI.Mode." + m);
         public static string ModeDesc(CompanionMode m) => T("Rimling.UI.Mode." + m + ".Desc");
@@ -243,6 +296,19 @@ namespace Rimling.UI
             // A value changed elsewhere (reset, another field, a tool) replaces what is shown.
             if (!fieldBuffers.TryGetValue(id, out var buf) || buf == null || buf.Trim() != stored) buf = stored;
             string nv = TextRow(l, caption, buf, captionPct, tooltip) ?? "";
+            fieldBuffers[id] = nv;
+            string trimmed = nv.Trim();
+            if (trimmed == stored) return false;
+            value = trimmed;
+            return true;
+        }
+
+        // Same as TrimmedTextRow, for a field in a given rect (no caption). Returns true when the value changed.
+        public static bool TrimmedTextField(Rect r, string id, ref string value)
+        {
+            string stored = value ?? "";
+            if (!fieldBuffers.TryGetValue(id, out var buf) || buf == null || buf.Trim() != stored) buf = stored;
+            string nv = Widgets.TextField(r, buf) ?? "";
             fieldBuffers[id] = nv;
             string trimmed = nv.Trim();
             if (trimmed == stored) return false;

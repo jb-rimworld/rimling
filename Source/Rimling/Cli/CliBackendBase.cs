@@ -306,16 +306,33 @@ namespace Rimling.Cli
             return resp;
         }
 
+        // Model and effort per CLI kind (round 2): an explicit request value wins, then the player's choice for this
+        // program (settings.CliModelFor/CliEffortFor), then Rimling's default. The effort is checked against what the
+        // chosen model supports (CliModelCatalog; e.g. Claude's haiku has no effort switch, Codex gpt-5.5 stops at
+        // xhigh) and left out where the program has none. Model/effort/provider are part of the session signature,
+        // so a changed choice starts a new session with the next message.
         protected CliSessionSpec BuildSpec(string exe, LlmRequest req, string url, string token, string system)
         {
             var s = RimlingMod.Settings;
             string model = null;
             if (!string.IsNullOrWhiteSpace(req.Model) && req.Model.IndexOf('/') < 0) model = req.Model.Trim();
-            if (model == null && s != null && s.cliKind == Kind && !string.IsNullOrWhiteSpace(s.cliModel)) model = s.cliModel.Trim();
-            if (model == null) model = CliKinds.DefaultModel(Kind);
-            string effort = string.IsNullOrWhiteSpace(req.ReasoningEffort) ? "low" : req.ReasoningEffort.Trim().ToLowerInvariant();
-            // Claude rejects unknown levels at start-up (e.g. OpenAI's "minimal"); keep to the shared set.
-            if (effort != "low" && effort != "medium" && effort != "high") effort = "low";
+            if (model == null && s != null)
+            {
+                string chosen = s.CliModelFor(Kind);
+                if (!string.IsNullOrWhiteSpace(chosen)) model = chosen.Trim();
+            }
+            if (model == null) model = CliKinds.DefaultModel(Kind) ?? "";
+
+            string effort = CliModelCatalog.Normalize(req.ReasoningEffort);
+            if (effort.Length == 0 && s != null) effort = CliModelCatalog.Normalize(s.CliEffortFor(Kind));
+            if (effort.Length == 0) effort = CliKinds.DefaultEffort(Kind);
+            effort = CliModelCatalog.EffectiveEffort(Kind, model, effort);
+            if (Kind == CliKind.Antigravity)
+            {
+                // agy takes the level as part of the model id (gemini-3.8-flash + low → gemini-3.8-flash-low).
+                model = CliModelCatalog.AgyModelId(model, effort);
+                CliModelCatalog.SplitLevel(model, out effort);
+            }
             return new CliSessionSpec
             {
                 Exe = exe,
@@ -325,8 +342,12 @@ namespace Rimling.Cli
                 McpUrl = url,
                 McpToken = token,
                 SystemPrompt = system ?? "",
+                EnvKey = SessionEnvKey(),
             };
         }
+
+        // Extra settings that need a new session when they change (ClaudeCompatible: provider, address, key hash).
+        protected virtual string SessionEnvKey() => "";
 
         bool EnsureMcp(out string url, out string token, out string error)
         {
@@ -442,6 +463,7 @@ namespace Rimling.Cli
     public sealed class CliSessionSpec
     {
         public string Exe, WorkDir, Model, Effort, McpUrl, McpToken, SystemPrompt;
+        public string EnvKey = "";      // provider settings fingerprint (no secrets in clear)
         // Changing any of these needs a new process. (In memory only; contains the MCP token.)
         // The permission level is part of the signature: CLIs fetch the tool list once per session,
         // so a changed tier restarts the session and the CLI sees the new tools.
@@ -452,7 +474,7 @@ namespace Rimling.Cli
             return st == null ? "" : ((int)st.maxTier) + (st.allowDestructive ? "d" : "");
         }
         // Changing these starts a new CLI conversation (no resume).
-        public string ConversationKey => Exe + "\n" + Model + "\n" + Effort;
+        public string ConversationKey => Exe + "\n" + Model + "\n" + Effort + "\n" + EnvKey;
     }
 
     public sealed class CliTurnResult

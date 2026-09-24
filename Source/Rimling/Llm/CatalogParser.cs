@@ -14,6 +14,7 @@ namespace Rimling.Llm
         public double? Prompt, Completion, CacheRead;
         public List<string> Params = new List<string>();
         public List<string> OutModalities = new List<string>();
+        public List<string> InModalities = new List<string>();
         public List<string> Voices = new List<string>();
         public List<string> Efforts = new List<string>();
     }
@@ -50,7 +51,18 @@ namespace Rimling.Llm
                 r.Completion = Price(pr?["completion"]);
                 r.CacheRead = Price(pr?["input_cache_read"]);
                 r.Params = m.GetStringList("supported_parameters");
-                r.OutModalities = m["architecture"]?.GetStringList("output_modalities") ?? new List<string>();
+                var arch = m["architecture"];
+                r.OutModalities = arch?.GetStringList("output_modalities") ?? new List<string>();
+                r.InModalities = arch?.GetStringList("input_modalities") ?? new List<string>();
+                // Older/other listings only carry "modality": "text+image->text".
+                if (r.InModalities.Count == 0)
+                {
+                    string modality = arch?.GetString("modality") ?? "";
+                    int arrow = modality.IndexOf("->", StringComparison.Ordinal);
+                    string input = arrow >= 0 ? modality.Substring(0, arrow) : "";
+                    foreach (var part in input.Split('+'))
+                        if (part.Trim().Length > 0) r.InModalities.Add(part.Trim().ToLowerInvariant());
+                }
                 r.Voices = m.GetStringList("supported_voices");
                 var rs = m["reasoning"];
                 r.Efforts = rs?.GetStringList("supported_efforts") ?? new List<string>();
@@ -85,6 +97,15 @@ namespace Rimling.Llm
             if (id.EndsWith(":batch", StringComparison.OrdinalIgnoreCase)) return false;
             if (id.EndsWith("-contributor", StringComparison.OrdinalIgnoreCase)) return false;
             return true;
+        }
+
+        // The model takes image input (OpenRouter architecture.input_modalities contains "image").
+        public static bool AcceptsImages(RawModel r)
+        {
+            if (r?.InModalities == null) return false;
+            foreach (var m in r.InModalities)
+                if (string.Equals(m, "image", StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
         }
 
         public static bool IsFree(RawModel r)
@@ -136,6 +157,7 @@ namespace Rimling.Llm
                 CostUnitLabel = LlmText.UnitLabel(kind),
                 ContextLength = r.Context,
                 SupportsTools = r.Params.Contains("tools"),
+                SupportsImages = AcceptsImages(r),
                 IsFree = IsFree(r),
             };
             if (kind == ModelKind.Tts) mi.Voices.AddRange(r.Voices);

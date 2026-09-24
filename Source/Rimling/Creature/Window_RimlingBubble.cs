@@ -1,57 +1,35 @@
 using System;
 using UnityEngine;
-using Verse;
 
 namespace Rimling.Creature
 {
     // Lightweight Super-layer window holding only the speech bubble (rect = bubble + tail). It is added
     // while a bubble is visible and removed afterwards, so it never blocks clicks when idle.
-    public class Window_RimlingBubble : Window
+    public class Window_RimlingBubble : Window_RimlingOverlay
     {
-        readonly CreatureController owner;
+        public Window_RimlingBubble(CreatureController owner) : base(owner) { }
 
-        public Window_RimlingBubble(CreatureController owner)
-        {
-            this.owner = owner;
-            layer = WindowLayer.Super;
-            doWindowBackground = false;
-            drawShadow = false;
-            closeOnClickedOutside = false;
-            closeOnAccept = false;
-            closeOnCancel = false;
-            focusWhenOpened = false;
-            preventCameraMotion = false;
-            absorbInputAroundWindow = false;
-            doCloseX = false;
-            doCloseButton = false;
-            draggable = false;
-            resizeable = false;
-            forcePause = false;
-            preventSave = false;
-            drawInScreenshotMode = false;
-            soundAppear = null;
-            soundClose = null;
-            soundAmbient = null;
-        }
-
-        protected override float Margin => 0f;
-
-        public override Vector2 InitialSize => owner.BubbleWindowRect.size;
-
-        protected override void SetInitialSizeAndPosition() { windowRect = owner.BubbleWindowRect; }
-
-        public override void Notify_ResolutionChanged() { windowRect = owner.BubbleWindowRect; }
-
-        public override void WindowUpdate()
-        {
-            base.WindowUpdate();
-            windowRect = owner.BubbleWindowRect;
-        }
+        protected override Rect TargetRect => owner.BubbleWindowRect;
 
         public override void DoWindowContents(Rect inRect)
         {
             try { owner.OnBubbleWindowGUI(windowRect); }
             catch (Exception e) { CreatureLog.Error("bubble window", e); }
+        }
+    }
+
+    // Super-layer window holding the choice bubble (pending plan or offer, with buttons). It stays on top of
+    // pages and dialogs, so the player can always answer at the creature, even when the chat is covered.
+    public class Window_RimlingChoice : Window_RimlingOverlay
+    {
+        public Window_RimlingChoice(CreatureController owner) : base(owner) { }
+
+        protected override Rect TargetRect => owner.ChoiceWindowRect;
+
+        public override void DoWindowContents(Rect inRect)
+        {
+            try { owner.OnChoiceWindowGUI(windowRect); }
+            catch (Exception e) { CreatureLog.Error("choice window", e); }
         }
     }
 }

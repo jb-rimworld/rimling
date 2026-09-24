@@ -18,14 +18,25 @@ namespace Rimling.Llm
 
         public SpendLedger Ledger => ledger;
 
+        // Backend id the Cli module registers for a CLI kind. For the round-2 kinds the first registered of a few
+        // spellings wins, so this stays in step with the Cli module's ids (falls back to the first spelling).
         public static string CliBackendId(CliKind kind)
         {
             switch (kind)
             {
+                case CliKind.ClaudeCode: return "claude_code";
                 case CliKind.Codex: return "codex";
                 case CliKind.Antigravity: return "agy";
+                case CliKind.QwenCode: return FirstRegistered("qwen_code", "qwen", "qwencode");
+                case CliKind.ClaudeCompatible: return FirstRegistered("claude_compat", "claude_compatible", "compat");
                 default: return "claude_code";
             }
+        }
+
+        static string FirstRegistered(params string[] ids)
+        {
+            foreach (var id in ids) if (LlmBackends.Has(id)) return id;
+            return ids[0];
         }
 
         static string CliDisplayName(CliKind kind)
@@ -34,6 +45,8 @@ namespace Rimling.Llm
             {
                 case CliKind.Codex: return "Codex";
                 case CliKind.Antigravity: return "Antigravity";
+                case CliKind.QwenCode: return "Qwen Code";
+                case CliKind.ClaudeCompatible: return LlmText.Get("Rimling.Llm.Cli.ClaudeCompatible");
                 default: return "Claude Code";
             }
         }

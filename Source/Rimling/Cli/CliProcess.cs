@@ -191,7 +191,7 @@ namespace Rimling.Cli
         {
             if (string.IsNullOrEmpty(s)) return s ?? "";
             if (!string.IsNullOrEmpty(secret)) s = s.Replace(secret, "…");
-            return RLog.Redact(s);
+            return CliErrors.RedactAll(s);
         }
 
         public string StderrTail(int maxChars = 400)
@@ -636,7 +636,7 @@ namespace Rimling.Cli
         // timeout, a cancel or the quit ends everything they started.
         public static RunResult Run(string exe, IList<string> args, string cwd, IDictionary<string, string> env, int timeoutMs,
             bool keepStdinOpen = false, CancellationToken cancel = default(CancellationToken), Action<string> onLine = null,
-            bool trackForQuit = true)
+            bool trackForQuit = true, int maxStdoutChars = 65536)
         {
             var res = new RunResult();
             var sw = Stopwatch.StartNew();
@@ -661,8 +661,8 @@ namespace Rimling.Cli
                 var errSb = new StringBuilder();
                 var outR = p.StandardOutput;
                 var errR = p.StandardError;
-                var tOut = new Thread(() => Drain(outR, outSb, onLine)) { IsBackground = true, Name = "rimling-run-out" };
-                var tErr = new Thread(() => Drain(errR, errSb, onLine)) { IsBackground = true, Name = "rimling-run-err" };
+                var tOut = new Thread(() => Drain(outR, outSb, onLine, maxStdoutChars)) { IsBackground = true, Name = "rimling-run-out" };
+                var tErr = new Thread(() => Drain(errR, errSb, onLine, 65536)) { IsBackground = true, Name = "rimling-run-err" };
                 tOut.Start();
                 tErr.Start();
                 Stream input = p.StandardInput.BaseStream;
@@ -698,14 +698,14 @@ namespace Rimling.Cli
             return res;
         }
 
-        static void Drain(StreamReader r, StringBuilder sb, Action<string> onLine)
+        static void Drain(StreamReader r, StringBuilder sb, Action<string> onLine, int max)
         {
             try
             {
                 string line;
                 while ((line = r.ReadLine()) != null)
                 {
-                    lock (sb) { if (sb.Length < 65536) sb.Append(line).Append('\n'); }
+                    lock (sb) { if (sb.Length < max) sb.Append(line).Append('\n'); }
                     if (onLine != null) { try { onLine(line); } catch (Exception) { } }
                 }
             }

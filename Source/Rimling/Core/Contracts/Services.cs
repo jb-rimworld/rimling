@@ -36,6 +36,19 @@ namespace Rimling.Core
         void ClearConversation();
         double SessionCostUsd { get; }
         event Action Changed;                               // raised on main thread
+
+        // ---- round 2: temporary autopilot + help offers (any thread; marshal to the main thread) ----
+        // "Take over for a while": autopilot turns (ToolCaller.Autopilot) for `minutes` real minutes toward `goal`
+        // (plain text from the player or an accepted offer; null/"" = look after the colony), independent of the
+        // configured behaviour mode. Starting again replaces the running one.
+        void StartTemporaryAutopilot(float minutes, string goal);
+        void StopTemporaryAutopilot();
+        bool TemporaryAutopilotActive { get; }
+        float TemporaryAutopilotSecondsLeft { get; }        // 0 when not active
+        // A context signal (trade opened, combat, quest…) suggests help: may show a creature offer bubble
+        // (ICreatureService.ShowOffer) and on "yes" run a turn with `prompt` (English, for the model).
+        // situationId: stable id for rate limiting/dedup, e.g. "trade:<traderId>", "combat:<mapId>", "quest:<questId>".
+        void OfferHelp(string situationId, string prompt);
     }
 
     public interface ICreatureService
@@ -48,6 +61,14 @@ namespace Rimling.Core
         void SetActivity(CreatureActivity activity);        // persistent until changed
         void WakeUp();
         void ReloadSkin();
+
+        // ---- round 2 ----
+        // Speech bubble with two buttons at the creature (drawn above other windows). Exactly one of onYes/onNo runs
+        // (main thread) when the player clicks; after `seconds` without an answer the bubble closes and onNo runs.
+        // A new offer replaces an open one (the old one's onNo runs). Any thread.
+        void ShowOffer(string text, string yesLabel, string noLabel, Action onYes, Action onNo, float seconds = 20f);
+        void HideOffer();                                   // closes an open offer without calling onYes/onNo
+        bool OfferVisible { get; }
     }
 
     public interface IVoiceService
@@ -65,6 +86,11 @@ namespace Rimling.Core
         // Records ~1.5 s from the microphone and reports whether audio arrived. Only after micConsentGiven.
         void ProbeMicrophone(Action<bool, string> onDone);
         void TestSpeech(string text, Action<bool, string> onDone);  // speak a sample with the configured engine
+
+        // ---- round 2 (MAIN THREAD; cheap, safe to call every frame) ----
+        string ActiveSpeechEngineLabel { get; }             // translated, e.g. "OpenRouter voice (…)", "computer voice", "babble", "off"
+        string ActiveHearingEngineLabel { get; }            // translated, e.g. "OpenRouter (…)", "own server", "off"
+        bool MicrophoneSupportedOnThisPlatform { get; }     // false on macOS: microphone UI is hidden there
     }
 
     public interface IChatUi
@@ -103,6 +129,7 @@ namespace Rimling.Core
         public string CostUnitLabel;      // e.g. "per reply", human readable
         public int ContextLength;
         public bool SupportsTools;
+        public bool SupportsImages;       // text models: accepts image input (OpenRouter input_modalities contains "image")
         public bool IsFree;
         public List<string> Voices = new List<string>();
         public double? ProbeLatencyMs;    // measured by live probe
@@ -159,6 +186,10 @@ namespace Rimling.Core
         void DetectAsync(CliKind kind, Action<CliStatus> onDone);   // onDone on main thread
         void StartLogin(CliKind kind, Action<bool, string> onDone); // runs the CLI's own login (opens browser)
         string Explain(CliKind kind);                    // plain-language explanation incl. how usage is billed
+
+        // ---- round 2 ----
+        CliModelOptions ListModels(CliKind kind);        // WORKER THREAD (may spawn the CLI); never null
+        void ListModelsAsync(CliKind kind, Action<CliModelOptions> onDone);   // onDone on main thread, never null
     }
 
     public interface IMcpHost

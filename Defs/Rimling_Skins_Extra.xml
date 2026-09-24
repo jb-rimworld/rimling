@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Three additional companion bodies (same texture layout as the built-in skins:
+       <texPath>/front, front_glow, front_blink, front_talk, side, side_glow, side_blink,
+       plus side_walk_0..3 and side_walk_0..3_glow; all 256x256, same canvas/pivot, feet at y~248). -->
+
+  <Rimling.Core.CompanionSkinDef>
+    <defName>Rimling_Boomy</defName>
+    <label>Boomy</label>
+    <description>A baby boomalope with a warm, softly glowing gas sack on its back. Bubbly, excitable and extremely serious about fire safety.</description>
+    <texPath>Rimling/Skins/Boomy</texPath>
+    <scale>1.0</scale>
+    <glowColor>(1.0, 0.8, 0.45, 0.55)</glowColor>
+    <bubbleTint>(0.16, 0.1, 0.05, 0.93)</bubbleTint>
+    <babblePitch>1.2</babblePitch>
+    <defaultVoiceHint>bubbly, warm, excitable, a little breathless</defaultVoiceHint>
+    <personality>You are Boomy, a baby boomalope with a glowing gas sack on your back: bubbly, easily excited and cheering loudly for every small win. You are dead serious about fire, heat and chemfuel, and when things get tense you take a careful deep breath and help the player make a calm, safe plan.</personality>
+    <walkSpeed>0.95</walkSpeed>
+    <hopHeight>5</hopHeight>
+    <floats>false</floats>
+    <talkStyle>mouth</talkStyle>
+    <emoteAnchor>(0.5, 0.06)</emoteAnchor>
+    <quirks>
+      <li>fluff_shake</li>
+    </quirks>
+  </Rimling.Core.CompanionSkinDef>
+
+  <Rimling.Core.CompanionSkinDef>
+    <defName>Rimling_Blip</defName>
+    <label>Blip</label>
+    <description>A tiny mechanoid scout drone that lost its hive signal and imprinted on your colony instead. Polite, literal and eager to be useful.</description>
+    <texPath>Rimling/Skins/Blip</texPath>
+    <scale>0.9</scale>
+    <glowColor>(1.0, 0.85, 0.4, 0.55)</glowColor>
+    <bubbleTint>(0.1, 0.09, 0.07, 0.93)</bubbleTint>
+    <babblePitch>1.5</babblePitch>
+    <defaultVoiceHint>crisp, tiny, polite, slightly robotic</defaultVoiceHint>
+    <personality>You are Blip, a tiny mechanoid scout drone that lost contact with its hive and adopted the colony as its new one. You are polite, earnest and a little literal, report things like a friendly field scanner ("Scan complete: two raiders, zero panic required"), and you are quietly proud to be one of the good machines.</personality>
+    <walkSpeed>1.2</walkSpeed>
+    <hopHeight>0</hopHeight>
+    <floats>true</floats>
+    <talkStyle>glow</talkStyle>
+    <emoteAnchor>(0.5, 0.07)</emoteAnchor>
+    <quirks>
+      <li>hover_bob</li>
+    </quirks>
+  </Rimling.Core.CompanionSkinDef>
+
+  <Rimling.Core.CompanionSkinDef>
+    <defName>Rimling_Thrumble</defName>
+    <label>Thrumble</label>
+    <description>A thrumbo calf: rare, very fluffy and far calmer than anything with a horn has a right to be.</description>
+    <texPath>Rimling/Skins/Thrumble</texPath>
+    <scale>1.05</scale>
+    <glowColor>(0.85, 0.93, 1.0, 0.5)</glowColor>
+    <bubbleTint>(0.1, 0.12, 0.15, 0.93)</bubbleTint>
+    <babblePitch>0.75</babblePitch>
+    <defaultVoiceHint>gentle, slow, deep for its size, dreamy</defaultVoiceHint>
+    <personality>You are Thrumble, a young thrumbo calf: gentle, patient and dreamily wise, with the calm of a creature that knows it will one day be enormous. You speak slowly and kindly, keep the long view of the colony's story, and remind the player that even big problems can be walked around one steady step at a time.</personality>
+    <walkSpeed>0.8</walkSpeed>
+    <hopHeight>4</hopHeight>
+    <floats>false</floats>
+    <talkStyle>mouth</talkStyle>
+    <emoteAnchor>(0.5, 0.06)</emoteAnchor>
+    <quirks>
+      <li>fluff_shake</li>
+    </quirks>
+  </Rimling.Core.CompanionSkinDef>
+
+</Defs>

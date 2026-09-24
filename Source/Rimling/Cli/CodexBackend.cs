@@ -108,7 +108,7 @@ namespace Rimling.Cli
                 }
 
                 var ts = Rpc(p, "thread/start", CliJson.Obj(
-                    "model", s.Model,
+                    "model", string.IsNullOrEmpty(s.Model) ? CliKinds.DefaultModel(Kind) : s.Model,
                     "cwd", s.WorkDir,
                     "approvalPolicy", "never",
                     "sandbox", "read-only",
@@ -310,10 +310,11 @@ namespace Rimling.Cli
             q.Clear();
             long startIn = totIn, startCached = totCached, startOut = totOut;
 
-            var resp = Rpc(p, "turn/start", CliJson.Obj(
+            var turnParams = CliJson.Obj(
                 "threadId", tid,
-                "effort", s.Effort,
-                "input", CliJson.Arr(CliJson.Obj("type", "text", "text", text))), 30000, ct);
+                "input", CliJson.Arr(CliJson.Obj("type", "text", "text", text)));
+            if (!string.IsNullOrEmpty(s.Effort)) turnParams["effort"] = CliJson.Val(s.Effort); // "" = the model's own default
+            var resp = Rpc(p, "turn/start", turnParams, 30000, ct);
             string turnId = CliJson.Path(resp, "result", "turn")?.GetString("id");
             if (turnId == null)
             {

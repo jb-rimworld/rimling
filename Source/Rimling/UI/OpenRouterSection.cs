@@ -31,6 +31,20 @@ namespace Rimling.UI
 
         static bool HasKey(RimlingSettings s) => !string.IsNullOrEmpty(s.openRouterKey);
 
+        // Thinking runs through a subscription (CLI) or the player's own provider: OpenRouter then only serves the
+        // voice (and listening), so its thinking-model choices are shown greyed out and can't be changed.
+        public static bool ThinkingLocked(RimlingSettings s) => s != null && (s.billingPath == BillingPath.Cli || s.billingPath == BillingPath.Custom);
+
+        // One line explaining the lock (null when not locked).
+        public static string ThinkingLockedText(RimlingSettings s)
+        {
+            if (!ThinkingLocked(s)) return null;
+            string who = s.billingPath == BillingPath.Cli
+                ? (s.cliKind == CliKind.ClaudeCompatible ? T("Rimling.UI.S2.Sum.ThinkCompat", CompatPresetLabel(s.cliCompatPreset)) : CliProgramName(s.cliKind))
+                : T("Rimling.UI.S2.OwnProvider");
+            return T(MicSupported ? "Rimling.UI.S2.OrThinkLocked" : "Rimling.UI.S2.OrThinkLockedNoMic", who);
+        }
+
         // ---------------- key ----------------
         public static void DrawKey(Listing_Standard l, RimlingSettings s)
         {
@@ -188,9 +202,13 @@ namespace Rimling.UI
 
             if (!HasSuggestions) return;
             l.Gap(4f);
+            bool locked = ThinkingLocked(s);
+            if (locked) GUI.color = new Color(1f, 1f, 1f, 0.45f);
             DrawSuggestion(l, T("Rimling.UI.Kind.Text"), sug[0], ModelKind.Text);
-            Note(l, "   " + T("Rimling.UI.OR.StepsNote"));
-            DrawSuggestion(l, T("Rimling.UI.Kind.Stt"), sug[1], ModelKind.Stt);
+            GUI.color = Color.white;
+            if (locked) Note(l, "   " + ThinkingLockedText(s), Warn);
+            else Note(l, "   " + T("Rimling.UI.OR.StepsNote"));
+            if (MicSupported) DrawSuggestion(l, T("Rimling.UI.Kind.Stt"), sug[1], ModelKind.Stt);
             DrawSuggestion(l, T("Rimling.UI.Kind.Tts"), sug[2], ModelKind.Tts);
             var ur = l.GetRect(32f);
             if (Widgets.ButtonText(ur.LeftPart(0.55f), T("Rimling.UI.OR.UseThese"))) ApplySuggestions(s);
@@ -200,10 +218,13 @@ namespace Rimling.UI
         static void DrawSuggestion(Listing_Standard l, string title, ModelSuggestion g, ModelKind kind)
         {
             if (g == null || g.Main == null) { Note(l, T("Rimling.UI.OR.NoSuggestion", title), Warn); return; }
+            // Keeps a dimmed colour set by the caller (thinking locked) for the whole block.
+            var tint = GUI.color;
             l.Label(title + ": " + (string.IsNullOrEmpty(g.Main.Name) ? g.Main.Id : g.Main.Name));
             string backup = g.Fallback != null ? (string.IsNullOrEmpty(g.Fallback.Name) ? g.Fallback.Id : g.Fallback.Name) : T("Rimling.UI.None");
-            Note(l, "   " + T("Rimling.UI.OR.Backup", backup) + "  ·  " + CostPerUse(g.Main, kind));
-            if (!string.IsNullOrEmpty(g.Explanation)) Note(l, "   " + g.Explanation);
+            Note(l, "   " + T("Rimling.UI.OR.Backup", backup) + "  ·  " + CostPerUse(g.Main, kind), Grey * tint);
+            if (!string.IsNullOrEmpty(g.Explanation)) Note(l, "   " + g.Explanation, Grey * tint);
+            GUI.color = tint;
         }
 
         // CostPerUse is the price of ONE standard use: one thinking step (an answer can take several), 8 seconds of
@@ -239,7 +260,8 @@ namespace Rimling.UI
             RefreshSuggestions(s, false);
             if (!HasSuggestions) return false;
             var t = sug[0]; var h = sug[1]; var v = sug[2];
-            s.orTextModel = t.Main.Id ?? ""; s.orTextFallback = t.Fallback?.Id ?? "";
+            // Thinking locked (subscription / own provider): only the voice models are taken over.
+            if (!ThinkingLocked(s)) { s.orTextModel = t.Main.Id ?? ""; s.orTextFallback = t.Fallback?.Id ?? ""; }
             if (h?.Main != null) { s.orSttModel = h.Main.Id ?? ""; s.orSttFallback = h.Fallback?.Id ?? ""; }
             if (v?.Main != null)
             {
@@ -256,16 +278,20 @@ namespace Rimling.UI
         // ---------------- manual choice ----------------
         public static void ShowManualMenu(RimlingSettings s)
         {
-            var opts = new List<FloatMenuOption>
+            bool locked = ThinkingLocked(s);
+            string backupSuffix = " (" + T("Rimling.UI.OR.BackupShort") + ")";
+            var opts = new List<FloatMenuOption>();
+            // A null action shows the entry greyed out (thinking runs elsewhere).
+            opts.Add(new FloatMenuOption(T("Rimling.UI.Kind.Text"), locked ? (Action)null : () => OpenPicker(s, ModelKind.Text, false)));
+            opts.Add(new FloatMenuOption(T("Rimling.UI.Kind.Text") + backupSuffix, locked ? (Action)null : () => OpenPicker(s, ModelKind.Text, true)));
+            if (MicSupported)
             {
-                new FloatMenuOption(T("Rimling.UI.Kind.Text"), () => OpenPicker(s, ModelKind.Text, false)),
-                new FloatMenuOption(T("Rimling.UI.Kind.Text") + " (" + T("Rimling.UI.OR.BackupShort") + ")", () => OpenPicker(s, ModelKind.Text, true)),
-                new FloatMenuOption(T("Rimling.UI.Kind.Stt"), () => OpenPicker(s, ModelKind.Stt, false)),
-                new FloatMenuOption(T("Rimling.UI.Kind.Stt") + " (" + T("Rimling.UI.OR.BackupShort") + ")", () => OpenPicker(s, ModelKind.Stt, true)),
-                new FloatMenuOption(T("Rimling.UI.Kind.Tts"), () => OpenPicker(s, ModelKind.Tts, false)),
-                new FloatMenuOption(T("Rimling.UI.Kind.Tts") + " (" + T("Rimling.UI.OR.BackupShort") + ")", () => OpenPicker(s, ModelKind.Tts, true)),
-                new FloatMenuOption(T("Rimling.UI.OR.VoiceName"), () => OpenVoicePicker(s)),
-            };
+                opts.Add(new FloatMenuOption(T("Rimling.UI.Kind.Stt"), () => OpenPicker(s, ModelKind.Stt, false)));
+                opts.Add(new FloatMenuOption(T("Rimling.UI.Kind.Stt") + backupSuffix, () => OpenPicker(s, ModelKind.Stt, true)));
+            }
+            opts.Add(new FloatMenuOption(T("Rimling.UI.Kind.Tts"), () => OpenPicker(s, ModelKind.Tts, false)));
+            opts.Add(new FloatMenuOption(T("Rimling.UI.Kind.Tts") + backupSuffix, () => OpenPicker(s, ModelKind.Tts, true)));
+            opts.Add(new FloatMenuOption(T("Rimling.UI.OR.VoiceName"), () => OpenVoicePicker(s)));
             Find.WindowStack.Add(new FloatMenu(opts));
         }
 
@@ -320,10 +346,15 @@ namespace Rimling.UI
         public static void DrawCurrentModels(Listing_Standard l, RimlingSettings s)
         {
             SubHeader(l, T("Rimling.UI.OR.CurrentModels"));
-            ModelRow(l, s, ModelKind.Text, false);
-            ModelRow(l, s, ModelKind.Text, true);
-            ModelRow(l, s, ModelKind.Stt, false);
-            ModelRow(l, s, ModelKind.Stt, true);
+            bool locked = ThinkingLocked(s);
+            ModelRow(l, s, ModelKind.Text, false, locked);
+            ModelRow(l, s, ModelKind.Text, true, locked);
+            if (locked) Note(l, "   " + ThinkingLockedText(s), Warn);
+            if (MicSupported)
+            {
+                ModelRow(l, s, ModelKind.Stt, false);
+                ModelRow(l, s, ModelKind.Stt, true);
+            }
             ModelRow(l, s, ModelKind.Tts, false);
             ModelRow(l, s, ModelKind.Tts, true);
             var r = l.GetRect(26f);
@@ -334,19 +365,24 @@ namespace Rimling.UI
             Note(l, T("Rimling.UI.OR.AutomaticNote"));
         }
 
-        static void ModelRow(Listing_Standard l, RimlingSettings s, ModelKind kind, bool fb)
+        static void ModelRow(Listing_Standard l, RimlingSettings s, ModelKind kind, bool fb, bool locked = false)
         {
             var r = l.GetRect(26f);
             string cap = T("Rimling.UI.Kind." + kind) + (fb ? " (" + T("Rimling.UI.OR.BackupShort") + ")" : "");
+            var old = GUI.color;
+            if (locked) GUI.color = new Color(1f, 1f, 1f, 0.45f);
             Widgets.Label(r.LeftPart(0.34f), cap);
             string v = Get(s, kind, fb);
             var vr = new Rect(r.x + r.width * 0.34f, r.y, r.width * 0.66f - 154f, r.height);
             Text.WordWrap = false;
             Widgets.Label(vr, string.IsNullOrEmpty(v) ? T("Rimling.UI.Automatic") : v);
             Text.WordWrap = true;
-            if (!string.IsNullOrEmpty(v)) TooltipHandler.TipRegion(vr, v);
-            if (Widgets.ButtonText(new Rect(r.xMax - 150f, r.y, 72f, 24f), T("Rimling.UI.Change"))) OpenPicker(s, kind, fb);
-            if (Widgets.ButtonText(new Rect(r.xMax - 74f, r.y, 72f, 24f), T("Rimling.UI.Clear"))) Set(s, kind, fb, "");
+            GUI.color = old;
+            string lockTip = locked ? ThinkingLockedText(s) : null;
+            if (locked) TooltipHandler.TipRegion(r, lockTip);
+            else if (!string.IsNullOrEmpty(v)) TooltipHandler.TipRegion(vr, v);
+            if (Button(new Rect(r.xMax - 150f, r.y, 72f, 24f), T("Rimling.UI.Change"), !locked)) OpenPicker(s, kind, fb);
+            if (Button(new Rect(r.xMax - 74f, r.y, 72f, 24f), T("Rimling.UI.Clear"), !locked)) Set(s, kind, fb, "");
         }
 
         // Settings only: privacy, free models and spending caps.

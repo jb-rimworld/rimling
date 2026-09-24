@@ -5,16 +5,35 @@ using Verse;
 namespace Rimling.Core
 {
     public enum BillingPath { None, OpenRouter, Cli, Custom }
-    public enum CliKind { ClaudeCode, Codex, Antigravity }
+    // Saved by name. New kinds are APPENDED so older numeric uses stay valid.
+    // QwenCode: Alibaba's Qwen Code CLI. ClaudeCompatible: the Claude Code CLI pointed at an Anthropic-compatible
+    // endpoint of another provider (cliCompatBaseUrl / cliCompatKey / cliCompatModel, presets in CliCompatPresets).
+    public enum CliKind { ClaudeCode, Codex, Antigravity, QwenCode, ClaudeCompatible }
     public enum ModelTier { Thrifty, Balanced, Best }
-    public enum SpeechProvider { Auto, OpenRouter, Custom, System, Off }   // TTS source; Auto follows billing path
+    // Auto (VoiceEngines.ResolveTts/ResolveStt): own server when text also runs there (billing Custom) and an
+    // address is set, else OpenRouter whenever a key is set (any billing path), else own server if set, else the
+    // computer voice (speech only; hearing then has nothing).
+    public enum SpeechProvider { Auto, OpenRouter, Custom, System, Off }   // TTS source
     public enum HearingProvider { Auto, OpenRouter, Custom, Off }          // STT source
     public enum VoiceOutput { Off, Babble, Speech }
     public enum CompanionMode { OnDemand, Curious, Random, Autopilot }
-    public enum ConfirmMode { AskFirst, JustDoIt }
+    public enum ConfirmMode { AskFirst, JustDoIt }                        // LEGACY (round 1); approvalMode decides now
+    // Who approves the model's changes (separate from the behaviour mode):
+    //   AlwaysAsk   – every change of the model waits for the player's OK (plan card / creature bubble)
+    //   Auto        – the model itself judges: only calls it marks with the reserved argument "confirm": true wait
+    //   AlwaysAllow – changes run without asking
+    public enum ApprovalMode { AlwaysAsk, Auto, AlwaysAllow }
 
     public class RimlingSettings : ModSettings
     {
+        // Bumped when a load needs a migration (see Migrate). Always saved.
+        public const int CurrentSettingsVersion = 2;
+        public int settingsVersion = CurrentSettingsVersion;
+
+        // Personality presets (ids; labels are translated by the UI as "Rimling.UI.Personality.<id>").
+        public static readonly string[] PersonalityIds = { "friendly", "good", "evil", "sneaky", "chaotic", "caring", "sarcastic", "royal" };
+        public const string DefaultPersonality = "friendly";
+
         // ---- setup ----
         public bool firstRunDone = false;
         public BillingPath billingPath = BillingPath.None;
@@ -36,8 +55,19 @@ namespace Rimling.Core
         // ---- CLI (use an existing AI subscription) ----
         public CliKind cliKind = CliKind.ClaudeCode;
         public string cliPathOverride = "";
-        public string cliModel = "";                  // "" = CLI default
+        public string cliModel = "";                  // LEGACY (round 1, one model for whichever CLI): migrated once into the per-CLI field; use CliModelFor
         public bool cliAgyConsent = false;            // Antigravity needs a private HOME that links the user's Google login (experimental)
+        // Per-CLI model / effort ("" = the CLI's default). Read/write through CliModelFor/CliEffortFor/SetCliModel/SetCliEffort.
+        public string cliClaudeModel = "", cliClaudeEffort = "";
+        public string cliCodexModel = "", cliCodexEffort = "";
+        public string cliAgyModel = "", cliAgyEffort = "";
+        public string cliQwenModel = "";
+        public string cliCompatModel = "", cliCompatEffort = "";
+        // Claude Code CLI against an Anthropic-compatible endpoint (CliKind.ClaudeCompatible). The key is a secret:
+        // never log it, never put it on a command line (environment only).
+        public string cliCompatPreset = "minimax";    // CliCompatPresets id: minimax | zai | moonshot | deepseek | custom
+        public string cliCompatBaseUrl = "";          // only used with preset "custom" (CliCompatPresets.EffectiveBaseUrl)
+        public string cliCompatKey = "";
 
         // ---- custom providers (OpenAI-compatible) ----
         public string customTextBaseUrl = "", customTextKey = "", customTextModel = "";
@@ -65,7 +95,17 @@ namespace Rimling.Core
         public float autopilotSeconds = 90f;
         public bool autopilotPauseOnThreat = true;
         public float autopilotCapUsdPerHour = 1.00f;
-        public ConfirmMode confirmMode = ConfirmMode.AskFirst;
+        public ConfirmMode confirmMode = ConfirmMode.AskFirst;   // LEGACY: PlanBroker uses approvalMode
+        public ApprovalMode approvalMode = ApprovalMode.Auto;
+        public int trustMinutesDefault = 5;           // "approve everything for X minutes" on a plan card (1..120)
+        public string personality = DefaultPersonality;   // PersonalityIds
+        public bool allowSneakyActions = false;       // "sneaky" personality may do secret (revealed later) actions
+        public bool visionEnabled = true;             // the model may take in-game screenshots (tool) and look at them
+        // Contextual help offers (a bubble with two buttons at the creature) and the temporary autopilot.
+        public bool offerHelpInTrade = true;
+        public bool offerHelpInCombat = true;
+        public bool offerHelpInQuests = true;
+        public float tempAutopilotDefaultMinutes = 10f;   // real minutes for "take over for a while"
         public ToolTier maxTier = ToolTier.Help;
         public bool allowDestructive = false;
         public string personaOverride = "";
@@ -109,6 +149,76 @@ namespace Rimling.Core
             }
         }
 
+        // ---- helpers (any thread; plain field reads) ----
+
+        public bool UsesOpenRouterForText => billingPath == BillingPath.OpenRouter;
+        public bool UsesCliForText => billingPath == BillingPath.Cli;
+        public bool UsesCustomForText => billingPath == BillingPath.Custom;
+        public bool HasOpenRouterKey => !string.IsNullOrWhiteSpace(openRouterKey);
+
+        public int TrustMinutesClamped => Mathf.Clamp(trustMinutesDefault, 1, 120);
+        public float TempAutopilotMinutesClamped => Mathf.Clamp(tempAutopilotDefaultMinutes, 1f, 240f);
+
+        // A known personality id ("friendly" when unknown/empty).
+        public string EffectivePersonality()
+        {
+            string p = (personality ?? "").Trim().ToLowerInvariant();
+            foreach (var id in PersonalityIds) if (id == p) return id;
+            return DefaultPersonality;
+        }
+
+        // The model chosen for a CLI ("" = the CLI's default).
+        public string CliModelFor(CliKind k)
+        {
+            switch (k)
+            {
+                case CliKind.ClaudeCode: return cliClaudeModel ?? "";
+                case CliKind.Codex: return cliCodexModel ?? "";
+                case CliKind.Antigravity: return cliAgyModel ?? "";
+                case CliKind.QwenCode: return cliQwenModel ?? "";
+                case CliKind.ClaudeCompatible: return cliCompatModel ?? "";
+                default: return "";
+            }
+        }
+
+        // The effort level chosen for a CLI ("" = default; Qwen Code has none).
+        public string CliEffortFor(CliKind k)
+        {
+            switch (k)
+            {
+                case CliKind.ClaudeCode: return cliClaudeEffort ?? "";
+                case CliKind.Codex: return cliCodexEffort ?? "";
+                case CliKind.Antigravity: return cliAgyEffort ?? "";
+                case CliKind.ClaudeCompatible: return cliCompatEffort ?? "";
+                default: return "";
+            }
+        }
+
+        public void SetCliModel(CliKind k, string model)
+        {
+            model = (model ?? "").Trim();
+            switch (k)
+            {
+                case CliKind.ClaudeCode: cliClaudeModel = model; break;
+                case CliKind.Codex: cliCodexModel = model; break;
+                case CliKind.Antigravity: cliAgyModel = model; break;
+                case CliKind.QwenCode: cliQwenModel = model; break;
+                case CliKind.ClaudeCompatible: cliCompatModel = model; break;
+            }
+        }
+
+        public void SetCliEffort(CliKind k, string effort)
+        {
+            effort = (effort ?? "").Trim();
+            switch (k)
+            {
+                case CliKind.ClaudeCode: cliClaudeEffort = effort; break;
+                case CliKind.Codex: cliCodexEffort = effort; break;
+                case CliKind.Antigravity: cliAgyEffort = effort; break;
+                case CliKind.ClaudeCompatible: cliCompatEffort = effort; break;
+            }
+        }
+
         public string EffectiveLanguageName()
         {
             if (!string.IsNullOrEmpty(language)) return language;
@@ -119,6 +229,7 @@ namespace Rimling.Core
         {
             base.ExposeData();
             if (Scribe.mode == LoadSaveMode.Saving) CleanTextsForXml();
+            Scribe_Values.Look(ref settingsVersion, "settingsVersion", 0, forceSave: true);   // missing = a file from before round 2
             Scribe_Values.Look(ref firstRunDone, "firstRunDone", false);
             Scribe_Values.Look(ref billingPath, "billingPath", BillingPath.None);
             Scribe_Values.Look(ref openRouterKey, "openRouterKey", "");
@@ -138,6 +249,18 @@ namespace Rimling.Core
             Scribe_Values.Look(ref cliPathOverride, "cliPathOverride", "");
             Scribe_Values.Look(ref cliModel, "cliModel", "");
             Scribe_Values.Look(ref cliAgyConsent, "cliAgyConsent", false);
+            Scribe_Values.Look(ref cliClaudeModel, "cliClaudeModel", "");
+            Scribe_Values.Look(ref cliClaudeEffort, "cliClaudeEffort", "");
+            Scribe_Values.Look(ref cliCodexModel, "cliCodexModel", "");
+            Scribe_Values.Look(ref cliCodexEffort, "cliCodexEffort", "");
+            Scribe_Values.Look(ref cliAgyModel, "cliAgyModel", "");
+            Scribe_Values.Look(ref cliAgyEffort, "cliAgyEffort", "");
+            Scribe_Values.Look(ref cliQwenModel, "cliQwenModel", "");
+            Scribe_Values.Look(ref cliCompatModel, "cliCompatModel", "");
+            Scribe_Values.Look(ref cliCompatEffort, "cliCompatEffort", "");
+            Scribe_Values.Look(ref cliCompatPreset, "cliCompatPreset", "minimax");
+            Scribe_Values.Look(ref cliCompatBaseUrl, "cliCompatBaseUrl", "");
+            Scribe_Values.Look(ref cliCompatKey, "cliCompatKey", "");
             Scribe_Values.Look(ref customTextBaseUrl, "customTextBaseUrl", "");
             Scribe_Values.Look(ref customTextKey, "customTextKey", "");
             Scribe_Values.Look(ref customTextModel, "customTextModel", "");
@@ -167,6 +290,15 @@ namespace Rimling.Core
             Scribe_Values.Look(ref autopilotPauseOnThreat, "autopilotPauseOnThreat", true);
             Scribe_Values.Look(ref autopilotCapUsdPerHour, "autopilotCapUsdPerHour", 1f);
             Scribe_Values.Look(ref confirmMode, "confirmMode", ConfirmMode.AskFirst);
+            Scribe_Values.Look(ref approvalMode, "approvalMode", ApprovalMode.Auto);
+            Scribe_Values.Look(ref trustMinutesDefault, "trustMinutesDefault", 5);
+            Scribe_Values.Look(ref personality, "personality", DefaultPersonality);
+            Scribe_Values.Look(ref allowSneakyActions, "allowSneakyActions", false);
+            Scribe_Values.Look(ref visionEnabled, "visionEnabled", true);
+            Scribe_Values.Look(ref offerHelpInTrade, "offerHelpInTrade", true);
+            Scribe_Values.Look(ref offerHelpInCombat, "offerHelpInCombat", true);
+            Scribe_Values.Look(ref offerHelpInQuests, "offerHelpInQuests", true);
+            Scribe_Values.Look(ref tempAutopilotDefaultMinutes, "tempAutopilotDefaultMinutes", 10f);
             Scribe_Values.Look(ref maxTier, "maxTier", ToolTier.Help);
             Scribe_Values.Look(ref allowDestructive, "allowDestructive", false);
             Scribe_Values.Look(ref personaOverride, "personaOverride", "");
@@ -190,6 +322,27 @@ namespace Rimling.Core
             Scribe_Values.Look(ref devChannelEnabled, "devChannelEnabled", false);
             Scribe_Values.Look(ref catalogCacheJson, "catalogCacheJson", "");
             Scribe_Values.Look(ref catalogCachedAtUnix, "catalogCachedAtUnix", 0L);
+            if (Scribe.mode == LoadSaveMode.LoadingVars) AfterLoad();
+        }
+
+        // Settings are loaded once per start (LoadingVars). Brings older files up to date and keeps values sane.
+        void AfterLoad()
+        {
+            if (settingsVersion < 2)
+            {
+                // Round 1 had one approval switch: "just do it" becomes "always allow"; "ask first" (the old default,
+                // never written to the file) becomes the new default "automatic".
+                if (confirmMode == ConfirmMode.JustDoIt) approvalMode = ApprovalMode.AlwaysAllow;
+                // Round 1 had one model field for whichever CLI was selected.
+                if (!string.IsNullOrWhiteSpace(cliModel) && string.IsNullOrWhiteSpace(CliModelFor(cliKind))) SetCliModel(cliKind, cliModel);
+                settingsVersion = CurrentSettingsVersion;
+            }
+            if (!System.Enum.IsDefined(typeof(ApprovalMode), approvalMode)) approvalMode = ApprovalMode.Auto;
+            if (!System.Enum.IsDefined(typeof(CliKind), cliKind)) cliKind = CliKind.ClaudeCode;
+            trustMinutesDefault = Mathf.Clamp(trustMinutesDefault, 1, 120);
+            tempAutopilotDefaultMinutes = Mathf.Clamp(tempAutopilotDefaultMinutes, 1f, 240f);
+            personality = EffectivePersonality();
+            if (string.IsNullOrWhiteSpace(cliCompatPreset)) cliCompatPreset = "minimax";
         }
 
         // Pasted or downloaded text can contain characters the settings XML cannot hold (the whole file would fail
@@ -202,6 +355,13 @@ namespace Rimling.Core
             orTtsModel = XmlSafe.Clean(orTtsModel); orTtsFallback = XmlSafe.Clean(orTtsFallback);
             orTtsVoice = XmlSafe.Clean(orTtsVoice);
             cliPathOverride = XmlSafe.Clean(cliPathOverride); cliModel = XmlSafe.Clean(cliModel);
+            cliClaudeModel = XmlSafe.Clean(cliClaudeModel); cliClaudeEffort = XmlSafe.Clean(cliClaudeEffort);
+            cliCodexModel = XmlSafe.Clean(cliCodexModel); cliCodexEffort = XmlSafe.Clean(cliCodexEffort);
+            cliAgyModel = XmlSafe.Clean(cliAgyModel); cliAgyEffort = XmlSafe.Clean(cliAgyEffort);
+            cliQwenModel = XmlSafe.Clean(cliQwenModel);
+            cliCompatModel = XmlSafe.Clean(cliCompatModel); cliCompatEffort = XmlSafe.Clean(cliCompatEffort);
+            cliCompatPreset = XmlSafe.Clean(cliCompatPreset); cliCompatBaseUrl = XmlSafe.Clean(cliCompatBaseUrl); cliCompatKey = XmlSafe.Clean(cliCompatKey);
+            personality = XmlSafe.Clean(personality);
             customTextBaseUrl = XmlSafe.Clean(customTextBaseUrl); customTextKey = XmlSafe.Clean(customTextKey); customTextModel = XmlSafe.Clean(customTextModel);
             customSttBaseUrl = XmlSafe.Clean(customSttBaseUrl); customSttKey = XmlSafe.Clean(customSttKey); customSttModel = XmlSafe.Clean(customSttModel);
             customTtsBaseUrl = XmlSafe.Clean(customTtsBaseUrl); customTtsKey = XmlSafe.Clean(customTtsKey);

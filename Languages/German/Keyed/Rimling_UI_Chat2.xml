@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Rimling UI-Modul, Chatfenster Runde 2: Gehirn-Zeile im Kopf, Knöpfe der Freigabe-Karte, Vertrauens- und Autopilot-Zeilen. -->
+
+  <!-- Kopf: welches Gehirn antwortet -->
+  <Rimling.UI.C2.BrainVia>über {0} · {1}</Rimling.UI.C2.BrainVia>
+  <Rimling.UI.C2.BrainViaNoModel>über {0}</Rimling.UI.C2.BrainViaNoModel>
+  <Rimling.UI.C2.BrainNone>Kein KI-Gehirn eingerichtet (Haustier-Modus)</Rimling.UI.C2.BrainNone>
+  <Rimling.UI.C2.BrainTipNone>Rimling hat noch kein KI-Gehirn und kann deshalb weder chatten noch helfen. Richte es mit dem Knopf im Chat oder in den Mod-Einstellungen ein.</Rimling.UI.C2.BrainTipNone>
+  <Rimling.UI.C2.BrainTipOpenRouter>Rimling denkt mit {0} über OpenRouter.\n\nJede Antwort kostet ein bisschen von deinem OpenRouter-Guthaben. Wie viel, steht unten im Chat.\n\nDas Gehirn kannst du in den Mod-Einstellungen ändern.</Rimling.UI.C2.BrainTipOpenRouter>
+  <Rimling.UI.C2.BrainTipCli>Rimling denkt mit {0} ({1}).\n\nDas läuft über dein eigenes {2}-Abo: keine OpenRouter-Kosten fürs Denken, aber es zählt zu den Limits deines Abos.\n\nProgramm und Modell kannst du in den Mod-Einstellungen ändern.</Rimling.UI.C2.BrainTipCli>
+  <Rimling.UI.C2.BrainTipCompat>Rimling denkt mit dem Programm Claude Code, verbunden mit {0} ({1}).\n\n{0} rechnet über deinen API-Schlüssel dort ab, nicht über OpenRouter.\n\nDas kannst du in den Mod-Einstellungen ändern.</Rimling.UI.C2.BrainTipCompat>
+  <Rimling.UI.C2.BrainTipCustom>Rimling denkt mit {0} auf deinem eigenen Server ({1}).\n\nAbgerechnet wird über den Anbieter dieses Servers, nicht über OpenRouter.\n\nDas kannst du in den Mod-Einstellungen ändern.</Rimling.UI.C2.BrainTipCustom>
+  <Rimling.UI.C2.DefaultModel>Standardmodell</Rimling.UI.C2.DefaultModel>
+  <Rimling.UI.C2.CustomApi>eigenen Server</Rimling.UI.C2.CustomApi>
+  <Rimling.UI.C2.CompatName>Claude Code + {0}</Rimling.UI.C2.CompatName>
+  <Rimling.UI.C2.CliName.QwenCode>Qwen Code</Rimling.UI.C2.CliName.QwenCode>
+  <Rimling.UI.C2.CliName.ClaudeCompatible>Claude Code (anderer Anbieter)</Rimling.UI.C2.CliName.ClaudeCompatible>
+  <Rimling.UI.C2.SubQwen>Qwen</Rimling.UI.C2.SubQwen>
+  <Rimling.UI.C2.CostCompat>Abgerechnet über {0} (dein API-Schlüssel dort)</Rimling.UI.C2.CostCompat>
+  <Rimling.UI.C2.Provider.minimax>MiniMax</Rimling.UI.C2.Provider.minimax>
+  <Rimling.UI.C2.Provider.zai>Z.ai (GLM)</Rimling.UI.C2.Provider.zai>
+  <Rimling.UI.C2.Provider.moonshot>Kimi (Moonshot)</Rimling.UI.C2.Provider.moonshot>
+  <Rimling.UI.C2.Provider.deepseek>DeepSeek</Rimling.UI.C2.Provider.deepseek>
+  <Rimling.UI.C2.Provider.custom>deinen eigenen Endpunkt</Rimling.UI.C2.Provider.custom>
+
+  <!-- Freigabe-Karte -->
+  <Rimling.UI.C2.PlanDo>Mach das</Rimling.UI.C2.PlanDo>
+  <Rimling.UI.C2.PlanNotNow>Jetzt nicht</Rimling.UI.C2.PlanNotNow>
+  <Rimling.UI.C2.PlanTrust>Alles erlauben für {0} Min.</Rimling.UI.C2.PlanTrust>
+  <Rimling.UI.C2.PlanDoTip>Rimling erledigt nur diese Schritte und fragt beim nächsten Mal wieder.</Rimling.UI.C2.PlanDoTip>
+  <Rimling.UI.C2.PlanNotNowTip>Rimling lässt das bleiben.</Rimling.UI.C2.PlanNotNowTip>
+  <Rimling.UI.C2.PlanTrustTip>Mach das und lass Rimling die nächsten {0} Minuten handeln, ohne zu fragen.\n\nDu kannst das jederzeit oben im Chat beenden. Alles, was Rimling ändert, steht unter „Was Rimling getan hat“ und lässt sich dort rückgängig machen.</Rimling.UI.C2.PlanTrustTip>
+
+  <!-- Vertrauens- und Autopilot-Zeilen -->
+  <Rimling.UI.C2.TrustActive>Rimling darf ohne Fragen handeln: noch {0}</Rimling.UI.C2.TrustActive>
+  <Rimling.UI.C2.TrustTip>Du hast Rimling erlaubt, eine Weile ohne Fragen zu handeln. Alles, was es ändert, steht unter „Was Rimling getan hat“ und lässt sich dort rückgängig machen.</Rimling.UI.C2.TrustTip>
+  <Rimling.UI.C2.TrustStop>Jetzt beenden</Rimling.UI.C2.TrustStop>
+  <Rimling.UI.C2.TrustStopTip>Beendet die Freigabe sofort. Danach gilt wieder deine Freigabe-Einstellung.</Rimling.UI.C2.TrustStopTip>
+  <Rimling.UI.C2.TrustStopped>Erledigt: Rimling hält sich wieder an deine Freigabe-Einstellung.</Rimling.UI.C2.TrustStopped>
+  <Rimling.UI.C2.TempAuto>Rimling hat übernommen: noch {0}</Rimling.UI.C2.TempAuto>
+  <Rimling.UI.C2.TempAutoTip>Du hast Rimling gebeten, eine Weile zu übernehmen. Bis die Zeit um ist, kümmert es sich selbst um die Kolonie.</Rimling.UI.C2.TempAutoTip>
+  <Rimling.UI.C2.TempAutoStop>Zurücknehmen</Rimling.UI.C2.TempAutoStop>
+  <Rimling.UI.C2.TempAutoStopTip>Beendet sofort, dass Rimling das Steuer hat.</Rimling.UI.C2.TempAutoStopTip>
+  <Rimling.UI.C2.TempAutoStopped>Du hast wieder das Steuer.</Rimling.UI.C2.TempAutoStopped>
+</LanguageData>

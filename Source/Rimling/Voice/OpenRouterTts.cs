@@ -33,16 +33,24 @@ namespace Rimling.Voice
             this.infoMain = infoMain; this.infoFallback = infoFallback;
         }
 
+        // Model choice from the settings (any thread): the configured model, else the configured fallback, else the
+        // verified default. The fallback is the configured one, or the verified default as a safety net.
+        public static string EffectiveModel(RimlingSettings s, out string fallback)
+        {
+            string main = !string.IsNullOrWhiteSpace(s?.orTtsModel) ? s.orTtsModel.Trim()
+                : !string.IsNullOrWhiteSpace(s?.orTtsFallback) ? s.orTtsFallback.Trim() : DefaultModel;
+            fallback = null;
+            if (!string.IsNullOrWhiteSpace(s?.orTtsModel) && !string.IsNullOrWhiteSpace(s.orTtsFallback) && s.orTtsFallback.Trim() != main)
+                fallback = s.orTtsFallback.Trim();
+            else if (main != DefaultModel)
+                fallback = DefaultModel;   // safety net: the verified default model
+            return main;
+        }
+
         // MAIN THREAD: snapshot settings + catalog (voices, prices) for one utterance.
         public static OpenRouterTts FromSettings(RimlingSettings s, string iso)
         {
-            string main = !string.IsNullOrWhiteSpace(s.orTtsModel) ? s.orTtsModel.Trim()
-                : !string.IsNullOrWhiteSpace(s.orTtsFallback) ? s.orTtsFallback.Trim() : DefaultModel;
-            string fb = null;
-            if (!string.IsNullOrWhiteSpace(s.orTtsModel) && !string.IsNullOrWhiteSpace(s.orTtsFallback) && s.orTtsFallback.Trim() != main)
-                fb = s.orTtsFallback.Trim();
-            else if (main != DefaultModel)
-                fb = DefaultModel;   // safety net: the verified default model
+            string main = EffectiveModel(s, out var fb);
 
             ModelInfo im = null, ifb = null;
             try { im = RimlingServices.Catalog?.Find(main); if (fb != null) ifb = RimlingServices.Catalog?.Find(fb); } catch { }
@@ -52,9 +60,13 @@ namespace Rimling.Voice
             // The configured voice belongs to the main model; reuse it for the fallback only if the catalog confirms it.
             string vFb = fb == null ? null : ChooseVoice(fb, ifb, s.orTtsVoice, iso, trustUnknown: false);
             var e = new OpenRouterTts(s.openRouterKey, s.privacyZdr, main, fb, vMain, vAuto, vFb, im, ifb);
-            e.DisplayName = "Rimling.Voice.Engine.OpenRouter".Translate().Formatted(ShortName(main, im));
+            e.DisplayName = "Rimling.Voice.Engine.OpenRouter".Translate().Formatted(OpenRouterAudio.ModelLabel(main, im));
             return e;
         }
+
+        public override string LogName =>
+            "OpenRouter TTS " + model + " (voice " + (string.IsNullOrEmpty(voiceMain) ? "auto" : voiceMain)
+            + (fallbackModel != null ? ", fallback " + fallbackModel : "") + (zdr ? ", privacy mode" : "") + ")";
 
         static string ChooseVoice(string model, ModelInfo info, string configured, string iso, bool trustUnknown)
         {
@@ -67,13 +79,6 @@ namespace Rimling.Voice
                 if (listKnown) VoiceLog.Debug("configured voice '" + configured + "' not offered by " + model + "; choosing automatically");
             }
             return OpenRouterAudio.PickVoice(model, info?.Voices, iso);
-        }
-
-        static string ShortName(string model, ModelInfo info)
-        {
-            if (info != null && !string.IsNullOrEmpty(info.Name)) return info.Name;
-            int i = model.IndexOf('/');
-            return i >= 0 ? model.Substring(i + 1) : model;
         }
 
         public override bool IsReady(out string whyNot)
@@ -126,7 +131,7 @@ namespace Rimling.Voice
             }
             var audio = OpenRouterAudio.DecodeSpeech(r, out var dk, out var derr);
             if (audio == null) return Fail(dk == VoiceErrorKind.None ? VoiceErrorKind.NoAudio : dk, m + ": " + derr);
-            audio.CostUsd = OpenRouterAudio.EstimateTtsCost(info, text.Length, OpenRouterAudio.Seconds(audio));
+            audio.CostUsd = OpenRouterAudio.EstimateTtsCost(info, m, text.Length, OpenRouterAudio.Seconds(audio));
             VoiceLog.Debug("tts " + m + " voice=" + (v ?? "-") + " chars=" + text.Length + " " + (int)r.LatencyMs + " ms, ~$" + audio.CostUsd.ToString("0.#####"));
             return audio;
         }

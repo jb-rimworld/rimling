@@ -5,6 +5,21 @@ namespace Rimling.Core
 {
     public sealed class LlmToolCall { public string Id; public string Name; public string ArgumentsJson; }
 
+    // An image for the model (e.g. an in-game screenshot). Base64 WITHOUT the "data:" prefix.
+    public sealed class LlmImage
+    {
+        public string MimeType = "image/png";   // image/png | image/jpeg | image/webp
+        public string Base64;
+        public int Width, Height;
+
+        public string DataUrl => "data:" + (string.IsNullOrEmpty(MimeType) ? "image/png" : MimeType) + ";base64," + (Base64 ?? "");
+        public int ApproxBytes => Base64 == null ? 0 : Base64.Length / 4 * 3;
+        public bool IsValid => !string.IsNullOrEmpty(Base64);
+
+        public static LlmImage FromBytes(byte[] data, string mimeType, int width, int height) =>
+            new LlmImage { MimeType = string.IsNullOrEmpty(mimeType) ? "image/png" : mimeType, Base64 = data == null ? "" : System.Convert.ToBase64String(data), Width = width, Height = height };
+    }
+
     public sealed class LlmMessage
     {
         public string Role;                  // system | user | assistant | tool
@@ -12,10 +27,30 @@ namespace Rimling.Core
         public List<LlmToolCall> ToolCalls;  // assistant only
         public string ToolCallId;            // tool only
         public string Name;                  // tool only (function name)
+        // Optional images (null = none). Allowed on user messages and on tool messages (a tool's ToolResult.Images).
+        // Backends that cannot attach images to a tool message send them in a synthetic user message right after the
+        // tool results; backends/models without image input drop them and say so in text.
+        public List<LlmImage> Images;
+
+        public bool HasImages => Images != null && Images.Count > 0;
+
         public static LlmMessage System(string c) => new LlmMessage { Role = "system", Content = c };
         public static LlmMessage User(string c) => new LlmMessage { Role = "user", Content = c };
+        public static LlmMessage UserWithImages(string c, List<LlmImage> images) => new LlmMessage { Role = "user", Content = c, Images = images };
         public static LlmMessage Assistant(string c, List<LlmToolCall> calls = null) => new LlmMessage { Role = "assistant", Content = c, ToolCalls = calls };
         public static LlmMessage Tool(string id, string name, string c) => new LlmMessage { Role = "tool", ToolCallId = id, Name = name, Content = c };
+        public static LlmMessage ToolWithImages(string id, string name, string c, List<LlmImage> images) => new LlmMessage { Role = "tool", ToolCallId = id, Name = name, Content = c, Images = images };
+
+        // Copy with its own lists (the image objects themselves are shared; treat them as immutable).
+        public LlmMessage Clone() => new LlmMessage
+        {
+            Role = Role,
+            Content = Content,
+            ToolCalls = ToolCalls != null ? new List<LlmToolCall>(ToolCalls) : null,
+            ToolCallId = ToolCallId,
+            Name = Name,
+            Images = Images != null ? new List<LlmImage>(Images) : null
+        };
     }
 
     public sealed class LlmRequest

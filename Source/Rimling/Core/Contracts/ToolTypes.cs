@@ -39,6 +39,9 @@ namespace Rimling.Core
         public AgentTurn Turn;                   // MCP call of a Brain CLI turn: policy, action budget, still running
         public CancellationToken Cancel;         // the request/turn this call belongs to was cancelled
         public int GameGeneration = -1;          // AgentTurnContext.GameGeneration when the call started; -1 = no check
+        // The player approved this call (plan card / creature bubble) before it ran. Informational for tools (e.g.
+        // skip an extra "are you sure" step); approval itself is decided by PlanBroker.NeedsApproval before Invoke.
+        public bool Confirmed;
         public Map Map => Find.CurrentMap;
     }
 
@@ -53,12 +56,18 @@ namespace Rimling.Core
         public Action Undo;                  // optional; recorded in ActionLog
         public string UndoLabel;
         public int ActionLogId = -1;        // set by ToolRegistry when recorded
+        // Optional images for the model (e.g. a screenshot tool). null = none. Not part of ToModelString: the Brain puts
+        // them on the tool LlmMessage (LlmMessage.Images), MCP returns them as "image" content items.
+        public List<LlmImage> Images;
+
+        public bool HasImages => Images != null && Images.Count > 0;
 
         public static ToolResult Success(string text, JsonValue data = null) => new ToolResult { Ok = true, Text = text, Data = data };
         public static ToolResult Fail(string code, string message) => new ToolResult { Ok = false, Error = code, Text = message };
 
         public ToolResult WithChange(string line) { Changes.Add(line); return this; }
         public ToolResult WithUndo(Action undo, string label = null) { Undo = undo; UndoLabel = label; return this; }
+        public ToolResult WithImage(LlmImage image) { if (image != null) (Images ?? (Images = new List<LlmImage>())).Add(image); return this; }
 
         // Compact JSON for the model (tool message content / MCP text content).
         public string ToModelString(int maxChars = 12000)
@@ -75,7 +84,7 @@ namespace Rimling.Core
         }
     }
 
-    // A mutating call waiting for the player's approval (confirmMode = AskFirst).
+    // A mutating call waiting for the player's approval (PlanBroker.NeedsApproval: settings.approvalMode).
     public sealed class PlannedCall
     {
         public string Tool;
@@ -94,7 +103,12 @@ namespace Rimling.Core
         public double CreatedAt;             // Time.realtimeSinceStartup
         public bool? Decision;               // null = pending
         public bool AcceptAll;               // player chose "do all of it": no more cards for the rest of this request
+        public int TrustMinutesGranted;      // >0: accepting this card also trusted Rimling's own brain for this many minutes
+        // An offer the model makes (e.g. a pact) rather than held actions: "approve everything for X minutes" does not
+        // apply (PlanBroker.CanGrantTrust is false). Set by the proposer before/at Propose.
+        public bool IsOffer;
         public System.Threading.ManualResetEventSlim Waiter; // for MCP holds (worker thread waits)
         public AgentTurn Turn;               // MCP holds: the agent turn the held calls belong to (null = external client)
+        public bool IsExternal => Waiter != null && Turn == null;   // held for an external MCP client (never trusted)
     }
 }

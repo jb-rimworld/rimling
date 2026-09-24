@@ -6,7 +6,7 @@ using Verse;
 namespace Rimling.UI
 {
     // Creature skins for pictures in the chat header, wizard and settings. Works even when the
-    // Creature module's defs are missing (falls back to the three bundled skins by texture path).
+    // Creature module's defs are missing (falls back to the six bundled skins by texture path).
     public static class SkinUtil
     {
         public sealed class SkinChoice
@@ -53,6 +53,9 @@ namespace Rimling.UI
                     choices.Add(new SkinChoice { DefName = "Rimling_Pip", Label = "Pip", TexPath = "Rimling/Skins/Pip" });
                     choices.Add(new SkinChoice { DefName = "Rimling_Muffy", Label = "Muffy", TexPath = "Rimling/Skins/Muffy" });
                     choices.Add(new SkinChoice { DefName = "Rimling_Scuttle", Label = "Scuttle", TexPath = "Rimling/Skins/Scuttle" });
+                    choices.Add(new SkinChoice { DefName = "Rimling_Boomy", Label = "Boomy", TexPath = "Rimling/Skins/Boomy" });
+                    choices.Add(new SkinChoice { DefName = "Rimling_Blip", Label = "Blip", TexPath = "Rimling/Skins/Blip" });
+                    choices.Add(new SkinChoice { DefName = "Rimling_Thrumble", Label = "Thrumble", TexPath = "Rimling/Skins/Thrumble" });
                 }
                 return choices;
             }

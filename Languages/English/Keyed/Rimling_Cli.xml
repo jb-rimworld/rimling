@@ -4,6 +4,16 @@
   <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
   <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
   <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+  <Rimling.Cli.Name.QwenCode>Qwen Code</Rimling.Cli.Name.QwenCode>
+  <Rimling.Cli.Name.ClaudeCompatible>Claude Code with another provider</Rimling.Cli.Name.ClaudeCompatible>
+
+  <!-- Claude Code with another provider: provider names (lists and sentences) -->
+  <Rimling.Cli.Compat.Name.minimax>MiniMax</Rimling.Cli.Compat.Name.minimax>
+  <Rimling.Cli.Compat.Name.zai>Z.ai (GLM)</Rimling.Cli.Compat.Name.zai>
+  <Rimling.Cli.Compat.Name.moonshot>Moonshot (Kimi)</Rimling.Cli.Compat.Name.moonshot>
+  <Rimling.Cli.Compat.Name.deepseek>DeepSeek</Rimling.Cli.Compat.Name.deepseek>
+  <Rimling.Cli.Compat.Name.custom>Other (enter the address)</Rimling.Cli.Compat.Name.custom>
+  <Rimling.Cli.Compat.YourProvider>your provider</Rimling.Cli.Compat.YourProvider>
 
   <!-- status -->
   <Rimling.Cli.Status.Looking>Looking for {0} on this computer…</Rimling.Cli.Status.Looking>
@@ -15,6 +25,10 @@
   <Rimling.Cli.Status.NotSignedIn>{0} is installed, but you're not signed in yet. Click “Log in”.</Rimling.Cli.Status.NotSignedIn>
   <Rimling.Cli.Status.SignInUnknown>{0} {1} was found. Rimling couldn't check whether you're signed in – just give it a try.</Rimling.Cli.Status.SignInUnknown>
   <Rimling.Cli.Status.AgyNeedsConsent>{0} {1} was found. It's experimental and needs your OK first – read the explanation below.</Rimling.Cli.Status.AgyNeedsConsent>
+  <Rimling.Cli.Status.QwenReady>{0} {1} was found and a provider is set up in it.</Rimling.Cli.Status.QwenReady>
+  <Rimling.Cli.Status.QwenNotSetUp>{0} {1} was found, but no provider is set up in it yet. Click “Log in”: a window with Qwen Code opens, type /auth there and pick your provider.</Rimling.Cli.Status.QwenNotSetUp>
+  <Rimling.Cli.Status.CompatReady>{0} {1} is ready and will talk to {2}.</Rimling.Cli.Status.CompatReady>
+  <Rimling.Cli.Status.CompatFound>{0} {1} was found.</Rimling.Cli.Status.CompatFound>
 
   <!-- sign in -->
   <Rimling.Cli.Login.Success>You're signed in to {0}. Rimling can use it now.</Rimling.Cli.Login.Success>
@@ -24,11 +38,16 @@
   <Rimling.Cli.Login.TerminalFailed>Rimling couldn't open a terminal window for {0}. Open a terminal yourself, type {1} and sign in.</Rimling.Cli.Login.TerminalFailed>
   <Rimling.Cli.Login.Busy>Signing in to {0} is already in progress – check your browser.</Rimling.Cli.Login.Busy>
   <Rimling.Cli.Login.VisitUrl>If no browser window opened, visit this address: {0}</Rimling.Cli.Login.VisitUrl>
+  <Rimling.Cli.Login.QwenTerminal>A terminal window with {0} has opened. Type /auth there, pick your provider and follow the steps. Close the window afterwards, then click “Search again”.</Rimling.Cli.Login.QwenTerminal>
+  <Rimling.Cli.Login.CompatReady>The key from {0} is entered. Rimling can use it now.</Rimling.Cli.Login.CompatReady>
+  <Rimling.Cli.Login.CompatKeyPage>The page where you get a key from {0} is opening in your browser ({1}). Copy the key there and paste it into the key field in Rimling's settings.</Rimling.Cli.Login.CompatKeyPage>
 
   <!-- explanations (incl. how it is paid for) -->
   <Rimling.Cli.Explain.ClaudeCode>Rimling uses the Claude Code program that is already installed on your computer and signed in to your Claude account. It starts it quietly in the background and only lets it use Rimling's game tools – it gets no access to your files.\n\nCost: this uses your Claude subscription and counts against its usage limits. How much is included depends on your plan – you can see the details in your Claude account.</Rimling.Cli.Explain.ClaudeCode>
   <Rimling.Cli.Explain.Codex>Rimling uses the Codex program that is already installed on your computer and signed in with your ChatGPT account. It starts it quietly in the background and only lets it use Rimling's game tools – no commands, no file changes, no web.\n\nCost: this counts against your ChatGPT plan's weekly Codex limit.</Rimling.Cli.Explain.Codex>
   <Rimling.Cli.Explain.Antigravity>Experimental. Rimling uses Google's Antigravity program (agy) that is signed in with your Google account.\n\nCost: it uses your Google AI plan.\n\nTo leave your normal Antigravity settings untouched, Rimling needs a private helper folder that links to your Google login. Antigravity keeps that login fresh through the link, so it updates your login file now and then. Rimling only creates the folder after you agree, and removes the link again if you take your OK back.\n\nPlease note: Antigravity is a full AI assistant with its own tools. Rimling switches off everything it can (commands, changing files, web pages, web search) and blocks your personal folders. Still, Antigravity might be able to read files on this computer and send parts of them to Google. Only agree if that's okay for you.\n\nHeads-up: Antigravity uses a lot of tokens per question (often 13,000–40,000), so your plan's limit can run out faster than with the other programs.</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.QwenCode>Experimental – not tested with a real Qwen Code installation yet. Rimling uses the Qwen Code program (qwen) that is installed on your computer. It starts it quietly in the background and only lets it use Rimling's game tools – no commands, no file changes, no web.\n\nSetting it up: Qwen Code no longer has a free sign-in. Open it once in a terminal, type /auth and pick your provider (for example Alibaba Cloud's Coding Plan, or a key from another provider). Rimling then uses exactly what you set up there.\n\nCost: you pay the provider you picked in Qwen Code – through its monthly plan or per use, depending on what you booked. Rimling adds no costs of its own.</Rimling.Cli.Explain.QwenCode>
+  <Rimling.Cli.Explain.ClaudeCompatible>Rimling uses the Claude Code program on your computer, but instead of Claude it talks to {0}. It starts Claude Code quietly in the background, just for Rimling, and only lets it use Rimling's game tools – it gets no access to your files. Your normal Claude Code settings and your Claude login stay untouched.\n\nWhat you need: Claude Code installed on this computer (you don't need a Claude account) and a key from {0}. Click “Log in” to open the page where you get the key, then paste it into the key field.\n\nCost: you pay {0} with your own key – through its coding plan or per use, depending on what you booked there. Your Claude subscription isn't used. Rimling can't see what each answer costs – check your usage on the website of {0}.\n\nNot tested live with every provider yet. If something doesn't work, check the key and the address.</Rimling.Cli.Explain.ClaudeCompatible>
 
   <!-- errors -->
   <Rimling.Cli.Err.McpOff>Rimling's MCP server is off. Tick “Turn on the MCP server” in Rimling's settings, tab “Advanced”.</Rimling.Cli.Err.McpOff>
@@ -49,4 +68,16 @@
   <Rimling.Cli.Err.AgyLink>Rimling couldn't set up its private helper folder for {0} ({1}).</Rimling.Cli.Err.AgyLink>
   <Rimling.Cli.Err.AgyPrivate>Rimling couldn't lock its private helper folder for {0} so that only you can open it. To keep your login safe, {0} wasn't started. Check that your RimWorld save folder is on a normal drive of this computer.</Rimling.Cli.Err.AgyPrivate>
   <Rimling.Cli.Err.CodexForeignTools>{0} may still have your own tool connections (MCP servers) switched on, and Rimling couldn't turn them off for its chats. To keep your computer safe, Rimling won't use {0} like this. Turn those connections off in {0}'s own settings, or pick another AI in Rimling's settings.</Rimling.Cli.Err.CodexForeignTools>
+  <Rimling.Cli.Err.QwenNotSetUp>{0} has no provider set up yet. Open Rimling's settings and click “Log in”, then type /auth in the window that opens.</Rimling.Cli.Err.QwenNotSetUp>
+  <Rimling.Cli.Err.CompatNoUrl>Enter your provider's address (base URL) in Rimling's settings, tab “Subscription (CLI)”.</Rimling.Cli.Err.CompatNoUrl>
+  <Rimling.Cli.Err.CompatNoKey>Enter your key from {0} in Rimling's settings, tab “Subscription (CLI)”.</Rimling.Cli.Err.CompatNoKey>
+  <Rimling.Cli.Err.CompatKey>{0} didn't accept your key. Check the key and the address in Rimling's settings.</Rimling.Cli.Err.CompatKey>
+  <Rimling.Cli.Err.CompatLimit>Your limit at {0} is used up for now. Try again later, or pick another AI in the settings.</Rimling.Cli.Err.CompatLimit>
+  <Rimling.Cli.Err.CompatModel>{0} doesn't offer the model “{1}”. Pick another model in Rimling's settings.</Rimling.Cli.Err.CompatModel>
+
+  <!-- model lists -->
+  <Rimling.Cli.Models.AgyLevels>The level (Low / Medium / High) is how long the AI thinks. Not every model has every level – Rimling then picks the closest one.</Rimling.Cli.Models.AgyLevels>
+  <Rimling.Cli.Models.QwenOwn>Leave the model empty to use the one you picked in Qwen Code.</Rimling.Cli.Models.QwenOwn>
+  <Rimling.Cli.Models.Compat>Models from {0}. You can also type another model name from {0}.</Rimling.Cli.Models.Compat>
+  <Rimling.Cli.Models.CompatCustom>Type the model name your provider tells you.</Rimling.Cli.Models.CompatCustom>
 </LanguageData>

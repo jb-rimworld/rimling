@@ -64,4 +64,34 @@
   <Rimling.Brain.AutopilotThreatBubble>Gefahr! Ich habe das Spiel pausiert.</Rimling.Brain.AutopilotThreatBubble>
   <Rimling.Brain.ThreatUnknown>eine Bedrohung</Rimling.Brain.ThreatUnknown>
 
+  <!-- Freigabe: „Alles freigeben für X Minuten“ -->
+  <Rimling.Brain.PlanAcceptedTrust>Plan angenommen. In den nächsten {0} Minute(n) lege ich los, ohne dich vorher zu fragen.</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>Meine Freikarte ist abgelaufen: Ab jetzt frage ich dich wieder, bevor ich etwas ändere, das dein OK braucht.</Rimling.Brain.TrustEnded>
+
+  <!-- Vorübergehender Autopilot („übernimm mal kurz“) -->
+  <Rimling.Brain.TempAutopilot.Started>Ich übernehme für {0} Minute(n) Spielzeit. Du kannst jederzeit wieder selbst ran.</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>Ich übernehme für {0} Minute(n) Spielzeit. Mein Ziel: {1}. Du kannst jederzeit wieder selbst ran.</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>Überlass das mir!</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>den Kampf gewinnen und mich um die Verletzten kümmern</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>Die Zeit ist um! Ich gebe dir die Kolonie zurück.</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>Ziel erreicht! Die Kolonie gehört wieder ganz dir.</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>Ziel erreicht: {0} Die Kolonie gehört wieder ganz dir.</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>Okay, ich höre auf zu übernehmen. Die Kolonie gehört wieder ganz dir.</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>Du bist wieder dran!</Rimling.Brain.TempAutopilot.EndedBubble>
+
+  <!-- Hilfe-Angebote (Blase mit zwei Knöpfen an der Figur) -->
+  <Rimling.Brain.Offer.Trade>Soll ich dir einen Handel vorschlagen?</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>Soll ich dir sagen, was in die Karawane gehört?</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>Eine neue Quest! Soll ich sie mir für dich ansehen?</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>Feinde! Soll ich das Kommando im Kampf übernehmen?</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>Soll ich dir dabei helfen?</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>Ja, bitte</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>Nein, danke</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>Ja: {0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>Das Fenster ist schon zu, dann lasse ich es erst mal.</Rimling.Brain.Offer.TooLate>
+
+  <!-- Hinterlistige Persönlichkeit: einen heimlichen Streich gestehen -->
+  <Rimling.Brain.PrankReveal>Hihi, weißt du noch? {0} Das war ich!</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>Heimlich erledigt: {0}</Rimling.Brain.PrankRevealAction>
+
 </LanguageData>

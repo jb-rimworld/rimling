@@ -55,6 +55,7 @@ namespace Rimling.Core
                     s = Mask(s, st.customTextKey);
                     s = Mask(s, st.customSttKey);
                     s = Mask(s, st.customTtsKey);
+                    s = Mask(s, st.cliCompatKey);
                 }
                 var mcp = RimlingServices.Mcp;
                 if (mcp != null)

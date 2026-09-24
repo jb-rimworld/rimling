@@ -7,7 +7,10 @@ namespace Rimling.Llm
     // Parsed catalog + probe results as compact JSON for settings.catalogCacheJson (TTL 24 h).
     public static class CatalogCache
     {
-        const int Version = 1;
+        // 2: adds "img" (image input). A version-1 cache is still read, but marked for a background refresh
+        // (it does not know which models can see images).
+        const int Version = 2;
+        const int OldestReadable = 1;
         public const long TtlSeconds = 24 * 3600;
 
         public static string Serialize(CatalogSnapshot snap, ICollection<string> extraIds)
@@ -35,6 +38,7 @@ namespace Rimling.Llm
                 .Set("id", m.Id).Set("n", m.Name ?? m.Id).Set("k", (int)m.Kind).Set("c", m.CreatedUnix)
                 .Set("pi", m.UnitPriceIn).Set("po", m.UnitPriceOut).Set("pc", m.UnitPriceCacheRead)
                 .Set("u", m.CostPerUse).Set("ctx", m.ContextLength).Set("t", m.SupportsTools).Set("f", m.IsFree);
+            if (m.SupportsImages) o.Set("img", true);
             if (extra) o.Set("x", true);
             if (m.Voices.Count > 0) o["vo"] = JsonValue.ArrayOf(m.Voices);
             if (m.ProbePassed.HasValue) o.Set("pp", m.ProbePassed.Value);
@@ -47,8 +51,10 @@ namespace Rimling.Llm
         {
             if (string.IsNullOrEmpty(json)) return null;
             var root = JsonValue.Parse(json);
-            if (root == null || !root.IsObject || root.GetInt("v") != Version) return null;
-            var snap = new CatalogSnapshot { LoadedAtUnix = (long)root.GetDouble("at") };
+            if (root == null || !root.IsObject) return null;
+            int v = root.GetInt("v");
+            if (v < OldestReadable || v > Version) return null;
+            var snap = new CatalogSnapshot { LoadedAtUnix = (long)root.GetDouble("at"), NeedsRefresh = v < Version };
             var widened = root["widened"];
             if (widened != null && widened.IsArray) foreach (var w in widened.Arr) snap.Widened.Add((ModelKind)w.AsInt());
             var models = root["models"];
@@ -70,6 +76,7 @@ namespace Rimling.Llm
                     CostUnitLabel = LlmText.UnitLabel((ModelKind)o.GetInt("k")),
                     ContextLength = o.GetInt("ctx"),
                     SupportsTools = o.GetBool("t"),
+                    SupportsImages = o.GetBool("img"),
                     IsFree = o.GetBool("f"),
                 };
                 m.Voices.AddRange(o.GetStringList("vo"));

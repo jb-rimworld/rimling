@@ -3,7 +3,6 @@
 
   <!-- ===== Kreatur: Hover-Hilfe und kleine Sprechblasen ===== -->
   <Rimling.Creature.Tooltip>Klick: mit mir chatten\nRechtsklick: Menü\nZiehen: mich woanders hinsetzen</Rimling.Creature.Tooltip>
-  <Rimling.Creature.PlanHint>Ich hab einen Plan – klick mich!</Rimling.Creature.PlanHint>
   <Rimling.Creature.ChatUnavailable>Mein Chatfenster ist noch nicht bereit. Versuch es gleich noch mal!</Rimling.Creature.ChatUnavailable>
   <Rimling.Creature.ListeningHint>Ich höre zu ... klick mich an, wenn du fertig bist.</Rimling.Creature.ListeningHint>
   <Rimling.Creature.GiveUp>Na gut, du hast mich erwischt!</Rimling.Creature.GiveUp>
@@ -13,9 +12,29 @@
   <Rimling.Creature.SkinHello>Hallo! Ich bin {0}.</Rimling.Creature.SkinHello>
   <Rimling.Creature.HiddenMessage>Rimling versteckt sich jetzt und ist beim nächsten Start von RimWorld wieder da. Du willst es früher zurück? Dann schalte in den Mod-Einstellungen „Rimling auf dem Bildschirm zeigen“ einmal aus und wieder ein.</Rimling.Creature.HiddenMessage>
 
+  <!-- ===== Plan-Blase an der Figur (Freigabe mit Knöpfen) ===== -->
+  <Rimling.Creature.PlanAsk>Darf ich das machen?</Rimling.Creature.PlanAsk>
+  <Rimling.Creature.PlanAskForeign>Ein anderes KI-Programm möchte das machen:</Rimling.Creature.PlanAskForeign>
+  <Rimling.Creature.PlanAskOffer>Mein Vorschlag:</Rimling.Creature.PlanAskOffer>
+  <Rimling.Creature.PlanMore>... und {0} weitere</Rimling.Creature.PlanMore>
+  <Rimling.Creature.PlanTextTip>Klick hier, um den ganzen Plan im Chat zu sehen.</Rimling.Creature.PlanTextTip>
+  <Rimling.Creature.PlanYes>Mach es</Rimling.Creature.PlanYes>
+  <Rimling.Creature.PlanNo>Jetzt nicht</Rimling.Creature.PlanNo>
+  <Rimling.Creature.PlanTrust>Alles erlauben ({0} Min.)</Rimling.Creature.PlanTrust>
+  <Rimling.Creature.PlanTrustTip>Mach das – und lass mich in den nächsten {0} Minuten alles andere erledigen, ohne dich vorher zu fragen.
+
+Du kannst das jederzeit zurücknehmen: Rechtsklick auf mich.</Rimling.Creature.PlanTrustTip>
+  <Rimling.Creature.TrustGranted>Danke! In den nächsten {0} Minuten lege ich einfach los.</Rimling.Creature.TrustGranted>
+  <Rimling.Creature.TrustRevoked>Alles klar! Ab jetzt frage ich dich wieder vorher.</Rimling.Creature.TrustRevoked>
+
+  <!-- ===== Angebots-Blase (z. B. „Soll ich einen Handel vorschlagen?") ===== -->
+  <Rimling.Creature.OfferYes>Ja, gern</Rimling.Creature.OfferYes>
+  <Rimling.Creature.OfferNo>Nein, danke</Rimling.Creature.OfferNo>
+
   <!-- ===== STOPP-Knopf für den Autopiloten ===== -->
   <Rimling.Creature.Stop>STOPP</Rimling.Creature.Stop>
   <Rimling.Creature.StopTip>Autopilot anhalten. Danach macht Rimling nur noch etwas, wenn du es fragst.</Rimling.Creature.StopTip>
+  <Rimling.Creature.StopTipTemp>Autopilot jetzt anhalten (noch {0} Min.). Danach macht Rimling nur noch etwas, wenn du es fragst.</Rimling.Creature.StopTipTemp>
   <Rimling.Creature.AutopilotOff>Autopilot aus. Ich mache nur noch etwas, wenn du mich fragst.</Rimling.Creature.AutopilotOff>
   <Rimling.Creature.AutopilotConfirm>Im Autopilot kümmert sich Rimling allein um deine Kolonie: Es kann Arbeit, Forschung, Aufträge und mehr ändern, ohne vorher zu fragen. Dabei nutzt es regelmäßig deinen KI-Dienst – das kann Geld kosten.\n\nMit dem roten STOPP-Knopf neben deinem Begleiter hältst du es jederzeit an.\n\nAutopilot einschalten?</Rimling.Creature.AutopilotConfirm>
 
@@ -27,9 +46,11 @@
   <Rimling.Creature.MenuMode>Modus ...</Rimling.Creature.MenuMode>
   <Rimling.Creature.MenuModeTitle>Wie aktiv soll ich sein?</Rimling.Creature.MenuModeTitle>
   <Rimling.Creature.MenuStopAutopilot>Autopilot anhalten</Rimling.Creature.MenuStopAutopilot>
+  <Rimling.Creature.MenuRevokeTrust>Wieder vorher fragen (noch {0} Min.)</Rimling.Creature.MenuRevokeTrust>
   <Rimling.Creature.MenuSleep>Nickerchen machen</Rimling.Creature.MenuSleep>
   <Rimling.Creature.MenuWake>Aufwecken</Rimling.Creature.MenuWake>
   <Rimling.Creature.MenuSkin>Anderer Begleiter ...</Rimling.Creature.MenuSkin>
+  <Rimling.Creature.SkinCurrent>{0} (das bin ich)</Rimling.Creature.SkinCurrent>
   <Rimling.Creature.MenuHide>Bis zum nächsten Start verstecken</Rimling.Creature.MenuHide>
   <Rimling.Creature.MenuSettings>Einstellungen</Rimling.Creature.MenuSettings>
 

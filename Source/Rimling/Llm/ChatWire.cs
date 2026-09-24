@@ -15,13 +15,27 @@ namespace Rimling.Llm
         static readonly Regex ThinkClose = new Regex(@"<\s*/\s*(think|thinking|reasoning)\s*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         // ---------- request ----------
-        public static JsonValue BuildMessages(List<LlmMessage> input, Func<string, JsonValue> reasoningFor)
+        // At most this many messages keep their images when the request is built (the newest ones). Older images
+        // are replaced by a short note: every image costs input tokens again on every step of the conversation.
+        public const int MaxImageMessages = 2;
+
+        const string ImagesOmittedNote = "[An image was attached here, but the current model cannot see images. Rely on text tools; the player can pick a model with image input in Rimling's settings.]";
+        const string ImagesOldNote = "[An earlier image was left out to save tokens. Take a new screenshot if you need to see the screen again.]";
+
+        // imagesAllowed: the model takes image input (or it is unknown). Images on user messages become OpenAI content
+        // parts; images of tool results (tool messages cannot carry images with most providers) follow in ONE synthetic
+        // user message right after the block of tool results they belong to.
+        public static JsonValue BuildMessages(List<LlmMessage> input, Func<string, JsonValue> reasoningFor, bool imagesAllowed = true)
         {
             var arr = JsonValue.NewArray();
-            foreach (var m in Sanitize(input))
+            var list = Sanitize(input);
+            var keep = ImageMessagesToKeep(list, imagesAllowed);
+            var toolImages = new List<LlmMessage>();
+            foreach (var m in list)
             {
-                var o = JsonValue.NewObject();
                 string role = string.IsNullOrEmpty(m.Role) ? "user" : m.Role;
+                if (role != "tool" && toolImages.Count > 0) { arr.Add(ToolImagesMessage(toolImages)); toolImages.Clear(); }
+                var o = JsonValue.NewObject();
                 o.Set("role", role);
                 if (role == "assistant" && m.ToolCalls != null && m.ToolCalls.Count > 0)
                 {
@@ -41,12 +55,89 @@ namespace Rimling.Llm
                 else if (role == "tool")
                 {
                     o.Set("tool_call_id", m.ToolCallId ?? "");
-                    o.Set("content", string.IsNullOrEmpty(m.Content) ? "(no output)" : m.Content);
+                    string text = string.IsNullOrEmpty(m.Content) ? "(no output)" : m.Content;
+                    if (m.HasImages)
+                    {
+                        if (keep.Contains(m))
+                        {
+                            toolImages.Add(m);
+                            text += "\n[" + CountValid(m.Images) + " image(s) of this result follow in the next message.]";
+                        }
+                        else text += "\n" + (imagesAllowed ? ImagesOldNote : ImagesOmittedNote);
+                    }
+                    o.Set("content", text);
+                }
+                else if (m.HasImages && role == "user")
+                {
+                    if (keep.Contains(m)) o["content"] = ContentParts(m.Content, m.Images);
+                    else o.Set("content", AppendNote(m.Content, imagesAllowed ? ImagesOldNote : ImagesOmittedNote));
                 }
                 else o.Set("content", m.Content ?? "");
                 arr.Add(o);
             }
+            if (toolImages.Count > 0) arr.Add(ToolImagesMessage(toolImages));
             return arr;
+        }
+
+        // The newest MaxImageMessages messages that carry valid images (none when images are not allowed).
+        static HashSet<LlmMessage> ImageMessagesToKeep(List<LlmMessage> list, bool imagesAllowed)
+        {
+            var keep = new HashSet<LlmMessage>();
+            if (!imagesAllowed) return keep;
+            for (int i = list.Count - 1; i >= 0 && keep.Count < MaxImageMessages; i--)
+            {
+                var m = list[i];
+                if (m != null && m.HasImages && (m.Role == "user" || m.Role == "tool") && CountValid(m.Images) > 0) keep.Add(m);
+            }
+            return keep;
+        }
+
+        static int CountValid(List<LlmImage> images)
+        {
+            int n = 0;
+            if (images != null) foreach (var img in images) if (img != null && img.IsValid) n++;
+            return n;
+        }
+
+        static string AppendNote(string text, string note) => string.IsNullOrEmpty(text) ? note : text + "\n" + note;
+
+        // [{type:text}, {type:image_url, image_url:{url:"data:<mime>;base64,..."}}...]
+        static JsonValue ContentParts(string text, List<LlmImage> images)
+        {
+            var parts = JsonValue.NewArray();
+            if (!string.IsNullOrEmpty(text)) parts.Add(JsonValue.NewObject().Set("type", "text").Set("text", text));
+            AddImageParts(parts, images);
+            if (parts.Count == 0) parts.Add(JsonValue.NewObject().Set("type", "text").Set("text", "(empty)"));
+            return parts;
+        }
+
+        static void AddImageParts(JsonValue parts, List<LlmImage> images)
+        {
+            if (images == null) return;
+            foreach (var img in images)
+            {
+                if (img == null || !img.IsValid) continue;
+                parts.Add(JsonValue.NewObject().Set("type", "image_url").Set("image_url", JsonValue.NewObject().Set("url", img.DataUrl)));
+            }
+        }
+
+        // One user message with the images of the tool results just before it.
+        static JsonValue ToolImagesMessage(List<LlmMessage> toolMessages)
+        {
+            var parts = JsonValue.NewArray();
+            var names = new List<string>();
+            foreach (var t in toolMessages)
+            {
+                string size = "";
+                if (t.Images != null)
+                    foreach (var img in t.Images)
+                        if (img != null && img.IsValid && img.Width > 0 && img.Height > 0) { size = " " + img.Width + "x" + img.Height; break; }
+                names.Add((string.IsNullOrEmpty(t.Name) ? "tool" : t.Name) + (string.IsNullOrEmpty(t.ToolCallId) ? "" : " (" + t.ToolCallId + ")") + size);
+            }
+            parts.Add(JsonValue.NewObject().Set("type", "text").Set("text",
+                "[Automatic message, not from the player] Image(s) returned by the tool call(s) above: " + string.Join(", ", names) + "."));
+            foreach (var t in toolMessages) AddImageParts(parts, t.Images);
+            return JsonValue.NewObject().Set("role", "user").Set("content", parts);
         }
 
         // Providers reject histories where an assistant tool call has no matching tool result or a tool
@@ -92,10 +183,24 @@ namespace Rimling.Llm
                 var fn = JsonValue.NewObject()
                     .Set("name", t.Name)
                     .Set("description", t.Description ?? "")
-                    .Set("parameters", Schema(t.ParametersSchema));
+                    .Set("parameters", SchemaFor(t));
                 arr.Add(JsonValue.NewObject().Set("type", "function").Set("function", fn));
             }
             return arr;
+        }
+
+        // The schema as the model sees it: mutating tools (and apply_actions) get the reserved "confirm" argument
+        // (ToolRegistry.SchemaWithReserved). Cached per (mutates, schema text).
+        static JsonValue SchemaFor(ToolDef t)
+        {
+            string key = (t.Mutates ? "M\u0001" : "R\u0001") + (t.ParametersSchema ?? "");
+            lock (schemaCache) { if (schemaCache.TryGetValue(key, out var hit)) return hit; }
+            string json;
+            try { json = ToolRegistry.SchemaWithReserved(t); }
+            catch (Exception e) { RLog.Debug("tool schema of " + t.Name + " unreadable: " + e.Message); json = t.ParametersSchema; }
+            var v = Schema(json);
+            lock (schemaCache) schemaCache[key] = v;
+            return v;
         }
 
         static JsonValue Schema(string schema)
@@ -108,7 +213,7 @@ namespace Rimling.Llm
                 if (v == null || !v.IsObject) v = JsonValue.Parse(EmptySchema);
                 if (!v.Has("type")) v.Set("type", "object");
                 if (v.GetString("type") == "object" && !v.Has("properties")) v["properties"] = JsonValue.NewObject();
-                if (schemaCache.Count > 500) schemaCache.Clear();
+                if (schemaCache.Count > 2000) schemaCache.Clear();
                 schemaCache[key] = v;
                 return v;
             }

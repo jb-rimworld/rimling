@@ -34,7 +34,8 @@ namespace Rimling.Creature
 
         public bool Sleeping => Mind.Sleeping;
         public bool CanWander => Mind.CanWander(Now);
-        public bool CanFlee => !Mind.Sleeping && !Mind.ChatOpen && !Mind.Listening && !Motion.Docked;
+        // never while a choice bubble is up: the player is moving the mouse to its buttons
+        public bool CanFlee => !Mind.Sleeping && !Mind.ChatOpen && !Mind.Listening && !Motion.Docked && !Choice.Active;
 
         public void OnClicked()
         {
@@ -98,21 +99,115 @@ namespace Rimling.Creature
 
         public void ShowBubbleInternal(string text, float seconds) => Bubble.Show(text, seconds, Now);
 
+        // A button of the choice bubble (plan card or offer) was clicked.
+        void OnChoiceClicked(ChoiceButton b)
+        {
+            float now = Now;
+            Mind.LastInteraction = now;
+            if (Choice.Kind == ChoiceKind.Plan)
+            {
+                switch (b)
+                {
+                    case ChoiceButton.Text: OpenChat(); return;
+                    case ChoiceButton.Yes: ResolvePlan(true, 0); break;
+                    case ChoiceButton.No: ResolvePlan(false, 0); break;
+                    case ChoiceButton.Trust:
+                        var s = RimlingMod.Settings;
+                        ResolvePlan(true, s != null ? s.TrustMinutesClamped : 5);
+                        break;
+                }
+            }
+            else if (Choice.Kind == ChoiceKind.Offer && (b == ChoiceButton.Yes || b == ChoiceButton.No))
+            {
+                var o = Choice.TakeOffer();
+                offerOpen = Choice.HasOffer;
+                if (o != null)
+                {
+                    if (b == ChoiceButton.Yes)
+                    {
+                        Mind.React(CreatureMood.Happy, 1.5f, now, "sparkle");
+                        RunOfferCallback(o.OnYes, "offer yes");
+                    }
+                    else
+                    {
+                        Sfx("pop");
+                        RunOfferCallback(o.OnNo, "offer no");
+                    }
+                    offerOpen = Choice.HasOffer;
+                }
+            }
+            Choice.Refresh(now);   // gone (or the next card) right away
+        }
+
+        // trustMinutes > 0: "Allow all X min" (PlanBroker only grants the time trust for Rimling's own cards).
+        void ResolvePlan(bool accept, int trustMinutes)
+        {
+            var p = PlanBroker.Current;
+            try
+            {
+                if (trustMinutes > 0) PlanBroker.Resolve(accept, trustMinutes);
+                else PlanBroker.Resolve(accept);
+            }
+            catch (Exception e) { CreatureLog.Error("plan resolve", e); }
+            float now = Now;
+            if (accept) Mind.React(CreatureMood.Happy, 1.5f, now, "sparkle");
+            else Sfx("pop");
+            if (accept && p != null && p.TrustMinutesGranted > 0)
+                ShowBubbleInternal("Rimling.Creature.TrustGranted".Translate(p.TrustMinutesGranted), 5f);
+        }
+
+        // Ends "allow all for X minutes" (right-click menu).
+        public void RevokeTrust()
+        {
+            try { PlanBroker.RevokeTrust(); } catch (Exception e) { CreatureLog.Error("revoke trust", e); }
+            Sfx("pop");
+            ShowBubbleInternal("Rimling.Creature.TrustRevoked".Translate(), 4f);
+        }
+
         public string AnnoyedLine() => ("Rimling.Creature.Annoyed" + CreatureRng.Range(1, 4)).Translate();
 
         // ================= actions (menu, clicks) =================
+        // Click on the creature: closes the chat only when the player can actually see and use it. A chat hidden
+        // behind a page or modal dialog (an absorbInputAroundWindow window above it) is brought up instead.
         public void ToggleChat()
         {
             var chat = RimlingServices.Chat;
             if (chat == null) { ShowBubbleInternal("Rimling.Creature.ChatUnavailable".Translate(), 4f); return; }
-            try { chat.Toggle(); } catch (Exception e) { CreatureLog.Error("chat toggle", e); }
+            bool open = false;
+            try { open = chat.IsOpen; } catch (Exception e) { CreatureLog.Error("chat state", e); }
+            if (open && !ChatCovered())
+            {
+                try { chat.Close(); } catch (Exception e) { CreatureLog.Error("chat close", e); }
+                return;
+            }
+            OpenChat();
         }
 
+        // Opens the chat (or brings an open one forward) with the cursor in the input field.
         public void OpenChat()
         {
             var chat = RimlingServices.Chat;
             if (chat == null) { ShowBubbleInternal("Rimling.Creature.ChatUnavailable".Translate(), 4f); return; }
-            try { chat.Open(); } catch (Exception e) { CreatureLog.Error("chat open", e); }
+            try { chat.FocusInput(); } catch (Exception e) { CreatureLog.Error("chat open", e); }
+        }
+
+        // The chat window is open but a window that absorbs input (page, modal dialog) lies above it in the stack,
+        // so it can neither be seen properly nor used (WindowStack.GetsInput). The chat window lives in the UI
+        // module, so it is found by its type name.
+        static bool ChatCovered()
+        {
+            try
+            {
+                var ws = Find.WindowStack;
+                if (ws == null) return false;
+                for (int i = ws.Count - 1; i >= 0; i--)
+                {
+                    var w = ws[i];
+                    if (w != null && w.GetType().Name == "Window_RimlingChat") return !ws.GetsInput(w);
+                }
+            }
+            catch (Exception e) { CreatureLog.Error("chat covered", e); }
+            return false;
         }
 
         public void StartListening()
@@ -144,6 +239,7 @@ namespace Rimling.Creature
                 RimlingMod.SaveSettings();
             }
             if (Mind.ExplicitActivity == CreatureActivity.Autopilot) Mind.ExplicitActivity = CreatureActivity.Idle;
+            try { RimlingServices.Brain?.StopTemporaryAutopilot(); } catch (Exception e) { CreatureLog.Error("stop temporary autopilot", e); }
             try { RimlingServices.Brain?.Cancel(); } catch (Exception e) { CreatureLog.Error("brain cancel", e); }
             Sfx("pop");
             ShowBubbleInternal("Rimling.Creature.AutopilotOff".Translate(), 4f);
@@ -209,6 +305,10 @@ namespace Rimling.Creature
         {
             Emotes.Clear();
             if (Bubble.IsHint) Bubble.Dismiss();
+            // an offer belongs to the game it was made in (trade, raid, quest): it lapses as a "no"
+            var o = Choice.TakeOffer();
+            offerOpen = Choice.HasOffer;
+            if (o != null) RunOfferCallback(o.OnNo, "offer no (game changed)");
             Motion.CancelPress();
             UiOccupancy.Compute(true);
         }
@@ -225,7 +325,7 @@ namespace Rimling.Creature
         }
 
         // ================= cached UI strings =================
-        struct Texts { public string tooltip, stop, stopTip, planHint; }
+        struct Texts { public string tooltip, stop, stopTip; }
 
         Texts Tr()
         {
@@ -236,10 +336,32 @@ namespace Rimling.Creature
                 txtTooltip = "Rimling.Creature.Tooltip".Translate();
                 txtStop = "Rimling.Creature.Stop".Translate();
                 txtStopTip = "Rimling.Creature.StopTip".Translate();
-                txtPlanHint = "Rimling.Creature.PlanHint".Translate();
+                stopTipTempMinutes = -1;
                 chipMeasured = false;
             }
-            return new Texts { tooltip = txtTooltip, stop = txtStop, stopTip = txtStopTip, planHint = txtPlanHint };
+            return new Texts { tooltip = txtTooltip, stop = txtStop, stopTip = txtStopTip };
         }
+
+        // STOP chip tooltip; for a temporary autopilot ("take over for a while") with the minutes left.
+        string stopTipTemp;
+        int stopTipTempMinutes = -1;
+
+        string StopTip()
+        {
+            var t = Tr();
+            var s = RimlingMod.Settings;
+            bool temp = Mind.TempAutopilot && (s == null || s.mode != CompanionMode.Autopilot);
+            if (!temp) return t.stopTip;
+            int minutes = MinutesLeft(Mind.TempAutopilotSecondsLeft);
+            if (stopTipTemp == null || minutes != stopTipTempMinutes)
+            {
+                stopTipTempMinutes = minutes;
+                stopTipTemp = "Rimling.Creature.StopTipTemp".Translate(minutes);
+            }
+            return stopTipTemp;
+        }
+
+        // Whole minutes left, rounded up (at least 1 while anything is left).
+        public static int MinutesLeft(double seconds) => seconds <= 0.0 ? 0 : Math.Max(1, (int)Math.Ceiling(seconds / 60.0));
     }
 }

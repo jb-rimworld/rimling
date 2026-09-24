@@ -8,18 +8,65 @@ using static Rimling.UI.UiUtil;
 namespace Rimling.UI
 {
     // The approval card pinned above the chat input while PlanBroker holds a plan ("Rimling would like to…").
+    // Buttons: "Do it" / "Not now" / "Allow all for X min" (X = settings.trustMinutesDefault). The last one approves
+    // this card and lets Rimling's own brain act without cards for X real minutes (PlanBroker.Resolve(true, X)); it is
+    // only offered where PlanBroker.CanGrantTrust allows it (never for outside AI programs or offers such as pacts).
+    // When the three labels do not fit side by side, "Do it | Not now" stay on top and the trust button gets its own
+    // full-width row.
     public static class PlanCardDrawer
     {
         const int MaxLines = 7;
         const float ButtonsH = 32f;
         const float ButtonGap = 6f;
-        const float NarrowButtonW = 100f;   // below this per-button width, the 3 buttons wrap onto 2 rows
+        const float ButtonTextPad = 20f;
         static readonly Color CardBg = new Color(0.16f, 0.15f, 0.10f, 0.97f);
         static readonly Color CardBorder = new Color(1f, 0.86f, 0.45f, 0.8f);
+        static readonly Color HighlightBorder = new Color(1f, 0.93f, 0.55f, 1f);
 
-        // At the chat window's minimum width the card is too narrow for "Yes / Do all / Better not" side by side.
-        static bool Narrow(float innerWidth) => (innerWidth - 16f) / 3f < NarrowButtonW;
-        static float ButtonsAreaH(float innerWidth) => Narrow(innerWidth) ? ButtonsH * 2f + ButtonGap : ButtonsH;
+        // ---- button labels (cached per language and trust minutes; widths measured once) ----
+        static string doLabel, notNowLabel, trustLabel, doTip, notNowTip, trustTip;
+        static float widestLabel;
+        static int labelsMinutes = -1;
+        static LoadedLanguage labelsLang;
+
+        static int TrustMinutes()
+        {
+            try { return RimlingMod.Settings?.TrustMinutesClamped ?? 5; } catch { return 5; }
+        }
+
+        static void EnsureLabels()
+        {
+            int mins = TrustMinutes();
+            var lang = LanguageDatabase.activeLanguage;
+            if (doLabel != null && mins == labelsMinutes && ReferenceEquals(lang, labelsLang)) return;
+            labelsMinutes = mins;
+            labelsLang = lang;
+            doLabel = T("Rimling.UI.C2.PlanDo");
+            notNowLabel = T("Rimling.UI.C2.PlanNotNow");
+            trustLabel = T("Rimling.UI.C2.PlanTrust", mins);
+            doTip = T("Rimling.UI.C2.PlanDoTip");
+            notNowTip = T("Rimling.UI.C2.PlanNotNowTip");
+            trustTip = T("Rimling.UI.C2.PlanTrustTip", mins);
+            var font = Text.Font;
+            Text.Font = GameFont.Small;
+            widestLabel = Mathf.Max(Text.CalcSize(doLabel).x, Mathf.Max(Text.CalcSize(notNowLabel).x, Text.CalcSize(trustLabel).x));
+            Text.Font = font;
+        }
+
+        static bool ShowTrust(PendingPlan p)
+        {
+            try { return PlanBroker.CanGrantTrust(p); } catch { return false; }
+        }
+
+        // Too narrow for the three labels side by side (two buttons always fit at the chat's minimum width).
+        static bool Narrow(float innerWidth, bool trust)
+        {
+            if (!trust) return false;
+            EnsureLabels();
+            return (innerWidth - 2f * ButtonGap) / 3f < widestLabel + ButtonTextPad;
+        }
+
+        static float ButtonsAreaH(float innerWidth, bool trust) => Narrow(innerWidth, trust) ? ButtonsH * 2f + ButtonGap : ButtonsH;
 
         public static bool IsPending(PendingPlan p) => p != null && p.Decision == null && p.Calls != null && p.Calls.Count > 0;
 
@@ -79,19 +126,32 @@ namespace Rimling.UI
             if (n > MaxLines) h += 16f;
             if (p.Waiter != null) h += 16f;
             Text.Font = GameFont.Small;
-            h += ButtonsAreaH(tw) + 12f;
+            h += ButtonsAreaH(tw, ShowTrust(p)) + 12f;
             return Mathf.Min(h, maxHeight);
         }
 
         static int SafeCount(PendingPlan p) { try { return p.Calls.Count; } catch { return 0; } }
         static PlannedCall SafeGet(PendingPlan p, int i) { try { return i < p.Calls.Count ? p.Calls[i] : null; } catch { return null; } }
 
-        public static void Draw(Rect r, PendingPlan p)
+        // highlight: 0..1, pulses the border while the card has just appeared (chat opened with a pending plan, or a
+        // new plan arrived) so the player's eye finds it.
+        public static void Draw(Rect r, PendingPlan p, float highlight = 0f)
         {
             if (!IsPending(p)) return;
             Widgets.DrawBoxSolid(r, CardBg);
-            GUI.color = CardBorder;
-            Widgets.DrawBox(r, 1);
+            if (highlight > 0.001f)
+            {
+                float pulse = 0.55f + 0.45f * Mathf.Sin(Time.realtimeSinceStartup * 7f);
+                float a = Mathf.Clamp01(highlight) * pulse;
+                Widgets.DrawBoxSolid(r, new Color(1f, 0.85f, 0.35f, 0.12f * a));
+                GUI.color = new Color(HighlightBorder.r, HighlightBorder.g, HighlightBorder.b, Mathf.Lerp(0.8f, 1f, a));
+                Widgets.DrawBox(r, 3);
+            }
+            else
+            {
+                GUI.color = CardBorder;
+                Widgets.DrawBox(r, 1);
+            }
             GUI.color = Color.white;
             var inner = r.ContractedBy(10f);
             float y = inner.y;
@@ -99,7 +159,8 @@ namespace Rimling.UI
             LabelColored(new Rect(inner.x, y, inner.width, 24f), Title(p), Warn);
             y += 26f;
 
-            float buttonsAreaH = ButtonsAreaH(inner.width);
+            bool trust = ShowTrust(p);
+            float buttonsAreaH = ButtonsAreaH(inner.width, trust);
             float listBottom = inner.yMax - buttonsAreaH - 4f;
             Text.Font = GameFont.Tiny;
             var summary = Summary(p);
@@ -145,38 +206,61 @@ namespace Rimling.UI
             }
             Text.Font = GameFont.Small;
 
-            if (!Narrow(inner.width))
+            DrawButtons(inner, trust);
+        }
+
+        static void DrawButtons(Rect inner, bool trust)
+        {
+            EnsureLabels();
+            Text.Font = GameFont.Small;
+            Rect yes, no, all = default(Rect);
+            if (!trust)
             {
-                float bw = (inner.width - 16f) / 3f;
-                var yes = new Rect(inner.x, inner.yMax - ButtonsH, bw, ButtonsH);
-                var all = new Rect(inner.x + bw + 8f, inner.yMax - ButtonsH, bw, ButtonsH);
-                var no = new Rect(inner.x + 2f * (bw + 8f), inner.yMax - ButtonsH, bw, ButtonsH);
-                if (Widgets.ButtonText(yes, T("Rimling.UI.Plan.Yes"))) Resolve(true);
-                if (Widgets.ButtonText(all, T("Rimling.UI.Plan.All"))) Resolve(true, true);
-                TooltipHandler.TipRegion(all, T("Rimling.UI.Plan.AllTip"));
-                if (Widgets.ButtonText(no, T("Rimling.UI.Plan.No"))) Resolve(false);
+                float bw = (inner.width - ButtonGap) / 2f;
+                yes = new Rect(inner.x, inner.yMax - ButtonsH, bw, ButtonsH);
+                no = new Rect(yes.xMax + ButtonGap, yes.y, bw, ButtonsH);
+            }
+            else if (!Narrow(inner.width, true))
+            {
+                float bw = (inner.width - 2f * ButtonGap) / 3f;
+                yes = new Rect(inner.x, inner.yMax - ButtonsH, bw, ButtonsH);
+                no = new Rect(yes.xMax + ButtonGap, yes.y, bw, ButtonsH);
+                all = new Rect(no.xMax + ButtonGap, yes.y, bw, ButtonsH);
             }
             else
             {
-                // Too narrow for 3 buttons side by side: Yes/No on top, the "do all" shortcut gets its own
-                // full-width row below so it stays easy to hit.
-                float topY = inner.yMax - ButtonsAreaH(inner.width);
-                float bw2 = (inner.width - 8f) / 2f;
-                var yes = new Rect(inner.x, topY, bw2, ButtonsH);
-                var no = new Rect(inner.x + bw2 + 8f, topY, bw2, ButtonsH);
-                var all = new Rect(inner.x, inner.yMax - ButtonsH, inner.width, ButtonsH);
-                if (Widgets.ButtonText(yes, T("Rimling.UI.Plan.Yes"))) Resolve(true);
-                if (Widgets.ButtonText(no, T("Rimling.UI.Plan.No"))) Resolve(false);
-                if (Widgets.ButtonText(all, T("Rimling.UI.Plan.All"))) Resolve(true, true);
-                TooltipHandler.TipRegion(all, T("Rimling.UI.Plan.AllTip"));
+                // Two rows: the quick yes/no on top, the trust button full width below so its longer label fits.
+                float topY = inner.yMax - ButtonsAreaH(inner.width, true);
+                float bw = (inner.width - ButtonGap) / 2f;
+                yes = new Rect(inner.x, topY, bw, ButtonsH);
+                no = new Rect(yes.xMax + ButtonGap, topY, bw, ButtonsH);
+                all = new Rect(inner.x, inner.yMax - ButtonsH, inner.width, ButtonsH);
+            }
+            TooltipHandler.TipRegion(yes, doTip);
+            TooltipHandler.TipRegion(no, notNowTip);
+            if (Widgets.ButtonText(yes, doLabel)) { Resolve(true, 0); return; }
+            if (Widgets.ButtonText(no, notNowLabel)) { Resolve(false, 0); return; }
+            if (trust)
+            {
+                TooltipHandler.TipRegion(all, trustTip);
+                if (Widgets.ButtonText(all, trustLabel)) Resolve(true, labelsMinutes > 0 ? labelsMinutes : TrustMinutes());
             }
         }
 
-        static void Resolve(bool accept, bool all = false)
+        // trustMinutes > 0: "Allow all for X min" (PlanBroker.Resolve(true, X)); 0: a plain "Do it" / "Not now".
+        static void Resolve(bool accept, int trustMinutes)
         {
-            try { PlanBroker.Resolve(accept, all); }
+            try
+            {
+                if (trustMinutes > 0) PlanBroker.Resolve(accept, trustMinutes);
+                else PlanBroker.Resolve(accept);
+            }
             catch (Exception e) { UiLog.Warn("plan resolve", e); }
             try { RimlingServices.Creature?.React(accept ? CreatureMood.Happy : CreatureMood.Neutral, 1.5f); } catch { }
+            if (accept && trustMinutes > 0)
+            {
+                try { RimlingServices.Creature?.Emote("heart", 2f); } catch { }
+            }
         }
     }
 }

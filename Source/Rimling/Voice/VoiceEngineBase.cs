@@ -11,6 +11,7 @@ namespace Rimling.Voice
         public abstract string Id { get; }
         public string DisplayName { get; protected set; } = "";
         public virtual bool IsPaid => false;               // subject to the USD spending caps
+        public virtual string LogName => Id;               // English, for the log (engine, model, voice; never a key)
         public CancellationToken Cancel;
         public VoiceErrorKind LastErrorKind;
         public string LastErrorDetail;
@@ -33,6 +34,7 @@ namespace Rimling.Voice
         public abstract string Id { get; }
         public string DisplayName { get; protected set; } = "";
         public virtual bool IsPaid => false;               // subject to the USD spending caps
+        public virtual string LogName => Id;               // English, for the log (engine, model; never a key)
         public CancellationToken Cancel;
         public VoiceErrorKind LastErrorKind;
         public string LastErrorDetail;

@@ -5,10 +5,13 @@ using UnityEngine;
 
 namespace Rimling.Core
 {
-    // Holds mutating calls for player approval when confirmMode == AskFirst.
+    // Holds mutating calls for player approval (settings.approvalMode, see NeedsApproval).
     // Brain plans: Propose(...) on the main thread, callback on resolve.
     // MCP plans: HoldForApproval(...) from a worker thread; calls of the same agent turn (or of external clients)
     // arriving within 1.5 s join one card.
+    // Trust: "approve everything for X minutes" (Resolve(accept, trustMinutes) / GrantTrust) lets RIMLING'S OWN brain
+    // act without cards for a while: in-process turns (callers Brain/Autopilot) and MCP calls of its own CLI session
+    // (AgentToken → bound to an AgentTurn). External MCP clients (normal token, no AgentTurn) never get it.
     public static class PlanBroker
     {
         static PendingPlan current;
@@ -19,14 +22,59 @@ namespace Rimling.Core
 
         public static PendingPlan Current { get { lock (gate) return current; } }
 
-        public static bool NeedsApproval(ToolDef def, ToolCaller caller)
+        // Any thread. Does this call need the player's OK before it runs?
+        //   caller: ToolCaller.Brain / Autopilot = Rimling's own brain (in-process, or an MCP call bound to its
+        //           AgentTurn: pass turn.Caller); ToolCaller.Mcp = external MCP client; User = the player (never asks).
+        //   confirmRequested: the model set the reserved argument "confirm": true (ToolRegistry.StripReserved).
+        // Rules: not mutating → no. AlwaysAllow → no. Own brain with active trust → no. Autopilot (an explicit opt-in to
+        // act) → only when the model itself asked (confirmRequested). AlwaysAsk → yes. Auto → only when confirmRequested.
+        // apply_actions: callers check its inner items (it is Mutates=true only as a container).
+        public static bool NeedsApproval(ToolDef def, ToolCaller caller, bool confirmRequested = false)
         {
             var s = RimlingMod.Settings;
             if (def == null || !def.Mutates) return false;
             if (caller == ToolCaller.User) return false;
-            if (caller == ToolCaller.Autopilot) return false; // autopilot is an explicit opt-in to act
-            return s != null && s.confirmMode == ConfirmMode.AskFirst;
+            if (s == null) return false;
+            var mode = s.approvalMode;
+            if (mode == ApprovalMode.AlwaysAllow) return false;
+            if (IsOwnBrain(caller) && TrustActive) return false;
+            if (caller == ToolCaller.Autopilot) return confirmRequested;
+            if (mode == ApprovalMode.AlwaysAsk) return true;
+            return confirmRequested;   // Auto
         }
+
+        // Callers that count as Rimling's own brain for trust (MCP: only calls bound to its AgentTurn, via turn.Caller).
+        public static bool IsOwnBrain(ToolCaller caller) => caller == ToolCaller.Brain || caller == ToolCaller.Autopilot;
+
+        // ---------- time-limited trust ----------
+
+        static double trustUntil;     // RealtimeApprox seconds; 0 = none
+
+        // Any thread. Seconds left of "approve everything" for Rimling's own brain (0 = none).
+        public static double TrustSecondsLeft { get { lock (gate) return Math.Max(0.0, trustUntil - RealtimeApprox()); } }
+        public static bool TrustActive => TrustSecondsLeft > 0.0;
+
+        // Any thread. Trusts Rimling's own brain for `minutes` real minutes (clamped 1..240; <= 0 revokes).
+        public static void GrantTrust(double minutes)
+        {
+            if (minutes <= 0) { RevokeTrust(); return; }
+            minutes = Math.Min(240.0, Math.Max(1.0, minutes));
+            lock (gate) trustUntil = RealtimeApprox() + minutes * 60.0;
+            RaiseChangedAnyThread();
+        }
+
+        // Any thread. Ends the time trust and the "do all of it" trust of a running agent turn.
+        public static void RevokeTrust()
+        {
+            lock (gate) { trustUntil = 0; trustTurn = null; }
+            RaiseChangedAnyThread();
+        }
+
+        // May accepting this card grant time trust? Only for cards of Rimling's own brain: not for external MCP
+        // clients' holds, not for offers (pacts), not for cards proposed by an MCP call that is not bound to an agent
+        // turn (e.g. offer_pact called by an external client). The UI shows the "approve for X minutes" button only then.
+        public static bool CanGrantTrust(PendingPlan p) =>
+            p != null && !p.IsOffer && !p.IsExternal && !(p.Caller == ToolCaller.Mcp && p.Turn == null);
 
         // Snapshot for UI iteration (main thread).
         public static List<PlannedCall> SnapshotCalls()
@@ -35,12 +83,13 @@ namespace Rimling.Core
         }
 
         // MAIN THREAD
-        public static PendingPlan Propose(List<PlannedCall> calls, ToolCaller caller, string summary, Action<PendingPlan> resolved)
+        // isOffer: the card is an offer the model makes (e.g. a pact), not held actions (no trust button).
+        public static PendingPlan Propose(List<PlannedCall> calls, ToolCaller caller, string summary, Action<PendingPlan> resolved, bool isOffer = false)
         {
             lock (gate)
             {
                 if (current != null && current.Decision == null) { var old = current; var oldCb = onResolved; ResolveInternal(false); if (oldCb != null) RimlingMainThread.Enqueue(() => { try { oldCb(old); } catch (Exception e) { RLog.Exception("plan callback", e); } }); }
-                current = new PendingPlan { Id = "p" + (++seq), Calls = calls, Caller = caller, Summary = summary, CreatedAt = RealtimeApprox() };
+                current = new PendingPlan { Id = "p" + (++seq), Calls = calls, Caller = caller, Summary = summary, CreatedAt = RealtimeApprox(), IsOffer = isOffer };
                 onResolved = resolved;
             }
             RaiseChanged();
@@ -55,7 +104,8 @@ namespace Rimling.Core
         {
             if (RimlingMainThread.IsMainThread) { RLog.Error("PlanBroker.HoldForApproval called on the main thread — refusing (would freeze the game)."); return false; }
             if (turn != null && turn.Ended) return false;
-            lock (gate) { if (turn != null && ReferenceEquals(trustTurn, turn)) return true; }
+            // Own CLI session (bound turn): its "do all of it" trust, or the time trust. External clients: never.
+            lock (gate) { if (turn != null && (ReferenceEquals(trustTurn, turn) || trustUntil > RealtimeApprox())) return true; }
             PendingPlan plan;
             try
             {
@@ -114,8 +164,24 @@ namespace Rimling.Core
             else RimlingMainThread.Enqueue(RaiseChanged);
         }
 
-        // MAIN THREAD (UI buttons). acceptAll: approve this card AND the rest of the current request.
+        // MAIN THREAD (UI buttons). acceptAll: approve this card AND the rest of the current request, and trust
+        // Rimling's own brain for settings.trustMinutesDefault minutes (same as Resolve(accept, trustMinutes)).
         public static void Resolve(bool accept, bool acceptAll = false)
+        {
+            if (!acceptAll) { ResolveCore(accept, 0); return; }
+            var s = RimlingMod.Settings;
+            ResolveCore(accept, s != null ? s.TrustMinutesClamped : 5);
+        }
+
+        // MAIN THREAD (UI buttons). trustMinutes > 0 with accept: approve this card, the rest of the current request
+        // ("do all of it": PendingPlan.AcceptAll) and trust Rimling's own brain for that many real minutes (only when
+        // CanGrantTrust: never for an external MCP client's card or an offer). trustMinutes <= 0: a plain yes/no.
+        public static void Resolve(bool accept, int trustMinutes)
+        {
+            ResolveCore(accept, trustMinutes);
+        }
+
+        static void ResolveCore(bool accept, int trustMinutes)
         {
             Action<PendingPlan> cb;
             PendingPlan p;
@@ -124,9 +190,15 @@ namespace Rimling.Core
                 p = current;
                 if (p == null || p.Decision != null) return;
                 cb = onResolved;
-                p.AcceptAll = accept && acceptAll;
+                p.AcceptAll = accept && trustMinutes > 0;
                 // "Do all of it" on an MCP card trusts the rest of that agent turn only (never other clients).
                 if (p.AcceptAll && p.Waiter != null && p.Turn != null && !p.Turn.Ended) trustTurn = p.Turn;
+                if (p.AcceptAll && CanGrantTrust(p))
+                {
+                    int minutes = Math.Min(240, Math.Max(1, trustMinutes));
+                    trustUntil = Math.Max(trustUntil, RealtimeApprox() + minutes * 60.0);
+                    p.TrustMinutesGranted = minutes;
+                }
                 ResolveInternal(accept);
             }
             try { cb?.Invoke(p); } catch (Exception e) { RLog.Exception("plan callback", e); }
@@ -153,12 +225,14 @@ namespace Rimling.Core
                 if (current != null && current.Decision == null) { p = current; cb = onResolved; ResolveInternal(false); }
                 current = null;
                 trustTurn = null;
+                if (gameChanged) trustUntil = 0;   // trust was given for the game the player was looking at
             }
             if (!gameChanged) { try { cb?.Invoke(p); } catch (Exception e) { RLog.Exception("plan callback", e); } }
             RaiseChanged();
         }
 
         static void RaiseChanged() { try { Changed?.Invoke(); } catch (Exception e) { RLog.Exception("plan changed", e); } }
+        static void RaiseChangedAnyThread() { if (RimlingMainThread.IsMainThread) RaiseChanged(); else RimlingMainThread.Enqueue(RaiseChanged); }
 
         // Time.realtimeSinceStartup is main-thread only; use a monotonic clock that works everywhere.
         static readonly System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();

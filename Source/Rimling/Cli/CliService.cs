@@ -24,14 +24,16 @@ namespace Rimling.Cli
         {
             var st = new CliStatus { Kind = kind };
             string name = CliKinds.DisplayName(kind);
+            // The program to install/find (the compatible mode runs Claude Code).
+            string prog = CliKinds.UsesClaudeBinary(kind) ? CliKinds.DisplayName(CliKind.ClaudeCode) : name;
             try
             {
                 string exe = CliLocator.Find(kind, refresh: true);
                 bool badOverride = CliLocator.OverrideInvalid(kind);
                 if (exe == null)
                 {
-                    st.Message = CliText.T("Rimling.Cli.Status.NotFound", name);
-                    if (badOverride) st.Message = CliText.T("Rimling.Cli.Status.OverrideMissing", name) + " " + st.Message;
+                    st.Message = CliText.T("Rimling.Cli.Status.NotFound", prog);
+                    if (badOverride) st.Message = CliText.T("Rimling.Cli.Status.OverrideMissing", prog) + " " + st.Message;
                     return Remember(st);
                 }
                 st.Found = true;
@@ -43,8 +45,8 @@ namespace Rimling.Cli
                 st.Version = ParseVersion(ver.Stdout + "\n" + ver.Stderr);
                 if (st.Version == null && (ver.TimedOut || ver.Error != null || (ver.ExitCode ?? 1) != 0))
                 {
-                    st.Message = CliText.T("Rimling.Cli.Status.NoAnswer", name);
-                    if (badOverride) st.Message = CliText.T("Rimling.Cli.Status.OverrideMissing", name) + " " + st.Message;
+                    st.Message = CliText.T("Rimling.Cli.Status.NoAnswer", prog);
+                    if (badOverride) st.Message = CliText.T("Rimling.Cli.Status.OverrideMissing", prog) + " " + st.Message;
                     return Remember(st);
                 }
 
@@ -78,6 +80,14 @@ namespace Rimling.Cli
                         if (st.LoggedIn == true && all.Contains("chatgpt")) plan = "ChatGPT";
                         break;
                     }
+                    case CliKind.QwenCode:
+                        // No status command since `qwen auth` was removed: read whether a provider is set up.
+                        st.LoggedIn = QwenSetup.Configured(out _);
+                        break;
+                    case CliKind.ClaudeCompatible:
+                        // Nothing to sign in to: the provider key and address come from Rimling's settings.
+                        st.LoggedIn = CliCompat.Configured(RimlingMod.Settings, out _);
+                        break;
                     default:
                         // agy: no side-effect-free status command is known (`agy models` may open a browser
                         // login when signed out), so only the token file is checked.
@@ -86,12 +96,21 @@ namespace Rimling.Cli
                 }
 
                 string v = st.Version ?? "";
-                if (st.LoggedIn == false) st.Message = CliText.T("Rimling.Cli.Status.NotSignedIn", name);
+                if (kind == CliKind.ClaudeCompatible)
+                {
+                    var cs = RimlingMod.Settings;
+                    string provider = CliCompat.ProviderName(cs);
+                    if (st.LoggedIn == true) st.Message = CliText.T("Rimling.Cli.Status.CompatReady", CliKinds.DisplayName(CliKind.ClaudeCode), v, provider);
+                    else { CliCompat.Configured(cs, out string why); st.Message = CliText.T("Rimling.Cli.Status.CompatFound", CliKinds.DisplayName(CliKind.ClaudeCode), v) + " " + why; }
+                }
+                else if (kind == CliKind.QwenCode && st.LoggedIn == false) st.Message = CliText.T("Rimling.Cli.Status.QwenNotSetUp", name, v);
+                else if (kind == CliKind.QwenCode && st.LoggedIn == true) st.Message = CliText.T("Rimling.Cli.Status.QwenReady", name, v);
+                else if (st.LoggedIn == false) st.Message = CliText.T("Rimling.Cli.Status.NotSignedIn", name);
                 else if (kind == CliKind.Antigravity && !AgyHome.Consent) st.Message = CliText.T("Rimling.Cli.Status.AgyNeedsConsent", name, v);
                 else if (st.LoggedIn == true)
                     st.Message = string.IsNullOrEmpty(plan) ? CliText.T("Rimling.Cli.Status.Ready", name, v) : CliText.T("Rimling.Cli.Status.ReadyPlan", name, v, PlanLabel(plan));
                 else st.Message = CliText.T("Rimling.Cli.Status.SignInUnknown", name, v);
-                if (badOverride) st.Message = CliText.T("Rimling.Cli.Status.OverrideMissing", name) + " " + st.Message;
+                if (badOverride) st.Message = CliText.T("Rimling.Cli.Status.OverrideMissing", prog) + " " + st.Message;
                 st.Message = st.Message.Replace("  ", " ").Replace(" .", ".");
             }
             catch (Exception e)
@@ -104,7 +123,14 @@ namespace Rimling.Cli
 
         CliStatus Remember(CliStatus st)
         {
-            lock (gate) last[st.Kind] = st;
+            CliStatus prev;
+            lock (gate)
+            {
+                last.TryGetValue(st.Kind, out prev);
+                last[st.Kind] = st;
+            }
+            // Signed in/out or found/lost since the last check: ask the program for its models again.
+            if (prev != null && (prev.LoggedIn != st.LoggedIn || prev.Path != st.Path)) CliModelCatalog.Forget(st.Kind);
             RLog.Debug("cli: detect " + st.Kind + ": found=" + st.Found + " version=" + st.Version + " loggedIn=" + st.LoggedIn);
             return st;
         }
@@ -154,6 +180,7 @@ namespace Rimling.Cli
 
         bool DoLogin(CliKind kind, string name, out string msg)
         {
+            if (kind == CliKind.ClaudeCompatible) return CompatLogin(out msg);
             string exe = CliLocator.Find(kind, refresh: true);
             if (exe == null) { msg = CliText.T("Rimling.Cli.Status.NotFound", name); return false; }
 
@@ -161,10 +188,12 @@ namespace Rimling.Cli
             var before = Detect(kind);
             if (before.LoggedIn == true) { msg = CliText.T("Rimling.Cli.Login.Success", name); return true; }
 
-            if (kind == CliKind.Antigravity)
+            if (kind == CliKind.Antigravity || kind == CliKind.QwenCode)
             {
                 // Not signed in yet (the player still has to do it in the window) → false + instructions.
-                if (CliTerminal.Open(exe, new string[0], out string termErr)) { msg = CliText.T("Rimling.Cli.Login.Terminal", name); return false; }
+                // Qwen Code: the provider is chosen with /auth inside qwen (`qwen auth` was removed).
+                string okKey = kind == CliKind.QwenCode ? "Rimling.Cli.Login.QwenTerminal" : "Rimling.Cli.Login.Terminal";
+                if (CliTerminal.Open(exe, new string[0], out string termErr)) { msg = CliText.T(okKey, name); return false; }
                 RLog.Debug("cli: terminal failed: " + termErr);
                 msg = CliText.T("Rimling.Cli.Login.TerminalFailed", name, CliKinds.LoginCommand(kind));
                 return false;
@@ -196,6 +225,33 @@ namespace Rimling.Cli
             }
         }
 
+        // ClaudeCompatible has no sign-in: the player pastes the provider's key into Rimling's settings. "Log in"
+        // opens the provider's key page in the browser (main thread) and says what to do.
+        bool CompatLogin(out string msg)
+        {
+            var s = RimlingMod.Settings;
+            string provider = CliCompat.ProviderName(s);
+            if (CliLocator.Find(CliKind.ClaudeCompatible, refresh: true) == null)
+            {
+                msg = CliText.T("Rimling.Cli.Status.NotFound", CliKinds.DisplayName(CliKind.ClaudeCode));
+                return false;
+            }
+            if (CliCompat.Configured(s, out string why))
+            {
+                msg = CliText.T("Rimling.Cli.Login.CompatReady", provider);
+                return true;
+            }
+            string url = CliCompat.KeyPageUrl(s);
+            if (CliCompat.Key(s).Length == 0 && !string.IsNullOrEmpty(url))
+            {
+                RimlingMainThread.Enqueue(() => { try { UnityEngine.Application.OpenURL(url); } catch (Exception e) { RLog.Exception("cli: open key page", e); } });
+                msg = CliText.T("Rimling.Cli.Login.CompatKeyPage", provider, url);
+                return false;
+            }
+            msg = why;
+            return false;
+        }
+
         static void Reply(Action<bool, string> onDone, bool ok, string msg)
         {
             if (onDone == null) return;
@@ -208,8 +264,32 @@ namespace Rimling.Cli
             {
                 case CliKind.ClaudeCode: return CliText.T("Rimling.Cli.Explain.ClaudeCode");
                 case CliKind.Codex: return CliText.T("Rimling.Cli.Explain.Codex");
+                case CliKind.QwenCode: return CliText.T("Rimling.Cli.Explain.QwenCode");
+                case CliKind.ClaudeCompatible: return CliText.T("Rimling.Cli.Explain.ClaudeCompatible", CliCompat.ProviderName(RimlingMod.Settings));
                 default: return CliText.T("Rimling.Cli.Explain.Antigravity");
             }
+        }
+
+        // ---- round 2: models and effort levels per CLI (CliModelCatalog: asks the program, cached) ----
+        public CliModelOptions ListModels(CliKind kind)
+        {
+            try { return CliModelCatalog.List(kind) ?? new CliModelOptions { Kind = kind }; }
+            catch (Exception e)
+            {
+                RLog.Exception("cli: list models", e);
+                return new CliModelOptions { Kind = kind };
+            }
+        }
+
+        public void ListModelsAsync(CliKind kind, Action<CliModelOptions> onDone)
+        {
+            Task.Run(() =>
+            {
+                CliModelOptions o;
+                try { o = ListModels(kind); }
+                catch (Exception e) { RLog.Exception("cli: list models", e); o = new CliModelOptions { Kind = kind }; }
+                RimlingMainThread.Enqueue(() => { try { onDone?.Invoke(o); } catch (Exception e) { RLog.Exception("cli: list models callback", e); } });
+            });
         }
 
         static string ParseVersion(string text)

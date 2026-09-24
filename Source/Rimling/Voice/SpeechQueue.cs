@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Rimling.Core;
+using Verse;
 
 namespace Rimling.Voice
 {
@@ -134,6 +135,12 @@ namespace Rimling.Voice
                 if (!head.Reported && head.OnResult != null) { head.Reported = true; Report(head, false, why); }
                 if (!head.IsTest)
                 {
+                    // Tell the player (throttled) instead of babbling without explanation.
+                    if (head.FailKind != VoiceErrorKind.Cancelled)
+                    {
+                        try { VoiceStatus.Notice("tts-fail-" + head.FailKind, "Rimling.Voice.SpeechFailedBabble".Translate().Formatted(why)); }
+                        catch (Exception e) { VoiceLog.Exception("tts-notice", "speech failure notice", e); }
+                    }
                     var rest = string.Join(" ", head.Chunks.GetRange(head.FailedAt, head.Chunks.Count - head.FailedAt));
                     var babble = BabbleAudio(rest, head.BabblePitch);
                     if (babble != null) player.PlayVoice(babble);

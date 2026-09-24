@@ -13,6 +13,11 @@ namespace Rimling.Creature
     {
         public CompanionSkinDef Def;
         public Texture2D Front, FrontGlow, FrontBlink, FrontTalk, Side, SideGlow, SideBlink;
+        // Optional side walk cycle: <texPath>/side_walk_0 .. side_walk_N (+ side_walk_N_glow), same 256 canvas as
+        // side.png. Used only while walking; null when the skin has fewer than 2 frames (then: side + bob).
+        public Texture2D[] Walk, WalkGlow;
+        public int WalkFrameCount => Walk != null ? Walk.Length : 0;
+        public const int MaxWalkFrames = 8;
         public Rect BodyN = new Rect(0.08f, 0.04f, 0.84f, 0.93f);   // fallback when the PNGs cannot be measured
         public float FootN = 0.97f;
         public bool Valid => Front != null;
@@ -60,6 +65,7 @@ namespace Rimling.Creature
                 // A skin without a side view simply walks facing front.
                 a.Side = a.Front; a.SideGlow = a.FrontGlow; a.SideBlink = a.FrontBlink;
             }
+            a.LoadWalkFrames(p);
             if (a.Front == null)
             {
                 CreatureLog.Warn("notex-" + def.defName, "skin " + def.defName + " has no texture at Textures/" + p + "/front.png.");
@@ -68,6 +74,22 @@ namespace Rimling.Creature
             try { a.MeasureBounds(def, p); }
             catch (Exception e) { CreatureLog.Error("skin bounds " + def.defName, e); }
             return a;
+        }
+
+        void LoadWalkFrames(string p)
+        {
+            var frames = new List<Texture2D>(4);
+            var glows = new List<Texture2D>(4);
+            for (int i = 0; i < MaxWalkFrames; i++)
+            {
+                var t = Tex(p + "/side_walk_" + i);
+                if (t == null) break;
+                frames.Add(t);
+                glows.Add(Tex(p + "/side_walk_" + i + "_glow") ?? SideGlow);
+            }
+            if (frames.Count < 2) return;
+            Walk = frames.ToArray();
+            WalkGlow = glows.ToArray();
         }
 
         static Texture2D Tex(string path)
@@ -83,8 +105,10 @@ namespace Rimling.Creature
             bool any = false;
             int minX = int.MaxValue, minY = int.MaxValue, maxX = int.MinValue, maxY = int.MinValue;
             float foot = -1f;
-            string[] parts = { "front", "side" };
-            for (int i = 0; i < parts.Length; i++)
+            // front + side + walk frames: the window clips drawing to its rect, so every view must fit the bounds
+            var parts = new List<string> { "front", "side" };
+            for (int f = 0; f < WalkFrameCount; f++) parts.Add("side_walk_" + f);
+            for (int i = 0; i < parts.Count; i++)
             {
                 string file = FindTextureFile(def, texPath + "/" + parts[i]);
                 if (file == null) continue;

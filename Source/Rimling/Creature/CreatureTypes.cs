@@ -37,6 +37,7 @@ namespace Rimling.Creature
         public bool Moving;         // walking (step cycle + side view)
         public bool Hopping;        // mid-hop (side view, no step cycle)
         public float WalkDistance;
+        public int WalkFrames;      // frames of the skin's side walk cycle (0 = none: single side sprite + bob)
         public int Facing;          // +1 right, -1 left
         public bool Floats;
         public float HopHeight;
@@ -62,6 +63,7 @@ namespace Rimling.Creature
         public float Tilt;          // degrees, clockwise
         public float Alpha;
         public bool Side, Flip, EyesClosed;
+        public int WalkFrame;       // >= 0: draw this side walk frame instead of the side sprite (no blink overlay)
         public float TalkAlpha;     // talk overlay opacity (mouth open or eye glow)
         public float ShadowScale;
         public float GlowPulse;

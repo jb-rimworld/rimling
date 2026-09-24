@@ -33,6 +33,8 @@ namespace Rimling.Creature
         public float SpeakingLevel { get; private set; }
         public bool PlanPending { get; private set; }
         public bool ChatOpen { get; private set; }
+        public bool TempAutopilot { get; private set; }             // "take over for a while" (IBrainService)
+        public float TempAutopilotSecondsLeft { get; private set; }
 
         float nextQuirk;
         readonly float[] clickTimes = new float[RapidClicks];
@@ -46,7 +48,7 @@ namespace Rimling.Creature
 
         public bool MoodActive(float now) => Mood != CreatureMood.Neutral && now < moodUntil;
         public bool Scared(float now) => Mood == CreatureMood.Scared && now < moodUntil;
-        public bool AutopilotChip => (RimlingMod.Settings?.mode == CompanionMode.Autopilot) || ExplicitActivity == CreatureActivity.Autopilot;
+        public bool AutopilotChip => (RimlingMod.Settings?.mode == CompanionMode.Autopilot) || ExplicitActivity == CreatureActivity.Autopilot || TempAutopilot;
 
         // ---------------- per frame ----------------
         public void Tick(float now)
@@ -54,13 +56,13 @@ namespace Rimling.Creature
             ReadServices();
             if (Mood != CreatureMood.Neutral && now >= moodUntil) Mood = CreatureMood.Neutral;
 
-            bool active = Thinking || Working || Speaking || Listening || PlanPending;
+            bool active = Thinking || Working || Speaking || Listening || PlanPending || owner.Choice.HasOffer;
             if (active || ChatOpen || (owner.Bubble.Active && !owner.Bubble.IsHint)) LastInteraction = now;
             if (Sleeping && active) WakeUp(now, true);     // it gets up when there is something to do
 
             var s = RimlingMod.Settings;
             if (!Sleeping && s != null && s.sleepWhenBored && now - LastInteraction > BoredAfter
-                && owner.Motion.State == MotionState.Idle && !owner.Bubble.Active)
+                && owner.Motion.State == MotionState.Idle && !owner.Bubble.Active && !owner.Choice.Active)
                 FallAsleep(now, false);
 
             if (Sleeping)
@@ -87,10 +89,20 @@ namespace Rimling.Creature
             Listening = ExplicitActivity == CreatureActivity.Listening;
             Speaking = ExplicitActivity == CreatureActivity.Talking;
             SpeakingLevel = -1f;
+            TempAutopilot = false;
+            TempAutopilotSecondsLeft = 0f;
             try
             {
                 var brain = RimlingServices.Brain;
-                if (brain != null && brain.Busy) Thinking = true;
+                if (brain != null)
+                {
+                    if (brain.Busy) Thinking = true;
+                    if (brain.TemporaryAutopilotActive)
+                    {
+                        TempAutopilot = true;
+                        TempAutopilotSecondsLeft = brain.TemporaryAutopilotSecondsLeft;
+                    }
+                }
             }
             catch (Exception e) { CreatureLog.Error("brain state", e); }
             try
@@ -112,7 +124,8 @@ namespace Rimling.Creature
         public bool Talking(float now) => Speaking || owner.Bubble.Revealing(now);
 
         public bool CanWander(float now)
-            => !Sleeping && !ChatOpen && !Talking(now) && !Thinking && !Listening && !PlanPending && !Scared(now) && !owner.Motion.PressActive;
+            => !Sleeping && !ChatOpen && !Talking(now) && !Thinking && !Listening && !PlanPending && !owner.Choice.Active
+               && !Scared(now) && !owner.Motion.PressActive;
 
         public float TiltTarget(float now, bool hovered, Vector2 mouse, Rect body)
         {

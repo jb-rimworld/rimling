@@ -35,7 +35,9 @@ namespace Rimling.Brain
             // A plan we showed earlier got decided (by the player, a timeout or a newer plan).
             if (shownPlan != null && shownPlan.Decision != null)
             {
-                presenter.SystemEntry(shownPlan.Decision == true ? "Rimling.Brain.PlanAccepted" : "Rimling.Brain.PlanDeclined");
+                if (shownPlan.Decision == true && shownPlan.TrustMinutesGranted > 0)
+                    presenter.Entry("system", "Rimling.Brain.PlanAcceptedTrust".Translate(shownPlan.TrustMinutesGranted).Resolve());
+                else presenter.SystemEntry(shownPlan.Decision == true ? "Rimling.Brain.PlanAccepted" : "Rimling.Brain.PlanDeclined");
                 shownPlan = null;
                 shownPlanEntry = null;
             }
@@ -64,23 +66,23 @@ namespace Rimling.Brain
         }
 
         // Safety net for held MCP calls that belong to a running CLI wake (McpToolCalls normally decides this
-        // up front from the same AgentTurn): during an autopilot cycle the player has already opted in to
-        // changes, so its holds are accepted; during observation/random wakes changes are not allowed, so they
-        // are declined. Only cards held for MCP calls bound to THIS turn count (never timing), so a card from
-        // before the turn or a pact card is always left to the player. Chat turns are left to the player too.
-        // (Only calls authenticated with the agent token of Rimling's own CLI are bound to the turn; external clients
-        // use the normal token and are never bound, so their cards are always left to the player.)
+        // up front from the same AgentTurn): during observation/pact-only wakes changes are not allowed, so such holds
+        // are declined. Autopilot turns and personality moments only reach a card when the model itself asked for the
+        // player's OK ("confirm": true, approval mode Auto) or approvals are "always ask" - that card is left to the
+        // player like a chat card. Only cards held for MCP calls bound to THIS turn count (never timing), so a card
+        // from before the turn or a pact card is always left to the player. (Only calls authenticated with the agent
+        // token of Rimling's own CLI are bound to the turn; external clients never are.)
         static bool AutoResolveForCliWake(PendingPlan plan, TurnJob job)
         {
-            if (job == null || !job.IsCli || job.Kind == TurnKind.Chat) return false;
+            if (job == null || !job.IsCli || job.Kind == TurnKind.Chat || job.Kind == TurnKind.Autopilot) return false;
+            if (job.Policy == ToolPolicy.Full || job.Policy == ToolPolicy.ReadsPlusListed) return false;
             var turn = job.AgentTurn;
             if (turn == null || plan.Turn == null || !ReferenceEquals(plan.Turn, turn)) return false;
-            bool accept = job.Kind == TurnKind.Autopilot && !turn.Ended;
             string id = plan.Id;
             RimlingMainThread.Enqueue(() =>
             {
                 var c = PlanBroker.Current;
-                if (c != null && c.Id == id && c.Decision == null) PlanBroker.Resolve(accept && !turn.Ended);
+                if (c != null && c.Id == id && c.Decision == null) PlanBroker.Resolve(false);
             });
             return true;
         }
@@ -97,6 +99,7 @@ namespace Rimling.Brain
                 if (e == null || e.Id <= lastSeenActionId) continue;
                 if (e.Id > maxId) maxId = e.Id;
                 if (e.Caller != ToolCaller.Mcp || !e.Ok) continue;
+                if (e.Secret) continue;   // a secret prank: confessed later by SecretReveals, never mirrored here
                 var turn = active != null && active.IsCli ? active.AgentTurn : null;
                 if (turn != null && e.TurnId != 0 && e.TurnId == turn.TurnId)
                 {

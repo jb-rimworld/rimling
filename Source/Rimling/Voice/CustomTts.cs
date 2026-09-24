@@ -28,6 +28,8 @@ namespace Rimling.Voice
             return e;
         }
 
+        public override string LogName => "own voice server " + OpenRouterAudio.HostOf(url) + " (model " + model + ", voice " + voice + ")";
+
         public override bool IsReady(out string whyNot)
         {
             if (string.IsNullOrEmpty(url)) { whyNot = "Rimling.Voice.Tts.NoCustom".Translate(); return false; }

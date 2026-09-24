@@ -109,6 +109,17 @@ namespace Rimling.Llm
             return snap.ById.TryGetValue(id.Trim(), out var m) ? m : null;
         }
 
+        // Whether a model takes image input: true/false when the catalog knows the model, null when it does not.
+        // Any thread (reads the published snapshot).
+        public static bool? SupportsImages(string modelId)
+        {
+            var m = Instance?.Find(modelId);
+            if (m == null) return null;
+            if (m.SupportsImages) return true;
+            // Loaded from an old cache that did not record image input yet: unknown rather than "no".
+            return Instance.snap.NeedsRefresh ? (bool?)null : false;
+        }
+
         // Reasoning effort to send for a model: the wanted one, else the nearest supported (lower first).
         // "none" is only used when explicitly wanted. Null = the catalog knows no efforts for this model.
         public static string PickEffort(string modelId, string wanted)
@@ -181,7 +192,7 @@ namespace Rimling.Llm
             }
             catch (Exception e) { RLog.Warn("model list cache unreadable, ignoring it: " + e.Message); }
             long age = DateTimeOffset.UtcNow.ToUnixTimeSeconds() - Math.Max(snap.LoadedAtUnix, s.catalogCachedAtUnix);
-            return snap.IsEmpty || age > CatalogCache.TtlSeconds;
+            return snap.IsEmpty || snap.NeedsRefresh || age > CatalogCache.TtlSeconds;
         }
 
         void SaveCache(CatalogSnapshot s)
@@ -315,6 +326,7 @@ namespace Rimling.Llm
                     error = http.Error != null ? LlmText.Trunc(http.Error, 100) : LlmText.Get("Rimling.Llm.Err.Http", http.Status, LlmText.Trunc(http.Body, 80));
                     if (http.Status == 401) error = LlmText.Get("Rimling.Llm.Err.KeyRejected");
                     foreach (var m in old.Of(kinds[i])) { fresh.Of(kinds[i]).Add(m); if (!fresh.ById.ContainsKey(m.Id)) fresh.ById[m.Id] = m; }
+                    if (old.NeedsRefresh) fresh.NeedsRefresh = true;   // kept models from an old cache: image input unknown
                     if (old.Widened.Contains(kinds[i])) fresh.Widened.Add(kinds[i]);
                     continue;
                 }

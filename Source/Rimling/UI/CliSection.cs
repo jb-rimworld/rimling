@@ -7,11 +7,12 @@ using static Rimling.UI.UiUtil;
 
 namespace Rimling.UI
 {
-    // "Use my existing AI subscription": finds Claude Code / Codex / Antigravity on this computer,
-    // shows login state, lets the player pick one and log in. Shared by wizard step 3b and settings.
+    // "Use my existing AI subscription": finds Claude Code / Codex / Antigravity / Qwen Code on this computer (and
+    // Claude Code pointed at another provider), shows login state, lets the player pick one, log in, and choose the
+    // model and effort. Shared by wizard step 3b and settings.
     public static class CliSection
     {
-        static readonly CliKind[] Kinds = { CliKind.ClaudeCode, CliKind.Codex, CliKind.Antigravity };
+        static readonly CliKind[] Kinds = { CliKind.ClaudeCode, CliKind.Codex, CliKind.Antigravity, CliKind.QwenCode, CliKind.ClaudeCompatible };
         static readonly Dictionary<CliKind, CliStatus> status = new Dictionary<CliKind, CliStatus>();
         static readonly HashSet<CliKind> detecting = new HashSet<CliKind>();
         static readonly HashSet<CliKind> redetect = new HashSet<CliKind>();   // asked again while a search ran
@@ -20,6 +21,11 @@ namespace Rimling.UI
         static readonly HashSet<CliKind> loggingIn = new HashSet<CliKind>();
         static bool detectedOnce;
         static bool showOrKey;
+        static bool showCompatKey;
+        // Models / effort levels per program (ICliService.ListModelsAsync), asked once per program and on "Refresh".
+        static readonly Dictionary<CliKind, CliModelOptions> modelOptions = new Dictionary<CliKind, CliModelOptions>();
+        static readonly HashSet<CliKind> modelsLoading = new HashSet<CliKind>();
+        static readonly HashSet<CliKind> modelsReload = new HashSet<CliKind>();
 
         // Official install pages (checked 24.09.2026).
         static string InstallUrl(CliKind k)
@@ -28,7 +34,8 @@ namespace Rimling.UI
             {
                 case CliKind.Codex: return "https://github.com/openai/codex";
                 case CliKind.Antigravity: return "https://antigravity.google/docs/getting-started?tab=cli";
-                default: return "https://code.claude.com/docs/en/setup";
+                case CliKind.QwenCode: return "https://github.com/QwenLM/qwen-code";
+                default: return "https://code.claude.com/docs/en/setup";   // Claude Code, also for other providers
             }
         }
 
@@ -83,13 +90,19 @@ namespace Rimling.UI
             if (Button(r.LeftPart(0.4f), busy ? T("Rimling.UI.Cli.Searching") : T("Rimling.UI.Cli.Recheck"), !busy)) DetectAll();
             if (detectedOnce && !busy && !AnyFound()) Note(l, T("Rimling.UI.Cli.NoneFound"), Warn);
 
+            // Model and effort of the chosen program (the wizard only shows it once a program is picked).
+            if (!wizard || s.billingPath == BillingPath.Cli)
+            {
+                l.GapLine(12f);
+                if (s.cliKind == CliKind.ClaudeCompatible) DrawCompat(l, s);
+                DrawModelChoice(l, s, cli, s.cliKind);
+            }
+
             if (!wizard)
             {
                 SubHeader(l, T("Rimling.UI.Cli.AdvancedTitle"));
                 if (TrimmedTextRow(l, "cli.path", T("Rimling.UI.Cli.PathOverride"), ref s.cliPathOverride)) SettingsApplier.MarkCli();
                 Note(l, T("Rimling.UI.Cli.PathOverrideNote"));
-                if (TrimmedTextRow(l, "cli.model", T("Rimling.UI.Cli.Model"), ref s.cliModel)) SettingsApplier.MarkCli();
-                Note(l, T("Rimling.UI.Cli.ModelNote"));
             }
             else if (detectedOnce && !busy)
             {
@@ -100,7 +113,7 @@ namespace Rimling.UI
             }
 
             SubHeader(l, T("Rimling.UI.Cli.VoiceTitle"));
-            Note(l, T("Rimling.UI.Cli.VoiceNote"));
+            Note(l, MicSupported ? T("Rimling.UI.Cli.VoiceNote") : T("Rimling.UI.S2.Cli.VoiceNoteNoMic"));
             string nk = SecretRow(l, T("Rimling.UI.OR.Key"), s.openRouterKey, ref showOrKey, 0.22f);
             if (nk != (s.openRouterKey ?? "")) { s.openRouterKey = nk; SettingsApplier.MarkApi(); }
             if (Widgets.ButtonText(l.GetRect(26f).LeftPart(0.5f), T("Rimling.UI.OR.GetKeyPage"), false)) OpenUrl(OpenRouterSection.KeysUrl);
@@ -117,6 +130,12 @@ namespace Rimling.UI
             if (detecting.Contains(k)) { stateText = T("Rimling.UI.Cli.Searching"); stateColor = Grey; }
             else if (st == null) { stateText = T("Rimling.UI.Cli.Unknown"); stateColor = Grey; }
             else if (!st.Found) { stateText = T("Rimling.UI.Cli.NotFound"); stateColor = Bad; }
+            else if (k == CliKind.ClaudeCompatible)
+            {
+                // Signs in with the provider's key (below), not with a login.
+                if (HasCompatSetup(s)) { stateText = T("Rimling.UI.Cli.Ready"); stateColor = Good; }
+                else { stateText = T("Rimling.UI.S2.Cli.NeedsKey"); stateColor = Warn; }
+            }
             else if (st.LoggedIn == true) { stateText = T("Rimling.UI.Cli.Ready"); stateColor = Good; }
             else if (st.LoggedIn == false) { stateText = T("Rimling.UI.Cli.NeedsLogin"); stateColor = Warn; }
             else { stateText = T("Rimling.UI.Cli.FoundUnknownLogin"); stateColor = Warn; }
@@ -152,7 +171,7 @@ namespace Rimling.UI
                     OpenUrl(InstallUrl(k));
                 }
             }
-            else if (st != null && st.Found && st.LoggedIn != true)
+            else if (st != null && st.Found && st.LoggedIn != true && k != CliKind.ClaudeCompatible)
             {
                 bool busy = loggingIn.Contains(k);
                 string tip = k == CliKind.Antigravity ? T("Rimling.UI.Cli.LoginTipAgy") : T("Rimling.UI.Cli.LoginTip");
@@ -175,7 +194,7 @@ namespace Rimling.UI
             // Below the card, full width: sign-in feedback, install help and the Antigravity consent.
             if (loginMsg.TryGetValue(k, out var lm) && !string.IsNullOrEmpty(lm))
                 Note(l, lm, loginOk.TryGetValue(k, out var lok) && lok ? Good : Accent);
-            if (notFound) Note(l, T("Rimling.UI.Cli.InstallHint." + k));
+            if (notFound) Note(l, InstallHint(k));
             if (k == CliKind.Antigravity && (selected || s.cliAgyConsent)) DrawAgyConsent(l, s);
             l.Gap(6f);
         }
@@ -218,5 +237,231 @@ namespace Rimling.UI
         }
 
         public static CliStatus StatusOf(CliKind k) => status.TryGetValue(k, out var st) ? st : null;
+
+        static string InstallHint(CliKind k)
+        {
+            switch (k)
+            {
+                case CliKind.QwenCode:
+                case CliKind.ClaudeCompatible:
+                    return T("Rimling.UI.S2.Cli.InstallHint." + k);
+                default:
+                    return T("Rimling.UI.Cli.InstallHint." + k);
+            }
+        }
+
+        // ---------------- Claude Code with another provider ----------------
+        // True when a key and an address are there (the program itself is checked by the search).
+        public static bool HasCompatSetup(RimlingSettings s) =>
+            s != null && !string.IsNullOrWhiteSpace(s.cliCompatKey) && !string.IsNullOrEmpty(CliCompatPresets.EffectiveBaseUrl(s));
+
+        static void DrawCompat(Listing_Standard l, RimlingSettings s)
+        {
+            SubHeader(l, T("Rimling.UI.S2.Compat.Title"));
+            Note(l, T("Rimling.UI.S2.Compat.Intro"));
+
+            // provider
+            var preset = CliCompatPresets.Find(s.cliCompatPreset);
+            var r = l.GetRect(28f);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(r.LeftPart(0.22f), T("Rimling.UI.S2.Compat.Provider"));
+            Text.Anchor = TextAnchor.UpperLeft;
+            if (Widgets.ButtonText(new Rect(r.x + r.width * 0.22f, r.y, r.width * 0.39f, r.height), CompatPresetLabel(s.cliCompatPreset)))
+            {
+                var opts = new List<FloatMenuOption>();
+                foreach (var p in CliCompatPresets.All)
+                {
+                    if (p == null || string.IsNullOrEmpty(p.Id)) continue;
+                    string id = p.Id;
+                    opts.Add(new FloatMenuOption((id == s.cliCompatPreset ? "> " : "") + CompatPresetLabel(id), () => SelectPreset(s, id)));
+                }
+                Find.WindowStack.Add(new FloatMenu(opts));
+            }
+            l.Gap(2f);
+
+            // address: typed by the player only for "custom"; the presets bring their own
+            bool custom = preset == null || preset.Id == CliCompatPresets.Custom || string.IsNullOrEmpty(preset.BaseUrl);
+            if (custom)
+            {
+                if (TrimmedTextRow(l, "cli.compat.url", T("Rimling.UI.S2.Compat.Address"), ref s.cliCompatBaseUrl, 0.22f)) SettingsApplier.MarkCli();
+                Note(l, "      " + T("Rimling.UI.S2.Compat.AddressNote"));
+            }
+            else
+            {
+                var ar = l.GetRect(24f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(ar.LeftPart(0.22f), T("Rimling.UI.S2.Compat.Address"));
+                LabelColored(new Rect(ar.x + ar.width * 0.22f, ar.y, ar.width * 0.78f, ar.height), preset.BaseUrl, Grey);
+                Text.Anchor = TextAnchor.UpperLeft;
+                l.Gap(2f);
+            }
+
+            // key (secret: masked, never logged, handed to Claude Code through its environment by the Cli module)
+            string nk = SecretRow(l, T("Rimling.UI.S2.Compat.Key"), s.cliCompatKey, ref showCompatKey, 0.22f);
+            if (nk != (s.cliCompatKey ?? "")) { s.cliCompatKey = nk; SettingsApplier.MarkCli(); }
+            if (preset != null && !string.IsNullOrEmpty(preset.KeyPageUrl))
+            {
+                if (Widgets.ButtonText(l.GetRect(26f).LeftPart(0.5f), T("Rimling.UI.S2.Compat.GetKey", CompatPresetLabel(preset.Id)), false))
+                    OpenUrl(preset.KeyPageUrl);
+            }
+            Note(l, T("Rimling.UI.S2.Compat.KeyNote"));
+            if (string.IsNullOrEmpty(CliCompatPresets.EffectiveBaseUrl(s))) Note(l, T("Rimling.UI.S2.Compat.NoAddress"), Warn);
+            else if (string.IsNullOrWhiteSpace(s.cliCompatKey)) Note(l, T("Rimling.UI.S2.Compat.NoKey", CompatPresetLabel(s.cliCompatPreset)), Warn);
+        }
+
+        // Picking a provider pre-fills its address (kept for "custom" as a starting point) and its model.
+        static void SelectPreset(RimlingSettings s, string id)
+        {
+            if (s.cliCompatPreset == id) return;
+            var p = CliCompatPresets.Find(id);
+            s.cliCompatPreset = id;
+            if (p != null && p.Id != CliCompatPresets.Custom && !string.IsNullOrEmpty(p.BaseUrl)) s.cliCompatBaseUrl = p.BaseUrl;
+            // A model of the old provider would not exist at the new one.
+            s.SetCliModel(CliKind.ClaudeCompatible, p?.DefaultModel ?? "");
+            SettingsApplier.MarkCli();
+            LoadModels(CliKind.ClaudeCompatible, true);
+        }
+
+        // ---------------- model + effort ----------------
+        static void LoadModels(CliKind k, bool force)
+        {
+            var cli = RimlingServices.Cli;
+            if (cli == null) return;
+            if (modelsLoading.Contains(k)) { if (force) modelsReload.Add(k); return; }
+            if (!force && modelOptions.ContainsKey(k)) return;
+            modelsLoading.Add(k);
+            try
+            {
+                cli.ListModelsAsync(k, o =>
+                {
+                    modelsLoading.Remove(k);
+                    modelOptions[k] = o ?? new CliModelOptions { Kind = k };
+                    if (modelsReload.Remove(k)) LoadModels(k, true);
+                });
+            }
+            catch (Exception e)
+            {
+                modelsLoading.Remove(k); modelsReload.Remove(k);
+                modelOptions[k] = new CliModelOptions { Kind = k };   // don't ask again every frame
+                UiLog.Warn("cli models", e);
+            }
+        }
+
+        static void DrawModelChoice(Listing_Standard l, RimlingSettings s, ICliService cli, CliKind k)
+        {
+            SubHeader(l, T("Rimling.UI.S2.Cli.ModelTitle", CliProgramName(k)));
+            LoadModels(k, false);
+            modelOptions.TryGetValue(k, out var o);
+            bool loading = modelsLoading.Contains(k);
+
+            // model
+            string model = s.CliModelFor(k);
+            string defModel = o != null ? o.DefaultModel : null;
+            ChoiceRow(l, "cli.model." + k, T("Rimling.UI.S2.Cli.Model"), model,
+                string.IsNullOrEmpty(model) ? DefaultLabel(defModel, false) : SafeText(model),
+                () =>
+                {
+                    var opts = new List<FloatMenuOption>();
+                    string cur = s.CliModelFor(k);
+                    opts.Add(new FloatMenuOption((cur.Length == 0 ? "> " : "") + DefaultLabel(defModel, false), () => SetModel(s, k, "")));
+                    if (o != null)
+                        foreach (var m in o.Models)
+                        {
+                            if (string.IsNullOrEmpty(m)) continue;
+                            string mm = m;
+                            opts.Add(new FloatMenuOption((mm == cur ? "> " : "") + SafeText(mm), () => SetModel(s, k, mm)));
+                        }
+                    return opts;
+                },
+                v => SetModel(s, k, v), T("Rimling.UI.S2.Cli.ModelTip"));
+
+            // effort (not every program has one)
+            string effort = s.CliEffortFor(k);
+            bool hasEffort = k != CliKind.QwenCode && ((o != null && o.Efforts.Count > 0) || effort.Length > 0);
+            if (hasEffort)
+            {
+                string defEffort = o != null ? o.DefaultEffort : null;
+                ChoiceRow(l, "cli.effort." + k, T("Rimling.UI.S2.Cli.Effort"), effort,
+                    string.IsNullOrEmpty(effort) ? DefaultLabel(defEffort, true) : EffortLabel(effort),
+                    () =>
+                    {
+                        var opts = new List<FloatMenuOption>();
+                        string cur = s.CliEffortFor(k);
+                        opts.Add(new FloatMenuOption((cur.Length == 0 ? "> " : "") + DefaultLabel(defEffort, true), () => SetEffort(s, k, "")));
+                        if (o != null)
+                            foreach (var e in o.Efforts)
+                            {
+                                if (string.IsNullOrEmpty(e)) continue;
+                                string ee = e;
+                                opts.Add(new FloatMenuOption((ee == cur ? "> " : "") + EffortLabel(ee), () => SetEffort(s, k, ee)));
+                            }
+                        return opts;
+                    },
+                    v => SetEffort(s, k, v), T("Rimling.UI.S2.Cli.EffortTip"));
+            }
+            else if (!loading && o != null) Note(l, "      " + T("Rimling.UI.S2.Cli.NoEffort"));
+
+            // refresh + where the list comes from
+            var r = l.GetRect(28f);
+            if (Button(r.LeftPart(0.4f), loading ? T("Rimling.UI.S2.Cli.Loading", CliProgramName(k)) : T("Rimling.UI.S2.Cli.Refresh"), !loading && cli != null))
+            {
+                SettingsApplier.Flush(true);
+                LoadModels(k, true);
+            }
+            l.Gap(2f);
+            if (o != null && !loading)
+            {
+                Note(l, o.Live ? T("Rimling.UI.S2.Cli.ListLive") : T("Rimling.UI.S2.Cli.ListBuiltIn"));
+                if (!string.IsNullOrEmpty(o.Note)) Note(l, o.Note);
+            }
+        }
+
+        static string DefaultLabel(string def, bool effort)
+        {
+            if (string.IsNullOrEmpty(def)) return T("Rimling.UI.S2.Cli.Default");
+            return T("Rimling.UI.S2.Cli.DefaultNamed", effort ? EffortLabel(def) : SafeText(def));
+        }
+
+        static void SetModel(RimlingSettings s, CliKind k, string v)
+        {
+            v = (v ?? "").Trim();
+            if (v == s.CliModelFor(k)) return;
+            s.SetCliModel(k, v);
+            SettingsApplier.MarkCli();
+        }
+
+        static void SetEffort(RimlingSettings s, CliKind k, string v)
+        {
+            v = (v ?? "").Trim();
+            if (v == s.CliEffortFor(k)) return;
+            s.SetCliEffort(k, v);
+            SettingsApplier.MarkCli();
+        }
+
+        // caption | dropdown with the known choices | free text (any name the program understands)
+        static void ChoiceRow(Listing_Standard l, string fieldId, string caption, string value, string buttonLabel,
+            Func<List<FloatMenuOption>> menu, Action<string> set, string tip)
+        {
+            var r = l.GetRect(28f);
+            float capW = r.width * 0.22f;
+            float btnW = (r.width - capW) * 0.5f - 4f;
+            var capR = new Rect(r.x, r.y, capW, r.height);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(capR, caption);
+            Text.Anchor = TextAnchor.UpperLeft;
+            if (!string.IsNullOrEmpty(tip)) TooltipHandler.TipRegion(capR, tip);
+            var btnR = new Rect(capR.xMax, r.y, btnW, r.height);
+            if (Widgets.ButtonText(btnR, (buttonLabel ?? "").Truncate(btnW - 16f)))
+            {
+                List<FloatMenuOption> opts = null;
+                try { opts = menu(); } catch (Exception e) { UiLog.Warn("cli choice menu", e); }
+                if (opts != null && opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
+            }
+            var fR = new Rect(btnR.xMax + 8f, r.y, r.xMax - btnR.xMax - 8f, r.height);
+            string v = value ?? "";
+            if (TrimmedTextField(fR, fieldId, ref v)) set(v);
+            TooltipHandler.TipRegion(fR, T("Rimling.UI.S2.Cli.TypeTip"));
+            l.Gap(2f);
+        }
     }
 }
