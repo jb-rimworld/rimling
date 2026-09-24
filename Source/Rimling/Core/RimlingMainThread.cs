@@ -28,19 +28,27 @@ namespace Rimling.Core
             if (IsMainThread) return f();
             T result = default(T);
             Exception error = null;
-            using (var done = new ManualResetEventSlim(false))
+            var state = new RunState();
+            var done = new ManualResetEventSlim(false);   // not disposed on timeout: the queued action may still Set() it
+            Enqueue(() =>
             {
-                Enqueue(() =>
-                {
-                    try { result = f(); }
-                    catch (Exception e) { error = e; }
-                    finally { try { done.Set(); } catch { } }
-                });
-                if (!done.Wait(timeoutMs)) throw new TimeoutException("main thread did not respond within " + timeoutMs + " ms");
+                lock (state) { if (state.Abandoned) return; state.Started = true; }   // caller gave up: never run stale work
+                try { result = f(); }
+                catch (Exception e) { error = e; }
+                finally { try { done.Set(); } catch { } }
+            });
+            if (!done.Wait(timeoutMs))
+            {
+                bool started;
+                lock (state) { started = state.Started; if (!started) state.Abandoned = true; }
+                if (!started) throw new TimeoutException("main thread did not respond within " + timeoutMs + " ms");
+                done.Wait();   // already running on the main thread: wait for it to finish instead of racing it
             }
             if (error != null) throw new Exception(error.Message, error);
             return result;
         }
+
+        sealed class RunState { public bool Abandoned; public bool Started; }
 
         public static void Drain(int maxItems = 200)
         {

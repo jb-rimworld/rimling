@@ -99,7 +99,7 @@ namespace Rimling.Core
                 RLog.Exception("tool " + name, e);
                 r = ToolResult.Fail("failed", name + " failed: " + e.Message);
             }
-            if (def.Mutates && r.Ok)
+            if (def.Mutates && r.Ok && def.Name != "apply_actions")   // batch items record themselves
             {
                 var entry = ActionLog.Record(name, r, def.Tier, ctx.Caller);
                 r.ActionLogId = entry.Id;
@@ -118,7 +118,8 @@ namespace Rimling.Core
                 args = args ?? JsonValue.NewObject();
                 if (!TierAllowed(def.Tier, out var why)) return ToolResult.Fail("forbidden", why);
                 ToolScope sc;
-                try { sc = RimlingMainThread.Run(() => CurrentScope(), timeoutMs); } catch { sc = ToolScope.Any; }
+                try { sc = RimlingMainThread.Run(() => CurrentScope(), timeoutMs); }
+                catch { return ToolResult.Fail("unavailable", "Could not check the game state (the game did not respond in time)."); }
                 if ((def.Scope & sc) == 0) return ToolResult.Fail("wrong_scope", "Tool '" + name + "' is not available on the current screen (" + sc + ").");
                 ToolResult wr;
                 try { wr = def.ExecuteWorker(ctx, args) ?? ToolResult.Fail("failed", "Tool returned nothing."); }
@@ -155,7 +156,23 @@ namespace Rimling.Core
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{\"actions\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"tool\":{\"type\":\"string\"},\"args\":{\"type\":\"object\"}},\"required\":[\"tool\"]}},\"dry_run\":{\"type\":\"boolean\"}},\"required\":[\"actions\"]}",
                 Tier = ToolTier.Observe,   // each inner action is checked individually
                 Scope = ToolScope.Any,
-                Mutates = false,           // inner actions record themselves
+                Mutates = true,            // so Brain/MCP ask for approval; inner actions record themselves
+                Preview = (ctx, a) =>
+                {
+                    var list = a["actions"];
+                    if (list == null || !list.IsArray) return "apply_actions (no actions)";
+                    var lines = new List<string>();
+                    foreach (var item in list.Arr)
+                    {
+                        var tool = item.GetString("tool");
+                        var d = Get(tool);
+                        if (d == null) { lines.Add("? unknown tool " + tool); continue; }
+                        if (!d.Mutates) continue;
+                        var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), new ToolContext { Caller = ctx.Caller, DryRun = true, BatchId = ctx.BatchId });
+                        lines.Add(r.Ok ? r.Text : ("(" + tool + ": " + r.Text + ")"));
+                    }
+                    return lines.Count == 0 ? "Only reads." : string.Join("\n", lines);
+                },
                 Execute = (ctx, a) =>
                 {
                     var list = a["actions"];

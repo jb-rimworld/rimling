@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Rimling — AI Companion</name>
+  <author>juliusberger00</author>
+  <packageId>juliusberger00.rimling</packageId>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>Somewhere in the wreckage of your drop pod, something small woke up.
+
+Rimling is a little companion creature that lives on your screen — from the main menu to the last spaceship launch. It wanders along the edges of your screen, naps when it gets bored, runs away from your mouse, squeaks when poked, and panics with you when the raiders come. And when you talk to it, it talks back.
+
+Under the fluff (or the metal plating) sits a real AI that can see your colony the way the game sees it — not through screenshots, but directly. So it can actually help:
+
+WHAT RIMLING CAN DO
+- Chat with you by text — or by voice, if your system allows a microphone. It can answer out loud or in cute babble.
+- Explain your colony: "Why is everyone starving when the freezer is full?" It checks doors, zones, food policies and work assignments, then points at the problem.
+- Do the busywork on request: work priorities, bills, research, zones, stockpiles, drafting, schedules, policies, blueprints — all at once, in one go.
+- Help you build a new game: describe the colony you dream of and it sets up the scenario, ideoligion, xenotype and starting colonists with you.
+- Remember your colony's story across the save.
+- If you allow it: character editing, gifts, events and other god powers. Destructive powers are locked unless you unlock them.
+
+YOU STAY IN CHARGE
+- On demand (default): it only acts when you ask.
+- Curious: it wakes up when something important happens and comments — nothing more.
+- Random: now and then it pops up with a tip, a joke or a slightly suspicious deal.
+- Autopilot: it plays your colony for you. Stop anytime.
+Every change is shown as a plan you can accept or decline first (or switch to "just do it"), and most changes can be undone with one click.
+
+THREE WAYS TO POWER ITS BRAIN
+- One OpenRouter key for everything (thinking, listening, speaking). Rimling suggests cheap, fast models for you. Typical cost: a fraction of a cent per answer.
+- Your existing AI subscription: Claude Code, Codex (ChatGPT) or Google Antigravity installed on your computer.
+- Your own providers for text, listening and speech separately.
+Without any AI it's still a pet — it just can't think very hard.
+
+CREATURES
+Pip the archotech fragment, Muffy the muffalo calf and Scuttle the scrap crab. Other mods can add more (CompanionSkinDef).
+
+NOTES
+- Your colony data is sent to the AI service you choose. Keys are stored in RimWorld's config folder on your computer.
+- macOS does not give RimWorld microphone access; Rimling then simply uses typing.
+- Optional: RimBridgeServer lets Rimling operate modded windows it has no dedicated tools for.
+- Safe to add to existing saves.
+
+Requires Harmony.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>brrainz.rimbridgeserver</li>
+  </loadAfter>
+</ModMetaData>

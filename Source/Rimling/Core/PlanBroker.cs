@@ -27,12 +27,18 @@ namespace Rimling.Core
             return s != null && s.confirmMode == ConfirmMode.AskFirst;
         }
 
+        // Snapshot for UI iteration (main thread).
+        public static List<PlannedCall> SnapshotCalls()
+        {
+            lock (gate) return current == null ? new List<PlannedCall>() : new List<PlannedCall>(current.Calls);
+        }
+
         // MAIN THREAD
         public static PendingPlan Propose(List<PlannedCall> calls, ToolCaller caller, string summary, Action<PendingPlan> resolved)
         {
             lock (gate)
             {
-                if (current != null && current.Decision == null) ResolveInternal(false); // replace stale plan
+                if (current != null && current.Decision == null) { var old = current; var oldCb = onResolved; ResolveInternal(false); if (oldCb != null) RimlingMainThread.Enqueue(() => { try { oldCb(old); } catch (Exception e) { RLog.Exception("plan callback", e); } }); }
                 current = new PendingPlan { Id = "p" + (++seq), Calls = calls, Caller = caller, Summary = summary, CreatedAt = RealtimeApprox() };
                 onResolved = resolved;
             }
@@ -40,27 +46,38 @@ namespace Rimling.Core
             return current;
         }
 
-        // WORKER THREAD. Returns true if accepted.
+        // WORKER THREAD ONLY. Returns true if accepted. Plans are created/extended on the main thread
+        // (so the UI never sees a list being modified concurrently); the worker then waits.
         public static bool HoldForApproval(PlannedCall call, ToolCaller caller, int timeoutMs = 180000)
         {
+            if (RimlingMainThread.IsMainThread) { RLog.Error("PlanBroker.HoldForApproval called on the main thread — refusing (would freeze the game)."); return false; }
             PendingPlan plan;
-            lock (gate)
+            try
             {
-                double now = RealtimeApprox();
-                if (current != null && current.Decision == null && current.Waiter != null && now - current.CreatedAt < 1.5)
+                plan = RimlingMainThread.Run(() =>
                 {
-                    plan = current;
-                    plan.Calls.Add(call);
-                }
-                else
-                {
-                    if (current != null && current.Decision == null) ResolveInternal(false);
-                    plan = current = new PendingPlan { Id = "p" + (++seq), Caller = caller, CreatedAt = now, Waiter = new ManualResetEventSlim(false) };
-                    plan.Calls.Add(call);
-                    onResolved = null;
-                }
+                    PendingPlan p;
+                    lock (gate)
+                    {
+                        double now = RealtimeApprox();
+                        if (current != null && current.Decision == null && current.Waiter != null && now - current.CreatedAt < 1.5)
+                        {
+                            p = current;
+                            p.Calls.Add(call);
+                        }
+                        else
+                        {
+                            if (current != null && current.Decision == null) ResolveInternal(false);
+                            p = current = new PendingPlan { Id = "p" + (++seq), Caller = caller, CreatedAt = now, Waiter = new ManualResetEventSlim(false) };
+                            p.Calls.Add(call);
+                            onResolved = null;
+                        }
+                    }
+                    RaiseChanged();
+                    return p;
+                }, 15000);
             }
-            RimlingMainThread.Enqueue(RaiseChanged);
+            catch (Exception e) { RLog.Exception("plan hold", e); return false; }
             bool signalled = plan.Waiter.Wait(timeoutMs);
             if (!signalled) { lock (gate) { if (plan.Decision == null) plan.Decision = false; } RimlingMainThread.Enqueue(RaiseChanged); }
             return plan.Decision == true;
@@ -90,7 +107,18 @@ namespace Rimling.Core
             onResolved = null;
         }
 
-        public static void Clear() { lock (gate) { if (current != null && current.Decision == null) ResolveInternal(false); current = null; } RaiseChanged(); }
+        // Declines any pending plan (its callback still fires with Decision=false) and forgets it.
+        public static void Clear()
+        {
+            Action<PendingPlan> cb = null; PendingPlan p = null;
+            lock (gate)
+            {
+                if (current != null && current.Decision == null) { p = current; cb = onResolved; ResolveInternal(false); }
+                current = null;
+            }
+            try { cb?.Invoke(p); } catch (Exception e) { RLog.Exception("plan callback", e); }
+            RaiseChanged();
+        }
 
         static void RaiseChanged() { try { Changed?.Invoke(); } catch (Exception e) { RLog.Exception("plan changed", e); } }
 

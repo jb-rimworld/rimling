@@ -49,7 +49,23 @@ namespace Rimling.Core
 
         public static JsonValue ParseOrNull(string text)
         {
-            try { return Parse(text); } catch { return null; }
+            try { return Parse(StripFences(text)); } catch { return null; }
+        }
+
+        // Removes ```json … ``` fences and surrounding prose that models sometimes add.
+        public static string StripFences(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            var t = text.Trim();
+            if (t.StartsWith("```"))
+            {
+                int nl = t.IndexOf('\n');
+                t = nl >= 0 ? t.Substring(nl + 1) : t.Substring(3);
+                int end = t.LastIndexOf("```", System.StringComparison.Ordinal);
+                if (end >= 0) t = t.Substring(0, end);
+                t = t.Trim();
+            }
+            return t;
         }
 
         public override string ToString() => ToJson();

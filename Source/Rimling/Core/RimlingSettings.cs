@@ -37,6 +37,7 @@ namespace Rimling.Core
         public CliKind cliKind = CliKind.ClaudeCode;
         public string cliPathOverride = "";
         public string cliModel = "";                  // "" = CLI default
+        public bool cliAgyConsent = false;            // Antigravity needs a private HOME that links the user's Google login (experimental)
 
         // ---- custom providers (OpenAI-compatible) ----
         public string customTextBaseUrl = "", customTextKey = "", customTextModel = "";
@@ -130,6 +131,7 @@ namespace Rimling.Core
             Scribe_Values.Look(ref cliKind, "cliKind", CliKind.ClaudeCode);
             Scribe_Values.Look(ref cliPathOverride, "cliPathOverride", "");
             Scribe_Values.Look(ref cliModel, "cliModel", "");
+            Scribe_Values.Look(ref cliAgyConsent, "cliAgyConsent", false);
             Scribe_Values.Look(ref customTextBaseUrl, "customTextBaseUrl", "");
             Scribe_Values.Look(ref customTextKey, "customTextKey", "");
             Scribe_Values.Look(ref customTextModel, "customTextModel", "");
