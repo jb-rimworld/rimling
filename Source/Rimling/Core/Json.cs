@@ -138,6 +138,7 @@ namespace Rimling.Core
         {
             if (string.IsNullOrEmpty(text)) return new JsonValue { Type = JsonType.Null };
             int pos = 0;
+            depth = 0;
             try
             {
                 var v = ParseValue(text, ref pos);
@@ -149,6 +150,9 @@ namespace Rimling.Core
             }
         }
 
+        [ThreadStatic] static int depth;
+        const int MaxDepth = 128;   // stack-overflow guard (uncatchable in Mono) for hostile/deep input
+
         static void SkipWs(string s, ref int p) { while (p < s.Length && char.IsWhiteSpace(s[p])) p++; }
 
         static JsonValue ParseValue(string s, ref int p)
@@ -158,8 +162,8 @@ namespace Rimling.Core
             char c = s[p];
             switch (c)
             {
-                case '{': return ParseObject(s, ref p);
-                case '[': return ParseArray(s, ref p);
+                case '{': if (++depth > MaxDepth) { depth = 0; throw new FormatException("JSON nested too deeply"); } try { return ParseObject(s, ref p); } finally { depth--; }
+                case '[': if (++depth > MaxDepth) { depth = 0; throw new FormatException("JSON nested too deeply"); } try { return ParseArray(s, ref p); } finally { depth--; }
                 case '"': return new JsonValue { Type = JsonType.String, Str = ParseString(s, ref p) };
                 case 't': p += 4; return Of(true);
                 case 'f': p += 5; return Of(false);

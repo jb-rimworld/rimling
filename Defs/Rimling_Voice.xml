@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Key-binding category for all Rimling keys (other modules may add their KeyBindingDefs to it).
+       Labels are replaced at startup from Keyed translations (Rimling.Voice.KeyCategory*), so German players see German. -->
+  <KeyBindingCategoryDef>
+    <defName>Rimling</defName>
+    <label>Rimling</label>
+    <description>Keys for your little companion Rimling.</description>
+    <isGameUniversal>true</isGameUniversal>
+    <checkForConflicts>
+      <li>Development</li>
+      <li>Game</li>
+      <li>GameMapCamera</li>
+      <li>SelectionMisc</li>
+      <li>MainTabs</li>
+    </checkForConflicts>
+  </KeyBindingCategoryDef>
+
+  <!-- Hold to talk. Default key 0 (top number row): unused by vanilla RimWorld 1.6 incl. all DLCs, and it sits in
+       the same place on English and German keyboards. Remappable in Options > Keyboard. -->
+  <KeyBindingDef>
+    <defName>Rimling_PushToTalk</defName>
+    <label>talk to Rimling (hold)</label>
+    <description>Hold this key and speak. Let go to send what you said to Rimling.</description>
+    <category>Rimling</category>
+    <defaultKeyCodeA>Alpha0</defaultKeyCodeA>
+  </KeyBindingDef>
+
+</Defs>

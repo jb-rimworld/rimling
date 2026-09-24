@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Own category (the Voice module defines "Rimling"). Conflicts are checked against the main game categories.
+       Rimling.UI.ChatKeySetup adds the rest in code: the link to the Voice module's "Rimling" category
+       (push-to-talk; not referenced here so a missing Voice def can't cause a load error), the reverse links,
+       and the translated labels (Keyed Rimling.UI.Key.*). -->
+  <KeyBindingCategoryDef>
+    <defName>Rimling_UI</defName>
+    <label>Rimling (chat)</label>
+    <description>Keys for Rimling's chat window.</description>
+    <isGameUniversal>true</isGameUniversal>
+    <checkForConflicts>
+      <li>GameMapCamera</li>
+      <li>Game</li>
+      <li>SelectionMisc</li>
+      <li>MainTabs</li>
+      <li>Architect</li>
+      <li>Development</li>
+    </checkForConflicts>
+  </KeyBindingCategoryDef>
+
+  <!-- Default key 9 (top number row): unused by vanilla RimWorld 1.6 and all DLCs (only 1-4 are bound), and
+       different from the Voice module's push-to-talk key (0). Same place on English and German keyboards.
+       Works in the main menu and in-game; remappable in Options > Keyboard. -->
+  <KeyBindingDef>
+    <defName>Rimling_ToggleChat</defName>
+    <label>open or close Rimling's chat</label>
+    <description>Opens the chat with Rimling, or closes it when it is already open.</description>
+    <category>Rimling_UI</category>
+    <defaultKeyCodeA>Alpha9</defaultKeyCodeA>
+  </KeyBindingDef>
+
+</Defs>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Rimling: ein KI-Programm nutzen, das schon installiert ist (Modul Cli) -->
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+
+  <!-- Status -->
+  <Rimling.Cli.Status.Looking>Suche {0} auf diesem Computer …</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>{0} ist auf diesem Computer nicht installiert, oder Rimling findet es nicht. Installiere es oder trag in den Einstellungen ein, wo es liegt.</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>Den Ort, den du für {0} eingetragen hast, gibt es nicht.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>{0} wurde gefunden, antwortet aber nicht. Versuch es noch mal oder installiere es neu.</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1} ist bereit und angemeldet.</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1} ist bereit und angemeldet ({2}).</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0} ist installiert, aber du bist noch nicht angemeldet. Klick auf „Anmelden“.</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>{0} {1} wurde gefunden. Ob du angemeldet bist, konnte Rimling nicht prüfen – probier es einfach aus.</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>{0} {1} wurde gefunden. Es ist experimentell und braucht zuerst dein OK – lies dir die Erklärung unten durch.</Rimling.Cli.Status.AgyNeedsConsent>
+
+  <!-- Anmelden -->
+  <Rimling.Cli.Login.Success>Du bist bei {0} angemeldet. Rimling kann es jetzt benutzen.</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>Die Anmeldung bei {0} hat nicht geklappt. Versuch es noch mal – oder öffne selbst ein Terminal, tippe {1} ein und folge den Schritten.</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>Die Anmeldung bei {0} hat zu lange gedauert. Versuch es einfach noch mal, wenn du so weit bist.</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>Ein Terminal-Fenster mit {0} ist aufgegangen. Melde dich dort an, schließ das Fenster danach und klick dann auf „Nochmal suchen“.</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimling konnte kein Terminal-Fenster für {0} öffnen. Öffne selbst ein Terminal, tippe {1} ein und melde dich an.</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>Die Anmeldung bei {0} läuft schon – schau mal in deinen Browser.</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>Falls sich kein Browserfenster geöffnet hat, ruf diese Adresse auf: {0}</Rimling.Cli.Login.VisitUrl>
+
+  <!-- Erklärungen (inkl. wie es bezahlt wird) -->
+  <Rimling.Cli.Explain.ClaudeCode>Rimling nutzt das Programm Claude Code, das schon auf deinem Computer installiert und mit deinem Claude-Konto angemeldet ist. Rimling startet es unauffällig im Hintergrund und lässt es nur Rimlings Spielwerkzeuge benutzen – an deine Dateien kommt es nicht heran.\n\nKosten: Das läuft über das Extra-Guthaben deines Claude-Abos für Programme (Agent-SDK-Guthaben: Pro 20 $, Max 100–200 $ im Monat); ist das aufgebraucht, gelten normale API-Preise.</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimling nutzt das Programm Codex, das schon auf deinem Computer installiert und mit deinem ChatGPT-Konto angemeldet ist. Rimling startet es unauffällig im Hintergrund und lässt es nur Rimlings Spielwerkzeuge benutzen – keine Befehle, keine Dateiänderungen, kein Internet.\n\nKosten: Das zählt gegen das wöchentliche Codex-Limit deines ChatGPT-Abos.</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>Experimentell. Rimling nutzt Googles Programm Antigravity (agy), das mit deinem Google-Konto angemeldet ist.\n\nKosten: Das läuft über dein Google-KI-Abo.\n\nDamit deine normalen Antigravity-Einstellungen unberührt bleiben, braucht Rimling einen eigenen Hilfsordner, der auf deine Google-Anmeldung verweist. Den legt Rimling erst an, wenn du zustimmst – und entfernt den Verweis wieder, wenn du dein OK zurücknimmst.\n\nGut zu wissen: Antigravity verbraucht pro Frage sehr viele Tokens (oft 13.000–40.000). Dein Abo-Limit kann dadurch schneller aufgebraucht sein als bei den anderen Programmen.</Rimling.Cli.Explain.Antigravity>
+
+  <!-- Fehler -->
+  <Rimling.Cli.Err.McpOff>Rimlings Werkzeug-Server ist aus (Einstellungen → Erweitert).</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>Es gab nichts zu senden.</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>{0} ließ sich nicht starten ({1}).</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>{0} hat sich unerwartet beendet. Rimling startet es bei deiner nächsten Nachricht neu.</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0} beendet sich immer wieder. Rimling probiert es in {1} Sekunden erneut.</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0} hat zu lange für die Antwort gebraucht (mehr als {1} Sekunden).</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>Abgebrochen.</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0} ist noch mit der vorherigen Nachricht beschäftigt.</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>{0} ist nicht angemeldet. Öffne Rimlings Einstellungen und klick auf „Anmelden“.</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>Das Limit deines Abos für {0} ist gerade aufgebraucht. Versuch es später noch mal oder wähl in den Einstellungen eine andere KI.</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>Das KI-Modell „{1}“ gibt es in {0} nicht. Wähl in Rimlings Einstellungen ein anderes Modell.</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0} konnte sich nicht mit Rimlings Werkzeug-Server verbinden. Versuch es noch mal oder starte den Werkzeug-Server unter Einstellungen → Erweitert neu.</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0} meldet ein Problem: {1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravity ist experimentell und braucht zuerst dein OK (Einstellungen → Verbindung).</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>Antigravity ist auf diesem Computer nicht angemeldet. Öffne Antigravity einmal und melde dich mit deinem Google-Konto an.</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimling konnte seinen eigenen Hilfsordner für {0} nicht einrichten ({1}).</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.CodexForeignTools>In {0} sind vielleicht noch deine eigenen Werkzeug-Verbindungen (MCP-Server) eingeschaltet, und Rimling konnte sie für seine Chats nicht ausschalten. Damit dein Computer sicher bleibt, nutzt Rimling {0} so nicht. Schalte diese Verbindungen in den Einstellungen von {0} aus oder wähl in Rimlings Einstellungen eine andere KI.</Rimling.Cli.Err.CodexForeignTools>
+</LanguageData>

@@ -86,6 +86,8 @@ namespace Rimling.Core
         double SpentLastHourUsd { get; }
         double SpentTodayUsd { get; }
         void RecordSpend(double usd, string purpose);
+        // False (with a plain-language reason) when a spending cap would be exceeded. Shared by chat, voice, probes.
+        bool CheckBudget(string purpose, out string whyNot);
     }
 
     public enum ModelKind { Text, Stt, Tts }
@@ -132,6 +134,7 @@ namespace Rimling.Core
     public interface IOpenRouterAuth
     {
         bool InProgress { get; }
+        string PendingAuthUrl { get; }   // login address while a connect is running (for "open it yourself")
         // Opens the browser for OpenRouter's PKCE login, receives the key on a localhost callback.
         // onDone(success, keyOrError) on main thread. The caller stores the key in settings.
         void StartConnect(Action<bool, string> onDone);
@@ -163,6 +166,11 @@ namespace Rimling.Core
         bool Running { get; }
         string Url { get; }
         string Token { get; }
+        int Port { get; }
+        string LastError { get; }                 // English; null when fine
+        // Who the current MCP traffic acts for. Brain sets Autopilot during CLI autopilot cycles so
+        // mutating calls are not held for approval; default Mcp.
+        ToolCaller Caller { get; set; }
         void Start();
         void Stop();
     }

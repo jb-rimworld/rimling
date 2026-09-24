@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Pawn lookup errors (PawnResolver). Shown when Rimling relays "I couldn't find that colonist"
+       back through chat — never a silent fallback to "the first colonist". -->
+  <Rimling.Cheats.Error.PawnIdNotFound>Rimling can't find anyone with id {0} anymore.</Rimling.Cheats.Error.PawnIdNotFound>
+  <Rimling.Cheats.Error.PawnNameRequired>Tell Rimling who you mean. Nearby: {0}.</Rimling.Cheats.Error.PawnNameRequired>
+  <Rimling.Cheats.Error.PawnAmbiguous>More than one match for "{0}": {1}. Be more specific.</Rimling.Cheats.Error.PawnAmbiguous>
+  <Rimling.Cheats.Error.PawnNotFound>Rimling can't find anyone called "{0}". Nearby: {1}.</Rimling.Cheats.Error.PawnNotFound>
+  <Rimling.Cheats.Error.NoColonistsHere>there's no one here to choose from right now</Rimling.Cheats.Error.NoColonistsHere>
+
+  <!-- Plan-card preview lines (shown to the player before they accept/decline a change). -->
+  <Rimling.Cheats.Preview.EditPawn>Rimling wants to change {0}: {1}.</Rimling.Cheats.Preview.EditPawn>
+  <Rimling.Cheats.Preview.Heal>Rimling wants to fully heal {0}.</Rimling.Cheats.Preview.Heal>
+  <Rimling.Cheats.Word.AllColonists>all colonists</Rimling.Cheats.Word.AllColonists>
+  <Rimling.Cheats.Preview.Inspire>Rimling wants to bless {0} with a flash of inspiration.</Rimling.Cheats.Preview.Inspire>
+  <Rimling.Cheats.Preview.GiveItems>Rimling wants to drop a gift near the colony: {0}.</Rimling.Cheats.Preview.GiveItems>
+  <Rimling.Cheats.Preview.SpawnPawns>Rimling wants to bring {0}x {1} ({2}).</Rimling.Cheats.Preview.SpawnPawns>
+  <Rimling.Cheats.Preview.FireIncident>Rimling wants to trigger: {0}.</Rimling.Cheats.Preview.FireIncident>
+  <Rimling.Cheats.Preview.StartCondition>Rimling wants to start a world event: {0}, for {1} hours.</Rimling.Cheats.Preview.StartCondition>
+  <Rimling.Cheats.Preview.SetWeather>Rimling wants to change the weather to {0}.</Rimling.Cheats.Preview.SetWeather>
+  <Rimling.Cheats.Preview.SetFactor>Rimling wants to set {0} to {1}.</Rimling.Cheats.Preview.SetFactor>
+  <Rimling.Cheats.Preview.AffectGoodwill>Rimling wants to change {0}'s opinion of you by {1}.</Rimling.Cheats.Preview.AffectGoodwill>
+  <Rimling.Cheats.Preview.FinishResearch>Rimling wants to instantly finish research: {0}.</Rimling.Cheats.Preview.FinishResearch>
+  <Rimling.Cheats.Preview.GroupAction>Rimling wants to {0} the group: {1}.</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.FireRaid>Rimling wants to send a raid: {0} at about {1} points.</Rimling.Cheats.Preview.FireRaid>
+  <Rimling.Cheats.Preview.Inflict>Rimling wants to inflict "{0}" on: {1}.</Rimling.Cheats.Preview.Inflict>
+  <Rimling.Cheats.Preview.OfferPactFallback>Rimling has a deal for you…</Rimling.Cheats.Preview.OfferPactFallback>
+
+  <!-- Undo button labels (ActionLog). -->
+  <Rimling.Cheats.Undo.EditPawn>Undo: restore {0}'s skills/traits/age</Rimling.Cheats.Undo.EditPawn>
+  <Rimling.Cheats.Undo.SetWeather>Undo: bring back {0} weather</Rimling.Cheats.Undo.SetWeather>
+  <Rimling.Cheats.Undo.SetFactor>Undo: set {0} back to {1}</Rimling.Cheats.Undo.SetFactor>
+
+  <!-- Sparse, native in-game messages (Messages.Message) for changes that would otherwise be invisible. -->
+  <Rimling.Cheats.Msg.WeatherChanged>The sky ripples — the weather turns to {0}.</Rimling.Cheats.Msg.WeatherChanged>
+  <Rimling.Cheats.Msg.FactorChanged>Something shifts behind the scenes: {0} is now {1}.</Rimling.Cheats.Msg.FactorChanged>
+  <Rimling.Cheats.Msg.GoodwillChanged>{0}'s opinion of you shifts by {1} (now {2}).</Rimling.Cheats.Msg.GoodwillChanged>
+  <Rimling.Cheats.Msg.ResearchFinished>Sudden insight! {0} is complete.</Rimling.Cheats.Msg.ResearchFinished>
+  <Rimling.Cheats.Msg.PactPriceCollected>A pact comes due: {0}.</Rimling.Cheats.Msg.PactPriceCollected>
+  <Rimling.Cheats.Msg.PactBoonFailed>The pact fizzles — the promised boon didn't happen, so nothing is owed ({0}).</Rimling.Cheats.Msg.PactBoonFailed>
+
+</LanguageData>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Tastenbelegung -->
+  <Rimling.Voice.KeyCategoryLabel>Rimling</Rimling.Voice.KeyCategoryLabel>
+  <Rimling.Voice.KeyCategoryDesc>Tasten für deinen kleinen Begleiter Rimling.</Rimling.Voice.KeyCategoryDesc>
+  <Rimling.Voice.PushToTalkLabel>Mit Rimling sprechen (gedrückt halten)</Rimling.Voice.PushToTalkLabel>
+  <Rimling.Voice.PushToTalkDesc>Halte die Taste gedrückt und sprich. Wenn du loslässt, bekommt Rimling, was du gesagt hast.</Rimling.Voice.PushToTalkDesc>
+
+  <!-- Warum die Spracheingabe gerade nicht geht -->
+  <Rimling.Voice.Why.InputOff>Die Spracheingabe ist aus. Du kannst sie in den Rimling-Einstellungen einschalten.</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacMic>macOS lässt RimWorld nicht ans Mikrofon – schreib mir bitte stattdessen.</Rimling.Voice.Why.MacMic>
+  <Rimling.Voice.Why.MicBroken>Dein Mikrofon hat beim letzten Mal nur Stille geschickt. Schau, ob es stummgeschaltet ist, und teste es in den Rimling-Einstellungen nochmal – oder schreib einfach.</Rimling.Voice.Why.MicBroken>
+  <Rimling.Voice.Why.NoConsent>Erlaube zuerst in den Rimling-Einstellungen, dass ich das Mikrofon benutzen darf.</Rimling.Voice.Why.NoConsent>
+  <Rimling.Voice.Why.NoDevice>Ich finde kein Mikrofon.</Rimling.Voice.Why.NoDevice>
+  <Rimling.Voice.Why.NoStt>Die Spracherkennung ist noch nicht eingerichtet. Dafür brauchst du einen OpenRouter-Schlüssel oder einen eigenen Sprachdienst.</Rimling.Voice.Why.NoStt>
+  <Rimling.Voice.Why.SttOff>Die Spracherkennung ist in den Rimling-Einstellungen ausgeschaltet.</Rimling.Voice.Why.SttOff>
+  <Rimling.Voice.Why.Busy>Moment, ich überlege noch, was du gesagt hast.</Rimling.Voice.Why.Busy>
+
+  <!-- Zuhören -->
+  <Rimling.Voice.HeardNothing>Ich habe nichts gehört.</Rimling.Voice.HeardNothing>
+  <Rimling.Voice.MicSilent>Dein Mikrofon schickt nur Stille. Ist es stummgeschaltet? Du kannst es in den Rimling-Einstellungen testen – oder schreib einfach.</Rimling.Voice.MicSilent>
+  <Rimling.Voice.MicStartFailed>Ich konnte das Mikrofon nicht einschalten.</Rimling.Voice.MicStartFailed>
+  <Rimling.Voice.SttFailed>Die Spracherkennung hat nicht geklappt: {0}</Rimling.Voice.SttFailed>
+
+  <!-- Mikrofontest -->
+  <Rimling.Voice.ProbeOk>Dein Mikrofon funktioniert!</Rimling.Voice.ProbeOk>
+  <Rimling.Voice.ProbeQuiet>Dein Mikrofon funktioniert, ist aber sehr leise. Sprich etwas lauter oder geh näher ran.</Rimling.Voice.ProbeQuiet>
+  <Rimling.Voice.ProbeBusy>Ich höre gerade schon zu – versuch es gleich nochmal.</Rimling.Voice.ProbeBusy>
+  <Rimling.Voice.ProbeCancelled>Mikrofontest abgebrochen.</Rimling.Voice.ProbeCancelled>
+
+  <!-- Stimmtest -->
+  <Rimling.Voice.DefaultTestText>Hallo! Ich bin Rimling. Kannst du mich hören?</Rimling.Voice.DefaultTestText>
+  <Rimling.Voice.TestOk>Klingt gut! Stimme: {0}</Rimling.Voice.TestOk>
+  <Rimling.Voice.TestBabbleOk>Das ist meine Brabbelstimme. Für eine echte Stimme stell die Sprachausgabe in den Einstellungen um.</Rimling.Voice.TestBabbleOk>
+  <Rimling.Voice.TestNoEngine>Gerade ist keine Stimme verfügbar: {0}</Rimling.Voice.TestNoEngine>
+  <Rimling.Voice.TestFailed>Der Stimmtest hat nicht geklappt: {0}</Rimling.Voice.TestFailed>
+
+  <!-- Wird statt Internetadressen gesprochen -->
+  <Rimling.Voice.LinkWord>Link</Rimling.Voice.LinkWord>
+
+  <!-- Namen der Stimmen/Dienste -->
+  <Rimling.Voice.Engine.OpenRouter>OpenRouter-Stimme ({0})</Rimling.Voice.Engine.OpenRouter>
+  <Rimling.Voice.Engine.OpenRouterStt>OpenRouter-Spracherkennung ({0})</Rimling.Voice.Engine.OpenRouterStt>
+  <Rimling.Voice.Engine.Custom>dein eigener Sprachdienst</Rimling.Voice.Engine.Custom>
+  <Rimling.Voice.Engine.CustomStt>deine eigene Spracherkennung</Rimling.Voice.Engine.CustomStt>
+  <Rimling.Voice.Engine.System>die eingebaute Stimme deines Computers (kostenlos)</Rimling.Voice.Engine.System>
+
+  <!-- Warum keine Sprachausgabe verfügbar ist -->
+  <Rimling.Voice.Tts.Off>Die Sprachausgabe ist ausgeschaltet.</Rimling.Voice.Tts.Off>
+  <Rimling.Voice.Tts.NoKey>Es fehlt noch ein OpenRouter-Schlüssel.</Rimling.Voice.Tts.NoKey>
+  <Rimling.Voice.Tts.NoCustom>Für deinen eigenen Sprachdienst fehlt noch die Adresse.</Rimling.Voice.Tts.NoCustom>
+  <Rimling.Voice.Tts.NoSystemVoice>Dein Computer hat keine eingebaute Stimme, die ich benutzen kann.</Rimling.Voice.Tts.NoSystemVoice>
+  <Rimling.Voice.Tts.NoSystemVoiceLinux>Dein Computer hat keine eingebaute Stimme, die ich benutzen kann. Wenn du das kostenlose Programm „espeak-ng“ installierst, bekomme ich eine.</Rimling.Voice.Tts.NoSystemVoiceLinux>
+
+  <!-- Fehlergründe (werden in die Sätze oben eingesetzt) -->
+  <Rimling.Voice.Err.NotConfigured>das ist noch nicht eingerichtet</Rimling.Voice.Err.NotConfigured>
+  <Rimling.Voice.Err.Auth>der Schlüssel wurde abgelehnt – bitte prüf ihn in den Einstellungen</Rimling.Voice.Err.Auth>
+  <Rimling.Voice.Err.Credits>dein OpenRouter-Guthaben ist aufgebraucht</Rimling.Voice.Err.Credits>
+  <Rimling.Voice.Err.RateLimit>gerade kommen zu viele Anfragen an – versuch es gleich nochmal</Rimling.Voice.Err.RateLimit>
+  <Rimling.Voice.Err.Timeout>der Sprachdienst hat zu lange für eine Antwort gebraucht</Rimling.Voice.Err.Timeout>
+  <Rimling.Voice.Err.Network>ich komme nicht zum Dienst durch – bist du online?</Rimling.Voice.Err.Network>
+  <Rimling.Voice.Err.BadVoice>diese Stimme gibt es für das gewählte Modell nicht</Rimling.Voice.Err.BadVoice>
+  <Rimling.Voice.Err.BadModel>das gewählte Modell gibt es nicht (mehr)</Rimling.Voice.Err.BadModel>
+  <Rimling.Voice.Err.Privacy>für dieses Modell gibt es keinen Anbieter, der deine Daten nicht speichert (der Datenschutz-Modus ist an)</Rimling.Voice.Err.Privacy>
+  <Rimling.Voice.Err.Unsupported>der Dienst hat Ton in einem Format geschickt, das ich nicht abspielen kann</Rimling.Voice.Err.Unsupported>
+  <Rimling.Voice.Err.NoAudio>der Dienst hat keinen Ton geschickt</Rimling.Voice.Err.NoAudio>
+  <Rimling.Voice.Err.Process>das Sprachprogramm deines Computers hatte ein Problem ({0})</Rimling.Voice.Err.Process>
+  <Rimling.Voice.Err.Cancelled>es wurde abgebrochen</Rimling.Voice.Err.Cancelled>
+  <Rimling.Voice.Err.Provider>der Dienst hat einen Fehler gemeldet ({0})</Rimling.Voice.Err.Provider>
+
+</LanguageData>

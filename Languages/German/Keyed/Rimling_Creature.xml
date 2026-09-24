@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== Kreatur: Hover-Hilfe und kleine Sprechblasen ===== -->
+  <Rimling.Creature.Tooltip>Klick: mit mir chatten\nRechtsklick: Menü\nZiehen: mich woanders hinsetzen</Rimling.Creature.Tooltip>
+  <Rimling.Creature.PlanHint>Ich hab einen Plan – klick mich!</Rimling.Creature.PlanHint>
+  <Rimling.Creature.ChatUnavailable>Mein Chatfenster ist noch nicht bereit. Versuch es gleich noch mal!</Rimling.Creature.ChatUnavailable>
+  <Rimling.Creature.ListeningHint>Ich höre zu ... klick mich an, wenn du fertig bist.</Rimling.Creature.ListeningHint>
+  <Rimling.Creature.GiveUp>Na gut, du hast mich erwischt!</Rimling.Creature.GiveUp>
+  <Rimling.Creature.Annoyed1>Hey! Das kitzelt!</Rimling.Creature.Annoyed1>
+  <Rimling.Creature.Annoyed2>Ja doch, ich bin ja da!</Rimling.Creature.Annoyed2>
+  <Rimling.Creature.Annoyed3>Vorsicht, ich bin klein!</Rimling.Creature.Annoyed3>
+  <Rimling.Creature.SkinHello>Hallo! Ich bin {0}.</Rimling.Creature.SkinHello>
+  <Rimling.Creature.HiddenMessage>Rimling versteckt sich jetzt. Beim nächsten Start von RimWorld ist es wieder da – oder du schaltest es in den Mod-Einstellungen wieder ein.</Rimling.Creature.HiddenMessage>
+
+  <!-- ===== STOPP-Knopf für den Autopiloten ===== -->
+  <Rimling.Creature.Stop>STOPP</Rimling.Creature.Stop>
+  <Rimling.Creature.StopTip>Autopilot anhalten. Danach macht Rimling nur noch etwas, wenn du es fragst.</Rimling.Creature.StopTip>
+  <Rimling.Creature.AutopilotOff>Autopilot aus. Ich mache nur noch etwas, wenn du mich fragst.</Rimling.Creature.AutopilotOff>
+  <Rimling.Creature.AutopilotConfirm>Im Autopilot kümmert sich Rimling allein um deine Kolonie: Es kann Arbeit, Forschung, Aufträge und mehr ändern, ohne vorher zu fragen. Dabei nutzt es regelmäßig deinen KI-Dienst – das kann Geld kosten.\n\nMit dem roten STOPP-Knopf neben der Kreatur hältst du es jederzeit an.\n\nAutopilot einschalten?</Rimling.Creature.AutopilotConfirm>
+
+  <!-- ===== Rechtsklick-Menü ===== -->
+  <Rimling.Creature.MenuShowPlan>Meinen Plan ansehen</Rimling.Creature.MenuShowPlan>
+  <Rimling.Creature.MenuChat>Chatten</Rimling.Creature.MenuChat>
+  <Rimling.Creature.MenuTalk>Mit mir sprechen (Mikrofon)</Rimling.Creature.MenuTalk>
+  <Rimling.Creature.MenuStopListening>Fertig gesprochen – abschicken</Rimling.Creature.MenuStopListening>
+  <Rimling.Creature.MenuMode>Modus ...</Rimling.Creature.MenuMode>
+  <Rimling.Creature.MenuModeTitle>Wie aktiv soll ich sein?</Rimling.Creature.MenuModeTitle>
+  <Rimling.Creature.MenuStopAutopilot>Autopilot anhalten</Rimling.Creature.MenuStopAutopilot>
+  <Rimling.Creature.MenuSleep>Nickerchen machen</Rimling.Creature.MenuSleep>
+  <Rimling.Creature.MenuWake>Aufwecken</Rimling.Creature.MenuWake>
+  <Rimling.Creature.MenuSkin>Andere Kreatur ...</Rimling.Creature.MenuSkin>
+  <Rimling.Creature.MenuHide>Bis zum nächsten Start verstecken</Rimling.Creature.MenuHide>
+  <Rimling.Creature.MenuSettings>Einstellungen</Rimling.Creature.MenuSettings>
+
+  <!-- ===== Modi ===== -->
+  <Rimling.Creature.ModeOnDemand>Nur wenn ich frage</Rimling.Creature.ModeOnDemand>
+  <Rimling.Creature.ModeOnDemandDesc>Rimling bleibt ruhig und macht nur etwas, wenn du es ansprichst.</Rimling.Creature.ModeOnDemandDesc>
+  <Rimling.Creature.ModeCurious>Neugierig</Rimling.Creature.ModeCurious>
+  <Rimling.Creature.ModeCuriousDesc>Rimling meldet sich, wenn etwas Wichtiges passiert (Überfälle, Todesfälle, Nervenzusammenbrüche). Ohne zu fragen ändert es nichts.</Rimling.Creature.ModeCuriousDesc>
+  <Rimling.Creature.ModeRandom>Überrasch mich</Rimling.Creature.ModeRandom>
+  <Rimling.Creature.ModeRandomDesc>Ab und zu meldet sich Rimling von selbst mit einem Tipp, einem Witz oder einer Idee.</Rimling.Creature.ModeRandomDesc>
+  <Rimling.Creature.ModeAutopilot>Autopilot</Rimling.Creature.ModeAutopilot>
+  <Rimling.Creature.ModeAutopilotDesc>Rimling spielt deine Kolonie für dich und ändert Dinge selbstständig. Mit dem roten STOPP-Knopf hältst du es jederzeit an.</Rimling.Creature.ModeAutopilotDesc>
+
+  <Rimling.Creature.ModeSetOnDemand>Alles klar! Ich mache nur etwas, wenn du mich fragst.</Rimling.Creature.ModeSetOnDemand>
+  <Rimling.Creature.ModeSetCurious>Alles klar! Ich melde mich, wenn etwas Wichtiges passiert.</Rimling.Creature.ModeSetCurious>
+  <Rimling.Creature.ModeSetRandom>Alles klar! Ab und zu komme ich mit einem Tipp oder einer Idee vorbei.</Rimling.Creature.ModeSetRandom>
+  <Rimling.Creature.ModeSetAutopilot>Autopilot an! Ich kümmere mich um die Kolonie. Mit dem roten STOPP-Knopf hältst du mich jederzeit an.</Rimling.Creature.ModeSetAutopilot>
+
+</LanguageData>

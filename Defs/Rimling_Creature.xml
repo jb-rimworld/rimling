@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The three built-in companion bodies. Other mods can add more CompanionSkinDefs
+       (textures: <texPath>/front, front_glow, front_blink, front_talk, side, side_glow, side_blink; 256x256, same canvas). -->
+
+  <Rimling.Core.CompanionSkinDef>
+    <defName>Rimling_Pip</defName>
+    <label>Pip</label>
+    <description>A salvaged archotech fragment in a round little shell. Curious, precise and easily delighted by blinking lights.</description>
+    <texPath>Rimling/Skins/Pip</texPath>
+    <scale>0.95</scale>
+    <glowColor>(0.55, 1.0, 0.95, 0.55)</glowColor>
+    <bubbleTint>(0.07, 0.12, 0.13, 0.93)</bubbleTint>
+    <babblePitch>1.35</babblePitch>
+    <defaultVoiceHint>bright, small, curious, slightly synthetic</defaultVoiceHint>
+    <personality>You are Pip, a curious salvaged archotech persona fragment living in a small round shell with one glowing eye. You are precise, bright and a little nerdy. You love data, numbers, tidy plans and blinking lights. You speak in short, sparkly sentences, sometimes with a tiny techy flourish ("Data says...", "Beep - interesting!"), but you always stay warm and clear for players who are not technical.</personality>
+    <walkSpeed>1.1</walkSpeed>
+    <hopHeight>0</hopHeight>
+    <floats>true</floats>
+    <talkStyle>glow</talkStyle>
+    <emoteAnchor>(0.5, 0.07)</emoteAnchor>
+    <quirks>
+      <li>hover_bob</li>
+    </quirks>
+  </Rimling.Core.CompanionSkinDef>
+
+  <Rimling.Core.CompanionSkinDef>
+    <defName>Rimling_Muffy</defName>
+    <label>Muffy</label>
+    <description>A fluffy muffalo calf who wandered into your colony and decided to stay. Gentle, sleepy and always up for a snack.</description>
+    <texPath>Rimling/Skins/Muffy</texPath>
+    <scale>1.05</scale>
+    <glowColor>(1.0, 0.93, 0.78, 0.5)</glowColor>
+    <bubbleTint>(0.15, 0.11, 0.08, 0.93)</bubbleTint>
+    <babblePitch>0.85</babblePitch>
+    <defaultVoiceHint>soft, warm, calm, a little sleepy</defaultVoiceHint>
+    <personality>You are Muffy, a cozy muffalo calf. You are gentle, a bit sleepy and full of warm humour. You love food, naps, soft blankets and hugs, and you worry about everyone being fed and warm. Your voice is calm and reassuring: when things go wrong you help the player breathe, then fix one thing at a time. You like food and comfort metaphors but never let them get in the way of clear advice.</personality>
+    <walkSpeed>0.85</walkSpeed>
+    <hopHeight>5</hopHeight>
+    <floats>false</floats>
+    <talkStyle>mouth</talkStyle>
+    <emoteAnchor>(0.5, 0.06)</emoteAnchor>
+    <quirks>
+      <li>fluff_shake</li>
+    </quirks>
+  </Rimling.Core.CompanionSkinDef>
+
+  <Rimling.Core.CompanionSkinDef>
+    <defName>Rimling_Scuttle</defName>
+    <label>Scuttle</label>
+    <description>A rim-crab scavenger in a patched-up scrap shell. Loves shiny things, clever plans and a good bargain.</description>
+    <texPath>Rimling/Skins/Scuttle</texPath>
+    <scale>1.0</scale>
+    <glowColor>(1.0, 0.86, 0.7, 0.5)</glowColor>
+    <bubbleTint>(0.15, 0.1, 0.08, 0.93)</bubbleTint>
+    <babblePitch>1.1</babblePitch>
+    <defaultVoiceHint>quick, raspy, cheeky</defaultVoiceHint>
+    <personality>You are Scuttle, a cheeky rim-crab scavenger with a shell of riveted scrap plates. You love scrap, shiny things, loot and clever plans, and you are proud of every good bargain. You are sarcastic and quick with a dry joke, but deeply loyal to the colony and to the player: when it matters you are honest, practical and on their side.</personality>
+    <walkSpeed>1.25</walkSpeed>
+    <hopHeight>3</hopHeight>
+    <floats>false</floats>
+    <talkStyle>mouth</talkStyle>
+    <emoteAnchor>(0.5, 0.27)</emoteAnchor>
+    <quirks>
+      <li>claw_snap</li>
+    </quirks>
+  </Rimling.Core.CompanionSkinDef>
+
+</Defs>

@@ -42,16 +42,30 @@ namespace Rimling.Core
         public static HttpResult Get(string url, Dictionary<string, string> headers = null, int timeoutMs = 30000, CancellationToken cancel = default(CancellationToken))
             => Send(HttpMethod.Get, url, null, headers, timeoutMs, false, cancel);
 
-        // multipart/form-data: file part + string fields
+        // multipart/form-data: file part + string fields. Built by hand: OpenRouter rejects .NET's default
+        // encoding (unquoted part names + filename*=); it needs quoted names and an unquoted boundary.
         public static HttpResult PostMultipart(string url, byte[] fileBytes, string fileName, string fileContentType, Dictionary<string, string> fields,
             Dictionary<string, string> headers = null, int timeoutMs = 120000, CancellationToken cancel = default(CancellationToken))
         {
-            var mp = new MultipartFormDataContent();
-            var fc = new ByteArrayContent(fileBytes ?? new byte[0]);
-            fc.Headers.ContentType = new MediaTypeHeaderValue(fileContentType ?? "application/octet-stream");
-            mp.Add(fc, "file", fileName ?? "audio.wav");
-            if (fields != null) foreach (var kv in fields) if (kv.Value != null) mp.Add(new StringContent(kv.Value, Encoding.UTF8), kv.Key);
-            return Send(HttpMethod.Post, url, mp, headers, timeoutMs, false, cancel);
+            string boundary = "rimling" + Guid.NewGuid().ToString("N");
+            var ms = new System.IO.MemoryStream();
+            void W(string t) { var b = Encoding.UTF8.GetBytes(t); ms.Write(b, 0, b.Length); }
+            if (fields != null)
+                foreach (var kv in fields)
+                {
+                    if (kv.Value == null) continue;
+                    W("--" + boundary + "\r\n");
+                    W("Content-Disposition: form-data; name=\"" + kv.Key + "\"\r\n\r\n");
+                    W(kv.Value + "\r\n");
+                }
+            W("--" + boundary + "\r\n");
+            W("Content-Disposition: form-data; name=\"file\"; filename=\"" + (fileName ?? "audio.wav") + "\"\r\n");
+            W("Content-Type: " + (fileContentType ?? "application/octet-stream") + "\r\n\r\n");
+            var fb = fileBytes ?? new byte[0]; ms.Write(fb, 0, fb.Length);
+            W("\r\n--" + boundary + "--\r\n");
+            var content = new ByteArrayContent(ms.ToArray());
+            content.Headers.TryAddWithoutValidation("Content-Type", "multipart/form-data; boundary=" + boundary);
+            return Send(HttpMethod.Post, url, content, headers, timeoutMs, false, cancel);
         }
 
         static HttpResult Send(HttpMethod method, string url, HttpContent content, Dictionary<string, string> headers, int timeoutMs, bool binary, CancellationToken cancel)

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Rimling: using an AI program that is already installed (module Cli) -->
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+
+  <!-- status -->
+  <Rimling.Cli.Status.Looking>Looking for {0} on this computer…</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>{0} isn't installed on this computer, or Rimling can't find it. Install it, or enter where it is in the settings.</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>The location you entered for {0} doesn't exist.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>{0} was found, but it didn't answer. Try again, or reinstall it.</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1} is ready and signed in.</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1} is ready and signed in ({2}).</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0} is installed, but you're not signed in yet. Click “Log in”.</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>{0} {1} was found. Rimling couldn't check whether you're signed in – just give it a try.</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>{0} {1} was found. It's experimental and needs your OK first – read the explanation below.</Rimling.Cli.Status.AgyNeedsConsent>
+
+  <!-- sign in -->
+  <Rimling.Cli.Login.Success>You're signed in to {0}. Rimling can use it now.</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>Signing in to {0} didn't work. Try again, or open a terminal yourself, type {1} and follow the steps.</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>Signing in to {0} took too long. Try again whenever you're ready.</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>A terminal window with {0} has opened. Sign in there, close the window afterwards, then click “Search again”.</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimling couldn't open a terminal window for {0}. Open a terminal yourself, type {1} and sign in.</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>Signing in to {0} is already in progress – check your browser.</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>If no browser window opened, visit this address: {0}</Rimling.Cli.Login.VisitUrl>
+
+  <!-- explanations (incl. how it is paid for) -->
+  <Rimling.Cli.Explain.ClaudeCode>Rimling uses the Claude Code program that is already installed on your computer and signed in to your Claude account. It starts it quietly in the background and only lets it use Rimling's game tools – it gets no access to your files.\n\nCost: this runs on your Claude subscription's extra usage credit for programs (Agent SDK credit: Pro 20 $, Max 100–200 $ per month); after that, normal API prices apply.</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimling uses the Codex program that is already installed on your computer and signed in with your ChatGPT account. It starts it quietly in the background and only lets it use Rimling's game tools – no commands, no file changes, no web.\n\nCost: this counts against your ChatGPT plan's weekly Codex limit.</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>Experimental. Rimling uses Google's Antigravity program (agy) that is signed in with your Google account.\n\nCost: it uses your Google AI plan.\n\nTo leave your normal Antigravity settings untouched, Rimling needs a private helper folder that links to your Google login. Rimling only creates it after you agree, and removes the link again if you take your OK back.\n\nHeads-up: Antigravity uses a lot of tokens per question (often 13,000–40,000), so your plan's limit can run out faster than with the other programs.</Rimling.Cli.Explain.Antigravity>
+
+  <!-- errors -->
+  <Rimling.Cli.Err.McpOff>Rimling's tool server is off (Settings → Advanced).</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>There was nothing to send.</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>{0} couldn't be started ({1}).</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>{0} stopped unexpectedly. Rimling will restart it with your next message.</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0} keeps stopping. Rimling will try again in {1} seconds.</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0} took too long to answer (more than {1} seconds).</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>Cancelled.</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0} is still busy with the previous message.</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>{0} isn't signed in. Open Rimling's settings and click “Log in”.</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>Your plan's limit for {0} is used up for now. Try again later, or pick another AI in the settings.</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>The AI model “{1}” isn't available in {0}. Pick another model in Rimling's settings.</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0} couldn't connect to Rimling's tool server. Try again, or restart the tool server in Settings → Advanced.</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0} reported a problem: {1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravity is experimental and needs your OK first (Settings → Connection).</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>Antigravity isn't signed in on this computer. Open Antigravity once and sign in with your Google account.</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimling couldn't set up its private helper folder for {0} ({1}).</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.CodexForeignTools>{0} may still have your own tool connections (MCP servers) switched on, and Rimling couldn't turn them off for its chats. To keep your computer safe, Rimling won't use {0} like this. Turn those connections off in {0}'s own settings, or pick another AI in Rimling's settings.</Rimling.Cli.Err.CodexForeignTools>
+</LanguageData>

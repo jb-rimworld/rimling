@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Rimling colony tools: plan-card previews, change lines and undo labels (player visible). -->
+
+  <!-- general -->
+  <Rimling.Colony.PreviewProblem>Can't do this: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.ListMore>{0} and {1} more</Rimling.Colony.ListMore>
+  <Rimling.Colony.Off>off</Rimling.Colony.Off>
+  <Rimling.Colony.Nothing>nothing</Rimling.Colony.Nothing>
+  <Rimling.Colony.Unrestricted>unrestricted</Rimling.Colony.Unrestricted>
+  <Rimling.Colony.ThingsCount>{0} things</Rimling.Colony.ThingsCount>
+  <Rimling.Colony.DirNorth>north</Rimling.Colony.DirNorth>
+  <Rimling.Colony.DirEast>east</Rimling.Colony.DirEast>
+  <Rimling.Colony.DirSouth>south</Rimling.Colony.DirSouth>
+  <Rimling.Colony.DirWest>west</Rimling.Colony.DirWest>
+  <Rimling.Colony.UndoRestore>Restore the previous state</Rimling.Colony.UndoRestore>
+
+  <!-- work priorities and schedules -->
+  <Rimling.Colony.PreviewWork>Change work priorities: {0}</Rimling.Colony.PreviewWork>
+  <Rimling.Colony.PreviewManualOn>(Manual priorities will be switched on for this.)</Rimling.Colony.PreviewManualOn>
+  <Rimling.Colony.ChangeWork>{0}: {1} {2} → {3}</Rimling.Colony.ChangeWork>
+  <Rimling.Colony.ChangeManualOn>Manual work priorities switched on</Rimling.Colony.ChangeManualOn>
+  <Rimling.Colony.PreviewSchedule>Change the schedule of {0}: {1}</Rimling.Colony.PreviewSchedule>
+  <Rimling.Colony.ChangeSchedule>{0}: schedule {1}</Rimling.Colony.ChangeSchedule>
+
+  <!-- research -->
+  <Rimling.Colony.PreviewResearch>Start researching {0}</Rimling.Colony.PreviewResearch>
+  <Rimling.Colony.ChangeResearch>Research: {0} → {1}</Rimling.Colony.ChangeResearch>
+  <Rimling.Colony.UndoResearch>Go back to the previous research ({0})</Rimling.Colony.UndoResearch>
+
+  <!-- bills -->
+  <Rimling.Colony.ModeForever>forever</Rimling.Colony.ModeForever>
+  <Rimling.Colony.ModeCount>{0} times</Rimling.Colony.ModeCount>
+  <Rimling.Colony.ModeTarget>until you have {0}</Rimling.Colony.ModeTarget>
+  <Rimling.Colony.PreviewAddBill>Add the bill '{1}' ({2}) to {0}</Rimling.Colony.PreviewAddBill>
+  <Rimling.Colony.ChangeBillAdded>{0}: new bill '{1}' ({2})</Rimling.Colony.ChangeBillAdded>
+  <Rimling.Colony.PreviewModifyBill>Change the bill '{1}' at {0}: {2}</Rimling.Colony.PreviewModifyBill>
+  <Rimling.Colony.ChangeBillModified>{0}: bill '{1}' changed: {2}</Rimling.Colony.ChangeBillModified>
+  <Rimling.Colony.BillSuspended>paused</Rimling.Colony.BillSuspended>
+  <Rimling.Colony.BillResumed>resumed</Rimling.Colony.BillResumed>
+  <Rimling.Colony.PreviewRemoveBill>Remove the bill '{1}' from {0}</Rimling.Colony.PreviewRemoveBill>
+  <Rimling.Colony.ChangeBillRemoved>{0}: bill '{1}' removed</Rimling.Colony.ChangeBillRemoved>
+  <Rimling.Colony.UndoRemoveBill>Remove the new bill again</Rimling.Colony.UndoRemoveBill>
+  <Rimling.Colony.UndoRestoreBill>Bring the bill back</Rimling.Colony.UndoRestoreBill>
+
+  <!-- draft and movement -->
+  <Rimling.Colony.PreviewDraft>Draft {0}</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>Release {0} from the draft</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0} drafted</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0} released from the draft</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>Draft them again</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>Release them from the draft</Rimling.Colony.UndoUndraft>
+  <Rimling.Colony.PreviewMove>Send {0} to {1}</Rimling.Colony.PreviewMove>
+  <Rimling.Colony.PreviewMoveDraft>(They will be drafted first.)</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.ChangeMove>{0} walks to {1}</Rimling.Colony.ChangeMove>
+
+  <!-- allowed areas and policies -->
+  <Rimling.Colony.PreviewArea>Allowed area for {0}: {1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}: allowed area {1} → {2}</Rimling.Colony.ChangeArea>
+  <Rimling.Colony.KindApparel>apparel</Rimling.Colony.KindApparel>
+  <Rimling.Colony.KindFood>food</Rimling.Colony.KindFood>
+  <Rimling.Colony.KindDrug>drug</Rimling.Colony.KindDrug>
+  <Rimling.Colony.PreviewPolicy>Give {0} the {1} policy '{2}'</Rimling.Colony.PreviewPolicy>
+  <Rimling.Colony.ChangePolicy>{0}: {1} policy {2} → {3}</Rimling.Colony.ChangePolicy>
+
+  <!-- game speed -->
+  <Rimling.Colony.SpeedPaused>paused</Rimling.Colony.SpeedPaused>
+  <Rimling.Colony.SpeedNormal>normal</Rimling.Colony.SpeedNormal>
+  <Rimling.Colony.SpeedFast>fast</Rimling.Colony.SpeedFast>
+  <Rimling.Colony.SpeedSuperfast>very fast</Rimling.Colony.SpeedSuperfast>
+  <Rimling.Colony.PreviewSpeed>Set the game speed to {0}</Rimling.Colony.PreviewSpeed>
+  <Rimling.Colony.ChangeSpeed>Game speed: {0} → {1}</Rimling.Colony.ChangeSpeed>
+
+  <!-- forbid and work orders -->
+  <Rimling.Colony.PreviewForbid>Forbid {0}</Rimling.Colony.PreviewForbid>
+  <Rimling.Colony.PreviewAllow>Allow {0}</Rimling.Colony.PreviewAllow>
+  <Rimling.Colony.ChangeForbid>Forbidden: {0}</Rimling.Colony.ChangeForbid>
+  <Rimling.Colony.ChangeAllow>Allowed: {0}</Rimling.Colony.ChangeAllow>
+  <Rimling.Colony.Act_harvest>harvest</Rimling.Colony.Act_harvest>
+  <Rimling.Colony.Act_cut>cut plants</Rimling.Colony.Act_cut>
+  <Rimling.Colony.Act_chop_wood>chop wood</Rimling.Colony.Act_chop_wood>
+  <Rimling.Colony.Act_mine>mine</Rimling.Colony.Act_mine>
+  <Rimling.Colony.Act_deconstruct>deconstruct</Rimling.Colony.Act_deconstruct>
+  <Rimling.Colony.Act_haul>haul to storage</Rimling.Colony.Act_haul>
+  <Rimling.Colony.Act_hunt>hunt</Rimling.Colony.Act_hunt>
+  <Rimling.Colony.Act_tame>tame</Rimling.Colony.Act_tame>
+  <Rimling.Colony.Act_cancel>cancel orders</Rimling.Colony.Act_cancel>
+  <Rimling.Colony.PreviewDesignate>Order: {0} ({1} targets)</Rimling.Colony.PreviewDesignate>
+  <Rimling.Colony.ChangeDesignate>Ordered: {0} ({1} targets)</Rimling.Colony.ChangeDesignate>
+  <Rimling.Colony.WarnManhunter>Careful: {0} may fight back when hunted ({1} chance).</Rimling.Colony.WarnManhunter>
+  <Rimling.Colony.UndoDesignate>Take the orders back</Rimling.Colony.UndoDesignate>
+
+  <!-- blueprints and rooms -->
+  <Rimling.Colony.PreviewBlueprints>Place {0} blueprints: {1}</Rimling.Colony.PreviewBlueprints>
+  <Rimling.Colony.PreviewReplaces>(replaces {0} existing plans)</Rimling.Colony.PreviewReplaces>
+  <Rimling.Colony.Shortage>Not enough {0} yet: {1} needed, {2} in stock.</Rimling.Colony.Shortage>
+  <Rimling.Colony.ChangeBlueprint>Planned: {0} at {1}</Rimling.Colony.ChangeBlueprint>
+  <Rimling.Colony.ChangeBlueprints>Planned {0} blueprints</Rimling.Colony.ChangeBlueprints>
+  <Rimling.Colony.UndoBlueprints>Remove the blueprints that are not built yet</Rimling.Colony.UndoBlueprints>
+  <Rimling.Colony.PreviewRoom>Build a {0}x{1} room at {2}: walls of {3}, door facing {4}.</Rimling.Colony.PreviewRoom>
+  <Rimling.Colony.PreviewRoomFurniture>Furniture: {0}.</Rimling.Colony.PreviewRoomFurniture>
+  <Rimling.Colony.ChangeRoom>Planned a {0}x{1} room at {2} ({3} blueprints)</Rimling.Colony.ChangeRoom>
+
+  <!-- zones and home area -->
+  <Rimling.Colony.PreviewStockpile>Create a stockpile with {0} cells at {1}</Rimling.Colony.PreviewStockpile>
+  <Rimling.Colony.PreviewGrowing>Create a growing zone with {0} cells at {1} for {2}</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.ChangeZoneCreated>Created {0} ({1} cells)</Rimling.Colony.ChangeZoneCreated>
+  <Rimling.Colony.UndoZone>Remove the new zone again</Rimling.Colony.UndoZone>
+  <Rimling.Colony.PreviewHomeAdd>Add {0} cells to the home area</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>Remove {0} cells from the home area</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>Home area: +{0} cells</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>Home area: -{0} cells</Rimling.Colony.ChangeHomeRemove>
+
+</LanguageData>

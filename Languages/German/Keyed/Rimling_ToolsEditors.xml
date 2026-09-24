@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== Rimling: Editoren für die Spielvorbereitung (Plan-Karten, Änderungsliste, Rückgängig) ===== -->
+
+  <!-- allgemein -->
+  <Rimling.Editors.UndoTooLate>Das neue Spiel hat schon begonnen, deshalb kann das nicht mehr rückgängig gemacht werden.</Rimling.Editors.UndoTooLate>
+  <Rimling.Editors.UndoGone>Das kann nicht mehr rückgängig gemacht werden, weil sich die Spielvorbereitung inzwischen geändert hat.</Rimling.Editors.UndoGone>
+  <Rimling.Editors.Preview.Blocked>Geht gerade vermutlich nicht. Rimling erklärt dir im Chat, warum.</Rimling.Editors.Preview.Blocked>
+  <Rimling.Editors.Preview.BlockedWhy>Geht gerade nicht: {0}</Rimling.Editors.Preview.BlockedWhy>
+  <Rimling.Editors.Preview.Problem>Problem: {0}</Rimling.Editors.Preview.Problem>
+  <Rimling.Editors.Preview.ProblemGeneric>Bei diesem Schritt gibt es ein Problem. Rimling erklärt es dir im Chat.</Rimling.Editors.Preview.ProblemGeneric>
+  <Rimling.Editors.Preview.Generic>Rimling möchte etwas an deiner Spielvorbereitung ändern.</Rimling.Editors.Preview.Generic>
+
+  <!-- Hauptmenü -->
+  <Rimling.Editors.Open.NewColony>Den Bildschirm „Neue Kolonie gründen“ öffnen</Rimling.Editors.Open.NewColony>
+  <Rimling.Editors.Open.LoadGame>Die Liste der Spielstände öffnen</Rimling.Editors.Open.LoadGame>
+  <Rimling.Editors.Open.Options>Die Spieloptionen öffnen</Rimling.Editors.Open.Options>
+  <Rimling.Editors.Open.Mods>Die Mod-Verwaltung öffnen</Rimling.Editors.Open.Mods>
+
+  <!-- Szenario -->
+  <Rimling.Editors.Scen.PreviewHeader>Szenario ändern:</Rimling.Editors.Scen.PreviewHeader>
+  <Rimling.Editors.Scen.PreviewGeneric>Die gewünschten Änderungen am Szenario übernehmen</Rimling.Editors.Scen.PreviewGeneric>
+  <Rimling.Editors.Scen.OpensEditor>Öffnet den Szenario-Editor mit einer Kopie, die du bearbeiten kannst</Rimling.Editors.Scen.OpensEditor>
+  <Rimling.Editors.Scen.UsesCopy>Nutzt eine bearbeitbare Kopie des eingebauten Szenarios (das Original bleibt unverändert)</Rimling.Editors.Scen.UsesCopy>
+  <Rimling.Editors.Scen.Added>Zum Szenario hinzugefügt: {0}</Rimling.Editors.Scen.Added>
+  <Rimling.Editors.Scen.Removed>Aus dem Szenario entfernt: {0}</Rimling.Editors.Scen.Removed>
+  <Rimling.Editors.Scen.Changed>Im Szenario geändert: {0}</Rimling.Editors.Scen.Changed>
+  <Rimling.Editors.Scen.Item>Startgegenstand: {0}</Rimling.Editors.Scen.Item>
+  <Rimling.Editors.Scen.Scatter>{1}: {0}</Rimling.Editors.Scen.Scatter>
+  <Rimling.Editors.Scen.Animal>Starttiere: {1}x {0}</Rimling.Editors.Scen.Animal>
+  <Rimling.Editors.Scen.RandomPet>zufälliges Haustier</Rimling.Editors.Scen.RandomPet>
+  <Rimling.Editors.Scen.Research>Startforschung: {0}</Rimling.Editors.Scen.Research>
+  <Rimling.Editors.Scen.Trait>Vorgegebenes Merkmal: {0} ({1} Wahrscheinlichkeit)</Rimling.Editors.Scen.Trait>
+  <Rimling.Editors.Scen.Hediff>Vorgegebener Gesundheitszustand: {0} ({1} Wahrscheinlichkeit)</Rimling.Editors.Scen.Hediff>
+  <Rimling.Editors.Scen.Stat>Wert-Multiplikator: {0} auf {1}</Rimling.Editors.Scen.Stat>
+  <Rimling.Editors.Scen.IncidentOff>Abgeschaltetes Ereignis: {0}</Rimling.Editors.Scen.IncidentOff>
+  <Rimling.Editors.Scen.IncidentOn>Geplantes Ereignis: {0}</Rimling.Editors.Scen.IncidentOn>
+  <Rimling.Editors.Scen.Name>Name des Szenarios: {0}</Rimling.Editors.Scen.Name>
+  <Rimling.Editors.Scen.Summary>Kurzbeschreibung des Szenarios neu geschrieben</Rimling.Editors.Scen.Summary>
+  <Rimling.Editors.Scen.Description>Beschreibung des Szenarios neu geschrieben</Rimling.Editors.Scen.Description>
+  <Rimling.Editors.Scen.PawnCount>Kolonisten zum Start: {0} (Auswahl aus {1})</Rimling.Editors.Scen.PawnCount>
+  <Rimling.Editors.Scen.Faction>Spielerfraktion: {0}</Rimling.Editors.Scen.Faction>
+  <Rimling.Editors.Scen.Undo>Änderungen am Szenario rückgängig machen</Rimling.Editors.Scen.Undo>
+
+  <!-- Erzähler -->
+  <Rimling.Editors.Story.Teller>Erzähler: {0}</Rimling.Editors.Story.Teller>
+  <Rimling.Editors.Story.Difficulty>Schwierigkeitsgrad: {0}</Rimling.Editors.Story.Difficulty>
+  <Rimling.Editors.Story.Commitment>Speichermodus: Hardcore (nur ein Spielstand)</Rimling.Editors.Story.Commitment>
+  <Rimling.Editors.Story.Reload>Speichermodus: jederzeit laden erlaubt</Rimling.Editors.Story.Reload>
+  <Rimling.Editors.Story.Undo>Erzähler-Auswahl rückgängig machen</Rimling.Editors.Story.Undo>
+
+  <!-- Ideologie -->
+  <Rimling.Editors.Ideo.PreviewHeader>Ideologie {0} ändern:</Rimling.Editors.Ideo.PreviewHeader>
+  <Rimling.Editors.Ideo.Memes>Glaubensgrundlagen: {0}</Rimling.Editors.Ideo.Memes>
+  <Rimling.Editors.Ideo.PreceptsAdjusted>Gebote an die Glaubensgrundlagen angepasst</Rimling.Editors.Ideo.PreceptsAdjusted>
+  <Rimling.Editors.Ideo.PreceptsRerolled>Alle Gebote neu ausgewürfelt</Rimling.Editors.Ideo.PreceptsRerolled>
+  <Rimling.Editors.Ideo.FluidOn>Die Ideologie ist jetzt fluid (sie kann sich mit der Zeit weiterentwickeln)</Rimling.Editors.Ideo.FluidOn>
+  <Rimling.Editors.Ideo.FluidOff>Die Ideologie ist jetzt fest</Rimling.Editors.Ideo.FluidOff>
+  <Rimling.Editors.Ideo.Culture>Kultur: {0}</Rimling.Editors.Ideo.Culture>
+  <Rimling.Editors.Ideo.Precept>Gebot {0}: {1}</Rimling.Editors.Ideo.Precept>
+  <Rimling.Editors.Ideo.PreceptRemoved>Gebot entfernt: {0}</Rimling.Editors.Ideo.PreceptRemoved>
+  <Rimling.Editors.Ideo.Name>Name der Ideologie: {0}</Rimling.Editors.Ideo.Name>
+  <Rimling.Editors.Ideo.Adjective>Adjektiv: {0}</Rimling.Editors.Ideo.Adjective>
+  <Rimling.Editors.Ideo.Member>Bezeichnung der Mitglieder: {0}</Rimling.Editors.Ideo.Member>
+  <Rimling.Editors.Ideo.Deities>Gottheiten umbenannt: {0}</Rimling.Editors.Ideo.Deities>
+  <Rimling.Editors.Ideo.DeitiesNew>Neue Gottheiten: {0}</Rimling.Editors.Ideo.DeitiesNew>
+  <Rimling.Editors.Ideo.DeitiesNone>Die Ideologie hat jetzt keine Gottheiten</Rimling.Editors.Ideo.DeitiesNone>
+  <Rimling.Editors.Ideo.DeitiesWillChange>Die Gottheiten werden neu erstellt</Rimling.Editors.Ideo.DeitiesWillChange>
+  <Rimling.Editors.Ideo.GenPreview>Eine neue Ideologie aus diesen Glaubensgrundlagen erstellen und im Editor öffnen: {0}</Rimling.Editors.Ideo.GenPreview>
+  <Rimling.Editors.Ideo.GenPreviewFluid>Eine neue fluide Ideologie aus dieser Glaubensgrundlage erstellen und im Editor öffnen: {0}</Rimling.Editors.Ideo.GenPreviewFluid>
+  <Rimling.Editors.Ideo.Generated>Neue Ideologie {0} erstellt (Glaubensgrundlagen: {1})</Rimling.Editors.Ideo.Generated>
+  <Rimling.Editors.Ideo.Undo>Änderungen an der Ideologie rückgängig machen</Rimling.Editors.Ideo.Undo>
+
+  <!-- Xenotypen -->
+  <Rimling.Editors.Xeno.Preview>Eigenen Xenotyp {0} speichern: {1} Gene, Komplexität {2}, Stoffwechsel {3}</Rimling.Editors.Xeno.Preview>
+  <Rimling.Editors.Xeno.PreviewOverwrite>Eigenen Xenotyp {0} ersetzen: {1} Gene, Komplexität {2}, Stoffwechsel {3}</Rimling.Editors.Xeno.PreviewOverwrite>
+  <Rimling.Editors.Xeno.Created>Eigener Xenotyp gespeichert: {0} ({1} Gene)</Rimling.Editors.Xeno.Created>
+  <Rimling.Editors.Xeno.Overwritten>Eigener Xenotyp ersetzt: {0} ({1} Gene)</Rimling.Editors.Xeno.Overwritten>
+  <Rimling.Editors.Xeno.UndoCreate>Eigenen Xenotyp {0} wieder löschen</Rimling.Editors.Xeno.UndoCreate>
+  <Rimling.Editors.Xeno.UndoOverwrite>Den vorherigen Xenotyp {0} zurückholen</Rimling.Editors.Xeno.UndoOverwrite>
+  <Rimling.Editors.Xeno.ApplyPreview>{0} wird zu {1} (dafür neu erzeugt, also eine andere Person)</Rimling.Editors.Xeno.ApplyPreview>
+  <Rimling.Editors.Xeno.Applied>{0} wurde als {1} neu erzeugt: {2}</Rimling.Editors.Xeno.Applied>
+
+  <!-- Startkolonisten -->
+  <Rimling.Editors.Pawn.Name>Name: {0}</Rimling.Editors.Pawn.Name>
+  <Rimling.Editors.Pawn.Age>{0}: Alter {1}</Rimling.Editors.Pawn.Age>
+  <Rimling.Editors.Pawn.Gender>Geschlecht: {0}</Rimling.Editors.Pawn.Gender>
+  <Rimling.Editors.Pawn.Xenotype>Xenotyp: {0}</Rimling.Editors.Pawn.Xenotype>
+  <Rimling.Editors.Pawn.Childhood>{0}: Kindheit {1}</Rimling.Editors.Pawn.Childhood>
+  <Rimling.Editors.Pawn.Adulthood>{0}: Erwachsenenleben {1}</Rimling.Editors.Pawn.Adulthood>
+  <Rimling.Editors.Pawn.TraitAdded>{0}: neues Merkmal {1}</Rimling.Editors.Pawn.TraitAdded>
+  <Rimling.Editors.Pawn.TraitRemoved>{0}: Merkmal {1} entfernt</Rimling.Editors.Pawn.TraitRemoved>
+  <Rimling.Editors.Pawn.Skill>{0}: {1} auf {2} gesetzt</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.Passion>{0}: Hingabe für {1} jetzt {2}</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>keine</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>normal</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>brennend</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.RegenWarn>{0} wird dafür neu erzeugt (eine andere Person)</Rimling.Editors.Pawn.RegenWarn>
+  <Rimling.Editors.Pawn.Regenerated>{0} wurde durch {1} ersetzt</Rimling.Editors.Pawn.Regenerated>
+  <Rimling.Editors.Pawn.RerollPreview>{0} zufällig neu erzeugen (eine andere Person)</Rimling.Editors.Pawn.RerollPreview>
+  <Rimling.Editors.Pawn.Swapped>Plätze getauscht: {0} und {1}</Rimling.Editors.Pawn.Swapped>
+  <Rimling.Editors.Pawn.Count>Kolonisten zum Start: {0}</Rimling.Editors.Pawn.Count>
+  <Rimling.Editors.Pawn.CountPreview>Anzahl der Startkolonisten auf {0} setzen</Rimling.Editors.Pawn.CountPreview>
+  <Rimling.Editors.Pawn.Undo>Änderungen an {0} rückgängig machen</Rimling.Editors.Pawn.Undo>
+  <Rimling.Editors.Pawn.UndoSwap>Tausch rückgängig machen</Rimling.Editors.Pawn.UndoSwap>
+  <Rimling.Editors.Pawn.UndoCount>Zurück zu {0} Startkolonisten</Rimling.Editors.Pawn.UndoCount>
+
+</LanguageData>

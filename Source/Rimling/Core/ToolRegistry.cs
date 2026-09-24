@@ -13,16 +13,22 @@ namespace Rimling.Core
         static readonly Dictionary<string, ToolDef> tools = new Dictionary<string, ToolDef>();
         public static event Action Changed;
 
+        static readonly object toolsGate = new object();
+
         public static void Register(ToolDef def)
         {
             if (def == null || string.IsNullOrEmpty(def.Name) || (def.Execute == null && def.ExecuteWorker == null)) { RLog.Warn("invalid tool registration"); return; }
-            if (tools.ContainsKey(def.Name)) RLog.Warn("tool re-registered: " + def.Name);
-            tools[def.Name] = def;
+            lock (toolsGate)
+            {
+                if (tools.ContainsKey(def.Name)) RLog.Warn("tool re-registered: " + def.Name);
+                tools[def.Name] = def;
+            }
             Changed?.Invoke();
         }
 
-        public static IEnumerable<ToolDef> All => tools.Values;
-        public static ToolDef Get(string name) => name != null && tools.TryGetValue(name, out var d) ? d : null;
+        // Snapshot (thread-safe).
+        public static IEnumerable<ToolDef> All { get { lock (toolsGate) return new List<ToolDef>(tools.Values); } }
+        public static ToolDef Get(string name) { if (name == null) return null; lock (toolsGate) return tools.TryGetValue(name, out var d) ? d : null; }
 
         public static ToolScope CurrentScope()
         {
@@ -53,7 +59,7 @@ namespace Rimling.Core
         {
             var sc = scope ?? CurrentScope();
             var res = new List<ToolDef>();
-            foreach (var d in tools.Values)
+            foreach (var d in All)
             {
                 if ((d.Scope & sc) == 0) continue;
                 if (!TierAllowed(d.Tier, out _)) continue;
@@ -68,7 +74,7 @@ namespace Rimling.Core
         {
             var res = new List<string>();
             foreach (ToolTier t in Enum.GetValues(typeof(ToolTier)))
-                if (!TierAllowed(t, out _) && tools.Values.Any(d => d.Tier == t)) res.Add(t.ToString());
+                if (!TierAllowed(t, out _) && All.Any(d => d.Tier == t)) res.Add(t.ToString());
             return res;
         }
 

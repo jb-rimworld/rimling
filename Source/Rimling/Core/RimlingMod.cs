@@ -11,7 +11,7 @@ namespace Rimling.Core
         public static RimlingMod Instance;
         public static RimlingSettings Settings;
         public static Harmony Harmony;
-        public static ModContentPack Content;
+        public static new ModContentPack Content;
 
         public RimlingMod(ModContentPack content) : base(content)
         {

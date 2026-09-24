@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Bridge: plan-card previews and action-log lines for clicks made through RimBridgeServer -->
+  <Rimling.Bridge.PreviewClick>Click "{0}" in {1}</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>Click the button next to "{0}" in {1}</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>Click a button without a label in {0}</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Click a button in an open window</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>Clicked "{0}" in {1}</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>Clicked the button next to "{0}" in {1}</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>Clicked a button without a label in {0}</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Clicked a button in an open window</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>the command buttons of your selection</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>the info tabs of your selection</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>an open window</Rimling.Bridge.SurfaceWindow>
+
+  <!-- MCP: local connection for AI helper programs (Claude Code, Codex, Antigravity) -->
+  <Rimling.Mcp.StartFailed>Rimling could not open its local connection for AI helper programs, because ports {0} to {1} are all in use. Chatting through Claude Code, Codex or Antigravity will not work right now. Pick another port in Rimling's settings (Advanced) or restart RimWorld.</Rimling.Mcp.StartFailed>
+
+</LanguageData>

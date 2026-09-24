@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Pawn-Suche: Fehlermeldungen (PawnResolver). Werden angezeigt, wenn Rimling im Chat sagt
+       "diese Person finde ich nicht" — nie ein stiller Rückfall auf "die erste Kolonistin". -->
+  <Rimling.Cheats.Error.PawnIdNotFound>Rimling findet niemanden mehr mit der ID {0}.</Rimling.Cheats.Error.PawnIdNotFound>
+  <Rimling.Cheats.Error.PawnNameRequired>Sag Rimling, wen du meinst. In der Nähe: {0}.</Rimling.Cheats.Error.PawnNameRequired>
+  <Rimling.Cheats.Error.PawnAmbiguous>Mehrere Treffer für „{0}“: {1}. Sei etwas genauer.</Rimling.Cheats.Error.PawnAmbiguous>
+  <Rimling.Cheats.Error.PawnNotFound>Rimling findet niemanden namens „{0}“. In der Nähe: {1}.</Rimling.Cheats.Error.PawnNotFound>
+  <Rimling.Cheats.Error.NoColonistsHere>gerade ist niemand da, den du auswählen könntest</Rimling.Cheats.Error.NoColonistsHere>
+
+  <!-- Vorschau-Zeilen auf der Plankarte (zeigt dem Spieler, was passiert, bevor er annimmt/ablehnt). -->
+  <Rimling.Cheats.Preview.EditPawn>Rimling möchte {0} verändern: {1}.</Rimling.Cheats.Preview.EditPawn>
+  <Rimling.Cheats.Preview.Heal>Rimling möchte {0} vollständig heilen.</Rimling.Cheats.Preview.Heal>
+  <Rimling.Cheats.Word.AllColonists>alle Koloniemitglieder</Rimling.Cheats.Word.AllColonists>
+  <Rimling.Cheats.Preview.Inspire>Rimling möchte {0} mit einem Geistesblitz beflügeln.</Rimling.Cheats.Preview.Inspire>
+  <Rimling.Cheats.Preview.GiveItems>Rimling möchte ein Geschenk bei der Kolonie abwerfen: {0}.</Rimling.Cheats.Preview.GiveItems>
+  <Rimling.Cheats.Preview.SpawnPawns>Rimling möchte {0}x {1} bringen ({2}).</Rimling.Cheats.Preview.SpawnPawns>
+  <Rimling.Cheats.Preview.FireIncident>Rimling möchte auslösen: {0}.</Rimling.Cheats.Preview.FireIncident>
+  <Rimling.Cheats.Preview.StartCondition>Rimling möchte ein Weltereignis starten: {0}, für {1} Stunden.</Rimling.Cheats.Preview.StartCondition>
+  <Rimling.Cheats.Preview.SetWeather>Rimling möchte das Wetter zu {0} ändern.</Rimling.Cheats.Preview.SetWeather>
+  <Rimling.Cheats.Preview.SetFactor>Rimling möchte {0} auf {1} setzen.</Rimling.Cheats.Preview.SetFactor>
+  <Rimling.Cheats.Preview.AffectGoodwill>Rimling möchte {0}s Meinung über dich um {1} verändern.</Rimling.Cheats.Preview.AffectGoodwill>
+  <Rimling.Cheats.Preview.FinishResearch>Rimling möchte die Forschung sofort abschließen: {0}.</Rimling.Cheats.Preview.FinishResearch>
+  <Rimling.Cheats.Preview.GroupAction>Rimling möchte bei der Gruppe „{1}“ Folgendes tun: {0}.</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.FireRaid>Rimling möchte einen Überfall schicken: {0} mit etwa {1} Punkten.</Rimling.Cheats.Preview.FireRaid>
+  <Rimling.Cheats.Preview.Inflict>Rimling möchte „{0}“ auferlegen bei: {1}.</Rimling.Cheats.Preview.Inflict>
+  <Rimling.Cheats.Preview.OfferPactFallback>Rimling hat ein Angebot für dich …</Rimling.Cheats.Preview.OfferPactFallback>
+
+  <!-- Rückgängig-Beschriftungen (Aktionsprotokoll). -->
+  <Rimling.Cheats.Undo.EditPawn>Rückgängig: {0}s Fertigkeiten/Eigenschaften/Alter wiederherstellen</Rimling.Cheats.Undo.EditPawn>
+  <Rimling.Cheats.Undo.SetWeather>Rückgängig: Wetter {0} wiederherstellen</Rimling.Cheats.Undo.SetWeather>
+  <Rimling.Cheats.Undo.SetFactor>Rückgängig: {0} zurück auf {1} setzen</Rimling.Cheats.Undo.SetFactor>
+
+  <!-- Sparsame, echte Spielmeldungen (Messages.Message) für Änderungen, die sonst unsichtbar blieben. -->
+  <Rimling.Cheats.Msg.WeatherChanged>Der Himmel flimmert — das Wetter wird zu {0}.</Rimling.Cheats.Msg.WeatherChanged>
+  <Rimling.Cheats.Msg.FactorChanged>Etwas verändert sich im Hintergrund: {0} ist jetzt {1}.</Rimling.Cheats.Msg.FactorChanged>
+  <Rimling.Cheats.Msg.GoodwillChanged>{0}s Meinung über dich verändert sich um {1} (jetzt {2}).</Rimling.Cheats.Msg.GoodwillChanged>
+  <Rimling.Cheats.Msg.ResearchFinished>Plötzliche Erkenntnis! {0} ist abgeschlossen.</Rimling.Cheats.Msg.ResearchFinished>
+  <Rimling.Cheats.Msg.PactPriceCollected>Ein Pakt wird fällig: {0}.</Rimling.Cheats.Msg.PactPriceCollected>
+  <Rimling.Cheats.Msg.PactBoonFailed>Der Pakt platzt — das versprochene Geschenk ist ausgeblieben, also wird auch nichts fällig ({0}).</Rimling.Cheats.Msg.PactBoonFailed>
+
+</LanguageData>

@@ -1,0 +1,164 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using RimWorld;
+using Verse;
+using Rimling.Core;
+
+namespace Rimling.Tools.Cheats
+{
+    // Observe-tier tool: list_defs. Pure read, works everywhere (Scope Any) so the model can browse
+    // what's available even in the main menu / pre-game. Majestas' list_options, extended with proper
+    // offset paging and a few more categories (faction, research; pawn -> pawn_kind).
+    [RimlingToolProvider]
+    public static class ObserveToolsProvider
+    {
+        static readonly string[] Categories =
+        {
+            "incident", "quest", "item", "weapon", "apparel", "pawn_kind", "xenotype", "gene", "weather",
+            "game_condition", "disease", "mental_state", "inspiration", "trait", "skill", "factor", "faction", "research"
+        };
+
+        public static void Register()
+        {
+            ToolRegistry.Register(new ToolDef
+            {
+                Name = "list_defs",
+                Category = "cheat",
+                Tier = ToolTier.Observe,
+                Scope = ToolScope.Any,
+                Mutates = false,
+                Description = "List concrete, currently-loaded game content in one category (includes modded content), so you know exact defNames before calling a cheat tool. " +
+                              "Supports paging via offset+limit for large categories. Categories: " + string.Join(", ", Categories) + ".",
+                ParametersSchema = "{\"type\":\"object\",\"properties\":{" +
+                    "\"category\":{\"type\":\"string\",\"enum\":[" + string.Join(",", Categories.Select(c => "\"" + c + "\"")) + "]}," +
+                    "\"filter\":{\"type\":\"string\",\"description\":\"case-insensitive substring on defName/label\"}," +
+                    "\"limit\":{\"type\":\"integer\",\"description\":\"default 40, max 80\"}," +
+                    "\"offset\":{\"type\":\"integer\",\"description\":\"default 0, for paging past a previous 'more' note\"}" +
+                    "},\"required\":[\"category\"]}",
+                Execute = (ctx, a) =>
+                {
+                    string category = a.GetString("category", "");
+                    if (string.IsNullOrEmpty(category) || Array.IndexOf(Categories, category) < 0)
+                        return ToolResult.Fail("invalid_args", "Unknown category '" + category + "'. Valid: " + string.Join(", ", Categories) + ".");
+
+                    string filter = (a.GetString("filter", "") ?? "").Trim();
+                    int limit = Math.Max(1, Math.Min(80, a.GetInt("limit", 40)));
+                    int offset = Math.Max(0, a.GetInt("offset", 0));
+
+                    List<string> all;
+                    try { all = BuildLines(category, ctx.Map, filter); }
+                    catch (Exception e) { return ToolResult.Fail("failed", "list_defs '" + category + "' failed: " + e.Message); }
+
+                    int total = all.Count;
+                    var page = all.Skip(offset).Take(limit).ToList();
+                    var sb = new StringBuilder();
+                    sb.Append(category).Append(": ").Append(total).Append(" total");
+                    if (filter.Length > 0) sb.Append(", filter='").Append(filter).Append('\'');
+                    sb.AppendLine();
+                    foreach (var line in page) sb.AppendLine("  " + line);
+                    int shown = offset + page.Count;
+                    if (shown < total) sb.AppendLine("… " + (total - shown) + " more (call again with offset=" + shown + ")");
+
+                    var data = JsonValue.NewObject().Set("total", total).Set("offset", offset).Set("returned", page.Count);
+                    return ToolResult.Success(sb.ToString().TrimEnd(), data);
+                }
+            });
+        }
+
+        static List<string> BuildLines(string category, Map map, string filter)
+        {
+            var res = new List<string>();
+            bool F(string s) => CheatCommon.Match(filter, s);
+
+            switch (category)
+            {
+                case "incident":
+                    foreach (var d in DefDatabase<IncidentDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ") [cat=" + d.category?.defName + "]");
+                    break;
+                case "quest":
+                    foreach (var d in DefDatabase<QuestScriptDef>.AllDefsListForReading.Where(q => q.rootSelectionWeight > 0f))
+                        if (F(d.defName)) res.Add(d.defName);
+                    break;
+                case "item":
+                    foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.BaseMarketValue > 0f && t.category == ThingCategory.Item))
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ", mv=" + (int)d.BaseMarketValue + ", stack=" + d.stackLimit + ")");
+                    break;
+                case "weapon":
+                    foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.IsWeapon && t.BaseMarketValue > 0f))
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + (d.IsRangedWeapon ? ", ranged" : ", melee") + ", mv=" + (int)d.BaseMarketValue + ")");
+                    break;
+                case "apparel":
+                    foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.IsApparel))
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ", mv=" + (int)d.BaseMarketValue + ")");
+                    break;
+                case "pawn_kind":
+                    foreach (var d in DefDatabase<PawnKindDef>.AllDefsListForReading.Where(k => k.RaceProps != null && k.RaceProps.Humanlike))
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                    break;
+                case "xenotype":
+                    foreach (var d in DefDatabase<XenotypeDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                    break;
+                case "gene":
+                    foreach (var d in DefDatabase<GeneDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                    break;
+                case "weather":
+                    foreach (var d in DefDatabase<WeatherDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                    break;
+                case "game_condition":
+                    foreach (var d in DefDatabase<GameConditionDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                    break;
+                case "disease":
+                    foreach (var d in DefDatabase<HediffDef>.AllDefsListForReading.Where(hd => hd.makesSickThought || hd.isBad))
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                    break;
+                case "mental_state":
+                    foreach (var d in DefDatabase<MentalStateDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + (string.IsNullOrEmpty(d.label) ? "" : " (" + d.label + ")"));
+                    break;
+                case "inspiration":
+                    foreach (var d in DefDatabase<InspirationDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                    break;
+                case "trait":
+                    foreach (var d in DefDatabase<TraitDef>.AllDefsListForReading)
+                        if (F(d.defName)) res.Add(d.defName);
+                    break;
+                case "skill":
+                    foreach (var d in DefDatabase<SkillDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                    break;
+                case "factor":
+                    var diff = Find.Storyteller?.difficulty;
+                    if (diff != null)
+                        foreach (var fi in typeof(Difficulty).GetFields(BindingFlags.Instance | BindingFlags.Public))
+                            if ((fi.FieldType == typeof(float) || fi.FieldType == typeof(bool) || fi.FieldType == typeof(int)) && F(fi.Name))
+                                res.Add(fi.Name + " = " + fi.GetValue(diff));
+                    break;
+                case "faction":
+                    // Find.FactionManager => Find.World.factionManager, which is null in the true main menu
+                    // (no world yet) — that's a normal state for this Scope=Any tool, not an error.
+                    if (Find.World == null) { res.Add("(unavailable — no world loaded yet; start or load a game first)"); break; }
+                    foreach (var f in Find.FactionManager.AllFactions.Where(f => !f.IsPlayer && !f.Hidden))
+                        if (F(f.def?.defName) || F(f.Name))
+                            res.Add((f.def?.defName ?? "?") + " (\"" + f.Name + "\"" + (f.HostileTo(Faction.OfPlayer) ? ", hostile" : ", goodwill=" + f.PlayerGoodwill) + (f.defeated ? ", defeated" : "") + ")");
+                    break;
+                case "research":
+                    // Find.ResearchManager => Current.Game.researchManager, unguarded — null in the main menu.
+                    if (Current.Game == null) { res.Add("(unavailable — no game loaded yet; start or load a game first)"); break; }
+                    foreach (var d in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
+                        if (F(d.defName) || F(d.label))
+                            res.Add(d.defName + " (" + d.label + (d.IsFinished ? ", DONE" : ", " + (int)d.ProgressReal + "/" + (int)d.Cost) + ")");
+                    break;
+            }
+            return res;
+        }
+    }
+}

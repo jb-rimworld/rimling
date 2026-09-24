@@ -88,6 +88,7 @@ namespace Rimling.Core
         public int mcpPort = 0;                       // 0 = auto (47850..47870)
         public bool debugLog = false;
         public bool hideBridgeTpsCounter = true;      // RimBridgeServer turns on a TPS counter; hide it for players
+        public bool mcpWriteConnectionFile = false;   // writes <SaveData>/Rimling/mcp-connection.json (url+token, 0600) for external agents
 
         // ---- caches (not user facing) ----
         public string catalogCacheJson = "";
@@ -180,6 +181,7 @@ namespace Rimling.Core
             Scribe_Values.Look(ref mcpPort, "mcpPort", 0);
             Scribe_Values.Look(ref debugLog, "debugLog", false);
             Scribe_Values.Look(ref hideBridgeTpsCounter, "hideBridgeTpsCounter", true);
+            Scribe_Values.Look(ref mcpWriteConnectionFile, "mcpWriteConnectionFile", false);
             Scribe_Values.Look(ref catalogCacheJson, "catalogCacheJson", "");
             Scribe_Values.Look(ref catalogCachedAtUnix, "catalogCachedAtUnix", 0L);
         }

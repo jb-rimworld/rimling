@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Bridge: Vorschau auf der Plan-Karte und Einträge im Aktionsprotokoll für Klicks über RimBridgeServer -->
+  <Rimling.Bridge.PreviewClick>Auf „{0}“ in {1} klicken</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>Auf den Knopf neben „{0}“ in {1} klicken</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>Auf einen Knopf ohne Beschriftung in {0} klicken</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Auf einen Knopf in einem offenen Fenster klicken</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>„{0}“ in {1} angeklickt</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>Den Knopf neben „{0}“ in {1} angeklickt</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>Einen Knopf ohne Beschriftung in {0} angeklickt</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Einen Knopf in einem offenen Fenster angeklickt</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>den Befehlsknöpfen deiner Auswahl</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>den Info-Reitern deiner Auswahl</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>einem offenen Fenster</Rimling.Bridge.SurfaceWindow>
+
+  <!-- MCP: lokale Verbindung für KI-Hilfsprogramme (Claude Code, Codex, Antigravity) -->
+  <Rimling.Mcp.StartFailed>Rimling konnte seine lokale Verbindung für KI-Hilfsprogramme nicht öffnen, weil die Ports {0} bis {1} alle belegt sind. Chatten über Claude Code, Codex oder Antigravity klappt deshalb gerade nicht. Wähle in Rimlings Einstellungen (Erweitert) einen anderen Port oder starte RimWorld neu.</Rimling.Mcp.StartFailed>
+
+</LanguageData>

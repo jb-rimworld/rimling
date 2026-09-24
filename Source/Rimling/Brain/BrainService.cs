@@ -1,0 +1,542 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using Rimling.Core;
+using Verse;
+
+namespace Rimling.Brain
+{
+    // IBrainService implementation: conversation state, turn lifecycle, plans, wakes.
+    // Public API may be called from any thread (it marshals itself); all state changes and the
+    // Changed event happen on the MAIN THREAD. Model calls run on worker threads (AgentLoop).
+    internal sealed class BrainService : IBrainService
+    {
+        public readonly ConversationStore Store = new ConversationStore();
+        public readonly BrainPresenter Presenter;
+        public readonly BrainModes Modes;
+        public readonly ExternalActivity External;
+        readonly AgentLoop loop;
+
+        TurnJob active;          // running on a worker (Busy)
+        TurnJob planJob;         // waiting for the player's decision on its plan
+        string queuedText;
+        InputSource queuedSource;
+        int jobSeq;
+        double sessionCost;
+        string busyLabel = "";
+
+        public event Action Changed;
+
+        public BrainService()
+        {
+            Presenter = new BrainPresenter(this);
+            Modes = new BrainModes(this);
+            loop = new AgentLoop(this);
+            External = new ExternalActivity(this);
+        }
+
+        // ---------- IBrainService ----------
+
+        public bool Busy => active != null;
+        public string BusyLabel => active != null ? busyLabel : "";
+        public IReadOnlyList<ChatEntry> Entries => Store.Entries;
+        public double SessionCostUsd => sessionCost;
+        public bool HasOwnPlanPending => planJob != null;
+
+        public PendingPlan CurrentPlan
+        {
+            get
+            {
+                var p = PlanBroker.Current;
+                return p != null && p.Decision == null ? p : null;
+            }
+        }
+
+        public void SubmitUserMessage(string text, InputSource source)
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(() => SubmitUserMessage(text, source)); return; }
+            try
+            {
+                text = text?.Trim();
+                if (string.IsNullOrEmpty(text)) return;
+                SyncContext();
+                if (Busy && active.Kind != TurnKind.Chat) AbortActiveWake();   // the player always goes first
+                if (Busy)
+                {
+                    if (queuedText == null)
+                    {
+                        queuedText = text;
+                        queuedSource = source;
+                        Presenter.UserEntry(text, source);
+                        Presenter.SystemEntry("Rimling.Brain.Queued");
+                    }
+                    else Presenter.SystemEntry("Rimling.Brain.StillBusy");
+                    return;
+                }
+                StartChat(text, source, false);
+            }
+            catch (Exception e) { BrainLog.Exception("submit", e); Presenter.Error(null, e.Message); }
+        }
+
+        public void Wake(WakeReason reason, string detail)
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(() => Wake(reason, detail)); return; }
+            try { StartWake(reason, detail); }
+            catch (Exception e) { BrainLog.Exception("wake", e); }
+        }
+
+        public void Cancel()
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(Cancel); return; }
+            try
+            {
+                queuedText = null;
+                var job = active;
+                if (job != null)
+                {
+                    try { job.Cts?.Cancel(); } catch { }
+                    active = null;
+                    busyLabel = "";
+                    AccountCost(job);
+                    Presenter.Cancelled(job);
+                }
+                if (planJob != null)
+                {
+                    var pj = planJob;
+                    planJob = null;
+                    var cur = PlanBroker.Current;
+                    if (cur != null && cur.Id == pj.PendingPlanId && cur.Decision == null) PlanBroker.Clear();
+                    Presenter.SystemEntry("Rimling.Brain.PlanCancelled");
+                }
+                try { RimlingServices.Voice?.StopSpeaking(); } catch { }
+                Presenter.Rest();
+                RaiseChanged();
+            }
+            catch (Exception e) { BrainLog.Exception("cancel", e); }
+        }
+
+        // Silently stops a running observation/random/autopilot turn (no chat entry).
+        internal void AbortActiveWake()
+        {
+            var job = active;
+            if (job == null || job.Kind == TurnKind.Chat) return;
+            try { job.Cts?.Cancel(); } catch { }
+            active = null;
+            busyLabel = "";
+            AccountCost(job);
+            Presenter.Rest();
+            RaiseChanged();
+        }
+
+        public void ResolvePlan(bool accept)
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(() => ResolvePlan(accept)); return; }
+            try { PlanBroker.Resolve(accept); }
+            catch (Exception e) { BrainLog.Exception("resolve plan", e); }
+        }
+
+        public void ClearConversation()
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(ClearConversation); return; }
+            try
+            {
+                Cancel();
+                Store.Clear();
+                External.Reset();
+                try { RimlingServices.Llm?.ResetSessions(); } catch (Exception e) { BrainLog.Exception("reset sessions", e); }
+                RaiseChanged();
+            }
+            catch (Exception e) { BrainLog.Exception("clear", e); }
+        }
+
+        internal void RaiseChanged()
+        {
+            try { Changed?.Invoke(); } catch (Exception e) { BrainLog.Exception("changed handler", e); }
+        }
+
+        // ---------- starting turns (main thread) ----------
+
+        void StartChat(string text, InputSource source, bool alreadyShown)
+        {
+            if (!alreadyShown) Presenter.UserEntry(text, source);
+            var backend = ResolveBackend(out var fallback, out var whyNot);
+            if (backend == null) { Presenter.NoBackend(whyNot); return; }
+            var s = RimlingMod.Settings;
+            var job = NewJob(TurnKind.Chat, backend, fallback);
+            job.Source = source;
+            job.HistoryUserText = text;
+            int turns = s != null ? Math.Max(0, s.historyTurns) : 16;
+            BuildMessages(job, text, backend.DrivesToolsItself ? Math.Min(turns, 8) : turns);
+            Store.AddTurn("user", text);
+            Launch(job);
+        }
+
+        void StartWake(WakeReason reason, string detail)
+        {
+            SyncContext();
+            if (Busy || planJob != null || CurrentPlan != null) return;
+            if (!Store.InGame && reason != WakeReason.Signal) return;   // modes only run inside a colony
+            var backend = ResolveBackend(out var fallback, out _);
+            if (backend == null)
+            {
+                if (reason == WakeReason.Autopilot) Modes.NotifyNoBackend();
+                return;
+            }
+            var s = RimlingMod.Settings;
+            int turns = s != null ? Math.Max(0, s.historyTurns) : 16;
+            TurnJob job;
+            string prompt;
+            switch (reason)
+            {
+                case WakeReason.Autopilot:
+                    job = NewJob(TurnKind.Autopilot, backend, fallback);
+                    job.Caller = ToolCaller.Autopilot;
+                    job.Policy = ToolPolicy.Full;
+                    job.MaxActions = 8;
+                    job.Temperature = 0.4f;
+                    job.Purpose = "autopilot";
+                    prompt = PromptBuilder.AutopilotPrompt(detail);
+                    turns = Math.Min(turns, 6);
+                    break;
+                case WakeReason.Random:
+                    job = NewJob(TurnKind.Random, backend, fallback);
+                    job.Policy = detail == BrainModes.PactFlavor ? ToolPolicy.ReadsPlusPact : ToolPolicy.ReadsOnly;
+                    job.Purpose = "wake";
+                    job.MaxRounds = Math.Min(job.MaxRounds, 4);
+                    job.Temperature = 0.9f;
+                    prompt = PromptBuilder.RandomPrompt(string.IsNullOrEmpty(detail) ? BrainModes.DefaultRandomFlavor : detail);
+                    turns = Math.Min(turns, 8);
+                    break;
+                default:
+                    job = NewJob(TurnKind.Observe, backend, fallback);
+                    job.Policy = ToolPolicy.ReadsOnly;
+                    job.Purpose = "wake";
+                    job.MaxRounds = Math.Min(job.MaxRounds, 3);
+                    prompt = PromptBuilder.ObservationPrompt(detail ?? "something happened");
+                    turns = Math.Min(turns, 8);
+                    break;
+            }
+            job.Trigger = detail;
+            job.HistoryUserText = job.Kind == TurnKind.Random ? "[RANDOM]" : "[OBSERVATION] " + BrainText.OneLine(detail, 300);
+            BuildMessages(job, prompt, backend.DrivesToolsItself ? Math.Min(turns, 6) : turns);
+            Launch(job);
+        }
+
+        TurnJob NewJob(TurnKind kind, ILlmBackend backend, ILlmBackend fallback)
+        {
+            var s = RimlingMod.Settings;
+            return new TurnJob
+            {
+                Id = ++jobSeq,
+                Kind = kind,
+                Backend = backend,
+                Fallback = fallback,
+                MaxRounds = Math.Max(2, Math.Min(20, s != null ? s.maxRounds : 6)),
+                ContextKey = Store.ContextKey,
+                StartedAt = PlanBroker.RealtimeApprox()
+            };
+        }
+
+        void BuildMessages(TurnJob job, string promptText, int historyTurns)
+        {
+            job.SystemPrompt = PromptBuilder.BuildSystemPrompt();
+            job.LanguageName = PromptBuilder.LanguageName();
+            var msgs = new List<LlmMessage> { LlmMessage.System(job.SystemPrompt) };
+            msgs.AddRange(Store.BuildHistory(historyTurns, 12000));
+            string context = PromptBuilder.BuildContext(Store);
+            ConversationStore.Append(msgs, LlmMessage.User(PromptBuilder.WrapWithContext(promptText, context)));
+            job.BaseMessages = msgs;
+            job.Messages = AgentLoop.Clone(msgs);
+        }
+
+        ILlmBackend ResolveBackend(out ILlmBackend fallback, out string whyNot)
+        {
+            fallback = null;
+            whyNot = null;
+            var llm = RimlingServices.Llm;
+            if (llm == null) { whyNot = "Llm module not loaded."; return null; }
+            try
+            {
+                var b = llm.GetChatBackend(out fallback, out whyNot);
+                if (b == null && fallback != null)
+                {
+                    bool ready;
+                    try { ready = fallback.IsReady(out _); } catch { ready = false; }
+                    if (ready) { b = fallback; fallback = null; }
+                }
+                return b;
+            }
+            catch (Exception e)
+            {
+                BrainLog.Exception("resolve backend", e);
+                whyNot = e.Message;
+                return null;
+            }
+        }
+
+        void Launch(TurnJob job)
+        {
+            active = job;
+            job.Cts = new CancellationTokenSource();
+            busyLabel = BusyText("Rimling.Brain.Busy.Thinking", 0);
+            Presenter.OnTurnStart(job);
+            RaiseChanged();
+            Task.Run(() =>
+            {
+                TurnOutcome o;
+                try { o = loop.Run(job); }
+                catch (Exception e) { BrainLog.Exception("agent loop", e); o = TurnOutcome.Of(OutcomeKind.Error, null, e.Message); }
+                RimlingMainThread.Enqueue(() => OnJobFinished(job, o));
+            });
+        }
+
+        // ---------- worker callbacks ----------
+
+        // MAIN THREAD (via RimlingMainThread.Run): budget/cap checks and the tool list for this round.
+        internal PreRoundInfo PreRound(TurnJob job)
+        {
+            var info = new PreRoundInfo();
+            if (job != active || job.Token.IsCancellationRequested) { info.Block = TurnOutcome.Of(OutcomeKind.Cancelled); return info; }
+            var s = RimlingMod.Settings;
+            if (s != null && BrainPresenter.CountsAsMoney(job) && RimlingServices.Llm != null)
+            {
+                try
+                {
+                    if (s.capUsdPerHour > 0f && RimlingServices.Llm.SpentLastHourUsd >= s.capUsdPerHour) { info.Block = TurnOutcome.Of(OutcomeKind.Budget, null, "hour"); return info; }
+                    if (s.capUsdPerDay > 0f && RimlingServices.Llm.SpentTodayUsd >= s.capUsdPerDay) { info.Block = TurnOutcome.Of(OutcomeKind.Budget, null, "day"); return info; }
+                }
+                catch (Exception e) { BrainLog.Exception("spend check", e); }
+                if (job.Kind == TurnKind.Autopilot && s.autopilotCapUsdPerHour > 0f && Modes.AutopilotSpendLastHour() + job.CostUsd >= s.autopilotCapUsdPerHour)
+                {
+                    info.Block = TurnOutcome.Of(OutcomeKind.AutopilotCap);
+                    return info;
+                }
+            }
+            info.Tools = ToolsFor(job.Policy);
+            return info;
+        }
+
+        static List<ToolDef> ToolsFor(ToolPolicy policy)
+        {
+            List<ToolDef> all;
+            try { all = ToolRegistry.Available(); } catch (Exception e) { BrainLog.Exception("tool list", e); return new List<ToolDef>(); }
+            if (policy == ToolPolicy.Full || policy == ToolPolicy.Closing) return all;
+            var res = new List<ToolDef>();
+            foreach (var d in all)
+            {
+                if (d.Name == ToolRunner.BatchTool) continue;
+                if (!d.Mutates || (policy == ToolPolicy.ReadsPlusPact && d.Name == ToolRunner.PactTool)) res.Add(d);
+            }
+            return res;
+        }
+
+        internal void PostStatus(TurnJob job, string key, int n)
+        {
+            RimlingMainThread.Enqueue(() =>
+            {
+                if (job != active) return;
+                busyLabel = BusyText(key, n);
+                RaiseChanged();
+            });
+        }
+
+        internal void PostActions(TurnJob job, List<ExecutedAction> actions)
+        {
+            if (actions == null || actions.Count == 0) return;
+            RimlingMainThread.Enqueue(() =>
+            {
+                try
+                {
+                    if (!ReferenceEquals(job.ContextKey, Store.ContextKey)) return;
+                    Presenter.Actions(job, actions);
+                }
+                catch (Exception e) { BrainLog.Exception("post actions", e); }
+            });
+        }
+
+        static string BusyText(string key, int n)
+        {
+            try { return n > 0 ? key.Translate(n).Resolve() : key.Translate().Resolve(); } catch { return "…"; }
+        }
+
+        // ---------- finishing turns (main thread) ----------
+
+        void OnJobFinished(TurnJob job, TurnOutcome o)
+        {
+            try
+            {
+                AccountCost(job);
+                if (job != active) return;               // cancelled or superseded: result is dropped
+                active = null;
+                busyLabel = "";
+                try { job.Cts?.Dispose(); } catch { }
+                job.Cts = null;
+                if (!ReferenceEquals(job.ContextKey, Store.ContextKey)) { Presenter.Rest(); RaiseChanged(); return; }
+
+                switch (o.Kind)
+                {
+                    case OutcomeKind.AwaitingPlan: ProposePlan(job, o.PlanCalls); break;
+                    case OutcomeKind.Cancelled: Presenter.Cancelled(job); break;
+                    case OutcomeKind.Budget: Presenter.Budget(job, o.Error); break;
+                    case OutcomeKind.AutopilotCap: Modes.OnAutopilotCapReached(); Presenter.Rest(); break;
+                    case OutcomeKind.Error: Presenter.Error(job, o.Error); break;
+                    default:
+                        if (job.Kind == TurnKind.Chat) Presenter.ChatReply(job, o.Text);
+                        else if (job.Kind == TurnKind.Autopilot) Presenter.AutopilotReply(job, o.Text);
+                        else Presenter.WakeReply(job, o.Text);
+                        break;
+                }
+            }
+            catch (Exception e) { BrainLog.Exception("finish turn", e); Presenter.Rest(); }
+            RaiseChanged();
+            StartQueued();
+        }
+
+        void StartQueued()
+        {
+            if (Busy || queuedText == null) return;
+            string t = queuedText;
+            var src = queuedSource;
+            queuedText = null;
+            try { StartChat(t, src, true); } catch (Exception e) { BrainLog.Exception("queued message", e); }
+        }
+
+        // Adds the not-yet-counted part of a turn's cost to the session total (and the autopilot budget).
+        // Safe while the job's worker is still running (Cancel): the take is atomic, and whatever the
+        // worker adds afterwards is picked up by OnJobFinished once it unwinds.
+        void AccountCost(TurnJob job)
+        {
+            if (job == null) return;
+            double delta = job.TakeUnaccountedCost();   // paid calls only (TurnJob.AddPaidCost)
+            if (delta <= 0) return;
+            sessionCost += delta;
+            if (job.Kind == TurnKind.Autopilot) Modes.AddAutopilotSpend(delta);
+        }
+
+        // ---------- plans ----------
+
+        void ProposePlan(TurnJob job, List<PlannedCall> calls)
+        {
+            if (calls == null || calls.Count == 0) { Presenter.Rest(); return; }
+            string summary = BrainText.CleanForDisplay(job.PlanText);
+            if (string.IsNullOrEmpty(summary)) summary = "Rimling.Brain.PlanSummary".Translate(calls.Count).Resolve();
+            summary = BrainText.OneLine(summary, 300);
+            if (planJob != null) { planJob = null; Presenter.SystemEntry("Rimling.Brain.PlanDropped"); }
+            var plan = PlanBroker.Propose(calls, ToolCaller.Brain, summary, p => OnPlanResolved(job, p));
+            if (plan == null) { Presenter.Rest(); return; }
+            job.PendingPlanId = plan.Id;
+            planJob = job;
+            Presenter.PlanEntry(plan, summary);
+            Presenter.PlanProposed();
+        }
+
+        // Called by PlanBroker.Resolve on the main thread.
+        void OnPlanResolved(TurnJob job, PendingPlan plan)
+        {
+            if (job != planJob) return;
+            planJob = null;
+            job.PlanResolvedByCallback = true;
+            bool accepted = plan != null && plan.Decision == true;
+            Presenter.SystemEntry(accepted ? "Rimling.Brain.PlanAccepted" : "Rimling.Brain.PlanDeclined");
+            if (accepted) Presenter.React(CreatureMood.Happy, 2f);
+            bool withModel = active == null && ReferenceEquals(job.ContextKey, Store.ContextKey);
+            job.Cts = new CancellationTokenSource();
+            if (withModel)
+            {
+                active = job;
+                busyLabel = BusyText(accepted ? "Rimling.Brain.Busy.Applying" : "Rimling.Brain.Busy.Thinking", 0);
+                Presenter.OnTurnStart(job);
+            }
+            RaiseChanged();
+            Task.Run(() =>
+            {
+                TurnOutcome o;
+                try { o = loop.ContinueAfterPlan(job, accepted, withModel); }
+                catch (Exception e) { BrainLog.Exception("plan continuation", e); o = TurnOutcome.Of(OutcomeKind.Error, null, e.Message); }
+                if (withModel) RimlingMainThread.Enqueue(() => OnJobFinished(job, o));
+                else RimlingMainThread.Enqueue(() =>
+                {
+                    AccountCost(job);
+                    if (accepted && ReferenceEquals(job.ContextKey, Store.ContextKey))
+                    {
+                        Presenter.SystemEntry("Rimling.Brain.PlanDoneLater");
+                        string note = BrainPresenter.ActionsNote(job);
+                        if (note.Length > 0) Store.AddTurn("assistant", note);   // keeps the model aware of what changed
+                    }
+                    RaiseChanged();
+                });
+            });
+        }
+
+        // PlanBroker.Changed (main thread): notices when our own plan was replaced or cleared, then lets
+        // the ExternalActivity watcher handle plans made through MCP.
+        internal void OnPlanChanged()
+        {
+            try
+            {
+                var cur = PlanBroker.Current;
+                if (planJob != null && (cur == null || cur.Id != planJob.PendingPlanId || (cur.Decision != null && !planJob.PlanResolvedByCallback)))
+                {
+                    planJob = null;
+                    Presenter.SystemEntry("Rimling.Brain.PlanDropped");
+                }
+                External.OnPlanChanged(cur, active);
+            }
+            catch (Exception e) { BrainLog.Exception("plan changed", e); }
+            RaiseChanged();
+        }
+
+        internal void OnActionLogChanged()
+        {
+            try { External.OnActionLogChanged(active); }
+            catch (Exception e) { BrainLog.Exception("action log", e); }
+        }
+
+        // ---------- context (game <-> menu) ----------
+
+        internal void SyncContext()
+        {
+            if (!Store.Sync()) return;
+            // A different conversation is now active: drop everything that belonged to the old one.
+            if (active != null)
+            {
+                try { active.Cts?.Cancel(); } catch { }
+                AccountCost(active);
+                active = null;
+                busyLabel = "";
+            }
+            if (planJob != null)
+            {
+                var pj = planJob;
+                planJob = null;
+                var cur = PlanBroker.Current;
+                if (cur != null && cur.Id == pj.PendingPlanId && cur.Decision == null) PlanBroker.Clear();
+            }
+            queuedText = null;
+            External.Reset();
+            try { RimlingServices.Llm?.ResetSessions(); } catch (Exception e) { BrainLog.Exception("reset sessions", e); }
+            Modes.Reset();
+            Presenter.Rest();
+            RaiseChanged();
+        }
+
+        internal void SlowUpdate()
+        {
+            try { SyncContext(); } catch (Exception e) { BrainLog.Exception("sync", e); }
+            try { Presenter.Update(); } catch (Exception e) { BrainLog.Exception("presenter", e); }
+            try { Modes.SlowUpdate(); } catch (Exception e) { BrainLog.Exception("modes", e); }
+        }
+
+        internal void OnSignal(GameSignal s)
+        {
+            try
+            {
+                if (s == null) return;
+                if (s.Kind == SignalKind.GameLoaded || s.Kind == SignalKind.NewGameStarted) SyncContext();
+                Modes.OnSignal(s);
+            }
+            catch (Exception e) { BrainLog.Exception("signal", e); }
+        }
+    }
+}

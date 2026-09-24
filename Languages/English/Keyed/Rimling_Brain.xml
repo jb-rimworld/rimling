@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Status line while Rimling works -->
+  <Rimling.Brain.Busy.Thinking>thinking…</Rimling.Brain.Busy.Thinking>
+  <Rimling.Brain.Busy.Tools>checking {0} thing(s)…</Rimling.Brain.Busy.Tools>
+  <Rimling.Brain.Busy.Working>working on it…</Rimling.Brain.Busy.Working>
+  <Rimling.Brain.Busy.Planning>preparing a plan…</Rimling.Brain.Busy.Planning>
+  <Rimling.Brain.Busy.Applying>carrying out the plan…</Rimling.Brain.Busy.Applying>
+  <Rimling.Brain.Busy.Observing>having a look…</Rimling.Brain.Busy.Observing>
+  <Rimling.Brain.Busy.Autopilot>autopilot is checking the colony…</Rimling.Brain.Busy.Autopilot>
+
+  <!-- Chat flow -->
+  <Rimling.Brain.ViaVoice>spoken</Rimling.Brain.ViaVoice>
+  <Rimling.Brain.Queued>Got it! I'll answer that right after this.</Rimling.Brain.Queued>
+  <Rimling.Brain.StillBusy>I'm still busy with your last message. Please wait a moment.</Rimling.Brain.StillBusy>
+  <Rimling.Brain.Cancelled>Okay, I stopped.</Rimling.Brain.Cancelled>
+  <Rimling.Brain.EmptyReply>Hmm, I'm lost for words. Could you say that another way?</Rimling.Brain.EmptyReply>
+  <Rimling.Brain.EmptyAfterActions>Done!</Rimling.Brain.EmptyAfterActions>
+  <Rimling.Brain.FallbackTag>backup model</Rimling.Brain.FallbackTag>
+
+  <!-- No brain set up yet -->
+  <Rimling.Brain.NoBackend>I can't think yet because no brain is connected. Open the settings (Options > Mod settings > Rimling, or right-click me) and choose how I should think: with an OpenRouter key, with an AI app you already use, or with your own provider.</Rimling.Brain.NoBackend>
+  <Rimling.Brain.NoBackend.Bubble>I need a brain first! Right-click me and open the settings.</Rimling.Brain.NoBackend.Bubble>
+
+  <!-- Plans (ask first) -->
+  <Rimling.Brain.PlanSummary>I'd like to make {0} change(s):</Rimling.Brain.PlanSummary>
+  <Rimling.Brain.PlanBubble>I have a plan. Take a look!</Rimling.Brain.PlanBubble>
+  <Rimling.Brain.PlanAccepted>Plan accepted. Doing it now.</Rimling.Brain.PlanAccepted>
+  <Rimling.Brain.PlanDeclined>Plan declined. Nothing was changed.</Rimling.Brain.PlanDeclined>
+  <Rimling.Brain.PlanDropped>The previous plan was dropped. Nothing was changed.</Rimling.Brain.PlanDropped>
+  <Rimling.Brain.PlanCancelled>Plan cancelled. Nothing was changed.</Rimling.Brain.PlanCancelled>
+  <Rimling.Brain.PlanDoneLater>The plan has been carried out.</Rimling.Brain.PlanDoneLater>
+  <Rimling.Brain.ForeignPlan>A connected AI tool wants to make {0} change(s):</Rimling.Brain.ForeignPlan>
+  <Rimling.Brain.ForeignPlanBubble>Another AI tool wants to change your game. Please check the plan!</Rimling.Brain.ForeignPlanBubble>
+
+  <!-- Problems -->
+  <Rimling.Brain.Error.Generic>Oops, something went wrong while I was thinking. Please try again.</Rimling.Brain.Error.Generic>
+  <Rimling.Brain.Error.Timeout>That took too long. The connection may be slow right now, please try again.</Rimling.Brain.Error.Timeout>
+  <Rimling.Brain.Error.Auth>My access doesn't work (anymore). Please check the key or login in the Rimling settings.</Rimling.Brain.Error.Auth>
+  <Rimling.Brain.Error.Credits>Your AI credit seems to be used up. Top it up, or choose a cheaper model in the Rimling settings.</Rimling.Brain.Error.Credits>
+  <Rimling.Brain.Error.RateLimit>The AI service is very busy right now. Give me a minute and try again.</Rimling.Brain.Error.RateLimit>
+  <Rimling.Brain.Error.Network>I can't reach the AI service. Are you connected to the internet?</Rimling.Brain.Error.Network>
+  <Rimling.Brain.Error.Model>The chosen AI model isn't available right now. Please choose another one in the Rimling settings.</Rimling.Brain.Error.Model>
+  <Rimling.Brain.Error.Bubble>Ouch, my brain hiccupped.</Rimling.Brain.Error.Bubble>
+
+  <!-- Spending limits -->
+  <Rimling.Brain.Budget.Hour>I've reached your spending limit for this hour ({0}). You can raise it in the Rimling settings or wait a little.</Rimling.Brain.Budget.Hour>
+  <Rimling.Brain.Budget.Day>I've reached your spending limit for today ({0}). You can raise it in the Rimling settings or try again tomorrow.</Rimling.Brain.Budget.Day>
+  <Rimling.Brain.Budget.Bubble>My allowance is used up for now.</Rimling.Brain.Budget.Bubble>
+
+  <!-- Autopilot -->
+  <Rimling.Brain.AutopilotLine>Autopilot: {0}</Rimling.Brain.AutopilotLine>
+  <Rimling.Brain.AutopilotDidN>I made {0} change(s).</Rimling.Brain.AutopilotDidN>
+  <Rimling.Brain.AutopilotCap>Autopilot is taking a break: it has used its budget of {0} for this hour. It continues on its own later.</Rimling.Brain.AutopilotCap>
+  <Rimling.Brain.AutopilotCapBubble>Autopilot is taking a short break.</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotNoBackend>Autopilot can't start because no brain is connected yet. Please set one up in the Rimling settings.</Rimling.Brain.AutopilotNoBackend>
+  <Rimling.Brain.AutopilotThreat>Danger: {0}! I paused the game so you can take over. Autopilot continues when you unpause.</Rimling.Brain.AutopilotThreat>
+  <Rimling.Brain.AutopilotThreatBubble>Danger! I paused the game.</Rimling.Brain.AutopilotThreatBubble>
+  <Rimling.Brain.ThreatUnknown>a threat</Rimling.Brain.ThreatUnknown>
+
+</LanguageData>
