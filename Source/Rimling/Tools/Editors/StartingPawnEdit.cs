@@ -177,13 +177,18 @@ namespace Rimling.Tools.Editors
         {
             var changes = new List<string>();
             string who = PawnDescriber.Name(p);
-            bool bsChanged = false;
-            if (Childhood != null && p.story.Childhood != Childhood) { p.story.Childhood = Childhood; bsChanged = true; changes.Add(Kit.T("Rimling.Editors.Pawn.Childhood", who, Childhood.TitleCapFor(p.gender))); }
-            if (Adulthood != null && p.DevelopmentalStage.Adult() && p.story.Adulthood != Adulthood) { p.story.Adulthood = Adulthood; bsChanged = true; changes.Add(Kit.T("Rimling.Editors.Pawn.Adulthood", who, Adulthood.TitleCapFor(p.gender))); }
-            if (bsChanged)
+            var oldChild = p.story.Childhood; var oldAdult = p.story.Adulthood;
+            bool childChanged = false, adultChanged = false;
+            if (Childhood != null && p.story.Childhood != Childhood) { p.story.Childhood = Childhood; childChanged = true; changes.Add(Kit.T("Rimling.Editors.Pawn.Childhood", who, Childhood.TitleCapFor(p.gender))); }
+            if (Adulthood != null && p.DevelopmentalStage.Adult() && p.story.Adulthood != Adulthood) { p.story.Adulthood = Adulthood; adultChanged = true; changes.Add(Kit.T("Rimling.Editors.Pawn.Adulthood", who, Adulthood.TitleCapFor(p.gender))); }
+            if (childChanged || adultChanged)
             {
                 p.Notify_DisabledWorkTypesChanged();
                 p.skills?.DirtyAptitudes();
+                // Like a colonist generated with these backstories: their skill gains, disallowed traits and body type.
+                ApplyBackstorySkills(p, oldChild, oldAdult, who, changes);
+                RemoveTraitsDisallowedBy(p, childChanged ? p.story.Childhood : null, adultChanged ? p.story.Adulthood : null, who, changes);
+                if (adultChanged) ApplyBackstoryBodyType(p, who, changes);
             }
 
             var removing = TraitsRemove.Select(x => x.Def).ToList();
@@ -205,6 +210,8 @@ namespace Rimling.Tools.Editors
                 p.story.traits.GainTrait(new Trait(t.Def, t.Degree));
                 changes.Add(Kit.T("Rimling.Editors.Pawn.TraitAdded", who, p.story.traits.GetTrait(t.Def)?.LabelCap ?? t.Label));
             }
+            if (childChanged) AddForcedTraits(p, p.story.Childhood, who, changes);
+            if (adultChanged) AddForcedTraits(p, p.story.Adulthood, who, changes);
             if (TraitsAdd.Count > 0 || TraitsRemove.Count > 0) Warnings.Add("Skill levels were not recalculated for trait changes; set skills explicitly if wanted.");
 
             foreach (var kv in Skills)
@@ -252,6 +259,82 @@ namespace Rimling.Tools.Editors
             return changes;
         }
 
+        static int Gain(BackstoryDef b, SkillDef sk)
+        {
+            int n = 0;
+            if (b?.skillGains != null) foreach (var g in b.skillGains) if (g != null && g.skill == sk) n += g.amount;
+            return n;
+        }
+
+        // Moves skill levels by the difference between the old and the new backstories' skill gains (vanilla adds
+        // them when a colonist is generated). Skills set explicitly in this request are left to that setting.
+        void ApplyBackstorySkills(Pawn p, BackstoryDef oldChild, BackstoryDef oldAdult, string who, List<string> changes)
+        {
+            if (p.skills?.skills == null) return;
+            var moved = new List<string>();
+            foreach (var rec in p.skills.skills)
+            {
+                if (rec?.def == null || Skills.ContainsKey(rec.def)) continue;
+                int delta = Gain(p.story.Childhood, rec.def) + Gain(p.story.Adulthood, rec.def) - Gain(oldChild, rec.def) - Gain(oldAdult, rec.def);
+                if (delta == 0) continue;
+                int before = rec.levelInt;
+                rec.Level = before + delta;   // clamps to 0-20
+                if (rec.levelInt == before) continue;
+                rec.xpSinceLastLevel = 0f;
+                if (!rec.TotallyDisabled) moved.Add(rec.def.LabelCap.ToString() + " " + rec.Level);
+            }
+            if (moved.Count > 0) changes.Add(Kit.T("Rimling.Editors.Pawn.SkillsFromBackstory", who, Kit.Join(moved)));
+        }
+
+        // Traits the new backstory does not allow (vanilla never generates them together) are removed; traits from
+        // genes stay (with a note for the model).
+        void RemoveTraitsDisallowedBy(Pawn p, BackstoryDef newChild, BackstoryDef newAdult, string who, List<string> changes)
+        {
+            var traits = p.story?.traits;
+            if (traits == null || (newChild == null && newAdult == null)) return;
+            foreach (var t in traits.allTraits.ToList())
+            {
+                bool disallowed = (newChild != null && newChild.DisallowsTrait(t.def, t.Degree)) || (newAdult != null && newAdult.DisallowsTrait(t.def, t.Degree));
+                if (!disallowed || TraitsRemove.Any(r => r.Def == t.def)) continue;   // requested removals are handled below
+                if (t.sourceGene != null) { Warnings.Add(t.Label + " comes from a gene and was kept, although the new backstory normally rules it out."); continue; }
+                string lbl = t.LabelCap;
+                traits.RemoveTrait(t, true);
+                changes.Add(Kit.T("Rimling.Editors.Pawn.TraitRemoved", who, lbl));
+                Warnings.Add(lbl + " was removed because the new backstory does not allow it.");
+            }
+        }
+
+        // The traits a backstory always gives (vanilla adds them at generation), unless the request removes them
+        // or they would conflict or exceed the trait limit.
+        void AddForcedTraits(Pawn p, BackstoryDef b, string who, List<string> changes)
+        {
+            var traits = p.story?.traits;
+            if (traits == null || b?.forcedTraits == null) return;
+            foreach (var ft in b.forcedTraits)
+            {
+                if (ft?.def == null || traits.HasTrait(ft.def)) continue;
+                string lbl = ft.def.degreeDatas?.FirstOrDefault(d => d.degree == ft.degree)?.label ?? ft.def.label ?? ft.def.defName;
+                if (TraitsRemove.Any(r => r.Def == ft.def)) { Warnings.Add("The new backstory normally gives " + lbl + ", but it was left out as requested."); continue; }
+                var clash = traits.allTraits.FirstOrDefault(o => o.def != ft.def && ft.def.ConflictsWith(o.def));
+                if (clash != null) { Warnings.Add("The new backstory normally gives " + lbl + ", but it conflicts with " + clash.Label + "."); continue; }
+                if (traits.allTraits.Count >= MaxTraits) { Warnings.Add("The new backstory normally gives " + lbl + ", but the colonist already has " + MaxTraits + " traits."); continue; }
+                traits.GainTrait(new Trait(ft.def, ft.degree));
+                changes.Add(Kit.T("Rimling.Editors.Pawn.TraitAdded", who, traits.GetTrait(ft.def)?.LabelCap ?? lbl));
+            }
+        }
+
+        // Adults take their body type from the adulthood backstory unless a gene sets it (PawnGenerator.GetBodyTypeFor).
+        void ApplyBackstoryBodyType(Pawn p, string who, List<string> changes)
+        {
+            if (p.story == null || !p.DevelopmentalStage.Adult()) return;
+            if (ModsConfig.BiotechActive && p.genes != null && p.genes.GenesListForReading.Any(g => g.def.bodyType.HasValue)) return;
+            var bt = p.story.Adulthood?.BodyTypeFor(p.gender);
+            if (bt == null || bt == p.story.bodyType) return;
+            p.story.bodyType = bt;
+            changes.Add(Kit.T("Rimling.Editors.Pawn.BodyFromBackstory", who));
+            Warnings.Add("Body type set to " + bt.defName + " to match the new adulthood.");
+        }
+
         // Request changes for regeneration (gender, xenotype, age across a life stage).
         public PawnGenerationRequest ChangeRequest(PawnGenerationRequest req)
         {
@@ -277,6 +360,7 @@ namespace Rimling.Tools.Editors
         Name name;
         long bio, birth;
         BackstoryDef child, adult;
+        BodyTypeDef body;
         readonly List<KeyValuePair<TraitDef, int>> traits = new List<KeyValuePair<TraitDef, int>>();
         readonly List<KeyValuePair<SkillRecord, Vector3>> skills = new List<KeyValuePair<SkillRecord, Vector3>>();
 
@@ -284,9 +368,9 @@ namespace Rimling.Tools.Editors
 
         public static PawnSnapshot Take(Pawn p)
         {
-            var s = new PawnSnapshot { pawn = p, name = p.Name, bio = p.ageTracker.AgeBiologicalTicks, birth = p.ageTracker.BirthAbsTicks, child = p.story?.Childhood, adult = p.story?.Adulthood };
+            var s = new PawnSnapshot { pawn = p, name = p.Name, bio = p.ageTracker.AgeBiologicalTicks, birth = p.ageTracker.BirthAbsTicks, child = p.story?.Childhood, adult = p.story?.Adulthood, body = p.story?.bodyType };
             if (p.story?.traits != null) foreach (var t in p.story.traits.allTraits) if (t.sourceGene == null) s.traits.Add(new KeyValuePair<TraitDef, int>(t.def, t.Degree));
-            if (p.skills?.skills != null) foreach (var r in p.skills.skills) s.skills.Add(new KeyValuePair<SkillRecord, Vector3>(r, new Vector3(r.Level, (int)r.passion, r.xpSinceLastLevel)));
+            if (p.skills?.skills != null) foreach (var r in p.skills.skills) s.skills.Add(new KeyValuePair<SkillRecord, Vector3>(r, new Vector3(r.levelInt, (int)r.passion, r.xpSinceLastLevel)));
             return s;
         }
 
@@ -300,6 +384,7 @@ namespace Rimling.Tools.Editors
             {
                 if (p.story.Childhood != child) p.story.Childhood = child;
                 if (p.story.Adulthood != adult) p.story.Adulthood = adult;
+                if (body != null) p.story.bodyType = body;
                 var ts = p.story.traits;
                 foreach (var t in ts.allTraits.ToList())
                     if (t.sourceGene == null && !traits.Any(kv => kv.Key == t.def && kv.Value == t.Degree)) ts.RemoveTrait(t, true);

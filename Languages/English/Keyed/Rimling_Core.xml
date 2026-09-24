@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- "What Rimling did" list (action log) -->
+  <Rimling.ActionLog.ManyChanges>{0} changes</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>There's nothing left to undo here.</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>Undone: {0}</Rimling.ActionLog.Undone>
+
+</LanguageData>

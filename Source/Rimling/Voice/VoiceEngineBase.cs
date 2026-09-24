@@ -32,6 +32,7 @@ namespace Rimling.Voice
     {
         public abstract string Id { get; }
         public string DisplayName { get; protected set; } = "";
+        public virtual bool IsPaid => false;               // subject to the USD spending caps
         public CancellationToken Cancel;
         public VoiceErrorKind LastErrorKind;
         public string LastErrorDetail;

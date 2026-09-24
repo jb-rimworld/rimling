@@ -99,8 +99,10 @@ namespace Rimling.UI
                         }
                         else
                         {
+                            // The login service reports complete sentences ("Connecting to OpenRouter failed: …",
+                            // "Connection cancelled.") – shown as they are, not wrapped a second time.
                             connectOk = false;
-                            connectMsg = T("Rimling.UI.OR.ConnectFailed", keyOrError ?? "?");
+                            connectMsg = !string.IsNullOrEmpty(keyOrError) ? keyOrError : T("Rimling.UI.OR.ConnectFailed", "?");
                         }
                     }
                     catch (Exception e) { UiLog.Warn("or connect cb", e); }
@@ -126,7 +128,9 @@ namespace Rimling.UI
                             ? T("Rimling.UI.OR.BalanceLeft", FormatDollars(remaining), FormatDollars(usage))
                             : T("Rimling.UI.OR.BalanceUsed", FormatDollars(usage));
                     else
-                        balanceMsg = T("Rimling.UI.OR.KeyBad", msg ?? "?");
+                        // CheckKey tells "key rejected" apart from "couldn't check the key (offline, server trouble)"
+                        // in its own complete sentence; only the first one means the key is bad.
+                        balanceMsg = !string.IsNullOrEmpty(msg) ? msg : T("Rimling.UI.OR.KeyBad", "?");
                 });
             }
             catch (Exception e) { checking = false; balanceOk = false; balanceMsg = T("Rimling.UI.OR.KeyBad", e.Message); UiLog.Warn("check key", e); }
@@ -185,6 +189,7 @@ namespace Rimling.UI
             if (!HasSuggestions) return;
             l.Gap(4f);
             DrawSuggestion(l, T("Rimling.UI.Kind.Text"), sug[0], ModelKind.Text);
+            Note(l, "   " + T("Rimling.UI.OR.StepsNote"));
             DrawSuggestion(l, T("Rimling.UI.Kind.Stt"), sug[1], ModelKind.Stt);
             DrawSuggestion(l, T("Rimling.UI.Kind.Tts"), sug[2], ModelKind.Tts);
             var ur = l.GetRect(32f);
@@ -201,6 +206,8 @@ namespace Rimling.UI
             if (!string.IsNullOrEmpty(g.Explanation)) Note(l, "   " + g.Explanation);
         }
 
+        // CostPerUse is the price of ONE standard use: one thinking step (an answer can take several), 8 seconds of
+        // speech heard, 300 characters spoken. The unit texts say exactly that (same meaning as Rimling.Llm.Unit.*).
         public static string CostPerUse(ModelInfo m, ModelKind kind)
         {
             if (m == null) return "";
@@ -275,6 +282,7 @@ namespace Rimling.UI
         static void Set(RimlingSettings s, ModelKind k, bool fb, string v)
         {
             v = (v ?? "").Trim();
+            string before = Get(s, k, fb) ?? "";
             switch (k)
             {
                 case ModelKind.Stt: if (fb) s.orSttFallback = v; else s.orSttModel = v; break;
@@ -289,7 +297,9 @@ namespace Rimling.UI
                     break;
                 default: if (fb) s.orTextFallback = v; else s.orTextModel = v; break;
             }
-            SettingsApplier.MarkApi();
+            // Listening/speaking models are voice-only: the chat backend (and a running conversation) stays.
+            if (k == ModelKind.Text) { if (v != before) SettingsApplier.MarkApi(); }
+            else SettingsApplier.MarkVoice();
         }
 
         public static void OpenPicker(RimlingSettings s, ModelKind kind, bool fallback)
@@ -303,7 +313,7 @@ namespace Rimling.UI
             List<string> voices = null;
             try { voices = RimlingServices.Catalog?.Find(s.orTtsModel)?.Voices; } catch { }
             if ((voices == null || voices.Count == 0) && sug[2]?.Main != null) voices = sug[2].Main.Voices;
-            Find.WindowStack.Add(Dialog_ModelPicker.ForVoices(T("Rimling.UI.OR.VoiceName"), voices, s.orTtsVoice, v => { s.orTtsVoice = (v ?? "").Trim(); SettingsApplier.MarkApi(); }));
+            Find.WindowStack.Add(Dialog_ModelPicker.ForVoices(T("Rimling.UI.OR.VoiceName"), voices, s.orTtsVoice, v => { s.orTtsVoice = (v ?? "").Trim(); SettingsApplier.MarkVoice(); }));
         }
 
         // Settings only: the currently stored models with Change/Clear buttons.
@@ -320,7 +330,7 @@ namespace Rimling.UI
             Widgets.Label(r.LeftPart(0.34f), T("Rimling.UI.OR.VoiceName"));
             Widgets.Label(new Rect(r.x + r.width * 0.34f, r.y, r.width * 0.42f, r.height), string.IsNullOrEmpty(s.orTtsVoice) ? T("Rimling.UI.Automatic") : s.orTtsVoice);
             if (Widgets.ButtonText(new Rect(r.xMax - 150f, r.y, 72f, 24f), T("Rimling.UI.Change"))) OpenVoicePicker(s);
-            if (Widgets.ButtonText(new Rect(r.xMax - 74f, r.y, 72f, 24f), T("Rimling.UI.Clear"))) { s.orTtsVoice = ""; SettingsApplier.MarkApi(); }
+            if (Widgets.ButtonText(new Rect(r.xMax - 74f, r.y, 72f, 24f), T("Rimling.UI.Clear"))) { s.orTtsVoice = ""; SettingsApplier.MarkVoice(); }
             Note(l, T("Rimling.UI.OR.AutomaticNote"));
         }
 

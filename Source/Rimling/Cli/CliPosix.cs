@@ -6,15 +6,26 @@ using Rimling.Core;
 
 namespace Rimling.Cli
 {
-    // chmod/symlink for the private agy HOME. P/Invoke first (no process, no quoting),
-    // /bin/chmod and /bin/ln as fallback (relative paths + working directory, so no spaces in argv).
+    // chmod/symlink for the private agy HOME, kill/getpgid for CLI process groups. P/Invoke first (no process,
+    // no quoting), /bin/chmod, /bin/ln and /bin/kill as fallback (relative paths + working directory, so no
+    // spaces in argv).
     public static class CliPosix
     {
+        public const int SigKill = 9; // same number on macOS and Linux
+
         [DllImport("/usr/lib/libSystem.dylib", EntryPoint = "chmod", SetLastError = true)] static extern int chmod_mac(string path, int mode);
         [DllImport("libc", EntryPoint = "chmod", SetLastError = true)] static extern int chmod_libc(string path, int mode);
         [DllImport("/usr/lib/libSystem.dylib", EntryPoint = "symlink", SetLastError = true)] static extern int symlink_mac(string target, string link);
         [DllImport("libc", EntryPoint = "symlink", SetLastError = true)] static extern int symlink_libc(string target, string link);
+        [DllImport("/usr/lib/libSystem.dylib", EntryPoint = "kill", SetLastError = true)] static extern int kill_mac(int pid, int sig);
+        [DllImport("libc", EntryPoint = "kill", SetLastError = true)] static extern int kill_libc(int pid, int sig);
+        [DllImport("/usr/lib/libSystem.dylib", EntryPoint = "getpgid", SetLastError = true)] static extern int getpgid_mac(int pid);
+        [DllImport("libc", EntryPoint = "getpgid", SetLastError = true)] static extern int getpgid_libc(int pid);
 
+        static volatile bool signalsUnavailable;
+
+        // False when the mode could not be set. On the main thread only the direct call is tried (no helper
+        // process); callers then treat the file as unprotected.
         public static bool Chmod(string path, int mode)
         {
             if (CliPaths.IsWindows) return true;
@@ -24,6 +35,7 @@ namespace Rimling.Cli
                 if (rc == 0) return true;
             }
             catch (Exception) { }
+            if (RimlingMainThread.IsMainThread) return false;
             try
             {
                 string dir = Path.GetDirectoryName(path), name = Path.GetFileName(path);
@@ -59,6 +71,41 @@ namespace Rimling.Cli
             }
             catch (Exception e) { error = e.Message; }
             return false;
+        }
+
+        // kill(2). null: the C library cannot be called from here (callers fall back to /bin/kill).
+        // false: nothing was signalled (e.g. no such process or group any more).
+        public static bool? Signal(int pid, int sig)
+        {
+            if (CliPaths.IsWindows || signalsUnavailable) return null;
+            try { return (CliPaths.IsMac ? kill_mac(pid, sig) : kill_libc(pid, sig)) == 0; }
+            catch (Exception) { signalsUnavailable = true; return null; }
+        }
+
+        // Process group of pid (0 = this game), -1 on error, null when the C library cannot be called.
+        public static int? GetPgid(int pid)
+        {
+            if (CliPaths.IsWindows || signalsUnavailable) return null;
+            try { return CliPaths.IsMac ? getpgid_mac(pid) : getpgid_libc(pid); }
+            catch (Exception) { signalsUnavailable = true; return null; }
+        }
+
+        // SIGKILL to every process in group pgid: a CLI started through CliProcessGroup and everything it started.
+        // Never pgid <= 1 (kill(-1) would hit every process of the user) and never the game's own group.
+        // Worker threads only when the C library is unavailable (then /bin/kill runs as a helper process).
+        public static bool KillGroup(int pgid)
+        {
+            if (CliPaths.IsWindows || pgid <= 1) return false;
+            int? mine = GetPgid(0);
+            if (mine.HasValue && mine.Value == pgid) return false;
+            bool? sent = Signal(-pgid, SigKill);
+            if (sent.HasValue) return sent.Value;
+            try
+            {
+                var r = CliProcess.Run("/bin/kill", new List<string> { "-KILL", "--", "-" + pgid }, "/", CliEnv.Basic(), 3000, trackForQuit: false);
+                return r.ExitCode == 0;
+            }
+            catch (Exception) { return false; }
         }
 
         static string Short(string s)

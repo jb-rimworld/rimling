@@ -29,7 +29,7 @@ namespace Rimling.Tools.Editors
                 Description = "Edit one starting colonist in one validated step: name {first,nick,last}, age, gender, traits_add / traits_remove (labels like Optimist, Tough or ids like NaturalMood:2), " +
                               "skills {Shooting: 12} (0-20), passions {Shooting: major|minor|none}, backstory_child, backstory_adult, xenotype (Biotech). " +
                               "Gender, xenotype and an age in another life stage regenerate the colonist first (like the vanilla buttons; kept for later rerolls), then the other edits apply. " +
-                              "Trait changes do not recalculate skill levels.",
+                              "Trait changes do not recalculate skill levels. A new backstory brings its skill gains (explicit skills win), its forced traits, removes traits it rules out and, for adulthood, its body type.",
                 ParametersSchema = Kit.J("{'type':'object','properties':{'index':{'type':'integer'}," +
                     "'name':{'type':'object','properties':{'first':{'type':'string'},'nick':{'type':'string'},'last':{'type':'string'}}}," +
                     "'age':{'type':'number'},'gender':{'type':'string','enum':['male','female']}," +

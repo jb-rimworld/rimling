@@ -5,7 +5,9 @@ using Verse;
 
 namespace Rimling.Core
 {
-    // Developer test channel (only active while Settings.debugLog is on):
+    // Developer test channel. Only active while BOTH the hidden developer switch Settings.devChannelEnabled (never
+    // shown in the UI; set by hand in the settings file) AND Settings.debugLog are on - the normal "debug log"
+    // toggle alone never opens it, because the channel can approve plans and change permissions:
     // every new line appended to <SaveData>/Rimling/dev-inbox.txt is sent to Rimling as a chat message;
     // new transcript entries are appended to dev-outbox.txt. Lets automated tests talk to the brain
     // without clicking through the UI. Local files only; nothing is exposed over the network.
@@ -32,7 +34,7 @@ namespace Rimling.Core
         static void Poll()
         {
             var s = RimlingMod.Settings;
-            if (s == null || !s.debugLog || dir == null) return;
+            if (s == null || !s.devChannelEnabled || !s.debugLog || dir == null) return;
             try
             {
                 Directory.CreateDirectory(dir);
@@ -115,6 +117,20 @@ namespace Rimling.Core
                             RimlingServices.Llm?.ResetSessions();
                             Out("[dev] billing=" + s.billingPath + " cli=" + s.cliKind); break;
                         }
+                    case "/wizard":
+                        {
+                            var t = typeof(DevChannel).Assembly.GetType("Rimling.UI.Dialog_RimlingSetup");
+                            if (t != null) Find.WindowStack.Add((Window)Activator.CreateInstance(t));
+                            Out("[dev] wizard " + (t != null ? "opened" : "missing")); break;
+                        }
+                    case "/settings":
+                        Find.WindowStack.Add(new RimWorld.Dialog_ModSettings(RimlingMod.Instance)); Out("[dev] settings opened"); break;
+                    case "/chat":
+                        RimlingServices.Chat?.Open(); Out("[dev] chat opened"); break;
+                    case "/closeall":
+                        foreach (var w in new System.Collections.Generic.List<Window>(Find.WindowStack.Windows))
+                            if (!(w.GetType().Name.StartsWith("Window_Rimling")) && w.GetType().Name != "EditWindow_Log") w.Close(false);
+                        Out("[dev] closed windows"); break;
                     case "/confirm": s.confirmMode = arg.StartsWith("do") ? ConfirmMode.JustDoIt : ConfirmMode.AskFirst; Out("[dev] confirm=" + s.confirmMode); break;
                     case "/undo":
                         {

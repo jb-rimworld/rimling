@@ -192,8 +192,10 @@ namespace Rimling.Brain
                 if (Now - lastWakeErrorAt < 600f) { Rest(); return; }
                 lastWakeErrorAt = Now;
             }
+            BrainText.RefreshErrorSignatures();
             string key;
-            switch (BrainText.Classify(error))
+            var kind = BrainText.Classify(error, out bool friendly);
+            switch (kind)
             {
                 case ErrorKind.Cancelled: Cancelled(job); return;
                 case ErrorKind.Timeout: key = "Rimling.Brain.Error.Timeout"; break;
@@ -204,7 +206,11 @@ namespace Rimling.Brain
                 case ErrorKind.ModelUnavailable: key = "Rimling.Brain.Error.Model"; break;
                 default: key = "Rimling.Brain.Error.Generic"; break;
             }
-            Entry("error", key.Translate().Resolve(), BrainText.Trunc(RLog.Redact(error ?? ""), 400));
+            string detail = BrainText.Trunc(RLog.Redact(error ?? ""), 400);
+            // The backends' own translated sentences say exactly what to do ("…isn't signed in, click Log in"): show
+            // them as they are. Only raw/technical errors get the general explanation (the raw text as tooltip).
+            if (friendly) Entry("error", BrainText.StripControl(detail));
+            else Entry("error", key.Translate().Resolve(), detail);
             Bubble("Rimling.Brain.Error.Bubble".Translate().Resolve());
             React(CreatureMood.Sad, 2.5f);
             Rest();
@@ -248,10 +254,22 @@ namespace Rimling.Brain
             React(CreatureMood.Scared, 3f);
         }
 
+        // whyNot: the backend's own translated reason (key missing, model list still loading, program not found, …),
+        // or null. The general "no brain connected yet" text is only for a Rimling that has no way to think chosen.
         public void NoBackend(string whyNot)
         {
-            Entry("error", "Rimling.Brain.NoBackend".Translate().Resolve(), string.IsNullOrEmpty(whyNot) ? null : BrainText.Trunc(whyNot, 300));
-            Bubble("Rimling.Brain.NoBackend.Bubble".Translate().Resolve(), 8f);
+            var s = S;
+            bool notChosen = s == null || s.billingPath == BillingPath.None || string.IsNullOrWhiteSpace(whyNot);
+            if (notChosen)
+            {
+                Entry("error", "Rimling.Brain.NoBackend".Translate().Resolve());
+                Bubble("Rimling.Brain.NoBackend.Bubble".Translate().Resolve(), 8f);
+            }
+            else
+            {
+                Entry("error", BrainText.Trunc(BrainText.StripControl(whyNot.Trim()), 400));
+                Bubble("Rimling.Brain.NotReady.Bubble".Translate().Resolve(), 8f);
+            }
             React(CreatureMood.Sad, 2f);
             Rest();
         }

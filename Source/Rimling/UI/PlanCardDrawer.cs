@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using Rimling.Core;
 using UnityEngine;
 using Verse;
@@ -11,12 +12,59 @@ namespace Rimling.UI
     {
         const int MaxLines = 7;
         const float ButtonsH = 32f;
+        const float ButtonGap = 6f;
+        const float NarrowButtonW = 100f;   // below this per-button width, the 3 buttons wrap onto 2 rows
         static readonly Color CardBg = new Color(0.16f, 0.15f, 0.10f, 0.97f);
         static readonly Color CardBorder = new Color(1f, 0.86f, 0.45f, 0.8f);
 
+        // At the chat window's minimum width the card is too narrow for "Yes / Do all / Better not" side by side.
+        static bool Narrow(float innerWidth) => (innerWidth - 16f) / 3f < NarrowButtonW;
+        static float ButtonsAreaH(float innerWidth) => Narrow(innerWidth) ? ButtonsH * 2f + ButtonGap : ButtonsH;
+
         public static bool IsPending(PendingPlan p) => p != null && p.Decision == null && p.Calls != null && p.Calls.Count > 0;
 
-        static string Line(PlannedCall c) => "- " + (string.IsNullOrEmpty(c?.Preview) ? c?.Tool ?? "?" : c.Preview);
+        // Display text per call, built once: previews and the summary can carry model-written text (tool arguments,
+        // pitches), so Unity markup is neutralised (no hidden or resized parts) and a preview's own line breaks are
+        // indented under its bullet, so they can't pass for further steps. Only the batch tool's preview really lists
+        // one step per line; those lines keep their own bullets.
+        static readonly ConditionalWeakTable<PlannedCall, string> lineCache = new ConditionalWeakTable<PlannedCall, string>();
+        static readonly ConditionalWeakTable<PendingPlan, string> summaryCache = new ConditionalWeakTable<PendingPlan, string>();
+
+        static string Line(PlannedCall c)
+        {
+            if (c == null) return "- ?";
+            return lineCache.GetValue(c, BuildLine);
+        }
+
+        static string BuildLine(PlannedCall c)
+        {
+            string raw = string.IsNullOrEmpty(c.Preview) ? c.Tool ?? "?" : c.Preview;
+            string[] parts = SafeText(raw).Replace("\r", "").Replace('\t', ' ').Split('\n');
+            bool batch = c.Tool == "apply_actions";
+            var sb = new System.Text.StringBuilder();
+            bool firstLine = true;
+            foreach (var part in parts)
+            {
+                string t = part.Trim();
+                if (t.Length == 0) continue;
+                if (t.StartsWith("- ")) t = t.Substring(2).TrimStart();
+                if (!firstLine) sb.Append('\n');
+                sb.Append(firstLine || batch ? "- " : "     ").Append(t);
+                firstLine = false;
+            }
+            return firstLine ? "- " + (c.Tool ?? "?") : sb.ToString();
+        }
+
+        static string Summary(PendingPlan p)
+        {
+            if (p == null || string.IsNullOrEmpty(p.Summary)) return null;
+            return summaryCache.GetValue(p, pp => SafeText(pp.Summary ?? "").Replace("\r", "").Replace('\n', ' ').Trim());
+        }
+
+        // Plans held for an outside program (MCP client, no Rimling turn behind it) must not appear under Rimling's
+        // name. Holds of Rimling's own subscription (CLI) turns carry their turn.
+        static string Title(PendingPlan p) =>
+            p != null && p.Caller == ToolCaller.Mcp && p.Turn == null ? T("Rimling.UI.Plan.TitleForeign") : T("Rimling.UI.Plan.Title");
 
         public static float Height(PendingPlan p, float width, float maxHeight)
         {
@@ -24,13 +72,14 @@ namespace Rimling.UI
             float tw = width - 20f;
             float h = 10f + 26f;
             Text.Font = GameFont.Tiny;
-            if (!string.IsNullOrEmpty(p.Summary)) h += Text.CalcHeight(p.Summary, tw) + 2f;
+            var summary = Summary(p);
+            if (!string.IsNullOrEmpty(summary)) h += Text.CalcHeight(summary, tw) + 2f;
             int n = SafeCount(p);
             for (int i = 0; i < n && i < MaxLines; i++) h += Text.CalcHeight(Line(SafeGet(p, i)), tw) + 1f;
             if (n > MaxLines) h += 16f;
             if (p.Waiter != null) h += 16f;
             Text.Font = GameFont.Small;
-            h += ButtonsH + 12f;
+            h += ButtonsAreaH(tw) + 12f;
             return Mathf.Min(h, maxHeight);
         }
 
@@ -47,16 +96,18 @@ namespace Rimling.UI
             var inner = r.ContractedBy(10f);
             float y = inner.y;
             Text.Font = GameFont.Small;
-            LabelColored(new Rect(inner.x, y, inner.width, 24f), T("Rimling.UI.Plan.Title"), Warn);
+            LabelColored(new Rect(inner.x, y, inner.width, 24f), Title(p), Warn);
             y += 26f;
 
-            float listBottom = inner.yMax - ButtonsH - 4f;
+            float buttonsAreaH = ButtonsAreaH(inner.width);
+            float listBottom = inner.yMax - buttonsAreaH - 4f;
             Text.Font = GameFont.Tiny;
-            if (!string.IsNullOrEmpty(p.Summary))
+            var summary = Summary(p);
+            if (!string.IsNullOrEmpty(summary))
             {
-                float sh = Text.CalcHeight(p.Summary, inner.width);
+                float sh = Text.CalcHeight(summary, inner.width);
                 GUI.color = Grey;
-                Widgets.Label(new Rect(inner.x, y, inner.width, sh), p.Summary);
+                Widgets.Label(new Rect(inner.x, y, inner.width, sh), summary);
                 GUI.color = Color.white;
                 y += sh + 2f;
             }
@@ -94,14 +145,31 @@ namespace Rimling.UI
             }
             Text.Font = GameFont.Small;
 
-            float bw = (inner.width - 16f) / 3f;
-            var yes = new Rect(inner.x, inner.yMax - ButtonsH, bw, ButtonsH);
-            var all = new Rect(inner.x + bw + 8f, inner.yMax - ButtonsH, bw, ButtonsH);
-            var no = new Rect(inner.x + 2f * (bw + 8f), inner.yMax - ButtonsH, bw, ButtonsH);
-            if (Widgets.ButtonText(yes, T("Rimling.UI.Plan.Yes"))) Resolve(true);
-            if (Widgets.ButtonText(all, T("Rimling.UI.Plan.All"))) Resolve(true, true);
-            TooltipHandler.TipRegion(all, T("Rimling.UI.Plan.AllTip"));
-            if (Widgets.ButtonText(no, T("Rimling.UI.Plan.No"))) Resolve(false);
+            if (!Narrow(inner.width))
+            {
+                float bw = (inner.width - 16f) / 3f;
+                var yes = new Rect(inner.x, inner.yMax - ButtonsH, bw, ButtonsH);
+                var all = new Rect(inner.x + bw + 8f, inner.yMax - ButtonsH, bw, ButtonsH);
+                var no = new Rect(inner.x + 2f * (bw + 8f), inner.yMax - ButtonsH, bw, ButtonsH);
+                if (Widgets.ButtonText(yes, T("Rimling.UI.Plan.Yes"))) Resolve(true);
+                if (Widgets.ButtonText(all, T("Rimling.UI.Plan.All"))) Resolve(true, true);
+                TooltipHandler.TipRegion(all, T("Rimling.UI.Plan.AllTip"));
+                if (Widgets.ButtonText(no, T("Rimling.UI.Plan.No"))) Resolve(false);
+            }
+            else
+            {
+                // Too narrow for 3 buttons side by side: Yes/No on top, the "do all" shortcut gets its own
+                // full-width row below so it stays easy to hit.
+                float topY = inner.yMax - ButtonsAreaH(inner.width);
+                float bw2 = (inner.width - 8f) / 2f;
+                var yes = new Rect(inner.x, topY, bw2, ButtonsH);
+                var no = new Rect(inner.x + bw2 + 8f, topY, bw2, ButtonsH);
+                var all = new Rect(inner.x, inner.yMax - ButtonsH, inner.width, ButtonsH);
+                if (Widgets.ButtonText(yes, T("Rimling.UI.Plan.Yes"))) Resolve(true);
+                if (Widgets.ButtonText(no, T("Rimling.UI.Plan.No"))) Resolve(false);
+                if (Widgets.ButtonText(all, T("Rimling.UI.Plan.All"))) Resolve(true, true);
+                TooltipHandler.TipRegion(all, T("Rimling.UI.Plan.AllTip"));
+            }
         }
 
         static void Resolve(bool accept, bool all = false)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using Verse;
 
 namespace Rimling.Core
@@ -33,6 +34,11 @@ namespace Rimling.Core
         public ToolCaller Caller = ToolCaller.Brain;
         public bool DryRun;
         public string BatchId;
+        // Checked by ToolRegistry on the main thread right before a real (non-dry-run) mutation runs, including
+        // every mutating apply_actions item; a failed check returns an error and changes nothing.
+        public AgentTurn Turn;                   // MCP call of a Brain CLI turn: policy, action budget, still running
+        public CancellationToken Cancel;         // the request/turn this call belongs to was cancelled
+        public int GameGeneration = -1;          // AgentTurnContext.GameGeneration when the call started; -1 = no check
         public Map Map => Find.CurrentMap;
     }
 
@@ -40,6 +46,7 @@ namespace Rimling.Core
     {
         public bool Ok = true;
         public string Error;                 // not_found | invalid_args | forbidden | unavailable | failed | declined_by_user | wrong_scope
+                                             // | not_allowed | limit_reached | cancelled | game_changed (agent turn / request guards)
         public string Text;                  // concise result for model + log
         public JsonValue Data;               // optional structured payload
         public List<string> Changes = new List<string>();   // human-readable change lines
@@ -88,5 +95,6 @@ namespace Rimling.Core
         public bool? Decision;               // null = pending
         public bool AcceptAll;               // player chose "do all of it": no more cards for the rest of this request
         public System.Threading.ManualResetEventSlim Waiter; // for MCP holds (worker thread waits)
+        public AgentTurn Turn;               // MCP holds: the agent turn the held calls belong to (null = external client)
     }
 }

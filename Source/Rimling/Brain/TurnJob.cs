@@ -31,6 +31,7 @@ namespace Rimling.Brain
     {
         public List<ToolDef> Tools = new List<ToolDef>();
         public TurnOutcome Block;     // non-null: stop the turn with this outcome
+        public bool WaitForGame;      // the game is loading / generating a map: ask again in a moment
     }
 
     // One executed mutation (for transcript entries, history notes and undo links).
@@ -122,6 +123,10 @@ namespace Rimling.Brain
         public string PendingPlanId;
         public string PlanText;
         public bool PlanResolvedByCallback;
+
+        // While a CLI backend works on this turn: the MCP-side turn context (policy, action budget, approval
+        // trust, cancellation). Set on the main thread in BrainService.PreRound, ended by EndAgentTurn.
+        public AgentTurn AgentTurn;
 
         public bool IsCli => Backend != null && Backend.DrivesToolsItself;
     }

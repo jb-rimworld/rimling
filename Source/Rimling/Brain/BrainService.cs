@@ -96,6 +96,7 @@ namespace Rimling.Brain
                 if (job != null)
                 {
                     try { job.Cts?.Cancel(); } catch { }
+                    EndAgentTurn(job);   // declines its waiting MCP approval cards, refuses its queued changes
                     active = null;
                     busyLabel = "";
                     AccountCost(job);
@@ -122,6 +123,7 @@ namespace Rimling.Brain
             var job = active;
             if (job == null || job.Kind == TurnKind.Chat) return;
             try { job.Cts?.Cancel(); } catch { }
+            EndAgentTurn(job);
             active = null;
             busyLabel = "";
             AccountCost(job);
@@ -255,7 +257,7 @@ namespace Rimling.Brain
             fallback = null;
             whyNot = null;
             var llm = RimlingServices.Llm;
-            if (llm == null) { whyNot = "Llm module not loaded."; return null; }
+            if (llm == null) { BrainLog.Debug("Llm module not loaded."); return null; }
             try
             {
                 var b = llm.GetChatBackend(out fallback, out whyNot);
@@ -270,7 +272,7 @@ namespace Rimling.Brain
             catch (Exception e)
             {
                 BrainLog.Exception("resolve backend", e);
-                whyNot = e.Message;
+                whyNot = null;
                 return null;
             }
         }
@@ -298,6 +300,9 @@ namespace Rimling.Brain
         {
             var info = new PreRoundInfo();
             if (job != active || job.Token.IsCancellationRequested) { info.Block = TurnOutcome.Of(OutcomeKind.Cancelled); return info; }
+            // Loading a save, settling or generating a map: the game is rebuilt on another thread and no tool may
+            // touch it. The worker waits and asks again (AgentLoop.PreRound); no model call starts meanwhile.
+            if (ToolRegistry.GameBusy()) { info.WaitForGame = true; return info; }
             var s = RimlingMod.Settings;
             if (s != null && BrainPresenter.CountsAsMoney(job) && RimlingServices.Llm != null)
             {
@@ -314,7 +319,33 @@ namespace Rimling.Brain
                 }
             }
             info.Tools = ToolsFor(job.Policy);
+            if (job.IsCli) BindAgentTurn(job);
             return info;
+        }
+
+        // MAIN THREAD. A CLI backend reaches our tools through MCP on its own, so the turn's rules must travel
+        // there: MCP calls made while this AgentTurn is current follow its policy, action limit and approval trust.
+        static void BindAgentTurn(TurnJob job)
+        {
+            if (job.AgentTurn != null && !job.AgentTurn.Ended && ReferenceEquals(AgentTurnContext.Current, job.AgentTurn)) return;
+            job.AgentTurn = AgentTurnContext.Begin(job.Caller, ToAgentPolicy(job.Policy), job.MaxActions);
+        }
+
+        static AgentTurnPolicy ToAgentPolicy(ToolPolicy p)
+        {
+            switch (p)
+            {
+                case ToolPolicy.Full: return AgentTurnPolicy.Full;
+                case ToolPolicy.ReadsPlusPact: return AgentTurnPolicy.ReadsPlusPact;
+                default: return AgentTurnPolicy.ReadsOnly;   // ReadsOnly, Closing
+            }
+        }
+
+        // Any thread, idempotent: the job's CLI work is over (done, failed, cancelled, superseded).
+        internal static void EndAgentTurn(TurnJob job)
+        {
+            var t = job?.AgentTurn;
+            if (t != null) AgentTurnContext.End(t);
         }
 
         static List<ToolDef> ToolsFor(ToolPolicy policy)
@@ -326,6 +357,7 @@ namespace Rimling.Brain
             foreach (var d in all)
             {
                 if (d.Name == ToolRunner.BatchTool) continue;
+                if (d.Name == ToolRunner.RememberTool) continue;   // lasting notes only in conversations with the player
                 if (!d.Mutates || (policy == ToolPolicy.ReadsPlusPact && d.Name == ToolRunner.PactTool)) res.Add(d);
             }
             return res;
@@ -364,7 +396,7 @@ namespace Rimling.Brain
 
         void OnJobFinished(TurnJob job, TurnOutcome o)
         {
-            if (o == null || o.Kind != OutcomeKind.AwaitingPlan) PlanBroker.EndTrust();
+            EndAgentTurn(job);   // also drops the "do all of it" trust of this turn only (never a newer turn's)
             try
             {
                 AccountCost(job);
@@ -504,6 +536,7 @@ namespace Rimling.Brain
             if (active != null)
             {
                 try { active.Cts?.Cancel(); } catch { }
+                EndAgentTurn(active);
                 AccountCost(active);
                 active = null;
                 busyLabel = "";
@@ -525,6 +558,7 @@ namespace Rimling.Brain
 
         internal void SlowUpdate()
         {
+            BrainText.RefreshErrorSignatures();   // cheap unless the game language changed
             try { SyncContext(); } catch (Exception e) { BrainLog.Exception("sync", e); }
             try { Presenter.Update(); } catch (Exception e) { BrainLog.Exception("presenter", e); }
             try { Modes.SlowUpdate(); } catch (Exception e) { BrainLog.Exception("modes", e); }

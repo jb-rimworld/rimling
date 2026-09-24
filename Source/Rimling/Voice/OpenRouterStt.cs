@@ -20,6 +20,7 @@ namespace Rimling.Voice
         readonly ModelInfo infoMain, infoFallback;
 
         public override string Id => "openrouter";
+        public override bool IsPaid => true;
 
         OpenRouterStt(string key, bool zdr, string model, string fallback, ModelInfo im, ModelInfo ifb)
         {

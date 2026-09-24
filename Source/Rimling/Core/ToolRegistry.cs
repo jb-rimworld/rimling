@@ -54,6 +54,19 @@ namespace Rimling.Core
             return true;
         }
 
+        public const string GameBusyText = "The game is busy loading, saving or generating a map/world right now. Nothing was done; " +
+                                           "try again in a moment (wait_until_ready waits until the game is ready).";
+
+        // MAIN THREAD. True while RimWorld runs or has queued a long event (loading a save, settling with a caravan,
+        // generating a map, saving). Asynchronous long events build game state on another thread, and vanilla skips
+        // all game and UI updates meanwhile, so no tool may read or change the game then.
+        public static bool GameBusy()
+        {
+            try { return LongEventHandler.AnyEventNowOrWaiting; } catch { return false; }
+        }
+
+        static ToolResult BusyResult() => ToolResult.Fail("unavailable", GameBusyText);
+
         // Tools the model may see right now.
         public static List<ToolDef> Available(ToolScope? scope = null)
         {
@@ -86,8 +99,14 @@ namespace Rimling.Core
             var def = Get(name);
             if (def == null) return ToolResult.Fail("not_found", "Unknown tool '" + name + "'.");
             if (!TierAllowed(def.Tier, out var why)) return ToolResult.Fail("forbidden", why);
+            if (GameBusy()) return BusyResult();   // also every apply_actions item and every preview
             var sc = CurrentScope();
             if ((def.Scope & sc) == 0) return ToolResult.Fail("wrong_scope", "Tool '" + name + "' is not available on the current screen (" + sc + ").");
+            if (ctx.Turn != null && !ctx.DryRun && !def.Mutates)
+            {
+                var block = ctx.Turn.PolicyBlock(def);   // reads are free, except lasting notes in automatic moments
+                if (block != null) return block;
+            }
 
             if (ctx.DryRun && def.Mutates)
             {
@@ -98,6 +117,12 @@ namespace Rimling.Core
             }
 
             if (def.Execute == null) return ToolResult.Fail("unavailable", "Tool '" + name + "' must be called off the main thread (use InvokeFromWorker).");
+            bool realMutation = def.Mutates && !ctx.DryRun;
+            if (realMutation)
+            {
+                var stop = CheckBeforeMutation(def, ctx);
+                if (stop != null) return stop;
+            }
             ToolResult r;
             try { r = def.Execute(ctx, args) ?? ToolResult.Fail("failed", "Tool returned nothing."); }
             catch (Exception e)
@@ -105,16 +130,24 @@ namespace Rimling.Core
                 RLog.Exception("tool " + name, e);
                 r = ToolResult.Fail("failed", name + " failed: " + e.Message);
             }
+            if (realMutation)
+            {
+                ctx.Turn?.AfterMutation(def, r);
+                // A change that itself started/loaded/left a game counts before its result returns, so the caller's
+                // next call already captures the new generation.
+                AgentTurnContext.RefreshGameGeneration();
+            }
             if (def.Mutates && r.Ok && def.Name != "apply_actions")   // batch items record themselves
             {
-                var entry = ActionLog.Record(name, r, def.Tier, ctx.Caller);
+                var entry = ActionLog.Record(name, r, def.Tier, ctx.Caller, ctx.Turn);
                 r.ActionLogId = entry.Id;
             }
             RLog.Debug("tool " + name + " -> " + (r.Ok ? "ok" : r.Error) + ": " + Trunc(r.Text, 200));
             return r;
         }
 
-        // From a worker thread: marshals to the main thread and waits.
+        // From a worker thread: marshals to the main thread and waits. While the game runs a long event (loading,
+        // saving, generating a map) the call first waits a few seconds for it to end, then fails with 'unavailable'.
         public static ToolResult InvokeFromWorker(string name, JsonValue args, ToolContext ctx, int timeoutMs = 30000)
         {
             var def = Get(name);
@@ -123,23 +156,75 @@ namespace Rimling.Core
                 ctx = ctx ?? new ToolContext();
                 args = args ?? JsonValue.NewObject();
                 if (!TierAllowed(def.Tier, out var why)) return ToolResult.Fail("forbidden", why);
-                ToolScope sc;
-                try { sc = RimlingMainThread.Run(() => CurrentScope(), timeoutMs); }
+                var wctx = ctx;
+                bool realMutation = def.Mutates && !ctx.DryRun;
+                // Worker tools marshal their own game access; the read-only ones (UI state, wait_until_ready) are
+                // meant to work while the game loads. Changes wait for the game like every other tool.
+                if (realMutation && !WaitWhileGameBusy(ctx, timeoutMs)) return BusyResult();
+                ToolResult gateResult;
+                try
+                {
+                    // Scope, and for a real mutation the game/turn/cancel checks, on the main thread right before it starts.
+                    gateResult = RimlingMainThread.Run(() =>
+                    {
+                        if (realMutation && GameBusy()) return BusyResult();
+                        var sc = CurrentScope();
+                        if ((def.Scope & sc) == 0) return ToolResult.Fail("wrong_scope", "Tool '" + name + "' is not available on the current screen (" + sc + ").");
+                        if (!realMutation && wctx.Turn != null && !wctx.DryRun) return wctx.Turn.PolicyBlock(def);
+                        return realMutation ? CheckBeforeMutation(def, wctx) : null;
+                    }, timeoutMs);
+                }
                 catch { return ToolResult.Fail("unavailable", "Could not check the game state (the game did not respond in time)."); }
-                if ((def.Scope & sc) == 0) return ToolResult.Fail("wrong_scope", "Tool '" + name + "' is not available on the current screen (" + sc + ").");
+                if (gateResult != null) return gateResult;
                 ToolResult wr;
                 try { wr = def.ExecuteWorker(ctx, args) ?? ToolResult.Fail("failed", "Tool returned nothing."); }
                 catch (Exception e) { RLog.Exception("tool " + name, e); wr = ToolResult.Fail("failed", name + " failed: " + e.Message); }
+                if (realMutation) ctx.Turn?.AfterMutation(def, wr);
                 if (def.Mutates && wr.Ok)
                 {
-                    var res = wr; var ca = ctx.Caller;
-                    try { RimlingMainThread.Run(() => { res.ActionLogId = ActionLog.Record(name, res, def.Tier, ca).Id; return true; }, 5000); } catch { }
+                    var res = wr; var ca = ctx.Caller; var turn = ctx.Turn;
+                    try { RimlingMainThread.Run(() => { res.ActionLogId = ActionLog.Record(name, res, def.Tier, ca, turn).Id; AgentTurnContext.RefreshGameGeneration(); return true; }, 5000); } catch { }
                 }
                 return wr;
             }
+            if (!WaitWhileGameBusy(ctx, timeoutMs)) return BusyResult();
             try { return RimlingMainThread.Run(() => Invoke(name, args, ctx), timeoutMs); }
             catch (TimeoutException) { return ToolResult.Fail("failed", "The game did not respond in time (is it frozen or loading?)."); }
             catch (Exception e) { return ToolResult.Fail("failed", e.Message); }
+        }
+
+        const int BusyGraceMs = 6000;
+
+        // WORKER THREAD. Gives a short long event (a save, a one-frame loading screen) a few seconds to finish.
+        // True = the game is free now (the main-thread code re-checks right before it runs); false = still busy.
+        static bool WaitWhileGameBusy(ToolContext ctx, int timeoutMs)
+        {
+            if (RimlingMainThread.IsMainThread) return true;   // Invoke checks it itself
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            int limit = Math.Max(0, Math.Min(BusyGraceMs, timeoutMs / 2));
+            while (true)
+            {
+                bool busy;
+                try { busy = RimlingMainThread.Run(() => GameBusy(), 3000); }
+                catch { return true; }   // main thread not answering: the real call reports its own timeout
+                if (!busy) return true;
+                if (clock.ElapsedMilliseconds >= limit) return false;
+                if (ctx != null && ctx.Cancel.IsCancellationRequested) return true;   // Invoke reports the cancellation
+                System.Threading.Thread.Sleep(250);
+            }
+        }
+
+        // MAIN THREAD, right before a real (non-dry-run) mutation: the call must still belong to a running request
+        // and to the game it started in, and the agent turn (if any) must allow it (policy, action budget; this
+        // reserves one action, AfterMutation gives it back on failure). null = go ahead.
+        static ToolResult CheckBeforeMutation(ToolDef def, ToolContext ctx)
+        {
+            if (ctx.Cancel.IsCancellationRequested)
+                return ToolResult.Fail("cancelled", "The request this call belonged to was cancelled. Nothing was changed.");
+            if (ctx.GameGeneration >= 0) AgentTurnContext.RefreshGameGeneration();
+            if (ctx.GameGeneration >= 0 && ctx.GameGeneration != AgentTurnContext.GameGeneration)
+                return ToolResult.Fail("game_changed", "The game changed (another save was loaded, a new game started or it returned to the main menu) after this call began. Nothing was changed; look at the current state again first.");
+            return ctx.Turn?.BeforeMutation(def);
         }
 
         public static string DefaultPreview(ToolDef def, JsonValue args)
@@ -174,7 +259,7 @@ namespace Rimling.Core
                         var d = Get(tool);
                         if (d == null) { lines.Add("? unknown tool " + tool); continue; }
                         if (!d.Mutates) continue;
-                        var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), new ToolContext { Caller = ctx.Caller, DryRun = true, BatchId = ctx.BatchId });
+                        var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), new ToolContext { Caller = ctx.Caller, DryRun = true, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel });
                         lines.Add(r.Ok ? r.Text : ("(" + tool + ": " + r.Text + ")"));
                     }
                     return lines.Count == 0 ? "Only reads." : string.Join("\n", lines);
@@ -192,7 +277,11 @@ namespace Rimling.Core
                         n++;
                         var tool = item.GetString("tool");
                         if (tool == "apply_actions") { results.Add(JsonValue.NewObject().Set("tool", tool).Set("ok", false).Set("error", "nesting not allowed")); continue; }
-                        var sub = new ToolContext { Caller = ctx.Caller, DryRun = dry || ctx.DryRun, BatchId = ctx.BatchId };
+                        // Every item goes through Invoke's own checks (tier, scope, and for changes the turn's policy,
+                        // action budget and cancellation) before it runs. The game was checked once for the whole
+                        // batch (it runs in one go on the main thread): an item that starts a new game must not stop
+                        // the items after it.
+                        var sub = new ToolContext { Caller = ctx.Caller, DryRun = dry || ctx.DryRun, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel };
                         var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), sub);
                         if (r.Ok) ok++;
                         agg.Changes.AddRange(r.Changes);

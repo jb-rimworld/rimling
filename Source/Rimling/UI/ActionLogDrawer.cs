@@ -21,7 +21,7 @@ namespace Rimling.UI
         public void MarkDirty() { dirty = true; }
 
         // After a language switch: drop texts built with the old language and re-measure.
-        public void ClearTextCache() { changesCache.Clear(); dirty = true; }
+        public void ClearTextCache() { changesCache.Clear(); summaryCache.Clear(); metaCache.Clear(); dirty = true; }
 
         static string CallerText(ToolCaller c)
         {
@@ -36,6 +36,9 @@ namespace Rimling.UI
         }
 
         readonly Dictionary<int, string> changesCache = new Dictionary<int, string>();
+        readonly Dictionary<int, string> summaryCache = new Dictionary<int, string>();
+        // "5 minutes ago · by Rimling · tool" per entry, rebuilt at most once a second (the time part changes).
+        readonly Dictionary<int, KeyValuePair<float, string>> metaCache = new Dictionary<int, KeyValuePair<float, string>>();
 
         string ChangesText(ActionEntry e)
         {
@@ -45,12 +48,30 @@ namespace Rimling.UI
             return built;
         }
 
+        // Tool results carry pawn/colony names and model text: shown without Unity markup.
+        string SummaryText(ActionEntry e)
+        {
+            if (summaryCache.TryGetValue(e.Id, out var cached)) return cached;
+            var built = SafeText(string.IsNullOrEmpty(e.Summary) ? e.Tool : e.Summary);
+            summaryCache[e.Id] = built;
+            return built;
+        }
+
+        string MetaText(ActionEntry e)
+        {
+            float now = Time.realtimeSinceStartup;
+            if (metaCache.TryGetValue(e.Id, out var m) && now < m.Key) return m.Value;
+            string line = Ago(e.RealTime) + "  ·  " + CallerText(ActionAttribution.Of(e)) + "  ·  " + e.Tool;
+            metaCache[e.Id] = new KeyValuePair<float, string>(now + 1f, line);
+            return line;
+        }
+
         static string BuildChanges(ActionEntry e)
         {
             if (e.Changes == null || e.Changes.Count == 0) return null;
             int n = Math.Min(e.Changes.Count, 12);
             var sb = new System.Text.StringBuilder();
-            for (int i = 0; i < n; i++) { if (i > 0) sb.Append('\n'); sb.Append("- ").Append(e.Changes[i]); }
+            for (int i = 0; i < n; i++) { if (i > 0) sb.Append('\n'); sb.Append("- ").Append(SafeText(e.Changes[i])); }
             if (e.Changes.Count > n) sb.Append('\n').Append(T("Rimling.UI.Actions.More", e.Changes.Count - n));
             return sb.ToString();
         }
@@ -59,7 +80,7 @@ namespace Rimling.UI
         {
             float tw = width - UndoW - 20f;
             Text.Font = GameFont.Small;
-            float h = 6f + Text.CalcHeight(string.IsNullOrEmpty(e.Summary) ? e.Tool : e.Summary, tw);
+            float h = 6f + Text.CalcHeight(SummaryText(e), tw);
             Text.Font = GameFont.Tiny;
             h += 16f;   // time/caller line
             var ch = ChangesText(e);
@@ -86,7 +107,7 @@ namespace Rimling.UI
             if (dirty || n != lastCount || topId != lastTopId || Mathf.Abs(innerW - lastWidth) > 0.5f)
             {
                 heights.Clear();
-                if (changesCache.Count > 400) changesCache.Clear();
+                if (changesCache.Count > 400) { changesCache.Clear(); summaryCache.Clear(); metaCache.Clear(); }
                 for (int i = n - 1; i >= 0; i--) heights.Add(MeasureOne(list[i], innerW));
                 lastCount = n; lastTopId = topId; lastWidth = innerW; dirty = false;
             }
@@ -125,13 +146,13 @@ namespace Rimling.UI
             float y = box.y + 3f;
             Text.Font = GameFont.Small;
             GUI.color = e.Undone ? DimGrey : TierColor(e.Tier);
-            string summary = string.IsNullOrEmpty(e.Summary) ? e.Tool : e.Summary;
+            string summary = SummaryText(e);
             float sh = Text.CalcHeight(summary, tw);
             Widgets.Label(new Rect(box.x + 10f, y, tw, sh), summary);
             y += sh;
             Text.Font = GameFont.Tiny;
             GUI.color = Grey;
-            Widgets.Label(new Rect(box.x + 10f, y, tw, 16f), Ago(e.RealTime) + "  ·  " + CallerText(e.Caller) + "  ·  " + e.Tool);
+            Widgets.Label(new Rect(box.x + 10f, y, tw, 16f), MetaText(e));
             y += 16f;
             var ch = ChangesText(e);
             if (ch != null)
@@ -167,8 +188,8 @@ namespace Rimling.UI
             string msg;
             try { ok = ActionLog.UndoEntry(e.Id, out msg); }
             catch (Exception ex) { ok = false; msg = ex.Message; UiLog.Warn("undo", ex); }
-            string summary = string.IsNullOrEmpty(e.Summary) ? e.Tool : e.Summary;
-            status?.Invoke(ok ? T("Rimling.UI.Actions.UndoOk", summary) : T("Rimling.UI.Actions.UndoFail", msg ?? "?"));
+            string summary = SafeText(string.IsNullOrEmpty(e.Summary) ? e.Tool : e.Summary);
+            status?.Invoke(ok ? T("Rimling.UI.Actions.UndoOk", summary) : T("Rimling.UI.Actions.UndoFail", SafeText(msg ?? "?")));
             try
             {
                 if (ok) RimlingServices.Creature?.Emote("sparkle", 2f);

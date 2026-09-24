@@ -23,7 +23,7 @@ namespace Rimling.Core
             if (ReferenceEquals(g, lastGame)) return;
             lastGame = g;
             try { ActionLog.Clear(); } catch { }
-            try { PlanBroker.Clear(); } catch { }
+            try { PlanBroker.Clear(gameChanged: true); } catch { }
             try { GameChanged?.Invoke(); } catch (Exception e) { RLog.Exception("GameChanged", e); }
         }
     }

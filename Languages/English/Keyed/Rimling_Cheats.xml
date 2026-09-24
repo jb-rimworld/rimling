@@ -22,7 +22,7 @@
   <Rimling.Cheats.Preview.SetFactor>Rimling wants to set {0} to {1}.</Rimling.Cheats.Preview.SetFactor>
   <Rimling.Cheats.Preview.AffectGoodwill>Rimling wants to change {0}'s opinion of you by {1}.</Rimling.Cheats.Preview.AffectGoodwill>
   <Rimling.Cheats.Preview.FinishResearch>Rimling wants to instantly finish research: {0}.</Rimling.Cheats.Preview.FinishResearch>
-  <Rimling.Cheats.Preview.GroupAction>Rimling wants to {0} the group: {1}.</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.GroupAction>Rimling wants to {0} everyone in this group: {1}.</Rimling.Cheats.Preview.GroupAction>
   <Rimling.Cheats.Preview.FireRaid>Rimling wants to send a raid: {0} at about {1} points.</Rimling.Cheats.Preview.FireRaid>
   <Rimling.Cheats.Preview.Inflict>Rimling wants to inflict "{0}" on: {1}.</Rimling.Cheats.Preview.Inflict>
   <Rimling.Cheats.Preview.OfferPactFallback>Rimling has a deal for you…</Rimling.Cheats.Preview.OfferPactFallback>
@@ -39,5 +39,90 @@
   <Rimling.Cheats.Msg.ResearchFinished>Sudden insight! {0} is complete.</Rimling.Cheats.Msg.ResearchFinished>
   <Rimling.Cheats.Msg.PactPriceCollected>A pact comes due: {0}.</Rimling.Cheats.Msg.PactPriceCollected>
   <Rimling.Cheats.Msg.PactBoonFailed>The pact fizzles — the promised boon didn't happen, so nothing is owed ({0}).</Rimling.Cheats.Msg.PactBoonFailed>
+
+  <!-- Pact card lines: the real boon and price, in the tools' own words, plus when the price is due. -->
+  <Rimling.Cheats.Pact.BoonLine>You get now: {0}</Rimling.Cheats.Pact.BoonLine>
+  <Rimling.Cheats.Pact.PriceLine>The price, due in {1}: {0}</Rimling.Cheats.Pact.PriceLine>
+
+  <!-- Pact notes (Messages.Message). -->
+  <Rimling.Cheats.Msg.PactPriceWaived>A pact's price couldn't be collected, so it is forgiven: {0}.</Rimling.Cheats.Msg.PactPriceWaived>
+  <Rimling.Cheats.Msg.PactPriceForbidden>A pact comes due, but you no longer allow Rimling to do that, so the price is forgiven: {0}.</Rimling.Cheats.Msg.PactPriceForbidden>
+  <Rimling.Cheats.Msg.PactPlaceGone>The place where a pact was made is gone, so its price is forgiven: {0}.</Rimling.Cheats.Msg.PactPlaceGone>
+  <Rimling.Cheats.Msg.PactForeign>A pact in this save wasn't made on this computer, so Rimling cancelled it: {0}.</Rimling.Cheats.Msg.PactForeign>
+  <Rimling.Cheats.Msg.PactWrongPlace>The pact was meant for another place, so it didn't happen. Nothing is owed ({0}).</Rimling.Cheats.Msg.PactWrongPlace>
+  <Rimling.Cheats.Msg.PactNotAllowedNow>The pact fell through: you no longer allow what it needs. Nothing is owed ({0}).</Rimling.Cheats.Msg.PactNotAllowedNow>
+  <Rimling.Cheats.Msg.PactCancelled>Pact cancelled, nothing is owed: {0}.</Rimling.Cheats.Msg.PactCancelled>
+
+  <!-- "What Rimling did" lines (ActionLog changes). -->
+  <Rimling.Cheats.Change.Incident>Event triggered: {0}</Rimling.Cheats.Change.Incident>
+  <Rimling.Cheats.Change.Condition>World event started: {0} ({1} hours)</Rimling.Cheats.Change.Condition>
+  <Rimling.Cheats.Change.Weather>Weather changed to {0}</Rimling.Cheats.Change.Weather>
+  <Rimling.Cheats.Change.Delivered>Delivered by drop pod: {0}</Rimling.Cheats.Change.Delivered>
+  <Rimling.Cheats.Change.Spawned>{0}x {1} arrived ({2})</Rimling.Cheats.Change.Spawned>
+  <Rimling.Cheats.Change.Factor>Difficulty setting changed: {0} is now {1}</Rimling.Cheats.Change.Factor>
+  <Rimling.Cheats.Change.Goodwill>{0}'s opinion of you: {1} (now {2})</Rimling.Cheats.Change.Goodwill>
+  <Rimling.Cheats.Change.Research>Research finished: {0}</Rimling.Cheats.Change.Research>
+  <Rimling.Cheats.Change.Raid>Raid sent: {0} with about {1} points</Rimling.Cheats.Change.Raid>
+  <Rimling.Cheats.Change.Inflicted>{0} inflicted on: {1}</Rimling.Cheats.Change.Inflicted>
+  <Rimling.Cheats.Change.Group>Group “{1}”: {0} ({2} affected)</Rimling.Cheats.Change.Group>
+  <Rimling.Cheats.Change.Healed>{0} fully healed</Rimling.Cheats.Change.Healed>
+  <Rimling.Cheats.Change.HealedCount>{0} colonists fully healed</Rimling.Cheats.Change.HealedCount>
+  <Rimling.Cheats.Change.Inspired>{0} is inspired: {1}</Rimling.Cheats.Change.Inspired>
+  <Rimling.Cheats.Change.Skill>{0}: {1} set to level {2}</Rimling.Cheats.Change.Skill>
+  <Rimling.Cheats.Change.Passion>{0}: passion for {1} is now {2}</Rimling.Cheats.Change.Passion>
+  <Rimling.Cheats.Change.TraitAdded>{0} gains the trait {1}</Rimling.Cheats.Change.TraitAdded>
+  <Rimling.Cheats.Change.TraitRemoved>{0} loses the trait {1}</Rimling.Cheats.Change.TraitRemoved>
+  <Rimling.Cheats.Change.BadHediffsRemoved>{0}: {1} health problems removed</Rimling.Cheats.Change.BadHediffsRemoved>
+  <Rimling.Cheats.Change.HediffAdded>{0} now has: {1}</Rimling.Cheats.Change.HediffAdded>
+  <Rimling.Cheats.Change.Age>{0} is now {1} years old</Rimling.Cheats.Change.Age>
+  <Rimling.Cheats.Change.Weapon>{0} now wields {1}</Rimling.Cheats.Change.Weapon>
+  <Rimling.Cheats.Change.OldWeapon>{0} put the old weapon aside: {1}</Rimling.Cheats.Change.OldWeapon>
+  <Rimling.Cheats.Change.Apparel>{0} now wears {1}</Rimling.Cheats.Change.Apparel>
+  <Rimling.Cheats.Change.Inventory>{0} carries: {1}</Rimling.Cheats.Change.Inventory>
+
+  <!-- Parts of the edit_pawn plan-card line. -->
+  <Rimling.Cheats.EditPart.Skills>skills ({0})</Rimling.Cheats.EditPart.Skills>
+  <Rimling.Cheats.EditPart.Passions>passions ({0})</Rimling.Cheats.EditPart.Passions>
+  <Rimling.Cheats.EditPart.TraitsAdd>new traits: {0}</Rimling.Cheats.EditPart.TraitsAdd>
+  <Rimling.Cheats.EditPart.TraitsRemove>remove traits: {0}</Rimling.Cheats.EditPart.TraitsRemove>
+  <Rimling.Cheats.EditPart.Heal>heal fully</Rimling.Cheats.EditPart.Heal>
+  <Rimling.Cheats.EditPart.RemoveBad>remove all health problems</Rimling.Cheats.EditPart.RemoveBad>
+  <Rimling.Cheats.EditPart.AddHediff>give them: {0}</Rimling.Cheats.EditPart.AddHediff>
+  <Rimling.Cheats.EditPart.Age>age {0}</Rimling.Cheats.EditPart.Age>
+  <Rimling.Cheats.EditPart.Weapon>weapon: {0}</Rimling.Cheats.EditPart.Weapon>
+  <Rimling.Cheats.EditPart.Apparel>clothing: {0}</Rimling.Cheats.EditPart.Apparel>
+  <Rimling.Cheats.EditPart.Inventory>items to carry: {0}</Rimling.Cheats.EditPart.Inventory>
+
+  <!-- Words for tool arguments on plan cards (never raw API values). -->
+  <Rimling.Cheats.Word.On>on</Rimling.Cheats.Word.On>
+  <Rimling.Cheats.Word.Off>off</Rimling.Cheats.Word.Off>
+  <Rimling.Cheats.Word.RandomEnemy>a random enemy faction</Rimling.Cheats.Word.RandomEnemy>
+  <Rimling.Cheats.Action.heal>heal</Rimling.Cheats.Action.heal>
+  <Rimling.Cheats.Action.recruit>recruit</Rimling.Cheats.Action.recruit>
+  <Rimling.Cheats.Action.tame>tame</Rimling.Cheats.Action.tame>
+  <Rimling.Cheats.Action.release>set free</Rimling.Cheats.Action.release>
+  <Rimling.Cheats.Action.down>knock out</Rimling.Cheats.Action.down>
+  <Rimling.Cheats.Action.wound>wound</Rimling.Cheats.Action.wound>
+  <Rimling.Cheats.Action.kill>kill</Rimling.Cheats.Action.kill>
+  <Rimling.Cheats.Action.enslave>enslave</Rimling.Cheats.Action.enslave>
+  <Rimling.Cheats.Group.colonists>colonists</Rimling.Cheats.Group.colonists>
+  <Rimling.Cheats.Group.prisoners>prisoners</Rimling.Cheats.Group.prisoners>
+  <Rimling.Cheats.Group.slaves>slaves</Rimling.Cheats.Group.slaves>
+  <Rimling.Cheats.Group.enemies>enemies</Rimling.Cheats.Group.enemies>
+  <Rimling.Cheats.Group.raiders>raiders</Rimling.Cheats.Group.raiders>
+  <Rimling.Cheats.Group.downed_enemies>downed enemies</Rimling.Cheats.Group.downed_enemies>
+  <Rimling.Cheats.Group.wild_animals>wild animals</Rimling.Cheats.Group.wild_animals>
+  <Rimling.Cheats.Group.all_humans>all people</Rimling.Cheats.Group.all_humans>
+  <Rimling.Cheats.Passion.none>none</Rimling.Cheats.Passion.none>
+  <Rimling.Cheats.Passion.minor>interested</Rimling.Cheats.Passion.minor>
+  <Rimling.Cheats.Passion.major>burning</Rimling.Cheats.Passion.major>
+  <Rimling.Cheats.SpawnMode.join>they join you</Rimling.Cheats.SpawnMode.join>
+  <Rimling.Cheats.SpawnMode.gift>as a gift</Rimling.Cheats.SpawnMode.gift>
+  <Rimling.Cheats.SpawnMode.prisoner>as prisoners</Rimling.Cheats.SpawnMode.prisoner>
+  <Rimling.Cheats.SpawnMode.corpse>as corpses</Rimling.Cheats.SpawnMode.corpse>
+  <Rimling.Cheats.SpawnMode.hostile>as attackers</Rimling.Cheats.SpawnMode.hostile>
+  <Rimling.Cheats.Target.random>a random colonist</Rimling.Cheats.Target.random>
+  <Rimling.Cheats.Target.all>all colonists</Rimling.Cheats.Target.all>
+  <Rimling.Cheats.Target.worst>the most injured colonist</Rimling.Cheats.Target.worst>
 
 </LanguageData>

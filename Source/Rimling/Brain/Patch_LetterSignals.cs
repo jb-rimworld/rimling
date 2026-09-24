@@ -7,18 +7,22 @@ using Verse;
 
 namespace Rimling.Brain
 {
-    // Every letter that reaches the letter stack becomes a game signal.
+    // Every letter that actually reaches the letter stack becomes a game signal.
     // Verified RW 1.6: LetterStack.ReceiveLetter(Letter let, string debugInfo = null, int delayTicks = 0, bool playSound = true).
     // The label/text overloads end up here too; delayed letters come back through this overload with delayTicks 0.
     [HarmonyPatch(typeof(LetterStack), nameof(LetterStack.ReceiveLetter), new Type[] { typeof(Letter), typeof(string), typeof(int), typeof(bool) })]
     internal static class Patch_LetterSignals
     {
-        static void Postfix(Letter let, int delayTicks)
+        static void Postfix(LetterStack __instance, Letter let, int delayTicks)
         {
             try
             {
                 if (let == null || let.def == null || delayTicks > 0 || !SignalRaiser.Playing) return;
                 if (!let.CanShowInLetterStack) return;
+                // Letter filter mods suppress letters with a prefix (postfixes still run) or remove them right away:
+                // only letters that really reached the stack count.
+                var shown = __instance?.LettersListForReading;
+                if (shown == null || !shown.Contains(let)) return;
                 var def = let.def;
                 SignalKind kind = SignalKind.LetterReceived;
                 int severity = 1;

@@ -44,6 +44,7 @@ namespace Rimling.Brain
     {
         public const string BatchTool = "apply_actions";
         public const string PactTool = "offer_pact";
+        public const string RememberTool = AgentTurn.RememberTool;
         const int ToolTimeoutMs = 30000;
 
         // Tools whose execution is itself an offer the player accepts in-game (no extra plan card).
@@ -120,13 +121,20 @@ namespace Rimling.Brain
                 if (job.Token.IsCancellationRequested) { item.Result = ToolResult.Fail("failed", "Cancelled by the player."); continue; }
                 if (item.Tool == BatchTool) { item.Result = ToolResult.Fail("invalid_args", "apply_actions cannot be nested."); continue; }
                 if (string.IsNullOrEmpty(item.Tool)) { item.Result = ToolResult.Fail("invalid_args", "Each action needs a \"tool\" name."); continue; }
+                // Saved notes steer every later turn: automatic observation/random moments may not write them.
+                if (item.Tool == RememberTool && job.Policy != ToolPolicy.Full && job.Policy != ToolPolicy.Closing)
+                {
+                    item.Result = ToolResult.Fail("not_allowed", "Notes can only be saved while talking with the player, not in this moment.");
+                    continue;
+                }
                 bool dry = u.DryRunBatch;
                 if (item.Mutates && !dry && job.ActionsDone >= job.MaxActions)
                 {
                     item.Result = ToolResult.Fail("limit_reached", "Action limit for this turn reached (" + job.MaxActions + "). Report what you did instead.");
                     continue;
                 }
-                var ctx = new ToolContext { Caller = job.Caller, DryRun = dry, BatchId = u.Call?.Id };
+                // Re-checked on the main thread right before the change: not after a cancel, not in another game.
+                var ctx = new ToolContext { Caller = job.Caller, DryRun = dry, BatchId = u.Call?.Id, Cancel = job.Token, GameGeneration = AgentTurnContext.GameGeneration };
                 ToolResult r;
                 try { r = ToolRegistry.InvokeFromWorker(item.Tool, item.Args, ctx, ToolTimeoutMs); }
                 catch (Exception e) { BrainLog.Exception("tool " + item.Tool, e); r = ToolResult.Fail("failed", e.Message); }

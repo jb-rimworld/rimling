@@ -89,6 +89,10 @@ namespace Rimling.Core
         public bool debugLog = false;
         public bool hideBridgeTpsCounter = true;      // RimBridgeServer turns on a TPS counter; hide it for players
         public bool mcpWriteConnectionFile = false;   // writes <SaveData>/Rimling/mcp-connection.json (url+token, 0600) for external agents
+        // Hidden developer switch (never shown in the UI; set it by hand in the settings file). Only together with
+        // debugLog it opens the local test channel (DevChannel: dev-inbox.txt / dev-outbox.txt), which can approve
+        // plans and change permissions. The normal "debug log" toggle alone never opens it.
+        public bool devChannelEnabled = false;
 
         // ---- caches (not user facing) ----
         public string catalogCacheJson = "";
@@ -114,6 +118,7 @@ namespace Rimling.Core
         public override void ExposeData()
         {
             base.ExposeData();
+            if (Scribe.mode == LoadSaveMode.Saving) CleanTextsForXml();
             Scribe_Values.Look(ref firstRunDone, "firstRunDone", false);
             Scribe_Values.Look(ref billingPath, "billingPath", BillingPath.None);
             Scribe_Values.Look(ref openRouterKey, "openRouterKey", "");
@@ -182,8 +187,28 @@ namespace Rimling.Core
             Scribe_Values.Look(ref debugLog, "debugLog", false);
             Scribe_Values.Look(ref hideBridgeTpsCounter, "hideBridgeTpsCounter", true);
             Scribe_Values.Look(ref mcpWriteConnectionFile, "mcpWriteConnectionFile", false);
+            Scribe_Values.Look(ref devChannelEnabled, "devChannelEnabled", false);
             Scribe_Values.Look(ref catalogCacheJson, "catalogCacheJson", "");
             Scribe_Values.Look(ref catalogCachedAtUnix, "catalogCachedAtUnix", 0L);
+        }
+
+        // Pasted or downloaded text can contain characters the settings XML cannot hold (the whole file would fail
+        // to save and every key and option would be lost on the next start).
+        void CleanTextsForXml()
+        {
+            openRouterKey = XmlSafe.Clean(openRouterKey);
+            orTextModel = XmlSafe.Clean(orTextModel); orTextFallback = XmlSafe.Clean(orTextFallback);
+            orSttModel = XmlSafe.Clean(orSttModel); orSttFallback = XmlSafe.Clean(orSttFallback);
+            orTtsModel = XmlSafe.Clean(orTtsModel); orTtsFallback = XmlSafe.Clean(orTtsFallback);
+            orTtsVoice = XmlSafe.Clean(orTtsVoice);
+            cliPathOverride = XmlSafe.Clean(cliPathOverride); cliModel = XmlSafe.Clean(cliModel);
+            customTextBaseUrl = XmlSafe.Clean(customTextBaseUrl); customTextKey = XmlSafe.Clean(customTextKey); customTextModel = XmlSafe.Clean(customTextModel);
+            customSttBaseUrl = XmlSafe.Clean(customSttBaseUrl); customSttKey = XmlSafe.Clean(customSttKey); customSttModel = XmlSafe.Clean(customSttModel);
+            customTtsBaseUrl = XmlSafe.Clean(customTtsBaseUrl); customTtsKey = XmlSafe.Clean(customTtsKey);
+            customTtsModel = XmlSafe.Clean(customTtsModel); customTtsVoice = XmlSafe.Clean(customTtsVoice);
+            micDevice = XmlSafe.Clean(micDevice); language = XmlSafe.Clean(language);
+            personaOverride = XmlSafe.Clean(personaOverride); skin = XmlSafe.Clean(skin);
+            catalogCacheJson = XmlSafe.Clean(catalogCacheJson);
         }
     }
 }

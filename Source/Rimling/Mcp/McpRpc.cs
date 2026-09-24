@@ -32,10 +32,14 @@ namespace Rimling.Mcp
             "Look before acting: start with an observe tool such as get_screen. Batch related changes into ONE apply_actions call " +
             "instead of many single calls. Changing tools may block until the player approves them in the game; if a call returns " +
             "'declined_by_user', do not retry it - ask the player instead. 'forbidden' means the player's permission settings lock that " +
-            "tool. The ui_* tools (if present) are a last-resort fallback for windows without a dedicated tool. Keep changes minimal " +
+            "tool. 'not_allowed' or 'limit_reached' means you may not change more right now - tell the player instead. 'game_changed' " +
+            "means another game was loaded meanwhile: look again before acting. 'wrong_scope' means the tool does not work on the current " +
+            "screen (see the note in its description). 'unavailable' can mean the game is busy loading or generating a map: wait a moment. " +
+            "The ui_* tools (if present) are a last-resort fallback for windows without a dedicated tool. Keep changes minimal " +
             "and tell the player what you did.";
 
-        public static McpRpcOutcome HandleBody(string body)
+        // agent: the request was authenticated with the AgentToken (Rimling's own CLI brain session).
+        public static McpRpcOutcome HandleBody(string body, bool agent = false)
         {
             string trimmed = body?.Trim() ?? "";
             // Core's JsonValue.Parse is tolerant (partial objects on truncated input) and recursive: validate strictly
@@ -56,7 +60,7 @@ namespace Rimling.Mcp
                 var responses = JsonValue.NewArray();
                 foreach (var item in root.Arr)
                 {
-                    var r = HandleOne(item, outcome, out _);
+                    var r = HandleOne(item, outcome, agent, out _);
                     if (r != null) responses.Add(r);
                 }
                 if (responses.Count == 0) { outcome.Status = 202; return outcome; }
@@ -66,7 +70,7 @@ namespace Rimling.Mcp
             }
             if (root.IsObject)
             {
-                var r = HandleOne(root, outcome, out bool invalid);
+                var r = HandleOne(root, outcome, agent, out bool invalid);
                 if (r == null) { outcome.Status = 202; return outcome; }
                 outcome.Status = invalid ? 400 : 200;
                 outcome.Json = r.ToJson();
@@ -77,7 +81,7 @@ namespace Rimling.Mcp
         }
 
         // Returns the response object, or null for notifications / client responses (→ 202).
-        static JsonValue HandleOne(JsonValue msg, McpRpcOutcome outcome, out bool invalid)
+        static JsonValue HandleOne(JsonValue msg, McpRpcOutcome outcome, bool agent, out bool invalid)
         {
             invalid = false;
             if (msg == null || !msg.IsObject) { invalid = true; return Error(null, InvalidRequest, "Invalid Request: expected an object."); }
@@ -107,7 +111,7 @@ namespace Rimling.Mcp
             try
             {
                 RLog.Debug("mcp " + method);
-                return Result(id, Dispatch(method, prms, outcome));
+                return Result(id, Dispatch(method, prms, outcome, agent));
             }
             catch (McpRpcException e) { return Error(id, e.Code, e.Message); }
             catch (Exception e)
@@ -117,7 +121,7 @@ namespace Rimling.Mcp
             }
         }
 
-        static JsonValue Dispatch(string method, JsonValue prms, McpRpcOutcome outcome)
+        static JsonValue Dispatch(string method, JsonValue prms, McpRpcOutcome outcome, bool agent)
         {
             switch (method)
             {
@@ -130,7 +134,7 @@ namespace Rimling.Mcp
                 case "tools/list":
                     return McpToolCalls.ListTools();
                 case "tools/call":
-                    return McpToolCalls.CallTool(prms);
+                    return McpToolCalls.CallTool(prms, agent);
                 // Not advertised, but answered politely for clients that ask anyway.
                 case "resources/list":
                     return JsonValue.NewObject().Set("resources", JsonValue.NewArray());

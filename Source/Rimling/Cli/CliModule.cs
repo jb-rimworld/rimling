@@ -27,7 +27,11 @@ namespace Rimling.Cli
             }
             // Warm the locator cache for the configured CLI (login-shell search runs on a worker).
             var st = RimlingMod.Settings;
-            if (st != null && st.billingPath == BillingPath.Cli) CliLocator.FindInBackground(st.cliKind);
+            if (st != null && st.billingPath == BillingPath.Cli)
+            {
+                CliLocator.FindInBackground(st.cliKind);
+                CliProcessGroup.WarmUp(); // one-time process-group launcher probe (worker thread)
+            }
             if (st != null && !st.cliAgyConsent) AgyHome.RemoveLink();
         }
 

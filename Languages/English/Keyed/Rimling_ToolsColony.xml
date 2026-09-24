@@ -5,6 +5,7 @@
 
   <!-- general -->
   <Rimling.Colony.PreviewProblem>Can't do this: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>This step probably won't work. Rimling will explain why in the chat.</Rimling.Colony.PreviewProblemGeneric>
   <Rimling.Colony.ListMore>{0} and {1} more</Rimling.Colony.ListMore>
   <Rimling.Colony.Off>off</Rimling.Colony.Off>
   <Rimling.Colony.Nothing>nothing</Rimling.Colony.Nothing>

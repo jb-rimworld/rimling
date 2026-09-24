@@ -11,7 +11,7 @@
   <Rimling.Creature.Annoyed2>Okay, okay, I'm here!</Rimling.Creature.Annoyed2>
   <Rimling.Creature.Annoyed3>Easy there, I'm small!</Rimling.Creature.Annoyed3>
   <Rimling.Creature.SkinHello>Hi! I'm {0}.</Rimling.Creature.SkinHello>
-  <Rimling.Creature.HiddenMessage>Rimling is hiding for now. It will be back the next time you start RimWorld – or switch it on again in the mod settings.</Rimling.Creature.HiddenMessage>
+  <Rimling.Creature.HiddenMessage>Rimling is hiding for now and will be back the next time you start RimWorld. Want it back sooner? In the mod settings, switch "Show Rimling on screen" off and on again.</Rimling.Creature.HiddenMessage>
 
   <!-- ===== Autopilot STOP chip ===== -->
   <Rimling.Creature.Stop>STOP</Rimling.Creature.Stop>
@@ -34,11 +34,11 @@
   <Rimling.Creature.MenuSettings>Settings</Rimling.Creature.MenuSettings>
 
   <!-- ===== Modes ===== -->
-  <Rimling.Creature.ModeOnDemand>Only when I ask</Rimling.Creature.ModeOnDemand>
+  <Rimling.Creature.ModeOnDemand>Only when asked</Rimling.Creature.ModeOnDemand>
   <Rimling.Creature.ModeOnDemandDesc>Rimling stays quiet and only does something when you talk to it.</Rimling.Creature.ModeOnDemandDesc>
   <Rimling.Creature.ModeCurious>Curious</Rimling.Creature.ModeCurious>
   <Rimling.Creature.ModeCuriousDesc>Rimling speaks up when something important happens (raids, deaths, mental breaks). It never changes anything without asking.</Rimling.Creature.ModeCuriousDesc>
-  <Rimling.Creature.ModeRandom>Surprise me</Rimling.Creature.ModeRandom>
+  <Rimling.Creature.ModeRandom>Chatty</Rimling.Creature.ModeRandom>
   <Rimling.Creature.ModeRandomDesc>Now and then Rimling pops up by itself with a tip, a joke or an idea.</Rimling.Creature.ModeRandomDesc>
   <Rimling.Creature.ModeAutopilot>Autopilot</Rimling.Creature.ModeAutopilot>
   <Rimling.Creature.ModeAutopilotDesc>Rimling plays your colony for you and makes changes on its own. You can stop it anytime with the red STOP button.</Rimling.Creature.ModeAutopilotDesc>

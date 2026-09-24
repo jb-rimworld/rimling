@@ -9,6 +9,7 @@
   <Rimling.Brain.Busy.Applying>carrying out the plan…</Rimling.Brain.Busy.Applying>
   <Rimling.Brain.Busy.Observing>having a look…</Rimling.Brain.Busy.Observing>
   <Rimling.Brain.Busy.Autopilot>autopilot is checking the colony…</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>waiting until the game has finished loading…</Rimling.Brain.Busy.WaitingForGame>
 
   <!-- Chat flow -->
   <Rimling.Brain.ViaVoice>spoken</Rimling.Brain.ViaVoice>
@@ -22,6 +23,7 @@
   <!-- No brain set up yet -->
   <Rimling.Brain.NoBackend>I can't think yet because no brain is connected. Open the settings (Options > Mod settings > Rimling, or right-click me) and choose how I should think: with an OpenRouter key, with an AI app you already use, or with your own provider.</Rimling.Brain.NoBackend>
   <Rimling.Brain.NoBackend.Bubble>I need a brain first! Right-click me and open the settings.</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>I'm not quite ready yet. Have a look at my message!</Rimling.Brain.NotReady.Bubble>
 
   <!-- Plans (ask first) -->
   <Rimling.Brain.PlanSummary>I'd like to make {0} change(s):</Rimling.Brain.PlanSummary>
@@ -48,6 +50,9 @@
   <Rimling.Brain.Budget.Hour>I've reached your spending limit for this hour ({0}). You can raise it in the Rimling settings or wait a little.</Rimling.Brain.Budget.Hour>
   <Rimling.Brain.Budget.Day>I've reached your spending limit for today ({0}). You can raise it in the Rimling settings or try again tomorrow.</Rimling.Brain.Budget.Day>
   <Rimling.Brain.Budget.Bubble>My allowance is used up for now.</Rimling.Brain.Budget.Bubble>
+  <!-- Money amounts in chat messages: {0} = the number -->
+  <Rimling.Brain.UsdFormat>${0}</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>.</Rimling.Brain.DecimalSeparator>
 
   <!-- Autopilot -->
   <Rimling.Brain.AutopilotLine>Autopilot: {0}</Rimling.Brain.AutopilotLine>

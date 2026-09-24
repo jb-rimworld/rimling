@@ -31,9 +31,9 @@ namespace Rimling.Tools.Cheats
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Description = "Apply a positive, targetless action to every pawn currently in a group (no need to name anyone). " +
-                              "group: colonists|prisoners|slaves|enemies|downed_enemies|wild_animals|all_humans. action: heal|recruit (prisoners→colonists)|tame (wild animals→colony)|release.",
+                              "group: colonists|prisoners|slaves|enemies|downed_enemies|wild_animals|all_humans. action: heal|recruit (prisoners→colonists)|tame (wild animals→colony)|release (only prisoners/slaves of the colony: they are set free and leave).",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{\"group\":{\"type\":\"string\",\"enum\":[" + GroupEnum + "]},\"action\":{\"type\":\"string\",\"enum\":[\"heal\",\"recruit\",\"tame\",\"release\"]}},\"required\":[\"group\",\"action\"]}",
-                Preview = (ctx, a) => "Rimling.Cheats.Preview.GroupAction".Translate().Formatted(a.GetString("action", "") ?? "?", a.GetString("group", "") ?? "?"),
+                Preview = (ctx, a) => "Rimling.Cheats.Preview.GroupAction".Translate().Formatted(ActionWord(a.GetString("action", "")), GroupWord(a.GetString("group", ""))),
                 Execute = (ctx, a) => RunGroupAction(ctx.Map, a, new[] { "heal", "recruit", "tame", "release" })
             });
         }
@@ -48,12 +48,15 @@ namespace Rimling.Tools.Cheats
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Description = "Apply a harmful, targetless action to every pawn currently in a group (no need to name anyone). " +
-                              "group: colonists|prisoners|slaves|enemies|downed_enemies|wild_animals|all_humans. action: down|wound|kill|enslave.",
+                              "group: colonists|prisoners|slaves|enemies|downed_enemies|wild_animals|all_humans. action: down|wound|kill|enslave (needs the Ideology DLC; never the colony's own colonists).",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{\"group\":{\"type\":\"string\",\"enum\":[" + GroupEnum + "]},\"action\":{\"type\":\"string\",\"enum\":[\"down\",\"wound\",\"kill\",\"enslave\"]}},\"required\":[\"group\",\"action\"]}",
-                Preview = (ctx, a) => "Rimling.Cheats.Preview.GroupAction".Translate().Formatted(a.GetString("action", "") ?? "?", a.GetString("group", "") ?? "?"),
+                Preview = (ctx, a) => "Rimling.Cheats.Preview.GroupAction".Translate().Formatted(ActionWord(a.GetString("action", "")), GroupWord(a.GetString("group", ""))),
                 Execute = (ctx, a) => RunGroupAction(ctx.Map, a, new[] { "down", "wound", "kill", "enslave" })
             });
         }
+
+        static string ActionWord(string action) => CheatCommon.Word("Rimling.Cheats.Action.", action);
+        static string GroupWord(string group) => CheatCommon.Word("Rimling.Cheats.Group.", group);
 
         static ToolResult RunGroupAction(Map map, JsonValue a, string[] allowedActions)
         {
@@ -62,6 +65,8 @@ namespace Rimling.Tools.Cheats
             string action = (a.GetString("action", null) ?? "").ToLowerInvariant();
             if (string.IsNullOrEmpty(group) || string.IsNullOrEmpty(action)) return ToolResult.Fail("invalid_args", "Need 'group' and 'action'.");
             if (Array.IndexOf(allowedActions, action) < 0) return ToolResult.Fail("invalid_args", "action must be one of: " + string.Join(", ", allowedActions));
+            if (action == "enslave" && !ModsConfig.IdeologyActive)
+                return ToolResult.Fail("unavailable", "Slavery needs the Ideology DLC, which isn't active in this game.");
 
             var pawns = CheatCommon.GetGroup(map, group);
             if (pawns.Count == 0) return ToolResult.Success("No pawns in group '" + group + "' right now.");
@@ -80,28 +85,51 @@ namespace Rimling.Tools.Cheats
                         case "kill": p.Kill(null); n++; break;
                         case "recruit": if (MakeColonist(p)) n++; break;
                         case "tame": if (p.RaceProps != null && p.RaceProps.Animal) { p.SetFaction(Faction.OfPlayer); n++; } break;
-                        case "enslave": if (p.guest != null) { p.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Slave); n++; } break;
-                        case "release": if (p.guest != null) { p.guest.SetGuestStatus(null); n++; } break;
+                        case "enslave": if (Enslave(p)) n++; break;
+                        case "release": if (Release(p)) n++; break;
                     }
                 }
                 catch (Exception e) { errs.Add(p.LabelShort + ": " + e.Message); RLog.Exception("group_action " + action, e); }
             }
-            var r = ToolResult.Success(action + " applied to " + n + "/" + pawns.Count + " in '" + group + "'.");
-            if (n > 0) r.Changes.Add(action + " x" + n + " (" + group + ")");
+            var r = ToolResult.Success(action + " applied to " + n + "/" + pawns.Count + " in '" + group + "'." + (errs.Count > 0 ? " Errors: " + string.Join("; ", errs) : ""));
+            if (n > 0) r.Changes.Add("Rimling.Cheats.Change.Group".Translate().Formatted(ActionWord(action), GroupWord(group), n).ToString());
             return r;
         }
 
+        // The vanilla recruit path (royal titles, apparel locks, guest status, faction) — works for faction-less
+        // prisoners and wild people too.
         static bool MakeColonist(Pawn p)
         {
-            if (p == null) return false;
+            if (p == null || p.Dead) return false;
+            if (p.Faction == Faction.OfPlayer && !p.IsPrisoner && !p.IsSlave) return false;   // already one of ours
             try
             {
-                if (p.guest != null) p.guest.SetGuestStatus(null);
-                if (p.Faction != Faction.OfPlayer) p.SetFaction(Faction.OfPlayer);
+                RecruitUtility.Recruit(p, Faction.OfPlayer);
                 p.workSettings?.EnableAndInitializeIfNotAlreadyInitialized();
                 return true;
             }
-            catch { return false; }
+            catch (Exception e) { RLog.Exception("group recruit", e); return false; }
+        }
+
+        // Like the warden's "release"/"emancipate": the pawn is marked released and walks off the map (or stays, if
+        // it belongs here) instead of standing as a free, possibly hostile pawn inside the prison.
+        static bool Release(Pawn p)
+        {
+            if (p?.guest == null) return false;
+            if (p.IsPrisonerOfColony) { GenGuest.PrisonerRelease(p); return true; }
+            if (p.IsSlaveOfColony) { GenGuest.SlaveRelease(p); return true; }
+            return false;
+        }
+
+        static bool Enslave(Pawn p)
+        {
+            if (p?.guest == null || p.RaceProps == null || !p.RaceProps.Humanlike) return false;
+            if (p.IsSlave) return false;
+            if (p.Faction == Faction.OfPlayer && !p.IsPrisoner) return false;   // never the colony's own colonists
+            if (p.Faction != null && p.Faction.def != null && p.Faction.def.hidden) p.SetFactionDirect(null);   // as GenGuest.TryEnslavePrisoner
+            p.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Slave);
+            try { p.apparel?.UnlockAll(); } catch { }
+            return p.IsSlave;
         }
     }
 }

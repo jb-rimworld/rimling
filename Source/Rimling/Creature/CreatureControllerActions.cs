@@ -123,7 +123,8 @@ namespace Rimling.Creature
             {
                 if (Mind.Sleeping) Mind.WakeUp(Now, true);
                 voice.StartListening();
-                ShowBubbleInternal("Rimling.Creature.ListeningHint".Translate(), 6f);
+                // Only when the microphone really started; otherwise the voice module has just explained why not.
+                if (voice.IsListening) ShowBubbleInternal("Rimling.Creature.ListeningHint".Translate(), 6f);
             }
             catch (Exception e) { CreatureLog.Error("start listening", e); }
         }

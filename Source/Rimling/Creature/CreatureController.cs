@@ -33,7 +33,9 @@ namespace Rimling.Creature
         Window_RimlingCreature bodyWindow;
         Window_RimlingBubble bubbleWindow;
         WindowStack stack;
-        bool sessionHidden, shown, hovered, chipVisible, pendingGiveUp, wasPlanPending;
+        bool sessionHidden, shown, hovered, chipVisible, pendingGiveUp, wasPlanPending, modalOverBody;
+        string planHintShown;     // the hint text last put into the bubble (avoids re-sanitizing it every frame)
+        LoadedLanguage assetsLang;  // language the cached skin/emote textures were loaded under
         float lastUpdate = -1f;
         public Rect BodyWindowRect = new Rect(0f, 0f, 1f, 1f);
         public Rect BubbleWindowRect = new Rect(0f, 0f, 1f, 1f);
@@ -60,7 +62,7 @@ namespace Rimling.Creature
         // ================= ICreatureService =================
         public bool Visible
         {
-            get => shown;
+            get => shown && !modalOverBody;
             set
             {
                 if (!RimlingMainThread.IsMainThread) { bool v = value; RimlingMainThread.Enqueue(() => Visible = v); return; }
@@ -75,6 +77,10 @@ namespace Rimling.Creature
         }
 
         public Rect ScreenRect => BodyRectNow;
+
+        // Hidden via the menu's "Hide until next start" (the setting creatureVisible stays on).
+        // Setting Visible = true brings the creature back.
+        public bool HiddenForSession => sessionHidden;
 
         public void React(CreatureMood mood, float seconds = 3f)
         {
@@ -145,6 +151,7 @@ namespace Rimling.Creature
             var s = RimlingMod.Settings;
             if (s == null) return;
 
+            DropCachesAfterReload();
             SyncSkin(s);
             int sw = Verse.UI.screenWidth, sh = Verse.UI.screenHeight;
             bool ready = Skin != null && Skin.Valid && sw >= 200 && sh >= 200;
@@ -181,6 +188,32 @@ namespace Rimling.Creature
             }
             shown = show;
             SyncWindows(show, now);
+        }
+
+        // A language switch (Options) reloads every def and destroys every texture the mods loaded
+        // (PlayDataLoader.ClearAllPlayData -> ModContentHolder.ClearDestroy). The cached skin and emote textures
+        // would then be dead and the creature would stay invisible for the rest of the session, so all of them
+        // are dropped once the reload has finished. A destroyed skin texture is caught the same way.
+        void DropCachesAfterReload()
+        {
+            if (LongEventHandler.AnyEventNowOrWaiting) return;   // defs and textures may be reloading right now
+            var lang = LanguageDatabase.activeLanguage;
+            bool reload = false;
+            if (lang != null && !ReferenceEquals(lang, assetsLang))
+            {
+                reload = assetsLang != null;   // the first language seen is the one the caches were built with
+                assetsLang = lang;
+            }
+            if (!reload && Skin != null && Skin.Destroyed) reload = true;
+            if (!reload) return;
+            SkinAssets.ClearAll();
+            CreatureTextures.DropLoadedTextures();
+            Emotes.Clear();
+            Skin = null;
+            loadedSkin = null;
+            chipMeasured = false;
+            Bubble.Remeasure();
+            CreatureLog.Debug("defs reloaded: creature textures loaded again");
         }
 
         void SyncSkin(RimlingSettings s)
@@ -248,7 +281,16 @@ namespace Rimling.Creature
                 }
                 // the hint points to the chat; while the chat is open the plan card is already visible there
                 if (Mind.ChatOpen) { if (Bubble.IsHint) Bubble.Dismiss(); }
-                else if (!Bubble.Active || Bubble.IsHint) Bubble.Show(Tr().planHint, -1f, now, true);
+                else
+                {
+                    string hint = Tr().planHint;
+                    // only when it isn't showing yet (or its text changed with the language): Show sanitizes the text
+                    if (!Bubble.Active || (Bubble.IsHint && !ReferenceEquals(hint, planHintShown)))
+                    {
+                        Bubble.Show(hint, -1f, now, true);
+                        planHintShown = hint;
+                    }
+                }
             }
             else if (Bubble.IsHint) Bubble.Dismiss();
             wasPlanPending = pending;
@@ -331,15 +373,30 @@ namespace Rimling.Creature
             if (ws == null) return;
             try
             {
-                bool bodyOpen = bodyWindow != null && ws.IsOpen(bodyWindow);
-                if (show && !bodyOpen)
-                {
-                    bodyWindow = new Window_RimlingCreature(this);
-                    ws.Add(bodyWindow);
-                }
-                else if (!show && bodyOpen) ws.TryRemove(bodyWindow, false);
+                // Our windows sit on the Super layer, above dialogs and right-click menus. A modal dialog under
+                // the creature would lose its clicks to it, so the creature steps back while one overlaps it
+                // (a slightly larger rect before it comes back, so breathing at the edge doesn't flicker).
+                if (show && !Motion.Dragging)
+                    modalOverBody = ModalOverlaps(ws, modalOverBody ? RectUtil.Expanded(BodyWindowRect, 12f) : BodyWindowRect);
+                else modalOverBody = false;
+                bool wantBody = show && !modalOverBody;
+                bool menuOpen = ws.FloatMenu != null;
 
-                bool wantBubble = show && Bubble.Visible;
+                bool bodyOpen = bodyWindow != null && ws.IsOpen(bodyWindow);
+                if (wantBody && !bodyOpen)
+                {
+                    // Adding puts the window above everything open on its layer: wait until an open
+                    // right-click menu is gone, so the creature never lands on top of it.
+                    if (!menuOpen)
+                    {
+                        bodyWindow = new Window_RimlingCreature(this);
+                        ws.Add(bodyWindow);
+                    }
+                }
+                else if (!wantBody && bodyOpen) ws.TryRemove(bodyWindow, false);
+
+                // No bubble over an open right-click menu or a modal dialog: it would take their clicks.
+                bool wantBubble = wantBody && Bubble.Visible && !menuOpen && !ModalOverlaps(ws, BubbleWindowRect);
                 bool bubbleOpen = bubbleWindow != null && ws.IsOpen(bubbleWindow);
                 if (wantBubble && !bubbleOpen)
                 {
@@ -352,6 +409,19 @@ namespace Rimling.Creature
                 if (bubbleWindow != null) bubbleWindow.windowRect = BubbleWindowRect;
             }
             catch (Exception e) { CreatureLog.Error("window sync", e); }
+        }
+
+        // A window that absorbs input around itself (a modal dialog) overlaps r.
+        static bool ModalOverlaps(WindowStack ws, Rect r)
+        {
+            if (r.width <= 1f || r.height <= 1f) return false;
+            for (int i = 0; i < ws.Count; i++)
+            {
+                var w = ws[i];
+                if (w == null || !w.absorbInputAroundWindow || w is Window_RimlingCreature || w is Window_RimlingBubble) continue;
+                if (w.windowRect.Overlaps(r)) return true;
+            }
+            return false;
         }
 
         public void RemoveWindows()

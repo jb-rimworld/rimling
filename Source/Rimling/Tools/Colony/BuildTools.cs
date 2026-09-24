@@ -105,22 +105,26 @@ namespace Rimling.Tools.Colony
             if (err != null) return err;
             var map = plan.map;
             var placed = new List<BlueprintPlacer.Placed>();
+            var ours = new HashSet<Thing>();
             var ids = JsonValue.NewArray();
             foreach (var it in plan.items)
             {
                 var rep = BlueprintPlacer.Check(it, map);
                 Thing bp = null;
+                var replaced = new List<BlueprintPlacer.Memo>();
                 if (rep.Accepted)
                 {
-                    try { bp = BlueprintPlacer.Place(it, map); }
+                    try { bp = BlueprintPlacer.Place(it, map, replaced, ours); }
                     catch (Exception e) { LogOnce("place blueprint", e); }
                 }
                 if (bp == null)
                 {
+                    if (replaced.Count > 0) placed.Add(BlueprintPlacer.Record(it, map, replaced));   // plans this attempt already replaced come back too
                     BlueprintPlacer.Remove(placed);
                     return ToolResult.Fail("failed", "Placing " + Label(it.def) + " at " + CellText(it.cell) + " failed" + (rep.Accepted ? "" : ": " + Strip(rep.Reason)) + "; nothing was placed.");
                 }
-                placed.Add(BlueprintPlacer.Record(it, map));
+                placed.Add(BlueprintPlacer.Record(it, map, replaced));
+                ours.Add(bp);
                 ids.Add(JsonValue.NewObject().Set("id", bp.thingIDNumber).Set("def", it.def.defName).Set("pos", Pos(it.cell)));
             }
             var r = ToolResult.Success("Placed " + placed.Count + " blueprint(s): " + string.Join(", ", plan.items.GroupBy(ItemLabel).Select(g => g.Count() + "x " + g.Key)) + "." +

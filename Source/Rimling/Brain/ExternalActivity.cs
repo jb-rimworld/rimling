@@ -7,7 +7,8 @@ namespace Rimling.Brain
 {
     // Mirrors what happens through MCP into the chat (MAIN THREAD ONLY): plan cards held for CLI
     // backends or external agents, and the changes they make (with undo links). CLI turns call our
-    // tools through MCP (caller Mcp), so their changes are also collected as that turn's actions.
+    // tools through MCP (caller Mcp, with the agent token), so the changes recorded for that turn
+    // (ActionEntry.TurnId) are also collected as the turn's actions; external clients' changes never are.
     internal sealed class ExternalActivity
     {
         readonly BrainService brain;
@@ -44,7 +45,9 @@ namespace Rimling.Brain
             {
                 lastPlanId = cur.Id;
                 if (AutoResolveForCliWake(cur, active)) return;
-                bool ours = active != null && active.IsCli;
+                // Only cards held for calls bound to the running CLI turn are Rimling's own plan; everything else
+                // comes from an external client and is labelled as such.
+                bool ours = active != null && active.IsCli && cur.Turn != null && ReferenceEquals(cur.Turn, active.AgentTurn);
                 string summary = (ours ? "Rimling.Brain.PlanSummary" : "Rimling.Brain.ForeignPlan").Translate(cur.Calls?.Count ?? 0).Resolve();
                 shownPlan = cur;
                 shownPlanEntry = presenter.PlanEntry(cur, summary);
@@ -60,18 +63,24 @@ namespace Rimling.Brain
             }
         }
 
-        // During a CLI autopilot cycle the player has already opted in to changes, so its holds are
-        // accepted; during CLI observation/random wakes changes are not allowed, so they are declined.
-        // Chat turns and plans older than the running turn are left to the player.
+        // Safety net for held MCP calls that belong to a running CLI wake (McpToolCalls normally decides this
+        // up front from the same AgentTurn): during an autopilot cycle the player has already opted in to
+        // changes, so its holds are accepted; during observation/random wakes changes are not allowed, so they
+        // are declined. Only cards held for MCP calls bound to THIS turn count (never timing), so a card from
+        // before the turn or a pact card is always left to the player. Chat turns are left to the player too.
+        // (Only calls authenticated with the agent token of Rimling's own CLI are bound to the turn; external clients
+        // use the normal token and are never bound, so their cards are always left to the player.)
         static bool AutoResolveForCliWake(PendingPlan plan, TurnJob job)
         {
-            if (job == null || !job.IsCli || job.Kind == TurnKind.Chat || plan.CreatedAt + 0.01 < job.StartedAt) return false;
-            bool accept = job.Kind == TurnKind.Autopilot;
+            if (job == null || !job.IsCli || job.Kind == TurnKind.Chat) return false;
+            var turn = job.AgentTurn;
+            if (turn == null || plan.Turn == null || !ReferenceEquals(plan.Turn, turn)) return false;
+            bool accept = job.Kind == TurnKind.Autopilot && !turn.Ended;
             string id = plan.Id;
             RimlingMainThread.Enqueue(() =>
             {
                 var c = PlanBroker.Current;
-                if (c != null && c.Id == id && c.Decision == null) PlanBroker.Resolve(accept);
+                if (c != null && c.Id == id && c.Decision == null) PlanBroker.Resolve(accept && !turn.Ended);
             });
             return true;
         }
@@ -88,7 +97,8 @@ namespace Rimling.Brain
                 if (e == null || e.Id <= lastSeenActionId) continue;
                 if (e.Id > maxId) maxId = e.Id;
                 if (e.Caller != ToolCaller.Mcp || !e.Ok) continue;
-                if (active != null && active.IsCli)
+                var turn = active != null && active.IsCli ? active.AgentTurn : null;
+                if (turn != null && e.TurnId != 0 && e.TurnId == turn.TurnId)
                 {
                     var done = new ExecutedAction { Tool = e.Tool, Summary = e.Summary, Changes = new List<string>(e.Changes ?? new List<string>()), ActionLogId = e.Id };
                     lock (active.Actions) active.Actions.Add(done);

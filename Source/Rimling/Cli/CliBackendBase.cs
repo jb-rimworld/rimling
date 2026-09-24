@@ -120,7 +120,7 @@ namespace Rimling.Cli
         }
 
         // Also used by LlmBackends.Invalidate when settings change (main thread): stop in the background there.
-        // On quit, CliModule has already killed every process synchronously.
+        // On quit, CliModule has already stopped every process (CliProcess.StopAll, at most ~2 s on the main thread).
         public void Shutdown()
         {
             lock (StateGate)
@@ -339,7 +339,10 @@ namespace Rimling.Cli
                 catch (Exception e) { RLog.Exception("cli: start MCP server", e); }
             }
             url = mcp.Url;
-            token = mcp.Token;
+            // Rimling's own CLI sessions use the separate agent token: only its calls are bound to the Brain's running
+            // turn (policy, action limit, approvals). The normal token is for external clients.
+            token = mcp.AgentToken;
+            if (string.IsNullOrEmpty(token)) token = mcp.Token;
             if (!mcp.Running || string.IsNullOrEmpty(url) || string.IsNullOrEmpty(token))
             {
                 error = CliText.T("Rimling.Cli.Err.McpOff");
@@ -440,7 +443,14 @@ namespace Rimling.Cli
     {
         public string Exe, WorkDir, Model, Effort, McpUrl, McpToken, SystemPrompt;
         // Changing any of these needs a new process. (In memory only; contains the MCP token.)
-        public string Signature => ConversationKey + "\n" + McpUrl + "\n" + McpToken;
+        // The permission level is part of the signature: CLIs fetch the tool list once per session,
+        // so a changed tier restarts the session and the CLI sees the new tools.
+        public string Signature => ConversationKey + "\n" + McpUrl + "\n" + McpToken + "\n" + TierKey();
+        static string TierKey()
+        {
+            var st = RimlingMod.Settings;
+            return st == null ? "" : ((int)st.maxTier) + (st.allowDestructive ? "d" : "");
+        }
         // Changing these starts a new CLI conversation (no resume).
         public string ConversationKey => Exe + "\n" + Model + "\n" + Effort;
     }

@@ -57,6 +57,9 @@ namespace Rimling.Creature
 
         public void Dismiss() { active = false; isHint = false; Panel = default(Rect); }
 
+        // Measure the current text again (fonts and texts can change after a language switch).
+        public void Remeasure() { if (active) needsMeasure = true; }
+
         public bool Revealing(float now) => active && !isHint && RevealCount(now) < text.Length;
 
         int RevealCount(float now) => Mathf.Clamp(Mathf.FloorToInt((now - start) * CharsPerSecond) + 1, 0, text.Length);

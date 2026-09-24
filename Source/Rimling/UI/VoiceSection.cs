@@ -47,10 +47,12 @@ namespace Rimling.UI
                     SettingsApplier.Flush(true);
                     try
                     {
+                        // The voice service answers with a complete sentence (which voice was used, or what went
+                        // wrong), so it is shown as it is.
                         voice.TestSpeech(T("Rimling.UI.Voice.Sample"), (ok, msg) =>
                         {
                             testing = false; testOk = ok;
-                            testMsg = ok ? T("Rimling.UI.Voice.TestOk") : T("Rimling.UI.Voice.TestFail", msg ?? "?");
+                            testMsg = !string.IsNullOrEmpty(msg) ? msg : ok ? T("Rimling.UI.Voice.TestOk") : T("Rimling.UI.Voice.TestFail", "?");
                         });
                     }
                     catch (Exception e) { testing = false; testOk = false; testMsg = T("Rimling.UI.Voice.TestFail", e.Message); UiLog.Warn("test speech", e); }
@@ -73,7 +75,7 @@ namespace Rimling.UI
                     foreach (SpeechProvider p in Enum.GetValues(typeof(SpeechProvider)))
                     {
                         var pp = p;
-                        opts.Add(new FloatMenuOption(T("Rimling.UI.SpeechProvider." + p), () => { s.speechProvider = pp; SettingsApplier.MarkApi(); }));
+                        opts.Add(new FloatMenuOption(T("Rimling.UI.SpeechProvider." + p), () => { s.speechProvider = pp; SettingsApplier.MarkVoice(); }));
                     }
                     Find.WindowStack.Add(new FloatMenu(opts));
                 }
@@ -85,13 +87,12 @@ namespace Rimling.UI
                     foreach (HearingProvider p in Enum.GetValues(typeof(HearingProvider)))
                     {
                         var pp = p;
-                        opts.Add(new FloatMenuOption(T("Rimling.UI.HearingProvider." + p), () => { s.hearingProvider = pp; SettingsApplier.MarkApi(); }));
+                        opts.Add(new FloatMenuOption(T("Rimling.UI.HearingProvider." + p), () => { s.hearingProvider = pp; SettingsApplier.MarkVoice(); }));
                     }
                     Find.WindowStack.Add(new FloatMenu(opts));
                 }
                 Note(l, T("Rimling.UI.Voice.ProviderNote"));
-                string lang = TextRow(l, T("Rimling.UI.Voice.Language"), s.language, 0.5f);
-                if (lang != (s.language ?? "")) { s.language = lang.Trim(); SettingsApplier.MarkSave(); }
+                if (TrimmedTextRow(l, "voice.language", T("Rimling.UI.Voice.Language"), ref s.language, 0.5f)) SettingsApplier.MarkSave();
                 Note(l, T("Rimling.UI.Voice.LanguageNote", s.EffectiveLanguageName()));
             }
 
@@ -123,10 +124,12 @@ namespace Rimling.UI
                     micTesting = true; micMsg = null;
                     try
                     {
+                        // Shown as it is: the service also reports "works, but very quiet", "already listening" or
+                        // "cancelled", which are not microphone failures.
                         voice.ProbeMicrophone((ok, msg) =>
                         {
                             micTesting = false; micOk = ok;
-                            micMsg = ok ? T("Rimling.UI.Voice.MicOk") : T("Rimling.UI.Voice.MicFail", msg ?? "?");
+                            micMsg = !string.IsNullOrEmpty(msg) ? msg : ok ? T("Rimling.UI.Voice.MicOk") : T("Rimling.UI.Voice.MicFail", "?");
                         });
                     }
                     catch (Exception e) { micTesting = false; micOk = false; micMsg = T("Rimling.UI.Voice.MicFail", e.Message); UiLog.Warn("probe mic", e); }

@@ -92,10 +92,12 @@
   <Rimling.Editors.Pawn.TraitAdded>{0}: neues Merkmal {1}</Rimling.Editors.Pawn.TraitAdded>
   <Rimling.Editors.Pawn.TraitRemoved>{0}: Merkmal {1} entfernt</Rimling.Editors.Pawn.TraitRemoved>
   <Rimling.Editors.Pawn.Skill>{0}: {1} auf {2} gesetzt</Rimling.Editors.Pawn.Skill>
-  <Rimling.Editors.Pawn.Passion>{0}: Hingabe für {1} jetzt {2}</Rimling.Editors.Pawn.Passion>
-  <Rimling.Editors.Passion.None>keine</Rimling.Editors.Passion.None>
-  <Rimling.Editors.Passion.Minor>normal</Rimling.Editors.Passion.Minor>
-  <Rimling.Editors.Passion.Major>brennend</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}: Fertigkeiten an die neue Vorgeschichte angepasst: {1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}: Körperbau passt jetzt zum neuen Erwachsenenleben</Rimling.Editors.Pawn.BodyFromBackstory>
+  <Rimling.Editors.Pawn.Passion>{0}: {1} jetzt „{2}“</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>Keine Hingabe</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>Hingabe</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>Brennende Hingabe</Rimling.Editors.Passion.Major>
   <Rimling.Editors.Pawn.RegenWarn>{0} wird dafür neu erzeugt (eine andere Person)</Rimling.Editors.Pawn.RegenWarn>
   <Rimling.Editors.Pawn.Regenerated>{0} wurde durch {1} ersetzt</Rimling.Editors.Pawn.Regenerated>
   <Rimling.Editors.Pawn.RerollPreview>{0} zufällig neu erzeugen (eine andere Person)</Rimling.Editors.Pawn.RerollPreview>
@@ -114,4 +116,8 @@
   <Rimling.Editors.Save.Preview>Spiel speichern als „{0}“</Rimling.Editors.Save.Preview>
   <Rimling.Editors.Save.Done>Spiel gespeichert als „{0}“</Rimling.Editors.Save.Done>
   <Rimling.Editors.Load.Preview>Spielstand „{0}“ laden (ungespeicherter Fortschritt geht verloren)</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>Spielstand „{0}“ laden</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>Spiel in seinen eigenen Spielstand „{0}“ speichern (Hardcore-Modus)</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>Spiel als „{0}“ speichern und den vorhandenen Spielstand mit diesem Namen ersetzen</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>Spiel gespeichert als „{0}“ (der alte Spielstand mit diesem Namen wurde ersetzt)</Rimling.Editors.Save.DoneOverwrite>
 </LanguageData>

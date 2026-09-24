@@ -11,13 +11,13 @@
   <Rimling.Creature.Annoyed2>Ja doch, ich bin ja da!</Rimling.Creature.Annoyed2>
   <Rimling.Creature.Annoyed3>Vorsicht, ich bin klein!</Rimling.Creature.Annoyed3>
   <Rimling.Creature.SkinHello>Hallo! Ich bin {0}.</Rimling.Creature.SkinHello>
-  <Rimling.Creature.HiddenMessage>Rimling versteckt sich jetzt. Beim nächsten Start von RimWorld ist es wieder da – oder du schaltest es in den Mod-Einstellungen wieder ein.</Rimling.Creature.HiddenMessage>
+  <Rimling.Creature.HiddenMessage>Rimling versteckt sich jetzt und ist beim nächsten Start von RimWorld wieder da. Du willst es früher zurück? Dann schalte in den Mod-Einstellungen „Rimling auf dem Bildschirm zeigen“ einmal aus und wieder ein.</Rimling.Creature.HiddenMessage>
 
   <!-- ===== STOPP-Knopf für den Autopiloten ===== -->
   <Rimling.Creature.Stop>STOPP</Rimling.Creature.Stop>
   <Rimling.Creature.StopTip>Autopilot anhalten. Danach macht Rimling nur noch etwas, wenn du es fragst.</Rimling.Creature.StopTip>
   <Rimling.Creature.AutopilotOff>Autopilot aus. Ich mache nur noch etwas, wenn du mich fragst.</Rimling.Creature.AutopilotOff>
-  <Rimling.Creature.AutopilotConfirm>Im Autopilot kümmert sich Rimling allein um deine Kolonie: Es kann Arbeit, Forschung, Aufträge und mehr ändern, ohne vorher zu fragen. Dabei nutzt es regelmäßig deinen KI-Dienst – das kann Geld kosten.\n\nMit dem roten STOPP-Knopf neben der Kreatur hältst du es jederzeit an.\n\nAutopilot einschalten?</Rimling.Creature.AutopilotConfirm>
+  <Rimling.Creature.AutopilotConfirm>Im Autopilot kümmert sich Rimling allein um deine Kolonie: Es kann Arbeit, Forschung, Aufträge und mehr ändern, ohne vorher zu fragen. Dabei nutzt es regelmäßig deinen KI-Dienst – das kann Geld kosten.\n\nMit dem roten STOPP-Knopf neben deinem Begleiter hältst du es jederzeit an.\n\nAutopilot einschalten?</Rimling.Creature.AutopilotConfirm>
 
   <!-- ===== Rechtsklick-Menü ===== -->
   <Rimling.Creature.MenuShowPlan>Meinen Plan ansehen</Rimling.Creature.MenuShowPlan>
@@ -29,16 +29,16 @@
   <Rimling.Creature.MenuStopAutopilot>Autopilot anhalten</Rimling.Creature.MenuStopAutopilot>
   <Rimling.Creature.MenuSleep>Nickerchen machen</Rimling.Creature.MenuSleep>
   <Rimling.Creature.MenuWake>Aufwecken</Rimling.Creature.MenuWake>
-  <Rimling.Creature.MenuSkin>Andere Kreatur ...</Rimling.Creature.MenuSkin>
+  <Rimling.Creature.MenuSkin>Anderer Begleiter ...</Rimling.Creature.MenuSkin>
   <Rimling.Creature.MenuHide>Bis zum nächsten Start verstecken</Rimling.Creature.MenuHide>
   <Rimling.Creature.MenuSettings>Einstellungen</Rimling.Creature.MenuSettings>
 
   <!-- ===== Modi ===== -->
-  <Rimling.Creature.ModeOnDemand>Nur wenn ich frage</Rimling.Creature.ModeOnDemand>
+  <Rimling.Creature.ModeOnDemand>Nur auf Zuruf</Rimling.Creature.ModeOnDemand>
   <Rimling.Creature.ModeOnDemandDesc>Rimling bleibt ruhig und macht nur etwas, wenn du es ansprichst.</Rimling.Creature.ModeOnDemandDesc>
   <Rimling.Creature.ModeCurious>Neugierig</Rimling.Creature.ModeCurious>
   <Rimling.Creature.ModeCuriousDesc>Rimling meldet sich, wenn etwas Wichtiges passiert (Überfälle, Todesfälle, Nervenzusammenbrüche). Ohne zu fragen ändert es nichts.</Rimling.Creature.ModeCuriousDesc>
-  <Rimling.Creature.ModeRandom>Überrasch mich</Rimling.Creature.ModeRandom>
+  <Rimling.Creature.ModeRandom>Gesprächig</Rimling.Creature.ModeRandom>
   <Rimling.Creature.ModeRandomDesc>Ab und zu meldet sich Rimling von selbst mit einem Tipp, einem Witz oder einer Idee.</Rimling.Creature.ModeRandomDesc>
   <Rimling.Creature.ModeAutopilot>Autopilot</Rimling.Creature.ModeAutopilot>
   <Rimling.Creature.ModeAutopilotDesc>Rimling spielt deine Kolonie für dich und ändert Dinge selbstständig. Mit dem roten STOPP-Knopf hältst du es jederzeit an.</Rimling.Creature.ModeAutopilotDesc>

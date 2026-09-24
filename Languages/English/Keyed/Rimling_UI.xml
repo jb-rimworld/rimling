@@ -23,14 +23,14 @@
   <Rimling.UI.Adv.McpCopyClaude>Copy setup command for Claude Code</Rimling.UI.Adv.McpCopyClaude>
   <Rimling.UI.Adv.McpEnabled>Turn on the MCP server</Rimling.UI.Adv.McpEnabled>
   <Rimling.UI.Adv.McpEnabledTip>Needed when Rimling thinks with a subscription (CLI). Only turn it off if you don't use that.</Rimling.UI.Adv.McpEnabledTip>
-  <Rimling.UI.Adv.McpExplain>For power users: lets Claude Code or other agents control Rimling's tools, with the same permissions and approval cards. Only reachable from this computer.</Rimling.UI.Adv.McpExplain>
+  <Rimling.UI.Adv.McpExplain>Rimling's own connection for AI programs, only reachable from this computer. It is needed when Rimling thinks with a subscription (Claude Code, Codex or Antigravity). Power users can also connect their own AI agents to Rimling's tools – with the same permissions and approval cards.</Rimling.UI.Adv.McpExplain>
   <Rimling.UI.Adv.McpMissing>The MCP part of Rimling isn't loaded.</Rimling.UI.Adv.McpMissing>
   <Rimling.UI.Adv.McpPort>Port</Rimling.UI.Adv.McpPort>
   <Rimling.UI.Adv.McpPortNote>0 = pick a free port automatically. Changes apply after "Restart server".</Rimling.UI.Adv.McpPortNote>
   <Rimling.UI.Adv.McpRestart>Restart server</Rimling.UI.Adv.McpRestart>
   <Rimling.UI.Adv.McpRunning>Server is running.</Rimling.UI.Adv.McpRunning>
   <Rimling.UI.Adv.McpStopped>Server is off.</Rimling.UI.Adv.McpStopped>
-  <Rimling.UI.Adv.McpTitle>Remote control for AI agents (MCP)</Rimling.UI.Adv.McpTitle>
+  <Rimling.UI.Adv.McpTitle>Connection for AI programs (MCP server)</Rimling.UI.Adv.McpTitle>
   <Rimling.UI.Adv.McpToken>Token</Rimling.UI.Adv.McpToken>
   <Rimling.UI.Adv.McpUrl>Address</Rimling.UI.Adv.McpUrl>
   <Rimling.UI.Adv.Reset>Reset all settings</Rimling.UI.Adv.Reset>
@@ -105,11 +105,8 @@
   <Rimling.UI.Cli.LoginTip>Starts the program's own login. Your browser opens; log in there with your subscription account.</Rimling.UI.Cli.LoginTip>
   <Rimling.UI.Cli.Model>Model</Rimling.UI.Cli.Model>
   <Rimling.UI.Cli.ModelNote>Leave empty to use the program's default model.</Rimling.UI.Cli.ModelNote>
-  <Rimling.UI.Cli.NameAgy>Google AI (Antigravity)</Rimling.UI.Cli.NameAgy>
-  <Rimling.UI.Cli.NameClaude>Claude (Claude Code)</Rimling.UI.Cli.NameClaude>
-  <Rimling.UI.Cli.NameCodex>ChatGPT (Codex)</Rimling.UI.Cli.NameCodex>
   <Rimling.UI.Cli.NeedsLogin>Found, but not logged in</Rimling.UI.Cli.NeedsLogin>
-  <Rimling.UI.Cli.NoneFound>None of the programs was found. Install one of them (for example Claude Code) and press "Search again".</Rimling.UI.Cli.NoneFound>
+  <Rimling.UI.Cli.NoneFound>None of the programs was found. Click "How to install" on one of them, install it, sign in once and press "Search again".</Rimling.UI.Cli.NoneFound>
   <Rimling.UI.Cli.NotFound>Not found on this computer</Rimling.UI.Cli.NotFound>
   <Rimling.UI.Cli.PathOverride>Program path</Rimling.UI.Cli.PathOverride>
   <Rimling.UI.Cli.PathOverrideNote>Leave empty and Rimling finds the program by itself.</Rimling.UI.Cli.PathOverrideNote>
@@ -179,7 +176,7 @@
   <Rimling.UI.Mic.Body>Here's what happens:\n- Rimling only records while you hold the "Talk" button.\n- When you let go, the recording is sent to {0}, which turns it into text.\n- Rimling then answers just like a typed message.</Rimling.UI.Mic.Body>
   <Rimling.UI.Mic.MacNote>On a Mac, RimWorld usually isn't allowed to use the microphone. If it doesn't work, Rimling simply switches to typing.</Rimling.UI.Mic.MacNote>
   <Rimling.UI.Mic.No>No, thanks</Rimling.UI.Mic.No>
-  <Rimling.UI.Mic.Privacy>Privacy: Rimling never listens in the background and does not keep your recordings. Please don't say anything private while holding the button.</Rimling.UI.Mic.Privacy>
+  <Rimling.UI.Mic.Privacy>Privacy &amp; cost: Rimling never listens in the background, and doesn't keep your recordings. They're sent to {0} to be turned into text, which can cost a tiny bit per message. Please don't say anything private while holding the button.</Rimling.UI.Mic.Privacy>
   <Rimling.UI.Mic.ServiceCustom>the listening service you entered yourself</Rimling.UI.Mic.ServiceCustom>
   <Rimling.UI.Mic.ServiceOpenRouter>the listening service at OpenRouter</Rimling.UI.Mic.ServiceOpenRouter>
   <Rimling.UI.Mic.Title>Talk to Rimling with your microphone?</Rimling.UI.Mic.Title>
@@ -311,7 +308,7 @@
   <Rimling.UI.Setup.Next>Next</Rimling.UI.Setup.Next>
   <Rimling.UI.Setup.OrIntro>OpenRouter is a service that offers many AI models with one account. Rimling only needs tiny amounts: a normal answer usually costs a fraction of a cent.</Rimling.UI.Setup.OrIntro>
   <Rimling.UI.Setup.PathCli>Use my existing AI subscription</Rimling.UI.Setup.PathCli>
-  <Rimling.UI.Setup.PathCli.Desc>Already paying for Claude, ChatGPT (Codex) or Google AI? Rimling can use their program on this computer. Your subscription limits apply. For a voice you need something extra: the free computer voice or an OpenRouter key.</Rimling.UI.Setup.PathCli.Desc>
+  <Rimling.UI.Setup.PathCli.Desc>Already paying for Claude, ChatGPT or Google AI? Rimling can use their program on this computer (Claude Code, Codex or Antigravity). It has to be installed and signed in first – the next step helps you with that. Your subscription limits apply. For a voice you need something extra: the free computer voice or an OpenRouter key.</Rimling.UI.Setup.PathCli.Desc>
   <Rimling.UI.Setup.PathCustom>Choose providers myself (for tinkerers)</Rimling.UI.Setup.PathCustom>
   <Rimling.UI.Setup.PathCustom.Desc>Use any service that works like the OpenAI API, for example a local model on your computer or your own API key.</Rimling.UI.Setup.PathCustom.Desc>
   <Rimling.UI.Setup.PathIntro>Rimling needs an AI service to think and talk. Pick what suits you best:</Rimling.UI.Setup.PathIntro>
@@ -323,12 +320,13 @@
   <Rimling.UI.Setup.StepBehaviour>How Rimling behaves</Rimling.UI.Setup.StepBehaviour>
   <Rimling.UI.Setup.StepConnect>Connect to OpenRouter</Rimling.UI.Setup.StepConnect>
   <Rimling.UI.Setup.StepConnectCli>Use your AI subscription</Rimling.UI.Setup.StepConnectCli>
-  <Rimling.UI.Setup.StepConnectCustom>Your own providers</Rimling.UI.Setup.StepConnectCustom>
+  <Rimling.UI.Setup.StepConnectCustom>Your own providers (for tinkerers)</Rimling.UI.Setup.StepConnectCustom>
   <Rimling.UI.Setup.StepOf>Step {0} of {1}</Rimling.UI.Setup.StepOf>
   <Rimling.UI.Setup.StepPath>How should Rimling think?</Rimling.UI.Setup.StepPath>
   <Rimling.UI.Setup.StepVoice>Voice and microphone</Rimling.UI.Setup.StepVoice>
   <Rimling.UI.Setup.StepWelcome>Welcome!</Rimling.UI.Setup.StepWelcome>
   <Rimling.UI.Setup.VoiceIntro>How should Rimling sound, and do you want to talk to it with your microphone?</Rimling.UI.Setup.VoiceIntro>
+  <Rimling.UI.Setup.VoiceNeedsKey>The microphone needs something beyond your AI subscription. Add an OpenRouter key here so Rimling can listen to you:</Rimling.UI.Setup.VoiceNeedsKey>
   <Rimling.UI.Setup.WarnCliLogin>{0} is installed but not logged in. Press "Log in" first.</Rimling.UI.Setup.WarnCliLogin>
   <Rimling.UI.Setup.WarnCliMissing>{0} wasn't found on this computer. Rimling can't think with it yet.</Rimling.UI.Setup.WarnCliMissing>
   <Rimling.UI.Setup.WarnNoKey>No key yet. Rimling can't think until you add one, but you can do that later in the settings.</Rimling.UI.Setup.WarnNoKey>
@@ -352,9 +350,9 @@
   <Rimling.UI.Time.HoursAgo>{0} h ago</Rimling.UI.Time.HoursAgo>
   <Rimling.UI.Time.JustNow>just now</Rimling.UI.Time.JustNow>
   <Rimling.UI.Time.MinutesAgo>{0} min ago</Rimling.UI.Time.MinutesAgo>
-  <Rimling.UI.Unit.Stt>per voice message</Rimling.UI.Unit.Stt>
-  <Rimling.UI.Unit.Text>per answer</Rimling.UI.Unit.Text>
-  <Rimling.UI.Unit.Tts>per spoken answer</Rimling.UI.Unit.Tts>
+  <Rimling.UI.Unit.Stt>per 8 s of speech</Rimling.UI.Unit.Stt>
+  <Rimling.UI.Unit.Text>per thinking step</Rimling.UI.Unit.Text>
+  <Rimling.UI.Unit.Tts>per 300 spoken characters</Rimling.UI.Unit.Tts>
   <Rimling.UI.Voice.Device>Microphone</Rimling.UI.Voice.Device>
   <Rimling.UI.Voice.DeviceDefault>Default microphone</Rimling.UI.Voice.DeviceDefault>
   <Rimling.UI.Voice.EngineCustom>Uses the speaking service you entered under "Custom".</Rimling.UI.Voice.EngineCustom>
@@ -368,7 +366,7 @@
   <Rimling.UI.Voice.LanguageNote>Leave empty to use the game's language (now: {0}).</Rimling.UI.Voice.LanguageNote>
   <Rimling.UI.Voice.MacNote>Note: on a Mac, RimWorld usually isn't allowed to use the microphone. Then Rimling simply switches to typing.</Rimling.UI.Voice.MacNote>
   <Rimling.UI.Voice.MicEnable>Use the microphone</Rimling.UI.Voice.MicEnable>
-  <Rimling.UI.Voice.MicFail>No sound arrived ({0}). Rimling will use typing.</Rimling.UI.Voice.MicFail>
+  <Rimling.UI.Voice.MicFail>No sound arrived ({0}). Rimling is switching to typing.</Rimling.UI.Voice.MicFail>
   <Rimling.UI.Voice.MicOk>Your microphone works!</Rimling.UI.Voice.MicOk>
   <Rimling.UI.Voice.MicTest>Test microphone</Rimling.UI.Voice.MicTest>
   <Rimling.UI.Voice.MicTestTip>Records about 1.5 seconds and checks whether sound arrives.</Rimling.UI.Voice.MicTestTip>
@@ -392,6 +390,25 @@
   <Rimling.UI.VoiceOut.Off.Desc>Rimling only writes. No sounds.</Rimling.UI.VoiceOut.Off.Desc>
   <Rimling.UI.VoiceOut.Speech>Real voice</Rimling.UI.VoiceOut.Speech>
   <Rimling.UI.VoiceOut.Speech.Desc>Rimling reads its answers out loud.</Rimling.UI.VoiceOut.Speech.Desc>
-  <Rimling.UI.Plan.All>Do all of it</Rimling.UI.Plan.All>
+  <Rimling.UI.Plan.All>Do all</Rimling.UI.Plan.All>
   <Rimling.UI.Plan.AllTip>Do this and everything else needed for this request without asking again.</Rimling.UI.Plan.AllTip>
+  <!-- Plan cards of outside programs, cost units, connection file, CLI install help and Antigravity OK -->
+  <Rimling.UI.Plan.TitleForeign>Another AI program would like to...</Rimling.UI.Plan.TitleForeign>
+  <Rimling.UI.OR.StepsNote>One answer usually takes one to a few thinking steps; bigger jobs with many actions take more (see "Tool steps per answer" in the Behaviour tab).</Rimling.UI.OR.StepsNote>
+  <Rimling.UI.Adv.McpFile>Save the connection details in a file for other AI programs</Rimling.UI.Adv.McpFile>
+  <Rimling.UI.Adv.McpFileTip>Lets AI programs on this computer find Rimling's MCP server by themselves, without copying the address and token.</Rimling.UI.Adv.McpFileTip>
+  <Rimling.UI.Adv.McpFileNote>Only needed if you connect your own AI tools – the subscription path doesn't need it. The file holds the secret token and lies in your RimWorld save folder (Rimling/mcp-connection.json). It is deleted when RimWorld closes or when you turn this off.</Rimling.UI.Adv.McpFileNote>
+  <Rimling.UI.Cli.Install>How to install</Rimling.UI.Cli.Install>
+  <Rimling.UI.Cli.InstallTip>Opens the official install page in your browser.</Rimling.UI.Cli.InstallTip>
+  <Rimling.UI.Cli.InstallHint.ClaudeCode>Claude Code is a separate program for your Claude subscription. Install it with the help of the official page (for example in a terminal: npm install -g @anthropic-ai/claude-code), sign in once, then press "Search again".</Rimling.UI.Cli.InstallHint.ClaudeCode>
+  <Rimling.UI.Cli.InstallHint.Codex>Codex is a separate program for your ChatGPT plan. Install it with the help of the official page (for example in a terminal: npm install -g @openai/codex), sign in once, then press "Search again".</Rimling.UI.Cli.InstallHint.Codex>
+  <Rimling.UI.Cli.InstallHint.Antigravity>Antigravity is a separate program from Google. Install it with the help of the official page, sign in once with your Google account, then press "Search again".</Rimling.UI.Cli.InstallHint.Antigravity>
+  <Rimling.UI.Cli.PathInSettings>Installed it somewhere unusual? Later you can enter where the program is in the mod settings: tab "Subscription (CLI)", section "For experts".</Rimling.UI.Cli.PathInSettings>
+  <Rimling.UI.Cli.LoginTerminal>A terminal window opens – follow the steps there.</Rimling.UI.Cli.LoginTerminal>
+  <Rimling.UI.Cli.LoginTipAgy>Opens Antigravity in a terminal window; sign in there with your Google account.</Rimling.UI.Cli.LoginTipAgy>
+  <Rimling.UI.Cli.AgyConsent>I agree: Rimling may set up its private helper folder for Antigravity (it links to my Google login)</Rimling.UI.Cli.AgyConsent>
+  <Rimling.UI.Cli.AgyConsentTip>Antigravity is experimental. Read the explanation in the card above first. You can take your OK back anytime; Rimling then removes the link again.</Rimling.UI.Cli.AgyConsentTip>
+  <Rimling.UI.Cli.AgyConsentOn>OK given. Untick the box to take it back – Rimling then removes the link to your Google login.</Rimling.UI.Cli.AgyConsentOn>
+  <Rimling.UI.Cli.AgyConsentOff>Rimling can only use Antigravity after you tick this box.</Rimling.UI.Cli.AgyConsentOff>
+  <Rimling.UI.Setup.WarnAgyConsent>Antigravity needs your OK first: tick the box under its card.</Rimling.UI.Setup.WarnAgyConsent>
 </LanguageData>

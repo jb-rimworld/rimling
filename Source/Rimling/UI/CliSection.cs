@@ -14,10 +14,23 @@ namespace Rimling.UI
         static readonly CliKind[] Kinds = { CliKind.ClaudeCode, CliKind.Codex, CliKind.Antigravity };
         static readonly Dictionary<CliKind, CliStatus> status = new Dictionary<CliKind, CliStatus>();
         static readonly HashSet<CliKind> detecting = new HashSet<CliKind>();
+        static readonly HashSet<CliKind> redetect = new HashSet<CliKind>();   // asked again while a search ran
         static readonly Dictionary<CliKind, string> loginMsg = new Dictionary<CliKind, string>();
+        static readonly Dictionary<CliKind, bool> loginOk = new Dictionary<CliKind, bool>();
         static readonly HashSet<CliKind> loggingIn = new HashSet<CliKind>();
         static bool detectedOnce;
         static bool showOrKey;
+
+        // Official install pages (checked 24.09.2026).
+        static string InstallUrl(CliKind k)
+        {
+            switch (k)
+            {
+                case CliKind.Codex: return "https://github.com/openai/codex";
+                case CliKind.Antigravity: return "https://antigravity.google/docs/getting-started?tab=cli";
+                default: return "https://code.claude.com/docs/en/setup";
+            }
+        }
 
         public static void DetectAll()
         {
@@ -30,7 +43,8 @@ namespace Rimling.UI
         static void Detect(CliKind k)
         {
             var cli = RimlingServices.Cli;
-            if (cli == null || detecting.Contains(k)) return;
+            if (cli == null) return;
+            if (detecting.Contains(k)) { redetect.Add(k); return; }
             detecting.Add(k);
             try
             {
@@ -38,9 +52,10 @@ namespace Rimling.UI
                 {
                     detecting.Remove(k);
                     if (st != null) status[k] = st;
+                    if (redetect.Remove(k)) Detect(k);
                 });
             }
-            catch (Exception e) { detecting.Remove(k); UiLog.Warn("cli detect", e); }
+            catch (Exception e) { detecting.Remove(k); redetect.Remove(k); UiLog.Warn("cli detect", e); }
         }
 
         public static bool AnyFound()
@@ -71,12 +86,17 @@ namespace Rimling.UI
             if (!wizard)
             {
                 SubHeader(l, T("Rimling.UI.Cli.AdvancedTitle"));
-                string p = TextRow(l, T("Rimling.UI.Cli.PathOverride"), s.cliPathOverride);
-                if (p != (s.cliPathOverride ?? "")) { s.cliPathOverride = p.Trim(); SettingsApplier.MarkCli(); }
+                if (TrimmedTextRow(l, "cli.path", T("Rimling.UI.Cli.PathOverride"), ref s.cliPathOverride)) SettingsApplier.MarkCli();
                 Note(l, T("Rimling.UI.Cli.PathOverrideNote"));
-                string m = TextRow(l, T("Rimling.UI.Cli.Model"), s.cliModel);
-                if (m != (s.cliModel ?? "")) { s.cliModel = m.Trim(); SettingsApplier.MarkCli(); }
+                if (TrimmedTextRow(l, "cli.model", T("Rimling.UI.Cli.Model"), ref s.cliModel)) SettingsApplier.MarkCli();
                 Note(l, T("Rimling.UI.Cli.ModelNote"));
+            }
+            else if (detectedOnce && !busy)
+            {
+                // The wizard hides the path field: tell the player where it is if Rimling can't find the program.
+                var sel = StatusOf(s.cliKind);
+                if (!AnyFound() || (s.billingPath == BillingPath.Cli && sel != null && !sel.Found))
+                    Note(l, T("Rimling.UI.Cli.PathInSettings"));
             }
 
             SubHeader(l, T("Rimling.UI.Cli.VoiceTitle"));
@@ -122,44 +142,79 @@ namespace Rimling.UI
 
             var btn = new Rect(inner.xMax - 132f, inner.y, 132f, 30f);
             bool clickedButton = false;
-            if (st != null && st.Found && st.LoggedIn != true)
+            bool notFound = st != null && !st.Found && !detecting.Contains(k);
+            if (notFound)
+            {
+                // Typical app subscribers don't have the command-line program yet: point to the official page.
+                if (Button(btn, T("Rimling.UI.Cli.Install"), true, T("Rimling.UI.Cli.InstallTip")))
+                {
+                    clickedButton = true;
+                    OpenUrl(InstallUrl(k));
+                }
+            }
+            else if (st != null && st.Found && st.LoggedIn != true)
             {
                 bool busy = loggingIn.Contains(k);
-                if (Button(btn, busy ? T("Rimling.UI.Cli.LoggingIn") : T("Rimling.UI.Cli.Login"), !busy, T("Rimling.UI.Cli.LoginTip")))
+                string tip = k == CliKind.Antigravity ? T("Rimling.UI.Cli.LoginTipAgy") : T("Rimling.UI.Cli.LoginTip");
+                if (Button(btn, busy ? T("Rimling.UI.Cli.LoggingIn") : T("Rimling.UI.Cli.Login"), !busy, tip))
                 {
                     clickedButton = true;
                     StartLogin(cli, k);
                 }
             }
-            if (loginMsg.TryGetValue(k, out var lm) && !string.IsNullOrEmpty(lm))
-            {
-                Text.Font = GameFont.Tiny;
-                LabelColored(new Rect(btn.x - 10f, btn.yMax + 2f, btn.width + 10f, inner.height - 32f), lm, Accent);
-                Text.Font = GameFont.Small;
-            }
             if (radioClicked || (!clickedButton && !Mouse.IsOver(btn) && Widgets.ButtonInvisible(r)))
             {
-                s.cliKind = k;
-                s.billingPath = BillingPath.Cli;
-                SettingsApplier.MarkCli();
+                if (!selected)
+                {
+                    s.cliKind = k;
+                    s.billingPath = BillingPath.Cli;
+                    SettingsApplier.MarkCli();
+                }
             }
+
+            // Below the card, full width: sign-in feedback, install help and the Antigravity consent.
+            if (loginMsg.TryGetValue(k, out var lm) && !string.IsNullOrEmpty(lm))
+                Note(l, lm, loginOk.TryGetValue(k, out var lok) && lok ? Good : Accent);
+            if (notFound) Note(l, T("Rimling.UI.Cli.InstallHint." + k));
+            if (k == CliKind.Antigravity && (selected || s.cliAgyConsent)) DrawAgyConsent(l, s);
             l.Gap(6f);
+        }
+
+        // Antigravity only runs after the player agreed to the private helper folder that links to their Google
+        // login (explained in the card above). Taking the OK back removes the link again (Cli module).
+        static void DrawAgyConsent(Listing_Standard l, RimlingSettings s)
+        {
+            bool c = s.cliAgyConsent;
+            l.CheckboxLabeled(T("Rimling.UI.Cli.AgyConsent"), ref c, T("Rimling.UI.Cli.AgyConsentTip"));
+            if (c != s.cliAgyConsent)
+            {
+                s.cliAgyConsent = c;
+                SettingsApplier.MarkCli();
+                SettingsApplier.Flush(true);
+                Detect(CliKind.Antigravity);   // the status line depends on the OK
+            }
+            Note(l, c ? T("Rimling.UI.Cli.AgyConsentOn") : T("Rimling.UI.Cli.AgyConsentOff"), c ? Grey : Warn);
         }
 
         static void StartLogin(ICliService cli, CliKind k)
         {
             loggingIn.Add(k);
-            loginMsg[k] = T("Rimling.UI.Cli.LoginBrowser");
+            loginOk[k] = false;
+            // Antigravity signs in inside a terminal window, the others in the browser.
+            loginMsg[k] = k == CliKind.Antigravity ? T("Rimling.UI.Cli.LoginTerminal") : T("Rimling.UI.Cli.LoginBrowser");
             try
             {
                 cli.StartLogin(k, (ok, msg) =>
                 {
                     loggingIn.Remove(k);
-                    loginMsg[k] = ok ? T("Rimling.UI.Cli.LoginOk") : T("Rimling.UI.Cli.LoginFailed", msg ?? "?");
+                    loginOk[k] = ok;
+                    // The service's message is already a complete sentence (it may also be instructions, e.g.
+                    // "sign in in the terminal window"), so it is shown as it is.
+                    loginMsg[k] = !string.IsNullOrEmpty(msg) ? msg : ok ? T("Rimling.UI.Cli.LoginOk") : T("Rimling.UI.Cli.LoginFailed", "?");
                     Detect(k);
                 });
             }
-            catch (Exception e) { loggingIn.Remove(k); loginMsg[k] = T("Rimling.UI.Cli.LoginFailed", e.Message); UiLog.Warn("cli login", e); }
+            catch (Exception e) { loggingIn.Remove(k); loginOk[k] = false; loginMsg[k] = T("Rimling.UI.Cli.LoginFailed", e.Message); UiLog.Warn("cli login", e); }
         }
 
         public static CliStatus StatusOf(CliKind k) => status.TryGetValue(k, out var st) ? st : null;

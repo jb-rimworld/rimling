@@ -47,16 +47,22 @@ namespace Rimling.Brain
 
         // ---------- CLI backends: the CLI calls our MCP tools itself ----------
 
+        // PreRound binds an AgentTurn to the job, so the MCP calls the CLI makes meanwhile follow this turn's
+        // policy and action limit; it ends as soon as the CLI is done (or the turn is cancelled).
         TurnOutcome RunCli(TurnJob job)
         {
             if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
-            var pre = PreRound(job);
-            if (pre.Block != null) return pre.Block;
-            host.PostStatus(job, "Rimling.Brain.Busy.Working", 0);
-            var resp = Call(job, MakeRequest(job, Clone(job.BaseMessages), pre.Tools));
-            if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
-            if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
-            return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
+            try
+            {
+                var pre = PreRound(job);
+                if (pre.Block != null) return pre.Block;
+                host.PostStatus(job, "Rimling.Brain.Busy.Working", 0);
+                var resp = Call(job, MakeRequest(job, Clone(job.BaseMessages), pre.Tools));
+                if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
+                if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
+                return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
+            }
+            finally { BrainService.EndAgentTurn(job); }
         }
 
         // ---------- tool-driving backends (OpenRouter / custom) ----------
@@ -227,17 +233,37 @@ namespace Rimling.Brain
             return false;
         }
 
+        const double MaxGameWaitSeconds = 180;
+
+        // Main-thread checks before every model call. While the game loads, settles or generates a map, the turn
+        // waits here (no model call, no tool) and continues once the game is ready; after 3 minutes, or when the
+        // player cancels, it ends quietly as cancelled.
         PreRoundInfo PreRound(TurnJob job)
         {
-            try { return RimlingMainThread.Run(() => host.PreRound(job), 15000) ?? new PreRoundInfo(); }
-            catch (TimeoutException)
+            var waited = System.Diagnostics.Stopwatch.StartNew();
+            bool announced = false;
+            while (true)
             {
-                return new PreRoundInfo { Block = TurnOutcome.Of(OutcomeKind.Error, null, "timeout: the game did not respond") };
-            }
-            catch (Exception e)
-            {
-                BrainLog.Exception("pre-round", e);
-                return new PreRoundInfo { Block = TurnOutcome.Of(OutcomeKind.Error, null, e.Message) };
+                PreRoundInfo info;
+                try { info = RimlingMainThread.Run(() => host.PreRound(job), 15000) ?? new PreRoundInfo(); }
+                catch (TimeoutException)
+                {
+                    return new PreRoundInfo { Block = TurnOutcome.Of(OutcomeKind.Error, null, "timeout: the game did not respond") };
+                }
+                catch (Exception e)
+                {
+                    BrainLog.Exception("pre-round", e);
+                    return new PreRoundInfo { Block = TurnOutcome.Of(OutcomeKind.Error, null, e.Message) };
+                }
+                if (!info.WaitForGame) return info;
+                if (job.Token.IsCancellationRequested) return new PreRoundInfo { Block = TurnOutcome.Of(OutcomeKind.Cancelled) };
+                if (waited.Elapsed.TotalSeconds >= MaxGameWaitSeconds)
+                {
+                    BrainLog.Debug("turn " + job.Id + " gave up waiting for the game to finish loading");
+                    return new PreRoundInfo { Block = TurnOutcome.Of(OutcomeKind.Cancelled) };
+                }
+                if (!announced) { announced = true; host.PostStatus(job, "Rimling.Brain.Busy.WaitingForGame", 0); }
+                System.Threading.Thread.Sleep(500);
             }
         }
 

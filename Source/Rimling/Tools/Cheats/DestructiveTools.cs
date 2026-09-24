@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -32,7 +34,10 @@ namespace Rimling.Tools.Cheats
                 Preview = (ctx, a) =>
                 {
                     float fair = ctx.Map != null ? StorytellerUtility.DefaultThreatPointsNow(ctx.Map) : 0f;
-                    return "Rimling.Cheats.Preview.FireRaid".Translate().Formatted(a.GetString("faction", "") ?? "…", (int)ChosenPoints(a, fair));
+                    string fname = a.GetString("faction", null);
+                    var fac = CheatCommon.FindFaction(fname);
+                    string who = fac != null ? fac.Name : (string.IsNullOrEmpty(fname) ? "Rimling.Cheats.Word.RandomEnemy".Translate().ToString() : fname);
+                    return "Rimling.Cheats.Preview.FireRaid".Translate().Formatted(who, (int)ChosenPoints(a, fair));
                 },
                 Execute = (ctx, a) =>
                 {
@@ -57,7 +62,7 @@ namespace Rimling.Tools.Cheats
                     if (!ok) return ToolResult.Fail("failed", "Raid could not execute (the game's own raid worker refused — try a different faction/strategy).");
                     var r = ToolResult.Success($"Raid fired: {fac?.Name ?? "?"} @ {(int)parms.points} pts (fair={(int)fair}, ×{(fair > 0f ? parms.points / fair : 1f):0.00}).",
                         JsonValue.NewObject().Set("points", parms.points).Set("fairPoints", fair));
-                    r.Changes.Add("raid " + (fac?.Name ?? "?") + " @" + (int)parms.points);
+                    r.Changes.Add("Rimling.Cheats.Change.Raid".Translate().Formatted(fac?.Name ?? "?", (int)parms.points).ToString());
                     return r;
                 }
             });
@@ -72,6 +77,24 @@ namespace Rimling.Tools.Cheats
             return Mathf.Max(35f, chosen);
         }
 
+        static string InflictLabel(string name)
+        {
+            var hd = CheatCommon.DefOrLabel<HediffDef>(name);
+            if (hd != null) return CheatCommon.LabelOf(hd);
+            var ms = CheatCommon.DefOrLabel<MentalStateDef>(name);
+            if (ms != null) return CheatCommon.LabelOf(ms);
+            return string.IsNullOrEmpty(name) ? "?" : name;
+        }
+
+        // 'random' | 'all' | 'worst' become words; a name stays a name.
+        internal static string TargetText(string target)
+        {
+            string t = (target ?? "random").Trim();
+            string tl = t.ToLowerInvariant();
+            if (tl.Length == 0 || tl == "random" || tl == "all" || tl == "worst") return CheatCommon.Word("Rimling.Cheats.Target.", tl.Length == 0 ? "random" : tl);
+            return t;
+        }
+
         static void RegisterInflict()
         {
             ToolRegistry.Register(new ToolDef
@@ -84,42 +107,52 @@ namespace Rimling.Tools.Cheats
                 Description = "Inflict a disease (HediffDef) or force a mental break (MentalStateDef) on one or more colonists (see list_defs disease/mental_state). " +
                               "target: 'random'|'all'|'worst' (lowest health), or an exact/partial colonist name — an unmatched name is an error listing real names, never a silent random pick.",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{\"target\":{\"type\":\"string\"},\"hediffOrState\":{\"type\":\"string\"},\"severity\":{\"type\":\"number\"}},\"required\":[\"hediffOrState\"]}",
-                Preview = (ctx, a) => "Rimling.Cheats.Preview.Inflict".Translate().Formatted(a.GetString("hediffOrState", "") ?? "?", a.GetString("target", "random") ?? "random"),
+                Preview = (ctx, a) => "Rimling.Cheats.Preview.Inflict".Translate().Formatted(InflictLabel(a.GetString("hediffOrState", null) ?? a.GetString("defName", "")), TargetText(a.GetString("target", "random"))),
                 Execute = (ctx, a) =>
                 {
                     var map = ctx.Map;
                     if (map == null) return ToolResult.Fail("unavailable", "No active map.");
                     string name = a.GetString("hediffOrState", null) ?? a.GetString("defName", null);
                     if (string.IsNullOrEmpty(name)) return ToolResult.Fail("invalid_args", "hediffOrState is required.");
-                    var hd = CheatCommon.Def<HediffDef>(name);
-                    var ms = hd == null ? CheatCommon.Def<MentalStateDef>(name) : null;
-                    if (hd == null && ms == null) return ToolResult.Fail("not_found", "No such HediffDef or MentalStateDef: " + name + " (use list_defs disease/mental_state).");
+                    var hd = CheatCommon.DefOrLabel<HediffDef>(name);
+                    var ms = hd == null ? CheatCommon.DefOrLabel<MentalStateDef>(name) : null;
+                    if (hd == null && ms == null)
+                    {
+                        string sug = CheatCommon.Suggest<HediffDef>(name, CheatCommon.CanInflictAsCondition);
+                        string sug2 = CheatCommon.Suggest<MentalStateDef>(name);
+                        if (!string.IsNullOrEmpty(sug2)) sug = string.IsNullOrEmpty(sug) ? sug2 : sug + ", " + sug2;
+                        return ToolResult.Fail("not_found", CheatCommon.NotFound("HediffDef or MentalStateDef", name, sug, "disease/mental_state"));
+                    }
 
                     var targets = PawnResolver.SelectTargets(map, a.GetString("target", "random"), out var err);
                     if (targets.Count == 0) return ToolResult.Fail(err != null ? "not_found" : "unavailable", err ?? "No valid target pawns.");
 
                     float severity = a.Has("severity") ? (float)a.GetDouble("severity") : -1f;
                     int n = 0;
+                    var errs = new List<string>();
+                    var names = new List<string>();
                     foreach (var p in targets)
                     {
                         try
                         {
                             if (hd != null)
                             {
-                                var h = HediffMaker.MakeHediff(hd, p);
-                                if (severity > 0) h.Severity = severity;
-                                p.health.AddHediff(h);
-                                n++;
+                                // Part-bound conditions go on a fitting body part (never a part-less MissingBodyPart/injury).
+                                var added = CheatCommon.TryAddHediff(p, hd, severity, out var herr);
+                                if (added != null) { n++; names.Add(p.LabelShort); }
+                                else if (!string.IsNullOrEmpty(herr)) errs.Add(herr);
                             }
                             else if (ms != null)
                             {
-                                if (p.mindState.mentalStateHandler.TryStartMentalState(ms, forced: true, forceWake: true)) n++;
+                                if (p.mindState.mentalStateHandler.TryStartMentalState(ms, forced: true, forceWake: true)) { n++; names.Add(p.LabelShort); }
                             }
                         }
                         catch (Exception e) { RLog.Exception("inflict", e); }
                     }
-                    if (n == 0) return ToolResult.Fail("failed", "Could not inflict '" + name + "' on anyone.");
-                    return ToolResult.Success($"Inflicted '{name}' on {n} pawn(s).").WithChange("inflict:" + name + " x" + n);
+                    if (n == 0) return ToolResult.Fail(errs.Count > 0 ? "invalid_args" : "failed", "Could not inflict '" + name + "' on anyone." + (errs.Count > 0 ? " " + string.Join(" ", errs.Distinct()) : ""));
+                    string label = hd != null ? CheatCommon.LabelOf(hd) : CheatCommon.LabelOf(ms);
+                    return ToolResult.Success($"Inflicted '{name}' on {n} pawn(s).")
+                        .WithChange("Rimling.Cheats.Change.Inflicted".Translate().Formatted(label, string.Join(", ", names)).ToString());
                 }
             });
         }

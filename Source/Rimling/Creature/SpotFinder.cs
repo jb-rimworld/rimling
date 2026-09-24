@@ -23,6 +23,10 @@ namespace Rimling.Creature
         const float Pad = 4f;       // clearance around the window footprint
         const float FloorGap = 2f;  // footprint (incl. pad) stays this far above the bottom HUD bar / screen edge
         const float EdgeGap = 10f;  // the body keeps at least this distance to the left/right/top screen edges
+        // In a game with edge scrolling on, the camera pans while the mouse is within 20 px of the left, right or
+        // top screen edge - but only when no window is under the mouse (CameraDriver/WorldCameraDriver
+        // ScreenDollyEdgeWidth, mouseCoveredByUI). A resting creature's window keeps out of that band.
+        const float EdgeScrollBand = 21f;
         const float CenterPenalty = 1000f;
 
         readonly List<Spot> spots = new List<Spot>(128);
@@ -30,6 +34,7 @@ namespace Rimling.Creature
         FootprintExtent fp;
         float sw, sh;
         float stepY;
+        float edgeMin;              // the clearance rect keeps at least this distance to the left/right/top screen edges
 
         public float GroundY { get; private set; }
         public int Count => spots.Count;
@@ -41,15 +46,18 @@ namespace Rimling.Creature
         {
             m = metrics; fp = footprint; sw = screenW; sh = screenH;
             spots.Clear();
+            bool edgeScroll = false;
+            if (inGame) { try { edgeScroll = Verse.Prefs.EdgeScreenScroll; } catch { edgeScroll = true; } }
+            edgeMin = edgeScroll ? Mathf.Max(0f, EdgeScrollBand - Pad) : 0f;
             GroundY = (inGame ? sh - 35f : sh) - FloorGap - Pad - fp.Down;
             float stepX = Mathf.Max(32f, m.BodyWidth * 0.5f);
             stepY = Mathf.Max(32f, m.BodyHeight * 0.5f);
-            float xMin = Mathf.Max(m.FeetXForBodyLeft(EdgeGap), fp.Left + Pad + 1f);
-            float xMax = Mathf.Min(m.FeetXForBodyRight(sw - EdgeGap), sw - fp.Right - Pad - 1f);
+            float xMin = Mathf.Max(m.FeetXForBodyLeft(EdgeGap), fp.Left + Pad + edgeMin + 1f);
+            float xMax = Mathf.Min(m.FeetXForBodyRight(sw - EdgeGap), sw - fp.Right - Pad - edgeMin - 1f);
             if (xMax < xMin) return;
             for (float x = xMin; x <= xMax + 0.5f; x += stepX) TryAdd(new Vector2(x, GroundY), Zone.Bottom);
             TryAdd(new Vector2(xMax, GroundY), Zone.Bottom);
-            float yMin = Mathf.Max(m.FeetYForBodyTop(EdgeGap), fp.Up + Pad + 1f);
+            float yMin = Mathf.Max(m.FeetYForBodyTop(EdgeGap), fp.Up + Pad + edgeMin + 1f);
             for (float y = GroundY - stepY; y >= yMin; y -= stepY)
             {
                 TryAdd(new Vector2(xMin, y), Zone.Left);
@@ -60,7 +68,7 @@ namespace Rimling.Creature
         void TryAdd(Vector2 feet, Zone zone)
         {
             Rect c = Clearance(feet);
-            if (!RectUtil.Inside(c, sw, sh) || UiOccupancy.OverlapsHard(c)) return;
+            if (!OnScreen(c) || UiOccupancy.OverlapsHard(c)) return;
             spots.Add(new Spot { Feet = feet, Zone = zone, Score = BaseScore(feet, zone, c) });
         }
 
@@ -84,8 +92,11 @@ namespace Rimling.Creature
         {
             if (sw <= 0f) return false;
             Rect c = Clearance(feet);
-            return RectUtil.Inside(c, sw, sh) && !UiOccupancy.OverlapsHard(c);
+            return OnScreen(c) && !UiOccupancy.OverlapsHard(c);
         }
+
+        // On screen and out of the camera's edge-scroll band (the bottom band lies under the HUD bar anyway).
+        bool OnScreen(Rect c) => RectUtil.Inside(c, sw, sh) && c.xMin >= edgeMin && c.xMax <= sw - edgeMin && c.yMin >= edgeMin;
 
         public Vector2 ClampOnScreen(Vector2 feet)
         {

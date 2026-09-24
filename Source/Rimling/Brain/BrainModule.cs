@@ -38,7 +38,7 @@ namespace Rimling.Brain
             {
                 if (Service == null || e == null) return;
                 string what = e.Changes != null && e.Changes.Count > 0 ? string.Join("; ", e.Changes) : e.Summary;
-                if (what != null && what.Length > 400) what = what.Substring(0, 400) + "…";
+                what = BrainText.Trunc(what, 400);   // never cuts an emoji in half (the note goes into the save)
                 Service.Store.AddTurn("action", "[The player UNDID this change and wants it reverted — do not redo it unless asked: " + what + "]");
             }
             catch (Exception ex) { BrainLog.Exception("undo note", ex); }

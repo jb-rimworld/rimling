@@ -20,17 +20,17 @@
   <Rimling.UI.Adv.HideTps>RimBridge-Geschwindigkeitsanzeige ausblenden</Rimling.UI.Adv.HideTps>
   <Rimling.UI.Adv.HideTpsTip>RimBridgeServer zeigt einen kleinen Zähler für Ticks pro Sekunde. Rimling kann ihn für dich ausblenden.</Rimling.UI.Adv.HideTpsTip>
   <Rimling.UI.Adv.McpClaudeNote>Füg den Befehl in ein Terminal ein. Der Token ändert sich bei jedem Spielstart.</Rimling.UI.Adv.McpClaudeNote>
-  <Rimling.UI.Adv.McpCopyClaude>Einrichtungsbefehl für Claude Code kopieren</Rimling.UI.Adv.McpCopyClaude>
+  <Rimling.UI.Adv.McpCopyClaude>Claude-Code-Befehl kopieren</Rimling.UI.Adv.McpCopyClaude>
   <Rimling.UI.Adv.McpEnabled>MCP-Server einschalten</Rimling.UI.Adv.McpEnabled>
   <Rimling.UI.Adv.McpEnabledTip>Nötig, wenn Rimling mit einem Abo (CLI) denkt. Schalte ihn nur aus, wenn du das nicht nutzt.</Rimling.UI.Adv.McpEnabledTip>
-  <Rimling.UI.Adv.McpExplain>Für Profis: Damit können Claude Code oder andere Agenten Rimlings Werkzeuge steuern, mit denselben Erlaubnissen und Freigabe-Karten. Nur von diesem Computer aus erreichbar.</Rimling.UI.Adv.McpExplain>
+  <Rimling.UI.Adv.McpExplain>Rimlings eigene Verbindung für KI-Programme, nur von diesem Computer aus erreichbar. Sie ist nötig, wenn Rimling mit einem Abo denkt (Claude Code, Codex oder Antigravity). Profis können damit auch eigene KI-Agenten an Rimlings Werkzeuge anschließen – mit denselben Erlaubnissen und Freigabe-Karten.</Rimling.UI.Adv.McpExplain>
   <Rimling.UI.Adv.McpMissing>Der MCP-Teil von Rimling ist nicht geladen.</Rimling.UI.Adv.McpMissing>
   <Rimling.UI.Adv.McpPort>Port</Rimling.UI.Adv.McpPort>
   <Rimling.UI.Adv.McpPortNote>0 = automatisch einen freien Port wählen. Änderungen gelten nach "Server neu starten".</Rimling.UI.Adv.McpPortNote>
   <Rimling.UI.Adv.McpRestart>Server neu starten</Rimling.UI.Adv.McpRestart>
   <Rimling.UI.Adv.McpRunning>Server läuft.</Rimling.UI.Adv.McpRunning>
   <Rimling.UI.Adv.McpStopped>Server ist aus.</Rimling.UI.Adv.McpStopped>
-  <Rimling.UI.Adv.McpTitle>Fernsteuerung für KI-Agenten (MCP)</Rimling.UI.Adv.McpTitle>
+  <Rimling.UI.Adv.McpTitle>Verbindung für KI-Programme (MCP-Server)</Rimling.UI.Adv.McpTitle>
   <Rimling.UI.Adv.McpToken>Token</Rimling.UI.Adv.McpToken>
   <Rimling.UI.Adv.McpUrl>Adresse</Rimling.UI.Adv.McpUrl>
   <Rimling.UI.Adv.Reset>Alle Einstellungen zurücksetzen</Rimling.UI.Adv.Reset>
@@ -105,11 +105,8 @@
   <Rimling.UI.Cli.LoginTip>Startet die Anmeldung des Programms. Dein Browser öffnet sich; melde dich dort mit deinem Abo-Konto an.</Rimling.UI.Cli.LoginTip>
   <Rimling.UI.Cli.Model>Modell</Rimling.UI.Cli.Model>
   <Rimling.UI.Cli.ModelNote>Leer lassen für das Standardmodell des Programms.</Rimling.UI.Cli.ModelNote>
-  <Rimling.UI.Cli.NameAgy>Google AI (Antigravity)</Rimling.UI.Cli.NameAgy>
-  <Rimling.UI.Cli.NameClaude>Claude (Claude Code)</Rimling.UI.Cli.NameClaude>
-  <Rimling.UI.Cli.NameCodex>ChatGPT (Codex)</Rimling.UI.Cli.NameCodex>
   <Rimling.UI.Cli.NeedsLogin>Gefunden, aber nicht angemeldet</Rimling.UI.Cli.NeedsLogin>
-  <Rimling.UI.Cli.NoneFound>Keins der Programme wurde gefunden. Installier eins davon (zum Beispiel Claude Code) und drück auf "Nochmal suchen".</Rimling.UI.Cli.NoneFound>
+  <Rimling.UI.Cli.NoneFound>Keins der Programme wurde gefunden. Klick bei einem davon auf "So installierst du es", installier es, melde dich einmal an und drück dann auf "Nochmal suchen".</Rimling.UI.Cli.NoneFound>
   <Rimling.UI.Cli.NotFound>Auf diesem Computer nicht gefunden</Rimling.UI.Cli.NotFound>
   <Rimling.UI.Cli.PathOverride>Programmpfad</Rimling.UI.Cli.PathOverride>
   <Rimling.UI.Cli.PathOverrideNote>Leer lassen, dann findet Rimling das Programm selbst.</Rimling.UI.Cli.PathOverrideNote>
@@ -143,12 +140,12 @@
   <Rimling.UI.Creature.React>Reagiert auf Ereignisse</Rimling.UI.Creature.React>
   <Rimling.UI.Creature.ReactTip>Rimling jubelt, erschrickt oder ist traurig, wenn in deiner Kolonie etwas passiert. Das kostet nichts.</Rimling.UI.Creature.ReactTip>
   <Rimling.UI.Creature.Size>Größe: {0}</Rimling.UI.Creature.Size>
-  <Rimling.UI.Creature.SkinTitle>Wähl deine Figur</Rimling.UI.Creature.SkinTitle>
+  <Rimling.UI.Creature.SkinTitle>Wähl deinen Begleiter</Rimling.UI.Creature.SkinTitle>
   <Rimling.UI.Creature.Sleep>Schläft ein, wenn ihm langweilig ist</Rimling.UI.Creature.Sleep>
   <Rimling.UI.Creature.SleepTip>Wenn eine Weile nichts passiert, macht Rimling ein Nickerchen.</Rimling.UI.Creature.SleepTip>
   <Rimling.UI.Creature.Speed>Laufgeschwindigkeit: {0} %</Rimling.UI.Creature.Speed>
   <Rimling.UI.Creature.Visible>Rimling auf dem Bildschirm zeigen</Rimling.UI.Creature.Visible>
-  <Rimling.UI.Creature.VisibleTip>Blendet die Figur aus. Den Chat öffnest du dann weiter mit der Chat-Taste.</Rimling.UI.Creature.VisibleTip>
+  <Rimling.UI.Creature.VisibleTip>Blendet deinen Begleiter aus. Den Chat öffnest du dann weiter mit der Chat-Taste.</Rimling.UI.Creature.VisibleTip>
   <Rimling.UI.Custom.BaseUrl>Adresse (Basis-URL)</Rimling.UI.Custom.BaseUrl>
   <Rimling.UI.Custom.Example>Beispiel: {0}</Rimling.UI.Custom.Example>
   <Rimling.UI.Custom.Examples>Beispiele: OpenAI https://api.openai.com/v1  ·  LM Studio http://localhost:1234/v1  ·  Ollama http://localhost:11434/v1</Rimling.UI.Custom.Examples>
@@ -179,7 +176,7 @@
   <Rimling.UI.Mic.Body>So funktioniert es:\n- Rimling nimmt nur auf, solange du den Knopf "Sprechen" gedrückt hältst.\n- Wenn du loslässt, geht die Aufnahme an {0}, der daraus Text macht.\n- Danach antwortet Rimling wie auf eine getippte Nachricht.</Rimling.UI.Mic.Body>
   <Rimling.UI.Mic.MacNote>Auf dem Mac darf RimWorld meistens nicht aufs Mikrofon zugreifen. Wenn es nicht klappt, schaltet Rimling einfach aufs Tippen um.</Rimling.UI.Mic.MacNote>
   <Rimling.UI.Mic.No>Nein, danke</Rimling.UI.Mic.No>
-  <Rimling.UI.Mic.Privacy>Datenschutz: Rimling hört nie im Hintergrund mit und speichert deine Aufnahmen nicht. Sag bitte nichts Privates, während du den Knopf gedrückt hältst.</Rimling.UI.Mic.Privacy>
+  <Rimling.UI.Mic.Privacy>Datenschutz &amp; Kosten: Rimling hört nie im Hintergrund mit und speichert deine Aufnahmen nicht. Sie gehen an {0}, wo sie in Text umgewandelt werden – das kann pro Nachricht ein kleines bisschen kosten. Sag bitte nichts Privates, während du den Knopf gedrückt hältst.</Rimling.UI.Mic.Privacy>
   <Rimling.UI.Mic.ServiceCustom>den Zuhör-Dienst, den du selbst eingetragen hast</Rimling.UI.Mic.ServiceCustom>
   <Rimling.UI.Mic.ServiceOpenRouter>den Zuhör-Dienst bei OpenRouter</Rimling.UI.Mic.ServiceOpenRouter>
   <Rimling.UI.Mic.Title>Mit dem Mikrofon mit Rimling sprechen?</Rimling.UI.Mic.Title>
@@ -244,9 +241,9 @@
   <Rimling.UI.Perm.Cheat.Desc>Dazu Zaubertricks: Gegenstände erschaffen, Kolonisten heilen, das Wetter ändern. Beispiel: "Gib uns 500 Silber."</Rimling.UI.Perm.Cheat.Desc>
   <Rimling.UI.Perm.CheatDestructive>Schummeln + gefährliche Kräfte</Rimling.UI.Perm.CheatDestructive>
   <Rimling.UI.Perm.CheatDestructive.Desc>Dazu Dinge, die dir schaden können: Überfälle auslösen, töten oder verletzen. Nur für lustiges Chaos.</Rimling.UI.Perm.CheatDestructive.Desc>
-  <Rimling.UI.Perm.DestructiveConfirm>Damit darf Rimling auf Wunsch (oder im Autopilot) Überfälle starten und Figuren verletzen oder töten. Bist du sicher?</Rimling.UI.Perm.DestructiveConfirm>
+  <Rimling.UI.Perm.DestructiveConfirm>Damit darf Rimling auf Wunsch (oder im Autopilot) Überfälle starten und Kolonisten verletzen oder töten. Bist du sicher?</Rimling.UI.Perm.DestructiveConfirm>
   <Rimling.UI.Perm.Help>Helfen (empfohlen)</Rimling.UI.Perm.Help>
-  <Rimling.UI.Perm.Help.Desc>Rimling darf normale Spieler-Aktionen für dich erledigen: Arbeitsprioritäten, Forschung, Aufträge, Zonen, Einberufen. Beispiel: "Alle sollen schleppen."</Rimling.UI.Perm.Help.Desc>
+  <Rimling.UI.Perm.Help.Desc>Rimling darf normale Spieler-Aktionen für dich erledigen: Arbeitsprioritäten, Forschung, Aufträge, Zonen, Kampfmodus. Beispiel: "Alle sollen schleppen."</Rimling.UI.Perm.Help.Desc>
   <Rimling.UI.Perm.Note>Daran hält sich Rimling immer, egal wer etwas verlangt. Alles, was es ändert, steht unter "Was Rimling getan hat" und lässt sich oft rückgängig machen.</Rimling.UI.Perm.Note>
   <Rimling.UI.Perm.WatchOnly>Nur zuschauen</Rimling.UI.Perm.WatchOnly>
   <Rimling.UI.Perm.WatchOnly.Desc>Rimling schaut sich deine Kolonie an und beantwortet Fragen, ändert aber nie etwas.</Rimling.UI.Perm.WatchOnly.Desc>
@@ -274,7 +271,7 @@
   <Rimling.UI.Settings.BehaviourTitle>Verhalten</Rimling.UI.Settings.BehaviourTitle>
   <Rimling.UI.Settings.CliNotActive>Gerade nicht aktiv. Klick unten auf ein Programm, um es zu nutzen.</Rimling.UI.Settings.CliNotActive>
   <Rimling.UI.Settings.CliTitle>Dein KI-Abo nutzen</Rimling.UI.Settings.CliTitle>
-  <Rimling.UI.Settings.CreatureTitle>Figur</Rimling.UI.Settings.CreatureTitle>
+  <Rimling.UI.Settings.CreatureTitle>Begleiter</Rimling.UI.Settings.CreatureTitle>
   <Rimling.UI.Settings.CustomNotActive>Gerade nicht aktiv.</Rimling.UI.Settings.CustomNotActive>
   <Rimling.UI.Settings.CustomTitle>Deine eigenen Anbieter</Rimling.UI.Settings.CustomTitle>
   <Rimling.UI.Settings.Hotkey>Drück {0}, um den Chat zu öffnen oder zu schließen. Die Taste kannst du in den Spieloptionen (Tastenbelegung) ändern.</Rimling.UI.Settings.Hotkey>
@@ -294,7 +291,7 @@
   <Rimling.UI.Settings.TabAdvanced>Erweitert</Rimling.UI.Settings.TabAdvanced>
   <Rimling.UI.Settings.TabBehaviour>Verhalten</Rimling.UI.Settings.TabBehaviour>
   <Rimling.UI.Settings.TabConnection>Verbindung</Rimling.UI.Settings.TabConnection>
-  <Rimling.UI.Settings.TabCreature>Figur</Rimling.UI.Settings.TabCreature>
+  <Rimling.UI.Settings.TabCreature>Begleiter</Rimling.UI.Settings.TabCreature>
   <Rimling.UI.Settings.TabCustom>Eigene</Rimling.UI.Settings.TabCustom>
   <Rimling.UI.Settings.TabSubscription>Abo (CLI)</Rimling.UI.Settings.TabSubscription>
   <Rimling.UI.Settings.TabVoice>Stimme</Rimling.UI.Settings.TabVoice>
@@ -311,7 +308,7 @@
   <Rimling.UI.Setup.Next>Weiter</Rimling.UI.Setup.Next>
   <Rimling.UI.Setup.OrIntro>OpenRouter ist ein Dienst, der viele KI-Modelle über ein einziges Konto anbietet. Rimling braucht nur winzige Mengen: Eine normale Antwort kostet meist nur einen Bruchteil eines Cents.</Rimling.UI.Setup.OrIntro>
   <Rimling.UI.Setup.PathCli>Mein bestehendes KI-Abo nutzen</Rimling.UI.Setup.PathCli>
-  <Rimling.UI.Setup.PathCli.Desc>Du zahlst schon für Claude, ChatGPT (Codex) oder Google AI? Dann kann Rimling deren Programm auf diesem Computer nutzen. Es gelten die Grenzen deines Abos. Für eine Stimme brauchst du etwas dazu: die kostenlose Computerstimme oder einen OpenRouter-Schlüssel.</Rimling.UI.Setup.PathCli.Desc>
+  <Rimling.UI.Setup.PathCli.Desc>Du zahlst schon für Claude, ChatGPT oder Google AI? Dann kann Rimling deren Programm auf diesem Computer nutzen (Claude Code, Codex oder Antigravity). Es muss vorher installiert und angemeldet sein – dabei hilft dir der nächste Schritt. Es gelten die Grenzen deines Abos. Für eine Stimme brauchst du etwas dazu: die kostenlose Computerstimme oder einen OpenRouter-Schlüssel.</Rimling.UI.Setup.PathCli.Desc>
   <Rimling.UI.Setup.PathCustom>Anbieter selbst wählen (für Bastler)</Rimling.UI.Setup.PathCustom>
   <Rimling.UI.Setup.PathCustom.Desc>Nutze einen beliebigen Dienst, der wie die OpenAI-Schnittstelle funktioniert, zum Beispiel ein lokales Modell auf deinem Computer oder deinen eigenen API-Schlüssel.</Rimling.UI.Setup.PathCustom.Desc>
   <Rimling.UI.Setup.PathIntro>Zum Denken und Sprechen braucht Rimling einen KI-Dienst. Such dir aus, was am besten zu dir passt:</Rimling.UI.Setup.PathIntro>
@@ -323,12 +320,13 @@
   <Rimling.UI.Setup.StepBehaviour>Wie sich Rimling verhält</Rimling.UI.Setup.StepBehaviour>
   <Rimling.UI.Setup.StepConnect>Mit OpenRouter verbinden</Rimling.UI.Setup.StepConnect>
   <Rimling.UI.Setup.StepConnectCli>Dein KI-Abo nutzen</Rimling.UI.Setup.StepConnectCli>
-  <Rimling.UI.Setup.StepConnectCustom>Deine eigenen Anbieter</Rimling.UI.Setup.StepConnectCustom>
+  <Rimling.UI.Setup.StepConnectCustom>Deine eigenen Anbieter (für Bastler)</Rimling.UI.Setup.StepConnectCustom>
   <Rimling.UI.Setup.StepOf>Schritt {0} von {1}</Rimling.UI.Setup.StepOf>
   <Rimling.UI.Setup.StepPath>Wie soll Rimling denken?</Rimling.UI.Setup.StepPath>
   <Rimling.UI.Setup.StepVoice>Stimme und Mikrofon</Rimling.UI.Setup.StepVoice>
   <Rimling.UI.Setup.StepWelcome>Willkommen!</Rimling.UI.Setup.StepWelcome>
   <Rimling.UI.Setup.VoiceIntro>Wie soll Rimling klingen, und möchtest du mit dem Mikrofon mit ihm sprechen?</Rimling.UI.Setup.VoiceIntro>
+  <Rimling.UI.Setup.VoiceNeedsKey>Für das Mikrofon reicht dein KI-Abo allein nicht. Trag hier einen OpenRouter-Schlüssel ein, damit Rimling dir zuhören kann:</Rimling.UI.Setup.VoiceNeedsKey>
   <Rimling.UI.Setup.WarnCliLogin>{0} ist installiert, aber nicht angemeldet. Drück zuerst auf "Anmelden".</Rimling.UI.Setup.WarnCliLogin>
   <Rimling.UI.Setup.WarnCliMissing>{0} wurde auf diesem Computer nicht gefunden. Damit kann Rimling noch nicht denken.</Rimling.UI.Setup.WarnCliMissing>
   <Rimling.UI.Setup.WarnNoKey>Noch kein Schlüssel. Ohne ihn kann Rimling nicht denken, aber du kannst ihn später in den Einstellungen eintragen.</Rimling.UI.Setup.WarnNoKey>
@@ -352,9 +350,9 @@
   <Rimling.UI.Time.HoursAgo>vor {0} Std.</Rimling.UI.Time.HoursAgo>
   <Rimling.UI.Time.JustNow>gerade eben</Rimling.UI.Time.JustNow>
   <Rimling.UI.Time.MinutesAgo>vor {0} Min.</Rimling.UI.Time.MinutesAgo>
-  <Rimling.UI.Unit.Stt>pro Sprachnachricht</Rimling.UI.Unit.Stt>
-  <Rimling.UI.Unit.Text>pro Antwort</Rimling.UI.Unit.Text>
-  <Rimling.UI.Unit.Tts>pro gesprochener Antwort</Rimling.UI.Unit.Tts>
+  <Rimling.UI.Unit.Stt>pro 8 s Sprache</Rimling.UI.Unit.Stt>
+  <Rimling.UI.Unit.Text>pro Denkschritt</Rimling.UI.Unit.Text>
+  <Rimling.UI.Unit.Tts>pro 300 gesprochene Zeichen</Rimling.UI.Unit.Tts>
   <Rimling.UI.Voice.Device>Mikrofon</Rimling.UI.Voice.Device>
   <Rimling.UI.Voice.DeviceDefault>Standard-Mikrofon</Rimling.UI.Voice.DeviceDefault>
   <Rimling.UI.Voice.EngineCustom>Nutzt den Sprechdienst, den du unter "Eigene" eingetragen hast.</Rimling.UI.Voice.EngineCustom>
@@ -368,7 +366,7 @@
   <Rimling.UI.Voice.LanguageNote>Leer lassen, um die Spielsprache zu nutzen (gerade: {0}).</Rimling.UI.Voice.LanguageNote>
   <Rimling.UI.Voice.MacNote>Hinweis: Auf dem Mac darf RimWorld meistens nicht aufs Mikrofon zugreifen. Dann schaltet Rimling einfach aufs Tippen um.</Rimling.UI.Voice.MacNote>
   <Rimling.UI.Voice.MicEnable>Mikrofon benutzen</Rimling.UI.Voice.MicEnable>
-  <Rimling.UI.Voice.MicFail>Es kam kein Ton an ({0}). Rimling nutzt dann das Tippen.</Rimling.UI.Voice.MicFail>
+  <Rimling.UI.Voice.MicFail>Es kam kein Ton an ({0}). Rimling schaltet aufs Tippen um.</Rimling.UI.Voice.MicFail>
   <Rimling.UI.Voice.MicOk>Dein Mikrofon funktioniert!</Rimling.UI.Voice.MicOk>
   <Rimling.UI.Voice.MicTest>Mikrofon testen</Rimling.UI.Voice.MicTest>
   <Rimling.UI.Voice.MicTestTip>Nimmt etwa 1,5 Sekunden auf und prüft, ob Ton ankommt.</Rimling.UI.Voice.MicTestTip>
@@ -384,7 +382,7 @@
   <Rimling.UI.Voice.TestFail>Die Stimme hat nicht funktioniert: {0}</Rimling.UI.Voice.TestFail>
   <Rimling.UI.Voice.TestOk>Fertig. Hast du Rimling gehört?</Rimling.UI.Voice.TestOk>
   <Rimling.UI.Voice.Testing>Spricht...</Rimling.UI.Voice.Testing>
-  <Rimling.UI.Voice.TryAgain>Mikrofon nochmal versuchen</Rimling.UI.Voice.TryAgain>
+  <Rimling.UI.Voice.TryAgain>Erneut versuchen</Rimling.UI.Voice.TryAgain>
   <Rimling.UI.Voice.Volume>Lautstärke der Stimme: {0} %</Rimling.UI.Voice.Volume>
   <Rimling.UI.VoiceOut.Babble>Niedliche Laute</Rimling.UI.VoiceOut.Babble>
   <Rimling.UI.VoiceOut.Babble.Desc>Rimling brabbelt in seiner eigenen kleinen Sprache, während du liest. Kostenlos.</Rimling.UI.VoiceOut.Babble.Desc>
@@ -392,6 +390,25 @@
   <Rimling.UI.VoiceOut.Off.Desc>Rimling schreibt nur. Keine Geräusche.</Rimling.UI.VoiceOut.Off.Desc>
   <Rimling.UI.VoiceOut.Speech>Echte Stimme</Rimling.UI.VoiceOut.Speech>
   <Rimling.UI.VoiceOut.Speech.Desc>Rimling liest seine Antworten laut vor.</Rimling.UI.VoiceOut.Speech.Desc>
-  <Rimling.UI.Plan.All>Alles machen</Rimling.UI.Plan.All>
+  <Rimling.UI.Plan.All>Alles tun</Rimling.UI.Plan.All>
   <Rimling.UI.Plan.AllTip>Das hier und alles Weitere für diesen Auftrag erledigen, ohne nochmal zu fragen.</Rimling.UI.Plan.AllTip>
+  <!-- Plan cards of outside programs, cost units, connection file, CLI install help and Antigravity OK -->
+  <Rimling.UI.Plan.TitleForeign>Ein anderes KI-Programm möchte gern...</Rimling.UI.Plan.TitleForeign>
+  <Rimling.UI.OR.StepsNote>Eine Antwort braucht meist einen bis wenige Denkschritte; größere Aufgaben mit vielen Aktionen mehr (siehe "Werkzeug-Schritte pro Antwort" im Reiter "Verhalten").</Rimling.UI.OR.StepsNote>
+  <Rimling.UI.Adv.McpFile>Verbindungsdaten für andere KI-Programme in einer Datei speichern</Rimling.UI.Adv.McpFile>
+  <Rimling.UI.Adv.McpFileTip>Damit finden KI-Programme auf diesem Computer Rimlings MCP-Server selbst, ohne dass du Adresse und Token kopieren musst.</Rimling.UI.Adv.McpFileTip>
+  <Rimling.UI.Adv.McpFileNote>Nur nötig, wenn du eigene KI-Werkzeuge anschließt – für den Abo-Weg brauchst du das nicht. Die Datei enthält den geheimen Token und liegt in deinem RimWorld-Speicherordner (Rimling/mcp-connection.json). Sie wird gelöscht, wenn du RimWorld beendest oder das hier ausschaltest.</Rimling.UI.Adv.McpFileNote>
+  <Rimling.UI.Cli.Install>So installierst du es</Rimling.UI.Cli.Install>
+  <Rimling.UI.Cli.InstallTip>Öffnet die offizielle Installationsseite in deinem Browser.</Rimling.UI.Cli.InstallTip>
+  <Rimling.UI.Cli.InstallHint.ClaudeCode>Claude Code ist ein eigenes Programm für dein Claude-Abo. Installier es mit Hilfe der offiziellen Seite (zum Beispiel im Terminal: npm install -g @anthropic-ai/claude-code), melde dich einmal an und drück dann auf "Nochmal suchen".</Rimling.UI.Cli.InstallHint.ClaudeCode>
+  <Rimling.UI.Cli.InstallHint.Codex>Codex ist ein eigenes Programm für deinen ChatGPT-Tarif. Installier es mit Hilfe der offiziellen Seite (zum Beispiel im Terminal: npm install -g @openai/codex), melde dich einmal an und drück dann auf "Nochmal suchen".</Rimling.UI.Cli.InstallHint.Codex>
+  <Rimling.UI.Cli.InstallHint.Antigravity>Antigravity ist ein eigenes Programm von Google. Installier es mit Hilfe der offiziellen Seite, melde dich einmal mit deinem Google-Konto an und drück dann auf "Nochmal suchen".</Rimling.UI.Cli.InstallHint.Antigravity>
+  <Rimling.UI.Cli.PathInSettings>Hast du es an einem ungewöhnlichen Ort installiert? Dann kannst du später in den Mod-Einstellungen eintragen, wo das Programm liegt: Reiter "Abo (CLI)", Abschnitt "Für Fortgeschrittene".</Rimling.UI.Cli.PathInSettings>
+  <Rimling.UI.Cli.LoginTerminal>Ein Terminal-Fenster öffnet sich – folge dort den Schritten.</Rimling.UI.Cli.LoginTerminal>
+  <Rimling.UI.Cli.LoginTipAgy>Öffnet Antigravity in einem Terminal-Fenster; melde dich dort mit deinem Google-Konto an.</Rimling.UI.Cli.LoginTipAgy>
+  <Rimling.UI.Cli.AgyConsent>Einverstanden: Rimling darf seinen eigenen Hilfsordner für Antigravity anlegen (er verweist auf meine Google-Anmeldung)</Rimling.UI.Cli.AgyConsent>
+  <Rimling.UI.Cli.AgyConsentTip>Antigravity ist experimentell. Lies zuerst die Erklärung in der Karte darüber. Du kannst dein OK jederzeit zurücknehmen; dann entfernt Rimling den Verweis wieder.</Rimling.UI.Cli.AgyConsentTip>
+  <Rimling.UI.Cli.AgyConsentOn>OK gegeben. Nimm den Haken raus, um es zurückzunehmen – dann entfernt Rimling den Verweis auf deine Google-Anmeldung.</Rimling.UI.Cli.AgyConsentOn>
+  <Rimling.UI.Cli.AgyConsentOff>Rimling kann Antigravity erst nutzen, wenn du hier einen Haken setzt.</Rimling.UI.Cli.AgyConsentOff>
+  <Rimling.UI.Setup.WarnAgyConsent>Antigravity braucht zuerst dein OK: Setz den Haken unter seiner Karte.</Rimling.UI.Setup.WarnAgyConsent>
 </LanguageData>

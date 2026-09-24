@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using Rimling.Core;
 
@@ -31,14 +32,17 @@ namespace Rimling.Cli
                     return Detached(cmd, new List<string> { "/d", "/c", "start", "", script }, out error);
                 }
 
-                string sh = Path.Combine(tmp, CliPaths.IsMac ? "rimling-signin.command" : "rimling-signin.sh");
+                string scriptDir = NewPrivateDir(tmp, out error);
+                if (scriptDir == null) return false;
+                string sh = Path.Combine(scriptDir, CliPaths.IsMac ? "rimling-signin.command" : "rimling-signin.sh");
                 var body = new StringBuilder("#!/bin/sh\ncd \"$HOME\"\n");
                 body.Append(CliArgs.ShellQuote(exe));
                 if (args != null) foreach (var a in args) body.Append(' ').Append(CliArgs.ShellQuote(a));
                 body.Append("\necho\necho \"Rimling: you can close this window now.\"\n");
                 if (!CliPaths.IsMac) body.Append("sleep 600\n");
-                CliPaths.WriteText(sh, body.ToString());
-                CliPosix.Chmod(sh, Convert.ToInt32("755", 8));
+                var bytes = CliPaths.Utf8NoBom.GetBytes(body.ToString());
+                using (var fs = new FileStream(sh, FileMode.CreateNew, FileAccess.Write)) fs.Write(bytes, 0, bytes.Length);
+                if (!CliPosix.Chmod(sh, Convert.ToInt32("700", 8))) { error = "could not make the sign-in script runnable"; return false; }
 
                 if (CliPaths.IsMac)
                 {
@@ -75,6 +79,44 @@ namespace Rimling.Cli
                 error = e.Message;
                 return false;
             }
+        }
+
+        static readonly object dirGate = new object();
+        static readonly List<KeyValuePair<string, DateTime>> oldDirs = new List<KeyValuePair<string, DateTime>>();
+
+        // A fresh folder with an unguessable name that only the current user can open (0700). /tmp is shared on
+        // Linux: with a fixed file name another account could plant or swap the script between writing and running.
+        // Folders of earlier sign-ins are removed once they are old enough that their terminal has read the script.
+        static string NewPrivateDir(string tmp, out string error)
+        {
+            error = null;
+            lock (dirGate)
+            {
+                for (int i = oldDirs.Count - 1; i >= 0; i--)
+                {
+                    if (DateTime.UtcNow - oldDirs[i].Value < TimeSpan.FromMinutes(15)) continue;
+                    try { Directory.Delete(oldDirs[i].Key, true); } catch (Exception) { }
+                    oldDirs.RemoveAt(i);
+                }
+            }
+            var rnd = new byte[16];
+            for (int attempt = 0; attempt < 5; attempt++)
+            {
+                using (var rng = RandomNumberGenerator.Create()) rng.GetBytes(rnd);
+                string dir = Path.Combine(tmp, "rimling-signin-" + BitConverter.ToString(rnd).Replace("-", "").ToLowerInvariant());
+                if (Directory.Exists(dir) || File.Exists(dir)) continue;
+                Directory.CreateDirectory(dir);
+                if (!CliPosix.Chmod(dir, Convert.ToInt32("700", 8)))
+                {
+                    try { Directory.Delete(dir, true); } catch (Exception) { }
+                    error = "could not protect the sign-in folder";
+                    return null;
+                }
+                lock (dirGate) oldDirs.Add(new KeyValuePair<string, DateTime>(dir, DateTime.UtcNow));
+                return dir;
+            }
+            error = "could not create the sign-in folder";
+            return null;
         }
 
         // Starts a program without redirects and without waiting (the player's window is not ours to kill).

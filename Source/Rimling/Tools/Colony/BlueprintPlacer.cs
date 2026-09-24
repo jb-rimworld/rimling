@@ -116,10 +116,40 @@ namespace Rimling.Tools.Colony
             return n;
         }
 
+        // A player blueprint or unfinished frame a placement replaced, so undo can plan it again.
+        public sealed class Memo { public BuildableDef def; public ThingDef stuff; public IntVec3 cell; public Rot4 rot; }
+
+        // The player's blueprints/frames Place is about to destroy (same rules as Place below). ours: blueprints this
+        // same batch placed earlier; they are not the player's plans.
+        static void RememberReplaced(Item it, Map map, List<Memo> into, ICollection<Thing> ours)
+        {
+            var bpDef = it.def.blueprintDef;
+            foreach (var c in GenAdj.OccupiedRect(it.cell, it.rot, it.def.Size))
+            {
+                if (!c.InBounds(map)) continue;
+                foreach (var t in map.thingGrid.ThingsListAt(c))
+                {
+                    if (t == null || t.Destroyed || t.Faction != Faction.OfPlayer || !(t is Blueprint_Build || t is Frame)) continue;
+                    if (ours != null && ours.Contains(t)) continue;
+                    bool goes = (c == it.cell && t is Frame f && bpDef.replaceTags.NotNullAndContainsAnyElement(f.def.replaceTags)) || GenSpawn.SpawningWipes(bpDef, t.def);
+                    if (!goes) continue;
+                    var bd = t.def.entityDefToBuild;
+                    if (bd == null || into.Any(m => m.cell == t.Position && m.def == bd)) continue;
+                    into.Add(new Memo { def = bd, stuff = t is Blueprint_Build b ? b.stuffToUse : t.Stuff, cell = t.Position, rot = t.Rotation });
+                }
+            }
+        }
+
         // Mirrors Designator_Build.DesignateSingleCell (without god mode / instant build).
-        public static Thing Place(Item it, Map map)
+        // replaced: collects the player's blueprints/frames this placement destroys (for undo), may be null;
+        // ours: blueprints the same batch placed before (never recorded as the player's).
+        public static Thing Place(Item it, Map map, List<Memo> replaced = null, ICollection<Thing> ours = null)
         {
             var c = it.cell;
+            if (replaced != null)
+            {
+                try { RememberReplaced(it, map, replaced, ours); } catch (Exception e) { LogOnce("remember replaced", e); }
+            }
             var thingList = c.GetThingList(map);
             for (int i = thingList.Count - 1; i >= 0; i--)
                 if (thingList[i] is Frame frame && it.def.blueprintDef.replaceTags.NotNullAndContainsAnyElement(frame.def.replaceTags))
@@ -139,22 +169,41 @@ namespace Rimling.Tools.Colony
         }
 
         // What we placed. Blueprints are replaced by Frames once construction starts, so undo looks them up by cell + def.
-        public sealed class Placed { public BuildableDef def; public IntVec3 cell; public Map map; }
+        // replaced: the player's earlier plans this placement destroyed; undo plans them again.
+        public sealed class Placed { public BuildableDef def; public IntVec3 cell; public Map map; public List<Memo> replaced; }
 
-        public static Placed Record(Item it, Map map) => new Placed { def = it.def, cell = it.cell, map = map };
+        public static Placed Record(Item it, Map map, List<Memo> replaced = null) => new Placed { def = it.def, cell = it.cell, map = map, replaced = replaced };
 
-        // Undo/rollback: cancels what is still a blueprint or an unfinished frame (frames refund their materials like the Cancel tool).
-        // Finished buildings are left alone.
+        // Undo/rollback: cancels what is still a blueprint or an unfinished frame (frames refund their materials like the Cancel tool),
+        // then plans the player's replaced blueprints/frames again as blueprints where that is still possible without
+        // replacing anything newer. Finished buildings are left alone.
         public static int Remove(IEnumerable<Placed> placed)
         {
+            var list = placed.Where(p => p != null).ToList();
             int n = 0;
-            foreach (var p in placed.ToList())
+            foreach (var p in list)
             {
-                if (p?.map == null || !Find.Maps.Contains(p.map) || !p.cell.InBounds(p.map)) continue;
+                if (p.map == null || !Find.Maps.Contains(p.map) || !p.cell.InBounds(p.map)) continue;
                 foreach (var t in p.cell.GetThingList(p.map).ToList())
                 {
                     if (t == null || t.Destroyed || t.Faction != Faction.OfPlayer || t.Position != p.cell) continue;
                     if ((t is Blueprint_Build || t is Frame) && t.def.entityDefToBuild == p.def) { t.Destroy(DestroyMode.Cancel); n++; }
+                }
+            }
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                var p = list[i];
+                if (p.replaced == null || p.replaced.Count == 0 || p.map == null || !Find.Maps.Contains(p.map)) continue;
+                foreach (var m in p.replaced)
+                {
+                    if (m?.def == null) continue;
+                    try
+                    {
+                        var item = new Item { def = m.def, stuff = m.stuff, cell = m.cell, rot = m.rot };
+                        if (!m.cell.InBounds(p.map) || !Check(item, p.map).Accepted || CountWipes(item, p.map) > 0) continue;
+                        Place(item, p.map);
+                    }
+                    catch (Exception e) { LogOnce("restore replaced blueprint", e); }
                 }
             }
             return n;

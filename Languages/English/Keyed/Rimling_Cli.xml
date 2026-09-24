@@ -26,12 +26,12 @@
   <Rimling.Cli.Login.VisitUrl>If no browser window opened, visit this address: {0}</Rimling.Cli.Login.VisitUrl>
 
   <!-- explanations (incl. how it is paid for) -->
-  <Rimling.Cli.Explain.ClaudeCode>Rimling uses the Claude Code program that is already installed on your computer and signed in to your Claude account. It starts it quietly in the background and only lets it use Rimling's game tools – it gets no access to your files.\n\nCost: this runs on your Claude subscription's extra usage credit for programs (Agent SDK credit: Pro 20 $, Max 100–200 $ per month); after that, normal API prices apply.</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.ClaudeCode>Rimling uses the Claude Code program that is already installed on your computer and signed in to your Claude account. It starts it quietly in the background and only lets it use Rimling's game tools – it gets no access to your files.\n\nCost: this uses your Claude subscription and counts against its usage limits. How much is included depends on your plan – you can see the details in your Claude account.</Rimling.Cli.Explain.ClaudeCode>
   <Rimling.Cli.Explain.Codex>Rimling uses the Codex program that is already installed on your computer and signed in with your ChatGPT account. It starts it quietly in the background and only lets it use Rimling's game tools – no commands, no file changes, no web.\n\nCost: this counts against your ChatGPT plan's weekly Codex limit.</Rimling.Cli.Explain.Codex>
-  <Rimling.Cli.Explain.Antigravity>Experimental. Rimling uses Google's Antigravity program (agy) that is signed in with your Google account.\n\nCost: it uses your Google AI plan.\n\nTo leave your normal Antigravity settings untouched, Rimling needs a private helper folder that links to your Google login. Rimling only creates it after you agree, and removes the link again if you take your OK back.\n\nHeads-up: Antigravity uses a lot of tokens per question (often 13,000–40,000), so your plan's limit can run out faster than with the other programs.</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.Antigravity>Experimental. Rimling uses Google's Antigravity program (agy) that is signed in with your Google account.\n\nCost: it uses your Google AI plan.\n\nTo leave your normal Antigravity settings untouched, Rimling needs a private helper folder that links to your Google login. Antigravity keeps that login fresh through the link, so it updates your login file now and then. Rimling only creates the folder after you agree, and removes the link again if you take your OK back.\n\nPlease note: Antigravity is a full AI assistant with its own tools. Rimling switches off everything it can (commands, changing files, web pages, web search) and blocks your personal folders. Still, Antigravity might be able to read files on this computer and send parts of them to Google. Only agree if that's okay for you.\n\nHeads-up: Antigravity uses a lot of tokens per question (often 13,000–40,000), so your plan's limit can run out faster than with the other programs.</Rimling.Cli.Explain.Antigravity>
 
   <!-- errors -->
-  <Rimling.Cli.Err.McpOff>Rimling's tool server is off (Settings → Advanced).</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.McpOff>Rimling's MCP server is off. Tick “Turn on the MCP server” in Rimling's settings, tab “Advanced”.</Rimling.Cli.Err.McpOff>
   <Rimling.Cli.Err.NoMessage>There was nothing to send.</Rimling.Cli.Err.NoMessage>
   <Rimling.Cli.Err.StartFailed>{0} couldn't be started ({1}).</Rimling.Cli.Err.StartFailed>
   <Rimling.Cli.Err.Crashed>{0} stopped unexpectedly. Rimling will restart it with your next message.</Rimling.Cli.Err.Crashed>
@@ -42,10 +42,11 @@
   <Rimling.Cli.Err.NotSignedIn>{0} isn't signed in. Open Rimling's settings and click “Log in”.</Rimling.Cli.Err.NotSignedIn>
   <Rimling.Cli.Err.Limit>Your plan's limit for {0} is used up for now. Try again later, or pick another AI in the settings.</Rimling.Cli.Err.Limit>
   <Rimling.Cli.Err.Model>The AI model “{1}” isn't available in {0}. Pick another model in Rimling's settings.</Rimling.Cli.Err.Model>
-  <Rimling.Cli.Err.ToolsNotConnected>{0} couldn't connect to Rimling's tool server. Try again, or restart the tool server in Settings → Advanced.</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.ToolsNotConnected>{0} couldn't connect to Rimling's MCP server. Try again, or click “Restart server” in Rimling's settings, tab “Advanced”.</Rimling.Cli.Err.ToolsNotConnected>
   <Rimling.Cli.Err.Failed>{0} reported a problem: {1}</Rimling.Cli.Err.Failed>
-  <Rimling.Cli.Err.AgyConsent>Antigravity is experimental and needs your OK first (Settings → Connection).</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyConsent>Antigravity is experimental and needs your OK first: tick the box under Antigravity in Rimling's settings, tab “Subscription (CLI)”.</Rimling.Cli.Err.AgyConsent>
   <Rimling.Cli.Err.AgyNotSignedIn>Antigravity isn't signed in on this computer. Open Antigravity once and sign in with your Google account.</Rimling.Cli.Err.AgyNotSignedIn>
   <Rimling.Cli.Err.AgyLink>Rimling couldn't set up its private helper folder for {0} ({1}).</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.AgyPrivate>Rimling couldn't lock its private helper folder for {0} so that only you can open it. To keep your login safe, {0} wasn't started. Check that your RimWorld save folder is on a normal drive of this computer.</Rimling.Cli.Err.AgyPrivate>
   <Rimling.Cli.Err.CodexForeignTools>{0} may still have your own tool connections (MCP servers) switched on, and Rimling couldn't turn them off for its chats. To keep your computer safe, Rimling won't use {0} like this. Turn those connections off in {0}'s own settings, or pick another AI in Rimling's settings.</Rimling.Cli.Err.CodexForeignTools>
 </LanguageData>

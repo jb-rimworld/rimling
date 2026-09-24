@@ -18,6 +18,7 @@ namespace Rimling.Brain
             try
             {
                 ConversationStore.NewGameMarker = Current.Game;
+                SignalRaiser.MarkGameReady();
                 SignalRaiser.Raise(SignalKind.NewGameStarted, 0, "A new colony was founded", GlobalTargetInfo.Invalid);
             }
             catch (Exception e) { BrainLog.Exception("new game signal", e); }
@@ -30,7 +31,11 @@ namespace Rimling.Brain
     {
         static void Postfix()
         {
-            try { SignalRaiser.Raise(SignalKind.GameLoaded, 0, "A saved game was loaded", GlobalTargetInfo.Invalid); }
+            try
+            {
+                SignalRaiser.MarkGameReady();
+                SignalRaiser.Raise(SignalKind.GameLoaded, 0, "A saved game was loaded", GlobalTargetInfo.Invalid);
+            }
             catch (Exception e) { BrainLog.Exception("loaded game signal", e); }
         }
     }

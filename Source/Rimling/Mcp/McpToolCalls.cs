@@ -20,10 +20,14 @@ namespace Rimling.Mcp
 
         // ---------- tools/list ----------
 
+        // Every tool the permission level allows, on EVERY screen: CLI clients fetch this list once when they connect
+        // and keep it for the whole conversation (no listChanged notifications), so a list filtered by the current
+        // screen would hide the new-game setup tools from a chat started in the main menu. Whether a tool works on
+        // the current screen is checked when it is called (wrong_scope); the description says where it works.
         public static JsonValue ListTools()
         {
             List<ToolDef> defs;
-            try { defs = RimlingMainThread.Run(() => ToolRegistry.Available(), ListTimeoutMs); }
+            try { defs = RimlingMainThread.Run(() => ToolRegistry.Available(ToolScope.Any), ListTimeoutMs); }
             catch (TimeoutException) { throw new McpRpcException(McpRpc.InternalError, GameBusyMessage); }
             var s = RimlingMod.Settings;
             bool askFirst = s != null && s.confirmMode == ConfirmMode.AskFirst;
@@ -41,6 +45,8 @@ namespace Rimling.Mcp
 
             bool mayChange = d.Mutates || d.Name == BatchTool;
             string desc = d.Description ?? "";
+            string where = ScopeNote(d.Scope);
+            if (where != null) desc += " [" + where + "]";
             if (d.Mutates) desc += askFirst ? " [Changes the game; waits for the player's approval in-game.]" : " [Changes the game.]";
             var annotations = JsonValue.NewObject()
                 .Set("readOnlyHint", !mayChange)
@@ -54,9 +60,21 @@ namespace Rimling.Mcp
                 .Set("annotations", annotations);
         }
 
+        // English, for the model. null = works everywhere.
+        static string ScopeNote(ToolScope scope)
+        {
+            if ((scope & ToolScope.Any) == ToolScope.Any || scope == 0) return null;
+            var parts = new List<string>();
+            if ((scope & ToolScope.MainMenu) != 0) parts.Add("in the main menu");
+            if ((scope & ToolScope.PreGame) != 0) parts.Add("during new-game setup");
+            if ((scope & ToolScope.InGame) != 0) parts.Add("in a loaded colony");
+            return "Only works " + string.Join(" or ", parts.ToArray()) + ".";
+        }
+
         // ---------- tools/call ----------
 
-        public static JsonValue CallTool(JsonValue prms)
+        // agent: authenticated with the AgentToken, i.e. Rimling's own CLI brain session.
+        public static JsonValue CallTool(JsonValue prms, bool agent = false)
         {
             if (prms == null || !prms.IsObject) throw new McpRpcException(McpRpc.InvalidParams, "Invalid params: expected {\"name\": ..., \"arguments\": {...}}.");
             string name = prms.GetString("name");
@@ -79,7 +97,7 @@ namespace Rimling.Mcp
             if (missing != null) r = ToolResult.Fail("invalid_args", "Missing required argument(s): " + missing + ". See the tool's inputSchema.");
             else
             {
-                try { r = Execute(def, args) ?? ToolResult.Fail("failed", "The tool returned nothing."); }
+                try { r = Execute(def, args, agent) ?? ToolResult.Fail("failed", "The tool returned nothing."); }
                 catch (TimeoutException) { r = ToolResult.Fail("failed", GameBusyMessage); }
                 catch (Exception e)
                 {
@@ -109,19 +127,45 @@ namespace Rimling.Mcp
             return missing == null ? null : string.Join(", ", missing);
         }
 
-        static ToolResult Execute(ToolDef def, JsonValue args)
+        static ToolResult Execute(ToolDef def, JsonValue args, bool agent)
         {
-            var caller = Caller;
+            var caller = Caller;                         // how the call is recorded (ActionLog, plan card)
+            // The Brain's CLI turn this call belongs to: only calls of Rimling's own CLI session (AgentToken) are
+            // bound to it; its policy, action budget, cancellation and "do all of it" trust apply. Calls with the
+            // normal token come from external clients: never bound to a Brain turn, so they never inherit the
+            // autopilot's opt-in or a turn's trust and always follow the normal approval rules. The game generation
+            // is captured now so nothing is applied to a game loaded while the call waited.
+            var turn = agent ? AgentTurnContext.Current : null;
+            int gameGen = AgentTurnContext.GameGeneration;
             string batchId = "mcp-" + Interlocked.Increment(ref batchSeq);
             PlannedCall held = null;
 
-            bool needsApproval = PlanBroker.NeedsApproval(def, caller);
-            if (needsApproval && def.Name == BatchTool) needsApproval = BatchNeedsApproval(args, caller);
+            // Rimling's own CLI only acts inside a Brain turn: after the turn ended (cancelled, finished, game
+            // changed) its late calls may still read, but never change anything or raise a card.
+            if (agent && turn == null && (def.Mutates || def.Name == BatchTool || def.Name == AgentTurn.RememberTool))
+                return ToolResult.Fail("cancelled", AgentTurn.EndedMessage);
+
+            if (turn != null)
+            {
+                if (turn.Ended) return ToolResult.Fail("cancelled", AgentTurn.EndedMessage);
+                // Refused up front, so the player never sees a card for something this turn may not do.
+                // apply_actions items are checked one by one when the batch runs.
+                var block = turn.PolicyBlock(def);
+                if (block != null) return block;
+                if (def.Mutates && def.Name != BatchTool && turn.OutOfActions) return turn.LimitReached();
+            }
+
+            // Approval follows the turn's caller (Autopilot turns act without cards; the player opted in to that).
+            // Turns that may not change anything need no card either: forbidden changes are refused, offer_pact
+            // shows its own card (as in the in-process loop).
+            var approvalCaller = turn != null ? turn.Caller : caller;
+            bool needsApproval = (turn == null || turn.Policy == AgentTurnPolicy.Full) && PlanBroker.NeedsApproval(def, approvalCaller);
+            if (needsApproval && def.Name == BatchTool) needsApproval = BatchNeedsApproval(args, approvalCaller);
             if (needsApproval)
             {
                 // Preview first (also enforces tier + scope, so a forbidden call never bothers the player).
                 // For apply_actions the registry's preview lists every inner change on its own line.
-                var preview = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { Caller = caller, DryRun = true, BatchId = batchId }, PreviewTimeoutMs);
+                var preview = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { Caller = caller, DryRun = true, BatchId = batchId, Turn = turn, GameGeneration = gameGen }, PreviewTimeoutMs);
                 if (!preview.Ok) return preview;
                 held = new PlannedCall
                 {
@@ -130,16 +174,19 @@ namespace Rimling.Mcp
                     Preview = string.IsNullOrEmpty(preview.Text) ? ToolRegistry.DefaultPreview(def, args) : preview.Text,
                     Tier = def.Name == BatchTool ? HighestInnerTier(args) : def.Tier
                 };
-                bool accepted = PlanBroker.HoldForApproval(held, caller);
+                bool accepted = PlanBroker.HoldForApproval(held, caller, turn: turn);
                 if (!accepted)
                 {
-                    var declined = ToolResult.Fail("declined_by_user", "The player declined this action (or did not answer in time). Do not retry it unless the player asks for it.");
+                    var declined = turn != null && turn.Ended
+                        ? ToolResult.Fail("cancelled", AgentTurn.EndedMessage)
+                        : ToolResult.Fail("declined_by_user", "The player declined this action (or did not answer in time). Do not retry it unless the player asks for it.");
                     held.Result = declined;
                     return declined;
                 }
             }
 
-            var result = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { Caller = caller, BatchId = batchId }, CallTimeoutMs);
+            // ToolRegistry re-checks turn, cancellation and game on the main thread right before anything changes.
+            var result = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { Caller = caller, BatchId = batchId, Turn = turn, GameGeneration = gameGen }, CallTimeoutMs);
             if (held != null) held.Result = result;
             return result;
         }

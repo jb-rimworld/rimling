@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Beschreibungen der drei eingebauten Begleiter (Tooltip in der Auswahl). Die Namen bleiben Namen. -->
+  <Rimling_Pip.description>Ein geborgenes Archotech-Fragment in einer kleinen runden Hülle. Neugierig, genau und schnell begeistert von blinkenden Lichtern.</Rimling_Pip.description>
+  <Rimling_Muffy.description>Ein flauschiges Muffalo-Kalb, das in deine Kolonie gestapft ist und beschlossen hat zu bleiben. Sanft, verschlafen und immer für einen Snack zu haben.</Rimling_Muffy.description>
+  <Rimling_Scuttle.description>Ein Rimkrabben-Plünderer in einer geflickten Schrott-Hülle. Liebt glänzende Dinge, schlaue Pläne und ein gutes Geschäft.</Rimling_Scuttle.description>
+</LanguageData>

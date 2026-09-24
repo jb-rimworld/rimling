@@ -58,6 +58,13 @@ namespace Rimling.UI
             }
             if (!string.IsNullOrEmpty(copiedMsg) && Time.realtimeSinceStartup < copiedUntil) Note(l, copiedMsg, Good);
 
+            // Optional file with address + token so other AI programs on this computer can connect by themselves
+            // (the Mcp module writes/removes it within ~0.5 s of a change and removes it when the game stops).
+            bool file = s.mcpWriteConnectionFile;
+            l.CheckboxLabeled(T("Rimling.UI.Adv.McpFile"), ref file, T("Rimling.UI.Adv.McpFileTip"));
+            if (file != s.mcpWriteConnectionFile) { s.mcpWriteConnectionFile = file; SettingsApplier.MarkSave(); }
+            Note(l, T("Rimling.UI.Adv.McpFileNote"));
+
             SubHeader(l, T("Rimling.UI.Adv.DebugTitle"));
             bool dbg = s.debugLog;
             l.CheckboxLabeled(T("Rimling.UI.Adv.DebugLog"), ref dbg, T("Rimling.UI.Adv.DebugLogTip"));
@@ -114,6 +121,7 @@ namespace Rimling.UI
                 }
                 portBuffer = null;
                 BehaviourSection.ResetBuffers();
+                ClearFieldBuffers();
                 SettingsApplier.MarkApi();
                 SettingsApplier.MarkCli();
                 SettingsApplier.Flush(true);

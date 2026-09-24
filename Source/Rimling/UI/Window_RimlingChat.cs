@@ -96,11 +96,20 @@ namespace Rimling.UI
             windowRect = new Rect(x, y, size.x, size.y).Rounded();
         }
 
+        // Chat windows that were opened and not cleaned up yet. Going between the main menu and a game replaces the
+        // whole window stack without closing its windows (PreClose never runs), so UiModule asks CleanupOrphans()
+        // regularly to release windows that are no longer part of the current stack.
+        static readonly List<Window_RimlingChat> live = new List<Window_RimlingChat>();
+        bool cleanedUp;
+
         public override void PostOpen()
         {
             base.PostOpen();
+            cleanedUp = false;
+            if (!live.Contains(this)) live.Add(this);
             try { RimlingServices.Voice?.PlaySfx("pop"); } catch { }
             Subscribe();
+            ActionLog.Changed -= OnActionsChanged;
             ActionLog.Changed += OnActionsChanged;
             transcript.ScrollToBottom();
         }
@@ -108,6 +117,15 @@ namespace Rimling.UI
         public override void PreClose()
         {
             base.PreClose();
+            Cleanup(false);
+        }
+
+        // Idempotent. Releases the static event subscriptions, the microphone and the text focus.
+        void Cleanup(bool orphaned)
+        {
+            live.Remove(this);
+            if (cleanedUp) return;
+            cleanedUp = true;
             lastSize = new Vector2(windowRect.width, windowRect.height);
             if (holdingMic)
             {
@@ -117,13 +135,31 @@ namespace Rimling.UI
             Unsubscribe();
             ActionLog.Changed -= OnActionsChanged;
             SettingsApplier.Flush(true);
-            if (inputFocused)
+            // An orphan must not steal the text focus of a chat window already open in the new scene.
+            if (inputFocused && (!orphaned || live.Count == 0))
             {
                 // RimWorld keeps keyboard focus on a closed window's text field; drop it so key bindings
                 // that check for typing (e.g. push-to-talk) keep working after the chat is closed.
-                inputFocused = false;
                 inputFocusFrame = -100;
                 try { GUIUtility.keyboardControl = 0; } catch { }
+            }
+            inputFocused = false;
+        }
+
+        // MAIN THREAD (UiModule, ~every 0.5 s). Cleans up chat windows left behind by a scene change.
+        public static void CleanupOrphans()
+        {
+            if (live.Count == 0) return;
+            WindowStack stack;
+            try { stack = Find.WindowStack; } catch { stack = null; }
+            if (stack == null) return;
+            for (int i = live.Count - 1; i >= 0; i--)
+            {
+                var w = live[i];
+                bool inStack;
+                try { inStack = stack.Windows.Contains(w); } catch { inStack = true; }
+                if (inStack) continue;
+                try { w.Cleanup(true); } catch (Exception e) { UiLog.Warn("chat orphan cleanup", e); live.Remove(w); }
             }
         }
 
@@ -152,6 +188,12 @@ namespace Rimling.UI
             base.WindowUpdate();
             if (windowRect.width < 360f) windowRect.width = 360f;
             if (windowRect.height < 380f) windowRect.height = 380f;
+            // While typing, the window absorbs input around it so key presses never reach game hotkeys. A mouse
+            // press is different: it must reach the window it lands on (inspect pane, architect ...) on the first
+            // click instead of being swallowed while the typing focus is dropped. WindowUpdate runs before this
+            // frame's GUI events, so the press is let through; the click outside then ends the typing focus.
+            if (absorbInputAroundWindow && (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2)))
+                absorbInputAroundWindow = false;
             if (holdingMic && !Input.GetMouseButton(0))
             {
                 holdingMic = false;
@@ -309,11 +351,8 @@ namespace Rimling.UI
             foreach (CompanionMode m in Enum.GetValues(typeof(CompanionMode)))
             {
                 var mm = m;
-                var o = new FloatMenuOption((s.mode == m ? "> " : "") + ModeLabel(m) + ": " + ModeDesc(m), () =>
-                {
-                    s.mode = mm;
-                    SettingsApplier.MarkSave();
-                });
+                // Same path as the creature's menu: Autopilot asks first, leaving it stops a running autopilot turn.
+                var o = new FloatMenuOption((s.mode == m ? "> " : "") + ModeLabel(m) + ": " + ModeDesc(m), () => RequestMode(s, mm));
                 opts.Add(o);
             }
             Find.WindowStack.Add(new FloatMenu(opts));

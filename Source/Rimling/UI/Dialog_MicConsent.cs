@@ -48,7 +48,7 @@ namespace Rimling.UI
             {
                 bodyService = service; bodyLang = lang; bodyWidth = -1f;
                 body = T("Rimling.UI.Mic.Body", service)
-                       + "\n\n" + T("Rimling.UI.Mic.Privacy")
+                       + "\n\n" + T("Rimling.UI.Mic.Privacy", service)
                        + "\n\n" + T("Rimling.UI.Mic.MacNote");
             }
             var outRect = new Rect(0f, 42f, inRect.width, inRect.height - 42f - 46f);

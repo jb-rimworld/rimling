@@ -68,6 +68,9 @@ namespace Rimling.Tools.Cheats
             });
         }
 
+        // Which permission fire_incident / start_condition will need for this def.
+        static string SafetyTag(bool gameOver, bool harmless) => gameOver ? " [ends the game: always refused]" : harmless ? "" : " [harmful: needs Destructive]";
+
         static List<string> BuildLines(string category, Map map, string filter)
         {
             var res = new List<string>();
@@ -77,14 +80,14 @@ namespace Rimling.Tools.Cheats
             {
                 case "incident":
                     foreach (var d in DefDatabase<IncidentDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ") [cat=" + d.category?.defName + "]");
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ") [cat=" + d.category?.defName + "]" + SafetyTag(CheatSafety.IsGameOverIncident(d), CheatSafety.IsHarmlessIncident(d)));
                     break;
                 case "quest":
                     foreach (var d in DefDatabase<QuestScriptDef>.AllDefsListForReading.Where(q => q.rootSelectionWeight > 0f))
                         if (F(d.defName)) res.Add(d.defName);
                     break;
                 case "item":
-                    foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.BaseMarketValue > 0f && t.category == ThingCategory.Item))
+                    foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.BaseMarketValue > 0f && t.category == ThingCategory.Item && ItemsPawnsToolsProvider.IsGivableItem(t)))
                         if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ", mv=" + (int)d.BaseMarketValue + ", stack=" + d.stackLimit + ")");
                     break;
                 case "weapon":
@@ -113,10 +116,11 @@ namespace Rimling.Tools.Cheats
                     break;
                 case "game_condition":
                     foreach (var d in DefDatabase<GameConditionDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")" + SafetyTag(CheatSafety.IsGameOverCondition(d), CheatSafety.IsHarmlessCondition(d)));
                     break;
                 case "disease":
-                    foreach (var d in DefDatabase<HediffDef>.AllDefsListForReading.Where(hd => hd.makesSickThought || hd.isBad))
+                    // Illnesses and conditions only (no injuries, lost body parts or implants — those need a specific body part).
+                    foreach (var d in DefDatabase<HediffDef>.AllDefsListForReading.Where(hd => hd.isBad && (hd.makesSickThought || hd.chronic || hd.lethalSeverity > 0f) && CheatCommon.CanInflictAsCondition(hd)))
                         if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
                     break;
                 case "mental_state":

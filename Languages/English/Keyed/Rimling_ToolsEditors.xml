@@ -92,6 +92,8 @@
   <Rimling.Editors.Pawn.TraitAdded>{0}: new trait {1}</Rimling.Editors.Pawn.TraitAdded>
   <Rimling.Editors.Pawn.TraitRemoved>{0}: trait {1} removed</Rimling.Editors.Pawn.TraitRemoved>
   <Rimling.Editors.Pawn.Skill>{0}: {1} set to {2}</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}: skills adjusted to the new backstory: {1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}: body shape now matches the new adulthood</Rimling.Editors.Pawn.BodyFromBackstory>
   <Rimling.Editors.Pawn.Passion>{0}: passion for {1} is now {2}</Rimling.Editors.Pawn.Passion>
   <Rimling.Editors.Passion.None>none</Rimling.Editors.Passion.None>
   <Rimling.Editors.Passion.Minor>interested</Rimling.Editors.Passion.Minor>
@@ -114,4 +116,8 @@
   <Rimling.Editors.Save.Preview>Save the game as '{0}'</Rimling.Editors.Save.Preview>
   <Rimling.Editors.Save.Done>Game saved as '{0}'</Rimling.Editors.Save.Done>
   <Rimling.Editors.Load.Preview>Load the saved game '{0}' (unsaved progress is lost)</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>Load the saved game '{0}'</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>Save the game to its own save '{0}' (Commitment mode)</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>Save the game as '{0}' and replace the existing save with that name</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>Game saved as '{0}' (the old save with that name was replaced)</Rimling.Editors.Save.DoneOverwrite>
 </LanguageData>

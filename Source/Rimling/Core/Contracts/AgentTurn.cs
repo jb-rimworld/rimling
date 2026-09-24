@@ -1,0 +1,170 @@
+using System;
+using System.Threading;
+using Verse;
+
+namespace Rimling.Core
+{
+    // What an agent turn may change (mirrors the Brain's ToolPolicy for turns whose CLI backend calls our tools
+    // itself through MCP).
+    public enum AgentTurnPolicy
+    {
+        Full,           // everything the permission tier allows; mutations follow the approval rules of the turn's caller
+        ReadsOnly,      // observation wakes: no mutations at all
+        ReadsPlusPact   // random wakes: reads + offer_pact (the pact card itself is the player's choice)
+    }
+
+    // One Brain turn whose CLI backend drives our tools through MCP. Created by AgentTurnContext.Begin; every MCP
+    // tools/call authenticated with the Brain's own AgentToken that arrives while it is current is bound to it: its
+    // policy, action budget, approval trust and cancellation apply to that call (calls with the normal token come
+    // from external clients and are never bound). Thread-safe.
+    public sealed class AgentTurn
+    {
+        public const string PactTool = "offer_pact";
+        public const string BatchTool = "apply_actions";
+        public const string RememberTool = "remember";   // not a game change, but writes lasting notes into the save
+        public const string EndedMessage = "This turn was stopped (cancelled, finished or the game changed). Nothing was changed. Do not retry.";
+
+        static int seq;
+
+        public readonly int TurnId;
+        public readonly ToolCaller Caller;          // Brain (chat) or Autopilot
+        public readonly AgentTurnPolicy Policy;
+        public readonly int MaxActions;
+        int actionsDone;
+        volatile bool ended;
+
+        public AgentTurn(ToolCaller caller, AgentTurnPolicy policy, int maxActions)
+        {
+            TurnId = Interlocked.Increment(ref seq);
+            Caller = caller;
+            Policy = policy;
+            MaxActions = maxActions <= 0 ? int.MaxValue : maxActions;
+        }
+
+        public bool Ended => ended;
+        public int ActionsDone => Volatile.Read(ref actionsDone);
+        public bool OutOfActions => ActionsDone >= MaxActions;
+        internal void MarkEnded() { ended = true; }
+
+        // Any thread. Would the turn's policy allow a real (non-dry-run) change with this tool at all? null = yes.
+        // apply_actions itself is only a container: its items are checked one by one.
+        public ToolResult PolicyBlock(ToolDef def)
+        {
+            // Saved notes steer every later turn, so automatic observation/random moments may not write them.
+            if (def != null && def.Name == RememberTool && Policy != AgentTurnPolicy.Full)
+                return ToolResult.Fail("not_allowed", "Notes can only be saved while talking with the player, not in this moment.");
+            if (def == null || !def.Mutates || def.Name == BatchTool) return null;
+            switch (Policy)
+            {
+                case AgentTurnPolicy.ReadsOnly:
+                    return ToolResult.Fail("not_allowed", "This is an observation-only moment: do not change anything now. Offer the change to the player instead.");
+                case AgentTurnPolicy.ReadsPlusPact:
+                    if (def.Name == PactTool) return null;
+                    return ToolResult.Fail("not_allowed", "Only offer_pact may change anything in this moment. Offer other changes to the player instead.");
+                default:
+                    return null;
+            }
+        }
+
+        public ToolResult LimitReached() =>
+            ToolResult.Fail("limit_reached", "Action limit for this turn reached (" + MaxActions + "). Report what you did instead.");
+
+        // Called right before a real mutation runs (main thread, or right before a worker tool starts). Checks that
+        // the turn is still running, the policy and the action budget, and reserves one action. null = go ahead.
+        public ToolResult BeforeMutation(ToolDef def)
+        {
+            if (ended) return ToolResult.Fail("cancelled", EndedMessage);
+            if (def == null || !def.Mutates || def.Name == BatchTool) return null;
+            var block = PolicyBlock(def);
+            if (block != null) return block;
+            if (Interlocked.Increment(ref actionsDone) > MaxActions)
+            {
+                Interlocked.Decrement(ref actionsDone);
+                return LimitReached();
+            }
+            return null;
+        }
+
+        // After a mutation reserved by BeforeMutation ran: failed attempts give their action back.
+        public void AfterMutation(ToolDef def, ToolResult result)
+        {
+            if (def == null || !def.Mutates || def.Name == BatchTool) return;
+            if (result == null || !result.Ok) Interlocked.Decrement(ref actionsDone);
+        }
+    }
+
+    // The agent turn the Brain's own CLI (AgentToken) MCP calls currently belong to (null: no Brain CLI turn is
+    // running). Calls from external clients (normal token) never belong to a turn and follow the normal approval
+    // rules. The Brain begins a turn when its CLI backend starts
+    // working and ends it when the turn finishes or is cancelled; ending declines the turn's pending approval holds
+    // and its "do all of it" trust. Also keeps a game generation counter (bumped whenever the active Game object
+    // changes), so work that started before a load / new game / return to the menu is never applied afterwards.
+    [RimlingStartup(2)]
+    public static class AgentTurnContext
+    {
+        static readonly object gate = new object();
+        static AgentTurn current;
+        static int gameGeneration;
+        static Game seenGame;        // main thread only
+        static bool subscribed;
+
+        public static void Init()
+        {
+            if (subscribed) return;
+            subscribed = true;
+            try { seenGame = Verse.Current.Game; } catch { seenGame = null; }
+            GameWatcher.GameChanged += RefreshGameGeneration;
+        }
+
+        public static void Shutdown()
+        {
+            if (subscribed) { GameWatcher.GameChanged -= RefreshGameGeneration; subscribed = false; }
+            End(Current);
+        }
+
+        // MAIN THREAD. Called by GameWatcher on a change and by ToolRegistry right before every guarded mutation
+        // (the queue is drained before GameWatcher looks each frame, so a change of the last frame is caught too).
+        public static void RefreshGameGeneration()
+        {
+            try
+            {
+                Game g = Verse.Current.Game;
+                if (ReferenceEquals(g, seenGame)) return;
+                seenGame = g;
+                Interlocked.Increment(ref gameGeneration);
+            }
+            catch (Exception e) { RLog.Exception("agent turn game change", e); }
+        }
+
+        // Any thread. Changes whenever the active Game object changes (load, new game, back to the menu).
+        public static int GameGeneration => Volatile.Read(ref gameGeneration);
+
+        public static AgentTurn Current { get { lock (gate) return current; } }
+
+        // Any thread. Starts a new agent turn (an older one still registered is ended first).
+        public static AgentTurn Begin(ToolCaller caller, AgentTurnPolicy policy, int maxActions)
+        {
+            var t = new AgentTurn(caller, policy, maxActions);
+            AgentTurn old;
+            lock (gate) { old = current; current = t; }
+            if (old != null) EndInternal(old);
+            return t;
+        }
+
+        // Any thread, idempotent. Ends the turn: its later MCP calls and still queued mutations are refused, its
+        // pending approval card is declined (the waiting MCP request returns) and its trust is dropped.
+        public static void End(AgentTurn turn)
+        {
+            if (turn == null) return;
+            lock (gate) { if (ReferenceEquals(current, turn)) current = null; }
+            EndInternal(turn);
+        }
+
+        static void EndInternal(AgentTurn turn)
+        {
+            turn.MarkEnded();   // before releasing, so a hold created concurrently sees the flag
+            try { PlanBroker.ReleaseTurn(turn); }
+            catch (Exception e) { RLog.Exception("agent turn end", e); }
+        }
+    }
+}

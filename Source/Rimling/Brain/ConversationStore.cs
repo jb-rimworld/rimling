@@ -141,6 +141,7 @@ namespace Rimling.Brain
 
         public void AddTurn(string role, string text)
         {
+            text = XmlSafe.Clean(text);   // the history goes into the savegame (XML)
             if (string.IsNullOrEmpty(text)) return;
             if (InGame) { comp.AddTurn(role, text); return; }
             menuTurns.Add(new SavedTurn(role, text, 0));
@@ -159,7 +160,7 @@ namespace Rimling.Brain
             get { return (InGame ? comp.memory : menuMemory) ?? ""; }
             set
             {
-                string v = CapMemory(value ?? "");
+                string v = CapMemory(XmlSafe.Clean(value ?? ""));
                 if (InGame) comp.memory = v; else menuMemory = v;
             }
         }
@@ -167,12 +168,16 @@ namespace Rimling.Brain
         // Keeps the newest notes: drops whole lines from the top until the text fits.
         public static string CapMemory(string text)
         {
+            text = XmlSafe.Clean(text ?? "");
             if (text.Length <= MemoryCap) return text;
             var lines = new List<string>(text.Replace("\r", "").Split('\n'));
             int len = text.Length;
             while (lines.Count > 1 && len > MemoryCap) { len -= lines[0].Length + 1; lines.RemoveAt(0); }
             string res = string.Join("\n", lines);
-            return res.Length > MemoryCap ? res.Substring(res.Length - MemoryCap) : res;
+            if (res.Length <= MemoryCap) return res;
+            int start = res.Length - MemoryCap;
+            if (char.IsLowSurrogate(res[start])) start++;   // never keep half an emoji
+            return res.Substring(start);
         }
 
         // Curious-mode bookkeeping lives in the save (in-game day based).

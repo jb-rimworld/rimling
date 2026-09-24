@@ -5,6 +5,7 @@
 
   <!-- allgemein -->
   <Rimling.Colony.PreviewProblem>Das geht so nicht: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>Das klappt so vermutlich nicht. Rimling erklärt dir im Chat, warum.</Rimling.Colony.PreviewProblemGeneric>
   <Rimling.Colony.ListMore>{0} und {1} weitere</Rimling.Colony.ListMore>
   <Rimling.Colony.Off>aus</Rimling.Colony.Off>
   <Rimling.Colony.Nothing>nichts</Rimling.Colony.Nothing>
@@ -44,20 +45,20 @@
   <Rimling.Colony.UndoRemoveBill>Neuen Auftrag wieder entfernen</Rimling.Colony.UndoRemoveBill>
   <Rimling.Colony.UndoRestoreBill>Auftrag zurückholen</Rimling.Colony.UndoRestoreBill>
 
-  <!-- Einziehen und Bewegen -->
-  <Rimling.Colony.PreviewDraft>{0} einziehen</Rimling.Colony.PreviewDraft>
-  <Rimling.Colony.PreviewUndraft>{0} aus dem Einsatz entlassen</Rimling.Colony.PreviewUndraft>
-  <Rimling.Colony.ChangeDrafted>{0} eingezogen</Rimling.Colony.ChangeDrafted>
-  <Rimling.Colony.ChangeUndrafted>{0} aus dem Einsatz entlassen</Rimling.Colony.ChangeUndrafted>
-  <Rimling.Colony.UndoDraft>Wieder einziehen</Rimling.Colony.UndoDraft>
-  <Rimling.Colony.UndoUndraft>Aus dem Einsatz entlassen</Rimling.Colony.UndoUndraft>
+  <!-- Kampfmodus und Bewegen -->
+  <Rimling.Colony.PreviewDraft>Kampfmodus für {0} einschalten</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>Kampfmodus für {0} beenden</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0} im Kampfmodus</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0}: Kampfmodus beendet</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>Kampfmodus wieder einschalten</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>Kampfmodus beenden</Rimling.Colony.UndoUndraft>
   <Rimling.Colony.PreviewMove>{0} nach {1} schicken</Rimling.Colony.PreviewMove>
-  <Rimling.Colony.PreviewMoveDraft>(Dafür werden sie zuerst eingezogen.)</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.PreviewMoveDraft>(Dafür wird zuerst der Kampfmodus eingeschaltet.)</Rimling.Colony.PreviewMoveDraft>
   <Rimling.Colony.ChangeMove>{0} geht nach {1}</Rimling.Colony.ChangeMove>
 
-  <!-- Erlaubte Bereiche und Richtlinien -->
-  <Rimling.Colony.PreviewArea>Erlaubter Bereich für {0}: {1}</Rimling.Colony.PreviewArea>
-  <Rimling.Colony.ChangeArea>{0}: Erlaubter Bereich {1} → {2}</Rimling.Colony.ChangeArea>
+  <!-- Erlaubte Gebiete und Richtlinien -->
+  <Rimling.Colony.PreviewArea>Erlaubtes Gebiet für {0}: {1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}: Erlaubtes Gebiet {1} → {2}</Rimling.Colony.ChangeArea>
   <Rimling.Colony.KindApparel>Kleidung</Rimling.Colony.KindApparel>
   <Rimling.Colony.KindFood>Essen</Rimling.Colony.KindFood>
   <Rimling.Colony.KindDrug>Drogen</Rimling.Colony.KindDrug>
@@ -102,14 +103,14 @@
   <Rimling.Colony.PreviewRoomFurniture>Möbel: {0}.</Rimling.Colony.PreviewRoomFurniture>
   <Rimling.Colony.ChangeRoom>Raum ({0}x{1}) bei {2} geplant ({3} Baupläne)</Rimling.Colony.ChangeRoom>
 
-  <!-- Zonen und Heimbereich -->
+  <!-- Zonen und Heimatgebiet -->
   <Rimling.Colony.PreviewStockpile>Lagerzone mit {0} Feldern bei {1} anlegen</Rimling.Colony.PreviewStockpile>
-  <Rimling.Colony.PreviewGrowing>Anbaufläche mit {0} Feldern bei {1} für {2} anlegen</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.PreviewGrowing>Anbauzone mit {0} Feldern bei {1} für {2} anlegen</Rimling.Colony.PreviewGrowing>
   <Rimling.Colony.ChangeZoneCreated>{0} angelegt ({1} Felder)</Rimling.Colony.ChangeZoneCreated>
   <Rimling.Colony.UndoZone>Neue Zone wieder entfernen</Rimling.Colony.UndoZone>
-  <Rimling.Colony.PreviewHomeAdd>{0} Felder zum Heimbereich hinzufügen</Rimling.Colony.PreviewHomeAdd>
-  <Rimling.Colony.PreviewHomeRemove>{0} Felder aus dem Heimbereich nehmen</Rimling.Colony.PreviewHomeRemove>
-  <Rimling.Colony.ChangeHomeAdd>Heimbereich: +{0} Felder</Rimling.Colony.ChangeHomeAdd>
-  <Rimling.Colony.ChangeHomeRemove>Heimbereich: -{0} Felder</Rimling.Colony.ChangeHomeRemove>
+  <Rimling.Colony.PreviewHomeAdd>{0} Felder zum Heimatgebiet hinzufügen</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>{0} Felder aus dem Heimatgebiet nehmen</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>Heimatgebiet: +{0} Felder</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>Heimatgebiet: -{0} Felder</Rimling.Colony.ChangeHomeRemove>
 
 </LanguageData>

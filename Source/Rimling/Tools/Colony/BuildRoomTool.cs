@@ -373,20 +373,24 @@ namespace Rimling.Tools.Colony
             if (err != null) return err;
             var map = plan.map;
             var placed = new List<BlueprintPlacer.Placed>();
+            var ours = new HashSet<Thing>();
             foreach (var it in plan.ToPlace)
             {
                 var rep = BlueprintPlacer.Check(it, map);
                 Thing bp = null;
+                var replaced = new List<BlueprintPlacer.Memo>();
                 if (rep.Accepted)
                 {
-                    try { bp = BlueprintPlacer.Place(it, map); } catch (Exception e) { LogOnce("room blueprint", e); }
+                    try { bp = BlueprintPlacer.Place(it, map, replaced, ours); } catch (Exception e) { LogOnce("room blueprint", e); }
                 }
                 if (bp == null)
                 {
+                    if (replaced.Count > 0) placed.Add(BlueprintPlacer.Record(it, map, replaced));   // plans this attempt already replaced come back too
                     BlueprintPlacer.Remove(placed);
                     return ToolResult.Fail("failed", "Placing " + Label(it.def) + " at " + CellText(it.cell) + " failed" + (rep.Accepted ? "" : ": " + Strip(rep.Reason)) + "; nothing was placed.");
                 }
-                placed.Add(BlueprintPlacer.Record(it, map));
+                placed.Add(BlueprintPlacer.Record(it, map, replaced));
+                ours.Add(bp);
             }
             var data = JsonValue.NewObject();
             data["rect"] = RectJson(plan.rect);

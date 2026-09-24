@@ -20,6 +20,29 @@ namespace Rimling.Brain
             get { try { return Current.ProgramState == ProgramState.Playing; } catch { return false; } }
         }
 
+        // The game whose start (StartedNewGame) or load (LoadedGame) has completed. Before that, a new game is still
+        // being set up (ProgramState is already Playing while the scenario and the starting research are applied),
+        // so events from then are set-up noise, not news. Written from the long-event thread.
+        static volatile Game readyGame;
+        public static void MarkGameReady() { try { readyGame = Current.Game; } catch { } }
+
+        // True once the current game finished starting/loading. Falls back to "yes" once the game clock runs, in case
+        // another mod skipped the start hooks.
+        public static bool GameReady
+        {
+            get
+            {
+                try
+                {
+                    var g = Current.Game;
+                    if (g == null) return false;
+                    if (ReferenceEquals(readyGame, g)) return true;
+                    return Find.TickManager != null && Find.TickManager.TicksGame > 0;
+                }
+                catch { return false; }
+            }
+        }
+
         public static void Raise(SignalKind kind, int severity, string text, GlobalTargetInfo target)
         {
             try

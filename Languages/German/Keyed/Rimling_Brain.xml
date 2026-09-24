@@ -9,6 +9,7 @@
   <Rimling.Brain.Busy.Applying>setzt den Plan um …</Rimling.Brain.Busy.Applying>
   <Rimling.Brain.Busy.Observing>schaut sich um …</Rimling.Brain.Busy.Observing>
   <Rimling.Brain.Busy.Autopilot>Autopilot prüft die Kolonie …</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>wartet, bis das Spiel fertig geladen hat …</Rimling.Brain.Busy.WaitingForGame>
 
   <!-- Chat -->
   <Rimling.Brain.ViaVoice>gesprochen</Rimling.Brain.ViaVoice>
@@ -22,6 +23,7 @@
   <!-- Noch kein Gehirn eingerichtet -->
   <Rimling.Brain.NoBackend>Ich kann noch nicht denken, weil kein Gehirn verbunden ist. Öffne die Einstellungen (Optionen > Mod-Einstellungen > Rimling, oder Rechtsklick auf mich) und wähle aus, wie ich denken soll: mit einem OpenRouter-Schlüssel, mit einer KI-App, die du schon nutzt, oder mit deinem eigenen Anbieter.</Rimling.Brain.NoBackend>
   <Rimling.Brain.NoBackend.Bubble>Ich brauche erst ein Gehirn! Rechtsklick auf mich und die Einstellungen öffnen.</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>Ich bin noch nicht ganz bereit. Schau dir meine Nachricht an!</Rimling.Brain.NotReady.Bubble>
 
   <!-- Pläne (erst fragen) -->
   <Rimling.Brain.PlanSummary>Ich würde gern {0} Änderung(en) machen:</Rimling.Brain.PlanSummary>
@@ -48,6 +50,9 @@
   <Rimling.Brain.Budget.Hour>Ich habe dein Ausgabelimit für diese Stunde erreicht ({0}). Du kannst es in den Rimling-Einstellungen erhöhen oder kurz warten.</Rimling.Brain.Budget.Hour>
   <Rimling.Brain.Budget.Day>Ich habe dein Ausgabelimit für heute erreicht ({0}). Du kannst es in den Rimling-Einstellungen erhöhen oder es morgen wieder versuchen.</Rimling.Brain.Budget.Day>
   <Rimling.Brain.Budget.Bubble>Mein Taschengeld ist erst mal aufgebraucht.</Rimling.Brain.Budget.Bubble>
+  <!-- Geldbeträge in Chat-Nachrichten: {0} = die Zahl -->
+  <Rimling.Brain.UsdFormat>{0} $</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>,</Rimling.Brain.DecimalSeparator>
 
   <!-- Autopilot -->
   <Rimling.Brain.AutopilotLine>Autopilot: {0}</Rimling.Brain.AutopilotLine>

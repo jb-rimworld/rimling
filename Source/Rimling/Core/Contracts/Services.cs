@@ -165,11 +165,15 @@ namespace Rimling.Core
     {
         bool Running { get; }
         string Url { get; }
-        string Token { get; }
+        string Token { get; }                     // for external MCP clients (shown to the player, connection file)
+        // Separate token for Rimling's OWN CLI brain sessions only (never shown or written anywhere else). Only
+        // calls authenticated with it are bound to the Brain's running AgentTurn (policy, action limit, "do all
+        // of it" trust, autopilot approval); calls with Token are always treated as an external client.
+        string AgentToken { get; }
         int Port { get; }
         string LastError { get; }                 // English; null when fine
-        // Who the current MCP traffic acts for. Brain sets Autopilot during CLI autopilot cycles so
-        // mutating calls are not held for approval; default Mcp.
+        // Who MCP calls are recorded as (ActionLog, plan cards); default Mcp. Approval, policy and action limits
+        // of the Brain's own CLI turns come from AgentTurnContext (for AgentToken calls), not from this property.
         ToolCaller Caller { get; set; }
         void Start();
         void Stop();

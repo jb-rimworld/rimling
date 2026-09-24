@@ -162,6 +162,8 @@ namespace Rimling.UI
                 case BillingPath.Cli:
                     var st = CliSection.StatusOf(s.cliKind);
                     if (st != null && !st.Found) return T("Rimling.UI.Setup.WarnCliMissing", CliProgramName(s.cliKind));
+                    // Antigravity refuses to run without the player's OK (checkbox under its card).
+                    if (s.cliKind == CliKind.Antigravity && !s.cliAgyConsent) return T("Rimling.UI.Setup.WarnAgyConsent");
                     if (st != null && st.LoggedIn == false) return T("Rimling.UI.Setup.WarnCliLogin", CliProgramName(s.cliKind));
                     return null;
                 case BillingPath.Custom:
@@ -271,6 +273,19 @@ namespace Rimling.UI
                 return;
             }
             VoiceSection.Draw(l, s, true);
+
+            // Real voice output already falls back to the free computer voice with no key needed (see
+            // VoiceEngines.ResolveTts, Auto case), so it isn't blocked here. The microphone has no such
+            // fallback: it needs either an OpenRouter key or a custom listening server, and the subscription
+            // path offers neither by default. Let the player add the key right here instead of sending them
+            // hunting through the settings after the wizard closes.
+            if (s.billingPath == BillingPath.Cli && s.voiceInputEnabled
+                && string.IsNullOrEmpty(s.openRouterKey) && string.IsNullOrEmpty(s.customSttBaseUrl))
+            {
+                l.GapLine(14f);
+                l.Label(T("Rimling.UI.Setup.VoiceNeedsKey"));
+                OpenRouterSection.DrawKey(l, s);
+            }
         }
 
         void DrawBehaviour(Listing_Standard l, RimlingSettings s)

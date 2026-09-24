@@ -41,7 +41,8 @@ namespace Rimling.UI
             SubHeader(l, T("Rimling.UI.Behaviour.ModeTitle"));
             foreach (CompanionMode m in Enum.GetValues(typeof(CompanionMode)))
             {
-                if (l.RadioButton(ModeLabel(m), s.mode == m, 8f) && s.mode != m) { s.mode = m; SettingsApplier.MarkSave(); }
+                // Same path as the creature's menu: Autopilot asks first, leaving it stops a running autopilot turn.
+                if (l.RadioButton(ModeLabel(m), s.mode == m, 8f) && s.mode != m) RequestMode(s, m);
                 Note(l, "      " + ModeDesc(m));
             }
         }
@@ -113,7 +114,8 @@ namespace Rimling.UI
             l.Gap(4f);
 
             SubHeader(l, T("Rimling.UI.Behaviour.TalkTitle"));
-            s.maxRounds = IntSlider(l, T("Rimling.UI.Behaviour.MaxRounds", s.maxRounds), s.maxRounds, 1, 12);
+            // Same range the Brain accepts (2..20, default 14); a value outside is kept until the player drags.
+            s.maxRounds = IntSlider(l, T("Rimling.UI.Behaviour.MaxRounds", s.maxRounds), s.maxRounds, 2, 20);
             Note(l, T("Rimling.UI.Behaviour.MaxRoundsNote"));
             s.historyTurns = IntSlider(l, T("Rimling.UI.Behaviour.History", s.historyTurns), s.historyTurns, 2, 40);
             Note(l, T("Rimling.UI.Behaviour.HistoryNote"));
@@ -121,9 +123,12 @@ namespace Rimling.UI
 
         public static void ResetBuffers() { personaBuffer = null; }
 
+        // The slider hands back the value unchanged unless the player drags it; only a real change is stored
+        // (opening the tab must never rewrite a setting).
         static int IntSlider(Listing_Standard l, string label, int value, int min, int max)
         {
             float f = l.SliderLabeled(label, value, min, max, 0.55f);
+            if (f == value) return value;
             int nv = Mathf.Clamp(Mathf.RoundToInt(f), min, max);
             if (nv != value) SettingsApplier.MarkSave();
             return nv;
@@ -132,6 +137,7 @@ namespace Rimling.UI
         static float FloatSlider(Listing_Standard l, string label, float value, float min, float max, float step)
         {
             float f = l.SliderLabeled(label, value, min, max, 0.55f);
+            if (f == value) return value;
             f = Mathf.Clamp(Mathf.Round(f / step) * step, min, max);
             if (Math.Abs(f - value) > step * 0.01f) SettingsApplier.MarkSave();
             return f;

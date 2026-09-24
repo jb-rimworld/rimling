@@ -16,7 +16,7 @@ namespace Rimling.Bridge
 
         const string Fallback =
             " FALLBACK tool (via RimBridgeServer): use it only for windows that no dedicated Rimling tool covers. " +
-            "It cannot see or press the main menu buttons, the bottom button bar, the map, alerts/letters or Rimling itself. " +
+            "It cannot see or press the main menu buttons, the bottom button bar, the map, alerts/letters, Rimling itself or any mod settings dialog. " +
             "Call it directly, not inside apply_actions.";
 
         // Idempotent: called by ToolsModule (provider scan) and again by BridgeModule.Init.
@@ -134,8 +134,37 @@ namespace Rimling.Bridge
                         ". This tool only sees windows/dialogs, main tabs, inspect tabs and the selected gizmo grid (not the main menu, map or bottom bar). Details: " + r.Error);
                 return r.ToToolFailure("Could not capture the UI layout: ");
             }
-            var data = UiCompactor.CompactLayout(r.Payload, a.GetBool("include_text"), a.GetInt("max", UiCompactor.DefaultMaxTargets), out var summary);
+            var data = UiCompactor.CompactLayout(r.Payload, a.GetBool("include_text"), a.GetInt("max", UiCompactor.DefaultMaxTargets), out var summary, SettingsDialogOpen());
             return ToolResult.Success(summary, data);
+        }
+
+        // WORKER THREAD. Is one of the settings-like dialogs (any mod settings page, Rimling's setup, consent or
+        // model picker) open right now? Their confirmation boxes and drop-down menus are then off limits too.
+        static bool SettingsDialogOpen()
+        {
+            try
+            {
+                return RimlingMainThread.Run(() =>
+                {
+                    var ws = Find.WindowStack;
+                    if (ws == null) return false;
+                    foreach (var w in ws.Windows)
+                        if (w != null && UiCompactor.IsSettingsDialogType(w.GetType().Name)) return true;
+                    return false;
+                }, 3000);
+            }
+            catch { return true; }   // unknown: stay on the safe side
+        }
+
+        // Only ids from the latest ui_layout captures of windows the UI tools may use. null = go ahead.
+        static ToolResult CheckTarget(string id, out UiCompactor.TargetInfo info)
+        {
+            info = UiCompactor.Lookup(id);
+            if (info == null)
+                return ToolResult.Fail("invalid_args", "Unknown or outdated target_id '" + id + "'. Only ids from the latest ui_layout captures can be used: run ui_layout again.");
+            if (UiCompactor.IsSensitiveType(info.SurfaceType) || (UiCompactor.IsPopupType(info.SurfaceType) && SettingsDialogOpen()))
+                return ToolResult.Fail("forbidden", "This window cannot be operated by Rimling's UI tools (settings, setup and consent dialogs are the player's own).");
+            return null;
         }
 
         static ToolResult UiClick(JsonValue a)
@@ -143,11 +172,13 @@ namespace Rimling.Bridge
             string id = a.GetString("target_id");
             if (string.IsNullOrWhiteSpace(id)) return ToolResult.Fail("invalid_args", "target_id is required (take it from ui_layout).");
             id = id.Trim();
+            var refused = CheckTarget(id, out var known);
+            if (refused != null) return refused;
             var r = RbsClient.Call("rimworld/click_ui_target", new Dictionary<string, object> { { "targetId", id }, { "timeoutMs", 3000 } }, 3000 + 12000);
             if (!r.Ok) return r.ToToolFailure("Click failed (capture a fresh ui_layout and retry): ");
 
             var p = r.Payload;
-            var info = UiCompactor.Lookup(id);
+            var info = known;
             string what = info != null ? (info.Label.Length > 0 ? "'" + info.Label + "'" : "the unlabelled control" + (string.IsNullOrEmpty(info.Near) ? "" : " near '" + info.Near + "'")) : id;
             var data = JsonValue.NewObject().Set("changed", p?.GetBool("changed") ?? false);
             var opened = p?.GetStringList("openedWindowTypes") ?? new List<string>();
@@ -171,6 +202,8 @@ namespace Rimling.Bridge
         {
             string id = a.GetString("target_id");
             if (string.IsNullOrWhiteSpace(id)) return ToolResult.Fail("invalid_args", "target_id is required (a scroll_view id from ui_layout).");
+            var refused = CheckTarget(id.Trim(), out _);
+            if (refused != null) return refused;
             var args = new Dictionary<string, object> { { "targetId", id.Trim() }, { "timeoutMs", 3000 } };
             string to = a.GetString("to");
             if (string.Equals(to, "top", StringComparison.OrdinalIgnoreCase)) args["targetY"] = 0f;
@@ -201,6 +234,8 @@ namespace Rimling.Bridge
         {
             string id = a.GetString("target_id");
             if (string.IsNullOrWhiteSpace(id)) return ToolResult.Fail("invalid_args", "target_id is required (take it from ui_layout).");
+            var refused = CheckTarget(id.Trim(), out _);
+            if (refused != null) return refused;
             var r = RbsClient.Call("rimworld/set_hover_target", new Dictionary<string, object> { { "targetId", id.Trim() }, { "settleMs", 700 } }, 15000);
             if (!r.Ok) return r.ToToolFailure("Hover failed (capture a fresh ui_layout and retry): ");
             return ToolResult.Success("The virtual cursor now hovers the target. Use ui_layout with include_text=true to read tooltips or highlights.");

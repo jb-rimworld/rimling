@@ -16,6 +16,7 @@ namespace Rimling.Llm
         const int PortFirst = 47880, PortLast = 47899;
         const int WaitMs = 5 * 60 * 1000;
         const string VerifierChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
+        const string NonceChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
         readonly object gate = new object();
         volatile bool inProgress;
@@ -72,13 +73,15 @@ namespace Rimling.Llm
             string result = null;
             try
             {
-                string verifier = NewVerifier();
+                string verifier = NewRandom(64, VerifierChars);
                 string challenge = Base64Url(Sha256(Encoding.ASCII.GetBytes(verifier)));
-                int port;
-                var l = Bind(out port);
+                // Secret path segment: only the login page's redirect knows it, so another program or web page on this
+                // computer cannot hand Rimling its own code (or break the login) by guessing the port.
+                string nonce = NewRandom(32, NonceChars);
+                var l = Bind(nonce, out int port, out string host);
                 if (l == null) { result = LlmText.Get("Rimling.Llm.Auth.NoPort", PortFirst, PortLast); return; }
                 lock (gate) listener = l;
-                string callback = "http://localhost:" + port + "/callback";
+                string callback = "http://" + host + ":" + port + "/callback/" + nonce;
                 string url = OpenRouterApi.AuthorizeUrl + "?callback_url=" + Uri.EscapeDataString(callback) +
                              "&code_challenge=" + challenge + "&code_challenge_method=S256&key_label=Rimling";
                 pendingAuthUrl = url;
@@ -110,14 +113,21 @@ namespace Rimling.Llm
             }
         }
 
-        static HttpListener Bind(out int port)
+        // 127.0.0.1 always; the "localhost" prefix (the usual redirect target) only when "localhost" resolves to
+        // loopback - Mono binds 0.0.0.0 for a host it cannot resolve, which would open the callback to the network
+        // (same rule as McpServer). Without it the login page is sent to 127.0.0.1 directly.
+        static HttpListener Bind(string nonce, out int port, out string host)
         {
+            bool localhost = LocalhostIsLoopback();
+            host = localhost ? "localhost" : "127.0.0.1";
+            string path = "/callback/" + nonce + "/";
             for (port = PortFirst; port <= PortLast; port++)
             {
                 var l = new HttpListener();
                 try
                 {
-                    l.Prefixes.Add("http://localhost:" + port + "/callback/");
+                    l.Prefixes.Add("http://127.0.0.1:" + port + path);
+                    if (localhost) l.Prefixes.Add("http://localhost:" + port + path);
                     l.Start();
                     return l;
                 }
@@ -125,6 +135,18 @@ namespace Rimling.Llm
             }
             port = 0;
             return null;
+        }
+
+        static bool LocalhostIsLoopback()
+        {
+            try
+            {
+#pragma warning disable 618
+                var entry = Dns.GetHostByName("localhost");   // the exact lookup Mono's HttpListener performs
+#pragma warning restore 618
+                return entry != null && entry.AddressList != null && entry.AddressList.Length > 0 && IPAddress.IsLoopback(entry.AddressList[0]);
+            }
+            catch { return false; }
         }
 
         // Returns the code, or null with a plain-language reason. ctx (if any) still needs an answer page.
@@ -256,12 +278,12 @@ namespace Rimling.Llm
             try { a(); } catch (Exception e) { RLog.Exception("OpenRouter callback", e); }
         }
 
-        static string NewVerifier()
+        static string NewRandom(int length, string chars)
         {
-            var bytes = new byte[64];
+            var bytes = new byte[length];
             using (var rng = RandomNumberGenerator.Create()) rng.GetBytes(bytes);
-            var sb = new StringBuilder(64);
-            foreach (var b in bytes) sb.Append(VerifierChars[b % VerifierChars.Length]);
+            var sb = new StringBuilder(length);
+            foreach (var b in bytes) sb.Append(chars[b % chars.Length]);
             return sb.ToString();
         }
 

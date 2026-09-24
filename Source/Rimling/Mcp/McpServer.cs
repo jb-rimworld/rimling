@@ -15,11 +15,13 @@ namespace Rimling.Mcp
     //
     //   Endpoint : http://127.0.0.1:<port>/mcp/  (settings.mcpPort, else the first free port in 47850..47870;
     //              http://localhost:<port>/mcp/ is added too when "localhost" resolves to a loopback address)
-    //   Auth     : every request needs "Authorization: Bearer <token>" (32 random bytes hex per game session) → else 401
+    //   Auth     : every request needs "Authorization: Bearer <token>" (32 random bytes hex per game session) → else 401.
+    //              Token = external clients; AgentToken = only the CLI sessions Rimling starts itself (its calls are
+    //              bound to the Brain's running turn; external calls never are).
     //   POST     : one JSON-RPC 2.0 message or a batch array → application/json; notifications/responses only → 202
     //   GET      : 405 (no SSE stream offered)          DELETE: 200 (session end; sessions are not required)
-    //   Limits   : 1 MB request body, JSON nesting depth 64 (strict syntax check → -32700), 8 concurrent requests
-    //              (each on its own background thread)
+    //   Limits   : 1 MB request body delivered within 15 s (else the connection is dropped), JSON nesting depth 64
+    //              (strict syntax check → -32700), 8 concurrent requests (each on its own background thread)
     //   Threading: the listener and request threads never touch Verse/Unity directly; game work is marshalled
     //              through RimlingMainThread / ToolRegistry.InvokeFromWorker. The main thread never waits on us.
     //
@@ -42,6 +44,9 @@ namespace Rimling.Mcp
         public const int AutoPortLast = 47870;
         const int MaxConcurrent = 8;
         const int MaxBodyBytes = 1024 * 1024;
+        // Absolute time a client gets to deliver the whole request body. Separate from (and much shorter than) the
+        // approval wait that may follow, so slow or unfinished bodies cannot pin the request slots.
+        const int BodyDeadlineMs = 15000;
 
         readonly object gate = new object();
         HttpListener listener;
@@ -55,9 +60,11 @@ namespace Rimling.Mcp
         public int Port => running ? port : 0;
         public string Url => running ? "http://127.0.0.1:" + port + "/mcp/" : "";
         public string Token => McpAuth.Token;
+        public string AgentToken => McpAuth.AgentToken;
         public string LastError { get; private set; }     // English; null when fine
 
-        // Identity used for approval rules. Brain may switch this to Autopilot while an autopilot CLI turn runs.
+        // How MCP calls are recorded (ActionLog, plan cards). Approval, policy and trust of the Brain's own CLI turns
+        // come from its AgentTurn (AgentToken calls only), never from this property.
         public ToolCaller Caller { get => McpToolCalls.Caller; set => McpToolCalls.Caller = value; }
 
         public void Start()
@@ -120,6 +127,7 @@ namespace Rimling.Mcp
             {
                 try
                 {
+                    PlanBroker.EndTrust();
                     var plan = PlanBroker.Current;
                     if (plan != null && plan.Decision == null && plan.Waiter != null) PlanBroker.Resolve(false);
                 }
@@ -224,6 +232,7 @@ namespace Rimling.Mcp
                 Interlocked.Decrement(ref active);
                 try
                 {
+                    ctx.Response.KeepAlive = false;   // never drain a body on the accept thread
                     ctx.Response.AddHeader("Retry-After", "2");
                     WriteJson(ctx.Response, 503, McpRpc.Error(null, McpRpc.InternalError, "Rimling is busy with other requests; retry shortly.").ToJson());
                 }
@@ -254,14 +263,19 @@ namespace Rimling.Mcp
         {
             var req = ctx.Request;
             var resp = ctx.Response;
+            bool aborted = false;
             try
             {
+                // Until a body has been read completely, answer with "Connection: close": closing a kept-alive
+                // connection would first drain the unread body (as slowly as the client likes) on this thread.
+                resp.KeepAlive = false;
                 if (!OriginAllowed(req.Headers["Origin"]))
                 {
                     WriteJson(resp, 403, McpRpc.Error(null, McpRpc.InvalidRequest, "Forbidden origin.").ToJson());
                     return;
                 }
-                if (!McpAuth.IsAuthorized(req.Headers["Authorization"]))
+                var identity = McpAuth.Identify(req.Headers["Authorization"]);
+                if (identity == McpIdentity.None)
                 {
                     resp.AddHeader("WWW-Authenticate", "Bearer realm=\"rimling\"");
                     WriteJson(resp, 401, McpRpc.Error(null, -32001, "Unauthorized: send 'Authorization: Bearer <token>' (the token is shown in Rimling's settings).").ToJson());
@@ -270,7 +284,7 @@ namespace Rimling.Mcp
                 switch ((req.HttpMethod ?? "").ToUpperInvariant())
                 {
                     case "POST":
-                        HandlePost(req, resp);
+                        aborted = !HandlePost(req, resp, identity == McpIdentity.Agent);
                         break;
                     case "DELETE":
                         WriteEmpty(resp, 200);
@@ -286,37 +300,59 @@ namespace Rimling.Mcp
                 McpLog.Warn("request", "MCP request failed: " + e.Message);
                 try { WriteJson(resp, 500, McpRpc.Error(null, McpRpc.InternalError, "Internal error.").ToJson()); } catch { }
             }
-            finally { SafeClose(resp); }
+            finally
+            {
+                if (aborted) { try { resp.Abort(); } catch { } }   // drop the connection: no draining of the rest of the body
+                else SafeClose(resp);
+            }
         }
 
-        void HandlePost(HttpListenerRequest req, HttpListenerResponse resp)
+        // Returns false when the connection must be dropped instead of closed normally (body too large or too slow:
+        // a normal close would first drain the rest of the body, which could take as long as the client likes).
+        bool HandlePost(HttpListenerRequest req, HttpListenerResponse resp, bool agent)
         {
             if (req.ContentLength64 > MaxBodyBytes)
             {
                 WriteJson(resp, 413, McpRpc.Error(null, McpRpc.InvalidRequest, "Request body too large (max 1 MB).").ToJson());
-                return;
+                return false;
             }
-            string body = ReadBody(req.InputStream, out bool tooLarge);
+            string body = ReadBody(req.InputStream, out bool tooLarge, out bool timedOut);
+            if (timedOut)
+            {
+                McpLog.Warn("body-timeout", "MCP request body not received within " + (BodyDeadlineMs / 1000) + " s; connection dropped.");
+                return false;
+            }
             if (tooLarge)
             {
                 WriteJson(resp, 413, McpRpc.Error(null, McpRpc.InvalidRequest, "Request body too large (max 1 MB).").ToJson());
-                return;
+                return false;
             }
-            var outcome = McpRpc.HandleBody(body);
+            resp.KeepAlive = true;   // body fully read: the connection may be reused
+            var outcome = McpRpc.HandleBody(body, agent);
             if (outcome.NewSession) resp.AddHeader("Mcp-Session-Id", McpAuth.NewSessionId());
             if (outcome.Json == null) WriteEmpty(resp, outcome.Status);
             else WriteJson(resp, outcome.Status, outcome.Json);
+            return true;
         }
 
-        static string ReadBody(Stream input, out bool tooLarge)
+        // Reads the body with an absolute deadline: each read waits at most for the time left, so a client that
+        // trickles or stops sending cannot hold this request thread (and its slot) beyond BodyDeadlineMs.
+        static string ReadBody(Stream input, out bool tooLarge, out bool timedOut)
         {
             tooLarge = false;
+            timedOut = false;
+            var clock = System.Diagnostics.Stopwatch.StartNew();
             using (var ms = new MemoryStream())
             {
-                var buf = new byte[16384];
-                int n;
-                while ((n = input.Read(buf, 0, buf.Length)) > 0)
+                var buf = new byte[16384];   // per request: a read abandoned on timeout may still write into it later
+                while (true)
                 {
+                    int left = BodyDeadlineMs - (int)clock.ElapsedMilliseconds;
+                    if (left <= 0) { timedOut = true; return null; }
+                    IAsyncResult ar = input.BeginRead(buf, 0, buf.Length, null, null);
+                    if (!ar.IsCompleted && !ar.AsyncWaitHandle.WaitOne(left)) { timedOut = true; return null; }
+                    int n = input.EndRead(ar);
+                    if (n <= 0) break;
                     if (ms.Length + n > MaxBodyBytes) { tooLarge = true; return null; }
                     ms.Write(buf, 0, n);
                 }

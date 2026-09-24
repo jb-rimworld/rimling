@@ -11,6 +11,7 @@ namespace Rimling.Voice
     public static class VoiceModule
     {
         public static VoiceService Service { get; private set; }
+        static LoadedLanguage keysAppliedFor;   // language the key-binding labels were last set for
 
         public static void Init()
         {
@@ -19,7 +20,8 @@ namespace Rimling.Voice
             RimlingServices.Voice = Service;
             RimlingRuntime.OnUpdate += OnUpdate;
             RimlingRuntime.OnSlowUpdate += OnSlowUpdate;
-            try { SetupKeyBindings(); } catch (Exception e) { VoiceLog.Exception("keys", "push-to-talk key setup", e); }
+            try { keysAppliedFor = LanguageDatabase.activeLanguage; SetupKeyBindings(); }
+            catch (Exception e) { VoiceLog.Exception("keys", "push-to-talk key setup", e); }
             try
             {
                 // Warm the macOS voice list in the background when the free system voice may be used.
@@ -40,7 +42,26 @@ namespace Rimling.Voice
         }
 
         static void OnUpdate() => Service?.Tick();
-        static void OnSlowUpdate() => Service?.SlowTick();
+
+        static void OnSlowUpdate()
+        {
+            EnsureKeyBindings();   // after a language switch the defs come back from XML: English labels, no conflict links
+            Service?.SlowTick();
+        }
+
+        // MAIN THREAD. One reference compare when nothing changed.
+        static void EnsureKeyBindings()
+        {
+            try
+            {
+                var lang = LanguageDatabase.activeLanguage;
+                if (lang == null || ReferenceEquals(lang, keysAppliedFor)) return;
+                if (LongEventHandler.AnyEventNowOrWaiting) return;   // defs may be reloading right now
+                keysAppliedFor = lang;
+                SetupKeyBindings();
+            }
+            catch (Exception e) { VoiceLog.Exception("keys", "push-to-talk key setup", e); }
+        }
 
         // Labels come from Keyed translations so German players see German in the key-binding menu (Def XML
         // only carries English). Our category is also added to the vanilla categories' conflict lists so a key
@@ -56,7 +77,7 @@ namespace Rimling.Voice
                 foreach (var name in new[] { "Game", "GameMapCamera", "MainTabs", "SelectionMisc", "Development" })
                 {
                     var other = DefDatabase<KeyBindingCategoryDef>.GetNamedSilentFail(name);
-                    if (other != null && other != cat && !other.checkForConflicts.Contains(cat)) other.checkForConflicts.Add(cat);
+                    if (other != null && other != cat && other.checkForConflicts != null && !other.checkForConflicts.Contains(cat)) other.checkForConflicts.Add(cat);
                 }
             }
             var key = DefDatabase<KeyBindingDef>.GetNamedSilentFail(PushToTalk.DefName);

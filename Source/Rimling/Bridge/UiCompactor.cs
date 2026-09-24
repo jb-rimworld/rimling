@@ -16,25 +16,75 @@ namespace Rimling.Bridge
         const int MaxWindows = 30;
         const int MaxDataChars = 10500;   // stays below ToolResult.ToModelString's 12000-char cap
 
-        public sealed class TargetInfo { public string Label; public string Near; public string Window; public string Title; public string SurfaceKind; }
+        public sealed class TargetInfo { public string Label; public string Near; public string Window; public string Title; public string SurfaceKind; public string SurfaceType; }
 
-        static readonly Dictionary<string, TargetInfo> targets = new Dictionary<string, TargetInfo>();
+        // Only ids handed out by the last few ui_layout captures (and only from allowed surfaces) may be clicked,
+        // scrolled or hovered; anything else is refused before it reaches RimBridgeServer.
+        const int KeptCaptures = 6;
+        static readonly object gate = new object();
+        static readonly List<KeyValuePair<long, Dictionary<string, TargetInfo>>> captures = new List<KeyValuePair<long, Dictionary<string, TargetInfo>>>();
+        static long localCaptureSeq;
         static readonly Regex Tags = new Regex("<[^>]*>", RegexOptions.Compiled);
         static readonly Regex Spaces = new Regex("\\s+", RegexOptions.Compiled);
+
+        // Rimling's own windows and every mod-settings / setup / consent dialog are never shown to the model and
+        // never operated by the UI tools: otherwise a model (or text injected into the game) could raise Rimling's
+        // permission level, switch approvals off, change the companion mode, accept the microphone consent or read
+        // a key shown in a text field. Short type names (namespace dropped).
+        static readonly HashSet<string> SensitiveTypes = new HashSet<string>
+        {
+            "Dialog_ModSettings",      // any mod's settings page, including Rimling's own
+            "Dialog_RimlingSetup",
+            "Dialog_MicConsent",
+            "Dialog_ModelPicker"
+        };
+        // Pop-ups those dialogs open themselves (confirmations, drop-down menus): hidden while one of them is open.
+        static readonly HashSet<string> PopupTypes = new HashSet<string> { "Dialog_MessageBox", "FloatMenu" };
+
+        public static bool IsSensitiveType(string shortType) =>
+            !string.IsNullOrEmpty(shortType) && (shortType.StartsWith("Window_Rimling", StringComparison.Ordinal) || SensitiveTypes.Contains(shortType));
+
+        // A settings-like dialog (not Rimling's always-open chat/creature windows) whose pop-ups must stay hidden.
+        public static bool IsSettingsDialogType(string shortType) => !string.IsNullOrEmpty(shortType) && SensitiveTypes.Contains(shortType);
+
+        public static bool IsPopupType(string shortType) => !string.IsNullOrEmpty(shortType) && PopupTypes.Contains(shortType);
+
+        // Is a surface of this type hidden from the UI tools? settingsDialogOpen: one of the settings-like dialogs
+        // is open right now.
+        public static bool IsHiddenSurface(string shortType, bool settingsDialogOpen) =>
+            IsSensitiveType(shortType) || (settingsDialogOpen && IsPopupType(shortType));
 
         public static TargetInfo Lookup(string targetId)
         {
             if (string.IsNullOrEmpty(targetId)) return null;
-            lock (targets) return targets.TryGetValue(targetId, out var t) ? t : null;
+            lock (gate)
+            {
+                for (int i = captures.Count - 1; i >= 0; i--)
+                    if (captures[i].Value.TryGetValue(targetId, out var t)) return t;
+            }
+            return null;
         }
 
-        static void Remember(string id, TargetInfo info)
+        // Starts remembering the ids of a new capture (older captures beyond KeptCaptures are forgotten).
+        static Dictionary<string, TargetInfo> BeginCapture(long captureId)
         {
-            if (string.IsNullOrEmpty(id)) return;
-            lock (targets)
+            var map = new Dictionary<string, TargetInfo>();
+            lock (gate)
             {
-                if (targets.Count > 4000) targets.Clear();
-                targets[id] = info;
+                long key = captureId > 0 ? captureId : -(++localCaptureSeq);
+                captures.RemoveAll(c => c.Key == key);
+                captures.Add(new KeyValuePair<long, Dictionary<string, TargetInfo>>(key, map));
+                while (captures.Count > KeptCaptures) captures.RemoveAt(0);
+            }
+            return map;
+        }
+
+        static void Remember(Dictionary<string, TargetInfo> map, string id, TargetInfo info)
+        {
+            if (map == null || string.IsNullOrEmpty(id) || info == null) return;
+            lock (gate)
+            {
+                if (map.Count < 4000) map[id] = info;
             }
         }
 
@@ -70,6 +120,7 @@ namespace Rimling.Bridge
                     if (w == null || !w.IsObject) continue;
                     string type = w.GetString("type", "");
                     if (type == "Verse.ImmediateWindow") { immediate++; continue; }
+                    if (IsSensitiveType(ShortType(type))) continue;   // Rimling's own UI and settings dialogs stay invisible
                     if (shown >= MaxWindows) continue;
                     shown++;
                     var e = JsonValue.NewObject()
@@ -105,7 +156,9 @@ namespace Rimling.Bridge
         }
 
         // rimworld/get_ui_layout → { captureId, surfaces[{id,kind,window,type,actionable}], targets[{id,kind,label,window,...}], truncated? }
-        public static JsonValue CompactLayout(JsonValue p, bool includeText, int maxTargets, out string summary)
+        // settingsDialogOpen: a settings-like dialog is open (checked on the main thread by the caller), so its
+        // confirmation boxes and drop-down menus are hidden too.
+        public static JsonValue CompactLayout(JsonValue p, bool includeText, int maxTargets, out string summary, bool settingsDialogOpen = false)
         {
             maxTargets = Math.Max(5, Math.Min(HardMaxTargets, maxTargets <= 0 ? DefaultMaxTargets : maxTargets));
             var o = JsonValue.NewObject();
@@ -114,13 +167,20 @@ namespace Rimling.Bridge
             int total = 0;
             bool truncated = false;
             var candidates = new List<KeyValuePair<int, JsonValue>>();
-            o.Set("captureId", p?.GetInt("captureId") ?? 0);
+            long captureId = p?.GetInt("captureId") ?? 0;
+            o.Set("captureId", captureId);
+            var capture = BeginCapture(captureId);
             var surfaces = p?["surfaces"];
             if (surfaces != null && surfaces.IsArray)
             {
+                // Also hide pop-ups when the settings dialog itself is part of this capture.
+                foreach (var s in surfaces.Arr)
+                    if (s != null && s.IsObject && IsSettingsDialogType(ShortType(s.GetString("type")))) settingsDialogOpen = true;
                 foreach (var s in surfaces.Arr)
                 {
                     if (s == null || !s.IsObject) continue;
+                    string stype = ShortType(s.GetString("type")) ?? "";
+                    if (IsHiddenSurface(stype, settingsDialogOpen)) continue;   // never listed, never targetable
                     string kind = s.GetString("surfaceKind", "");
                     string title = SurfaceTitle(s);
                     string window = title.Length > 0 ? title : SurfaceFallbackName(s);
@@ -132,14 +192,12 @@ namespace Rimling.Bridge
                         .Set("actionable", s.GetInt("actionableElementCount")));
                     var elements = s["elements"];
                     if (elements == null || !elements.IsArray) continue;
-                    string stype = ShortType(s.GetString("type")) ?? "";
-                    if (stype.StartsWith("Window_Rimling")) continue;          // never offer Rimling's own UI to the model
                     int surfaceRank = stype == "EditWindow_Log" ? 2 : 1;      // the debug log is noise
                     string lastLabel = null;
                     foreach (var e in elements.Arr)
                     {
                         if (e == null || !e.IsObject) continue;
-                        var t = CompactElement(e, kind, window, title, includeText, ref lastLabel);
+                        var t = CompactElement(e, kind, window, title, stype, includeText, capture, ref lastLabel);
                         if (t == null) continue;
                         total++;
                         candidates.Add(new KeyValuePair<int, JsonValue>(IsNavLabel(t.GetString("label")) ? 0 : surfaceRank, t));
@@ -177,7 +235,8 @@ namespace Rimling.Bridge
         };
         static bool IsNavLabel(string label) => !string.IsNullOrEmpty(label) && NavLabels.Contains(label.Trim());
 
-        static JsonValue CompactElement(JsonValue e, string surfaceKind, string window, string title, bool includeText, ref string lastLabel)
+        static JsonValue CompactElement(JsonValue e, string surfaceKind, string window, string title, string surfaceType, bool includeText,
+                                        Dictionary<string, TargetInfo> capture, ref string lastLabel)
         {
             string id = e.GetString("targetId", "");
             string kind = e.GetString("kind", "");
@@ -188,11 +247,13 @@ namespace Rimling.Bridge
             {
                 if (label.Length > 0) lastLabel = label;
                 if (!includeText || label.Length == 0) return null;
+                Remember(capture, id, new TargetInfo { Label = label, Window = window, Title = title, SurfaceKind = surfaceKind, SurfaceType = surfaceType });
                 return JsonValue.NewObject().Set("id", id).Set("kind", "text").Set("label", Clean(e.GetString("label"), 160)).Set("window", window);
             }
             if (kind == "text_field" || kind == "slider")
             {
                 if (!includeText) return null;
+                Remember(capture, id, new TargetInfo { Label = label, Window = window, Title = title, SurfaceKind = surfaceKind, SurfaceType = surfaceType });
                 var tf = JsonValue.NewObject().Set("id", id).Set("kind", kind).Set("label", label).Set("window", window).Set("readOnly", true);
                 string val = Clean(e.GetString("valueText"), 120);
                 if (val.Length > 0) tf.Set("value", val);
@@ -202,7 +263,7 @@ namespace Rimling.Bridge
             {
                 var sc = e["scroll"];
                 if (sc == null || !sc.IsObject || !(sc.GetBool("canScrollY") || sc.GetBool("canScrollX"))) return null;
-                Remember(id, new TargetInfo { Label = label, Window = window, Title = title, SurfaceKind = surfaceKind });
+                Remember(capture, id, new TargetInfo { Label = label, Window = window, Title = title, SurfaceKind = surfaceKind, SurfaceType = surfaceType });
                 var so = JsonValue.NewObject().Set("id", id).Set("kind", "scroll_view").Set("window", window)
                     .Set("offsetY", Math.Round(sc.GetDouble("offsetY"))).Set("maxY", Math.Round(sc.GetDouble("maxOffsetY")));
                 if (sc.GetBool("atTop")) so.Set("atTop", true);
@@ -219,7 +280,7 @@ namespace Rimling.Bridge
             if (chk != null && chk.IsBool) t.Set("checked", chk.Bool);
             string value = Clean(e.GetString("valueText"), 60);
             if (value.Length > 0 && value != label) t.Set("value", value);
-            Remember(id, new TargetInfo { Label = label, Near = near, Window = window, Title = title, SurfaceKind = surfaceKind });
+            Remember(capture, id, new TargetInfo { Label = label, Near = near, Window = window, Title = title, SurfaceKind = surfaceKind, SurfaceType = surfaceType });
             return t;
         }
 

@@ -73,9 +73,19 @@ namespace Rimling.Tools.Colony
         // Wraps "validate → plan" into the preview text (plan card) used when confirmation is on.
         public static string PreviewOrProblem(ToolResult validationError, Func<string> describe)
         {
-            if (validationError != null) return Tx("PreviewProblem", Strip(validationError.Text));
+            if (validationError != null) return Problem(validationError.Text);
             try { return describe(); }
-            catch (Exception e) { LogOnce("preview", e); return Tx("PreviewProblem", e.Message); }
+            catch (Exception e) { LogOnce("preview", e); return Problem(e.Message); }
+        }
+
+        // Plan-card line for a step that cannot run. The reason is model-facing English, so only players who play in
+        // English see it; everyone else gets a translated hint (the chat explains the details).
+        public static string Problem(string reason) =>
+            EnglishActive && !string.IsNullOrEmpty(reason) ? Tx("PreviewProblem", Strip(reason)) : Tx("PreviewProblemGeneric");
+
+        static bool EnglishActive
+        {
+            get { try { return LanguageDatabase.activeLanguage == null || LanguageDatabase.activeLanguage == LanguageDatabase.defaultLanguage; } catch { return true; } }
         }
 
         // ---------- argument parsing ----------

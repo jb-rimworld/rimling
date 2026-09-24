@@ -142,7 +142,9 @@ namespace Rimling.UI
             if (!voices)
             {
                 Widgets.Label(new Rect(4f, y, wName, 18f), T("Rimling.UI.Picker.ColName"));
-                Widgets.Label(new Rect(wName + 8f, y, 170f, 18f), T("Rimling.UI.Picker.ColCost"));
+                var costHead = new Rect(wName + 8f, y, 170f, 18f);
+                Widgets.Label(costHead, T("Rimling.UI.Picker.ColCost"));
+                if (kind == ModelKind.Text) TooltipHandler.TipRegion(costHead, T("Rimling.UI.OR.StepsNote"));
                 Widgets.Label(new Rect(wName + 182f, y, 90f, 18f), T("Rimling.UI.Picker.ColDate"));
                 Widgets.Label(new Rect(wName + 276f, y, inRect.width - wName - 290f, 18f), T("Rimling.UI.Picker.ColTest"));
             }

@@ -16,6 +16,9 @@ namespace Rimling.Creature
         public Rect BodyN = new Rect(0.08f, 0.04f, 0.84f, 0.93f);   // fallback when the PNGs cannot be measured
         public float FootN = 0.97f;
         public bool Valid => Front != null;
+        // The front texture was loaded but Unity has destroyed it since (a def/language reload runs
+        // ModContentHolder.ClearDestroy on every mod texture). The whole set must be loaded again.
+        public bool Destroyed => (object)Front != null && Front == null;
 
         static readonly Dictionary<string, SkinAssets> cache = new Dictionary<string, SkinAssets>();
 
@@ -32,6 +35,9 @@ namespace Rimling.Creature
         {
             if (defName != null) cache.Remove(defName);
         }
+
+        // After a def/language reload: the cached sets point to destroyed textures and old def objects.
+        public static void ClearAll() => cache.Clear();
 
         static SkinAssets Load(CompanionSkinDef def)
         {

@@ -22,6 +22,7 @@ namespace Rimling.UI
             RimlingServices.Chat = chat;
             RimlingRuntime.OnSlowUpdate += SlowUpdate;
             PlanBroker.Changed += OnPlanChanged;
+            ActionAttribution.Init();
             ChatKeySetup.EnsureApplied();
         }
 
@@ -29,12 +30,14 @@ namespace Rimling.UI
         {
             RimlingRuntime.OnSlowUpdate -= SlowUpdate;
             PlanBroker.Changed -= OnPlanChanged;
+            ActionAttribution.Shutdown();
             try { SettingsApplier.Flush(true); } catch { }
         }
 
         static void SlowUpdate()
         {
             try { SettingsApplier.Flush(); } catch (Exception e) { UiLog.Warn("flush", e); }
+            try { Window_RimlingChat.CleanupOrphans(); } catch (Exception e) { UiLog.Warn("chat orphans", e); }
             ChatKeySetup.EnsureApplied();   // after a language switch the key labels come back in English
             try { MaybeShowFirstRunWizard(); } catch (Exception e) { UiLog.Warn("first run", e); }
         }

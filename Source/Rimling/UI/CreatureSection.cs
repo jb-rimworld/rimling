@@ -58,9 +58,12 @@ namespace Rimling.UI
             speed = Mathf.Round(speed * 20f) / 20f;
             if (Math.Abs(speed - s.walkSpeed) > 0.01f) { s.walkSpeed = speed; SettingsApplier.MarkSave(); }
 
-            bool visible = s.creatureVisible;
+            // "Hide until next start" (creature menu) only hides it for this session; the tick shows what the player
+            // really sees, so ticking it again brings the creature back right away.
+            bool shownNow = s.creatureVisible && !HiddenForSession(s);
+            bool visible = shownNow;
             l.CheckboxLabeled(T("Rimling.UI.Creature.Visible"), ref visible, T("Rimling.UI.Creature.VisibleTip"));
-            if (visible != s.creatureVisible)
+            if (visible != shownNow)
             {
                 s.creatureVisible = visible;
                 SettingsApplier.MarkSave();
@@ -79,6 +82,24 @@ namespace Rimling.UI
                 SettingsApplier.MarkSave();
             }
             Note(l, T("Rimling.UI.Creature.HomeNote"));
+        }
+
+        // The creature is switched on but not drawn although nothing else hides it (main menu without it, loading,
+        // screenshot mode): it was hidden from its own menu until the next start.
+        static bool HiddenForSession(RimlingSettings s)
+        {
+            try
+            {
+                var cr = RimlingServices.Creature;
+                if (cr == null || cr.Visible) return false;
+                var ps = Current.ProgramState;
+                if (ps == ProgramState.MapInitializing || LongEventHandler.AnyEventNowOrWaiting) return false;
+                if (ps == ProgramState.Entry && !s.showInMainMenu) return false;
+                var root = Find.UIRoot;
+                if (root == null || (root.screenshotMode != null && root.screenshotMode.Active)) return false;
+                return true;
+            }
+            catch { return false; }
         }
 
         static void Toggle(Listing_Standard l, string label, ref bool value, string tip)

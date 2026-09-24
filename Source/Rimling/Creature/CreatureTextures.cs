@@ -13,7 +13,7 @@ namespace Rimling.Creature
 
         static readonly Dictionary<string, Texture2D> emotes = new Dictionary<string, Texture2D>();
         static Texture2D shadow, rounded, ring;
-        static bool shadowTried;
+        static bool shadowTried, shadowFromMod;
 
         public static Texture2D Emote(string id)
         {
@@ -38,9 +38,23 @@ namespace Rimling.Creature
                 {
                     shadowTried = true;
                     try { shadow = ContentFinder<Texture2D>.Get("Rimling/UI/shadow", false); } catch { shadow = null; }
+                    shadowFromMod = shadow != null;
                     if (shadow == null) shadow = MakeEllipse(128, 64);
                 }
                 return shadow;
+            }
+        }
+
+        // A def/language reload destroys every texture the mod loaded (ModContentHolder.ClearDestroy), so the
+        // cached emote icons and a loaded shadow must be fetched again. The procedural textures are ours and survive.
+        public static void DropLoadedTextures()
+        {
+            emotes.Clear();
+            if (shadowFromMod)
+            {
+                shadow = null;
+                shadowTried = false;
+                shadowFromMod = false;
             }
         }
 

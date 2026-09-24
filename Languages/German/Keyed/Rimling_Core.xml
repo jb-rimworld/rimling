@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Liste „Was Rimling getan hat" (Aktionsprotokoll) -->
+  <Rimling.ActionLog.ManyChanges>{0} Änderungen</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>Hier gibt es nichts mehr rückgängig zu machen.</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>Rückgängig gemacht: {0}</Rimling.ActionLog.Undone>
+
+</LanguageData>

@@ -31,6 +31,7 @@ namespace Rimling.Core
             if (Time.realtimeSinceStartup >= nextSlow)
             {
                 nextSlow = Time.realtimeSinceStartup + 0.5f;
+                try { RimlingMod.FlushPendingSave(); } catch (Exception e) { RLog.Exception("deferred settings save", e); }
                 try { OnSlowUpdate?.Invoke(); } catch (Exception e) { RLog.Exception("OnSlowUpdate", e); }
             }
         }
@@ -38,6 +39,7 @@ namespace Rimling.Core
         void OnApplicationQuit()
         {
             try { OnQuit?.Invoke(); } catch (Exception e) { RLog.Exception("OnQuit", e); }
+            try { RimlingMod.FlushPendingSave(); } catch (Exception e) { RLog.Exception("settings save on quit", e); }
         }
     }
 }

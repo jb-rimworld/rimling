@@ -85,18 +85,71 @@ namespace Rimling.UI
             }
         }
 
-        public static string CliProgramName(CliKind k)
-        {
-            switch (k)
-            {
-                case CliKind.Codex: return T("Rimling.UI.Cli.NameCodex");
-                case CliKind.Antigravity: return T("Rimling.UI.Cli.NameAgy");
-                default: return T("Rimling.UI.Cli.NameClaude");
-            }
-        }
+        // Same names as the Cli module's status lines and errors (Rimling.Cli.Name.*), so a card title and the
+        // status line below it never name the program differently.
+        public static string CliProgramName(CliKind k) => T("Rimling.Cli.Name." + k);
 
         public static string ModeLabel(CompanionMode m) => T("Rimling.UI.Mode." + m);
         public static string ModeDesc(CompanionMode m) => T("Rimling.UI.Mode." + m + ".Desc");
+
+        // ---------------- mode changes (MAIN THREAD) ----------------
+        // Every UI place that changes the mode goes through here (chat header, settings, setup assistant), like the
+        // creature's own menu: Autopilot lets Rimling act on its own and can cost money, so it is only turned on
+        // after the same plain-language confirmation. Leaving Autopilot stops the autopilot turn that may still run.
+        public static void RequestMode(RimlingSettings s, CompanionMode mode)
+        {
+            if (s == null || s.mode == mode) return;
+            if (mode == CompanionMode.Autopilot)
+            {
+                try
+                {
+                    Find.WindowStack?.Add(Dialog_MessageBox.CreateConfirmation(T("Rimling.Creature.AutopilotConfirm"),
+                        () => ApplyMode(s, CompanionMode.Autopilot)));
+                }
+                catch (Exception e) { UiLog.Warn("autopilot confirm", e); }
+                return;
+            }
+            ApplyMode(s, mode);
+        }
+
+        static void ApplyMode(RimlingSettings s, CompanionMode mode)
+        {
+            try
+            {
+                var before = s.mode;
+                if (before == mode) return;
+                s.mode = mode;
+                SettingsApplier.MarkSave();
+                SettingsApplier.Flush(true);
+                if (before == CompanionMode.Autopilot)
+                {
+                    try { RimlingServices.Brain?.Cancel(); } catch (Exception e) { UiLog.Warn("brain cancel", e); }
+                }
+                var cr = RimlingServices.Creature;
+                if (cr != null)
+                {
+                    cr.React(CreatureMood.Happy, 1.5f);
+                    cr.ShowBubble(T("Rimling.Creature.ModeSet" + mode), 6f);
+                }
+            }
+            catch (Exception e) { UiLog.Warn("set mode", e); }
+        }
+
+        // ---------------- display safety ----------------
+        // RimWorld labels interpret Unity rich text. Text from the model, tools or the player (pawn/colony names)
+        // must not be able to resize, recolour or hide parts of the window, so known tags are removed and any
+        // remaining angle brackets are shown as look-alike characters. Call when caching, not every frame.
+        static readonly System.Text.RegularExpressions.Regex RichTagRx = new System.Text.RegularExpressions.Regex(
+            "</?(color|b|i|size|material|quad|sprite|font|mark|u|s|sup|sub)(=[^>]*)?>",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+        public static string SafeText(string raw)
+        {
+            if (string.IsNullOrEmpty(raw)) return raw ?? "";
+            if (raw.IndexOf('<') < 0 && raw.IndexOf('>') < 0) return raw;
+            string s = RichTagRx.Replace(raw, "");
+            return s.Replace('<', '‹').Replace('>', '›');
+        }
 
         public static string VoiceOutputLabel(VoiceOutput v) => T("Rimling.UI.VoiceOut." + v);
 
@@ -177,6 +230,27 @@ namespace Rimling.UI
             l.Gap(2f);
             return nv;
         }
+
+        // What the player typed, per field id. The stored setting is trimmed, but the field keeps showing the raw
+        // text: trimming the field itself on every keystroke would eat every space as it is typed
+        // ("C:\Program Files" would become "C:\ProgramFiles").
+        static readonly Dictionary<string, string> fieldBuffers = new Dictionary<string, string>();
+
+        // Text row whose setting is stored trimmed. Returns true when the stored value changed.
+        public static bool TrimmedTextRow(Listing_Standard l, string id, string caption, ref string value, float captionPct = 0.34f, string tooltip = null)
+        {
+            string stored = value ?? "";
+            // A value changed elsewhere (reset, another field, a tool) replaces what is shown.
+            if (!fieldBuffers.TryGetValue(id, out var buf) || buf == null || buf.Trim() != stored) buf = stored;
+            string nv = TextRow(l, caption, buf, captionPct, tooltip) ?? "";
+            fieldBuffers[id] = nv;
+            string trimmed = nv.Trim();
+            if (trimmed == stored) return false;
+            value = trimmed;
+            return true;
+        }
+
+        public static void ClearFieldBuffers() { fieldBuffers.Clear(); }
 
         // Masked secret entry with Show/Hide + Paste. Values are trimmed (keys never contain spaces).
         public static string SecretField(Rect r, string value, ref bool show)

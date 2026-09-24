@@ -19,6 +19,11 @@ namespace Rimling.Voice
         const float MaxListenSeconds = 28f;          // the mic buffer is 30 s; stop before it wraps
         const float MinPressSeconds = 0.3f;          // shorter presses are treated as accidental taps
         const float MinSpeechSeconds = 0.3f;
+        // Pure digital silence can also come from a working microphone: a short press before the device delivered
+        // anything (Bluetooth headsets switching modes) or a noise gate / virtual device while nobody speaks.
+        // Voice input is only switched off after several long silent recordings in a row (or a failed mic test).
+        const float SilentCountsFromSeconds = 1.5f;
+        const int SilentRecordingsBeforeOff = 3;
 
         readonly AudioPlayer player = new AudioPlayer();
         readonly SpeechQueue speech = new SpeechQueue();
@@ -27,6 +32,7 @@ namespace Rimling.Voice
 
         MicMode micMode;
         bool transcribing;
+        int silentRecordings;        // long, completely silent recordings in a row (MAIN THREAD)
         Action<bool, string> probeCallback;
         CancellationTokenSource sttCts;
 
@@ -208,6 +214,22 @@ namespace Rimling.Voice
             catch { return false; }
         }
 
+        // Spending caps for paid voice engines, same rule as chat (LlmService.CheckBudget). whyNot is player-facing.
+        static bool WithinBudget(out string whyNot)
+        {
+            whyNot = null;
+            var llm = RimlingServices.Llm;
+            if (llm == null) return true;
+            try
+            {
+                if (llm.CheckBudget("stt", out var err)) return true;
+                const string prefix = "budget_reached: ";
+                whyNot = err != null && err.StartsWith(prefix, StringComparison.Ordinal) ? err.Substring(prefix.Length) : err;
+                return false;
+            }
+            catch (Exception e) { VoiceLog.Exception("stt-budget", "checking the spending cap", e); return true; }
+        }
+
         // ---------- listening ----------
 
         public bool CanListen(out string whyNot)
@@ -264,6 +286,13 @@ namespace Rimling.Voice
 
                 var stt = VoiceEngines.ResolveStt(S, out var why);
                 if (stt == null) { VoiceFeedback.Notify(why, "question"); VoiceFeedback.SetActivity(CreatureActivity.Idle); return; }
+                // Paid speech recognition respects the spending caps like chat and paid speech do.
+                if (stt.IsPaid && !WithinBudget(out var budget))
+                {
+                    VoiceFeedback.Notify(budget, "sweat");
+                    VoiceFeedback.SetActivity(CreatureActivity.Idle);
+                    return;
+                }
                 string lang = LanguageCodes.CurrentIso();
                 bool mac = SystemTts.Os == SystemTts.HostOs.Mac;
                 transcribing = true;
@@ -271,7 +300,7 @@ namespace Rimling.Voice
                 sttCts = new CancellationTokenSource();
                 var token = sttCts.Token;
                 stt.Cancel = token;
-                Task.Run(() => ProcessRecording(samples, rate, channels, stt, lang, mac, token));
+                Task.Run(() => ProcessRecording(samples, rate, channels, held, stt, lang, mac, token));
             }
             catch (Exception e)
             {
@@ -282,15 +311,16 @@ namespace Rimling.Voice
         }
 
         // WORKER: silence checks, resample to 16 kHz mono, trim, encode WAV, transcribe.
-        void ProcessRecording(float[] samples, int rate, int channels, SttEngineBase stt, string lang, bool mac, CancellationToken token)
+        void ProcessRecording(float[] samples, int rate, int channels, float held, SttEngineBase stt, string lang, bool mac, CancellationToken token)
         {
             try
             {
                 if (samples == null || samples.Length == 0 || AudioUtil.IsAllZero(samples))
                 {
-                    RimlingMainThread.Enqueue(() => { if (transcribing) OnMicSilent(mac); });
+                    RimlingMainThread.Enqueue(() => { if (transcribing) OnMicSilent(mac, held); });
                     return;
                 }
+                RimlingMainThread.Enqueue(() => silentRecordings = 0);   // the microphone delivers sound
                 var mono = AudioUtil.DownmixToMono(samples, channels);
                 if (rate != MicRecorder.TargetRate) mono = AudioUtil.Resample(mono, rate, MicRecorder.TargetRate);
                 var voiced = AudioUtil.TrimSilence(mono, MicRecorder.TargetRate, 0.01f, 0.25f);
@@ -315,11 +345,21 @@ namespace Rimling.Voice
             }
         }
 
-        void OnMicSilent(bool mac)
+        void OnMicSilent(bool mac, float held)
         {
             transcribing = false;
-            SetMicAvailable(false);
-            VoiceFeedback.Notify((mac ? "Rimling.Voice.Why.MacMic" : "Rimling.Voice.MicSilent").Translate(), "sweat");
+            if (held < SilentCountsFromSeconds)
+            {
+                // too short to tell a blocked microphone from one that hadn't started yet
+                VoiceFeedback.Notify("Rimling.Voice.HeardNothing".Translate(), "question");
+            }
+            else if (++silentRecordings >= SilentRecordingsBeforeOff)
+            {
+                silentRecordings = 0;
+                SetMicAvailable(false);
+                VoiceFeedback.Notify((mac ? "Rimling.Voice.Why.MacMic" : "Rimling.Voice.MicSilent").Translate(), "sweat");
+            }
+            else VoiceFeedback.Notify("Rimling.Voice.MicSilent".Translate(), "sweat");
             VoiceFeedback.SetActivity(CreatureActivity.Idle);
         }
 
@@ -443,6 +483,7 @@ namespace Rimling.Voice
             micMode = MicMode.None;
             VoiceFeedback.SetActivity(CreatureActivity.Idle);
             SetMicAvailable(ok);
+            if (ok) silentRecordings = 0;
             string msg;
             if (ok) msg = (peak < 0.02f ? "Rimling.Voice.ProbeQuiet" : "Rimling.Voice.ProbeOk").Translate();
             else msg = (SystemTts.Os == SystemTts.HostOs.Mac ? "Rimling.Voice.Why.MacMic" : "Rimling.Voice.MicSilent").Translate();
