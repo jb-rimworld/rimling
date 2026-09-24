@@ -412,7 +412,8 @@ namespace Rimling.Brain
             else if (paused)
                 sb.Append(" The game is paused. If nothing needs the player's own decision (an open question or letter only they should answer), ")
                   .Append("resume it with set_time_speed.");
-            sb.Append(" Keep the game running at a sensible speed with set_time_speed (fast or superfast when calm, normal in fights). ")
+            sb.Append(" Zoning is your call: allowed areas (manage_area, set_allowed_area), the home area and play settings (set_play_settings) when they help the colony. ")
+              .Append(" Keep the game running at a sensible speed with set_time_speed (fast or superfast when calm, normal in fights). ")
               .Append("Rimling saves the autopilot game automatically; use save_game only before something risky.");
         }
 
