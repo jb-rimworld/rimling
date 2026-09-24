@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Behaviour.AutopilotWhilePaused>Continuar jogando com o jogo pausado (Rimling retoma quando nada precisar de você)</Rimling.UI.Behaviour.AutopilotWhilePaused>
+  <Rimling.UI.Behaviour.AutopilotSave>Piloto automático salva a cada {0} min (dois slots próprios de salvamento)</Rimling.UI.Behaviour.AutopilotSave>
+  <Rimling.UI.Behaviour.AutopilotSaveOff>Salvamento do piloto automático: desativado</Rimling.UI.Behaviour.AutopilotSaveOff>
+  <Rimling.Mods.Preview.Generic>Rimling quer apertar um botão ou alterar uma configuração de mod.</Rimling.Mods.Preview.Generic>
+  <Rimling.Mods.Preview.Press>Apertar o botão "{0}" em {1}</Rimling.Mods.Preview.Press>
+  <Rimling.Mods.Preview.SwitchOn>Ativar "{0}" em {1}</Rimling.Mods.Preview.SwitchOn>
+  <Rimling.Mods.Preview.SwitchOff>Desativar "{0}" em {1}</Rimling.Mods.Preview.SwitchOff>
+  <Rimling.Mods.Preview.Toggle>Alternar o interruptor "{0}" em {1}</Rimling.Mods.Preview.Toggle>
+  <Rimling.Mods.Preview.NoUndo>(não pode ser desfeito automaticamente)</Rimling.Mods.Preview.NoUndo>
+  <Rimling.Mods.Change.Pressed>Apertou "{0}" em {1}</Rimling.Mods.Change.Pressed>
+  <Rimling.Mods.Change.SwitchedOn>Ativou "{0}" em {1}</Rimling.Mods.Change.SwitchedOn>
+  <Rimling.Mods.Change.SwitchedOff>Desativou "{0}" em {1}</Rimling.Mods.Change.SwitchedOff>
+  <Rimling.Mods.Preview.Setting>Configuração de mod de {0}: definir "{1}" para {2} (atualmente {3})</Rimling.Mods.Preview.Setting>
+  <Rimling.Mods.Change.Setting>Configuração de mod de {0}: "{1}" alterada de {3} para {2}</Rimling.Mods.Change.Setting>
+  <Rimling.Mods.Undo.Setting>Desfazer alteração na configuração de mod</Rimling.Mods.Undo.Setting>
+  <Rimling.Brain.AutopilotDefending>Perigo: {0}! Estou defendendo a colônia (recrutando, buscando cobertura, resgatando feridos).</Rimling.Brain.AutopilotDefending>
+  <Rimling.Brain.AutopilotDefendingBubble>Perigo! Deixa comigo!</Rimling.Brain.AutopilotDefendingBubble>
+  <Rimling.Brain.Autopilot.Saved>O piloto automático salvou o jogo como "{0}".</Rimling.Brain.Autopilot.Saved>
+  <Rimling.Colony.On>ligado</Rimling.Colony.On>
+  <Rimling.Colony.PreviewAreaCreate>Criar a área permitida '{0}'</Rimling.Colony.PreviewAreaCreate>
+  <Rimling.Colony.PreviewAreaCreateCells>(já com {0} células)</Rimling.Colony.PreviewAreaCreateCells>
+  <Rimling.Colony.PreviewAreaRename>Renomear a área permitida '{0}' para '{1}'</Rimling.Colony.PreviewAreaRename>
+  <Rimling.Colony.PreviewAreaDelete>Excluir a área permitida '{0}'</Rimling.Colony.PreviewAreaDelete>
+  <Rimling.Colony.PreviewAreaSet>Definir '{0}' para {1} células</Rimling.Colony.PreviewAreaSet>
+  <Rimling.Colony.PreviewAreaAdd>Adicionar {1} células a '{0}'</Rimling.Colony.PreviewAreaAdd>
+  <Rimling.Colony.PreviewAreaRemove>Remover {1} células de '{0}'</Rimling.Colony.PreviewAreaRemove>
+  <Rimling.Colony.PreviewAreaClear>Esvaziar a área '{0}'</Rimling.Colony.PreviewAreaClear>
+  <Rimling.Colony.ChangeAreaCreated>Área permitida '{0}' criada ({1} células)</Rimling.Colony.ChangeAreaCreated>
+  <Rimling.Colony.ChangeAreaRenamed>Área permitida renomeada: '{0}' → '{1}'</Rimling.Colony.ChangeAreaRenamed>
+  <Rimling.Colony.ChangeAreaDeleted>Área permitida '{0}' excluída</Rimling.Colony.ChangeAreaDeleted>
+  <Rimling.Colony.ChangeAreaSet>{0}: definida para {1} células</Rimling.Colony.ChangeAreaSet>
+  <Rimling.Colony.ChangeAreaAdd>{0}: +{1} células</Rimling.Colony.ChangeAreaAdd>
+  <Rimling.Colony.ChangeAreaRemove>{0}: -{1} células</Rimling.Colony.ChangeAreaRemove>
+  <Rimling.Colony.ChangeAreaClear>{0}: limpa ({1} células removidas)</Rimling.Colony.ChangeAreaClear>
+  <Rimling.Colony.UndoRemoveArea>Remover a nova área novamente</Rimling.Colony.UndoRemoveArea>
+  <Rimling.Colony.PreviewSettingLine>{0}: {1}</Rimling.Colony.PreviewSettingLine>
+  <Rimling.Colony.PreviewPlaySettings>Alterar configurações de jogo: {0}</Rimling.Colony.PreviewPlaySettings>
+  <Rimling.Colony.ChangePlaySetting>{0}: {1} → {2}</Rimling.Colony.ChangePlaySetting>
+  <Rimling.Colony.PS_autoHomeArea>Expandir área residencial automaticamente</Rimling.Colony.PS_autoHomeArea>
+  <Rimling.Colony.PS_autoRebuild>Reconstrução automática</Rimling.Colony.PS_autoRebuild>
+  <Rimling.Colony.PS_useWorkPriorities>Prioridades manuais de trabalho</Rimling.Colony.PS_useWorkPriorities>
+  <Rimling.Colony.PS_showZones>Mostrar zonas</Rimling.Colony.PS_showZones>
+  <Rimling.Colony.PS_showRoofOverlay>Visão de telhado</Rimling.Colony.PS_showRoofOverlay>
+  <Rimling.Colony.PS_showBeauty>Visão de beleza</Rimling.Colony.PS_showBeauty>
+  <Rimling.Colony.PS_showColonistBar>Barra de colonos</Rimling.Colony.PS_showColonistBar>
+  <Rimling.Colony.PS_showTemperatureOverlay>Visão de temperatura</Rimling.Colony.PS_showTemperatureOverlay>
+  <Rimling.Colony.PS_showFertilityOverlay>Visão de fertilidade</Rimling.Colony.PS_showFertilityOverlay>
+  <Rimling.Colony.PS_showRoomStats>Estatísticas do cômodo</Rimling.Colony.PS_showRoomStats>
+  <Rimling.Colony.PS_showPollutionOverlay>Visão de poluição</Rimling.Colony.PS_showPollutionOverlay>
+  <Rimling.Colony.PS_showVacuumOverlay>Visão de vácuo</Rimling.Colony.PS_showVacuumOverlay>
+  <Rimling.Colony.PS_showLearningHelper>Auxiliar de aprendizado</Rimling.Colony.PS_showLearningHelper>
+  <Rimling.Colony.PS_lockNorthUp>Travar norte para cima</Rimling.Colony.PS_lockNorthUp>
+  <Rimling.Colony.PS_showTerrainAffordanceOverlay>Visão de suporte do terreno</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+</LanguageData>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Behaviour.AutopilotWhilePaused>Oyun duraklatıldığında da oynamaya devam et (sana ihtiyaç kalmadığında Rimling oyunu sürdürür)</Rimling.UI.Behaviour.AutopilotWhilePaused>
+  <Rimling.UI.Behaviour.AutopilotSave>Otopilot her {0} dakikada bir kaydeder (kendi iki kayıt yuvası)</Rimling.UI.Behaviour.AutopilotSave>
+  <Rimling.UI.Behaviour.AutopilotSaveOff>Otopilot kaydı: kapalı</Rimling.UI.Behaviour.AutopilotSaveOff>
+  <Rimling.Mods.Preview.Generic>Rimling bir düğmeye basmak veya bir mod ayarını değiştirmek istiyor.</Rimling.Mods.Preview.Generic>
+  <Rimling.Mods.Preview.Press>{1} üzerindeki "{0}" düğmesine bas</Rimling.Mods.Preview.Press>
+  <Rimling.Mods.Preview.SwitchOn>{1} üzerindeki "{0}" ayarını aç</Rimling.Mods.Preview.SwitchOn>
+  <Rimling.Mods.Preview.SwitchOff>{1} üzerindeki "{0}" ayarını kapat</Rimling.Mods.Preview.SwitchOff>
+  <Rimling.Mods.Preview.Toggle>{1} üzerindeki "{0}" anahtarını değiştir</Rimling.Mods.Preview.Toggle>
+  <Rimling.Mods.Preview.NoUndo>(otomatik olarak geri alınamaz)</Rimling.Mods.Preview.NoUndo>
+  <Rimling.Mods.Change.Pressed>{1} üzerindeki "{0}" düğmesine basıldı</Rimling.Mods.Change.Pressed>
+  <Rimling.Mods.Change.SwitchedOn>{1} üzerindeki "{0}" açıldı</Rimling.Mods.Change.SwitchedOn>
+  <Rimling.Mods.Change.SwitchedOff>{1} üzerindeki "{0}" kapatıldı</Rimling.Mods.Change.SwitchedOff>
+  <Rimling.Mods.Preview.Setting>{0} mod ayarı: "{1}" değerini {2} yap (şu an {3})</Rimling.Mods.Preview.Setting>
+  <Rimling.Mods.Change.Setting>{0} mod ayarı: "{1}", {3} yerine {2} olarak değiştirildi</Rimling.Mods.Change.Setting>
+  <Rimling.Mods.Undo.Setting>Mod ayarı değişikliğini geri al</Rimling.Mods.Undo.Setting>
+  <Rimling.Brain.AutopilotDefending>Tehlike: {0}! Koloniyi savunuyorum (askere alma, siper alma, yaralıları kurtarma).</Rimling.Brain.AutopilotDefending>
+  <Rimling.Brain.AutopilotDefendingBubble>Tehlike! İşi bana bırak!</Rimling.Brain.AutopilotDefendingBubble>
+  <Rimling.Brain.Autopilot.Saved>Otopilot oyunu "{0}" olarak kaydetti.</Rimling.Brain.Autopilot.Saved>
+  <Rimling.Colony.On>açık</Rimling.Colony.On>
+  <Rimling.Colony.PreviewAreaCreate>'{0}' izin verilen alanını oluştur</Rimling.Colony.PreviewAreaCreate>
+  <Rimling.Colony.PreviewAreaCreateCells>(zaten yerleştirilmiş {0} hücreyle)</Rimling.Colony.PreviewAreaCreateCells>
+  <Rimling.Colony.PreviewAreaRename>'{0}' izin verilen alanının adını '{1}' olarak değiştir</Rimling.Colony.PreviewAreaRename>
+  <Rimling.Colony.PreviewAreaDelete>'{0}' izin verilen alanını sil</Rimling.Colony.PreviewAreaDelete>
+  <Rimling.Colony.PreviewAreaSet>'{0}' alanını {1} hücreye ayarla</Rimling.Colony.PreviewAreaSet>
+  <Rimling.Colony.PreviewAreaAdd>'{0}' alanına {1} hücre ekle</Rimling.Colony.PreviewAreaAdd>
+  <Rimling.Colony.PreviewAreaRemove>'{0}' alanından {1} hücre çıkar</Rimling.Colony.PreviewAreaRemove>
+  <Rimling.Colony.PreviewAreaClear>'{0}' alanını temizle</Rimling.Colony.PreviewAreaClear>
+  <Rimling.Colony.ChangeAreaCreated>'{0}' izin verilen alanı oluşturuldu ({1} hücre)</Rimling.Colony.ChangeAreaCreated>
+  <Rimling.Colony.ChangeAreaRenamed>İzin verilen alanın adı değiştirildi: '{0}' → '{1}'</Rimling.Colony.ChangeAreaRenamed>
+  <Rimling.Colony.ChangeAreaDeleted>'{0}' izin verilen alanı silindi</Rimling.Colony.ChangeAreaDeleted>
+  <Rimling.Colony.ChangeAreaSet>{0}: {1} hücreye ayarlandı</Rimling.Colony.ChangeAreaSet>
+  <Rimling.Colony.ChangeAreaAdd>{0}: +{1} hücre</Rimling.Colony.ChangeAreaAdd>
+  <Rimling.Colony.ChangeAreaRemove>{0}: -{1} hücre</Rimling.Colony.ChangeAreaRemove>
+  <Rimling.Colony.ChangeAreaClear>{0}: temizlendi ({1} hücre kaldırıldı)</Rimling.Colony.ChangeAreaClear>
+  <Rimling.Colony.UndoRemoveArea>Yeni alanı tekrar kaldır</Rimling.Colony.UndoRemoveArea>
+  <Rimling.Colony.PreviewSettingLine>{0}: {1}</Rimling.Colony.PreviewSettingLine>
+  <Rimling.Colony.PreviewPlaySettings>Oynanış ayarlarını değiştir: {0}</Rimling.Colony.PreviewPlaySettings>
+  <Rimling.Colony.ChangePlaySetting>{0}: {1} → {2}</Rimling.Colony.ChangePlaySetting>
+  <Rimling.Colony.PS_autoHomeArea>Ev alanını otomatik genişlet</Rimling.Colony.PS_autoHomeArea>
+  <Rimling.Colony.PS_autoRebuild>Otomatik yeniden inşa</Rimling.Colony.PS_autoRebuild>
+  <Rimling.Colony.PS_useWorkPriorities>Manuel çalışma öncelikleri</Rimling.Colony.PS_useWorkPriorities>
+  <Rimling.Colony.PS_showZones>Bölgeleri göster</Rimling.Colony.PS_showZones>
+  <Rimling.Colony.PS_showRoofOverlay>Çatı katmanı</Rimling.Colony.PS_showRoofOverlay>
+  <Rimling.Colony.PS_showBeauty>Güzellik katmanı</Rimling.Colony.PS_showBeauty>
+  <Rimling.Colony.PS_showColonistBar>Kolonist çubuğu</Rimling.Colony.PS_showColonistBar>
+  <Rimling.Colony.PS_showTemperatureOverlay>Sıcaklık katmanı</Rimling.Colony.PS_showTemperatureOverlay>
+  <Rimling.Colony.PS_showFertilityOverlay>Verimlilik katmanı</Rimling.Colony.PS_showFertilityOverlay>
+  <Rimling.Colony.PS_showRoomStats>Oda istatistikleri</Rimling.Colony.PS_showRoomStats>
+  <Rimling.Colony.PS_showPollutionOverlay>Kirlilik katmanı</Rimling.Colony.PS_showPollutionOverlay>
+  <Rimling.Colony.PS_showVacuumOverlay>Vakum katmanı</Rimling.Colony.PS_showVacuumOverlay>
+  <Rimling.Colony.PS_showLearningHelper>Öğrenme yardımcısı</Rimling.Colony.PS_showLearningHelper>
+  <Rimling.Colony.PS_lockNorthUp>Kuzeyi yukarıda kilitle</Rimling.Colony.PS_lockNorthUp>
+  <Rimling.Colony.PS_showTerrainAffordanceOverlay>Zemin uygunluğu katmanı</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+</LanguageData>
