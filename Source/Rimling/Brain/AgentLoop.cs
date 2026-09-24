@@ -83,7 +83,23 @@ namespace Rimling.Brain
                 var resp = Call(job, MakeRequest(job, job.Messages, pre.Tools));
                 if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
                 if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
-                if (resp.ToolCalls == null || resp.ToolCalls.Count == 0) return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
+                if (resp.ToolCalls == null || resp.ToolCalls.Count == 0)
+                {
+                    // Self-check for multi-step requests: models (esp. fast ones) often stop halfway and announce
+                    // the next step instead of doing it. If this chat turn already used tools and rounds remain,
+                    // ask once whether anything the player asked for is still open; if so the model continues.
+                    if (job.Kind == TurnKind.Chat && job.Policy == ToolPolicy.Full && job.ActionsDone > 0 && job.ContinueNudges < 2
+                        && job.RoundsUsed < maxRounds - 2 && !job.Token.IsCancellationRequested)
+                    {
+                        job.ContinueNudges++;
+                        job.Messages.Add(LlmMessage.Assistant(resp.Text ?? ""));
+                        job.Messages.Add(LlmMessage.User("[SELF-CHECK] Re-read the player's request. If ANY part of it is not done yet and you are able to do it, " +
+                            "continue NOW by calling the next tools (do not ask for permission, do not announce it). If everything is done or you are blocked, " +
+                            "reply with the final short message for the player in " + job.LanguageName + " (you may repeat your last message)."));
+                        continue;
+                    }
+                    return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
+                }
 
                 foreach (var c in resp.ToolCalls)
                 {

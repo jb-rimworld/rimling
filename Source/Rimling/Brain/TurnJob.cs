@@ -61,6 +61,7 @@ namespace Rimling.Brain
         public ToolCaller Caller = ToolCaller.Brain;
         public ToolPolicy Policy = ToolPolicy.Full;
         public bool AutoApprove;               // player chose "do all of it" on a plan card of this turn
+        public int ContinueNudges;             // self-check rounds used ("is anything still open?")
         public InputSource Source = InputSource.Text;
         public string Trigger;                 // signal text / wake detail (for history + entry detail)
         public string HistoryUserText;         // what goes into the saved history for this turn (user or event)
