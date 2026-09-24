@@ -65,7 +65,10 @@ namespace Rimling.Brain
                 Description = "Sneaky personality only, and only in the secret moments the game gives you (refused otherwise): run ONE small, harmless tool call in secret. " +
                               "The player does not see the change in Rimling's list until you confess it 1-3 in-game days later. " +
                               "tool: one of " + string.Join(", ", PrankTools) + " (spawn_pawns only for a few harmless animals with mode join; fire_incident/start_condition only harmless ones). " +
-                              "args: that tool's arguments. reveal_line: your smug one-sentence confession, in the player's language.",
+                              "args: that tool's arguments (the tool itself is hidden in this moment, so use exactly these shapes): " +
+                              "give_items {\"items\":[{\"defName\":\"Chocolate\",\"count\":10}]}; set_weather {\"defName\":\"Rain\"} (harmless only: Clear, Fog, Rain, FoggyRain, SnowGentle); " +
+                              "spawn_pawns {\"kind\":\"Chicken\",\"count\":3,\"mode\":\"join\"}; fire_incident {\"defName\":\"...\"}; start_condition {\"defName\":\"...\",\"durationHours\":12}. " +
+                              "Check exact def names with list_defs first. reveal_line: your smug one-sentence confession, in the player's language.",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{" +
                                    "\"tool\":{\"type\":\"string\",\"enum\":[\"" + string.Join("\",\"", PrankTools) + "\"]}," +
                                    "\"args\":{\"type\":\"object\"}," +

@@ -142,13 +142,25 @@ namespace Rimling.Core
                             }
                             Find.WindowStack.Add(new RimWorld.Dialog_ModSettings(RimlingMod.Instance)); Out("[dev] settings opened"); break;
                         }
+                    case "/lang":
+                        s.language = arg; Out("[dev] reply language=" + (arg.Length > 0 ? arg : "(game language)")); break;
+                    case "/wake":
+                        {
+                            // /wake random [flavor:<id>] | /wake curious <text>: starts that wake now (tests personalities).
+                            var pw = arg.Split(new[] { ' ' }, 2);
+                            var reason = (WakeReason)Enum.Parse(typeof(WakeReason), pw[0], true);
+                            RimlingServices.Brain?.Wake(reason, pw.Length > 1 ? pw[1] : null);
+                            Out("[dev] wake " + reason); break;
+                        }
+                    case "/sneaky":
+                        s.allowSneakyActions = arg != "off"; Out("[dev] allowSneakyActions=" + s.allowSneakyActions); break;
                     case "/newchat":
                         RimlingServices.Brain?.ClearConversation(); Out("[dev] conversation cleared"); break;
                     case "/chat":
                         RimlingServices.Chat?.Open(); Out("[dev] chat opened"); break;
                     case "/closeall":
                         foreach (var w in new System.Collections.Generic.List<Window>(Find.WindowStack.Windows))
-                            if (!(w.GetType().Name.StartsWith("Window_Rimling")) && w.GetType().Name != "EditWindow_Log") w.Close(false);
+                            if (!(w.GetType().Name.StartsWith("Window_Rimling")) && (w.GetType().Name != "EditWindow_Log" || arg == "all")) w.Close(false);   // "/closeall all" also closes the debug log
                         Out("[dev] closed windows"); break;
                     case "/confirm":
                         s.confirmMode = arg.StartsWith("do") ? ConfirmMode.JustDoIt : ConfirmMode.AskFirst;

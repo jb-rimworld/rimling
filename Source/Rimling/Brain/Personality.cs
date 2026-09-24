@@ -189,6 +189,14 @@ namespace Rimling.Brain
         {
             if (string.IsNullOrEmpty(detail)) return Tip;
             if (detail == BrainModes.PactFlavor) return Pact;
+            // "flavor:<id>" (dev channel): that flavor of the current personality, if the permissions allow it.
+            if (detail.StartsWith("flavor:"))
+            {
+                var s = RimlingMod.Settings;
+                string id = detail.Substring(7).Trim();
+                foreach (var f in Table(Current(), s)) if (f.Id == id && Available(f, s)) return f;
+                return Tip;
+            }
             return new WakeFlavor { Id = "custom", Text = detail };
         }
 
