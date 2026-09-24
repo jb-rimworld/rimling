@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+  <Rimling.Cli.Name.QwenCode>Qwen Code</Rimling.Cli.Name.QwenCode>
+  <Rimling.Cli.Name.ClaudeCompatible>Claude Code z innym dostawcą</Rimling.Cli.Name.ClaudeCompatible>
+  <Rimling.Cli.Compat.Name.minimax>MiniMax</Rimling.Cli.Compat.Name.minimax>
+  <Rimling.Cli.Compat.Name.zai>Z.ai (GLM)</Rimling.Cli.Compat.Name.zai>
+  <Rimling.Cli.Compat.Name.moonshot>Moonshot (Kimi)</Rimling.Cli.Compat.Name.moonshot>
+  <Rimling.Cli.Compat.Name.deepseek>DeepSeek</Rimling.Cli.Compat.Name.deepseek>
+  <Rimling.Cli.Compat.Name.custom>Inny (wpisz adres)</Rimling.Cli.Compat.Name.custom>
+  <Rimling.Cli.Compat.YourProvider>twoim dostawcą</Rimling.Cli.Compat.YourProvider>
+  <Rimling.Cli.Status.Looking>Szukam {0} na tym komputerze…</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>{0} nie jest zainstalowany na tym komputerze lub Rimling nie może go znaleźć. Zainstaluj go albo podaj jego lokalizację w ustawieniach.</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>Lokalizacja podana dla {0} nie istnieje.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>Znaleziono {0}, ale nie odpowiada. Spróbuj ponownie lub zainstaluj go jeszcze raz.</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1} jest gotowy i zalogowany.</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1} jest gotowy i zalogowany ({2}).</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0} jest zainstalowany, ale jeszcze się nie zalogowałeś. Kliknij „Zaloguj się”.</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>Znaleziono {0} {1}. Rimling nie mógł sprawdzić, czy jesteś zalogowany – po prostu wypróbuj.</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>Znaleziono {0} {1}. Działa eksperymentalnie i wymaga najpierw twojej zgody – przeczytaj wyjaśnienie poniżej.</Rimling.Cli.Status.AgyNeedsConsent>
+  <Rimling.Cli.Status.QwenReady>Znaleziono {0} {1} i skonfigurowano w nim dostawcę.</Rimling.Cli.Status.QwenReady>
+  <Rimling.Cli.Status.QwenNotSetUp>Znaleziono {0} {1}, ale nie skonfigurowano w nim jeszcze dostawcy. Kliknij „Zaloguj się”: otworzy się okno z Qwen Code, wpisz tam /auth i wybierz swojego dostawcę.</Rimling.Cli.Status.QwenNotSetUp>
+  <Rimling.Cli.Status.CompatReady>{0} {1} jest gotowy i będzie komunikować się z {2}.</Rimling.Cli.Status.CompatReady>
+  <Rimling.Cli.Status.CompatFound>Znaleziono {0} {1}.</Rimling.Cli.Status.CompatFound>
+  <Rimling.Cli.Login.Success>Zalogowano do {0}. Rimling może go teraz używać.</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>Logowanie do {0} nie powiodło się. Spróbuj ponownie lub otwórz terminal, wpisz {1} i postępuj zgodnie z instrukcjami.</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>Logowanie do {0} trwało zbyt długo. Spróbuj ponownie, gdy będziesz gotowy.</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>Otworzyło się okno terminala z {0}. Zaloguj się tam, zamknij potem okno i kliknij „Szukaj ponownie”.</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimling nie mógł otworzyć okna terminala dla {0}. Otwórz terminal samodzielnie, wpisz {1} i zaloguj się.</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>Logowanie do {0} już trwa – sprawdź przeglądarkę.</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>Jeśli okno przeglądarki się nie otworzyło, wejdź pod ten adres: {0}</Rimling.Cli.Login.VisitUrl>
+  <Rimling.Cli.Login.QwenTerminal>Otworzyło się okno terminala z {0}. Wpisz tam /auth, wybierz swojego dostawcę i postępuj zgodnie z instrukcjami. Zamknij potem okno i kliknij „Szukaj ponownie”.</Rimling.Cli.Login.QwenTerminal>
+  <Rimling.Cli.Login.CompatReady>Klucz od {0} został wprowadzony. Rimling może go teraz używać.</Rimling.Cli.Login.CompatReady>
+  <Rimling.Cli.Login.CompatKeyPage>W twojej przeglądarce otwiera się strona, na której pobierzesz klucz od {0} ({1}). Skopiuj tam klucz i wklej go w pole klucza w ustawieniach Rimling.</Rimling.Cli.Login.CompatKeyPage>
+  <Rimling.Cli.Explain.ClaudeCode>Rimling korzysta z programu Claude Code, który jest już zainstalowany na twoim komputerze i zalogowany na twoje konto Claude. Uruchamia go po cichu w tle i pozwala mu korzystać wyłącznie z narzędzi gry Rimling – program nie ma dostępu do twoich plików.\n\nKoszty: korzysta z twojej subskrypcji Claude i wlicza się w jej limity użycia. Ile zawiera twój pakiet, zależy od planu – szczegóły znajdziesz na swoim koncie Claude.</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimling korzysta z programu Codex, który jest już zainstalowany na twoim komputerze i zalogowany na twoje konto ChatGPT. Uruchamia go po cichu w tle i pozwala mu korzystać wyłącznie z narzędzi gry Rimling – bez poleceń, bez zmian w plikach, bez dostępu do sieci.\n\nKoszty: wlicza się to w tygodniowy limit Codex twojego planu ChatGPT.</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>Eksperymentalne. Rimling korzysta z programu Antigravity (agy) od Google, który jest zalogowany na twoje konto Google.\n\nKoszty: korzysta z twojego planu Google AI.\n\nAby nie naruszać twoich zwykłych ustawień Antigravity, Rimling potrzebuje prywatnego folderu pomocniczego powiązanego z twoim logowaniem Google. Antigravity odświeża sesję przez to powiązanie, więc co jakiś czas aktualizuje twój plik logowania. Rimling tworzy ten folder dopiero po wyrażeniu przez ciebie zgody i usuwa powiązanie, jeśli ją cofniesz.\n\nUwaga: Antigravity to pełnoprawny asystent AI z własnymi narzędziami. Rimling wyłącza wszystko, co się da (polecenia, modyfikację plików, strony WWW, wyszukiwarkę) i blokuje twoje prywatne foldery. Mimo to Antigravity może mieć możliwość odczytywania plików na tym komputerze i przesyłania ich fragmentów do Google. Wyraź zgodę tylko wtedy, gdy ci to odpowiada.\n\nWarto wiedzieć: Antigravity zużywa bardzo dużo tokenów na pytanie (często 13 000–40 000), więc limit twojego planu może wyczerpać się szybciej niż przy innych programach.</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.QwenCode>Eksperymentalne – jeszcze nieprzetestowane z prawdziwą instalacją Qwen Code. Rimling korzysta z programu Qwen Code (qwen) zainstalowanego na twoim komputerze. Uruchamia go po cichu w tle i pozwala mu korzystać wyłącznie z narzędzi gry Rimling – bez poleceń, bez zmian w plikach, bez dostępu do sieci.\n\nKonfiguracja: Qwen Code nie ma już darmowego logowania. Otwórz go raz w terminalu, wpisz /auth i wybierz swojego dostawcę (na przykład Coding Plan od Alibaba Cloud lub klucz od innego dostawcy). Rimling będzie korzystać dokładnie z tego, co tam skonfigurujesz.\n\nKoszty: płacisz dostawcy wybranemu w Qwen Code – w ramach miesięcznego planu lub za faktyczne użycie, w zależności od tego, co wybrałeś. Rimling nie dolicza żadnych własnych opłat.</Rimling.Cli.Explain.QwenCode>
+  <Rimling.Cli.Explain.ClaudeCompatible>Rimling korzysta z programu Claude Code na twoim komputerze, ale zamiast z Claude łączy się z {0}. Uruchamia Claude Code po cichu w tle, wyłącznie na potrzeby Rimling, i pozwala mu korzystać tylko z narzędzi gry Rimling – program nie ma dostępu do twoich plików. Twoje zwykłe ustawienia Claude Code i logowanie do Claude pozostają nienaruszone.\n\nCzego potrzebujesz: Claude Code zainstalowanego na tym komputerze (nie potrzebujesz konta Claude) oraz klucza od {0}. Kliknij „Zaloguj się”, aby otworzyć stronę z kluczem, a następnie wklej go w pole klucza.\n\nKoszty: płacisz w {0} własnym kluczem – w ramach abonamentu programistycznego lub za faktyczne użycie, zależnie od wybranego tam planu. Twoja subskrypcja Claude nie jest używana. Rimling nie widzi, ile kosztuje każda odpowiedź – sprawdź zużycie na stronie {0}.\n\nNieprzetestowane jeszcze na żywo ze wszystkimi dostawcami. Jeśli coś nie działa, sprawdź klucz i adres.</Rimling.Cli.Explain.ClaudeCompatible>
+  <Rimling.Cli.Err.McpOff>Serwer MCP w Rimling jest wyłączony. Zaznacz „Włącz serwer MCP” w ustawieniach Rimling, w zakładce „Zaawansowane”.</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>Nie było nic do wysłania.</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>Nie udało się uruchomić {0} ({1}).</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>{0} niespodziewanie zakończył działanie. Rimling uruchomi go ponownie przy twojej następnej wiadomości.</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0} stale przestaje działać. Rimling spróbuje ponownie za {1} s.</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0} zbyt długo nie odpowiadał (ponad {1} s).</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>Anulowano.</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0} wciąż przetwarza poprzednią wiadomość.</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>{0} nie jest zalogowany. Otwórz ustawienia Rimling i kliknij „Zaloguj się”.</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>Limit twojego planu dla {0} został tymczasowo wyczerpany. Spróbuj ponownie później lub wybierz inne AI w ustawieniach.</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>Model AI „{1}” nie jest dostępny w {0}. Wybierz inny model w ustawieniach Rimling.</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0} nie mógł połączyć się z serwerem MCP w Rimling. Spróbuj ponownie lub kliknij „Uruchom serwer ponownie” w ustawieniach Rimling, w zakładce „Zaawansowane”.</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0} zgłasza problem: {1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravity działa eksperymentalnie i wymaga najpierw twojej zgody: zaznacz pole pod Antigravity w ustawieniach Rimling, w zakładce „Subskrypcja (CLI)”.</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>Antigravity nie jest zalogowane na tym komputerze. Otwórz Antigravity raz i zaloguj się na swoje konto Google.</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimling nie mógł utworzyć prywatnego folderu pomocniczego dla {0} ({1}).</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.AgyPrivate>Rimling nie mógł zabezpieczyć prywatnego folderu pomocniczego dla {0} tak, aby tylko ty miałeś do niego dostęp. Aby chronić twoje dane logowania, {0} nie został uruchomiony. Upewnij się, że folder zapisów RimWorld znajduje się na standardowym dysku tego komputera.</Rimling.Cli.Err.AgyPrivate>
+  <Rimling.Cli.Err.CodexForeignTools>{0} może mieć wciąż włączone twoje własne połączenia narzędzi (serwery MCP), a Rimling nie mógł ich wyłączyć na potrzeby swoich rozmów. W trosce o bezpieczeństwo komputera Rimling nie użyje {0} w ten sposób. Wyłącz te połączenia w ustawieniach {0} lub wybierz inne AI w ustawieniach Rimling.</Rimling.Cli.Err.CodexForeignTools>
+  <Rimling.Cli.Err.QwenNotSetUp>W {0} nie skonfigurowano jeszcze dostawcy. Otwórz ustawienia Rimling, kliknij „Zaloguj się” i wpisz /auth w oknie, które się otworzy.</Rimling.Cli.Err.QwenNotSetUp>
+  <Rimling.Cli.Err.CompatNoUrl>Podaj adres dostawcy (bazowy URL) w ustawieniach Rimling, w zakładce „Subskrypcja (CLI)”.</Rimling.Cli.Err.CompatNoUrl>
+  <Rimling.Cli.Err.CompatNoKey>Wpisz swój klucz od {0} w ustawieniach Rimling, w zakładce „Subskrypcja (CLI)”.</Rimling.Cli.Err.CompatNoKey>
+  <Rimling.Cli.Err.CompatKey>{0} nie zaakceptował twojego klucza. Sprawdź klucz i adres w ustawieniach Rimling.</Rimling.Cli.Err.CompatKey>
+  <Rimling.Cli.Err.CompatLimit>Twój limit w {0} został tymczasowo wyczerpany. Spróbuj ponownie później lub wybierz inne AI w ustawieniach.</Rimling.Cli.Err.CompatLimit>
+  <Rimling.Cli.Err.CompatModel>{0} nie oferuje modelu „{1}”. Wybierz inny model w ustawieniach Rimling.</Rimling.Cli.Err.CompatModel>
+  <Rimling.Cli.Models.AgyLevels>Poziom (Niski / Średni / Wysoki) określa czas namysłu AI. Nie każdy model obsługuje każdy poziom – Rimling dobiera wtedy najbardziej zbliżony.</Rimling.Cli.Models.AgyLevels>
+  <Rimling.Cli.Models.QwenOwn>Pozostaw model pusty, aby użyć tego wybranego w Qwen Code.</Rimling.Cli.Models.QwenOwn>
+  <Rimling.Cli.Models.Compat>Modele od {0}. Możesz też wpisać inną nazwę modelu z {0}.</Rimling.Cli.Models.Compat>
+  <Rimling.Cli.Models.CompatCustom>Wpisz nazwę modelu podaną przez twojego dostawcę.</Rimling.Cli.Models.CompatCustom>
+</LanguageData>

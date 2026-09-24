@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Adventure.PreviewProblem>Так не вийде: {0}</Rimling.Adventure.PreviewProblem>
+  <Rimling.Adventure.PreviewProblemGeneric>Цей крок навряд чи спрацює. Rimling пояснить у чаті, чому.</Rimling.Adventure.PreviewProblemGeneric>
+  <Rimling.Adventure.ListMore>{0} і ще {1}</Rimling.Adventure.ListMore>
+  <Rimling.Adventure.CountOf>{0}× {1}</Rimling.Adventure.CountOf>
+  <Rimling.Adventure.On>увімкнено</Rimling.Adventure.On>
+  <Rimling.Adventure.Off>вимкнено</Rimling.Adventure.Off>
+  <Rimling.Adventure.PreviewTrade>Заповнити вікно торгівлі (підтвердиш уже там): {0}.</Rimling.Adventure.PreviewTrade>
+  <Rimling.Adventure.TradeBuy>купити {0}</Rimling.Adventure.TradeBuy>
+  <Rimling.Adventure.TradeSell>продати {0}</Rimling.Adventure.TradeSell>
+  <Rimling.Adventure.TradeGift>подарувати {0}</Rimling.Adventure.TradeGift>
+  <Rimling.Adventure.TradeNothing>без змін</Rimling.Adventure.TradeNothing>
+  <Rimling.Adventure.TradeYouPay>Ти платиш {0} срібла.</Rimling.Adventure.TradeYouPay>
+  <Rimling.Adventure.TradeYouGet>Ти отримуєш {0} срібла.</Rimling.Adventure.TradeYouGet>
+  <Rimling.Adventure.TradeYouPayFavor>Ти платиш {0} королівської милості.</Rimling.Adventure.TradeYouPayFavor>
+  <Rimling.Adventure.TradeYouGetFavor>Ти отримуєш {0} королівської милості.</Rimling.Adventure.TradeYouGetFavor>
+  <Rimling.Adventure.PreviewTradeReset>Скинути всі кількості у вікні торгівлі на 0</Rimling.Adventure.PreviewTradeReset>
+  <Rimling.Adventure.ChangeTradeBuy>Вікно торгівлі: купити {0}× {1}</Rimling.Adventure.ChangeTradeBuy>
+  <Rimling.Adventure.ChangeTradeSell>Вікно торгівлі: продати {0}× {1}</Rimling.Adventure.ChangeTradeSell>
+  <Rimling.Adventure.ChangeTradeGift>Вікно торгівлі: подарувати {0}× {1}</Rimling.Adventure.ChangeTradeGift>
+  <Rimling.Adventure.ChangeTradeClear>Вікно торгівлі: {0} знову на 0</Rimling.Adventure.ChangeTradeClear>
+  <Rimling.Adventure.ChangeTradeReset>Вікно торгівлі очищено ({0} рядків)</Rimling.Adventure.ChangeTradeReset>
+  <Rimling.Adventure.UndoTrade>Відновити попередні кількості у вікні торгівлі</Rimling.Adventure.UndoTrade>
+  <Rimling.Adventure.PreviewAcceptQuest>Прийняти квест “{0}”</Rimling.Adventure.PreviewAcceptQuest>
+  <Rimling.Adventure.PreviewAcceptQuestReward>Прийняти квест “{0}” з цією нагородою: {1}</Rimling.Adventure.PreviewAcceptQuestReward>
+  <Rimling.Adventure.PreviewAcceptQuestBy>(прийнято: {0})</Rimling.Adventure.PreviewAcceptQuestBy>
+  <Rimling.Adventure.ChangeAcceptQuest>Квест прийнято: {0}</Rimling.Adventure.ChangeAcceptQuest>
+  <Rimling.Adventure.PreviewDeclineQuest>Відхилити пропозицію квесту “{0}” (вона зникне зі списку)</Rimling.Adventure.PreviewDeclineQuest>
+  <Rimling.Adventure.ChangeDeclineQuest>Пропозицію квесту відхилено: {0}</Rimling.Adventure.ChangeDeclineQuest>
+  <Rimling.Adventure.UndoDeclineQuest>Знову показати пропозицію квесту</Rimling.Adventure.UndoDeclineQuest>
+  <Rimling.Adventure.PreviewFormCaravan>Сформувати караван з {0} і відправити до {1}</Rimling.Adventure.PreviewFormCaravan>
+  <Rimling.Adventure.PreviewFormCaravanNoDest>Сформувати караван з {0} (він чекатиме на карті світу поруч із поселенням)</Rimling.Adventure.PreviewFormCaravanNoDest>
+  <Rimling.Adventure.PreviewCaravanItems>Пакують: {0}.</Rimling.Adventure.PreviewCaravanItems>
+  <Rimling.Adventure.ChangeFormCaravan>Караван пакує: {0}</Rimling.Adventure.ChangeFormCaravan>
+  <Rimling.Adventure.UndoFormCaravan>Зупинити збори каравану</Rimling.Adventure.UndoFormCaravan>
+  <Rimling.Adventure.PreviewSendCaravan>Відправити {0} до {1}</Rimling.Adventure.PreviewSendCaravan>
+  <Rimling.Adventure.PreviewSendCaravanAction>{0}: {1}</Rimling.Adventure.PreviewSendCaravanAction>
+  <Rimling.Adventure.ChangeSendCaravan>{0} вирушає до {1}</Rimling.Adventure.ChangeSendCaravan>
+  <Rimling.Adventure.UndoSendCaravan>Відновити попередній маршрут каравану</Rimling.Adventure.UndoSendCaravan>
+  <Rimling.Adventure.PreviewAddOperation>Запланувати операцію для {0}: {1}</Rimling.Adventure.PreviewAddOperation>
+  <Rimling.Adventure.PreviewOperationRisk>Обережно: це ризикована операція для {0}. Погоджуйся, лише якщо справді цього хочеш.</Rimling.Adventure.PreviewOperationRisk>
+  <Rimling.Adventure.ChangeAddOperation>{0}: операцію заплановано: {1}</Rimling.Adventure.ChangeAddOperation>
+  <Rimling.Adventure.UndoAddOperation>Прибрати заплановану операцію</Rimling.Adventure.UndoAddOperation>
+  <Rimling.Adventure.PreviewRemoveOperation>Скасувати заплановану операцію для {0}: {1}</Rimling.Adventure.PreviewRemoveOperation>
+  <Rimling.Adventure.ChangeRemoveOperation>{0}: операцію скасовано: {1}</Rimling.Adventure.ChangeRemoveOperation>
+  <Rimling.Adventure.UndoRemoveOperation>Знову запланувати операцію</Rimling.Adventure.UndoRemoveOperation>
+  <Rimling.Adventure.PreviewDraftAll>Призвати: {0}</Rimling.Adventure.PreviewDraftAll>
+  <Rimling.Adventure.PreviewUndraftAll>Зняти з призову: {0}</Rimling.Adventure.PreviewUndraftAll>
+  <Rimling.Adventure.ChangeDrafted>{0} призвано</Rimling.Adventure.ChangeDrafted>
+  <Rimling.Adventure.ChangeUndrafted>{0} знято з призову</Rimling.Adventure.ChangeUndrafted>
+  <Rimling.Adventure.UndoUndraft>Знову зняти їх з призову</Rimling.Adventure.UndoUndraft>
+  <Rimling.Adventure.UndoDraft>Знову призвати їх</Rimling.Adventure.UndoDraft>
+  <Rimling.Adventure.PreviewMoveTo>Відправити {0} до {1}</Rimling.Adventure.PreviewMoveTo>
+  <Rimling.Adventure.PreviewRetreat>{0}: відступити до {1}</Rimling.Adventure.PreviewRetreat>
+  <Rimling.Adventure.PreviewRetreatHome>{0}: відступити на базу</Rimling.Adventure.PreviewRetreatHome>
+  <Rimling.Adventure.PreviewMoveDraft>(Хто не призваний, спершу призивається.)</Rimling.Adventure.PreviewMoveDraft>
+  <Rimling.Adventure.ChangeMove>{0} → {1}</Rimling.Adventure.ChangeMove>
+  <Rimling.Adventure.PreviewAttack>{0}: атакувати {1}</Rimling.Adventure.PreviewAttack>
+  <Rimling.Adventure.ChangeAttack>{0} атакує {1}</Rimling.Adventure.ChangeAttack>
+  <Rimling.Adventure.ChangeApproach>{0} підходить на дистанцію пострілу до {1}</Rimling.Adventure.ChangeApproach>
+  <Rimling.Adventure.PreviewTakeCover>{0}: знайти укриття</Rimling.Adventure.PreviewTakeCover>
+  <Rimling.Adventure.ChangeCover>{0} займає укриття біля {1} (укриття {2}%)</Rimling.Adventure.ChangeCover>
+  <Rimling.Adventure.PreviewFireAtWill>Вогонь за бажанням для {0}: {1}</Rimling.Adventure.PreviewFireAtWill>
+  <Rimling.Adventure.ChangeFireAtWill>{0}: вогонь за бажанням {1}</Rimling.Adventure.ChangeFireAtWill>
+  <Rimling.Adventure.UndoFireAtWill>Повернути налаштування вогню за бажанням</Rimling.Adventure.UndoFireAtWill>
+</LanguageData>

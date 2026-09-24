@@ -132,7 +132,18 @@ namespace Rimling.Core
                             Out("[dev] wizard " + (t != null ? "opened" : "missing")); break;
                         }
                     case "/settings":
-                        Find.WindowStack.Add(new RimWorld.Dialog_ModSettings(RimlingMod.Instance)); Out("[dev] settings opened"); break;
+                        {
+                            // /settings [Tab]: opens Rimling's mod settings, optionally on a tab (Connection, Cli, Custom, Voice, Behaviour, Creature, Advanced).
+                            if (arg.Length > 0)
+                            {
+                                var ui = typeof(DevChannel).Assembly.GetType("Rimling.UI.SettingsUI");
+                                var f = ui?.GetField("tab", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                                if (f != null) { try { f.SetValue(null, Enum.Parse(f.FieldType, arg, true)); } catch (Exception te) { Out("[dev] tab: " + te.Message); } }
+                            }
+                            Find.WindowStack.Add(new RimWorld.Dialog_ModSettings(RimlingMod.Instance)); Out("[dev] settings opened"); break;
+                        }
+                    case "/newchat":
+                        RimlingServices.Brain?.ClearConversation(); Out("[dev] conversation cleared"); break;
                     case "/chat":
                         RimlingServices.Chat?.Open(); Out("[dev] chat opened"); break;
                     case "/closeall":

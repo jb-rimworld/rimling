@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>Cliquer sur « {0} » dans {1}</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>Cliquer sur le bouton à côté de « {0} » dans {1}</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>Cliquer sur un bouton sans libellé dans {0}</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Cliquer sur un bouton dans une fenêtre ouverte</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>Cliqué sur « {0} » dans {1}</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>Cliqué sur le bouton à côté de « {0} » dans {1}</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>Cliqué sur un bouton sans libellé dans {0}</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Cliqué sur un bouton dans une fenêtre ouverte</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>les boutons de commande de ta sélection</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>les onglets d'info de ta sélection</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>une fenêtre ouverte</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>Rimling n'a pas pu ouvrir sa connexion locale pour les programmes d'assistance IA, car les ports {0} à {1} sont tous occupés. Discuter via Claude Code, Codex ou Antigravity ne fonctionnera pas pour l'instant. Choisis un autre port dans les paramètres de Rimling (Avancé) ou redémarre RimWorld.</Rimling.Mcp.StartFailed>
+</LanguageData>

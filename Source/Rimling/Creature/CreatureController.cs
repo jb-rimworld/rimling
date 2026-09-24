@@ -440,8 +440,22 @@ namespace Rimling.Creature
             // choice bubble first (it has the buttons): anchored to the resting pose so it never bobs
             Choice.Layout(CreatureFootprint.At(spotsFootprint, Metrics, Motion.Feet, sw), Metrics.BodyAt(Motion.Feet), sw, sh);
             ChoiceWindowRect = Choice.Visible ? Choice.WindowRect : new Rect(0f, 0f, 1f, 1f);
-            Bubble.Layout(body, headTop, sw, sh, Choice.Visible ? RectUtil.Expanded(Choice.Panel, 4f) : default(Rect));
+            Bubble.Layout(body, headTop, sw, sh, Choice.Visible ? RectUtil.Expanded(Choice.Panel, 4f) : default(Rect), OpenChatRect());
             BubbleWindowRect = Bubble.Visible ? Bubble.WindowRect : new Rect(0f, 0f, 1f, 1f);
+        }
+
+        // The open chat window (UI module) found by type name, so the Creature module needs no UI reference.
+        static Rect OpenChatRect()
+        {
+            try
+            {
+                var ws = Find.WindowStack;
+                if (ws == null) return default(Rect);
+                for (int i = 0; i < ws.Count; i++)
+                    if (ws[i] != null && ws[i].GetType().Name == "Window_RimlingChat") return RectUtil.Expanded(ws[i].windowRect, 4f);
+            }
+            catch { }
+            return default(Rect);
         }
 
         Vector2 EmoteAnchorN => Skin?.Def != null ? Skin.Def.emoteAnchor : new Vector2(0.5f, 0.12f);

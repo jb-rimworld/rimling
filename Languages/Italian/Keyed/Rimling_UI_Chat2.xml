@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.C2.BrainVia>tramite {0} · {1}</Rimling.UI.C2.BrainVia>
+  <Rimling.UI.C2.BrainViaNoModel>tramite {0}</Rimling.UI.C2.BrainViaNoModel>
+  <Rimling.UI.C2.BrainNone>Nessun cervello IA configurato (modalità animale domestico)</Rimling.UI.C2.BrainNone>
+  <Rimling.UI.C2.BrainTipNone>Rimling non ha ancora un cervello IA, quindi non può chattare né aiutarti. Configuralo con il pulsante nella chat o nelle impostazioni della mod.</Rimling.UI.C2.BrainTipNone>
+  <Rimling.UI.C2.BrainTipOpenRouter>Rimling pensa con {0} tramite OpenRouter.\n\nOgni risposta consuma un po' del tuo credito OpenRouter. La riga in fondo alla chat mostra quanto.\n\nPuoi cambiare il cervello nelle impostazioni della mod.</Rimling.UI.C2.BrainTipOpenRouter>
+  <Rimling.UI.C2.BrainTipCli>Rimling pensa con {0} ({1}).\n\nFunziona tramite il tuo abbonamento a {2}: nessun costo di OpenRouter per pensare, ma viene conteggiato nei limiti del tuo abbonamento.\n\nPuoi cambiare programma e modello nelle impostazioni della mod.</Rimling.UI.C2.BrainTipCli>
+  <Rimling.UI.C2.BrainTipCompat>Rimling pensa con il programma Claude Code, collegato a {0} ({1}).\n\n{0} addebita sulla tua chiave API lì, non su OpenRouter.\n\nPuoi modificarlo nelle impostazioni della mod.</Rimling.UI.C2.BrainTipCompat>
+  <Rimling.UI.C2.BrainTipCustom>Rimling pensa con {0} sul tuo server personale ({1}).\n\nI costi vengono fatturati dal fornitore di quel server, non da OpenRouter.\n\nPuoi modificarlo nelle impostazioni della mod.</Rimling.UI.C2.BrainTipCustom>
+  <Rimling.UI.C2.DefaultModel>modello predefinito</Rimling.UI.C2.DefaultModel>
+  <Rimling.UI.C2.CustomApi>server personale</Rimling.UI.C2.CustomApi>
+  <Rimling.UI.C2.CompatName>Claude Code + {0}</Rimling.UI.C2.CompatName>
+  <Rimling.UI.C2.CliName.QwenCode>Qwen Code</Rimling.UI.C2.CliName.QwenCode>
+  <Rimling.UI.C2.CliName.ClaudeCompatible>Claude Code (altro fornitore)</Rimling.UI.C2.CliName.ClaudeCompatible>
+  <Rimling.UI.C2.SubQwen>Qwen</Rimling.UI.C2.SubQwen>
+  <Rimling.UI.C2.CostCompat>Addebitato da {0} (la tua chiave API lì)</Rimling.UI.C2.CostCompat>
+  <Rimling.UI.C2.Provider.minimax>MiniMax</Rimling.UI.C2.Provider.minimax>
+  <Rimling.UI.C2.Provider.zai>Z.ai (GLM)</Rimling.UI.C2.Provider.zai>
+  <Rimling.UI.C2.Provider.moonshot>Kimi (Moonshot)</Rimling.UI.C2.Provider.moonshot>
+  <Rimling.UI.C2.Provider.deepseek>DeepSeek</Rimling.UI.C2.Provider.deepseek>
+  <Rimling.UI.C2.Provider.custom>il tuo endpoint personale</Rimling.UI.C2.Provider.custom>
+  <Rimling.UI.C2.PlanDo>Fallo</Rimling.UI.C2.PlanDo>
+  <Rimling.UI.C2.PlanNotNow>Non ora</Rimling.UI.C2.PlanNotNow>
+  <Rimling.UI.C2.PlanTrust>Consenti tutto per {0} min</Rimling.UI.C2.PlanTrust>
+  <Rimling.UI.C2.PlanDoTip>Rimling esegue solo questi passaggi e chiederà di nuovo la prossima volta.</Rimling.UI.C2.PlanDoTip>
+  <Rimling.UI.C2.PlanNotNowTip>Rimling non lo farà.</Rimling.UI.C2.PlanNotNowTip>
+  <Rimling.UI.C2.PlanTrustTip>Fai questo e lascia che Rimling agisca senza chiedere per i prossimi {0} minuti.\n\nPuoi interrompere in qualsiasi momento in alto nella chat. Tutto ciò che Rimling modifica è elencato sotto "Cosa ha fatto Rimling" e può essere annullato lì.</Rimling.UI.C2.PlanTrustTip>
+  <Rimling.UI.C2.TrustActive>Rimling può agire senza chiedere: ancora {0}</Rimling.UI.C2.TrustActive>
+  <Rimling.UI.C2.TrustTip>Hai permesso a Rimling di agire senza chiedere per un po'. Tutto ciò che modifica è elencato sotto "Cosa ha fatto Rimling" e può essere annullato lì.</Rimling.UI.C2.TrustTip>
+  <Rimling.UI.C2.TrustStop>Termina ora</Rimling.UI.C2.TrustStop>
+  <Rimling.UI.C2.TrustStopTip>Revoca subito il permesso. Dopodiché si applica di nuovo la tua impostazione di approvazione.</Rimling.UI.C2.TrustStopTip>
+  <Rimling.UI.C2.TrustStopped>Fatto: Rimling segue di nuovo la tua impostazione di approvazione.</Rimling.UI.C2.TrustStopped>
+  <Rimling.UI.C2.TempAuto>Rimling è al comando: ancora {0}</Rimling.UI.C2.TempAuto>
+  <Rimling.UI.C2.TempAutoTip>Hai chiesto a Rimling di prendere il comando per un po'. Si occuperà della colonia da solo finché il tempo non sarà scaduto.</Rimling.UI.C2.TempAutoTip>
+  <Rimling.UI.C2.TempAutoStop>Riprendi il comando</Rimling.UI.C2.TempAutoStop>
+  <Rimling.UI.C2.TempAutoStopTip>Toglie subito il controllo a Rimling.</Rimling.UI.C2.TempAutoStopTip>
+  <Rimling.UI.C2.TempAutoStopped>Hai di nuovo il comando.</Rimling.UI.C2.TempAutoStopped>
+</LanguageData>

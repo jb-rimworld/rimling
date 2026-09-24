@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Colony.PreviewProblem>这样行不通：{0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>这一步大概行不通。Rimling 会在聊天中跟你解释原因。</Rimling.Colony.PreviewProblemGeneric>
+  <Rimling.Colony.ListMore>{0} 和另外 {1} 个</Rimling.Colony.ListMore>
+  <Rimling.Colony.Off>关闭</Rimling.Colony.Off>
+  <Rimling.Colony.Nothing>无</Rimling.Colony.Nothing>
+  <Rimling.Colony.Unrestricted>无限制</Rimling.Colony.Unrestricted>
+  <Rimling.Colony.ThingsCount>{0} 个物品</Rimling.Colony.ThingsCount>
+  <Rimling.Colony.DirNorth>北</Rimling.Colony.DirNorth>
+  <Rimling.Colony.DirEast>东</Rimling.Colony.DirEast>
+  <Rimling.Colony.DirSouth>南</Rimling.Colony.DirSouth>
+  <Rimling.Colony.DirWest>西</Rimling.Colony.DirWest>
+  <Rimling.Colony.UndoRestore>恢复之前的状态</Rimling.Colony.UndoRestore>
+  <Rimling.Colony.PreviewWork>修改工作优先级：{0}</Rimling.Colony.PreviewWork>
+  <Rimling.Colony.PreviewManualOn>（为此会开启手动优先级。）</Rimling.Colony.PreviewManualOn>
+  <Rimling.Colony.ChangeWork>{0}: {1} {2} → {3}</Rimling.Colony.ChangeWork>
+  <Rimling.Colony.ChangeManualOn>已开启手动工作优先级</Rimling.Colony.ChangeManualOn>
+  <Rimling.Colony.PreviewSchedule>修改 {0} 的日程安排：{1}</Rimling.Colony.PreviewSchedule>
+  <Rimling.Colony.ChangeSchedule>{0}：日程 {1}</Rimling.Colony.ChangeSchedule>
+  <Rimling.Colony.PreviewResearch>开始研究 {0}</Rimling.Colony.PreviewResearch>
+  <Rimling.Colony.ChangeResearch>研究：{0} → {1}</Rimling.Colony.ChangeResearch>
+  <Rimling.Colony.UndoResearch>返回之前的研究（{0}）</Rimling.Colony.UndoResearch>
+  <Rimling.Colony.ModeForever>一直做</Rimling.Colony.ModeForever>
+  <Rimling.Colony.ModeCount>{0} 次</Rimling.Colony.ModeCount>
+  <Rimling.Colony.ModeTarget>直到拥有 {0} 个</Rimling.Colony.ModeTarget>
+  <Rimling.Colony.PreviewAddBill>给 {0} 添加清单“{1}”（{2}）</Rimling.Colony.PreviewAddBill>
+  <Rimling.Colony.ChangeBillAdded>{0}：新清单“{1}”（{2}）</Rimling.Colony.ChangeBillAdded>
+  <Rimling.Colony.PreviewModifyBill>修改 {0} 的清单“{1}”：{2}</Rimling.Colony.PreviewModifyBill>
+  <Rimling.Colony.ChangeBillModified>{0}：清单“{1}”已修改：{2}</Rimling.Colony.ChangeBillModified>
+  <Rimling.Colony.BillSuspended>已暂停</Rimling.Colony.BillSuspended>
+  <Rimling.Colony.BillResumed>已继续</Rimling.Colony.BillResumed>
+  <Rimling.Colony.PreviewRemoveBill>从 {0} 移除清单“{1}”</Rimling.Colony.PreviewRemoveBill>
+  <Rimling.Colony.ChangeBillRemoved>{0}：清单“{1}”已移除</Rimling.Colony.ChangeBillRemoved>
+  <Rimling.Colony.UndoRemoveBill>再次移除新清单</Rimling.Colony.UndoRemoveBill>
+  <Rimling.Colony.UndoRestoreBill>恢复该清单</Rimling.Colony.UndoRestoreBill>
+  <Rimling.Colony.PreviewDraft>征召 {0}</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>取消征召 {0}</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0} 已被征召</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0} 已取消征召</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>重新征召他们</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>取消征召他们</Rimling.Colony.UndoUndraft>
+  <Rimling.Colony.PreviewMove>派 {0} 前往 {1}</Rimling.Colony.PreviewMove>
+  <Rimling.Colony.PreviewMoveDraft>（他们会先被征召。）</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.ChangeMove>{0} 走向 {1}</Rimling.Colony.ChangeMove>
+  <Rimling.Colony.PreviewArea>{0} 的活动区：{1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}：活动区 {1} → {2}</Rimling.Colony.ChangeArea>
+  <Rimling.Colony.KindApparel>服装</Rimling.Colony.KindApparel>
+  <Rimling.Colony.KindFood>食物</Rimling.Colony.KindFood>
+  <Rimling.Colony.KindDrug>成瘾品</Rimling.Colony.KindDrug>
+  <Rimling.Colony.PreviewPolicy>给 {0} 设置{1}策略“{2}”</Rimling.Colony.PreviewPolicy>
+  <Rimling.Colony.ChangePolicy>{0}：{1}策略 {2} → {3}</Rimling.Colony.ChangePolicy>
+  <Rimling.Colony.SpeedPaused>暂停</Rimling.Colony.SpeedPaused>
+  <Rimling.Colony.SpeedNormal>正常</Rimling.Colony.SpeedNormal>
+  <Rimling.Colony.SpeedFast>快</Rimling.Colony.SpeedFast>
+  <Rimling.Colony.SpeedSuperfast>极快</Rimling.Colony.SpeedSuperfast>
+  <Rimling.Colony.PreviewSpeed>把游戏速度设为 {0}</Rimling.Colony.PreviewSpeed>
+  <Rimling.Colony.ChangeSpeed>游戏速度：{0} → {1}</Rimling.Colony.ChangeSpeed>
+  <Rimling.Colony.PreviewForbid>禁用 {0}</Rimling.Colony.PreviewForbid>
+  <Rimling.Colony.PreviewAllow>允许 {0}</Rimling.Colony.PreviewAllow>
+  <Rimling.Colony.ChangeForbid>已禁用：{0}</Rimling.Colony.ChangeForbid>
+  <Rimling.Colony.ChangeAllow>已允许：{0}</Rimling.Colony.ChangeAllow>
+  <Rimling.Colony.Act_harvest>收获</Rimling.Colony.Act_harvest>
+  <Rimling.Colony.Act_cut>割除植物</Rimling.Colony.Act_cut>
+  <Rimling.Colony.Act_chop_wood>伐木</Rimling.Colony.Act_chop_wood>
+  <Rimling.Colony.Act_mine>开采</Rimling.Colony.Act_mine>
+  <Rimling.Colony.Act_deconstruct>拆除</Rimling.Colony.Act_deconstruct>
+  <Rimling.Colony.Act_haul>搬运至储存区</Rimling.Colony.Act_haul>
+  <Rimling.Colony.Act_hunt>狩猎</Rimling.Colony.Act_hunt>
+  <Rimling.Colony.Act_tame>驯服</Rimling.Colony.Act_tame>
+  <Rimling.Colony.Act_cancel>取消指令</Rimling.Colony.Act_cancel>
+  <Rimling.Colony.PreviewDesignate>指令：{0}（{1} 个目标）</Rimling.Colony.PreviewDesignate>
+  <Rimling.Colony.ChangeDesignate>已下达指令：{0}（{1} 个目标）</Rimling.Colony.ChangeDesignate>
+  <Rimling.Colony.WarnManhunter>小心：狩猎 {0} 时可能会遭到反击（概率 {1}）。</Rimling.Colony.WarnManhunter>
+  <Rimling.Colony.UndoDesignate>撤回指令</Rimling.Colony.UndoDesignate>
+  <Rimling.Colony.PreviewBlueprints>放置 {0} 个蓝图：{1}</Rimling.Colony.PreviewBlueprints>
+  <Rimling.Colony.PreviewReplaces>（替换现有的 {0} 个规划）</Rimling.Colony.PreviewReplaces>
+  <Rimling.Colony.Shortage>{0} 还不够：需要 {1} 个，现有库存 {2} 个。</Rimling.Colony.Shortage>
+  <Rimling.Colony.ChangeBlueprint>已规划：{0} 位于 {1}</Rimling.Colony.ChangeBlueprint>
+  <Rimling.Colony.ChangeBlueprints>已规划 {0} 个蓝图</Rimling.Colony.ChangeBlueprints>
+  <Rimling.Colony.UndoBlueprints>移除尚未建造的蓝图</Rimling.Colony.UndoBlueprints>
+  <Rimling.Colony.PreviewRoom>在 {2} 建造一个 {0}x{1} 的房间：{3}墙壁，门朝{4}。</Rimling.Colony.PreviewRoom>
+  <Rimling.Colony.PreviewRoomFurniture>家具：{0}。</Rimling.Colony.PreviewRoomFurniture>
+  <Rimling.Colony.ChangeRoom>已在 {2} 规划 {0}x{1} 房间（{3} 个蓝图）</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>（Rimling 选好了位置，已在地图上标出轮廓。）</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>在 {3} 建造一栋包含 {0} 间房间的建筑（{1}x{2} 格）：{4}。{5}墙壁。</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>在 {2} 建造一个房间（{0}x{1} 格）：{3}。{4}墙壁。</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>{0} 件家具。</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>已在 {3} 规划 {0} 间房间（{1}x{2}，{4} 个蓝图）</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>卧室</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>营房</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>厨房</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>冷库</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>餐厅</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>医疗室</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>储藏室</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>工坊</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>实验室</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>牢房</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>房间</Rimling.Colony.Role_other>
+  <Rimling.Colony.PreviewStockpile>在 {1} 划分包含 {0} 格的储存区</Rimling.Colony.PreviewStockpile>
+  <Rimling.Colony.PreviewGrowing>在 {1} 划分包含 {0} 格的种植区用于种植 {2}</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.ChangeZoneCreated>已创建 {0}（{1} 格）</Rimling.Colony.ChangeZoneCreated>
+  <Rimling.Colony.UndoZone>再次移除新区域</Rimling.Colony.UndoZone>
+  <Rimling.Colony.PreviewHomeAdd>将 {0} 格添加到居住区</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>从居住区移除 {0} 格</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>居住区：+{0} 格</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>居住区：-{0} 格</Rimling.Colony.ChangeHomeRemove>
+</LanguageData>

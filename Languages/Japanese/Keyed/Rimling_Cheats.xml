@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cheats.Error.PawnIdNotFound>RimlingはID {0}の相手をもう見つけられないよ。</Rimling.Cheats.Error.PawnIdNotFound>
+  <Rimling.Cheats.Error.PawnNameRequired>誰のことかRimlingに教えて。近くにいる相手: {0}。</Rimling.Cheats.Error.PawnNameRequired>
+  <Rimling.Cheats.Error.PawnAmbiguous>「{0}」に当てはまる相手が複数いるよ: {1}。もう少し具体的に教えて。</Rimling.Cheats.Error.PawnAmbiguous>
+  <Rimling.Cheats.Error.PawnNotFound>Rimlingは「{0}」って名前の相手を見つけられないよ。近くにいる相手: {1}。</Rimling.Cheats.Error.PawnNotFound>
+  <Rimling.Cheats.Error.NoColonistsHere>今はここに対象にできる人がいないよ</Rimling.Cheats.Error.NoColonistsHere>
+  <Rimling.Cheats.Preview.EditPawn>Rimlingは{0}を変更したいみたい: {1}。</Rimling.Cheats.Preview.EditPawn>
+  <Rimling.Cheats.Preview.Heal>Rimlingは{0}を全快させたいみたい。</Rimling.Cheats.Preview.Heal>
+  <Rimling.Cheats.Word.AllColonists>入植者全員</Rimling.Cheats.Word.AllColonists>
+  <Rimling.Cheats.Preview.Inspire>Rimlingは{0}にひらめきを与えたいみたい。</Rimling.Cheats.Preview.Inspire>
+  <Rimling.Cheats.Preview.GiveItems>Rimlingはコロニーの近くにプレゼントを投下したいみたい: {0}。</Rimling.Cheats.Preview.GiveItems>
+  <Rimling.Cheats.Preview.SpawnPawns>Rimlingは{0}x {1}を連れてきたいみたい（{2}）。</Rimling.Cheats.Preview.SpawnPawns>
+  <Rimling.Cheats.Preview.FireIncident>Rimlingはイベントを発生させたいみたい: {0}。</Rimling.Cheats.Preview.FireIncident>
+  <Rimling.Cheats.Preview.StartCondition>Rimlingはワールドイベントを発生させたいみたい: {0}（{1}時間）。</Rimling.Cheats.Preview.StartCondition>
+  <Rimling.Cheats.Preview.SetWeather>Rimlingは天候を{0}に変えたいみたい。</Rimling.Cheats.Preview.SetWeather>
+  <Rimling.Cheats.Preview.SetFactor>Rimlingは{0}を{1}に設定したいみたい。</Rimling.Cheats.Preview.SetFactor>
+  <Rimling.Cheats.Preview.AffectGoodwill>Rimlingはあなたに対する{0}の友好度を{1}変えたいみたい。</Rimling.Cheats.Preview.AffectGoodwill>
+  <Rimling.Cheats.Preview.FinishResearch>Rimlingは研究を今すぐ完了させたいみたい: {0}。</Rimling.Cheats.Preview.FinishResearch>
+  <Rimling.Cheats.Preview.GroupAction>Rimlingはグループ「{1}」の全員に「{0}」を行いたいみたい。</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.FireRaid>Rimlingは襲撃を仕掛けたいみたい: {0}（約{1}ポイント）。</Rimling.Cheats.Preview.FireRaid>
+  <Rimling.Cheats.Preview.Inflict>Rimlingは{1}に「{0}」を付与したいみたい。</Rimling.Cheats.Preview.Inflict>
+  <Rimling.Cheats.Preview.OfferPactFallback>Rimlingから取引の提案があるよ…</Rimling.Cheats.Preview.OfferPactFallback>
+  <Rimling.Cheats.Undo.EditPawn>元に戻す: {0}のスキル/特性/年齢を復元</Rimling.Cheats.Undo.EditPawn>
+  <Rimling.Cheats.Undo.SetWeather>元に戻す: 天候を{0}に戻す</Rimling.Cheats.Undo.SetWeather>
+  <Rimling.Cheats.Undo.SetFactor>元に戻す: {0}を{1}に戻す</Rimling.Cheats.Undo.SetFactor>
+  <Rimling.Cheats.Msg.WeatherChanged>空が揺らめいて、天候が{0}に変わったよ。</Rimling.Cheats.Msg.WeatherChanged>
+  <Rimling.Cheats.Msg.FactorChanged>裏で何かが動いたよ: {0}が{1}になった。</Rimling.Cheats.Msg.FactorChanged>
+  <Rimling.Cheats.Msg.GoodwillChanged>{0}の友好度が{1}変動したよ（現在 {2}）。</Rimling.Cheats.Msg.GoodwillChanged>
+  <Rimling.Cheats.Msg.ResearchFinished>電撃的なひらめき！ {0}の研究が完了したよ。</Rimling.Cheats.Msg.ResearchFinished>
+  <Rimling.Cheats.Msg.PactPriceCollected>契約の代償の支払いだよ: {0}。</Rimling.Cheats.Msg.PactPriceCollected>
+  <Rimling.Cheats.Msg.PactBoonFailed>契約は不発に終わったよ。約束された恩恵がなかったから、代償もなしでOK（{0}）。</Rimling.Cheats.Msg.PactBoonFailed>
+  <Rimling.Cheats.Pact.BoonLine>今すぐ手に入るもの: {0}</Rimling.Cheats.Pact.BoonLine>
+  <Rimling.Cheats.Pact.PriceLine>{1}後に支払う代償: {0}</Rimling.Cheats.Pact.PriceLine>
+  <Rimling.Cheats.Msg.PactPriceWaived>契約の代償が回収できなかったから、免除されたよ: {0}。</Rimling.Cheats.Msg.PactPriceWaived>
+  <Rimling.Cheats.Msg.PactPriceForbidden>契約の期日が来たけれど、Rimlingにそれが許可されなくなったから代償は免除されたよ: {0}。</Rimling.Cheats.Msg.PactPriceForbidden>
+  <Rimling.Cheats.Msg.PactPlaceGone>契約を結んだ場所がもう存在しないから、代償は免除されたよ: {0}。</Rimling.Cheats.Msg.PactPlaceGone>
+  <Rimling.Cheats.Msg.PactForeign>このセーブデータの契約はこのPCで結ばれたものじゃないから、Rimlingが破棄したよ: {0}。</Rimling.Cheats.Msg.PactForeign>
+  <Rimling.Cheats.Msg.PactWrongPlace>この契約は別の場所向けのものだったから発動しなかったよ。代償の支払いもなしね（{0}）。</Rimling.Cheats.Msg.PactWrongPlace>
+  <Rimling.Cheats.Msg.PactNotAllowedNow>契約はお流れになったよ。必要な権限が許可されなくなったから、代償もなしね（{0}）。</Rimling.Cheats.Msg.PactNotAllowedNow>
+  <Rimling.Cheats.Msg.PactCancelled>契約がキャンセルされたよ。代償の支払いはなし: {0}。</Rimling.Cheats.Msg.PactCancelled>
+  <Rimling.Cheats.Change.Incident>イベント発生: {0}</Rimling.Cheats.Change.Incident>
+  <Rimling.Cheats.Change.Condition>ワールドイベント開始: {0}（{1}時間）</Rimling.Cheats.Change.Condition>
+  <Rimling.Cheats.Change.Weather>天候を変更: {0}</Rimling.Cheats.Change.Weather>
+  <Rimling.Cheats.Change.Delivered>ドロップポッドで配達: {0}</Rimling.Cheats.Change.Delivered>
+  <Rimling.Cheats.Change.Spawned>{0}x {1} が到着（{2}）</Rimling.Cheats.Change.Spawned>
+  <Rimling.Cheats.Change.Factor>難易度設定を変更: {0}が{1}になった</Rimling.Cheats.Change.Factor>
+  <Rimling.Cheats.Change.Goodwill>{0}の友好度: {1}（現在 {2}）</Rimling.Cheats.Change.Goodwill>
+  <Rimling.Cheats.Change.Research>研究完了: {0}</Rimling.Cheats.Change.Research>
+  <Rimling.Cheats.Change.Raid>襲撃発生: {0}（約{1}ポイント）</Rimling.Cheats.Change.Raid>
+  <Rimling.Cheats.Change.Inflicted>{1}に{0}を付与</Rimling.Cheats.Change.Inflicted>
+  <Rimling.Cheats.Change.Group>グループ「{1}」: {0}（対象: {2}）</Rimling.Cheats.Change.Group>
+  <Rimling.Cheats.Change.Healed>{0}が全快</Rimling.Cheats.Change.Healed>
+  <Rimling.Cheats.Change.HealedCount>入植者{0}人が全快</Rimling.Cheats.Change.HealedCount>
+  <Rimling.Cheats.Change.Inspired>{0}が意欲を獲得: {1}</Rimling.Cheats.Change.Inspired>
+  <Rimling.Cheats.Change.Skill>{0}: {1}をレベル{2}に設定</Rimling.Cheats.Change.Skill>
+  <Rimling.Cheats.Change.Passion>{0}: {1}への情熱が{2}になった</Rimling.Cheats.Change.Passion>
+  <Rimling.Cheats.Change.TraitAdded>{0}が特性「{1}」を獲得</Rimling.Cheats.Change.TraitAdded>
+  <Rimling.Cheats.Change.TraitRemoved>{0}が特性「{1}」を喪失</Rimling.Cheats.Change.TraitRemoved>
+  <Rimling.Cheats.Change.BadHediffsRemoved>{0}: 健康上の問題を{1}件解消</Rimling.Cheats.Change.BadHediffsRemoved>
+  <Rimling.Cheats.Change.HediffAdded>{0}に付与: {1}</Rimling.Cheats.Change.HediffAdded>
+  <Rimling.Cheats.Change.Age>{0}の年齢が{1}歳になった</Rimling.Cheats.Change.Age>
+  <Rimling.Cheats.Change.Weapon>{0}が{1}を装備</Rimling.Cheats.Change.Weapon>
+  <Rimling.Cheats.Change.OldWeapon>{0}が古い武器を置いた: {1}</Rimling.Cheats.Change.OldWeapon>
+  <Rimling.Cheats.Change.Apparel>{0}が{1}を着用</Rimling.Cheats.Change.Apparel>
+  <Rimling.Cheats.Change.Inventory>{0}の所持品: {1}</Rimling.Cheats.Change.Inventory>
+  <Rimling.Cheats.EditPart.Skills>スキル ({0})</Rimling.Cheats.EditPart.Skills>
+  <Rimling.Cheats.EditPart.Passions>情熱 ({0})</Rimling.Cheats.EditPart.Passions>
+  <Rimling.Cheats.EditPart.TraitsAdd>新しい特性: {0}</Rimling.Cheats.EditPart.TraitsAdd>
+  <Rimling.Cheats.EditPart.TraitsRemove>特性の削除: {0}</Rimling.Cheats.EditPart.TraitsRemove>
+  <Rimling.Cheats.EditPart.Heal>完全回復</Rimling.Cheats.EditPart.Heal>
+  <Rimling.Cheats.EditPart.RemoveBad>すべての健康問題を治療</Rimling.Cheats.EditPart.RemoveBad>
+  <Rimling.Cheats.EditPart.AddHediff>状態を付与: {0}</Rimling.Cheats.EditPart.AddHediff>
+  <Rimling.Cheats.EditPart.Age>年齢 {0}</Rimling.Cheats.EditPart.Age>
+  <Rimling.Cheats.EditPart.Weapon>武器: {0}</Rimling.Cheats.EditPart.Weapon>
+  <Rimling.Cheats.EditPart.Apparel>衣服: {0}</Rimling.Cheats.EditPart.Apparel>
+  <Rimling.Cheats.EditPart.Inventory>所持品: {0}</Rimling.Cheats.EditPart.Inventory>
+  <Rimling.Cheats.Word.On>オン</Rimling.Cheats.Word.On>
+  <Rimling.Cheats.Word.Off>オフ</Rimling.Cheats.Word.Off>
+  <Rimling.Cheats.Word.RandomEnemy>ランダムな敵対勢力</Rimling.Cheats.Word.RandomEnemy>
+  <Rimling.Cheats.Action.heal>治療</Rimling.Cheats.Action.heal>
+  <Rimling.Cheats.Action.recruit>勧誘</Rimling.Cheats.Action.recruit>
+  <Rimling.Cheats.Action.tame>手懐け</Rimling.Cheats.Action.tame>
+  <Rimling.Cheats.Action.release>釈放</Rimling.Cheats.Action.release>
+  <Rimling.Cheats.Action.down>無力化</Rimling.Cheats.Action.down>
+  <Rimling.Cheats.Action.wound>負傷</Rimling.Cheats.Action.wound>
+  <Rimling.Cheats.Action.kill>殺害</Rimling.Cheats.Action.kill>
+  <Rimling.Cheats.Action.enslave>奴隷化</Rimling.Cheats.Action.enslave>
+  <Rimling.Cheats.Group.colonists>入植者</Rimling.Cheats.Group.colonists>
+  <Rimling.Cheats.Group.prisoners>囚人</Rimling.Cheats.Group.prisoners>
+  <Rimling.Cheats.Group.slaves>奴隷</Rimling.Cheats.Group.slaves>
+  <Rimling.Cheats.Group.enemies>敵</Rimling.Cheats.Group.enemies>
+  <Rimling.Cheats.Group.raiders>襲撃者</Rimling.Cheats.Group.raiders>
+  <Rimling.Cheats.Group.downed_enemies>倒れた敵</Rimling.Cheats.Group.downed_enemies>
+  <Rimling.Cheats.Group.wild_animals>野生動物</Rimling.Cheats.Group.wild_animals>
+  <Rimling.Cheats.Group.all_humans>すべての人間</Rimling.Cheats.Group.all_humans>
+  <Rimling.Cheats.Passion.none>なし</Rimling.Cheats.Passion.none>
+  <Rimling.Cheats.Passion.minor>興味</Rimling.Cheats.Passion.minor>
+  <Rimling.Cheats.Passion.major>熱意</Rimling.Cheats.Passion.major>
+  <Rimling.Cheats.SpawnMode.join>仲間に加わる</Rimling.Cheats.SpawnMode.join>
+  <Rimling.Cheats.SpawnMode.gift>贈り物として</Rimling.Cheats.SpawnMode.gift>
+  <Rimling.Cheats.SpawnMode.prisoner>囚人として</Rimling.Cheats.SpawnMode.prisoner>
+  <Rimling.Cheats.SpawnMode.corpse>死体として</Rimling.Cheats.SpawnMode.corpse>
+  <Rimling.Cheats.SpawnMode.hostile>敵対者として</Rimling.Cheats.SpawnMode.hostile>
+  <Rimling.Cheats.Target.random>ランダムな入植者</Rimling.Cheats.Target.random>
+  <Rimling.Cheats.Target.all>入植者全員</Rimling.Cheats.Target.all>
+  <Rimling.Cheats.Target.worst>最も重傷の入植者</Rimling.Cheats.Target.worst>
+</LanguageData>

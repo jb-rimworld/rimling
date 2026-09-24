@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+  <Rimling.Cli.Name.QwenCode>Qwen Code</Rimling.Cli.Name.QwenCode>
+  <Rimling.Cli.Name.ClaudeCompatible>他のプロバイダーのClaude Code</Rimling.Cli.Name.ClaudeCompatible>
+  <Rimling.Cli.Compat.Name.minimax>MiniMax</Rimling.Cli.Compat.Name.minimax>
+  <Rimling.Cli.Compat.Name.zai>Z.ai (GLM)</Rimling.Cli.Compat.Name.zai>
+  <Rimling.Cli.Compat.Name.moonshot>Moonshot (Kimi)</Rimling.Cli.Compat.Name.moonshot>
+  <Rimling.Cli.Compat.Name.deepseek>DeepSeek</Rimling.Cli.Compat.Name.deepseek>
+  <Rimling.Cli.Compat.Name.custom>その他（アドレスを入力）</Rimling.Cli.Compat.Name.custom>
+  <Rimling.Cli.Compat.YourProvider>お使いのプロバイダー</Rimling.Cli.Compat.YourProvider>
+  <Rimling.Cli.Status.Looking>このコンピューターで{0}を探しているよ…</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>{0}はこのコンピューターにインストールされていないか、Rimlingが見つけられないみたい。インストールするか、設定で場所を指定してみてね。</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>{0}に指定した場所が存在しないみたい。</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>{0}は見つかったけれど応答がないよ。もう一度試すか、再インストールしてみてね。</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1}の準備が完了して、ログイン中だよ。</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1}の準備が完了して、ログイン中だよ ({2})。</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0}はインストールされているけれど、まだログインしていないよ。「ログイン」をクリックしてね。</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>{0} {1}が見つかったよ。ログインできているかRimling側で確認できなかったから、まずは試してみてね。</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>{0} {1}が見つかったよ。これは実験的な機能だから、まずは同意が必要なんだ。下の説明を読んでみてね。</Rimling.Cli.Status.AgyNeedsConsent>
+  <Rimling.Cli.Status.QwenReady>{0} {1}が見つかって、プロバイダーも設定されているよ。</Rimling.Cli.Status.QwenReady>
+  <Rimling.Cli.Status.QwenNotSetUp>{0} {1}が見つかったけれど、まだプロバイダーが設定されていないよ。「ログイン」をクリックするとQwen Codeのウィンドウが開くから、そこで /auth と入力してプロバイダーを選んでね。</Rimling.Cli.Status.QwenNotSetUp>
+  <Rimling.Cli.Status.CompatReady>{0} {1}の準備が完了して、{2}と通信するよ。</Rimling.Cli.Status.CompatReady>
+  <Rimling.Cli.Status.CompatFound>{0} {1}が見つかったよ。</Rimling.Cli.Status.CompatFound>
+  <Rimling.Cli.Login.Success>{0}にログインしたよ。これでRimlingから使えるようになったよ。</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>{0}へのログインがうまくいかなかったよ。もう一度試すか、自分でターミナルを開いて {1} と入力して手順を進めてみてね。</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>{0}へのログインがタイムアウトしたよ。準備ができたらもう一度試してみてね。</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>{0}のターミナルウィンドウが開いたよ。そこでログインして、終わったらウィンドウを閉じて「再検索」をクリックしてね。</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimlingが{0}のターミナルウィンドウを開けなかったよ。自分でターミナルを開いて、{1} と入力してログインしてね。</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>{0}へのログイン処理がすでに実行中だよ。ブラウザを確認してみてね。</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>ブラウザが開かなかった場合は、このアドレスにアクセスしてね: {0}</Rimling.Cli.Login.VisitUrl>
+  <Rimling.Cli.Login.QwenTerminal>{0}のターミナルウィンドウが開いたよ。そこで /auth と入力してプロバイダーを選び、手順に従ってね。終わったらウィンドウを閉じて「再検索」をクリックしてね。</Rimling.Cli.Login.QwenTerminal>
+  <Rimling.Cli.Login.CompatReady>{0}のキーが入力されたよ。これでRimlingから使えるようになったよ。</Rimling.Cli.Login.CompatReady>
+  <Rimling.Cli.Login.CompatKeyPage>{0}のキー取得ページをブラウザで開いているよ ({1})。そこでキーをコピーして、Rimlingの設定のキー入力欄に貼り付けてね。</Rimling.Cli.Login.CompatKeyPage>
+  <Rimling.Cli.Explain.ClaudeCode>Rimlingは、お使いのコンピューターにインストールされていてClaudeアカウントにログイン済みのClaude Codeプログラムを利用するよ。バックグラウンドで静かに起動し、Rimlingのゲームツールだけを使わせるから、あなたのファイルには一切アクセスできないよ。\n\n費用: お使いのClaudeサブスクリプションを使用し、その利用制限にカウントされるよ。どれだけ含まれているかはプランによって異なるから、詳細はClaudeアカウントで確認してね。</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimlingは、お使いのコンピューターにインストールされていてChatGPTアカウントでログイン済みのCodexプログラムを利用するよ。バックグラウンドで静かに起動し、Rimlingのゲームツールだけを使わせるよ。コマンドの実行、ファイルの変更、Webへのアクセスは一切行わないよ。\n\n費用: お使いのChatGPTプランの週間Codex制限にカウントされるよ。</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>実験的機能。Rimlingは、GoogleアカウントでログインしているGoogleのAntigravityプログラム (agy) を利用するよ。\n\n費用: お使いのGoogle AIプランを使用するよ。\n\n通常のAntigravity設定に影響を与えないように、RimlingはGoogleログインにリンクする専用のヘルパーフォルダーを必要とするんだ。Antigravityはそのリンクを通じてログイン状態を維持するため、時々ログインファイルを更新するよ。このフォルダーはあなたが同意した後にのみ作成され、同意を取り消せばリンクも削除されるよ。\n\n注意: Antigravityは独自のツールを備えた本格的なAIアシスタントだよ。Rimlingは無効化できる機能（コマンド、ファイルの変更、Webページ、Web検索）をすべてオフにし、個人フォルダーをブロックするよ。それでも、Antigravityがこのコンピューター上のファイルを読み取ってその一部をGoogleに送信する可能性があるんだ。問題ない場合のみ同意してね。\n\nワンポイント: Antigravityは1回の質問につき大量のトークン（多くの場合13,000〜40,000トークン）を消費するため、他のプログラムよりもプランの利用枠を早く使い切ってしまうことがあるよ。</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.QwenCode>実験的機能 – 実際のQwen Code環境ではまだテストされていないよ。Rimlingは、コンピューターにインストールされているQwen Codeプログラム (qwen) を利用するよ。バックグラウンドで静かに起動し、Rimlingのゲームツールだけを使わせるよ。コマンドの実行、ファイルの変更、Webへのアクセスは一切行わないよ。\n\nセットアップ: Qwen Codeには無料サインインがなくなったんだ。一度ターミナルで開いて /auth と入力し、プロバイダー（Alibaba CloudのCoding Planや別プロバイダーのキーなど）を選択してね。Rimlingはそこで設定した内容をそのまま利用するよ。\n\n費用: 契約内容に応じて、Qwen Codeで選択したプロバイダーに月額プランまたは従量課金で支払うことになるよ。Rimling自体の追加料金は一切かからないよ。</Rimling.Cli.Explain.QwenCode>
+  <Rimling.Cli.Explain.ClaudeCompatible>Rimlingはお使いのコンピューターのClaude Codeプログラムを利用するけれど、Claudeの代わりに{0}と通信するよ。Rimling専用としてバックグラウンドで静かにClaude Codeを起動し、Rimlingのゲームツールだけを使わせるから、あなたのファイルにはアクセスできないよ。通常のClaude Codeの設定やClaudeのログイン状態には一切影響しないよ。\n\n必要なもの: このコンピューターにインストールされたClaude Code（Claudeアカウントは不要）と、{0}のキーが必要だよ。「ログイン」をクリックするとキー取得ページが開くから、設定のキー欄に貼り付けてね。\n\n費用: 契約内容に応じて、コーディングプランまたは従量課金により、ご自身のキーで{0}に支払う形になるよ。Claudeのサブスクリプションは使われないよ。Rimling側では回答ごとの料金を確認できないから、利用状況は{0}のウェブサイトで確認してね。\n\nすべてのプロバイダーで実機テストが行われているわけではないよ。うまく動かない場合は、キーとアドレスを確認してみてね。</Rimling.Cli.Explain.ClaudeCompatible>
+  <Rimling.Cli.Err.McpOff>RimlingのMCPサーバーがオフになっているよ。Rimlingの設定の「詳細設定」タブで「MCPサーバーを有効化」にチェックを入れてね。</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>送信するメッセージがなかったよ。</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>{0}を起動できなかったよ ({1})。</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>{0}が予期せず停止したよ。Rimlingは次のメッセージで再起動を試みるよ。</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0}の停止が繰り返されているよ。Rimlingは{1}秒後に再試行するよ。</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0}の応答に時間がかかりすぎたよ（{1}秒以上）。</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>キャンセルされたよ。</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0}は前のメッセージをまだ処理中だよ。</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>{0}にログインしていないよ。Rimlingの設定を開いて「ログイン」をクリックしてね。</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>{0}のプラン上限に達したみたい。後でもう一度試すか、設定で別のAIを選んでね。</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>AIモデル「{1}」は{0}で利用できないよ。Rimlingの設定で別のモデルを選んでね。</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0}がRimlingのMCPサーバーに接続できなかったよ。もう一度試すか、Rimlingの設定の「詳細設定」タブで「サーバーを再起動」をクリックしてね。</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0}で問題が発生したよ: {1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravityは実験的機能だから、まずは同意が必要だよ。Rimlingの設定の「サブスクリプション (CLI)」タブで、Antigravityの下にあるチェックボックスにチェックを入れてね。</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>このコンピューターでAntigravityにログインしていないよ。一度Antigravityを開いて、Googleアカウントでログインしてね。</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimlingが{0}用のプライベートヘルパーフォルダーを設定できなかったよ ({1})。</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.AgyPrivate>Rimlingがあなただけが開けるように{0}用のプライベートヘルパーフォルダーを保護できなかったよ。ログイン情報を保護するため、{0}は起動されなかったよ。RimWorldのセーブフォルダーがこのコンピューターの通常のドライブにあるか確認してね。</Rimling.Cli.Err.AgyPrivate>
+  <Rimling.Cli.Err.CodexForeignTools>{0}にあなた独自のツール接続（MCPサーバー）がまだ有効になっている可能性があり、Rimling側でチャット用にオフにできなかったよ。コンピューターの安全を保つため、この状態ではRimlingは{0}を使用しないよ。{0}本体の設定でそれらの接続をオフにするか、Rimlingの設定で別のAIを選んでね。</Rimling.Cli.Err.CodexForeignTools>
+  <Rimling.Cli.Err.QwenNotSetUp>{0}にプロバイダーがまだ設定されていないよ。Rimlingの設定を開いて「ログイン」をクリックし、開いたウィンドウで /auth と入力してね。</Rimling.Cli.Err.QwenNotSetUp>
+  <Rimling.Cli.Err.CompatNoUrl>Rimlingの設定の「サブスクリプション (CLI)」タブで、プロバイダーのアドレス（ベースURL）を入力してね。</Rimling.Cli.Err.CompatNoUrl>
+  <Rimling.Cli.Err.CompatNoKey>Rimlingの設定の「サブスクリプション (CLI)」タブで、{0}のキーを入力してね。</Rimling.Cli.Err.CompatNoKey>
+  <Rimling.Cli.Err.CompatKey>キーが{0}に受け入れられなかったよ。Rimlingの設定でキーとアドレスを確認してね。</Rimling.Cli.Err.CompatKey>
+  <Rimling.Cli.Err.CompatLimit>{0}の利用枠を使い切ったみたい。後でもう一度試すか、設定で別のAIを選んでね。</Rimling.Cli.Err.CompatLimit>
+  <Rimling.Cli.Err.CompatModel>{0}ではモデル「{1}」が提供されていないよ。Rimlingの設定で別のモデルを選んでね。</Rimling.Cli.Err.CompatModel>
+  <Rimling.Cli.Models.AgyLevels>レベル（低 / 中 / 高）はAIが思考する時間の長さだよ。すべてのモデルが全レベルに対応しているわけではないから、その場合はRimlingが最も近いものを選ぶよ。</Rimling.Cli.Models.AgyLevels>
+  <Rimling.Cli.Models.QwenOwn>モデル欄を空にしておくと、Qwen Codeで選択したモデルが使われるよ。</Rimling.Cli.Models.QwenOwn>
+  <Rimling.Cli.Models.Compat>{0}のモデル一覧だよ。{0}の他のモデル名を入力することもできるよ。</Rimling.Cli.Models.Compat>
+  <Rimling.Cli.Models.CompatCustom>プロバイダーから案内されたモデル名を入力してね。</Rimling.Cli.Models.CompatCustom>
+</LanguageData>

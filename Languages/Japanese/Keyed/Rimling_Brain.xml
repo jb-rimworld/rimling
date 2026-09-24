@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Brain.Busy.Thinking>考え中…</Rimling.Brain.Busy.Thinking>
+  <Rimling.Brain.Busy.Tools>{0}個確認中…</Rimling.Brain.Busy.Tools>
+  <Rimling.Brain.Busy.Working>作業中…</Rimling.Brain.Busy.Working>
+  <Rimling.Brain.Busy.Planning>計画を準備中…</Rimling.Brain.Busy.Planning>
+  <Rimling.Brain.Busy.Applying>計画を実行中…</Rimling.Brain.Busy.Applying>
+  <Rimling.Brain.Busy.Observing>様子を確認中…</Rimling.Brain.Busy.Observing>
+  <Rimling.Brain.Busy.Autopilot>オートパイロットがコロニーを確認中…</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>ゲームのロード完了を待機中…</Rimling.Brain.Busy.WaitingForGame>
+  <Rimling.Brain.ViaVoice>音声</Rimling.Brain.ViaVoice>
+  <Rimling.Brain.Queued>了解！ これが終わったらすぐに答えるね。</Rimling.Brain.Queued>
+  <Rimling.Brain.StillBusy>前のメッセージの処理中だよ。ちょっと待ってね。</Rimling.Brain.StillBusy>
+  <Rimling.Brain.Cancelled>了解、中止したよ。</Rimling.Brain.Cancelled>
+  <Rimling.Brain.EmptyReply>うーん、言葉に詰まっちゃった。別の言い方で教えてくれる？</Rimling.Brain.EmptyReply>
+  <Rimling.Brain.EmptyAfterActions>完了！</Rimling.Brain.EmptyAfterActions>
+  <Rimling.Brain.FallbackTag>予備モデル</Rimling.Brain.FallbackTag>
+  <Rimling.Brain.NoBackend>頭脳が接続されていないから、まだ考えられないよ。設定（オプション &gt; Mod設定 &gt; Rimling、または私を右クリック）を開いて、思考方法を選んでね：OpenRouterのキーを使うか、普段使っているAIアプリを使うか、独自のプロバイダーを使うか選べるよ。</Rimling.Brain.NoBackend>
+  <Rimling.Brain.NoBackend.Bubble>まずは頭脳が必要だよ！ 右クリックして設定を開いてね。</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>まだ準備ができてないんだ。メッセージを確認してみて！</Rimling.Brain.NotReady.Bubble>
+  <Rimling.Brain.PlanSummary>{0}件の変更をしたいな：</Rimling.Brain.PlanSummary>
+  <Rimling.Brain.PlanBubble>計画があるよ。見てみて！</Rimling.Brain.PlanBubble>
+  <Rimling.Brain.PlanAccepted>計画を受け入れたよ。今すぐ実行するね。</Rimling.Brain.PlanAccepted>
+  <Rimling.Brain.PlanDeclined>計画を却下したよ。何も変更されていないよ。</Rimling.Brain.PlanDeclined>
+  <Rimling.Brain.PlanDropped>前の計画は破棄されたよ。何も変更されていないよ。</Rimling.Brain.PlanDropped>
+  <Rimling.Brain.PlanCancelled>計画がキャンセルされたよ。何も変更されていないよ。</Rimling.Brain.PlanCancelled>
+  <Rimling.Brain.PlanDoneLater>計画が実行されたよ。</Rimling.Brain.PlanDoneLater>
+  <Rimling.Brain.ForeignPlan>接続されているAIツールが{0}件の変更を希望しているよ：</Rimling.Brain.ForeignPlan>
+  <Rimling.Brain.ForeignPlanBubble>別のAIツールがゲームを変更しようとしているよ。計画を確認してね！</Rimling.Brain.ForeignPlanBubble>
+  <Rimling.Brain.Error.Generic>おっと、考え中に問題が発生しちゃった。もう一度試してみてね。</Rimling.Brain.Error.Generic>
+  <Rimling.Brain.Error.Timeout>時間がかかりすぎちゃった。通信が遅いのかもしれないから、もう一度試してみてね。</Rimling.Brain.Error.Timeout>
+  <Rimling.Brain.Error.Auth>アクセスできなくなっちゃった。Rimling設定でキーかログイン情報を確認してね。</Rimling.Brain.Error.Auth>
+  <Rimling.Brain.Error.Credits>AIのクレジットが切れちゃったみたい。チャージするか、Rimling設定でもっと安価なモデルを選んでね。</Rimling.Brain.Error.Credits>
+  <Rimling.Brain.Error.RateLimit>AIサービスが混み合っているよ。少し待ってからもう一度試してみてね。</Rimling.Brain.Error.RateLimit>
+  <Rimling.Brain.Error.Network>AIサービスに接続できないよ。インターネットに繋がっているかな？</Rimling.Brain.Error.Network>
+  <Rimling.Brain.Error.Model>選択したAIモデルが現在利用できないよ。Rimling設定で別のモデルを選んでね。</Rimling.Brain.Error.Model>
+  <Rimling.Brain.Error.Bubble>うっ、頭がしゃっくりしちゃった。</Rimling.Brain.Error.Bubble>
+  <Rimling.Brain.Budget.Hour>今時間の支出制限（{0}）に達しちゃった。Rimling設定で引き上げるか、少し待ってね。</Rimling.Brain.Budget.Hour>
+  <Rimling.Brain.Budget.Day>今日の支出制限（{0}）に達しちゃった。Rimling設定で引き上げるか、また明日試してね。</Rimling.Brain.Budget.Day>
+  <Rimling.Brain.Budget.Bubble>お小遣いを使い切っちゃった。</Rimling.Brain.Budget.Bubble>
+  <Rimling.Brain.UsdFormat>${0}</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>.</Rimling.Brain.DecimalSeparator>
+  <Rimling.Brain.AutopilotLine>オートパイロット: {0}</Rimling.Brain.AutopilotLine>
+  <Rimling.Brain.AutopilotDidN>{0}件の変更を行ったよ。</Rimling.Brain.AutopilotDidN>
+  <Rimling.Brain.AutopilotCap>オートパイロットは休憩中だよ：今時間の予算（{0}）を使い切ったんだ。後で自動的に再開するよ。</Rimling.Brain.AutopilotCap>
+  <Rimling.Brain.AutopilotCapBubble>オートパイロットはひと休み中。</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotNoBackend>頭脳がまだ接続されていないから、オートパイロットを開始できないよ。Rimling設定で設定してね。</Rimling.Brain.AutopilotNoBackend>
+  <Rimling.Brain.AutopilotThreat>危険：{0}！ 君が操作できるようにゲームを一時停止したよ。一時停止を解除するとオートパイロットを再開するよ。</Rimling.Brain.AutopilotThreat>
+  <Rimling.Brain.AutopilotThreatBubble>危険！ ゲームを一時停止したよ。</Rimling.Brain.AutopilotThreatBubble>
+  <Rimling.Brain.ThreatUnknown>何らかの脅威</Rimling.Brain.ThreatUnknown>
+  <Rimling.Brain.PlanAcceptedTrust>計画を受け入れたよ。これからの{0}分間は、事前に確認せずに実行するね。</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>お任せ期間が終了したよ。これからは許可が必要な変更の前にまた確認するね。</Rimling.Brain.TrustEnded>
+  <Rimling.Brain.TempAutopilot.Started>プレイ中の{0}分間交代するね。いつでも操作を取り戻せるよ。</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>プレイ中の{0}分間交代するね。目標：{1}。いつでも操作を取り戻せるよ。</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>任せて！</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>戦闘に勝利して負傷者の手当てをする</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>時間切れ！ コロニーの指揮を君に戻すね。</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>目標達成！ コロニーの指揮は君のものだよ。</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>目標達成：{0} コロニーの指揮は君のものだよ。</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>了解、交代をやめたよ。コロニーの指揮は君のものだよ。</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>君の番だよ！</Rimling.Brain.TempAutopilot.EndedBubble>
+  <Rimling.Brain.Offer.Trade>取引を提案しようか？</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>キャラバンの荷物を提案しようか？</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>新しいクエストだよ！ 確認してみようか？</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>敵だ！ 戦闘の指揮を代わろうか？</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>手伝おうか？</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>はい、お願い</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>いいえ、結構</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>はい: {0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>ウィンドウがもう閉じちゃったから、今回は見送るね。</Rimling.Brain.Offer.TooLate>
+  <Rimling.Brain.PrankReveal>えへへ、これ覚えてる？ {0} 実は私の仕業だよ！</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>こっそり完了: {0}</Rimling.Brain.PrankRevealAction>
+</LanguageData>

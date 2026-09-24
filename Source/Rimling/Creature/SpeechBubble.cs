@@ -37,6 +37,7 @@ namespace Rimling.Creature
         public bool IsHint => active && isHint;
         public bool Active => active;
         public bool Visible => active && !needsMeasure && Panel.width > 0f;
+        public bool HiddenByChat { get; private set; }
         public Rect WindowRect => Visible ? RectUtil.Expanded(Panel, Tail * 1.5f + 3f) : default(Rect);   // room for the rotated tail
 
         public void Show(string raw, float seconds, float now, bool hint = false)
@@ -89,8 +90,11 @@ namespace Rimling.Creature
 
         // Per frame (Update): place the bubble relative to the creature's body rect. avoid: a rect the bubble must
         // not cover (the choice bubble with the plan/offer buttons), width 0 = none.
-        public void Layout(Rect body, float headTop, float sw, float sh, Rect avoid = default(Rect))
+        // chat: the open chat window (width 0 = closed). The bubble moves away from it; if it cannot, it is not shown
+        // at all (the same text is in the chat), so it never covers the conversation or catches its clicks.
+        public void Layout(Rect body, float headTop, float sw, float sh, Rect avoid = default(Rect), Rect chat = default(Rect))
         {
+            HiddenByChat = false;
             if (!active || needsMeasure) { Panel = default(Rect); return; }
             float w = size.x, h = size.y;
             float midY = body.y + Mathf.Min(body.height * 0.3f, 60f);
@@ -112,12 +116,14 @@ namespace Rimling.Creature
                 cost += Vector2.Distance(clamped.position, cand.position) * 2f;
                 cost += UiOccupancy.HardOverlapArea(clamped) * 0.05f;
                 if (avoid.width > 0f && clamped.Overlaps(avoid)) cost += 1e5f + RectUtil.IntersectionArea(clamped, avoid);
+                if (chat.width > 0f && clamped.Overlaps(chat)) cost += 5e4f + RectUtil.IntersectionArea(clamped, chat);
                 if (hasSide && sd == side) cost -= 60f;          // hysteresis: don't flicker while walking
                 if (cost < bestCost) { bestCost = cost; bestSide = sd; bestRect = clamped; }
             }
             side = bestSide;
             hasSide = true;
             Panel = bestRect;
+            if (chat.width > 0f && Panel.Overlaps(chat)) { HiddenByChat = true; Panel = default(Rect); return; }
             if (side == 1) TailPoint = new Vector2(Panel.xMin, Mathf.Clamp(midY, Panel.yMin + 12f, Panel.yMax - 12f));
             else if (side == -1) TailPoint = new Vector2(Panel.xMax, Mathf.Clamp(midY, Panel.yMin + 12f, Panel.yMax - 12f));
             else TailPoint = new Vector2(Mathf.Clamp(body.center.x, Panel.xMin + 14f, Panel.xMax - 14f), Panel.yMax);

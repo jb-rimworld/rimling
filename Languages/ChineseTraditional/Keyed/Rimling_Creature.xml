@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Creature.Tooltip>點擊：跟我聊天\n右鍵：選單\n拖曳：把我移到其他地方</Rimling.Creature.Tooltip>
+  <Rimling.Creature.ChatUnavailable>我的聊天視窗還沒準備好。稍後再試試看吧！</Rimling.Creature.ChatUnavailable>
+  <Rimling.Creature.ListeningHint>我在聽……說完後點我一下。</Rimling.Creature.ListeningHint>
+  <Rimling.Creature.GiveUp>好啦好啦，被你抓到了！</Rimling.Creature.GiveUp>
+  <Rimling.Creature.Annoyed1>嘿！好癢喔！</Rimling.Creature.Annoyed1>
+  <Rimling.Creature.Annoyed2>好啦好啦，我在這呢！</Rimling.Creature.Annoyed2>
+  <Rimling.Creature.Annoyed3>輕一點，我很小隻的！</Rimling.Creature.Annoyed3>
+  <Rimling.Creature.SkinHello>嗨！我是 {0}。</Rimling.Creature.SkinHello>
+  <Rimling.Creature.HiddenMessage>Rimling 先躲起來囉，下次啟動 RimWorld 時就會回來。想早點叫它回來嗎？在模組設定中，把「在畫面上顯示 Rimling」關閉後再重新開啟即可。</Rimling.Creature.HiddenMessage>
+  <Rimling.Creature.PlanAsk>我可以這樣做嗎？</Rimling.Creature.PlanAsk>
+  <Rimling.Creature.PlanAskForeign>另一個 AI 程式想要這麼做：</Rimling.Creature.PlanAskForeign>
+  <Rimling.Creature.PlanAskOffer>我的建議：</Rimling.Creature.PlanAskOffer>
+  <Rimling.Creature.PlanMore>……還有其他 {0} 項</Rimling.Creature.PlanMore>
+  <Rimling.Creature.PlanTextTip>點這裡可以在聊天中查看完整計畫。</Rimling.Creature.PlanTextTip>
+  <Rimling.Creature.PlanYes>去做吧</Rimling.Creature.PlanYes>
+  <Rimling.Creature.PlanNo>先不要</Rimling.Creature.PlanNo>
+  <Rimling.Creature.PlanTrust>全部允許（{0} 分鐘）</Rimling.Creature.PlanTrust>
+  <Rimling.Creature.PlanTrustTip>執行這個，並在接下來的 {0} 分鐘內讓我處理其他所有事情，不用事先問你。
+
+你隨時可以收回權限：右鍵點擊我。</Rimling.Creature.PlanTrustTip>
+  <Rimling.Creature.TrustGranted>謝啦！接下來的 {0} 分鐘我就放手去做囉。</Rimling.Creature.TrustGranted>
+  <Rimling.Creature.TrustRevoked>好喔！從現在開始我會再次先問過你。</Rimling.Creature.TrustRevoked>
+  <Rimling.Creature.OfferYes>好啊，麻煩了</Rimling.Creature.OfferYes>
+  <Rimling.Creature.OfferNo>不用了，謝謝</Rimling.Creature.OfferNo>
+  <Rimling.Creature.Stop>停止</Rimling.Creature.Stop>
+  <Rimling.Creature.StopTip>停止自動駕駛。之後 Rimling 只有在你要求時才會行動。</Rimling.Creature.StopTip>
+  <Rimling.Creature.StopTipTemp>立即停止自動駕駛（還剩 {0} 分鐘）。之後 Rimling 只有在你要求時才會行動。</Rimling.Creature.StopTipTemp>
+  <Rimling.Creature.AutopilotOff>自動駕駛已關閉。只有在你要求時我才會行動。</Rimling.Creature.AutopilotOff>
+  <Rimling.Creature.AutopilotConfirm>在自動駕駛模式下，Rimling 會自行照看你的殖民地：它可以不事先詢問就更改工作、研究、清單等內容。這也會定期使用你的 AI 服務，可能會產生費用。\n\n你可以隨時點擊小夥伴旁邊的紅色停止按鈕來停下它。\n\n要開啟自動駕駛嗎？</Rimling.Creature.AutopilotConfirm>
+  <Rimling.Creature.MenuShowPlan>查看我的計畫</Rimling.Creature.MenuShowPlan>
+  <Rimling.Creature.MenuChat>聊天</Rimling.Creature.MenuChat>
+  <Rimling.Creature.MenuTalk>跟我說話（麥克風）</Rimling.Creature.MenuTalk>
+  <Rimling.Creature.MenuStopListening>說完了－發送</Rimling.Creature.MenuStopListening>
+  <Rimling.Creature.MenuMode>模式……</Rimling.Creature.MenuMode>
+  <Rimling.Creature.MenuModeTitle>希望我多活躍？</Rimling.Creature.MenuModeTitle>
+  <Rimling.Creature.MenuStopAutopilot>停止自動駕駛</Rimling.Creature.MenuStopAutopilot>
+  <Rimling.Creature.MenuRevokeTrust>恢復事先詢問（還剩 {0} 分鐘）</Rimling.Creature.MenuRevokeTrust>
+  <Rimling.Creature.MenuSleep>小睡一下</Rimling.Creature.MenuSleep>
+  <Rimling.Creature.MenuWake>叫醒</Rimling.Creature.MenuWake>
+  <Rimling.Creature.MenuSkin>更換小夥伴……</Rimling.Creature.MenuSkin>
+  <Rimling.Creature.SkinCurrent>{0}（這是我）</Rimling.Creature.SkinCurrent>
+  <Rimling.Creature.MenuHide>隱藏至下次啟動</Rimling.Creature.MenuHide>
+  <Rimling.Creature.MenuSettings>設定</Rimling.Creature.MenuSettings>
+  <Rimling.Creature.ModeOnDemand>僅在要求時</Rimling.Creature.ModeOnDemand>
+  <Rimling.Creature.ModeOnDemandDesc>Rimling 會保持安靜，只有在你找它說話時才會採取行動。</Rimling.Creature.ModeOnDemandDesc>
+  <Rimling.Creature.ModeCurious>好奇</Rimling.Creature.ModeCurious>
+  <Rimling.Creature.ModeCuriousDesc>當發生重要事件時（襲擊、死亡、精神崩潰），Rimling 會主動發聲。未經詢問它絕不會更改任何事情。</Rimling.Creature.ModeCuriousDesc>
+  <Rimling.Creature.ModeRandom>健談</Rimling.Creature.ModeRandom>
+  <Rimling.Creature.ModeRandomDesc>Rimling 時不時會主動冒出來，提供提示、說個笑話或出個點子。</Rimling.Creature.ModeRandomDesc>
+  <Rimling.Creature.ModeAutopilot>自動駕駛</Rimling.Creature.ModeAutopilot>
+  <Rimling.Creature.ModeAutopilotDesc>Rimling 會替你打理殖民地並自行做出變更。你可以隨時透過紅色的停止按鈕來停止它。</Rimling.Creature.ModeAutopilotDesc>
+  <Rimling.Creature.ModeSetOnDemand>好喔！只有在你要求時我才會行動。</Rimling.Creature.ModeSetOnDemand>
+  <Rimling.Creature.ModeSetCurious>好喔！當發生重要事情時我會出聲提醒。</Rimling.Creature.ModeSetCurious>
+  <Rimling.Creature.ModeSetRandom>好喔！我時不時會帶著提示或點子來找你。</Rimling.Creature.ModeSetRandom>
+  <Rimling.Creature.ModeSetAutopilot>自動駕駛已開啟！我會照看好殖民地。隨時可以點擊紅色的停止按鈕。</Rimling.Creature.ModeSetAutopilot>
+</LanguageData>

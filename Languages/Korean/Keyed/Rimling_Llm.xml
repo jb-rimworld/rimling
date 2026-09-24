@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Llm.Backend.OpenRouter>OpenRouter</Rimling.Llm.Backend.OpenRouter>
+  <Rimling.Llm.Backend.Custom>직접 설정한 AI 제공자</Rimling.Llm.Backend.Custom>
+  <Rimling.Llm.DecimalSeparator>.</Rimling.Llm.DecimalSeparator>
+  <Rimling.Llm.UsdFormat>${0}</Rimling.Llm.UsdFormat>
+  <Rimling.Llm.CentsFormat>{0}센트</Rimling.Llm.CentsFormat>
+  <Rimling.Llm.CentsTiny>1센트도 안 되는 아주 적은 금액</Rimling.Llm.CentsTiny>
+  <Rimling.Llm.Ago.Never>한 번도 없음</Rimling.Llm.Ago.Never>
+  <Rimling.Llm.Ago.JustNow>방금 전</Rimling.Llm.Ago.JustNow>
+  <Rimling.Llm.Ago.Minutes>{0}분 전</Rimling.Llm.Ago.Minutes>
+  <Rimling.Llm.Ago.Hours>{0}시간 전</Rimling.Llm.Ago.Hours>
+  <Rimling.Llm.Ago.Days>{0}일 전</Rimling.Llm.Ago.Days>
+  <Rimling.Llm.Kind.Text>생각</Rimling.Llm.Kind.Text>
+  <Rimling.Llm.Kind.Tts>말하기</Rimling.Llm.Kind.Tts>
+  <Rimling.Llm.Kind.Stt>듣기</Rimling.Llm.Kind.Stt>
+  <Rimling.Llm.Unit.Text>생각 단계당</Rimling.Llm.Unit.Text>
+  <Rimling.Llm.Unit.Tts>음성 답변당 (300자 기준)</Rimling.Llm.Unit.Tts>
+  <Rimling.Llm.Unit.Stt>음성 문장당 (8초 기준)</Rimling.Llm.Unit.Stt>
+  <Rimling.Llm.Explain.Main>{0} 비용은 {2} 약 {1}예요.</Rimling.Llm.Explain.Main>
+  <Rimling.Llm.Explain.Tested>간단한 실시간 테스트를 통과했고, {0}초 만에 응답했어요.</Rimling.Llm.Explain.Tested>
+  <Rimling.Llm.Explain.Tier.Thrifty>주로 가격이 저렴해서 선택했어요.</Rimling.Llm.Explain.Tier.Thrifty>
+  <Rimling.Llm.Explain.Tier.Balanced>가격, 속도, 유명 개발사의 균형이 잘 맞아서 선택했어요.</Rimling.Llm.Explain.Tier.Balanced>
+  <Rimling.Llm.Explain.Tier.Best>품질을 보고 선택했어요. 유명 개발사 모델이라 가격보다는 성능을 우선해요.</Rimling.Llm.Explain.Tier.Best>
+  <Rimling.Llm.Explain.Fallback>문제가 생기면 Rimling이 다른 업체의 {0}(으)로 전환하며, 비용은 {2} 약 {1}예요.</Rimling.Llm.Explain.Fallback>
+  <Rimling.Llm.Explain.NoFallback>다른 업체의 대체 모델이 없어요.</Rimling.Llm.Explain.NoFallback>
+  <Rimling.Llm.Explain.Free>이 모델은 무료지만, 무료 모델은 종종 느리거나 응답하지 않을 수 있어요.</Rimling.Llm.Explain.Free>
+  <Rimling.Llm.Explain.Widened>최신 모델이 많지 않아서 이전 모델(최대 12개월 전)도 포함했어요.</Rimling.Llm.Explain.Widened>
+  <Rimling.Llm.Explain.None>적합한 모델을 찾지 못했어요. 목록을 다시 불러오거나 설정에서 무료 모델을 허용해 보세요.</Rimling.Llm.Explain.None>
+  <Rimling.Llm.Status.NotLoaded>모델 목록을 아직 불러오지 않았어요.</Rimling.Llm.Status.NotLoaded>
+  <Rimling.Llm.Status.Loading>OpenRouter에서 모델 목록을 불러오는 중...</Rimling.Llm.Status.Loading>
+  <Rimling.Llm.Status.Testing>미니 요청으로 상위 모델을 테스트하는 중 ({0}/{1})...</Rimling.Llm.Status.Testing>
+  <Rimling.Llm.Status.Loaded>생각 {0}개, 말하기 {1}개, 듣기 {2}개 모델을 사용할 수 있어요 ({3} 업데이트됨).</Rimling.Llm.Status.Loaded>
+  <Rimling.Llm.Status.Failed>모델 목록을 불러올 수 없었어요: {0}</Rimling.Llm.Status.Failed>
+  <Rimling.Llm.Status.KeptOld>마지막 업데이트에 실패해서({0}) 저장된 목록을 사용해요.</Rimling.Llm.Status.KeptOld>
+  <Rimling.Llm.Status.Widened>{0} 부문은 최신 모델이 적어서 지난 12개월 동안 출시된 모델도 함께 포함했어요.</Rimling.Llm.Status.Widened>
+  <Rimling.Llm.Status.ProbeNoKey>실시간 테스트 건너뜀: 먼저 OpenRouter 키를 연결해 주세요.</Rimling.Llm.Status.ProbeNoKey>
+  <Rimling.Llm.Status.ProbeCap>실시간 테스트 중단: 지출 한도에 도달했어요.</Rimling.Llm.Status.ProbeCap>
+  <Rimling.Llm.Status.ProbeDone>실시간 테스트: 모델 {1}개 중 {0}개 통과 (비용 {2}).</Rimling.Llm.Status.ProbeDone>
+  <Rimling.Llm.Err.NotSetUp>Rimling이 아직 AI에 연결되지 않았어요. Rimling 설정에서 연결을 구성해 주세요.</Rimling.Llm.Err.NotSetUp>
+  <Rimling.Llm.Err.CliMissing>지금은 {0} 구독을 사용할 수 없어요 (Rimling 보조 프로그램이 시작되지 않았어요).</Rimling.Llm.Err.CliMissing>
+  <Rimling.Llm.Err.Unexpected>문제가 발생했어요: {0}</Rimling.Llm.Err.Unexpected>
+  <Rimling.Llm.Err.MainThread>내부 오류: 게임이 멈출 수 있는 방식으로 AI 요청이 시작되었어요. 이 문제를 제보해 주세요.</Rimling.Llm.Err.MainThread>
+  <Rimling.Llm.Err.NoKey>아직 OpenRouter 키가 없어요. 설정에서 Rimling을 OpenRouter에 연결해 주세요.</Rimling.Llm.Err.NoKey>
+  <Rimling.Llm.Err.NoModel>아직 AI 모델을 선택하지 않았어요. Rimling 설정에서 모델을 골라 주세요.</Rimling.Llm.Err.NoModel>
+  <Rimling.Llm.Err.NoModelLoading>아직 AI 모델을 선택하지 않았어요. 모델 목록을 불러오는 중이니 잠시 후 다시 시도해 주세요.</Rimling.Llm.Err.NoModelLoading>
+  <Rimling.Llm.Err.CustomIncomplete>직접 설정한 AI 제공자를 사용하려면 Rimling 설정에 주소와 모델 이름을 입력해야 해요.</Rimling.Llm.Err.CustomIncomplete>
+  <Rimling.Llm.Err.Cancelled>취소되었어요.</Rimling.Llm.Err.Cancelled>
+  <Rimling.Llm.Err.Timeout>시간 초과: AI가 응답하는 데 너무 오랜 시간이 걸렸어요.</Rimling.Llm.Err.Timeout>
+  <Rimling.Llm.Err.Network>AI 서비스에 연결할 수 없어요 ({0}). 인터넷 연결을 확인해 주세요.</Rimling.Llm.Err.Network>
+  <Rimling.Llm.Err.Unreadable>AI 서비스가 Rimling에서 읽을 수 없는 응답을 보냈어요.</Rimling.Llm.Err.Unreadable>
+  <Rimling.Llm.Err.Empty>AI가 빈 응답을 보냈어요.</Rimling.Llm.Err.Empty>
+  <Rimling.Llm.Err.CutOff>답변이 완료되기 전에 중간에 끊겼어요.</Rimling.Llm.Err.CutOff>
+  <Rimling.Llm.Err.KeyRejected>OpenRouter 키가 거부되었어요 (401). 설정에서 Rimling을 OpenRouter에 다시 연결해 주세요.</Rimling.Llm.Err.KeyRejected>
+  <Rimling.Llm.Err.KeyRejectedCustom>AI 제공자가 키를 거부했어요 (401). Rimling 설정에서 키를 확인해 주세요.</Rimling.Llm.Err.KeyRejectedCustom>
+  <Rimling.Llm.Err.NoCredits>크레딧이 부족해요 (402). OpenRouter 계정을 충전하거나 더 저렴한 모델을 선택해 주세요.</Rimling.Llm.Err.NoCredits>
+  <Rimling.Llm.Err.NoCreditsCustom>AI 제공자의 크레딧이 모두 소진되었다고 해요 (402).</Rimling.Llm.Err.NoCreditsCustom>
+  <Rimling.Llm.Err.Forbidden>AI 서비스가 요청을 거부했어요 (403): {0}</Rimling.Llm.Err.Forbidden>
+  <Rimling.Llm.Err.TooLong>이 모델이 처리하기에 대화가 너무 길어요 (413). 대화를 지우거나 기억 용량이 더 큰 모델을 골라 보세요.</Rimling.Llm.Err.TooLong>
+  <Rimling.Llm.Err.RateLimited>지금 요청이 너무 많아요 (429). 잠시만 기다려 주세요.</Rimling.Llm.Err.RateLimited>
+  <Rimling.Llm.Err.Privacy>이 모델을 제공하는 업체 중 개인정보 보호 설정(데이터 저장 안 함)을 만족하는 곳이 없어요. 다른 모델을 선택하거나 개인정보 보호 옵션을 꺼 주세요.</Rimling.Llm.Err.Privacy>
+  <Rimling.Llm.Err.NoToolSupport>이 모델은 Rimling의 도구를 사용할 수 없어요. 다른 모델을 선택해 주세요.</Rimling.Llm.Err.NoToolSupport>
+  <Rimling.Llm.Err.ModelUnavailable>모델을 사용할 수 없어요 ({0}). 삭제되었을 수 있으니 설정에서 다른 모델을 골라 주세요.</Rimling.Llm.Err.ModelUnavailable>
+  <Rimling.Llm.Err.BadRequest>AI 서비스가 요청을 거부했어요 (400): {0}</Rimling.Llm.Err.BadRequest>
+  <Rimling.Llm.Err.ServerError>AI 서비스에 일시적인 문제가 발생했어요 ({0}). 나중에 다시 시도해 주세요.</Rimling.Llm.Err.ServerError>
+  <Rimling.Llm.Err.Http>AI 서비스가 오류를 반환했어요 ({0}): {1}</Rimling.Llm.Err.Http>
+  <Rimling.Llm.Err.BackupAlsoFailed>{0} 대체 모델도 작동하지 않았어요.</Rimling.Llm.Err.BackupAlsoFailed>
+  <Rimling.Llm.Err.BudgetHour>Rimling이 지난 1시간 동안 {0}(을)를 지출해 한도인 {1}에 도달했어요. 나중에 다시 생각할 수 있으며, 설정에서 한도를 늘릴 수도 있어요.</Rimling.Llm.Err.BudgetHour>
+  <Rimling.Llm.Err.BudgetDay>Rimling이 오늘 {0}(을)를 지출해 일일 한도인 {1}에 도달했어요. 내일 다시 생각할 수 있으며, 설정에서 한도를 늘릴 수도 있어요.</Rimling.Llm.Err.BudgetDay>
+  <Rimling.Llm.Err.BudgetAutopilot>오토파일럿이 지난 1시간 동안 {0}(을)를 지출해 한도인 {1}에 도달했어요. 지금은 잠시 쉬어갈게요.</Rimling.Llm.Err.BudgetAutopilot>
+  <Rimling.Llm.Auth.AlreadyRunning>OpenRouter 연결이 이미 진행 중이에요. 브라우저에서 완료해 주세요.</Rimling.Llm.Auth.AlreadyRunning>
+  <Rimling.Llm.Auth.NoPort>키를 전달받을 로컬 포트({0}-{1})를 열 수 없었어요. 해당 포트를 사용하는 프로그램을 닫거나 키를 직접 붙여넣어 주세요.</Rimling.Llm.Auth.NoPort>
+  <Rimling.Llm.Auth.Timeout>5분 동안 브라우저에서 응답이 없었어요. 다시 시도해 주세요.</Rimling.Llm.Auth.Timeout>
+  <Rimling.Llm.Auth.Cancelled>연결이 취소되었어요.</Rimling.Llm.Auth.Cancelled>
+  <Rimling.Llm.Auth.Denied>OpenRouter에서 권한을 허용하지 않았어요 ({0}).</Rimling.Llm.Auth.Denied>
+  <Rimling.Llm.Auth.ExchangeFailed>OpenRouter에서 키를 가져오지 못했어요: {0}</Rimling.Llm.Auth.ExchangeFailed>
+  <Rimling.Llm.Auth.Failed>OpenRouter 연결에 실패했어요: {0}</Rimling.Llm.Auth.Failed>
+  <Rimling.Llm.Auth.PageOkTitle>연결 완료!</Rimling.Llm.Auth.PageOkTitle>
+  <Rimling.Llm.Auth.PageOkBody>Rimling이 이제 OpenRouter에 연결되었어요. 이 탭을 닫고 RimWorld로 돌아가셔도 돼요.</Rimling.Llm.Auth.PageOkBody>
+  <Rimling.Llm.Auth.PageFailTitle>연결하지 못했어요</Rimling.Llm.Auth.PageFailTitle>
+  <Rimling.Llm.Auth.PageFailBody>Rimling 연결을 완료할 수 없었어요. RimWorld로 돌아가서 다시 시도해 주세요.</Rimling.Llm.Auth.PageFailBody>
+  <Rimling.Llm.Key.Empty>입력된 키가 없어요.</Rimling.Llm.Key.Empty>
+  <Rimling.Llm.Key.Ok>키가 정상 작동해요. 지금까지 사용한 금액: {0}. 사용 가능한 잔액: {1}.</Rimling.Llm.Key.Ok>
+  <Rimling.Llm.Key.OkNoLimit>키가 정상 작동해요. 지금까지 사용한 금액: {0}. 이 키에는 자체 지출 한도가 설정되어 있지 않아요.</Rimling.Llm.Key.OkNoLimit>
+  <Rimling.Llm.Key.Failed>키를 확인할 수 없었어요: {0}</Rimling.Llm.Key.Failed>
+  <Rimling.Llm.Cli.ClaudeCompatible>Claude Code (다른 제공자)</Rimling.Llm.Cli.ClaudeCompatible>
+</LanguageData>

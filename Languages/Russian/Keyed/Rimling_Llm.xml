@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Llm.Backend.OpenRouter>OpenRouter</Rimling.Llm.Backend.OpenRouter>
+  <Rimling.Llm.Backend.Custom>Свой ИИ-провайдер</Rimling.Llm.Backend.Custom>
+  <Rimling.Llm.DecimalSeparator>,</Rimling.Llm.DecimalSeparator>
+  <Rimling.Llm.UsdFormat>{0} $</Rimling.Llm.UsdFormat>
+  <Rimling.Llm.CentsFormat>{0} центов</Rimling.Llm.CentsFormat>
+  <Rimling.Llm.CentsTiny>крошечную долю цента</Rimling.Llm.CentsTiny>
+  <Rimling.Llm.Ago.Never>никогда</Rimling.Llm.Ago.Never>
+  <Rimling.Llm.Ago.JustNow>только что</Rimling.Llm.Ago.JustNow>
+  <Rimling.Llm.Ago.Minutes>{0} минут назад</Rimling.Llm.Ago.Minutes>
+  <Rimling.Llm.Ago.Hours>{0} часов назад</Rimling.Llm.Ago.Hours>
+  <Rimling.Llm.Ago.Days>{0} дней назад</Rimling.Llm.Ago.Days>
+  <Rimling.Llm.Kind.Text>мышление</Rimling.Llm.Kind.Text>
+  <Rimling.Llm.Kind.Tts>озвучка</Rimling.Llm.Kind.Tts>
+  <Rimling.Llm.Kind.Stt>распознавание</Rimling.Llm.Kind.Stt>
+  <Rimling.Llm.Unit.Text>за шаг мышления</Rimling.Llm.Unit.Text>
+  <Rimling.Llm.Unit.Tts>за озвученный ответ (300 символов)</Rimling.Llm.Unit.Tts>
+  <Rimling.Llm.Unit.Stt>за произнесённую фразу (8 секунд)</Rimling.Llm.Unit.Stt>
+  <Rimling.Llm.Explain.Main>{0} стоит примерно {1} {2}.</Rimling.Llm.Explain.Main>
+  <Rimling.Llm.Explain.Tested>Она прошла быстрый тест и ответила за {0} секунд.</Rimling.Llm.Explain.Tested>
+  <Rimling.Llm.Explain.Tier.Thrifty>Выбрана главным образом из-за низкой цены.</Rimling.Llm.Explain.Tier.Thrifty>
+  <Rimling.Llm.Explain.Tier.Balanced>Выбрана как отличный баланс цены, скорости и известного разработчика.</Rimling.Llm.Explain.Tier.Balanced>
+  <Rimling.Llm.Explain.Tier.Best>Выбрана ради лучшего качества: известный разработчик, а цена вторична.</Rimling.Llm.Explain.Tier.Best>
+  <Rimling.Llm.Explain.Fallback>Если она даст сбой, Rimling переключится на {0} от другой компании, что стоит примерно {1} {2}.</Rimling.Llm.Explain.Fallback>
+  <Rimling.Llm.Explain.NoFallback>Запасной модели от другой компании нет.</Rimling.Llm.Explain.NoFallback>
+  <Rimling.Llm.Explain.Free>Эта модель бесплатна, но бесплатные модели часто работают медленно или недоступны.</Rimling.Llm.Explain.Free>
+  <Rimling.Llm.Explain.Widened>Свежих моделей было мало, поэтому добавлены и более старые (до 12 месяцев).</Rimling.Llm.Explain.Widened>
+  <Rimling.Llm.Explain.None>Подходящих моделей не найдено. Обнови список или разреши бесплатные модели в настройках.</Rimling.Llm.Explain.None>
+  <Rimling.Llm.Status.NotLoaded>Список моделей ещё не загружен.</Rimling.Llm.Status.NotLoaded>
+  <Rimling.Llm.Status.Loading>Загрузка списка моделей с OpenRouter...</Rimling.Llm.Status.Loading>
+  <Rimling.Llm.Status.Testing>Тестируем лучшие модели крошечным запросом ({0} из {1})...</Rimling.Llm.Status.Testing>
+  <Rimling.Llm.Status.Loaded>Доступно моделей: {0} для мышления, {1} для озвучки и {2} для распознавания (обновлено {3}).</Rimling.Llm.Status.Loaded>
+  <Rimling.Llm.Status.Failed>Не удалось загрузить список моделей: {0}</Rimling.Llm.Status.Failed>
+  <Rimling.Llm.Status.KeptOld>Последнее обновление не удалось ({0}), поэтому используется сохранённый список.</Rimling.Llm.Status.KeptOld>
+  <Rimling.Llm.Status.Widened>Для «{0}» нашлось мало новых моделей, поэтому добавлены и варианты за последние 12 месяцев.</Rimling.Llm.Status.Widened>
+  <Rimling.Llm.Status.ProbeNoKey>Живой тест пропущен: сначала подключи ключ OpenRouter.</Rimling.Llm.Status.ProbeNoKey>
+  <Rimling.Llm.Status.ProbeCap>Живой тест остановлен: достигнут твой лимит расходов.</Rimling.Llm.Status.ProbeCap>
+  <Rimling.Llm.Status.ProbeDone>Живой тест: успешно пройдено {0} из {1} моделей (расход {2}).</Rimling.Llm.Status.ProbeDone>
+  <Rimling.Llm.Err.NotSetUp>Rimling ещё не подключён к ИИ. Открой настройки Rimling, чтобы настроить его.</Rimling.Llm.Err.NotSetUp>
+  <Rimling.Llm.Err.CliMissing>Использовать подписку {0} сейчас нельзя (служба-помощник Rimling не запустилась).</Rimling.Llm.Err.CliMissing>
+  <Rimling.Llm.Err.Unexpected>Что-то пошло не так: {0}</Rimling.Llm.Err.Unexpected>
+  <Rimling.Llm.Err.MainThread>Внутренняя ошибка: запрос к ИИ был запущен так, что игра зависла бы. Пожалуйста, сообщи об этом.</Rimling.Llm.Err.MainThread>
+  <Rimling.Llm.Err.NoKey>Ключ OpenRouter ещё не указан. Подключи Rimling к OpenRouter в настройках.</Rimling.Llm.Err.NoKey>
+  <Rimling.Llm.Err.NoModel>Модель ИИ ещё не выбрана. Выбери её в настройках Rimling.</Rimling.Llm.Err.NoModel>
+  <Rimling.Llm.Err.NoModelLoading>Модель ИИ ещё не выбрана. Список моделей всё ещё загружается, попробуй через секунду.</Rimling.Llm.Err.NoModelLoading>
+  <Rimling.Llm.Err.CustomIncomplete>Для твоего ИИ-провайдера нужно указать адрес и название модели в настройках Rimling.</Rimling.Llm.Err.CustomIncomplete>
+  <Rimling.Llm.Err.Cancelled>Отменено.</Rimling.Llm.Err.Cancelled>
+  <Rimling.Llm.Err.Timeout>Тайм-аут: ИИ слишком долго не отвечал.</Rimling.Llm.Err.Timeout>
+  <Rimling.Llm.Err.Network>Нет связи с ИИ-сервисом ({0}). Проверь подключение к интернету.</Rimling.Llm.Err.Network>
+  <Rimling.Llm.Err.Unreadable>ИИ-сервис прислал ответ, который Rimling не может прочитать.</Rimling.Llm.Err.Unreadable>
+  <Rimling.Llm.Err.Empty>ИИ прислал пустой ответ.</Rimling.Llm.Err.Empty>
+  <Rimling.Llm.Err.CutOff>Ответ оборвался, не успев завершиться.</Rimling.Llm.Err.CutOff>
+  <Rimling.Llm.Err.KeyRejected>Ключ OpenRouter отклонён (401). Пожалуйста, подключи Rimling к OpenRouter заново в настройках.</Rimling.Llm.Err.KeyRejected>
+  <Rimling.Llm.Err.KeyRejectedCustom>Твой ИИ-провайдер отклонил ключ (401). Проверь ключ в настройках Rimling.</Rimling.Llm.Err.KeyRejectedCustom>
+  <Rimling.Llm.Err.NoCredits>Закончились средства (402). Пополни счёт OpenRouter или выбери модель подешевле.</Rimling.Llm.Err.NoCredits>
+  <Rimling.Llm.Err.NoCreditsCustom>Твой ИИ-провайдер сообщает, что средства закончились (402).</Rimling.Llm.Err.NoCreditsCustom>
+  <Rimling.Llm.Err.Forbidden>ИИ-сервис отклонил этот запрос (403): {0}</Rimling.Llm.Err.Forbidden>
+  <Rimling.Llm.Err.TooLong>Диалог слишком длинный для этой модели (413). Очисти чат или выбери модель с большей памятью.</Rimling.Llm.Err.TooLong>
+  <Rimling.Llm.Err.RateLimited>Сейчас слишком много запросов (429). Подожди немного.</Rimling.Llm.Err.RateLimited>
+  <Rimling.Llm.Err.Privacy>Ни один провайдер этой модели не соответствует твоим настройкам приватности (без сохранения данных). Выбери другую модель или отключи эту опцию.</Rimling.Llm.Err.Privacy>
+  <Rimling.Llm.Err.NoToolSupport>Эта модель не умеет использовать инструменты Rimling. Выбери другую модель.</Rimling.Llm.Err.NoToolSupport>
+  <Rimling.Llm.Err.ModelUnavailable>Модель недоступна ({0}). Возможно, её удалили — выбери другую в настройках.</Rimling.Llm.Err.ModelUnavailable>
+  <Rimling.Llm.Err.BadRequest>ИИ-сервис отклонил запрос (400): {0}</Rimling.Llm.Err.BadRequest>
+  <Rimling.Llm.Err.ServerError>У ИИ-сервиса сейчас неполадки ({0}). Попробуй позже.</Rimling.Llm.Err.ServerError>
+  <Rimling.Llm.Err.Http>ИИ-сервис ответил с ошибкой {0}: {1}</Rimling.Llm.Err.Http>
+  <Rimling.Llm.Err.BackupAlsoFailed>{0} Запасная модель тоже не сработала.</Rimling.Llm.Err.BackupAlsoFailed>
+  <Rimling.Llm.Err.BudgetHour>За последний час Rimling израсходовал {0} и достиг твоего лимита {1}. Он сможет продолжить позже, либо ты можешь увеличить лимит в настройках.</Rimling.Llm.Err.BudgetHour>
+  <Rimling.Llm.Err.BudgetDay>Сегодня Rimling израсходовал {0} и достиг твоего дневного лимита {1}. Он сможет продолжить завтра, либо ты можешь увеличить лимит в настройках.</Rimling.Llm.Err.BudgetDay>
+  <Rimling.Llm.Err.BudgetAutopilot>За последний час автопилот израсходовал {0} и достиг своего лимита {1}. Пока он делает перерыв.</Rimling.Llm.Err.BudgetAutopilot>
+  <Rimling.Llm.Auth.AlreadyRunning>Подключение к OpenRouter уже выполняется. Заверши его в браузере.</Rimling.Llm.Auth.AlreadyRunning>
+  <Rimling.Llm.Auth.NoPort>Не удалось открыть локальный порт ({0}-{1}) для получения ключа. Закрой программы, использующие эти порты, или вставь ключ вручную.</Rimling.Llm.Auth.NoPort>
+  <Rimling.Llm.Auth.Timeout>В течение 5 минут из браузера не пришло ответа. Пожалуйста, попробуй ещё раз.</Rimling.Llm.Auth.Timeout>
+  <Rimling.Llm.Auth.Cancelled>Подключение отменено.</Rimling.Llm.Auth.Cancelled>
+  <Rimling.Llm.Auth.Denied>OpenRouter отказал в доступе ({0}).</Rimling.Llm.Auth.Denied>
+  <Rimling.Llm.Auth.ExchangeFailed>Не удалось получить ключ от OpenRouter: {0}</Rimling.Llm.Auth.ExchangeFailed>
+  <Rimling.Llm.Auth.Failed>Не удалось подключиться к OpenRouter: {0}</Rimling.Llm.Auth.Failed>
+  <Rimling.Llm.Auth.PageOkTitle>Подключено!</Rimling.Llm.Auth.PageOkTitle>
+  <Rimling.Llm.Auth.PageOkBody>Rimling теперь подключён к OpenRouter. Можешь закрыть эту вкладку и вернуться в RimWorld.</Rimling.Llm.Auth.PageOkBody>
+  <Rimling.Llm.Auth.PageFailTitle>Не получилось</Rimling.Llm.Auth.PageFailTitle>
+  <Rimling.Llm.Auth.PageFailBody>Rimling не смог завершить подключение. Вернись в RimWorld и попробуй ещё раз.</Rimling.Llm.Auth.PageFailBody>
+  <Rimling.Llm.Key.Empty>Ключ не введён.</Rimling.Llm.Key.Empty>
+  <Rimling.Llm.Key.Ok>Ключ работает. Израсходовано: {0}. Доступно: {1}.</Rimling.Llm.Key.Ok>
+  <Rimling.Llm.Key.OkNoLimit>Ключ работает. Израсходовано: {0}. У этого ключа нет собственного лимита расходов.</Rimling.Llm.Key.OkNoLimit>
+  <Rimling.Llm.Key.Failed>Не удалось проверить ключ: {0}</Rimling.Llm.Key.Failed>
+  <Rimling.Llm.Cli.ClaudeCompatible>Claude Code (другой провайдер)</Rimling.Llm.Cli.ClaudeCompatible>
+</LanguageData>

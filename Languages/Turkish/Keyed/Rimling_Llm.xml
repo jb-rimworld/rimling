@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Llm.Backend.OpenRouter>OpenRouter</Rimling.Llm.Backend.OpenRouter>
+  <Rimling.Llm.Backend.Custom>Kendi yapay zeka sağlayıcın</Rimling.Llm.Backend.Custom>
+  <Rimling.Llm.DecimalSeparator>,</Rimling.Llm.DecimalSeparator>
+  <Rimling.Llm.UsdFormat>${0}</Rimling.Llm.UsdFormat>
+  <Rimling.Llm.CentsFormat>{0} sent</Rimling.Llm.CentsFormat>
+  <Rimling.Llm.CentsTiny>sentin çok küçük bir kısmı</Rimling.Llm.CentsTiny>
+  <Rimling.Llm.Ago.Never>hiçbir zaman</Rimling.Llm.Ago.Never>
+  <Rimling.Llm.Ago.JustNow>az önce</Rimling.Llm.Ago.JustNow>
+  <Rimling.Llm.Ago.Minutes>{0} dakika önce</Rimling.Llm.Ago.Minutes>
+  <Rimling.Llm.Ago.Hours>{0} saat önce</Rimling.Llm.Ago.Hours>
+  <Rimling.Llm.Ago.Days>{0} gün önce</Rimling.Llm.Ago.Days>
+  <Rimling.Llm.Kind.Text>düşünme</Rimling.Llm.Kind.Text>
+  <Rimling.Llm.Kind.Tts>konuşma</Rimling.Llm.Kind.Tts>
+  <Rimling.Llm.Kind.Stt>dinleme</Rimling.Llm.Kind.Stt>
+  <Rimling.Llm.Unit.Text>düşünme adımı başına</Rimling.Llm.Unit.Text>
+  <Rimling.Llm.Unit.Tts>seslendirilen yanıt başına (300 karakter)</Rimling.Llm.Unit.Tts>
+  <Rimling.Llm.Unit.Stt>konuşulan cümle başına (8 saniye)</Rimling.Llm.Unit.Stt>
+  <Rimling.Llm.Explain.Main>{0} yaklaşık {1} {2} tutar.</Rimling.Llm.Explain.Main>
+  <Rimling.Llm.Explain.Tested>Hızlı bir canlı testi geçti ve {0} saniyede yanıt verdi.</Rimling.Llm.Explain.Tested>
+  <Rimling.Llm.Explain.Tier.Thrifty>Öncelikle düşük fiyatı nedeniyle seçildi.</Rimling.Llm.Explain.Tier.Thrifty>
+  <Rimling.Llm.Explain.Tier.Balanced>Fiyat, hız ve tanınmış bir geliştiricinin iyi bir dengesi olarak seçildi.</Rimling.Llm.Explain.Tier.Balanced>
+  <Rimling.Llm.Explain.Tier.Best>Kalite için seçildi: tanınmış bir geliştirici, fiyat ikinci planda.</Rimling.Llm.Explain.Tier.Best>
+  <Rimling.Llm.Explain.Fallback>Başarısız olursa Rimling başka bir şirketten {0} modeline geçer, bu da yaklaşık {1} {2} tutar.</Rimling.Llm.Explain.Fallback>
+  <Rimling.Llm.Explain.NoFallback>Farklı bir şirketten yedek model yok.</Rimling.Llm.Explain.NoFallback>
+  <Rimling.Llm.Explain.Free>Bu model ücretsiz ama ücretsiz modeller genellikle yavaş veya ulaşılamaz olabilir.</Rimling.Llm.Explain.Free>
+  <Rimling.Llm.Explain.Widened>Çok az yeni model vardı, bu yüzden daha eski olanlar da (12 aya kadar) dahil edildi.</Rimling.Llm.Explain.Widened>
+  <Rimling.Llm.Explain.None>Uygun model bulunamadı. Listeyi yeniden yükle veya ayarlardan ücretsiz modellere izin ver.</Rimling.Llm.Explain.None>
+  <Rimling.Llm.Status.NotLoaded>Model listesi henüz yüklenmedi.</Rimling.Llm.Status.NotLoaded>
+  <Rimling.Llm.Status.Loading>Model listesi OpenRouter'dan yükleniyor...</Rimling.Llm.Status.Loading>
+  <Rimling.Llm.Status.Testing>En iyi modeller küçük bir istekle test ediliyor ({0} / {1})...</Rimling.Llm.Status.Testing>
+  <Rimling.Llm.Status.Loaded>{0} düşünme, {1} konuşma ve {2} dinleme modeli mevcut ({3} güncellendi).</Rimling.Llm.Status.Loaded>
+  <Rimling.Llm.Status.Failed>Model listesi yüklenemedi: {0}</Rimling.Llm.Status.Failed>
+  <Rimling.Llm.Status.KeptOld>Son güncelleme başarısız oldu ({0}), bu yüzden kayıtlı liste kullanılıyor.</Rimling.Llm.Status.KeptOld>
+  <Rimling.Llm.Status.Widened>{0} için çok az yeni model vardı, bu yüzden son 12 aya ait modeller de dahil edildi.</Rimling.Llm.Status.Widened>
+  <Rimling.Llm.Status.ProbeNoKey>Canlı test atlandı: Önce bir OpenRouter anahtarı bağla.</Rimling.Llm.Status.ProbeNoKey>
+  <Rimling.Llm.Status.ProbeCap>Canlı test durduruldu: Harcama limitine ulaşıldı.</Rimling.Llm.Status.ProbeCap>
+  <Rimling.Llm.Status.ProbeDone>Canlı test: {0} / {1} model geçti (maliyet {2}).</Rimling.Llm.Status.ProbeDone>
+  <Rimling.Llm.Err.NotSetUp>Rimling henüz bir yapay zekaya bağlı değil. Ayarlamak için Rimling ayarlarını aç.</Rimling.Llm.Err.NotSetUp>
+  <Rimling.Llm.Err.CliMissing>{0} aboneliğini kullanmak şu anda mümkün değil (Rimling'in bunun için yardımcısı başlatılamadı).</Rimling.Llm.Err.CliMissing>
+  <Rimling.Llm.Err.Unexpected>Bir şeyler ters gitti: {0}</Rimling.Llm.Err.Unexpected>
+  <Rimling.Llm.Err.MainThread>Dahili hata: Bir yapay zeka isteği oyunu donduracak şekilde başlatıldı. Lütfen bunu bildir.</Rimling.Llm.Err.MainThread>
+  <Rimling.Llm.Err.NoKey>Henüz OpenRouter anahtarı yok. Ayarlardan Rimling'i OpenRouter'a bağla.</Rimling.Llm.Err.NoKey>
+  <Rimling.Llm.Err.NoModel>Henüz bir yapay zeka modeli seçilmedi. Rimling ayarlarından bir tane seç.</Rimling.Llm.Err.NoModel>
+  <Rimling.Llm.Err.NoModelLoading>Henüz bir yapay zeka modeli seçilmedi. Model listesi hâlâ yükleniyor, birazdan tekrar dene.</Rimling.Llm.Err.NoModelLoading>
+  <Rimling.Llm.Err.CustomIncomplete>Kendi yapay zeka sağlayıcın için Rimling ayarlarında bir adres ve model adı gerekiyor.</Rimling.Llm.Err.CustomIncomplete>
+  <Rimling.Llm.Err.Cancelled>İptal edildi.</Rimling.Llm.Err.Cancelled>
+  <Rimling.Llm.Err.Timeout>Zaman aşımı: Yapay zekanın yanıt vermesi çok uzun sürdü.</Rimling.Llm.Err.Timeout>
+  <Rimling.Llm.Err.Network>Yapay zeka hizmetine bağlantı yok ({0}). İnternet bağlantını kontrol et.</Rimling.Llm.Err.Network>
+  <Rimling.Llm.Err.Unreadable>Yapay zeka hizmeti Rimling'in okuyamayacağı bir yanıt gönderdi.</Rimling.Llm.Err.Unreadable>
+  <Rimling.Llm.Err.Empty>Yapay zeka boş bir yanıt gönderdi.</Rimling.Llm.Err.Empty>
+  <Rimling.Llm.Err.CutOff>Yanıt tamamlanmadan kesildi.</Rimling.Llm.Err.CutOff>
+  <Rimling.Llm.Err.KeyRejected>OpenRouter anahtarı reddedildi (401). Lütfen ayarlardan Rimling'i OpenRouter'a tekrar bağla.</Rimling.Llm.Err.KeyRejected>
+  <Rimling.Llm.Err.KeyRejectedCustom>Yapay zeka sağlayıcın anahtarı reddetti (401). Rimling ayarlarından anahtarı kontrol et.</Rimling.Llm.Err.KeyRejectedCustom>
+  <Rimling.Llm.Err.NoCredits>Kredi kalmadı (402). OpenRouter hesabına bakiye yükle veya daha ucuz bir model seç.</Rimling.Llm.Err.NoCredits>
+  <Rimling.Llm.Err.NoCreditsCustom>Yapay zeka sağlayıcın hiç kredi kalmadığını belirtiyor (402).</Rimling.Llm.Err.NoCreditsCustom>
+  <Rimling.Llm.Err.Forbidden>Yapay zeka hizmeti bu isteği reddetti (403): {0}</Rimling.Llm.Err.Forbidden>
+  <Rimling.Llm.Err.TooLong>Sohbet bu model için çok uzun (413). Sohbeti temizle veya daha fazla belleğe sahip bir model seç.</Rimling.Llm.Err.TooLong>
+  <Rimling.Llm.Err.RateLimited>Şu anda çok fazla istek var (429). Lütfen biraz bekle.</Rimling.Llm.Err.RateLimited>
+  <Rimling.Llm.Err.Privacy>Bu model için hiçbir sağlayıcı gizlilik ayarını (veri depolamama) karşılamıyor. Başka bir model seç veya gizlilik seçeneğini kapat.</Rimling.Llm.Err.Privacy>
+  <Rimling.Llm.Err.NoToolSupport>Bu model Rimling araçlarını kullanamıyor. Lütfen başka bir model seç.</Rimling.Llm.Err.NoToolSupport>
+  <Rimling.Llm.Err.ModelUnavailable>Model kullanılamıyor ({0}). Kaldırılmış olabilir, bu yüzden ayarlardan başka bir model seç.</Rimling.Llm.Err.ModelUnavailable>
+  <Rimling.Llm.Err.BadRequest>Yapay zeka hizmeti isteği reddetti (400): {0}</Rimling.Llm.Err.BadRequest>
+  <Rimling.Llm.Err.ServerError>Yapay zeka hizmetinde şu anda bir sorun var ({0}). Lütfen daha sonra tekrar dene.</Rimling.Llm.Err.ServerError>
+  <Rimling.Llm.Err.Http>Yapay zeka hizmeti {0} hatasıyla yanıt verdi: {1}</Rimling.Llm.Err.Http>
+  <Rimling.Llm.Err.BackupAlsoFailed>{0} Yedek model de çalışmadı.</Rimling.Llm.Err.BackupAlsoFailed>
+  <Rimling.Llm.Err.BudgetHour>Rimling son bir saatte {0} harcadı ve {1} limitine ulaştı. Daha sonra tekrar düşünebilir veya ayarlardan limiti artırabilirsin.</Rimling.Llm.Err.BudgetHour>
+  <Rimling.Llm.Err.BudgetDay>Rimling bugün {0} harcadı ve günlük {1} limitine ulaştı. Yarın tekrar düşünebilir veya ayarlardan limiti artırabilirsin.</Rimling.Llm.Err.BudgetDay>
+  <Rimling.Llm.Err.BudgetAutopilot>Otopilot son bir saatte {0} harcadı ve {1} limitine ulaştı. Şimdilik mola veriyor.</Rimling.Llm.Err.BudgetAutopilot>
+  <Rimling.Llm.Auth.AlreadyRunning>OpenRouter bağlantısı zaten devam ediyor. Tarayıcında tamamla.</Rimling.Llm.Auth.AlreadyRunning>
+  <Rimling.Llm.Auth.NoPort>Anahtarı almak için yerel bir bağlantı noktası ({0}-{1}) açılamadı. Bu bağlantı noktalarını kullanan programları kapat veya anahtarı elle yapıştır.</Rimling.Llm.Auth.NoPort>
+  <Rimling.Llm.Auth.Timeout>5 dakika içinde tarayıcıdan yanıt gelmedi. Lütfen tekrar dene.</Rimling.Llm.Auth.Timeout>
+  <Rimling.Llm.Auth.Cancelled>Bağlantı iptal edildi.</Rimling.Llm.Auth.Cancelled>
+  <Rimling.Llm.Auth.Denied>OpenRouter izin vermedi ({0}).</Rimling.Llm.Auth.Denied>
+  <Rimling.Llm.Auth.ExchangeFailed>Anahtar OpenRouter'dan alınamadı: {0}</Rimling.Llm.Auth.ExchangeFailed>
+  <Rimling.Llm.Auth.Failed>OpenRouter'a bağlanılamadı: {0}</Rimling.Llm.Auth.Failed>
+  <Rimling.Llm.Auth.PageOkTitle>Bağlandı!</Rimling.Llm.Auth.PageOkTitle>
+  <Rimling.Llm.Auth.PageOkBody>Rimling artık OpenRouter'a bağlı. Bu sekmeyi kapatıp RimWorld'e dönebilirsin.</Rimling.Llm.Auth.PageOkBody>
+  <Rimling.Llm.Auth.PageFailTitle>Bu işe yaramadı</Rimling.Llm.Auth.PageFailTitle>
+  <Rimling.Llm.Auth.PageFailBody>Rimling bağlantıyı tamamlayamadı. Lütfen RimWorld'e dönüp tekrar dene.</Rimling.Llm.Auth.PageFailBody>
+  <Rimling.Llm.Key.Empty>Anahtar girilmedi.</Rimling.Llm.Key.Empty>
+  <Rimling.Llm.Key.Ok>Anahtar çalışıyor. Şimdiye kadar kullanılan: {0}. Hâlâ kullanılabilir: {1}.</Rimling.Llm.Key.Ok>
+  <Rimling.Llm.Key.OkNoLimit>Anahtar çalışıyor. Şimdiye kadar kullanılan: {0}. Bu anahtarın kendine ait bir harcama limiti yok.</Rimling.Llm.Key.OkNoLimit>
+  <Rimling.Llm.Key.Failed>Anahtar kontrol edilemedi: {0}</Rimling.Llm.Key.Failed>
+  <Rimling.Llm.Cli.ClaudeCompatible>Claude Code (diğer sağlayıcı)</Rimling.Llm.Cli.ClaudeCompatible>
+</LanguageData>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.C2.BrainVia>{0} 経由 · {1}</Rimling.UI.C2.BrainVia>
+  <Rimling.UI.C2.BrainViaNoModel>{0} 経由</Rimling.UI.C2.BrainViaNoModel>
+  <Rimling.UI.C2.BrainNone>AIブレイン未設定 (ペットモード)</Rimling.UI.C2.BrainNone>
+  <Rimling.UI.C2.BrainTipNone>RimlingにはまだAIブレインがないから、チャットやお世話のお手伝いはできないよ。チャット内のボタンかMod設定から設定してみてね。</Rimling.UI.C2.BrainTipNone>
+  <Rimling.UI.C2.BrainTipOpenRouter>RimlingはOpenRouter経由の{0}で考えているよ。\n\n返答ごとにOpenRouterクレジットを少し消費するよ。どれくらいかかるかはチャットの一番下に表示されているよ。\n\nブレインはMod設定で変更できるよ。</Rimling.UI.C2.BrainTipOpenRouter>
+  <Rimling.UI.C2.BrainTipCli>Rimlingは{0} ({1})で考えているよ。\n\nこれは君の{2}のサブスクで動いているよ。思考にOpenRouterの費用はかからないけれど、サブスクの使用上限にはカウントされるよ。\n\nプログラムとモデルはMod設定で変更できるよ。</Rimling.UI.C2.BrainTipCli>
+  <Rimling.UI.C2.BrainTipCompat>Rimlingは{0} ({1})に接続したClaude Codeプログラムで考えているよ。\n\nOpenRouterではなく、{0}側のAPIキーに請求されるよ。\n\nこれはMod設定で変更できるよ。</Rimling.UI.C2.BrainTipCompat>
+  <Rimling.UI.C2.BrainTipCustom>Rimlingは自前のサーバー上の{0} ({1})で考えているよ。\n\nOpenRouterではなく、そのサーバーのプロバイダーから請求されるよ。\n\nこれはMod設定で変更できるよ。</Rimling.UI.C2.BrainTipCustom>
+  <Rimling.UI.C2.DefaultModel>標準モデル</Rimling.UI.C2.DefaultModel>
+  <Rimling.UI.C2.CustomApi>自前サーバー</Rimling.UI.C2.CustomApi>
+  <Rimling.UI.C2.CompatName>Claude Code + {0}</Rimling.UI.C2.CompatName>
+  <Rimling.UI.C2.CliName.QwenCode>Qwen Code</Rimling.UI.C2.CliName.QwenCode>
+  <Rimling.UI.C2.CliName.ClaudeCompatible>Claude Code (別プロバイダー)</Rimling.UI.C2.CliName.ClaudeCompatible>
+  <Rimling.UI.C2.SubQwen>Qwen</Rimling.UI.C2.SubQwen>
+  <Rimling.UI.C2.CostCompat>{0}から請求 (そちらのAPIキー)</Rimling.UI.C2.CostCompat>
+  <Rimling.UI.C2.Provider.minimax>MiniMax</Rimling.UI.C2.Provider.minimax>
+  <Rimling.UI.C2.Provider.zai>Z.ai (GLM)</Rimling.UI.C2.Provider.zai>
+  <Rimling.UI.C2.Provider.moonshot>Kimi (Moonshot)</Rimling.UI.C2.Provider.moonshot>
+  <Rimling.UI.C2.Provider.deepseek>DeepSeek</Rimling.UI.C2.Provider.deepseek>
+  <Rimling.UI.C2.Provider.custom>自前のエンドポイント</Rimling.UI.C2.Provider.custom>
+  <Rimling.UI.C2.PlanDo>やって</Rimling.UI.C2.PlanDo>
+  <Rimling.UI.C2.PlanNotNow>今はやめとく</Rimling.UI.C2.PlanNotNow>
+  <Rimling.UI.C2.PlanTrust>{0}分間すべて許可</Rimling.UI.C2.PlanTrust>
+  <Rimling.UI.C2.PlanDoTip>Rimlingはこの手順だけを実行して、次はまた確認してくるよ。</Rimling.UI.C2.PlanDoTip>
+  <Rimling.UI.C2.PlanNotNowTip>Rimlingはこれはやめておくよ。</Rimling.UI.C2.PlanNotNowTip>
+  <Rimling.UI.C2.PlanTrustTip>これを実行して、これからの{0}分間はRimlingが確認なしで行動できるようにするよ。\n\nチャット上部からいつでも終了できるよ。Rimlingが変更した内容はすべて「Rimlingがしたこと」に記載されて、そこから元に戻せるよ。</Rimling.UI.C2.PlanTrustTip>
+  <Rimling.UI.C2.TrustActive>Rimlingが確認なしで行動中: 残り{0}</Rimling.UI.C2.TrustActive>
+  <Rimling.UI.C2.TrustTip>Rimlingがしばらく確認なしで行動できるように許可しているよ。変更した内容はすべて「Rimlingがしたこと」に記録されていて、そこから元に戻せるよ。</Rimling.UI.C2.TrustTip>
+  <Rimling.UI.C2.TrustStop>今すぐ終了</Rimling.UI.C2.TrustStop>
+  <Rimling.UI.C2.TrustStopTip>自由行動の許可を今すぐ終了するよ。その後はいつもの承認設定が再び適用されるよ。</Rimling.UI.C2.TrustStopTip>
+  <Rimling.UI.C2.TrustStopped>完了: Rimlingは再びいつもの承認設定に従うようになったよ。</Rimling.UI.C2.TrustStopped>
+  <Rimling.UI.C2.TempAuto>Rimlingにお任せ中: 残り{0}</Rimling.UI.C2.TempAuto>
+  <Rimling.UI.C2.TempAutoTip>Rimlingに少しの間お任せをお願いしたよ。時間になるまで、ひとりでコロニーのお世話をしてくれるよ。</Rimling.UI.C2.TempAutoTip>
+  <Rimling.UI.C2.TempAutoStop>自分でやる</Rimling.UI.C2.TempAutoStop>
+  <Rimling.UI.C2.TempAutoStopTip>Rimlingにお任せしている操作を今すぐ終了するよ。</Rimling.UI.C2.TempAutoStopTip>
+  <Rimling.UI.C2.TempAutoStopped>また君が操作する番だよ。</Rimling.UI.C2.TempAutoStopped>
+</LanguageData>

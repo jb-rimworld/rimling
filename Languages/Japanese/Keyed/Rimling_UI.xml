@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Actions.ByAutopilot>オートパイロット</Rimling.UI.Actions.ByAutopilot>
+  <Rimling.UI.Actions.ByMcp>外部AIプログラム</Rimling.UI.Actions.ByMcp>
+  <Rimling.UI.Actions.ByRimling>Rimling</Rimling.UI.Actions.ByRimling>
+  <Rimling.UI.Actions.BySchedule>以前の予約</Rimling.UI.Actions.BySchedule>
+  <Rimling.UI.Actions.ByYou>あなた</Rimling.UI.Actions.ByYou>
+  <Rimling.UI.Actions.Empty>まだ何もないよ。Rimlingがゲームに変更を加えるとここに表示されて、いつでも元に戻せるよ。</Rimling.UI.Actions.Empty>
+  <Rimling.UI.Actions.More>…他 {0} 件</Rimling.UI.Actions.More>
+  <Rimling.UI.Actions.Undo>元に戻す</Rimling.UI.Actions.Undo>
+  <Rimling.UI.Actions.UndoFail>元に戻せなかったよ: {0}</Rimling.UI.Actions.UndoFail>
+  <Rimling.UI.Actions.UndoOk>元に戻したよ: {0}</Rimling.UI.Actions.UndoOk>
+  <Rimling.UI.Actions.UndoTip>この変更を元に戻す</Rimling.UI.Actions.UndoTip>
+  <Rimling.UI.Actions.Undone>元に戻し済み</Rimling.UI.Actions.Undone>
+  <Rimling.UI.Adv.Copied>コピーしたよ！</Rimling.UI.Adv.Copied>
+  <Rimling.UI.Adv.DebugLog>ログに詳細情報を出力する</Rimling.UI.Adv.DebugLog>
+  <Rimling.UI.Adv.DebugLogTip>うまく動かないときに役立つよ。APIキーがログに記録されることはないから安心してね。</Rimling.UI.Adv.DebugLogTip>
+  <Rimling.UI.Adv.DebugTitle>トラブルシューティング</Rimling.UI.Adv.DebugTitle>
+  <Rimling.UI.Adv.HideTps>RimBridgeの速度カウンターを隠す</Rimling.UI.Adv.HideTps>
+  <Rimling.UI.Adv.HideTpsTip>RimBridgeServerが表示する小さなTPSカウンターを、Rimlingで非表示にできるよ。</Rimling.UI.Adv.HideTpsTip>
+  <Rimling.UI.Adv.McpClaudeNote>ターミナルにこのコマンドを貼り付けてね。トークンはゲームを起動するたびに変わるよ。</Rimling.UI.Adv.McpClaudeNote>
+  <Rimling.UI.Adv.McpCopyClaude>Claude Code用の設定コマンドをコピー</Rimling.UI.Adv.McpCopyClaude>
+  <Rimling.UI.Adv.McpEnabled>MCPサーバーを有効にする</Rimling.UI.Adv.McpEnabled>
+  <Rimling.UI.Adv.McpEnabledTip>Rimlingがサブスク（CLI）を使って考えるときに必要だよ。使わない場合だけオフにしてね。</Rimling.UI.Adv.McpEnabledTip>
+  <Rimling.UI.Adv.McpExplain>このPCからのみ接続できる、Rimling専用のAIプログラム接続機能だよ。Rimlingがサブスク（Claude Code、Codex、Antigravity）を使って思考する際に必要になるよ。上級者なら、自作のAIエージェントをRimlingのツールに接続することもできるよ（同じ権限や承認カードが適用されるよ）。</Rimling.UI.Adv.McpExplain>
+  <Rimling.UI.Adv.McpMissing>RimlingのMCPモジュールが読み込まれていないよ。</Rimling.UI.Adv.McpMissing>
+  <Rimling.UI.Adv.McpPort>ポート</Rimling.UI.Adv.McpPort>
+  <Rimling.UI.Adv.McpPortNote>0 = 空きポートを自動選択。「サーバーを再起動」した後に反映されるよ。</Rimling.UI.Adv.McpPortNote>
+  <Rimling.UI.Adv.McpRestart>サーバーを再起動</Rimling.UI.Adv.McpRestart>
+  <Rimling.UI.Adv.McpRunning>サーバー稼働中。</Rimling.UI.Adv.McpRunning>
+  <Rimling.UI.Adv.McpStopped>サーバー停止中。</Rimling.UI.Adv.McpStopped>
+  <Rimling.UI.Adv.McpTitle>AIプログラム用接続（MCPサーバー）</Rimling.UI.Adv.McpTitle>
+  <Rimling.UI.Adv.McpToken>トークン</Rimling.UI.Adv.McpToken>
+  <Rimling.UI.Adv.McpUrl>アドレス</Rimling.UI.Adv.McpUrl>
+  <Rimling.UI.Adv.Reset>全設定をリセット</Rimling.UI.Adv.Reset>
+  <Rimling.UI.Adv.ResetConfirm>本当にRimlingのすべての設定をリセットする？保存したキーも削除されるよ。</Rimling.UI.Adv.ResetConfirm>
+  <Rimling.UI.Adv.ResetNote>キーを含むすべてのRimling設定を初期状態に戻して、セットアップ画面を開くよ。</Rimling.UI.Adv.ResetNote>
+  <Rimling.UI.Adv.ResetTitle>すべてリセット</Rimling.UI.Adv.ResetTitle>
+  <Rimling.UI.Automatic>自動</Rimling.UI.Automatic>
+  <Rimling.UI.Behaviour.AutopilotCap>オートパイロットの上限: 1時間あたり最大 {0}</Rimling.UI.Behaviour.AutopilotCap>
+  <Rimling.UI.Behaviour.AutopilotNote>オートパイロットはゲームが一時停止していない時だけ動き、許可された範囲内でのみ操作するよ。</Rimling.UI.Behaviour.AutopilotNote>
+  <Rimling.UI.Behaviour.AutopilotPause>危険が迫ったらゲームを一時停止する</Rimling.UI.Behaviour.AutopilotPause>
+  <Rimling.UI.Behaviour.AutopilotSeconds>{0}秒ごとにコロニーを確認</Rimling.UI.Behaviour.AutopilotSeconds>
+  <Rimling.UI.Behaviour.AutopilotTitle>オートパイロット</Rimling.UI.Behaviour.AutopilotTitle>
+  <Rimling.UI.Behaviour.CuriousGap>コメントの間隔: 最低 {0}秒</Rimling.UI.Behaviour.CuriousGap>
+  <Rimling.UI.Behaviour.CuriousSeverity>反応する対象: {0}</Rimling.UI.Behaviour.CuriousSeverity>
+  <Rimling.UI.Behaviour.CuriousTitle>好奇心旺盛モード</Rimling.UI.Behaviour.CuriousTitle>
+  <Rimling.UI.Behaviour.CuriousWakes>発言回数: 1日最大 {0}回</Rimling.UI.Behaviour.CuriousWakes>
+  <Rimling.UI.Behaviour.History>直近 {0}件のメッセージを記憶</Rimling.UI.Behaviour.History>
+  <Rimling.UI.Behaviour.HistoryNote>記憶が多いほど会話がスムーズになるけど、返答ごとの費用が少し高くなるよ。</Rimling.UI.Behaviour.HistoryNote>
+  <Rimling.UI.Behaviour.MaxRounds>返答ごとのツール実行ステップ: {0}</Rimling.UI.Behaviour.MaxRounds>
+  <Rimling.UI.Behaviour.MaxRoundsNote>返事をする前にRimlingが調べたり動いたりできる回数だよ。増やすと難しい作業もこなせるようになるけど、費用は高くなるよ。</Rimling.UI.Behaviour.MaxRoundsNote>
+  <Rimling.UI.Behaviour.ModeTitle>Rimlingが話しかけてくるタイミング</Rimling.UI.Behaviour.ModeTitle>
+  <Rimling.UI.Behaviour.PermTitle>Rimlingに許可する操作</Rimling.UI.Behaviour.PermTitle>
+  <Rimling.UI.Behaviour.PersonaNote>任意: Rimlingの話し方を指定できるよ（例: 「気難し屋の老船乗り」「一言で返す」など）。空欄なら普段の性格でおしゃべりするよ。</Rimling.UI.Behaviour.PersonaNote>
+  <Rimling.UI.Behaviour.PersonaTitle>性格</Rimling.UI.Behaviour.PersonaTitle>
+  <Rimling.UI.Behaviour.RandomMinutes>約 {0}分ごと</Rimling.UI.Behaviour.RandomMinutes>
+  <Rimling.UI.Behaviour.RandomTitle>おしゃべりモード</Rimling.UI.Behaviour.RandomTitle>
+  <Rimling.UI.Behaviour.TalkTitle>会話</Rimling.UI.Behaviour.TalkTitle>
+  <Rimling.UI.Cancel>キャンセル</Rimling.UI.Cancel>
+  <Rimling.UI.Change>変更</Rimling.UI.Change>
+  <Rimling.UI.Chat.CopyText>テキストをコピー</Rimling.UI.Chat.CopyText>
+  <Rimling.UI.Chat.Cost>今回のセッション: {0}  ·  今日: {1}</Rimling.UI.Chat.Cost>
+  <Rimling.UI.Chat.CostCli>{0}のサブスクで動作中</Rimling.UI.Chat.CostCli>
+  <Rimling.UI.Chat.CostNone>ペットモード: AI不使用・無料</Rimling.UI.Chat.CostNone>
+  <Rimling.UI.Chat.EmptyTranscript>気軽に挨拶してね！コロニーのことなら何でも聞いていいし、お手伝いも頼めるよ。</Rimling.UI.Chat.EmptyTranscript>
+  <Rimling.UI.Chat.Listening>聞き取り中… 離すと送信</Rimling.UI.Chat.Listening>
+  <Rimling.UI.Chat.Mic>話す</Rimling.UI.Chat.Mic>
+  <Rimling.UI.Chat.MicEnableTip>クリックしてマイクでの音声入力をオンにするよ。</Rimling.UI.Chat.MicEnableTip>
+  <Rimling.UI.Chat.MicNoVoice>Rimlingの音声モジュールが読み込まれていないから、テキスト入力だけ使えるよ。</Rimling.UI.Chat.MicNoVoice>
+  <Rimling.UI.Chat.MicRelease>指を離すと送信</Rimling.UI.Chat.MicRelease>
+  <Rimling.UI.Chat.MicTip>ボタンを押しながら話して、離すと送信されるよ。</Rimling.UI.Chat.MicTip>
+  <Rimling.UI.Chat.MicUnavailable>マイクが使えないよ。キーボードで入力してね！</Rimling.UI.Chat.MicUnavailable>
+  <Rimling.UI.Chat.ModeTip>Rimlingが自分から話しかけてくる頻度だよ。クリックで変更できるよ。</Rimling.UI.Chat.ModeTip>
+  <Rimling.UI.Chat.NewChat>新しいチャット</Rimling.UI.Chat.NewChat>
+  <Rimling.UI.Chat.NewChatConfirm>新しい会話を始める？現在のチャット内容は消去されるよ。</Rimling.UI.Chat.NewChatConfirm>
+  <Rimling.UI.Chat.NoBrain>Rimlingの思考エンジンが起動していないよ。</Rimling.UI.Chat.NoBrain>
+  <Rimling.UI.Chat.NoBrainLong>Rimlingの思考エンジンが起動しなかったから、今はチャットができないよ。RimWorldのログを確認してみてね。</Rimling.UI.Chat.NoBrainLong>
+  <Rimling.UI.Chat.NotSetUp>お話ししたいのは山々なんだけど、まだ考え方が分からないんだ！セットアップしよう。1分もあれば終わるよ。</Rimling.UI.Chat.NotSetUp>
+  <Rimling.UI.Chat.PetMode>今はペットモードだからお話しできないよ。おしゃべりやお手伝いをしてほしい？セットアップしてみてね！</Rimling.UI.Chat.PetMode>
+  <Rimling.UI.Chat.Placeholder>メッセージを入力…</Rimling.UI.Chat.Placeholder>
+  <Rimling.UI.Chat.ReplyCost>この返答にかかった費用: {0}</Rimling.UI.Chat.ReplyCost>
+  <Rimling.UI.Chat.Send>送信</Rimling.UI.Chat.Send>
+  <Rimling.UI.Chat.SendFailed>メッセージを送信できなかったよ。</Rimling.UI.Chat.SendFailed>
+  <Rimling.UI.Chat.SetMeUp>セットアップする</Rimling.UI.Chat.SetMeUp>
+  <Rimling.UI.Chat.Speaker.Babble>音声: 鳴き声</Rimling.UI.Chat.Speaker.Babble>
+  <Rimling.UI.Chat.Speaker.Off>音声: オフ</Rimling.UI.Chat.Speaker.Off>
+  <Rimling.UI.Chat.Speaker.Speech>音声: 肉声</Rimling.UI.Chat.Speaker.Speech>
+  <Rimling.UI.Chat.SpeakerTip>クリックで切り替え: ミュート、可愛い鳴き声、肉声。</Rimling.UI.Chat.SpeakerTip>
+  <Rimling.UI.Chat.StillThinking>Rimlingはまだ考え中だよ。少し待つか、キャンセルを押してね。</Rimling.UI.Chat.StillThinking>
+  <Rimling.UI.Chat.TabActions>Rimlingの行動履歴</Rimling.UI.Chat.TabActions>
+  <Rimling.UI.Chat.TabChat>チャット</Rimling.UI.Chat.TabChat>
+  <Rimling.UI.Chat.Thinking>思考中</Rimling.UI.Chat.Thinking>
+  <Rimling.UI.Clear>クリア</Rimling.UI.Clear>
+  <Rimling.UI.Cli.AdvancedTitle>上級者向け設定</Rimling.UI.Cli.AdvancedTitle>
+  <Rimling.UI.Cli.FoundUnknownLogin>検出済み（ログイン未確認）</Rimling.UI.Cli.FoundUnknownLogin>
+  <Rimling.UI.Cli.Intro>RimlingがPC内の対象プログラムを探すよ。使いたいサブスクのアカウントを選んでね:</Rimling.UI.Cli.Intro>
+  <Rimling.UI.Cli.LoggingIn>ログイン中…</Rimling.UI.Cli.LoggingIn>
+  <Rimling.UI.Cli.Login>ログイン</Rimling.UI.Cli.Login>
+  <Rimling.UI.Cli.LoginBrowser>ブラウザに表示される手順に従ってね。</Rimling.UI.Cli.LoginBrowser>
+  <Rimling.UI.Cli.LoginFailed>ログインに失敗したよ: {0}</Rimling.UI.Cli.LoginFailed>
+  <Rimling.UI.Cli.LoginOk>ログイン成功！</Rimling.UI.Cli.LoginOk>
+  <Rimling.UI.Cli.LoginTip>プログラムのログイン処理を開始するよ。ブラウザが開くので、サブスク契約中のアカウントでログインしてね。</Rimling.UI.Cli.LoginTip>
+  <Rimling.UI.Cli.NeedsLogin>検出済み（未ログイン）</Rimling.UI.Cli.NeedsLogin>
+  <Rimling.UI.Cli.NoneFound>対象プログラムが見つからなかったよ。いずれかの「インストール方法」をクリックしてインストールし、一度サインインしてから「再検索」を押してね。</Rimling.UI.Cli.NoneFound>
+  <Rimling.UI.Cli.NotFound>このPCでは見つからないよ</Rimling.UI.Cli.NotFound>
+  <Rimling.UI.Cli.PathOverride>プログラムのパス</Rimling.UI.Cli.PathOverride>
+  <Rimling.UI.Cli.PathOverrideNote>空欄にしておけば、Rimlingが自動でプログラムを見つけるよ。</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.Ready>検出＆ログイン済み。準備完了！</Rimling.UI.Cli.Ready>
+  <Rimling.UI.Cli.Recheck>再検索</Rimling.UI.Cli.Recheck>
+  <Rimling.UI.Cli.Searching>検索中…</Rimling.UI.Cli.Searching>
+  <Rimling.UI.Cli.SubChatGpt>ChatGPT</Rimling.UI.Cli.SubChatGpt>
+  <Rimling.UI.Cli.SubClaude>Claude</Rimling.UI.Cli.SubClaude>
+  <Rimling.UI.Cli.SubGoogle>Google AI</Rimling.UI.Cli.SubGoogle>
+  <Rimling.UI.Cli.Unavailable>AIプログラムとやりとりするRimlingのモジュールが読み込まれていないよ。</Rimling.UI.Cli.Unavailable>
+  <Rimling.UI.Cli.Unknown>未確認</Rimling.UI.Cli.Unknown>
+  <Rimling.UI.Cli.VoiceNote>サブスクでカバーされるのは思考のみだよ。音声にはPC標準の無料音声が使われるよ。もっと自然な声やマイク入力を使いたい場合は、ここにOpenRouterのキーを入力してね:</Rimling.UI.Cli.VoiceNote>
+  <Rimling.UI.Cli.VoiceTitle>音声（任意）</Rimling.UI.Cli.VoiceTitle>
+  <Rimling.UI.Copy>コピー</Rimling.UI.Copy>
+  <Rimling.UI.Cost.Cents>{0} セント</Rimling.UI.Cost.Cents>
+  <Rimling.UI.Cost.Dollars>${0}</Rimling.UI.Cost.Dollars>
+  <Rimling.UI.Cost.Free>無料</Rimling.UI.Cost.Free>
+  <Rimling.UI.Cost.Tiny>0.001セント未満</Rimling.UI.Cost.Tiny>
+  <Rimling.UI.Cost.Zero>まだ0円</Rimling.UI.Cost.Zero>
+  <Rimling.UI.Creature.Flee>マウスを素早く動かすと逃げる</Rimling.UI.Creature.Flee>
+  <Rimling.UI.Creature.FleeTip>ちょっとしたお遊び: カーソルで勢いよく突っ込むと、Rimlingがサッと身をかわすよ。</Rimling.UI.Creature.FleeTip>
+  <Rimling.UI.Creature.ForgetHome>お気に入りの場所を忘れる</Rimling.UI.Creature.ForgetHome>
+  <Rimling.UI.Creature.ForgetHomeTip>最後に置いたお気に入りの定位置を忘れさせるよ。</Rimling.UI.Creature.ForgetHomeTip>
+  <Rimling.UI.Creature.HomeNote>ヒント: マウスでRimlingを好きな場所にドラッグすると、そこがお気に入りの場所になるよ。</Rimling.UI.Creature.HomeNote>
+  <Rimling.UI.Creature.MainMenu>メインメニューにも表示する</Rimling.UI.Creature.MainMenu>
+  <Rimling.UI.Creature.MannersTitle>見た目としぐさ</Rimling.UI.Creature.MannersTitle>
+  <Rimling.UI.Creature.React>出来事にリアクションする</Rimling.UI.Creature.React>
+  <Rimling.UI.Creature.ReactTip>コロニーで何かが起きたときに、喜んだり驚いたり悲しんだりするよ。料金は一切かからないよ。</Rimling.UI.Creature.ReactTip>
+  <Rimling.UI.Creature.Size>サイズ: {0}</Rimling.UI.Creature.Size>
+  <Rimling.UI.Creature.SkinTitle>お供の姿を選ぶ</Rimling.UI.Creature.SkinTitle>
+  <Rimling.UI.Creature.Sleep>暇になると居眠りする</Rimling.UI.Creature.Sleep>
+  <Rimling.UI.Creature.SleepTip>しばらく何もないと、Rimlingがお昼寝を始めるよ。</Rimling.UI.Creature.SleepTip>
+  <Rimling.UI.Creature.Speed>移動速度: {0}%</Rimling.UI.Creature.Speed>
+  <Rimling.UI.Creature.Visible>画面上にRimlingを表示</Rimling.UI.Creature.Visible>
+  <Rimling.UI.Creature.VisibleTip>お供の姿を非表示にするよ。隠れていてもチャットキーを押せばいつでも会話できるよ。</Rimling.UI.Creature.VisibleTip>
+  <Rimling.UI.Custom.BaseUrl>アドレス（ベースURL）</Rimling.UI.Custom.BaseUrl>
+  <Rimling.UI.Custom.Example>例: {0}</Rimling.UI.Custom.Example>
+  <Rimling.UI.Custom.Examples>例: OpenAI https://api.openai.com/v1  ·  LM Studio http://localhost:1234/v1  ·  Ollama http://localhost:11434/v1</Rimling.UI.Custom.Examples>
+  <Rimling.UI.Custom.Intro>OpenAI APIと互換性のあるサービス（OpenAI互換API）なら何でも入力できるよ。</Rimling.UI.Custom.Intro>
+  <Rimling.UI.Custom.Key>キー</Rimling.UI.Custom.Key>
+  <Rimling.UI.Custom.KeyNote>ローカルモデルなど、キーが不要なサービスの場合は空欄でOKだよ。</Rimling.UI.Custom.KeyNote>
+  <Rimling.UI.Custom.Model>モデル</Rimling.UI.Custom.Model>
+  <Rimling.UI.Custom.OptionalNote>任意。使わないなら空欄のままでOKだよ。</Rimling.UI.Custom.OptionalNote>
+  <Rimling.UI.Custom.SttTitle>聞き取り（マイク）</Rimling.UI.Custom.SttTitle>
+  <Rimling.UI.Custom.TextMissing>思考させるには、アドレスとモデルの指定が最低限必要だよ。</Rimling.UI.Custom.TextMissing>
+  <Rimling.UI.Custom.TextModelHint>利用するサービスのモデル名（例: gpt-4.1-mini）</Rimling.UI.Custom.TextModelHint>
+  <Rimling.UI.Custom.TextTitle>思考（必須）</Rimling.UI.Custom.TextTitle>
+  <Rimling.UI.Custom.TtsTitle>話す（音声）</Rimling.UI.Custom.TtsTitle>
+  <Rimling.UI.Custom.Voice>ボイス</Rimling.UI.Custom.Voice>
+  <Rimling.UI.DecimalSeparator>.</Rimling.UI.DecimalSeparator>
+  <Rimling.UI.HearingProvider.Auto>自動</Rimling.UI.HearingProvider.Auto>
+  <Rimling.UI.HearingProvider.Custom>独自のサービス</Rimling.UI.HearingProvider.Custom>
+  <Rimling.UI.HearingProvider.Off>オフ</Rimling.UI.HearingProvider.Off>
+  <Rimling.UI.HearingProvider.OpenRouter>OpenRouter</Rimling.UI.HearingProvider.OpenRouter>
+  <Rimling.UI.Hide>非表示</Rimling.UI.Hide>
+  <Rimling.UI.Key.Category>Rimling（チャット）</Rimling.UI.Key.Category>
+  <Rimling.UI.Key.CategoryDesc>Rimlingのチャットウィンドウ用キー設定。</Rimling.UI.Key.CategoryDesc>
+  <Rimling.UI.Key.ToggleChat>Rimlingのチャットを開閉</Rimling.UI.Key.ToggleChat>
+  <Rimling.UI.Key.ToggleChatDesc>Rimlingとのチャット画面を開くよ。すでに開いている時は閉じるよ。</Rimling.UI.Key.ToggleChatDesc>
+  <Rimling.UI.Kind.Stt>聞く</Rimling.UI.Kind.Stt>
+  <Rimling.UI.Kind.Text>考える</Rimling.UI.Kind.Text>
+  <Rimling.UI.Kind.Tts>話す</Rimling.UI.Kind.Tts>
+  <Rimling.UI.Mic.Body>使い方はこんな感じ：\n- 「話す」ボタンを押している間だけ、Rimlingが録音するよ。\n- ボタンを離すと録音が{0}に送信されて、テキストに変換されるよ。\n- その後、キーボードで入力した時と同じようにRimlingが返事をするよ。</Rimling.UI.Mic.Body>
+  <Rimling.UI.Mic.MacNote>Macでは、RimWorldにマイクへのアクセスが許可されないことが多いよ。うまく動かない時は、Rimlingは自動で文字入力に切り替えるよ。</Rimling.UI.Mic.MacNote>
+  <Rimling.UI.Mic.No>使わない</Rimling.UI.Mic.No>
+  <Rimling.UI.Mic.Privacy>プライバシーと費用：Rimlingがバックグラウンドで勝手に聞き耳を立てたり、録音を保存したりすることはないよ。音声はテキスト化のために{0}に送られて、メッセージごとにごくわずかな費用がかかる場合があるよ。ボタンを押している間は、秘密の情報やプライベートなことは話さないようにしてね。</Rimling.UI.Mic.Privacy>
+  <Rimling.UI.Mic.ServiceCustom>自分で設定した音声認識サービス</Rimling.UI.Mic.ServiceCustom>
+  <Rimling.UI.Mic.ServiceOpenRouter>OpenRouterの音声認識サービス</Rimling.UI.Mic.ServiceOpenRouter>
+  <Rimling.UI.Mic.Title>マイクでRimlingとおしゃべりする？</Rimling.UI.Mic.Title>
+  <Rimling.UI.Mic.Yes>有効にする</Rimling.UI.Mic.Yes>
+  <Rimling.UI.Mode.Autopilot>オートパイロット</Rimling.UI.Mode.Autopilot>
+  <Rimling.UI.Mode.Autopilot.Desc>設定した権限の範囲内で、自分で状況を見ながらゲームをプレイしてくれるよ。費用は一番高くなるよ。</Rimling.UI.Mode.Autopilot.Desc>
+  <Rimling.UI.Mode.Curious>好奇心旺盛</Rimling.UI.Mode.Curious>
+  <Rimling.UI.Mode.Curious.Desc>襲撃や死亡など、大事な出来事が起きた時に自分から話しかけてくるよ。</Rimling.UI.Mode.Curious.Desc>
+  <Rimling.UI.Mode.OnDemand>呼んだ時だけ</Rimling.UI.Mode.OnDemand>
+  <Rimling.UI.Mode.OnDemand.Desc>話しかけられるまで静かに待っているよ。</Rimling.UI.Mode.OnDemand.Desc>
+  <Rimling.UI.Mode.Random>おしゃべり</Rimling.UI.Mode.Random>
+  <Rimling.UI.Mode.Random.Desc>たまにコメントやアドバイス、ちょっとしたアイデアを呟くよ。</Rimling.UI.Mode.Random.Desc>
+  <Rimling.UI.None>なし</Rimling.UI.None>
+  <Rimling.UI.OR.AddCredit>OpenRouterでクレジットを追加</Rimling.UI.OR.AddCredit>
+  <Rimling.UI.OR.Applied>保存したよ！Rimlingはこのモデルを使うようになったよ。</Rimling.UI.OR.Applied>
+  <Rimling.UI.OR.AutomaticNote>「自動」にすると、Rimlingが自分で良さそうなモデルを選んでくれるよ。</Rimling.UI.OR.AutomaticNote>
+  <Rimling.UI.OR.Backup>予備：{0}</Rimling.UI.OR.Backup>
+  <Rimling.UI.OR.BackupShort>予備</Rimling.UI.OR.BackupShort>
+  <Rimling.UI.OR.BalanceLeft>キーが確認できたよ。残りクレジット：{0}（これまでの使用額：{1}）。</Rimling.UI.OR.BalanceLeft>
+  <Rimling.UI.OR.BalanceUsed>キーが確認できたよ。これまでの使用額：{0}。</Rimling.UI.OR.BalanceUsed>
+  <Rimling.UI.OR.CapDay>1日の上限：{0}</Rimling.UI.OR.CapDay>
+  <Rimling.UI.OR.CapHour>1時間の上限：{0}</Rimling.UI.OR.CapHour>
+  <Rimling.UI.OR.CapsNote>上限に達すると、時間がリセットされるまでRimlingは思考をストップするよ。これでクレジットの使いすぎを防げるよ。</Rimling.UI.OR.CapsNote>
+  <Rimling.UI.OR.CapsTitle>利用額の上限</Rimling.UI.OR.CapsTitle>
+  <Rimling.UI.OR.CheckCredit>クレジット残高を確認</Rimling.UI.OR.CheckCredit>
+  <Rimling.UI.OR.Checking>確認中...</Rimling.UI.OR.Checking>
+  <Rimling.UI.OR.ChooseManually>自分で選ぶ</Rimling.UI.OR.ChooseManually>
+  <Rimling.UI.OR.Connect>OpenRouterに接続</Rimling.UI.OR.Connect>
+  <Rimling.UI.OR.ConnectFailed>うまくいかなかったよ：{0}</Rimling.UI.OR.ConnectFailed>
+  <Rimling.UI.OR.ConnectTip>ブラウザが開くよ。OpenRouterにログイン（または無料登録）して承認すると、自動でここにキーが届くよ。</Rimling.UI.OR.ConnectTip>
+  <Rimling.UI.OR.Connected>接続完了！キーを保存したよ。</Rimling.UI.OR.Connected>
+  <Rimling.UI.OR.CostPerUse>約{0} {1}</Rimling.UI.OR.CostPerUse>
+  <Rimling.UI.OR.CreditExplain>Rimlingはプリペイド方式だよ。一度チャージすれば（最初は5米ドルで十分！）、使った分だけ支払えばOK。月額サブスクじゃないよ。</Rimling.UI.OR.CreditExplain>
+  <Rimling.UI.OR.CurrentModels>使用中のモデル</Rimling.UI.OR.CurrentModels>
+  <Rimling.UI.OR.FindDone>完了！おすすめはこれだよ：</Rimling.UI.OR.FindDone>
+  <Rimling.UI.OR.FindFailed>モデルを読み込めなかったよ。キーとネット接続を確認してみてね。</Rimling.UI.OR.FindFailed>
+  <Rimling.UI.OR.FindModels>モデルを探してもらう</Rimling.UI.OR.FindModels>
+  <Rimling.UI.OR.FindModelsTip>Rimlingが利用可能なモデルを全部チェックして、良さそうなものをサクッとテスト（1セント未満）した上で、メインと予備のモデルを提案するよ。</Rimling.UI.OR.FindModelsTip>
+  <Rimling.UI.OR.Finding>検索中...</Rimling.UI.OR.Finding>
+  <Rimling.UI.OR.FreeModels>無料モデルを許可</Rimling.UI.OR.FreeModels>
+  <Rimling.UI.OR.FreeModelsNote>無料モデルは無料だけど、応答が遅かったり、1日の制限があったり、メッセージがAIの学習に使われることがあるよ。</Rimling.UI.OR.FreeModelsNote>
+  <Rimling.UI.OR.GetKeyPage>OpenRouterのキーページを開く</Rimling.UI.OR.GetKeyPage>
+  <Rimling.UI.OR.Key>キー</Rimling.UI.OR.Key>
+  <Rimling.UI.OR.KeyBad>キーが正しく動かなかったよ：{0}</Rimling.UI.OR.KeyBad>
+  <Rimling.UI.OR.KeySaved>キーを保存したよ</Rimling.UI.OR.KeySaved>
+  <Rimling.UI.OR.NeedKeyFirst>先にキーを入力してね。</Rimling.UI.OR.NeedKeyFirst>
+  <Rimling.UI.OR.NoAuth>接続ボタンが今使えないみたい。代わりにキーを直接貼り付けてね。</Rimling.UI.OR.NoAuth>
+  <Rimling.UI.OR.NoCatalog>モデル一覧が現在取得できないよ。</Rimling.UI.OR.NoCatalog>
+  <Rimling.UI.OR.NoSuggestion>{0}の提案はまだないよ。</Rimling.UI.OR.NoSuggestion>
+  <Rimling.UI.OR.OrPaste>または、手持ちのキーを貼り付ける：</Rimling.UI.OR.OrPaste>
+  <Rimling.UI.OR.PrivacyTitle>プライバシー</Rimling.UI.OR.PrivacyTitle>
+  <Rimling.UI.OR.QualityTitle>Rimlingの賢さはどうする？</Rimling.UI.OR.QualityTitle>
+  <Rimling.UI.OR.Reconnect>再接続</Rimling.UI.OR.Reconnect>
+  <Rimling.UI.OR.SpentNow>過去1時間の利用額：{0}  ·  今日：{1}</Rimling.UI.OR.SpentNow>
+  <Rimling.UI.OR.UseThese>これにする</Rimling.UI.OR.UseThese>
+  <Rimling.UI.OR.VoiceName>ボイス名</Rimling.UI.OR.VoiceName>
+  <Rimling.UI.OR.Waiting>ブラウザの応答を待っているよ... ブラウザ側で承認してから戻ってきてね。</Rimling.UI.OR.Waiting>
+  <Rimling.UI.OR.Zdr>データを保存しないプロバイダのみ使用</Rimling.UI.OR.Zdr>
+  <Rimling.UI.OR.ZdrNote>送信内容を保持しないと約束しているプロバイダだけに限定するよ。安全だけど、選べるモデルは少なくなるよ。</Rimling.UI.OR.ZdrNote>
+  <Rimling.UI.Paste>貼り付け</Rimling.UI.Paste>
+  <Rimling.UI.Perm.Cheat>チート権限</Rimling.UI.Perm.Cheat>
+  <Rimling.UI.Perm.Cheat.Desc>魔法のような裏技もOK：アイテム生成、入植者の治療、天気の変更など。例：「シルバーを500個ちょうだい」。</Rimling.UI.Perm.Cheat.Desc>
+  <Rimling.UI.Perm.CheatDestructive>チート＋危険な権限</Rimling.UI.Perm.CheatDestructive>
+  <Rimling.UI.Perm.CheatDestructive.Desc>コロニーに害が及ぶ操作もOK：襲撃の発生、殺害や負傷など。カオスを楽しみたい時向け。</Rimling.UI.Perm.CheatDestructive.Desc>
+  <Rimling.UI.Perm.DestructiveConfirm>これを有効にすると、頼まれた時（またはAutopilot時）にRimlingが襲撃を起こしたり、ポーンを傷つけたり殺したりできるようになるよ。本当にいい？</Rimling.UI.Perm.DestructiveConfirm>
+  <Rimling.UI.Perm.Help>お手伝い（推奨）</Rimling.UI.Perm.Help>
+  <Rimling.UI.Perm.Help.Desc>通常のプレイヤー操作をRimlingにお願いできるよ：優先順位、研究、加工指示、ゾーン、徴兵など。例：「全員で運搬して」。</Rimling.UI.Perm.Help.Desc>
+  <Rimling.UI.Perm.Note>誰が頼んでも、Rimlingは必ずこの権限を守るよ。変更した内容はすべて「Rimlingの行動履歴」に記録されて、多くは元に戻せるよ。</Rimling.UI.Perm.Note>
+  <Rimling.UI.Perm.WatchOnly>見守るだけ</Rimling.UI.Perm.WatchOnly>
+  <Rimling.UI.Perm.WatchOnly.Desc>コロニーの様子を見て質問に答えてくれるけど、ゲームには一切手を加えないよ。</Rimling.UI.Perm.WatchOnly.Desc>
+  <Rimling.UI.Picker.ColCost>1回の費用</Rimling.UI.Picker.ColCost>
+  <Rimling.UI.Picker.ColDate>リリース日</Rimling.UI.Picker.ColDate>
+  <Rimling.UI.Picker.ColName>モデル</Rimling.UI.Picker.ColName>
+  <Rimling.UI.Picker.ColTest>テスト</Rimling.UI.Picker.ColTest>
+  <Rimling.UI.Picker.Empty>リストが空だよ。「リストを再読み込み」を押してね（OpenRouterのキーが必要だよ）。</Rimling.UI.Picker.Empty>
+  <Rimling.UI.Picker.FreeModel>または、OpenRouterのモデルIDを直接入力（最新のfireworks/ember-1など）：</Rimling.UI.Picker.FreeModel>
+  <Rimling.UI.Picker.FreeVoice>または、ボイス名を入力：</Rimling.UI.Picker.FreeVoice>
+  <Rimling.UI.Picker.NoMatch>一致するものが見つからなかったよ。</Rimling.UI.Picker.NoMatch>
+  <Rimling.UI.Picker.NoVoices>このモデルで使えるボイスが見当たらないよ。下でボイス名を入力してね。</Rimling.UI.Picker.NoVoices>
+  <Rimling.UI.Picker.ProbeFail>テスト失敗</Rimling.UI.Picker.ProbeFail>
+  <Rimling.UI.Picker.ProbeOk>利用可能</Rimling.UI.Picker.ProbeOk>
+  <Rimling.UI.Picker.ProbeOkMs>利用可能（{0} ms）</Rimling.UI.Picker.ProbeOkMs>
+  <Rimling.UI.Picker.Refresh>リストを再読み込み</Rimling.UI.Picker.Refresh>
+  <Rimling.UI.Picker.Search>検索</Rimling.UI.Picker.Search>
+  <Rimling.UI.Picker.Use>これを使う</Rimling.UI.Picker.Use>
+  <Rimling.UI.Plan.More>…ほか {0} ステップ</Rimling.UI.Plan.More>
+  <Rimling.UI.Plan.Title>Rimlingがやりたいこと…</Rimling.UI.Plan.Title>
+  <Rimling.UI.Plan.Waiting>お返事待ち（残り {0} 秒）</Rimling.UI.Plan.Waiting>
+  <Rimling.UI.Settings.AdvancedTitle>高度な設定</Rimling.UI.Settings.AdvancedTitle>
+  <Rimling.UI.Settings.BehaviourTitle>動作設定</Rimling.UI.Settings.BehaviourTitle>
+  <Rimling.UI.Settings.CliNotActive>現在は無効だよ。下のプログラムをクリックして使ってね。</Rimling.UI.Settings.CliNotActive>
+  <Rimling.UI.Settings.CliTitle>手持ちのAIサブスクを使う</Rimling.UI.Settings.CliTitle>
+  <Rimling.UI.Settings.CreatureTitle>コンパニオン</Rimling.UI.Settings.CreatureTitle>
+  <Rimling.UI.Settings.CustomNotActive>現在は無効だよ。</Rimling.UI.Settings.CustomNotActive>
+  <Rimling.UI.Settings.CustomTitle>独自のプロバイダ</Rimling.UI.Settings.CustomTitle>
+  <Rimling.UI.Settings.Hotkey>{0}を押すとチャットを開閉できるよ。キーの割り当てはゲームのオプション（キー設定）で変更できるよ。</Rimling.UI.Settings.Hotkey>
+  <Rimling.UI.Settings.HotkeyNone>チャットキーが設定されていないよ。ゲームのオプション（キー設定）で割り当ててね。</Rimling.UI.Settings.HotkeyNone>
+  <Rimling.UI.Settings.HotkeyTitle>チャットキー</Rimling.UI.Settings.HotkeyTitle>
+  <Rimling.UI.Settings.OrIntro>Rimlingがサブスクで思考している時も、音声やマイク用に使われるよ。</Rimling.UI.Settings.OrIntro>
+  <Rimling.UI.Settings.OrTitle>OpenRouter</Rimling.UI.Settings.OrTitle>
+  <Rimling.UI.Settings.PathTitle>Rimlingの思考エンジン</Rimling.UI.Settings.PathTitle>
+  <Rimling.UI.Settings.RunWizard>セットアップを開始</Rimling.UI.Settings.RunWizard>
+  <Rimling.UI.Settings.SeeCliTab>「サブスク（CLI）」タブでプログラムを選んでね。</Rimling.UI.Settings.SeeCliTab>
+  <Rimling.UI.Settings.SeeCustomTab>「カスタム」タブでプロバイダを設定してね。</Rimling.UI.Settings.SeeCustomTab>
+  <Rimling.UI.Settings.StatusCli>Rimlingは{0}のサブスクで思考しているよ。</Rimling.UI.Settings.StatusCli>
+  <Rimling.UI.Settings.StatusCustom>Rimlingは独自設定のプロバイダで思考しているよ。</Rimling.UI.Settings.StatusCustom>
+  <Rimling.UI.Settings.StatusNone>ペットモード：Rimlingは思考や発話をしないよ。</Rimling.UI.Settings.StatusNone>
+  <Rimling.UI.Settings.StatusOr>RimlingはOpenRouterで思考しているよ。</Rimling.UI.Settings.StatusOr>
+  <Rimling.UI.Settings.StatusOrNoKey>OpenRouterが選択されているけど、キーがまだ保存されていないよ。</Rimling.UI.Settings.StatusOrNoKey>
+  <Rimling.UI.Settings.TabAdvanced>高度</Rimling.UI.Settings.TabAdvanced>
+  <Rimling.UI.Settings.TabBehaviour>動作</Rimling.UI.Settings.TabBehaviour>
+  <Rimling.UI.Settings.TabConnection>接続</Rimling.UI.Settings.TabConnection>
+  <Rimling.UI.Settings.TabCreature>コンパニオン</Rimling.UI.Settings.TabCreature>
+  <Rimling.UI.Settings.TabCustom>カスタム</Rimling.UI.Settings.TabCustom>
+  <Rimling.UI.Settings.TabSubscription>サブスク（CLI）</Rimling.UI.Settings.TabSubscription>
+  <Rimling.UI.Settings.TabVoice>音声</Rimling.UI.Settings.TabVoice>
+  <Rimling.UI.Settings.UseCustom>独自のプロバイダを使う</Rimling.UI.Settings.UseCustom>
+  <Rimling.UI.Settings.VoiceTitle>音声とマイク</Rimling.UI.Settings.VoiceTitle>
+  <Rimling.UI.Setup.Back>戻る</Rimling.UI.Setup.Back>
+  <Rimling.UI.Setup.Finish>完了！</Rimling.UI.Setup.Finish>
+  <Rimling.UI.Setup.Greeting>やったー！{0}だよ。話したい時はいつでもクリックしてね！</Rimling.UI.Setup.Greeting>
+  <Rimling.UI.Setup.GreetingPet>こんにちは！{0}だよ。一緒にそばにいるね！</Rimling.UI.Setup.GreetingPet>
+  <Rimling.UI.Setup.Hello>やあ、Rimlingだよ！</Rimling.UI.Setup.Hello>
+  <Rimling.UI.Setup.HintFindModels>ヒント：「モデルを探してもらう」を押すと、Rimlingがおすすめを選んでくれるよ。</Rimling.UI.Setup.HintFindModels>
+  <Rimling.UI.Setup.Later>あとで</Rimling.UI.Setup.Later>
+  <Rimling.UI.Setup.LaterTip>とりあえず閉じるよ。次回ゲーム起動時にまた尋ねるね。Mod設定からいつでもセットアップを始められるよ。</Rimling.UI.Setup.LaterTip>
+  <Rimling.UI.Setup.Next>次へ</Rimling.UI.Setup.Next>
+  <Rimling.UI.Setup.OrIntro>OpenRouterは、ひとつのアカウントでたくさんのAIモデルを使えるサービスだよ。Rimlingが使う量はごくわずかで、通常の回答なら1回あたり1セントの何分の一程度しかかからないよ。</Rimling.UI.Setup.OrIntro>
+  <Rimling.UI.Setup.PathCli>既存のAIサブスクを使う</Rimling.UI.Setup.PathCli>
+  <Rimling.UI.Setup.PathCli.Desc>すでにClaude、ChatGPT、Google AIに加入していたり、MiniMax、Z.ai、Kimi、DeepSeekのコーディングプランを持っていたりする？それならRimlingはこのパソコン上のプログラム（Claude Code、Codex、Antigravity、Qwen Code）を利用できるよ。事前にインストールとログインが必要だけど、次のステップで案内するね。利用枠はお使いのプランの制限に従うよ。ボイスを使うには、無料のシステム音声かOpenRouterのキーが別途必要になるよ。</Rimling.UI.Setup.PathCli.Desc>
+  <Rimling.UI.Setup.PathCustom>プロバイダを自分で選ぶ（上級者向け）</Rimling.UI.Setup.PathCustom>
+  <Rimling.UI.Setup.PathCustom.Desc>OpenAI APIと互換性のあるサービスなら何でも使えるよ。パソコン上のローカルモデルでも、自前のAPIキーでもOK！</Rimling.UI.Setup.PathCustom.Desc>
+  <Rimling.UI.Setup.PathIntro>Rimlingが考えたり話したりするにはAIサービスが必要なんだ。一番使いやすいものを選んでね：</Rimling.UI.Setup.PathIntro>
+  <Rimling.UI.Setup.PathNone>今はAIを使わない（ペットとして飼う）</Rimling.UI.Setup.PathNone>
+  <Rimling.UI.Setup.PathNone.Desc>Rimlingが画面に住み着いて、コロニーの出来事に反応したり一緒に過ごしたりしてくれるよ。まだ話したり手伝ったりはできないけど、いつでも変更できるからね。</Rimling.UI.Setup.PathNone.Desc>
+  <Rimling.UI.Setup.PathOpenRouter>キー1つで全部おまかせ（おすすめ）</Rimling.UI.Setup.PathOpenRouter>
+  <Rimling.UI.Setup.PathOpenRouter.Desc>OpenRouterでクレジットを前払いチャージ（例えば5ドルでもかなり長持ち！）して、使った分だけ支払う方式だよ。キー1つで思考・聞き取り・発話のすべてに対応できるよ。</Rimling.UI.Setup.PathOpenRouter.Desc>
+  <Rimling.UI.Setup.PetText>Rimlingがあなたのペットになるよ。ここでの接続設定は不要だよ。</Rimling.UI.Setup.PetText>
+  <Rimling.UI.Setup.StepBehaviour>Rimlingのふるまい</Rimling.UI.Setup.StepBehaviour>
+  <Rimling.UI.Setup.StepConnect>OpenRouterに接続</Rimling.UI.Setup.StepConnect>
+  <Rimling.UI.Setup.StepConnectCli>手持ちのAIサブスクを使う</Rimling.UI.Setup.StepConnectCli>
+  <Rimling.UI.Setup.StepConnectCustom>自前のプロバイダ（こだわり派向け）</Rimling.UI.Setup.StepConnectCustom>
+  <Rimling.UI.Setup.StepOf>ステップ {0} / {1}</Rimling.UI.Setup.StepOf>
+  <Rimling.UI.Setup.StepPath>Rimlingの頭脳を選ぼう</Rimling.UI.Setup.StepPath>
+  <Rimling.UI.Setup.StepVoice>声とマイク</Rimling.UI.Setup.StepVoice>
+  <Rimling.UI.Setup.StepWelcome>ようこそ！</Rimling.UI.Setup.StepWelcome>
+  <Rimling.UI.Setup.VoiceIntro>Rimlingにどんな声で喋ってほしい？マイクでおしゃべりしてみる？</Rimling.UI.Setup.VoiceIntro>
+  <Rimling.UI.Setup.VoiceNeedsKey>マイク機能を使うには、AIサブスクとは別の接続が必要なんだ。Rimlingが声を聞き取れるように、ここにOpenRouterのキーを入力してね：</Rimling.UI.Setup.VoiceNeedsKey>
+  <Rimling.UI.Setup.WarnCliLogin>{0} はインストールされているけどログインしていないよ。まずは「ログイン」を押してみてね。</Rimling.UI.Setup.WarnCliLogin>
+  <Rimling.UI.Setup.WarnCliMissing>このパソコンに {0} が見つからなかったよ。まだRimlingの頭脳として使えないみたい。</Rimling.UI.Setup.WarnCliMissing>
+  <Rimling.UI.Setup.WarnNoKey>キーがまだ入っていないよ。キーがないとRimlingは考えられないけど、あとからMOD設定でいつでも登録できるよ。</Rimling.UI.Setup.WarnNoKey>
+  <Rimling.UI.Setup.WelcomeNote>設定は2分くらいで終わるよ。あとからMOD設定でいつでも自由に変えられるから気軽にね。</Rimling.UI.Setup.WelcomeNote>
+  <Rimling.UI.Setup.WelcomeText>ぼくは画面の中に住む小さな相棒だよ。一緒におしゃべりしたり、入植地で起きたことを教えてあげたり、頼まれればお手伝いもできるよ。\n\nぼく自身は無料だよ。考えるためにAIサービスを使うから、次のステップで好きなものを選んでね。\n\nAIを使わずに、ただのペットとしてそばに置いておくだけでも大歓迎だよ！</Rimling.UI.Setup.WelcomeText>
+  <Rimling.UI.Severity.1>ちょっとした出来事</Rimling.UI.Severity.1>
+  <Rimling.UI.Severity.2>大事な出来事</Rimling.UI.Severity.2>
+  <Rimling.UI.Severity.3>緊急事態のみ</Rimling.UI.Severity.3>
+  <Rimling.UI.Show>表示</Rimling.UI.Show>
+  <Rimling.UI.SpeechProvider.Auto>自動</Rimling.UI.SpeechProvider.Auto>
+  <Rimling.UI.SpeechProvider.Custom>自前のサービス</Rimling.UI.SpeechProvider.Custom>
+  <Rimling.UI.SpeechProvider.Off>オフ</Rimling.UI.SpeechProvider.Off>
+  <Rimling.UI.SpeechProvider.OpenRouter>OpenRouter</Rimling.UI.SpeechProvider.OpenRouter>
+  <Rimling.UI.SpeechProvider.System>PCの内蔵音声（無料）</Rimling.UI.SpeechProvider.System>
+  <Rimling.UI.Tier.Balanced>バランス（おすすめ）</Rimling.UI.Tier.Balanced>
+  <Rimling.UI.Tier.Balanced.Desc>かしこさと費用のバランスが良いモデルだよ。</Rimling.UI.Tier.Balanced.Desc>
+  <Rimling.UI.Tier.Best>最高品質</Rimling.UI.Tier.Best>
+  <Rimling.UI.Tier.Best.Desc>一番かしこいモデル。より良い計画を立ててくれるけど、1回の返答あたりの費用は高めになるよ。</Rimling.UI.Tier.Best.Desc>
+  <Rimling.UI.Tier.Thrifty>節約</Rimling.UI.Tier.Thrifty>
+  <Rimling.UI.Tier.Thrifty.Desc>お財布に優しくてしっかり動くモデル。雑談やちょっとしたお手伝いにぴったりだよ。</Rimling.UI.Tier.Thrifty.Desc>
+  <Rimling.UI.Time.HoursAgo>{0}時間前</Rimling.UI.Time.HoursAgo>
+  <Rimling.UI.Time.JustNow>たった今</Rimling.UI.Time.JustNow>
+  <Rimling.UI.Time.MinutesAgo>{0}分前</Rimling.UI.Time.MinutesAgo>
+  <Rimling.UI.Unit.Stt>音声8秒ごと</Rimling.UI.Unit.Stt>
+  <Rimling.UI.Unit.Text>思考ステップごと</Rimling.UI.Unit.Text>
+  <Rimling.UI.Unit.Tts>読み上げ300文字ごと</Rimling.UI.Unit.Tts>
+  <Rimling.UI.Voice.Device>マイク</Rimling.UI.Voice.Device>
+  <Rimling.UI.Voice.DeviceDefault>デフォルトのマイク</Rimling.UI.Voice.DeviceDefault>
+  <Rimling.UI.Voice.EngineCustom>「自前」で設定した音声サービスを使うよ。</Rimling.UI.Voice.EngineCustom>
+  <Rimling.UI.Voice.EngineOff>音声設定で読み上げがオフになっているよ。</Rimling.UI.Voice.EngineOff>
+  <Rimling.UI.Voice.EngineOpenRouter>OpenRouterの音声を使うよ。返答を読み上げるたびにほんの少し費用がかかるよ。</Rimling.UI.Voice.EngineOpenRouter>
+  <Rimling.UI.Voice.EngineSystem>パソコンの内蔵音声を使うよ。無料だよ。</Rimling.UI.Voice.EngineSystem>
+  <Rimling.UI.Voice.HearingProvider>聞き取りサービス</Rimling.UI.Voice.HearingProvider>
+  <Rimling.UI.Voice.HowToTalk>チャット画面の「話す」ボタンを押したまま喋って、離すと送信されるよ。</Rimling.UI.Voice.HowToTalk>
+  <Rimling.UI.Voice.InTitle>マイクでおしゃべり</Rimling.UI.Voice.InTitle>
+  <Rimling.UI.Voice.Language>言語</Rimling.UI.Voice.Language>
+  <Rimling.UI.Voice.LanguageNote>空欄にしておくとゲームの言語（現在: {0}）を使うよ。</Rimling.UI.Voice.LanguageNote>
+  <Rimling.UI.Voice.MicEnable>マイクを使う</Rimling.UI.Voice.MicEnable>
+  <Rimling.UI.Voice.MicFail>声が届かなかったよ（{0}）。文字入力モードに切り替えるね。</Rimling.UI.Voice.MicFail>
+  <Rimling.UI.Voice.MicOk>マイクがちゃんと動いているよ！</Rimling.UI.Voice.MicOk>
+  <Rimling.UI.Voice.MicTest>マイクをテスト</Rimling.UI.Voice.MicTest>
+  <Rimling.UI.Voice.MicTestTip>約1.5秒録音して、音が入っているかチェックするよ。</Rimling.UI.Voice.MicTestTip>
+  <Rimling.UI.Voice.MicTesting>聞いてるよ…何か話してみて！</Rimling.UI.Voice.MicTesting>
+  <Rimling.UI.Voice.MicUnavailable>前回マイクがうまく動かなかったから、今は文字入力モードになっているよ。</Rimling.UI.Voice.MicUnavailable>
+  <Rimling.UI.Voice.NoVoice>Rimlingの音声機能が読み込まれていないよ。</Rimling.UI.Voice.NoVoice>
+  <Rimling.UI.Voice.OutTitle>Rimlingの声</Rimling.UI.Voice.OutTitle>
+  <Rimling.UI.Voice.ProviderNote>「自動」にしておくと、自前の設定があればそれを優先し、なければキー保存済みのOpenRouterを使うよ。読み上げ音声の最後の手段として無料のPC内蔵音声が使われるよ。</Rimling.UI.Voice.ProviderNote>
+  <Rimling.UI.Voice.Sample>こんにちは！ぼくの声はこんな感じだよ。よろしくね！</Rimling.UI.Voice.Sample>
+  <Rimling.UI.Voice.SfxVolume>効果音: {0}%</Rimling.UI.Voice.SfxVolume>
+  <Rimling.UI.Voice.SpeechProvider>声の担当</Rimling.UI.Voice.SpeechProvider>
+  <Rimling.UI.Voice.Test>声をテスト</Rimling.UI.Voice.Test>
+  <Rimling.UI.Voice.TestFail>うまく声が出なかったよ: {0}</Rimling.UI.Voice.TestFail>
+  <Rimling.UI.Voice.TestOk>完了！Rimlingの声が聞こえた？</Rimling.UI.Voice.TestOk>
+  <Rimling.UI.Voice.Testing>お話し中…</Rimling.UI.Voice.Testing>
+  <Rimling.UI.Voice.TryAgain>マイクを再テスト</Rimling.UI.Voice.TryAgain>
+  <Rimling.UI.Voice.Volume>声の音量: {0}%</Rimling.UI.Voice.Volume>
+  <Rimling.UI.VoiceOut.Babble>かわいい鳴き声</Rimling.UI.VoiceOut.Babble>
+  <Rimling.UI.VoiceOut.Babble.Desc>テキストを読むときに、Rimlingが独自の言葉でかわいくモゴモゴつぶやくよ。無料だよ。</Rimling.UI.VoiceOut.Babble.Desc>
+  <Rimling.UI.VoiceOut.Off>無音</Rimling.UI.VoiceOut.Off>
+  <Rimling.UI.VoiceOut.Off.Desc>テキスト表示だけ。音は出ないよ。</Rimling.UI.VoiceOut.Off.Desc>
+  <Rimling.UI.VoiceOut.Speech>本物の声</Rimling.UI.VoiceOut.Speech>
+  <Rimling.UI.VoiceOut.Speech.Desc>Rimlingが返答を声に出して読み上げてくれるよ。</Rimling.UI.VoiceOut.Speech.Desc>
+  <Rimling.UI.Plan.TitleForeign>外部のAIプログラムが提案しているよ…</Rimling.UI.Plan.TitleForeign>
+  <Rimling.UI.OR.StepsNote>通常の返答なら1回〜数回の思考ステップで済むよ。たくさんの操作を伴う大きな指示はもっとステップが必要になるよ（「ふるまい」タブの「返答ごとのツール実行ステップ数」を見てね）。</Rimling.UI.OR.StepsNote>
+  <Rimling.UI.Adv.McpFile>他のAIプログラム用に接続情報をファイルに保存する</Rimling.UI.Adv.McpFile>
+  <Rimling.UI.Adv.McpFileTip>アドレスやトークンを手動でコピーしなくても、このPC上のAIプログラムがRimlingのMCPサーバーを自動で見つけられるようにするよ。</Rimling.UI.Adv.McpFileTip>
+  <Rimling.UI.Adv.McpFileNote>自前のAIツールを接続したい場合のみ必要だよ（サブスク経由なら不要）。このファイルには秘密のトークンが含まれていて、RimWorldのセーブフォルダ（Rimling/mcp-connection.json）に保存されるよ。RimWorldを終了するか、この設定をオフにすると自動で削除されるよ。</Rimling.UI.Adv.McpFileNote>
+  <Rimling.UI.Cli.Install>インストール手順</Rimling.UI.Cli.Install>
+  <Rimling.UI.Cli.InstallTip>ブラウザで公式のインストールページを開くよ。</Rimling.UI.Cli.InstallTip>
+  <Rimling.UI.Cli.InstallHint.ClaudeCode>Claude CodeはClaudeサブスク用の別個のプログラムだよ。公式ページを参考にインストールして（例: ターミナルで npm install -g @anthropic-ai/claude-code）、一度ログインしてから「再検索」を押してね。</Rimling.UI.Cli.InstallHint.ClaudeCode>
+  <Rimling.UI.Cli.InstallHint.Codex>CodexはChatGPTプラン用の別個のプログラムだよ。公式ページを参考にインストールして（例: ターミナルで npm install -g @openai/codex）、一度ログインしてから「再検索」を押してね。</Rimling.UI.Cli.InstallHint.Codex>
+  <Rimling.UI.Cli.InstallHint.Antigravity>AntigravityはGoogleの別個のプログラムだよ。公式ページを参考にインストールして、Googleアカウントで一度ログインしてから「再検索」を押してね。</Rimling.UI.Cli.InstallHint.Antigravity>
+  <Rimling.UI.Cli.PathInSettings>特別な場所にインストールした？あとからMOD設定の「サブスク（CLI）」タブの「上級者向け」でプログラムのパスを指定できるよ。</Rimling.UI.Cli.PathInSettings>
+  <Rimling.UI.Cli.LoginTerminal>ターミナルウィンドウが開くから、画面の案内に沿って進めてね。</Rimling.UI.Cli.LoginTerminal>
+  <Rimling.UI.Cli.LoginTipAgy>ターミナルウィンドウでAntigravityを開くよ。そこでGoogleアカウントにログインしてね。</Rimling.UI.Cli.LoginTipAgy>
+  <Rimling.UI.Cli.AgyConsent>同意する: RimlingがAntigravity用の専用ヘルパーフォルダを作成することを許可する（Googleログイン情報と連携されます）</Rimling.UI.Cli.AgyConsent>
+  <Rimling.UI.Cli.AgyConsentTip>Antigravityは実験的機能だよ。まずは上のカードの説明を読んでね。同意はいつでも取り消せて、その場合Rimlingは連携を解除するよ。</Rimling.UI.Cli.AgyConsentTip>
+  <Rimling.UI.Cli.AgyConsentOn>同意済みだよ。チェックを外すといつでも同意を取り消せて、RimlingはGoogleログインへの連携を削除するよ。</Rimling.UI.Cli.AgyConsentOn>
+  <Rimling.UI.Cli.AgyConsentOff>このチェックボックスをオンにするまで、RimlingはAntigravityを使えないよ。</Rimling.UI.Cli.AgyConsentOff>
+  <Rimling.UI.Setup.WarnAgyConsent>Antigravityを使うには同意が必要だよ。カードの下にあるチェックボックスをオンにしてね。</Rimling.UI.Setup.WarnAgyConsent>
+  <Rimling.UI.S2.Sum.Line>思考: {0}  ·  聞き取り: {1}  ·  発話: {2}</Rimling.UI.S2.Sum.Line>
+  <Rimling.UI.S2.Sum.Title>現在の設定一覧</Rimling.UI.S2.Sum.Title>
+  <Rimling.UI.S2.Sum.Thinking>思考: {0}</Rimling.UI.S2.Sum.Thinking>
+  <Rimling.UI.S2.Sum.Listening>聞き取り: {0}</Rimling.UI.S2.Sum.Listening>
+  <Rimling.UI.S2.Sum.Speaking>発話: {0}</Rimling.UI.S2.Sum.Speaking>
+  <Rimling.UI.S2.Sum.ThinkNone>なし（ペットモード）</Rimling.UI.S2.Sum.ThinkNone>
+  <Rimling.UI.S2.Sum.ThinkOrNoKey>OpenRouter（キー未登録）</Rimling.UI.S2.Sum.ThinkOrNoKey>
+  <Rimling.UI.S2.Sum.ThinkOr>OpenRouter（{0}）</Rimling.UI.S2.Sum.ThinkOr>
+  <Rimling.UI.S2.Sum.AutoModel>モデル自動選択</Rimling.UI.S2.Sum.AutoModel>
+  <Rimling.UI.S2.Sum.ThinkCli>{0}（{1}）</Rimling.UI.S2.Sum.ThinkCli>
+  <Rimling.UI.S2.Sum.CliDefaultModel>標準モデル</Rimling.UI.S2.Sum.CliDefaultModel>
+  <Rimling.UI.S2.Sum.CliEffort>{0}、思考レベル: {1}</Rimling.UI.S2.Sum.CliEffort>
+  <Rimling.UI.S2.Sum.ThinkCompat>Claude Code（{0} 連携）</Rimling.UI.S2.Sum.ThinkCompat>
+  <Rimling.UI.S2.Sum.ThinkCustom>自前のプロバイダ（{0}）</Rimling.UI.S2.Sum.ThinkCustom>
+  <Rimling.UI.S2.Sum.ThinkCustomMissing>自前のプロバイダ（未設定）</Rimling.UI.S2.Sum.ThinkCustomMissing>
+  <Rimling.UI.S2.Sum.HearTyping>キーボード入力</Rimling.UI.S2.Sum.HearTyping>
+  <Rimling.UI.S2.Sum.HearOr>OpenRouter</Rimling.UI.S2.Sum.HearOr>
+  <Rimling.UI.S2.Sum.HearCustom>自前のサービス</Rimling.UI.S2.Sum.HearCustom>
+  <Rimling.UI.S2.Sum.HearMissing>聞き取りサービスなし（OpenRouterのキーが必要）</Rimling.UI.S2.Sum.HearMissing>
+  <Rimling.UI.S2.Sum.Off>オフ</Rimling.UI.S2.Sum.Off>
+  <Rimling.UI.S2.Sum.SpeakBabble>かわいい鳴き声</Rimling.UI.S2.Sum.SpeakBabble>
+  <Rimling.UI.S2.Sum.SpeakOr>OpenRouterの音声</Rimling.UI.S2.Sum.SpeakOr>
+  <Rimling.UI.S2.Sum.SpeakSystem>PCの内蔵音声（無料）</Rimling.UI.S2.Sum.SpeakSystem>
+  <Rimling.UI.S2.Sum.SpeakCustom>自前の音声サービス</Rimling.UI.S2.Sum.SpeakCustom>
+  <Rimling.UI.S2.Setup.SummaryNote>これらはすべてあとからMOD設定で変更できるよ。</Rimling.UI.S2.Setup.SummaryNote>
+  <Rimling.UI.S2.Setup.StepPersonality>性格と見た目</Rimling.UI.S2.Setup.StepPersonality>
+  <Rimling.UI.S2.Setup.StepLook>Rimlingの見た目</Rimling.UI.S2.Setup.StepLook>
+  <Rimling.UI.S2.Setup.StepVoiceNoMic>Rimlingの声</Rimling.UI.S2.Setup.StepVoiceNoMic>
+  <Rimling.UI.S2.Setup.VoiceIntroNoMic>Rimlingにどんな声で喋ってほしい？</Rimling.UI.S2.Setup.VoiceIntroNoMic>
+  <Rimling.UI.S2.Setup.WarnCompatKey>まずは {0} のキーを貼り付けてね（あとで設定画面からでも大丈夫だよ）。</Rimling.UI.S2.Setup.WarnCompatKey>
+  <Rimling.UI.S2.StatusCliAccount>Rimlingはあなたの {0} アカウントを使って考えているよ。</Rimling.UI.S2.StatusCliAccount>
+  <Rimling.UI.S2.OwnProvider>自前のプロバイダ</Rimling.UI.S2.OwnProvider>
+  <Rimling.UI.S2.OrThinkLocked>思考は {0} を使っているよ。ここでのOpenRouterは声と聞き取りにのみ使われるから、思考モデルの選択はロックされているよ。</Rimling.UI.S2.OrThinkLocked>
+  <Rimling.UI.S2.OrThinkLockedNoMic>思考は {0} を使っているよ。ここでのOpenRouterは声にのみ使われるから、思考モデルの選択はロックされているよ。</Rimling.UI.S2.OrThinkLockedNoMic>
+  <Rimling.UI.S2.OrIntroNoMic>Rimlingがサブスクで思考するときも、声用として利用されるよ。</Rimling.UI.S2.OrIntroNoMic>
+  <Rimling.UI.S2.Voice.TitleNoMic>声</Rimling.UI.S2.Voice.TitleNoMic>
+  <Rimling.UI.S2.Voice.ActiveNow>現在の声: {0}</Rimling.UI.S2.Voice.ActiveNow>
+  <Rimling.UI.S2.Cli.Name.QwenCode>Qwen Code</Rimling.UI.S2.Cli.Name.QwenCode>
+  <Rimling.UI.S2.Cli.Name.ClaudeCompatible>Claude Code（他社プロバイダ利用）</Rimling.UI.S2.Cli.Name.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.SubQwen>Qwen</Rimling.UI.S2.Cli.SubQwen>
+  <Rimling.UI.S2.Cli.NeedsKey>検出されたけど、キーがまだ入力されていないよ（下を見てね）</Rimling.UI.S2.Cli.NeedsKey>
+  <Rimling.UI.S2.Cli.InstallHint.QwenCode>Qwen CodeはQwenチーム（Alibaba）の別個のプログラムだよ。公式ページを参考にインストールして（例: ターミナルで npm install -g @qwen-code/qwen-code）、一度ログインしてから「再検索」を押してね。</Rimling.UI.S2.Cli.InstallHint.QwenCode>
+  <Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>これはClaude Codeプログラムに他社プロバイダのキーを組み合わせて使うため、Claudeのサブスクは不要だよ。公式ページを参考にClaude Codeをインストールして（例: ターミナルで npm install -g @anthropic-ai/claude-code）、「再検索」を押してね。</Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.ModelTitle>{0} のモデルと思考レベル</Rimling.UI.S2.Cli.ModelTitle>
+  <Rimling.UI.S2.Cli.Model>モデル</Rimling.UI.S2.Cli.Model>
+  <Rimling.UI.S2.Cli.Effort>思考レベル</Rimling.UI.S2.Cli.Effort>
+  <Rimling.UI.S2.Cli.ModelTip>プログラムが使用するAIモデルだよ。「プログラムのデフォルト」にしておけば安心だよ。</Rimling.UI.S2.Cli.ModelTip>
+  <Rimling.UI.S2.Cli.EffortTip>AIが返答するまでにどれくらい深く考えるかの設定だよ。高くするほど賢くなるけど返答は遅くなり、利用枠の消費も早くなるよ。</Rimling.UI.S2.Cli.EffortTip>
+  <Rimling.UI.S2.Cli.TypeTip>プログラムが対応しているモデル名を手動で入力することもできるよ。空欄にするとデフォルトになるよ。</Rimling.UI.S2.Cli.TypeTip>
+  <Rimling.UI.S2.Cli.Default>プログラムのデフォルト</Rimling.UI.S2.Cli.Default>
+  <Rimling.UI.S2.Cli.DefaultNamed>プログラムのデフォルト（{0}）</Rimling.UI.S2.Cli.DefaultNamed>
+  <Rimling.UI.S2.Cli.Refresh>一覧を更新</Rimling.UI.S2.Cli.Refresh>
+  <Rimling.UI.S2.Cli.Loading>{0} に問い合わせ中...</Rimling.UI.S2.Cli.Loading>
+  <Rimling.UI.S2.Cli.ListLive>このリストはPC上のプログラムから取得しているよ。</Rimling.UI.S2.Cli.ListLive>
+  <Rimling.UI.S2.Cli.ListBuiltIn>内蔵リスト：最新モデルは載っていないかも。右側の入力欄に好きなモデル名を入力できるよ。</Rimling.UI.S2.Cli.ListBuiltIn>
+  <Rimling.UI.S2.Cli.NoEffort>このプログラムには思考レベルの設定がないよ。</Rimling.UI.S2.Cli.NoEffort>
+  <Rimling.UI.S2.Cli.VoiceNoteNoMic>サブスクでカバーされているのは思考のみだよ。Rimlingの音声にはPCの無料音声が使われるよ。もっといい声にしたいなら、ここにOpenRouterキーを追加してね：</Rimling.UI.S2.Cli.VoiceNoteNoMic>
+  <Rimling.UI.S2.Effort.minimal>最小（最速）</Rimling.UI.S2.Effort.minimal>
+  <Rimling.UI.S2.Effort.low>低（高速）</Rimling.UI.S2.Effort.low>
+  <Rimling.UI.S2.Effort.medium>中</Rimling.UI.S2.Effort.medium>
+  <Rimling.UI.S2.Effort.high>高（賢い・低速）</Rimling.UI.S2.Effort.high>
+  <Rimling.UI.S2.Effort.xhigh>超高</Rimling.UI.S2.Effort.xhigh>
+  <Rimling.UI.S2.Effort.max>最大（最も低速）</Rimling.UI.S2.Effort.max>
+  <Rimling.UI.S2.Compat.Title>Claude Codeにどのプロバイダーを使わせる？</Rimling.UI.S2.Compat.Title>
+  <Rimling.UI.S2.Compat.Intro>一部のAIプロバイダーにはClaude互換のアドレスがあるよ。それを使えばClaude Codeで思考できるようになるよ。プロバイダーを選んでキーを貼り付けたら完了！</Rimling.UI.S2.Compat.Intro>
+  <Rimling.UI.S2.Compat.Provider>プロバイダー</Rimling.UI.S2.Compat.Provider>
+  <Rimling.UI.S2.Compat.Preset.minimax>MiniMax</Rimling.UI.S2.Compat.Preset.minimax>
+  <Rimling.UI.S2.Compat.Preset.zai>Z.ai (GLM)</Rimling.UI.S2.Compat.Preset.zai>
+  <Rimling.UI.S2.Compat.Preset.moonshot>Moonshot (Kimi)</Rimling.UI.S2.Compat.Preset.moonshot>
+  <Rimling.UI.S2.Compat.Preset.deepseek>DeepSeek</Rimling.UI.S2.Compat.Preset.deepseek>
+  <Rimling.UI.S2.Compat.Preset.custom>その他（アドレスを手動入力）</Rimling.UI.S2.Compat.Preset.custom>
+  <Rimling.UI.S2.Compat.Address>アドレス</Rimling.UI.S2.Compat.Address>
+  <Rimling.UI.S2.Compat.AddressNote>プロバイダーのClaude互換（"Anthropic"）アドレスだよ。例：https://api.example.com/anthropic</Rimling.UI.S2.Compat.AddressNote>
+  <Rimling.UI.S2.Compat.Key>キー</Rimling.UI.S2.Compat.Key>
+  <Rimling.UI.S2.Compat.KeyNote>キーは設定にのみ保存されてClaude Codeに直接渡されるよ。ログに残ることは絶対にないよ。</Rimling.UI.S2.Compat.KeyNote>
+  <Rimling.UI.S2.Compat.GetKey>{0}でキーを取得</Rimling.UI.S2.Compat.GetKey>
+  <Rimling.UI.S2.Compat.NoKey>キーがまだないよ。これがないとRimlingは{0}で思考できないよ。</Rimling.UI.S2.Compat.NoKey>
+  <Rimling.UI.S2.Compat.NoAddress>まずはプロバイダーのアドレスを入力してね。</Rimling.UI.S2.Compat.NoAddress>
+  <Rimling.UI.S2.Mode.Intro>ここではRimlingが自発的に動き出すタイミングを決めるだけだよ。変更前に確認するかどうかは下の方で設定できるよ。</Rimling.UI.S2.Mode.Intro>
+  <Rimling.UI.S2.Mode.OnDemand.Example>例：「冷凍室を作って」と書けばRimlingが作業を始めるよ。それ以外はおとなしくしているよ。</Rimling.UI.S2.Mode.OnDemand.Example>
+  <Rimling.UI.S2.Mode.Curious.Example>例：海賊が襲撃してきたときに、Rimlingが「襲撃だ！全員を徴兵する？」と聞いてくるよ。</Rimling.UI.S2.Mode.Curious.Example>
+  <Rimling.UI.S2.Mode.Random.Example>例：数分おきに「料理人のコンロがまだないよ」みたいにアドバイスをくれるよ。</Rimling.UI.S2.Mode.Random.Example>
+  <Rimling.UI.S2.Mode.Autopilot.Example>例：あなたが眺めている間に、Rimlingが自分で仕事や研究、作業指示をこなしてくれるよ。</Rimling.UI.S2.Mode.Autopilot.Example>
+  <Rimling.UI.S2.Approval.Title>何かを変更する前にRimlingに確認させる？</Rimling.UI.S2.Approval.Title>
+  <Rimling.UI.S2.Approval.Intro>上のモードとは別に、Rimlingの計画カードを事前に表示して確認するかどうかを決めるよ。</Rimling.UI.S2.Approval.Intro>
+  <Rimling.UI.S2.Approval.AlwaysAsk>毎回確認する</Rimling.UI.S2.Approval.AlwaysAsk>
+  <Rimling.UI.S2.Approval.AlwaysAsk.Desc>変更のたびにRimlingの計画カードが表示されて自分で判断できるよ。一番安全だけど、確認の頻度は多くなるよ。</Rimling.UI.S2.Approval.AlwaysAsk.Desc>
+  <Rimling.UI.S2.Approval.Auto>Rimlingにおまかせ（おすすめ）</Rimling.UI.S2.Approval.Auto>
+  <Rimling.UI.S2.Approval.Auto.Desc>明確に頼んだことはすぐ実行するよ。Rimling自身のアイデアや、影響の大きい曖昧な操作は事前に確認してくるよ。</Rimling.UI.S2.Approval.Auto.Desc>
+  <Rimling.UI.S2.Approval.AlwaysAllow>常に許可する</Rimling.UI.S2.Approval.AlwaysAllow>
+  <Rimling.UI.S2.Approval.AlwaysAllow.Desc>自分自身のアイデアも含めて、Rimlingがすぐに行動を起こすよ。多くの操作は後から元に戻せるよ。</Rimling.UI.S2.Approval.AlwaysAllow.Desc>
+  <Rimling.UI.S2.Approval.AutopilotNote>オートパイロット中、Rimlingは自律して行動し、自信がない手順のときだけ確認してくるよ。</Rimling.UI.S2.Approval.AutopilotNote>
+  <Rimling.UI.S2.Approval.Trust>「すべて許可」後の信頼時間：{0}分</Rimling.UI.S2.Approval.Trust>
+  <Rimling.UI.S2.Approval.TrustNote>計画カードで「すべて許可」をクリックすると、この時間中はRimlingが再確認してこなくなるよ。この信頼権限はRimling自身にのみ与えられ、外部のAIプログラムには適用されないよ。</Rimling.UI.S2.Approval.TrustNote>
+  <Rimling.UI.S2.Approval.TrustActive>Rimlingに自由に任せているよ：残り{0}。</Rimling.UI.S2.Approval.TrustActive>
+  <Rimling.UI.S2.Approval.TrustEnd>今すぐ終了</Rimling.UI.S2.Approval.TrustEnd>
+  <Rimling.UI.S2.TimeMinutes>{0}分</Rimling.UI.S2.TimeMinutes>
+  <Rimling.UI.S2.TimeUnderMinute>1分未満</Rimling.UI.S2.TimeUnderMinute>
+  <Rimling.UI.S2.Vision>画面を見る必要があるときに、Rimlingがスクリーンショットを撮ることを許可する</Rimling.UI.S2.Vision>
+  <Rimling.UI.S2.Vision.Note>本当に画面を見る必要があるときだけで、バックグラウンドで勝手に撮ることは絶対にないよ。画像はチャットメッセージと同じようにAIサービスに送信されるよ。</Rimling.UI.S2.Vision.Note>
+  <Rimling.UI.S2.Personality.Intro>Rimlingの話し方や提案内容が変わるよ。設定された許可範囲は必ず守るから安心してね。</Rimling.UI.S2.Personality.Intro>
+  <Rimling.UI.S2.Personality.ExtraTitle>自由入力（任意）</Rimling.UI.S2.Personality.ExtraTitle>
+  <Rimling.UI.S2.Personality.Sneaky>秘密のイタズラを許可：後から気づくようなちょっとした仕掛け（チート権限が必要）</Rimling.UI.S2.Personality.Sneaky>
+  <Rimling.UI.S2.Personality.SneakyNote>チェックを入れない限り無効だよ。ずる賢くても、Rimlingはあなたの許可設定をちゃんと守るよ。</Rimling.UI.S2.Personality.SneakyNote>
+  <Rimling.UI.S2.Personality.SneakyNeedsCheat>Rimlingには現在「{0}」がないから、からかうことしかできないよ。</Rimling.UI.S2.Personality.SneakyNeedsCheat>
+  <Rimling.UI.S2.Offers.Title>手助けの提案</Rimling.UI.S2.Offers.Title>
+  <Rimling.UI.S2.Offers.Intro>Rimlingが「はい/いいえ」の小さな吹き出しを表示するよ。「はい」をクリックしない限り何も起きないよ。AIへの接続が必要だよ。</Rimling.UI.S2.Offers.Intro>
+  <Rimling.UI.S2.Offers.Trade>取引時（「取引の提案をしようか？」）</Rimling.UI.S2.Offers.Trade>
+  <Rimling.UI.S2.Offers.Combat>戦闘開始時</Rimling.UI.S2.Offers.Combat>
+  <Rimling.UI.S2.Offers.Quests>新しいクエストの発生時</Rimling.UI.S2.Offers.Quests>
+  <Rimling.UI.S2.TempAuto.Title>一時的におまかせ</Rimling.UI.S2.TempAuto.Title>
+  <Rimling.UI.S2.TempAuto.Minutes>{0}分間おまかせする</Rimling.UI.S2.TempAuto.Minutes>
+  <Rimling.UI.S2.TempAuto.Note>Rimlingに「ちょっと代わって」と頼むか提案を承諾すると、この時間だけオートパイロットでプレイして操作を返してくれるよ。その間はAIサービスを利用するよ。</Rimling.UI.S2.TempAuto.Note>
+  <Rimling.UI.S2.TempAuto.Active>Rimlingがおまかせ操作中だよ：残り{0}。</Rimling.UI.S2.TempAuto.Active>
+  <Rimling.UI.S2.TempAuto.Stop>操作を取り戻す</Rimling.UI.S2.TempAuto.Stop>
+  <Rimling.UI.Personality.friendly>フレンドリー</Rimling.UI.Personality.friendly>
+  <Rimling.UI.Personality.friendly.Desc>温かくて陽気で、とっても協力的。おなじみのいつものRimling。</Rimling.UI.Personality.friendly.Desc>
+  <Rimling.UI.Personality.good>善人</Rimling.UI.Personality.good>
+  <Rimling.UI.Personality.good.Desc>高潔で実直。公平さを大切にして、残酷なことがあれば教えてくれるよ。</Rimling.UI.Personality.good.Desc>
+  <Rimling.UI.Personality.evil>邪悪</Rimling.UI.Personality.evil>
+  <Rimling.UI.Personality.evil.Desc>ちょっとした悪者：ブラックジョークや冷酷なアイデア、他人の不幸を喜ぶ一面も。それでも許可設定はちゃんと守るよ。</Rimling.UI.Personality.evil.Desc>
+  <Rimling.UI.Personality.sneaky>ずる賢い</Rimling.UI.Personality.sneaky>
+  <Rimling.UI.Personality.sneaky.Desc>狡猾でミステリアス。小賢しいトリックや秘密が大好き。許可すれば内緒でイタズラを仕掛けることも。</Rimling.UI.Personality.sneaky.Desc>
+  <Rimling.UI.Personality.chaotic>カオス</Rimling.UI.Personality.chaotic>
+  <Rimling.UI.Personality.chaotic.Desc>型破りで予測不能。突拍子もないアイデアや驚きの提案でいっぱい。</Rimling.UI.Personality.chaotic.Desc>
+  <Rimling.UI.Personality.caring>思いやり</Rimling.UI.Personality.caring>
+  <Rimling.UI.Personality.caring.Desc>優しくて過保護。入植者たちの心情や健康、安全を常に見守ってくれるよ。</Rimling.UI.Personality.caring.Desc>
+  <Rimling.UI.Personality.sarcastic>皮肉屋</Rimling.UI.Personality.sarcastic>
+  <Rimling.UI.Personality.sarcastic.Desc>ドライな冗談とやれやれ感。なんだかんだ文句を言いつつも手伝ってくれるよ。</Rimling.UI.Personality.sarcastic.Desc>
+  <Rimling.UI.Personality.royal>貴族</Rimling.UI.Personality.royal>
+  <Rimling.UI.Personality.royal.Desc>貴族のように話し、あなたのことを「陛下」と呼び、壮大な計画が大好き。</Rimling.UI.Personality.royal.Desc>
+  <Rimling.UI.S2.Compat.Metered>従量課金（APIキー）— 支出上限に含める</Rimling.UI.S2.Compat.Metered>
+  <Rimling.UI.S2.Compat.MeteredTip>オン：回答ごとにプロバイダーのアカウントで料金が発生するため、Rimling は（高めの）見積もりを1日/1か月の上限に加算します。オフ：あなたのキーは月額固定のコーディングプランです。</Rimling.UI.S2.Compat.MeteredTip>
+</LanguageData>

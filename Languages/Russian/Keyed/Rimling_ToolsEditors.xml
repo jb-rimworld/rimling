@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Editors.UndoTooLate>Новая игра уже началась, поэтому отменить это больше нельзя.</Rimling.Editors.UndoTooLate>
+  <Rimling.Editors.UndoGone>Это уже нельзя отменить, так как подготовка к игре с тех пор изменилась.</Rimling.Editors.UndoGone>
+  <Rimling.Editors.Preview.Blocked>Сейчас это вряд ли получится. Rimling объяснит тебе в чате, почему.</Rimling.Editors.Preview.Blocked>
+  <Rimling.Editors.Preview.BlockedWhy>Сейчас это невозможно: {0}</Rimling.Editors.Preview.BlockedWhy>
+  <Rimling.Editors.Preview.Problem>Проблема: {0}</Rimling.Editors.Preview.Problem>
+  <Rimling.Editors.Preview.ProblemGeneric>На этом шаге возникла проблема — Rimling объяснит её в чате.</Rimling.Editors.Preview.ProblemGeneric>
+  <Rimling.Editors.Preview.Generic>Rimling хочет кое-что изменить в подготовке к новой игре.</Rimling.Editors.Preview.Generic>
+  <Rimling.Editors.Open.NewColony>Открыть экран «Новая колония»</Rimling.Editors.Open.NewColony>
+  <Rimling.Editors.Open.LoadGame>Открыть список сохранений</Rimling.Editors.Open.LoadGame>
+  <Rimling.Editors.Open.Options>Открыть настройки игры</Rimling.Editors.Open.Options>
+  <Rimling.Editors.Open.Mods>Открыть менеджер модов</Rimling.Editors.Open.Mods>
+  <Rimling.Editors.Scen.PreviewHeader>Изменить сценарий:</Rimling.Editors.Scen.PreviewHeader>
+  <Rimling.Editors.Scen.PreviewGeneric>Применить запрошенные изменения сценария</Rimling.Editors.Scen.PreviewGeneric>
+  <Rimling.Editors.Scen.OpensEditor>Открывает редактор сценариев с копией, которую можно редактировать</Rimling.Editors.Scen.OpensEditor>
+  <Rimling.Editors.Scen.UsesCopy>Использует редактируемую копию стандартного сценария (оригинал остаётся без изменений)</Rimling.Editors.Scen.UsesCopy>
+  <Rimling.Editors.Scen.Added>Добавлено в сценарий: {0}</Rimling.Editors.Scen.Added>
+  <Rimling.Editors.Scen.Removed>Удалено из сценария: {0}</Rimling.Editors.Scen.Removed>
+  <Rimling.Editors.Scen.Changed>Изменено в сценарии: {0}</Rimling.Editors.Scen.Changed>
+  <Rimling.Editors.Scen.Item>Стартовый предмет: {0}</Rimling.Editors.Scen.Item>
+  <Rimling.Editors.Scen.Scatter>{1}: {0}</Rimling.Editors.Scen.Scatter>
+  <Rimling.Editors.Scen.Animal>Стартовые животные: {1}x {0}</Rimling.Editors.Scen.Animal>
+  <Rimling.Editors.Scen.RandomPet>случайный питомец</Rimling.Editors.Scen.RandomPet>
+  <Rimling.Editors.Scen.Research>Стартовое исследование: {0}</Rimling.Editors.Scen.Research>
+  <Rimling.Editors.Scen.Trait>Заданная черта: {0} (вероятность: {1})</Rimling.Editors.Scen.Trait>
+  <Rimling.Editors.Scen.Hediff>Заданное состояние здоровья: {0} (вероятность: {1})</Rimling.Editors.Scen.Hediff>
+  <Rimling.Editors.Scen.Stat>Множитель показателя: {0} на {1}</Rimling.Editors.Scen.Stat>
+  <Rimling.Editors.Scen.IncidentOff>Отключённое событие: {0}</Rimling.Editors.Scen.IncidentOff>
+  <Rimling.Editors.Scen.IncidentOn>Запланированное событие: {0}</Rimling.Editors.Scen.IncidentOn>
+  <Rimling.Editors.Scen.Name>Название сценария: {0}</Rimling.Editors.Scen.Name>
+  <Rimling.Editors.Scen.Summary>Краткое описание сценария переписано</Rimling.Editors.Scen.Summary>
+  <Rimling.Editors.Scen.Description>Описание сценария переписано</Rimling.Editors.Scen.Description>
+  <Rimling.Editors.Scen.PawnCount>Колонистов на старте: {0} (на выбор из {1})</Rimling.Editors.Scen.PawnCount>
+  <Rimling.Editors.Scen.Faction>Фракция игрока: {0}</Rimling.Editors.Scen.Faction>
+  <Rimling.Editors.Scen.Undo>Отменить изменения сценария</Rimling.Editors.Scen.Undo>
+  <Rimling.Editors.Story.Teller>Рассказчик: {0}</Rimling.Editors.Story.Teller>
+  <Rimling.Editors.Story.Difficulty>Сложность: {0}</Rimling.Editors.Story.Difficulty>
+  <Rimling.Editors.Story.Commitment>Режим сохранения: бескомпромиссный (только одно сохранение)</Rimling.Editors.Story.Commitment>
+  <Rimling.Editors.Story.Reload>Режим сохранения: можно загружаться в любой момент</Rimling.Editors.Story.Reload>
+  <Rimling.Editors.Story.Undo>Отменить выбор рассказчика</Rimling.Editors.Story.Undo>
+  <Rimling.Editors.Ideo.PreviewHeader>Изменить идеологию {0}:</Rimling.Editors.Ideo.PreviewHeader>
+  <Rimling.Editors.Ideo.Memes>Мемы: {0}</Rimling.Editors.Ideo.Memes>
+  <Rimling.Editors.Ideo.PreceptsAdjusted>Заповеди подогнаны под мемы</Rimling.Editors.Ideo.PreceptsAdjusted>
+  <Rimling.Editors.Ideo.PreceptsRerolled>Все заповеди сгенерированы заново</Rimling.Editors.Ideo.PreceptsRerolled>
+  <Rimling.Editors.Ideo.FluidOn>Идеология теперь развивающаяся (может меняться со временем)</Rimling.Editors.Ideo.FluidOn>
+  <Rimling.Editors.Ideo.FluidOff>Идеология теперь статичная</Rimling.Editors.Ideo.FluidOff>
+  <Rimling.Editors.Ideo.Culture>Культура: {0}</Rimling.Editors.Ideo.Culture>
+  <Rimling.Editors.Ideo.Precept>Заповедь {0}: {1}</Rimling.Editors.Ideo.Precept>
+  <Rimling.Editors.Ideo.PreceptRemoved>Заповедь удалена: {0}</Rimling.Editors.Ideo.PreceptRemoved>
+  <Rimling.Editors.Ideo.Name>Название идеологии: {0}</Rimling.Editors.Ideo.Name>
+  <Rimling.Editors.Ideo.Adjective>Прилагательное: {0}</Rimling.Editors.Ideo.Adjective>
+  <Rimling.Editors.Ideo.Member>Название последователей: {0}</Rimling.Editors.Ideo.Member>
+  <Rimling.Editors.Ideo.Deities>Божества переименованы: {0}</Rimling.Editors.Ideo.Deities>
+  <Rimling.Editors.Ideo.DeitiesNew>Новые божества: {0}</Rimling.Editors.Ideo.DeitiesNew>
+  <Rimling.Editors.Ideo.DeitiesNone>У идеологии теперь нет божеств</Rimling.Editors.Ideo.DeitiesNone>
+  <Rimling.Editors.Ideo.DeitiesWillChange>Божества будут созданы заново</Rimling.Editors.Ideo.DeitiesWillChange>
+  <Rimling.Editors.Ideo.GenPreview>Создать новую идеологию на основе этих мемов и открыть в редакторе: {0}</Rimling.Editors.Ideo.GenPreview>
+  <Rimling.Editors.Ideo.GenPreviewFluid>Создать новую развивающуюся идеологию на основе этого мема и открыть в редакторе: {0}</Rimling.Editors.Ideo.GenPreviewFluid>
+  <Rimling.Editors.Ideo.Generated>Создана новая идеология {0} (мемы: {1})</Rimling.Editors.Ideo.Generated>
+  <Rimling.Editors.Ideo.Undo>Отменить изменения идеологии</Rimling.Editors.Ideo.Undo>
+  <Rimling.Editors.Xeno.Preview>Сохранить свой ксенотип {0}: генов — {1}, сложность — {2}, метаболизм — {3}</Rimling.Editors.Xeno.Preview>
+  <Rimling.Editors.Xeno.PreviewOverwrite>Заменить свой ксенотип {0}: генов — {1}, сложность — {2}, метаболизм — {3}</Rimling.Editors.Xeno.PreviewOverwrite>
+  <Rimling.Editors.Xeno.Created>Свой ксенотип сохранён: {0} (генов: {1})</Rimling.Editors.Xeno.Created>
+  <Rimling.Editors.Xeno.Overwritten>Свой ксенотип заменён: {0} (генов: {1})</Rimling.Editors.Xeno.Overwritten>
+  <Rimling.Editors.Xeno.UndoCreate>Снова удалить свой ксенотип {0}</Rimling.Editors.Xeno.UndoCreate>
+  <Rimling.Editors.Xeno.UndoOverwrite>Вернуть предыдущий ксенотип {0}</Rimling.Editors.Xeno.UndoOverwrite>
+  <Rimling.Editors.Xeno.ApplyPreview>{0} превратится в {1} (будет создан заново как другой человек)</Rimling.Editors.Xeno.ApplyPreview>
+  <Rimling.Editors.Xeno.Applied>{0} создан заново как {1}: {2}</Rimling.Editors.Xeno.Applied>
+  <Rimling.Editors.Pawn.Name>Имя: {0}</Rimling.Editors.Pawn.Name>
+  <Rimling.Editors.Pawn.Age>{0}: возраст {1}</Rimling.Editors.Pawn.Age>
+  <Rimling.Editors.Pawn.Gender>Пол: {0}</Rimling.Editors.Pawn.Gender>
+  <Rimling.Editors.Pawn.Xenotype>Ксенотип: {0}</Rimling.Editors.Pawn.Xenotype>
+  <Rimling.Editors.Pawn.Childhood>{0}: детство — {1}</Rimling.Editors.Pawn.Childhood>
+  <Rimling.Editors.Pawn.Adulthood>{0}: взрослая жизнь — {1}</Rimling.Editors.Pawn.Adulthood>
+  <Rimling.Editors.Pawn.TraitAdded>{0}: новая черта — {1}</Rimling.Editors.Pawn.TraitAdded>
+  <Rimling.Editors.Pawn.TraitRemoved>{0}: черта {1} удалена</Rimling.Editors.Pawn.TraitRemoved>
+  <Rimling.Editors.Pawn.Skill>{0}: навык «{1}» изменён на {2}</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}: навыки подогнаны под новую биографию: {1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}: телосложение теперь соответствует новой взрослой жизни</Rimling.Editors.Pawn.BodyFromBackstory>
+  <Rimling.Editors.Pawn.Passion>{0}: интерес к навыку «{1}» теперь: {2}</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>нет</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>интерес</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>горящий интерес</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.RegenWarn>Для этого {0} будет создан заново (это будет другой человек)</Rimling.Editors.Pawn.RegenWarn>
+  <Rimling.Editors.Pawn.Regenerated>{0} заменён на {1}</Rimling.Editors.Pawn.Regenerated>
+  <Rimling.Editors.Pawn.RerollPreview>Случайно сгенерировать {0} (будет другой человек)</Rimling.Editors.Pawn.RerollPreview>
+  <Rimling.Editors.Pawn.Swapped>Поменялись местами: {0} и {1}</Rimling.Editors.Pawn.Swapped>
+  <Rimling.Editors.Pawn.Count>Колонистов на старте: {0}</Rimling.Editors.Pawn.Count>
+  <Rimling.Editors.Pawn.CountPreview>Установить число стартовых колонистов на {0}</Rimling.Editors.Pawn.CountPreview>
+  <Rimling.Editors.Pawn.Undo>Отменить изменения персонажа {0}</Rimling.Editors.Pawn.Undo>
+  <Rimling.Editors.Pawn.UndoSwap>Отменить перестановку</Rimling.Editors.Pawn.UndoSwap>
+  <Rimling.Editors.Pawn.UndoCount>Вернуть {0} стартовых колонистов</Rimling.Editors.Pawn.UndoCount>
+  <Rimling.Editors.Nav.Next>Перейти на следующую страницу (с «{0}»)</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>Вернуться на страницу назад (с «{0}»)</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>Выбрать хорошее случайное место высадки</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>Выбрать место высадки в биоме: {0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>Место высадки выбрано: {0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>Сохранить игру как «{0}»</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>Игра сохранена как «{0}»</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>Загрузить игру «{0}» (несохранённый прогресс будет потерян)</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>Загрузить игру «{0}»</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>Сохранить игру в файл «{0}» (бескомпромиссный режим)</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>Сохранить игру как «{0}» и заменить существующее сохранение с этим именем</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>Игра сохранена как «{0}» (старое сохранение с этим именем было перезаписано)</Rimling.Editors.Save.DoneOverwrite>
+</LanguageData>

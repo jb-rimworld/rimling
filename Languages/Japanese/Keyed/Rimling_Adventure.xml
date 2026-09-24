@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Adventure.PreviewProblem>これはできないよ: {0}</Rimling.Adventure.PreviewProblem>
+  <Rimling.Adventure.PreviewProblemGeneric>この手順はおそらくうまくいかないよ。理由はRimlingがチャットで説明するね。</Rimling.Adventure.PreviewProblemGeneric>
+  <Rimling.Adventure.ListMore>{0}と他{1}件</Rimling.Adventure.ListMore>
+  <Rimling.Adventure.CountOf>{0}× {1}</Rimling.Adventure.CountOf>
+  <Rimling.Adventure.On>オン</Rimling.Adventure.On>
+  <Rimling.Adventure.Off>オフ</Rimling.Adventure.Off>
+  <Rimling.Adventure.PreviewTrade>取引画面に入力するよ（確定はそっちでしてね）: {0}。</Rimling.Adventure.PreviewTrade>
+  <Rimling.Adventure.TradeBuy>購入: {0}</Rimling.Adventure.TradeBuy>
+  <Rimling.Adventure.TradeSell>売却: {0}</Rimling.Adventure.TradeSell>
+  <Rimling.Adventure.TradeGift>ギフト: {0}</Rimling.Adventure.TradeGift>
+  <Rimling.Adventure.TradeNothing>変更なし</Rimling.Adventure.TradeNothing>
+  <Rimling.Adventure.TradeYouPay>{0}シルバー支払うよ。</Rimling.Adventure.TradeYouPay>
+  <Rimling.Adventure.TradeYouGet>{0}シルバーもらえるよ。</Rimling.Adventure.TradeYouGet>
+  <Rimling.Adventure.TradeYouPayFavor>名誉を{0}支払うよ。</Rimling.Adventure.TradeYouPayFavor>
+  <Rimling.Adventure.TradeYouGetFavor>名誉を{0}もらえるよ。</Rimling.Adventure.TradeYouGetFavor>
+  <Rimling.Adventure.PreviewTradeReset>取引画面の数量をすべて0に戻す</Rimling.Adventure.PreviewTradeReset>
+  <Rimling.Adventure.ChangeTradeBuy>取引画面: {0}× {1}を購入</Rimling.Adventure.ChangeTradeBuy>
+  <Rimling.Adventure.ChangeTradeSell>取引画面: {0}× {1}を売却</Rimling.Adventure.ChangeTradeSell>
+  <Rimling.Adventure.ChangeTradeGift>取引画面: {0}× {1}を贈呈</Rimling.Adventure.ChangeTradeGift>
+  <Rimling.Adventure.ChangeTradeClear>取引画面: {0}を0に戻す</Rimling.Adventure.ChangeTradeClear>
+  <Rimling.Adventure.ChangeTradeReset>取引画面をクリア（{0}行）</Rimling.Adventure.ChangeTradeReset>
+  <Rimling.Adventure.UndoTrade>取引画面の数量を元に戻す</Rimling.Adventure.UndoTrade>
+  <Rimling.Adventure.PreviewAcceptQuest>クエスト「{0}」を受ける</Rimling.Adventure.PreviewAcceptQuest>
+  <Rimling.Adventure.PreviewAcceptQuestReward>クエスト「{0}」をこの報酬で受ける: {1}</Rimling.Adventure.PreviewAcceptQuestReward>
+  <Rimling.Adventure.PreviewAcceptQuestBy>（{0}が受諾）</Rimling.Adventure.PreviewAcceptQuestBy>
+  <Rimling.Adventure.ChangeAcceptQuest>クエスト受諾: {0}</Rimling.Adventure.ChangeAcceptQuest>
+  <Rimling.Adventure.PreviewDeclineQuest>クエストの提案「{0}」を断る（一覧から消えるよ）</Rimling.Adventure.PreviewDeclineQuest>
+  <Rimling.Adventure.ChangeDeclineQuest>クエストの提案を辞退: {0}</Rimling.Adventure.ChangeDeclineQuest>
+  <Rimling.Adventure.UndoDeclineQuest>クエストの提案をもう一度表示する</Rimling.Adventure.UndoDeclineQuest>
+  <Rimling.Adventure.PreviewFormCaravan>{0}でキャラバンを結成して{1}へ向かわせる</Rimling.Adventure.PreviewFormCaravan>
+  <Rimling.Adventure.PreviewFormCaravanNoDest>{0}でキャラバンを結成する（コロニー隣のワールドマップ上で待機するよ）</Rimling.Adventure.PreviewFormCaravanNoDest>
+  <Rimling.Adventure.PreviewCaravanItems>積み荷: {0}。</Rimling.Adventure.PreviewCaravanItems>
+  <Rimling.Adventure.ChangeFormCaravan>キャラバンが荷造り中: {0}</Rimling.Adventure.ChangeFormCaravan>
+  <Rimling.Adventure.UndoFormCaravan>キャラバンの荷造りを中止する</Rimling.Adventure.UndoFormCaravan>
+  <Rimling.Adventure.PreviewSendCaravan>{0}を{1}へ向かわせる</Rimling.Adventure.PreviewSendCaravan>
+  <Rimling.Adventure.PreviewSendCaravanAction>{0}: {1}</Rimling.Adventure.PreviewSendCaravanAction>
+  <Rimling.Adventure.ChangeSendCaravan>{0}が{1}へ移動中</Rimling.Adventure.ChangeSendCaravan>
+  <Rimling.Adventure.UndoSendCaravan>キャラバンの以前のルートを復元する</Rimling.Adventure.UndoSendCaravan>
+  <Rimling.Adventure.PreviewAddOperation>{0}の手術を予約: {1}</Rimling.Adventure.PreviewAddOperation>
+  <Rimling.Adventure.PreviewOperationRisk>気をつけて: これは{0}にとってリスクの高い手術だよ。本当にやりたい場合だけ受けてね。</Rimling.Adventure.PreviewOperationRisk>
+  <Rimling.Adventure.ChangeAddOperation>{0}: 手術を予約: {1}</Rimling.Adventure.ChangeAddOperation>
+  <Rimling.Adventure.UndoAddOperation>予約した手術を取り消す</Rimling.Adventure.UndoAddOperation>
+  <Rimling.Adventure.PreviewRemoveOperation>{0}の予約済み手術を中止: {1}</Rimling.Adventure.PreviewRemoveOperation>
+  <Rimling.Adventure.ChangeRemoveOperation>{0}: 手術を中止: {1}</Rimling.Adventure.ChangeRemoveOperation>
+  <Rimling.Adventure.UndoRemoveOperation>手術を再度予約する</Rimling.Adventure.UndoRemoveOperation>
+  <Rimling.Adventure.PreviewDraftAll>徴兵: {0}</Rimling.Adventure.PreviewDraftAll>
+  <Rimling.Adventure.PreviewUndraftAll>徴兵解除: {0}</Rimling.Adventure.PreviewUndraftAll>
+  <Rimling.Adventure.ChangeDrafted>{0}を徴兵</Rimling.Adventure.ChangeDrafted>
+  <Rimling.Adventure.ChangeUndrafted>{0}の徴兵を解除</Rimling.Adventure.ChangeUndrafted>
+  <Rimling.Adventure.UndoUndraft>もう一度徴兵を解除する</Rimling.Adventure.UndoUndraft>
+  <Rimling.Adventure.UndoDraft>もう一度徴兵する</Rimling.Adventure.UndoDraft>
+  <Rimling.Adventure.PreviewMoveTo>{0}を{1}へ移動させる</Rimling.Adventure.PreviewMoveTo>
+  <Rimling.Adventure.PreviewRetreat>{0}: {1}へ後退</Rimling.Adventure.PreviewRetreat>
+  <Rimling.Adventure.PreviewRetreatHome>{0}: 拠点へ後退</Rimling.Adventure.PreviewRetreatHome>
+  <Rimling.Adventure.PreviewMoveDraft>（徴兵されていない人は先に徴兵されるよ。）</Rimling.Adventure.PreviewMoveDraft>
+  <Rimling.Adventure.ChangeMove>{0} → {1}</Rimling.Adventure.ChangeMove>
+  <Rimling.Adventure.PreviewAttack>{0}: {1}を攻撃</Rimling.Adventure.PreviewAttack>
+  <Rimling.Adventure.ChangeAttack>{0}が{1}を攻撃</Rimling.Adventure.ChangeAttack>
+  <Rimling.Adventure.ChangeApproach>{0}が{1}の射程内に移動</Rimling.Adventure.ChangeApproach>
+  <Rimling.Adventure.PreviewTakeCover>{0}: 遮蔽に隠れる</Rimling.Adventure.PreviewTakeCover>
+  <Rimling.Adventure.ChangeCover>{0}が{1}で遮蔽に隠れる（遮蔽率{2}%）</Rimling.Adventure.ChangeCover>
+  <Rimling.Adventure.PreviewFireAtWill>{0}の自由射撃: {1}</Rimling.Adventure.PreviewFireAtWill>
+  <Rimling.Adventure.ChangeFireAtWill>{0}: 自由射撃 {1}</Rimling.Adventure.ChangeFireAtWill>
+  <Rimling.Adventure.UndoFireAtWill>自由射撃の設定を元に戻す</Rimling.Adventure.UndoFireAtWill>
+</LanguageData>

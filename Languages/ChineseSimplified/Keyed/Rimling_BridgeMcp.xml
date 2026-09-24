@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>点击{1}中的“{0}”</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>点击{1}中“{0}”旁边的按钮</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>点击{0}中没有标签的按钮</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>点击打开的窗口中的按钮</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>已点击{1}中的“{0}”</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>已点击{1}中“{0}”旁边的按钮</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>已点击{0}中没有标签的按钮</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>已点击打开的窗口中的按钮</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>你选中对象的指令按钮</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>你选中对象的信息标签页</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>打开的窗口</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>Rimling 无法为 AI 辅助程序打开本地连接，因为端口 {0} 到 {1} 全被占用了。现在暂时无法通过 Claude Code、Codex 或 Antigravity 进行聊天。你可以在 Rimling 的设置（高级）中换个端口，或者重启 RimWorld。</Rimling.Mcp.StartFailed>
+</LanguageData>

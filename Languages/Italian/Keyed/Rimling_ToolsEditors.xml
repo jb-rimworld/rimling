@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Editors.UndoTooLate>La nuova partita è già iniziata, quindi non puoi più annullarlo.</Rimling.Editors.UndoTooLate>
+  <Rimling.Editors.UndoGone>Non puoi più annullarlo perché la configurazione è cambiata nel frattempo.</Rimling.Editors.UndoGone>
+  <Rimling.Editors.Preview.Blocked>Probabilmente non è possibile al momento. Rimling ti spiegherà il perché in chat.</Rimling.Editors.Preview.Blocked>
+  <Rimling.Editors.Preview.BlockedWhy>Non è possibile al momento: {0}</Rimling.Editors.Preview.BlockedWhy>
+  <Rimling.Editors.Preview.Problem>Problema: {0}</Rimling.Editors.Preview.Problem>
+  <Rimling.Editors.Preview.ProblemGeneric>C'è un problema con questo passaggio; Rimling te lo spiegherà in chat.</Rimling.Editors.Preview.ProblemGeneric>
+  <Rimling.Editors.Preview.Generic>Rimling vuole modificare qualcosa nella configurazione della tua nuova partita.</Rimling.Editors.Preview.Generic>
+  <Rimling.Editors.Open.NewColony>Apri la schermata Nuova colonia</Rimling.Editors.Open.NewColony>
+  <Rimling.Editors.Open.LoadGame>Apri l'elenco dei salvataggi</Rimling.Editors.Open.LoadGame>
+  <Rimling.Editors.Open.Options>Apri le opzioni di gioco</Rimling.Editors.Open.Options>
+  <Rimling.Editors.Open.Mods>Apri la gestione mod</Rimling.Editors.Open.Mods>
+  <Rimling.Editors.Scen.PreviewHeader>Modifica lo scenario:</Rimling.Editors.Scen.PreviewHeader>
+  <Rimling.Editors.Scen.PreviewGeneric>Applica le modifiche richieste allo scenario</Rimling.Editors.Scen.PreviewGeneric>
+  <Rimling.Editors.Scen.OpensEditor>Apre l'editor di scenari con una copia modificabile</Rimling.Editors.Scen.OpensEditor>
+  <Rimling.Editors.Scen.UsesCopy>Usa una copia modificabile dello scenario predefinito (l'originale resta invariato)</Rimling.Editors.Scen.UsesCopy>
+  <Rimling.Editors.Scen.Added>Aggiunto allo scenario: {0}</Rimling.Editors.Scen.Added>
+  <Rimling.Editors.Scen.Removed>Rimosso dallo scenario: {0}</Rimling.Editors.Scen.Removed>
+  <Rimling.Editors.Scen.Changed>Modificato nello scenario: {0}</Rimling.Editors.Scen.Changed>
+  <Rimling.Editors.Scen.Item>Oggetto iniziale: {0}</Rimling.Editors.Scen.Item>
+  <Rimling.Editors.Scen.Scatter>{1}: {0}</Rimling.Editors.Scen.Scatter>
+  <Rimling.Editors.Scen.Animal>Animali iniziali: {1}x {0}</Rimling.Editors.Scen.Animal>
+  <Rimling.Editors.Scen.RandomPet>animale domestico casuale</Rimling.Editors.Scen.RandomPet>
+  <Rimling.Editors.Scen.Research>Ricerca iniziale: {0}</Rimling.Editors.Scen.Research>
+  <Rimling.Editors.Scen.Trait>Tratto forzato: {0} (probabilità {1})</Rimling.Editors.Scen.Trait>
+  <Rimling.Editors.Scen.Hediff>Condizione di salute forzata: {0} (probabilità {1})</Rimling.Editors.Scen.Hediff>
+  <Rimling.Editors.Scen.Stat>Moltiplicatore statistica: {0} a {1}</Rimling.Editors.Scen.Stat>
+  <Rimling.Editors.Scen.IncidentOff>Evento disattivato: {0}</Rimling.Editors.Scen.IncidentOff>
+  <Rimling.Editors.Scen.IncidentOn>Evento programmato: {0}</Rimling.Editors.Scen.IncidentOn>
+  <Rimling.Editors.Scen.Name>Nome dello scenario: {0}</Rimling.Editors.Scen.Name>
+  <Rimling.Editors.Scen.Summary>Riepilogo dello scenario riscritto</Rimling.Editors.Scen.Summary>
+  <Rimling.Editors.Scen.Description>Descrizione dello scenario riscritta</Rimling.Editors.Scen.Description>
+  <Rimling.Editors.Scen.PawnCount>Coloni iniziali: {0} (scelti tra {1})</Rimling.Editors.Scen.PawnCount>
+  <Rimling.Editors.Scen.Faction>Fazione del giocatore: {0}</Rimling.Editors.Scen.Faction>
+  <Rimling.Editors.Scen.Undo>Annulla le modifiche allo scenario</Rimling.Editors.Scen.Undo>
+  <Rimling.Editors.Story.Teller>Narratore: {0}</Rimling.Editors.Story.Teller>
+  <Rimling.Editors.Story.Difficulty>Difficoltà: {0}</Rimling.Editors.Story.Difficulty>
+  <Rimling.Editors.Story.Commitment>Modalità di salvataggio: Impegno (un solo salvataggio)</Rimling.Editors.Story.Commitment>
+  <Rimling.Editors.Story.Reload>Modalità di salvataggio: ricarica in qualsiasi momento</Rimling.Editors.Story.Reload>
+  <Rimling.Editors.Story.Undo>Annulla la scelta del narratore</Rimling.Editors.Story.Undo>
+  <Rimling.Editors.Ideo.PreviewHeader>Modifica l'ideoligione {0}:</Rimling.Editors.Ideo.PreviewHeader>
+  <Rimling.Editors.Ideo.Memes>Memi: {0}</Rimling.Editors.Ideo.Memes>
+  <Rimling.Editors.Ideo.PreceptsAdjusted>Precetti adattati ai memi</Rimling.Editors.Ideo.PreceptsAdjusted>
+  <Rimling.Editors.Ideo.PreceptsRerolled>Tutti i precetti rigenerati</Rimling.Editors.Ideo.PreceptsRerolled>
+  <Rimling.Editors.Ideo.FluidOn>L'ideoligione ora è fluida (può evolversi nel tempo)</Rimling.Editors.Ideo.FluidOn>
+  <Rimling.Editors.Ideo.FluidOff>L'ideoligione ora è fissa</Rimling.Editors.Ideo.FluidOff>
+  <Rimling.Editors.Ideo.Culture>Cultura: {0}</Rimling.Editors.Ideo.Culture>
+  <Rimling.Editors.Ideo.Precept>Precetto {0}: {1}</Rimling.Editors.Ideo.Precept>
+  <Rimling.Editors.Ideo.PreceptRemoved>Precetto rimosso: {0}</Rimling.Editors.Ideo.PreceptRemoved>
+  <Rimling.Editors.Ideo.Name>Nome dell'ideoligione: {0}</Rimling.Editors.Ideo.Name>
+  <Rimling.Editors.Ideo.Adjective>Aggettivo: {0}</Rimling.Editors.Ideo.Adjective>
+  <Rimling.Editors.Ideo.Member>Nome dei membri: {0}</Rimling.Editors.Ideo.Member>
+  <Rimling.Editors.Ideo.Deities>Divinità rinominate: {0}</Rimling.Editors.Ideo.Deities>
+  <Rimling.Editors.Ideo.DeitiesNew>Nuove divinità: {0}</Rimling.Editors.Ideo.DeitiesNew>
+  <Rimling.Editors.Ideo.DeitiesNone>L'ideoligione ora non ha divinità</Rimling.Editors.Ideo.DeitiesNone>
+  <Rimling.Editors.Ideo.DeitiesWillChange>Le divinità verranno ricreate</Rimling.Editors.Ideo.DeitiesWillChange>
+  <Rimling.Editors.Ideo.GenPreview>Crea una nuova ideoligione da questi memi e aprila nell'editor: {0}</Rimling.Editors.Ideo.GenPreview>
+  <Rimling.Editors.Ideo.GenPreviewFluid>Crea una nuova ideoligione fluida da questo meme e aprila nell'editor: {0}</Rimling.Editors.Ideo.GenPreviewFluid>
+  <Rimling.Editors.Ideo.Generated>Nuova ideoligione {0} creata (memi: {1})</Rimling.Editors.Ideo.Generated>
+  <Rimling.Editors.Ideo.Undo>Annulla le modifiche all'ideoligione</Rimling.Editors.Ideo.Undo>
+  <Rimling.Editors.Xeno.Preview>Salva lo xenotipo personalizzato {0}: {1} geni, complessità {2}, metabolismo {3}</Rimling.Editors.Xeno.Preview>
+  <Rimling.Editors.Xeno.PreviewOverwrite>Sostituisci lo xenotipo personalizzato {0}: {1} geni, complessità {2}, metabolismo {3}</Rimling.Editors.Xeno.PreviewOverwrite>
+  <Rimling.Editors.Xeno.Created>Xenotipo personalizzato salvato: {0} ({1} geni)</Rimling.Editors.Xeno.Created>
+  <Rimling.Editors.Xeno.Overwritten>Xenotipo personalizzato sostituito: {0} ({1} geni)</Rimling.Editors.Xeno.Overwritten>
+  <Rimling.Editors.Xeno.UndoCreate>Elimina di nuovo lo xenotipo personalizzato {0}</Rimling.Editors.Xeno.UndoCreate>
+  <Rimling.Editors.Xeno.UndoOverwrite>Ripristina il precedente xenotipo {0}</Rimling.Editors.Xeno.UndoOverwrite>
+  <Rimling.Editors.Xeno.ApplyPreview>{0} diventa {1} (creato di nuovo come persona diversa)</Rimling.Editors.Xeno.ApplyPreview>
+  <Rimling.Editors.Xeno.Applied>{0} è stato creato di nuovo come {1}: {2}</Rimling.Editors.Xeno.Applied>
+  <Rimling.Editors.Pawn.Name>Nome: {0}</Rimling.Editors.Pawn.Name>
+  <Rimling.Editors.Pawn.Age>{0}: età {1}</Rimling.Editors.Pawn.Age>
+  <Rimling.Editors.Pawn.Gender>Genere: {0}</Rimling.Editors.Pawn.Gender>
+  <Rimling.Editors.Pawn.Xenotype>Xenotipo: {0}</Rimling.Editors.Pawn.Xenotype>
+  <Rimling.Editors.Pawn.Childhood>{0}: infanzia {1}</Rimling.Editors.Pawn.Childhood>
+  <Rimling.Editors.Pawn.Adulthood>{0}: età adulta {1}</Rimling.Editors.Pawn.Adulthood>
+  <Rimling.Editors.Pawn.TraitAdded>{0}: nuovo tratto {1}</Rimling.Editors.Pawn.TraitAdded>
+  <Rimling.Editors.Pawn.TraitRemoved>{0}: tratto {1} rimosso</Rimling.Editors.Pawn.TraitRemoved>
+  <Rimling.Editors.Pawn.Skill>{0}: {1} impostato a {2}</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}: abilità adattate al nuovo passato: {1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}: la corporatura ora corrisponde alla nuova età adulta</Rimling.Editors.Pawn.BodyFromBackstory>
+  <Rimling.Editors.Pawn.Passion>{0}: la passione per {1} ora è {2}</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>nessuna</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>interessato</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>ardente</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.RegenWarn>{0} verrà ricreato per questo (una persona diversa)</Rimling.Editors.Pawn.RegenWarn>
+  <Rimling.Editors.Pawn.Regenerated>{0} è stato sostituito da {1}</Rimling.Editors.Pawn.Regenerated>
+  <Rimling.Editors.Pawn.RerollPreview>Rigenera casualmente {0} (una persona diversa)</Rimling.Editors.Pawn.RerollPreview>
+  <Rimling.Editors.Pawn.Swapped>Posti scambiati: {0} e {1}</Rimling.Editors.Pawn.Swapped>
+  <Rimling.Editors.Pawn.Count>Coloni iniziali: {0}</Rimling.Editors.Pawn.Count>
+  <Rimling.Editors.Pawn.CountPreview>Imposta il numero di coloni iniziali a {0}</Rimling.Editors.Pawn.CountPreview>
+  <Rimling.Editors.Pawn.Undo>Annulla le modifiche a {0}</Rimling.Editors.Pawn.Undo>
+  <Rimling.Editors.Pawn.UndoSwap>Annulla lo scambio</Rimling.Editors.Pawn.UndoSwap>
+  <Rimling.Editors.Pawn.UndoCount>Torna a {0} coloni iniziali</Rimling.Editors.Pawn.UndoCount>
+  <Rimling.Editors.Nav.Next>Vai alla pagina successiva (da '{0}')</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>Torna indietro di una pagina (da '{0}')</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>Scegli un buon sito di atterraggio casuale</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>Scegli un sito di atterraggio in questo bioma: {0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>Sito di atterraggio scelto: {0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>Salva la partita come '{0}'</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>Partita salvata come '{0}'</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>Carica la partita salvata '{0}' (i progressi non salvati andranno persi)</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>Carica la partita salvata '{0}'</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>Salva la partita nel proprio salvataggio '{0}' (modalità Impegno)</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>Salva la partita come '{0}' e sostituisci il salvataggio esistente con questo nome</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>Partita salvata come '{0}' (il vecchio salvataggio con questo nome è stato sostituito)</Rimling.Editors.Save.DoneOverwrite>
+</LanguageData>

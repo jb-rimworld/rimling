@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Voice.KeyCategoryLabel>Rimling</Rimling.Voice.KeyCategoryLabel>
+  <Rimling.Voice.KeyCategoryDesc>給你的小夥伴 Rimling 用的快捷鍵。</Rimling.Voice.KeyCategoryDesc>
+  <Rimling.Voice.PushToTalkLabel>和 Rimling 說話（按住）</Rimling.Voice.PushToTalkLabel>
+  <Rimling.Voice.PushToTalkDesc>按住此鍵並說話，放開即可把你說的話傳給 Rimling。</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>和 Rimling 說話（按住）– Mac 上無法使用</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>Mac 上無法使用語音輸入，因為 macOS 不允許 RimWorld 使用麥克風。請改在 Rimling 的聊天室打字吧。</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.Why.InputOff>語音輸入已關閉。你可以在 Rimling 設定中開啟。</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>在 Mac 上沒辦法用語音跟我說話，因為 macOS 不允許 RimWorld 使用麥克風。改用打字的跟我聊吧！</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.MacMic>macOS 未授權 RimWorld 使用麥克風——請改用打字。</Rimling.Voice.Why.MacMic>
+  <Rimling.Voice.Why.MicBroken>你的麥克風上次只傳來靜音。檢查一下有沒有被靜音，並在 Rimling 設定中再測試一次——或者直接打字也行。</Rimling.Voice.Why.MicBroken>
+  <Rimling.Voice.Why.NoConsent>請先在 Rimling 設定中允許使用麥克風。</Rimling.Voice.Why.NoConsent>
+  <Rimling.Voice.Why.NoDevice>我找不到麥克風。</Rimling.Voice.Why.NoDevice>
+  <Rimling.Voice.Why.NoStt>語音辨識尚未設定。需要 OpenRouter 金鑰或你自己的語音服務。</Rimling.Voice.Why.NoStt>
+  <Rimling.Voice.Why.SttOff>語音辨識已在 Rimling 設定中關閉。</Rimling.Voice.Why.SttOff>
+  <Rimling.Voice.Why.Busy>稍等一下，我還在理解你說的話。</Rimling.Voice.Why.Busy>
+  <Rimling.Voice.HeardNothing>我什麼都沒聽到。</Rimling.Voice.HeardNothing>
+  <Rimling.Voice.MicSilent>你的麥克風只有靜音。是不是靜音了？你可以在 Rimling 設定中測試——或者直接打字。</Rimling.Voice.MicSilent>
+  <Rimling.Voice.MicStartFailed>我無法啟動麥克風。</Rimling.Voice.MicStartFailed>
+  <Rimling.Voice.SttFailed>語音辨識失敗：{0}</Rimling.Voice.SttFailed>
+  <Rimling.Voice.ProbeOk>你的麥克風運作正常！</Rimling.Voice.ProbeOk>
+  <Rimling.Voice.ProbeQuiet>你的麥克風運作正常，但聲音非常小。大聲一點或離近一點試試。</Rimling.Voice.ProbeQuiet>
+  <Rimling.Voice.ProbeBusy>我已經在聽了——稍後再試一次。</Rimling.Voice.ProbeBusy>
+  <Rimling.Voice.ProbeCancelled>麥克風測試已取消。</Rimling.Voice.ProbeCancelled>
+  <Rimling.Voice.DefaultTestText>嗨！我是 Rimling。你聽得到我嗎？</Rimling.Voice.DefaultTestText>
+  <Rimling.Voice.TestOk>聽起來不錯！聲音：{0}</Rimling.Voice.TestOk>
+  <Rimling.Voice.TestBabbleOk>這是我的碎念聲。想要真實聲音的話，請在設定中切換語音輸出。</Rimling.Voice.TestBabbleOk>
+  <Rimling.Voice.TestNoEngine>沒有可用的語音：{0}</Rimling.Voice.TestNoEngine>
+  <Rimling.Voice.TestFailed>語音測試失敗：{0}</Rimling.Voice.TestFailed>
+  <Rimling.Voice.LinkWord>連結</Rimling.Voice.LinkWord>
+  <Rimling.Voice.Engine.OpenRouter>OpenRouter 語音（{0}）</Rimling.Voice.Engine.OpenRouter>
+  <Rimling.Voice.Engine.OpenRouterStt>OpenRouter 語音辨識（{0}）</Rimling.Voice.Engine.OpenRouterStt>
+  <Rimling.Voice.Engine.Custom>你自訂的語音服務</Rimling.Voice.Engine.Custom>
+  <Rimling.Voice.Engine.CustomStt>你自訂的語音辨識服務</Rimling.Voice.Engine.CustomStt>
+  <Rimling.Voice.Engine.System>你電腦的內建語音（免費）</Rimling.Voice.Engine.System>
+  <Rimling.Voice.Tts.Off>語音輸出已關閉。</Rimling.Voice.Tts.Off>
+  <Rimling.Voice.Tts.NoKey>尚未設定 OpenRouter 金鑰。</Rimling.Voice.Tts.NoKey>
+  <Rimling.Voice.Tts.NoCustom>尚未設定你自訂語音服務的位址。</Rimling.Voice.Tts.NoCustom>
+  <Rimling.Voice.Tts.NoSystemVoice>你的電腦沒有我能使用的內建語音。</Rimling.Voice.Tts.NoSystemVoice>
+  <Rimling.Voice.Tts.NoSystemVoiceLinux>你的電腦沒有我能使用的內建語音。安裝免費程式「espeak-ng」就能提供我一個語音。</Rimling.Voice.Tts.NoSystemVoiceLinux>
+  <Rimling.Voice.Label.Off>關閉</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>碎念聲（免費）</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>自訂語音服務</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>電腦語音（免費）</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>未設定語音 – 改用碎念</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} – 已達支出上限，暫時碎念</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Mac 上無法使用 – 請打字</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>關閉 – 請打字</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>自訂語音辨識</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>未設定 – 需要 OpenRouter 金鑰</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>麥克風只傳來靜音</Rimling.Voice.Label.HearMicSilent>
+  <Rimling.Voice.SpeechFailedBabble>我的 AI 語音出錯了 – {0}。我先碎念囉。</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>目前沒有可用的語音：{0} 我改用碎念代替。</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>你這小時或當天的支出上限已滿，所以我改用碎念，不使用 AI 語音。</Rimling.Voice.CapBabble>
+  <Rimling.Voice.Err.NotConfigured>尚未設定完成</Rimling.Voice.Err.NotConfigured>
+  <Rimling.Voice.Err.Auth>金鑰被拒絕 – 請在設定中檢查</Rimling.Voice.Err.Auth>
+  <Rimling.Voice.Err.Credits>你的 OpenRouter 額度已用盡</Rimling.Voice.Err.Credits>
+  <Rimling.Voice.Err.RateLimit>目前請求過多 – 請稍後再試</Rimling.Voice.Err.RateLimit>
+  <Rimling.Voice.Err.Timeout>語音服務回應逾時</Rimling.Voice.Err.Timeout>
+  <Rimling.Voice.Err.Network>無法連線至服務 – 你有連上網路嗎？</Rimling.Voice.Err.Network>
+  <Rimling.Voice.Err.BadVoice>所選模型沒有這個語音</Rimling.Voice.Err.BadVoice>
+  <Rimling.Voice.Err.BadModel>所選模型不存在（或已下架）</Rimling.Voice.Err.BadModel>
+  <Rimling.Voice.Err.Privacy>此模型沒有符合隱私不保留資料的提供者（隱私模式已開啟）</Rimling.Voice.Err.Privacy>
+  <Rimling.Voice.Err.Unsupported>服務傳回了無法播放的音訊格式</Rimling.Voice.Err.Unsupported>
+  <Rimling.Voice.Err.NoAudio>服務未傳回任何音訊</Rimling.Voice.Err.NoAudio>
+  <Rimling.Voice.Err.Process>內建語音程式發生問題（{0}）</Rimling.Voice.Err.Process>
+  <Rimling.Voice.Err.Cancelled>操作已取消</Rimling.Voice.Err.Cancelled>
+  <Rimling.Voice.Err.Provider>服務回報錯誤（{0}）</Rimling.Voice.Err.Provider>
+</LanguageData>

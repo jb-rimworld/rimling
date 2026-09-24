@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cheats.Error.PawnIdNotFound>Rimling больше не находит никого с ID {0}.</Rimling.Cheats.Error.PawnIdNotFound>
+  <Rimling.Cheats.Error.PawnNameRequired>Скажи Rimling, кого ты имеешь в виду. Поблизости: {0}.</Rimling.Cheats.Error.PawnNameRequired>
+  <Rimling.Cheats.Error.PawnAmbiguous>Несколько совпадений для «{0}»: {1}. Уточни, кого именно.</Rimling.Cheats.Error.PawnAmbiguous>
+  <Rimling.Cheats.Error.PawnNotFound>Rimling не находит никого по имени «{0}». Поблизости: {1}.</Rimling.Cheats.Error.PawnNotFound>
+  <Rimling.Cheats.Error.NoColonistsHere>сейчас здесь некого выбрать</Rimling.Cheats.Error.NoColonistsHere>
+  <Rimling.Cheats.Preview.EditPawn>Rimling хочет изменить {0}: {1}.</Rimling.Cheats.Preview.EditPawn>
+  <Rimling.Cheats.Preview.Heal>Rimling хочет полностью исцелить {0}.</Rimling.Cheats.Preview.Heal>
+  <Rimling.Cheats.Word.AllColonists>все поселенцы</Rimling.Cheats.Word.AllColonists>
+  <Rimling.Cheats.Preview.Inspire>Rimling хочет подарить {0} вспышку вдохновения.</Rimling.Cheats.Preview.Inspire>
+  <Rimling.Cheats.Preview.GiveItems>Rimling хочет сбросить подарок рядом с поселением: {0}.</Rimling.Cheats.Preview.GiveItems>
+  <Rimling.Cheats.Preview.SpawnPawns>Rimling хочет доставить {0}x {1} ({2}).</Rimling.Cheats.Preview.SpawnPawns>
+  <Rimling.Cheats.Preview.FireIncident>Rimling хочет запустить: {0}.</Rimling.Cheats.Preview.FireIncident>
+  <Rimling.Cheats.Preview.StartCondition>Rimling хочет запустить глобальное событие: {0}, на {1} ч.</Rimling.Cheats.Preview.StartCondition>
+  <Rimling.Cheats.Preview.SetWeather>Rimling хочет изменить погоду на {0}.</Rimling.Cheats.Preview.SetWeather>
+  <Rimling.Cheats.Preview.SetFactor>Rimling хочет установить {0} на {1}.</Rimling.Cheats.Preview.SetFactor>
+  <Rimling.Cheats.Preview.AffectGoodwill>Rimling хочет изменить отношение {0} к тебе на {1}.</Rimling.Cheats.Preview.AffectGoodwill>
+  <Rimling.Cheats.Preview.FinishResearch>Rimling хочет мгновенно завершить исследование: {0}.</Rimling.Cheats.Preview.FinishResearch>
+  <Rimling.Cheats.Preview.GroupAction>Rimling хочет {0} всех в группе «{1}».</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.FireRaid>Rimling хочет отправить налёт: {0} примерно на {1} очков.</Rimling.Cheats.Preview.FireRaid>
+  <Rimling.Cheats.Preview.Inflict>Rimling хочет наложить «{0}» на: {1}.</Rimling.Cheats.Preview.Inflict>
+  <Rimling.Cheats.Preview.OfferPactFallback>У Rimling есть для тебя предложение…</Rimling.Cheats.Preview.OfferPactFallback>
+  <Rimling.Cheats.Undo.EditPawn>Отмена: восстановить навыки/черты/возраст {0}</Rimling.Cheats.Undo.EditPawn>
+  <Rimling.Cheats.Undo.SetWeather>Отмена: вернуть погоду «{0}»</Rimling.Cheats.Undo.SetWeather>
+  <Rimling.Cheats.Undo.SetFactor>Отмена: вернуть {0} обратно на {1}</Rimling.Cheats.Undo.SetFactor>
+  <Rimling.Cheats.Msg.WeatherChanged>Небо дрогнуло — погода сменилась на {0}.</Rimling.Cheats.Msg.WeatherChanged>
+  <Rimling.Cheats.Msg.FactorChanged>Что-то изменилось за кулисами: {0} теперь {1}.</Rimling.Cheats.Msg.FactorChanged>
+  <Rimling.Cheats.Msg.GoodwillChanged>Отношение {0} к тебе изменилось на {1} (теперь {2}).</Rimling.Cheats.Msg.GoodwillChanged>
+  <Rimling.Cheats.Msg.ResearchFinished>Внезапное озарение! {0} завершено.</Rimling.Cheats.Msg.ResearchFinished>
+  <Rimling.Cheats.Msg.PactPriceCollected>Пришло время платить по пакту: {0}.</Rimling.Cheats.Msg.PactPriceCollected>
+  <Rimling.Cheats.Msg.PactBoonFailed>Пакт сорвался: обещанная награда не получена, так что ты ничего не должен ({0}).</Rimling.Cheats.Msg.PactBoonFailed>
+  <Rimling.Cheats.Pact.BoonLine>Ты получаешь сейчас: {0}</Rimling.Cheats.Pact.BoonLine>
+  <Rimling.Cheats.Pact.PriceLine>Цена, к оплате через {1}: {0}</Rimling.Cheats.Pact.PriceLine>
+  <Rimling.Cheats.Msg.PactPriceWaived>Плату по пакту не удалось списать, поэтому долг прощён: {0}.</Rimling.Cheats.Msg.PactPriceWaived>
+  <Rimling.Cheats.Msg.PactPriceForbidden>Пора платить по пакту, но ты больше не разрешаешь Rimling делать это, так что долг прощён: {0}.</Rimling.Cheats.Msg.PactPriceForbidden>
+  <Rimling.Cheats.Msg.PactPlaceGone>Место, где был заключён пакт, больше не существует, так что долг прощён: {0}.</Rimling.Cheats.Msg.PactPlaceGone>
+  <Rimling.Cheats.Msg.PactForeign>Пакт в этом сохранении был заключён на другом компьютере, поэтому Rimling отменил его: {0}.</Rimling.Cheats.Msg.PactForeign>
+  <Rimling.Cheats.Msg.PactWrongPlace>Пакт предназначался для другого места, поэтому он не сработал. Ты ничего не должен ({0}).</Rimling.Cheats.Msg.PactWrongPlace>
+  <Rimling.Cheats.Msg.PactNotAllowedNow>Пакт сорвался: ты больше не разрешаешь то, что для него нужно. Ты ничего не должен ({0}).</Rimling.Cheats.Msg.PactNotAllowedNow>
+  <Rimling.Cheats.Msg.PactCancelled>Пакт отменён, ты ничего не должен: {0}.</Rimling.Cheats.Msg.PactCancelled>
+  <Rimling.Cheats.Change.Incident>Событие запущено: {0}</Rimling.Cheats.Change.Incident>
+  <Rimling.Cheats.Change.Condition>Глобальное событие началось: {0} ({1} ч.)</Rimling.Cheats.Change.Condition>
+  <Rimling.Cheats.Change.Weather>Погода изменена на {0}</Rimling.Cheats.Change.Weather>
+  <Rimling.Cheats.Change.Delivered>Доставлено в транспортной капсуле: {0}</Rimling.Cheats.Change.Delivered>
+  <Rimling.Cheats.Change.Spawned>{0}x {1} прибыло ({2})</Rimling.Cheats.Change.Spawned>
+  <Rimling.Cheats.Change.Factor>Настройка сложности изменена: {0} теперь {1}</Rimling.Cheats.Change.Factor>
+  <Rimling.Cheats.Change.Goodwill>Отношение {0} к тебе: {1} (теперь {2})</Rimling.Cheats.Change.Goodwill>
+  <Rimling.Cheats.Change.Research>Исследование завершено: {0}</Rimling.Cheats.Change.Research>
+  <Rimling.Cheats.Change.Raid>Налёт отправлен: {0} примерно на {1} очков</Rimling.Cheats.Change.Raid>
+  <Rimling.Cheats.Change.Inflicted>{0} наложено на: {1}</Rimling.Cheats.Change.Inflicted>
+  <Rimling.Cheats.Change.Group>Группа «{1}»: {0} (затронуто: {2})</Rimling.Cheats.Change.Group>
+  <Rimling.Cheats.Change.Healed>{0} полностью исцелён</Rimling.Cheats.Change.Healed>
+  <Rimling.Cheats.Change.HealedCount>{0} поселенцев полностью исцелено</Rimling.Cheats.Change.HealedCount>
+  <Rimling.Cheats.Change.Inspired>{0} получает вдохновение: {1}</Rimling.Cheats.Change.Inspired>
+  <Rimling.Cheats.Change.Skill>{0}: {1} установлен на уровень {2}</Rimling.Cheats.Change.Skill>
+  <Rimling.Cheats.Change.Passion>{0}: интерес к {1} теперь {2}</Rimling.Cheats.Change.Passion>
+  <Rimling.Cheats.Change.TraitAdded>{0} получает черту «{1}»</Rimling.Cheats.Change.TraitAdded>
+  <Rimling.Cheats.Change.TraitRemoved>{0} теряет черту «{1}»</Rimling.Cheats.Change.TraitRemoved>
+  <Rimling.Cheats.Change.BadHediffsRemoved>{0}: удалено проблем со здоровьем: {1}</Rimling.Cheats.Change.BadHediffsRemoved>
+  <Rimling.Cheats.Change.HediffAdded>{0} теперь имеет: {1}</Rimling.Cheats.Change.HediffAdded>
+  <Rimling.Cheats.Change.Age>{0}: возраст теперь {1}</Rimling.Cheats.Change.Age>
+  <Rimling.Cheats.Change.Weapon>{0} теперь держит в руках {1}</Rimling.Cheats.Change.Weapon>
+  <Rimling.Cheats.Change.OldWeapon>{0} откладывает старое оружие: {1}</Rimling.Cheats.Change.OldWeapon>
+  <Rimling.Cheats.Change.Apparel>{0} теперь носит {1}</Rimling.Cheats.Change.Apparel>
+  <Rimling.Cheats.Change.Inventory>{0} несёт с собой: {1}</Rimling.Cheats.Change.Inventory>
+  <Rimling.Cheats.EditPart.Skills>навыки ({0})</Rimling.Cheats.EditPart.Skills>
+  <Rimling.Cheats.EditPart.Passions>интерес ({0})</Rimling.Cheats.EditPart.Passions>
+  <Rimling.Cheats.EditPart.TraitsAdd>новые черты: {0}</Rimling.Cheats.EditPart.TraitsAdd>
+  <Rimling.Cheats.EditPart.TraitsRemove>удалить черты: {0}</Rimling.Cheats.EditPart.TraitsRemove>
+  <Rimling.Cheats.EditPart.Heal>полностью исцелить</Rimling.Cheats.EditPart.Heal>
+  <Rimling.Cheats.EditPart.RemoveBad>удалить все проблемы со здоровьем</Rimling.Cheats.EditPart.RemoveBad>
+  <Rimling.Cheats.EditPart.AddHediff>добавить: {0}</Rimling.Cheats.EditPart.AddHediff>
+  <Rimling.Cheats.EditPart.Age>возраст {0}</Rimling.Cheats.EditPart.Age>
+  <Rimling.Cheats.EditPart.Weapon>оружие: {0}</Rimling.Cheats.EditPart.Weapon>
+  <Rimling.Cheats.EditPart.Apparel>одежда: {0}</Rimling.Cheats.EditPart.Apparel>
+  <Rimling.Cheats.EditPart.Inventory>вещи с собой: {0}</Rimling.Cheats.EditPart.Inventory>
+  <Rimling.Cheats.Word.On>вкл</Rimling.Cheats.Word.On>
+  <Rimling.Cheats.Word.Off>выкл</Rimling.Cheats.Word.Off>
+  <Rimling.Cheats.Word.RandomEnemy>случайная враждебная фракция</Rimling.Cheats.Word.RandomEnemy>
+  <Rimling.Cheats.Action.heal>исцелить</Rimling.Cheats.Action.heal>
+  <Rimling.Cheats.Action.recruit>завербовать</Rimling.Cheats.Action.recruit>
+  <Rimling.Cheats.Action.tame>приручить</Rimling.Cheats.Action.tame>
+  <Rimling.Cheats.Action.release>отпустить</Rimling.Cheats.Action.release>
+  <Rimling.Cheats.Action.down>вырубить</Rimling.Cheats.Action.down>
+  <Rimling.Cheats.Action.wound>ранить</Rimling.Cheats.Action.wound>
+  <Rimling.Cheats.Action.kill>убить</Rimling.Cheats.Action.kill>
+  <Rimling.Cheats.Action.enslave>поработить</Rimling.Cheats.Action.enslave>
+  <Rimling.Cheats.Group.colonists>поселенцы</Rimling.Cheats.Group.colonists>
+  <Rimling.Cheats.Group.prisoners>пленники</Rimling.Cheats.Group.prisoners>
+  <Rimling.Cheats.Group.slaves>рабы</Rimling.Cheats.Group.slaves>
+  <Rimling.Cheats.Group.enemies>враги</Rimling.Cheats.Group.enemies>
+  <Rimling.Cheats.Group.raiders>налётчики</Rimling.Cheats.Group.raiders>
+  <Rimling.Cheats.Group.downed_enemies>обездвиженные враги</Rimling.Cheats.Group.downed_enemies>
+  <Rimling.Cheats.Group.wild_animals>дикие животные</Rimling.Cheats.Group.wild_animals>
+  <Rimling.Cheats.Group.all_humans>все люди</Rimling.Cheats.Group.all_humans>
+  <Rimling.Cheats.Passion.none>нет</Rimling.Cheats.Passion.none>
+  <Rimling.Cheats.Passion.minor>интерес</Rimling.Cheats.Passion.minor>
+  <Rimling.Cheats.Passion.major>горящий интерес</Rimling.Cheats.Passion.major>
+  <Rimling.Cheats.SpawnMode.join>они присоединяются к тебе</Rimling.Cheats.SpawnMode.join>
+  <Rimling.Cheats.SpawnMode.gift>как подарок</Rimling.Cheats.SpawnMode.gift>
+  <Rimling.Cheats.SpawnMode.prisoner>как пленники</Rimling.Cheats.SpawnMode.prisoner>
+  <Rimling.Cheats.SpawnMode.corpse>как трупы</Rimling.Cheats.SpawnMode.corpse>
+  <Rimling.Cheats.SpawnMode.hostile>как нападающие</Rimling.Cheats.SpawnMode.hostile>
+  <Rimling.Cheats.Target.random>случайный поселенец</Rimling.Cheats.Target.random>
+  <Rimling.Cheats.Target.all>все поселенцы</Rimling.Cheats.Target.all>
+  <Rimling.Cheats.Target.worst>самый тяжелораненый поселенец</Rimling.Cheats.Target.worst>
+</LanguageData>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+  <Rimling.Cli.Name.QwenCode>Qwen Code</Rimling.Cli.Name.QwenCode>
+  <Rimling.Cli.Name.ClaudeCompatible>Başka bir sağlayıcıyla Claude Code</Rimling.Cli.Name.ClaudeCompatible>
+  <Rimling.Cli.Compat.Name.minimax>MiniMax</Rimling.Cli.Compat.Name.minimax>
+  <Rimling.Cli.Compat.Name.zai>Z.ai (GLM)</Rimling.Cli.Compat.Name.zai>
+  <Rimling.Cli.Compat.Name.moonshot>Moonshot (Kimi)</Rimling.Cli.Compat.Name.moonshot>
+  <Rimling.Cli.Compat.Name.deepseek>DeepSeek</Rimling.Cli.Compat.Name.deepseek>
+  <Rimling.Cli.Compat.Name.custom>Diğer (adresi gir)</Rimling.Cli.Compat.Name.custom>
+  <Rimling.Cli.Compat.YourProvider>sağlayıcın</Rimling.Cli.Compat.YourProvider>
+  <Rimling.Cli.Status.Looking>Bu bilgisayarda {0} aranıyor…</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>{0} bu bilgisayarda yüklü değil veya Rimling onu bulamıyor. Yükle ya da ayarlardan nerede olduğunu gir.</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>{0} için girdiğin konum mevcut değil.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>{0} bulundu ama yanıt vermedi. Tekrar dene veya yeniden yükle.</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1} hazır ve giriş yapıldı.</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1} hazır ve giriş yapıldı ({2}).</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0} yüklü ama henüz giriş yapmadın. “Giriş yap”a tıkla.</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>{0} {1} bulundu. Rimling giriş yapıp yapmadığını kontrol edemedi – yine de bir dene.</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>{0} {1} bulundu. Deneysel ve önce onay vermen gerekiyor – aşağıdaki açıklamayı oku.</Rimling.Cli.Status.AgyNeedsConsent>
+  <Rimling.Cli.Status.QwenReady>{0} {1} bulundu ve içinde bir sağlayıcı ayarlanmış.</Rimling.Cli.Status.QwenReady>
+  <Rimling.Cli.Status.QwenNotSetUp>{0} {1} bulundu ama içinde henüz bir sağlayıcı ayarlanmamış. “Giriş yap”a tıkla: Qwen Code içeren bir pencere açılacak, oraya /auth yaz ve sağlayıcını seç.</Rimling.Cli.Status.QwenNotSetUp>
+  <Rimling.Cli.Status.CompatReady>{0} {1} hazır ve {2} ile konuşacak.</Rimling.Cli.Status.CompatReady>
+  <Rimling.Cli.Status.CompatFound>{0} {1} bulundu.</Rimling.Cli.Status.CompatFound>
+  <Rimling.Cli.Login.Success>{0} hesabına giriş yaptın. Rimling artık onu kullanabilir.</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>{0} girişi başarısız oldu. Tekrar dene veya kendin bir terminal açıp {1} yaz ve adımları takip et.</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>{0} girişi çok uzun sürdü. Hazır olduğunda tekrar dene.</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>{0} içeren bir terminal penceresi açıldı. Oradan giriş yap, ardından pencereyi kapat ve “Yeniden ara”ya tıkla.</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimling {0} için terminal penceresi açamadı. Kendin bir terminal aç, {1} yaz ve giriş yap.</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>{0} girişi zaten devam ediyor – tarayıcını kontrol et.</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>Tarayıcı penceresi açılmadıysa şu adrese git: {0}</Rimling.Cli.Login.VisitUrl>
+  <Rimling.Cli.Login.QwenTerminal>{0} içeren bir terminal penceresi açıldı. Oraya /auth yaz, sağlayıcını seç ve adımları takip et. Ardından pencereyi kapat ve “Yeniden ara”ya tıkla.</Rimling.Cli.Login.QwenTerminal>
+  <Rimling.Cli.Login.CompatReady>{0} anahtarı girildi. Rimling artık onu kullanabilir.</Rimling.Cli.Login.CompatReady>
+  <Rimling.Cli.Login.CompatKeyPage>{0} anahtarını alabileceğin sayfa tarayıcında açılıyor ({1}). Anahtarı oradan kopyala ve Rimling ayarlarındaki anahtar alanına yapıştır.</Rimling.Cli.Login.CompatKeyPage>
+  <Rimling.Cli.Explain.ClaudeCode>Rimling, bilgisayarında zaten yüklü olan ve Claude hesabına giriş yapılmış Claude Code programını kullanır. Onu arka planda sessizce başlatır ve yalnızca Rimling'in oyun araçlarını kullanmasına izin verir – dosyalarına erişemez.\n\nMaliyet: Bu işlem Claude aboneliğini kullanır ve kullanım limitlerinden düşer. Nelerin dahil olduğu planına bağlıdır – ayrıntıları Claude hesabında görebilirsin.</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimling, bilgisayarında zaten yüklü olan ve ChatGPT hesabınla giriş yapılmış Codex programını kullanır. Onu arka planda sessizce başlatır ve yalnızca Rimling'in oyun araçlarını kullanmasına izin verir – komut yok, dosya değişikliği yok, internet yok.\n\nMaliyet: Bu işlem ChatGPT planının haftalık Codex limitinden düşer.</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>Deneysel. Rimling, Google hesabınla giriş yapılmış Google'ın Antigravity programını (agy) kullanır.\n\nMaliyet: Google AI planını kullanır.\n\nNormal Antigravity ayarlarını değiştirmemek için Rimling, Google girişine bağlanan özel bir yardımcı klasöre ihtiyaç duyar. Antigravity bu bağlantı üzerinden girişi güncel tutar, bu yüzden giriş dosyanı ara sıra günceller. Rimling bu klasörü yalnızca sen onayladıktan sonra oluşturur ve onayını geri çekersen bağlantıyı tekrar kaldırır.\n\nLütfen dikkat: Antigravity, kendi araçlarına sahip tam teşekküllü bir yapay zekâ asistanıdır. Rimling elinden gelen her şeyi kapatır (komutlar, dosya değiştirme, web sayfaları, web araması) ve kişisel klasörlerini engeller. Yine de Antigravity bu bilgisayardaki dosyaları okuyabilir ve bunların parçalarını Google'a gönderebilir. Yalnızca bu senin için uygunsa onayla.\n\nUnutma: Antigravity soru başına çok fazla token kullanır (genellikle 13.000–40.000), bu yüzden planının limiti diğer programlara göre daha hızlı tükenebilir.</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.QwenCode>Deneysel – henüz gerçek bir Qwen Code kurulumuyla test edilmedi. Rimling, bilgisayarında yüklü olan Qwen Code programını (qwen) kullanır. Onu arka planda sessizce başlatır ve yalnızca Rimling'in oyun araçlarını kullanmasına izin verir – komut yok, dosya değişikliği yok, internet yok.\n\nKurulum: Qwen Code için artık ücretsiz giriş seçeneği yok. Terminalde bir kez aç, /auth yaz ve sağlayıcını seç (örneğin Alibaba Cloud Coding Plan veya başka bir sağlayıcıdan bir anahtar). Rimling orada tam olarak ne ayarladıysan onu kullanır.\n\nMaliyet: Qwen Code içinde seçtiğin sağlayıcıya ödeme yaparsın – aldığın pakete bağlı olarak aylık planı üzerinden veya kullanım başına ücretlendirilir. Rimling kendisi ekstra bir ücret eklemez.</Rimling.Cli.Explain.QwenCode>
+  <Rimling.Cli.Explain.ClaudeCompatible>Rimling bilgisayarındaki Claude Code programını kullanır, ancak Claude yerine {0} ile konuşur. Claude Code'u yalnızca Rimling için arka planda sessizce başlatır ve sadece Rimling'in oyun araçlarını kullanmasına izin verir – dosyalarına erişemez. Normal Claude Code ayarların ve Claude girişin olduğu gibi kalır.\n\nGerekenler: Bu bilgisayarda Claude Code'un yüklü olması (Claude hesabına gerek yok) ve {0} tarafından sağlanan bir anahtar. Anahtarı alacağın sayfayı açmak için “Giriş yap”a tıkla, ardından anahtarı ilgili alana yapıştır.\n\nMaliyet: {0} için kendi anahtarınla ödeme yaparsın – oradan aldığın pakete göre kodlama planı veya kullanım başına ücretlendirilir. Claude aboneliğin kullanılmaz. Rimling her bir cevabın ne kadara mal olduğunu göremez – kullanımını {0} web sitesinden kontrol edebilirsin.\n\nHenüz tüm sağlayıcılarla canlı olarak test edilmedi. Bir sorun çıkarsa anahtarı ve adresi kontrol et.</Rimling.Cli.Explain.ClaudeCompatible>
+  <Rimling.Cli.Err.McpOff>Rimling'in MCP sunucusu kapalı. Rimling ayarlarındaki “Gelişmiş” sekmesinde “MCP sunucusunu aç” seçeneğini işaretle.</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>Gönderilecek bir şey yoktu.</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>{0} başlatılamadı ({1}).</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>{0} beklenmedik şekilde durdu. Rimling bir sonraki mesajında onu yeniden başlatacak.</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0} sürekli duruyor. Rimling {1} saniye içinde tekrar deneyecek.</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0} yanıt vermek için çok uzun süre bekletti ({1} saniyeden fazla).</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>İptal edildi.</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0} hâlâ önceki mesajla meşgul.</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>{0} oturumu açılmamış. Rimling ayarlarını aç ve “Giriş yap”a tıkla.</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>{0} için planının limiti şimdilik doldu. Daha sonra tekrar dene ya da ayarlardan başka bir yapay zekâ seç.</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>“{1}” yapay zekâ modeli {0} içinde mevcut değil. Rimling ayarlarından başka bir model seç.</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0}, Rimling'in MCP sunucusuna bağlanamadı. Tekrar dene veya Rimling ayarlarındaki “Gelişmiş” sekmesinde “Sunucuyu yeniden başlat”a tıkla.</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0} bir sorun bildirdi: {1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravity deneyseldir ve önce onayını gerektirir: Rimling ayarlarındaki “Abonelik (CLI)” sekmesinde Antigravity altındaki kutuyu işaretle.</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>Bu bilgisayarda Antigravity oturumu açılmamış. Antigravity'yi bir kez aç ve Google hesabınla giriş yap.</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimling {0} için özel yardımcı klasörünü oluşturamadı ({1}).</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.AgyPrivate>Rimling {0} için özel yardımcı klasörünü yalnızca senin açabileceğin şekilde kilitleyemedi. Giriş bilgilerini güvende tutmak için {0} başlatılmadı. RimWorld kayıt klasörünün bu bilgisayardaki normal bir sürücüde olduğunu kontrol et.</Rimling.Cli.Err.AgyPrivate>
+  <Rimling.Cli.Err.CodexForeignTools>{0} üzerinde kendi araç bağlantıların (MCP sunucuları) hâlâ açık olabilir ve Rimling kendi sohbetleri için bunları kapatamadı. Bilgisayarını güvende tutmak için Rimling bu şekilde {0} kullanmayacak. Bu bağlantıları {0} ayarlarından kapat ya da Rimling ayarlarından başka bir yapay zekâ seç.</Rimling.Cli.Err.CodexForeignTools>
+  <Rimling.Cli.Err.QwenNotSetUp>{0} içinde henüz bir sağlayıcı ayarlanmamış. Rimling ayarlarını açıp “Giriş yap”a tıkla, ardından açılan pencereye /auth yaz.</Rimling.Cli.Err.QwenNotSetUp>
+  <Rimling.Cli.Err.CompatNoUrl>Rimling ayarlarındaki “Abonelik (CLI)” sekmesine sağlayıcının adresini (temel URL) gir.</Rimling.Cli.Err.CompatNoUrl>
+  <Rimling.Cli.Err.CompatNoKey>Rimling ayarlarındaki “Abonelik (CLI)” sekmesine {0} anahtarını gir.</Rimling.Cli.Err.CompatNoKey>
+  <Rimling.Cli.Err.CompatKey>{0} anahtarını kabul etmedi. Rimling ayarlarındaki anahtarı ve adresi kontrol et.</Rimling.Cli.Err.CompatKey>
+  <Rimling.Cli.Err.CompatLimit>{0} tarafındaki limitin şimdilik doldu. Daha sonra tekrar dene ya da ayarlardan başka bir yapay zekâ seç.</Rimling.Cli.Err.CompatLimit>
+  <Rimling.Cli.Err.CompatModel>{0}, “{1}” modelini sunmuyor. Rimling ayarlarından başka bir model seç.</Rimling.Cli.Err.CompatModel>
+  <Rimling.Cli.Models.AgyLevels>Seviye (Düşük / Orta / Yüksek), yapay zekânın ne kadar düşüneceğini belirler. Her modelde her seviye bulunmaz – Rimling bu durumda en yakın olanı seçer.</Rimling.Cli.Models.AgyLevels>
+  <Rimling.Cli.Models.QwenOwn>Qwen Code içinde seçtiğin modeli kullanmak için model alanını boş bırak.</Rimling.Cli.Models.QwenOwn>
+  <Rimling.Cli.Models.Compat>{0} modelleri. Dilersen {0} için başka bir model adı da yazabilirsin.</Rimling.Cli.Models.Compat>
+  <Rimling.Cli.Models.CompatCustom>Sağlayıcının belirttiği model adını yaz.</Rimling.Cli.Models.CompatCustom>
+</LanguageData>

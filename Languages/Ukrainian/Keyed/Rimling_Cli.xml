@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+  <Rimling.Cli.Name.QwenCode>Qwen Code</Rimling.Cli.Name.QwenCode>
+  <Rimling.Cli.Name.ClaudeCompatible>Claude Code з іншим провайдером</Rimling.Cli.Name.ClaudeCompatible>
+  <Rimling.Cli.Compat.Name.minimax>MiniMax</Rimling.Cli.Compat.Name.minimax>
+  <Rimling.Cli.Compat.Name.zai>Z.ai (GLM)</Rimling.Cli.Compat.Name.zai>
+  <Rimling.Cli.Compat.Name.moonshot>Moonshot (Kimi)</Rimling.Cli.Compat.Name.moonshot>
+  <Rimling.Cli.Compat.Name.deepseek>DeepSeek</Rimling.Cli.Compat.Name.deepseek>
+  <Rimling.Cli.Compat.Name.custom>Інший (введи адресу)</Rimling.Cli.Compat.Name.custom>
+  <Rimling.Cli.Compat.YourProvider>твоїм провайдером</Rimling.Cli.Compat.YourProvider>
+  <Rimling.Cli.Status.Looking>Шукаю {0} на цьому комп'ютері…</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>{0} не встановлено на цьому комп'ютері, або Rimling не може його знайти. Встанови його або вкажи шлях до нього в налаштуваннях.</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>Шлях, який ти вказав для {0}, не існує.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>{0} знайдено, але відповіді немає. Спробуй ще раз або перевстанови.</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1} готовий, вхід виконано.</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1} готовий, вхід виконано ({2}).</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0} встановлено, але ти ще не увійшов. Натисни «Увійти».</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>{0} {1} знайдено. Rimling не зміг перевірити, чи виконано вхід — просто спробуй.</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>{0} {1} знайдено. Це експериментальна функція, і спочатку потрібна твоя згода — прочитай пояснення нижче.</Rimling.Cli.Status.AgyNeedsConsent>
+  <Rimling.Cli.Status.QwenReady>{0} {1} знайдено, і провайдера в ньому вже налаштовано.</Rimling.Cli.Status.QwenReady>
+  <Rimling.Cli.Status.QwenNotSetUp>{0} {1} знайдено, але провайдера в ньому ще не налаштовано. Натисни «Увійти»: відкриється вікно з Qwen Code, введи там /auth і вибери свого провайдера.</Rimling.Cli.Status.QwenNotSetUp>
+  <Rimling.Cli.Status.CompatReady>{0} {1} готовий і працюватиме з {2}.</Rimling.Cli.Status.CompatReady>
+  <Rimling.Cli.Status.CompatFound>{0} {1} знайдено.</Rimling.Cli.Status.CompatFound>
+  <Rimling.Cli.Login.Success>Вхід у {0} виконано. Rimling тепер може його використовувати.</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>Не вдалося увійти в {0}. Спробуй ще раз або відкрий термінал власноруч, введи {1} і дотримуйся інструкцій.</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>Вхід у {0} забрав забагато часу. Спробуй ще раз, коли будеш готовий.</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>Відкрилося вікно термінала з {0}. Увійди там, після цього закрий вікно й натисни «Шукати знову».</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimling не зміг відкрити вікно термінала для {0}. Відкрий термінал власноруч, введи {1} й увійди.</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>Вхід у {0} уже триває — зазирни в браузер.</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>Якщо вікно браузера не відкрилося, перейди за цією адресою: {0}</Rimling.Cli.Login.VisitUrl>
+  <Rimling.Cli.Login.QwenTerminal>Відкрилося вікно термінала з {0}. Введи там /auth, вибери свого провайдера й дотримуйся інструкцій. Після цього закрий вікно й натисни «Шукати знову».</Rimling.Cli.Login.QwenTerminal>
+  <Rimling.Cli.Login.CompatReady>Ключ від {0} введено. Rimling тепер може його використовувати.</Rimling.Cli.Login.CompatReady>
+  <Rimling.Cli.Login.CompatKeyPage>Сторінка для отримання ключа від {0} відкривається у твоєму браузері ({1}). Скопіюй там ключ і встав його в поле для ключа в налаштуваннях Rimling.</Rimling.Cli.Login.CompatKeyPage>
+  <Rimling.Cli.Explain.ClaudeCode>Rimling використовує програму Claude Code, яка вже встановлена на твоєму комп'ютері та в якій виконано вхід до твого облікового запису Claude. Rimling непомітно запускає її у фоновому режимі та дозволяє їй користуватися лише ігровими інструментами Rimling — доступу до твоїх файлів вона не має.\n\nВартість: це використовує твою підписку Claude і враховується в її ліміти. Скільки саме включено, залежить від твого тарифу — подробиці можна подивитися у твоєму обліковому записі Claude.</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimling використовує програму Codex, яка вже встановлена на твоєму комп'ютері та в якій виконано вхід з твоїм обліковим записом ChatGPT. Rimling непомітно запускає її у фоновому режимі та дозволяє користуватися лише ігровими інструментами Rimling — жодних команд, змін файлів чи доступу до інтернету.\n\nВартість: це враховується в щотижневий ліміт Codex твого тарифу ChatGPT.</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>Експериментально. Rimling використовує програму Antigravity (agy) від Google, у якій виконано вхід з твоїм обліковим записом Google.\n\nВартість: це використовує твій тариф Google AI.\n\nЩоб не зачіпати твої звичайні налаштування Antigravity, Rimling потрібна окрема допоміжна папка, яка посилається на твій вхід у Google. Через це посилання Antigravity підтримує сеанс входу активним, тому час від часу оновлює файл авторизації. Rimling створює цю папку лише після твоєї згоди й видаляє посилання, якщо ти відкличеш свою згоду.\n\nЗверни увагу: Antigravity — це повноцінний ШІ-помічник із власними інструментами. Rimling вимикає все, що тільки можливо (команди, зміну файлів, вебсторінки, пошук в інтернеті), і блокує доступ до твоїх особистих папок. Утім, Antigravity все одно може мати змогу читати файли на цьому комп'ютері та надсилати їхні фрагменти до Google. Погоджуйся, лише якщо для тебе це прийнятно.\n\nМай на увазі: Antigravity витрачає дуже багато токенів на кожне запитання (часто 13 000–40 000), тож ліміт твого тарифу може вичерпатися швидше, ніж з іншими програмами.</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.QwenCode>Експериментально — ще не протестовано зі справжнім встановленням Qwen Code. Rimling використовує програму Qwen Code (qwen), встановлену на твоєму комп'ютері. Rimling непомітно запускає її у фоновому режимі та дозволяє їй користуватися лише ігровими інструментами Rimling — жодних команд, змін файлів чи доступу до інтернету.\n\nНалаштування: у Qwen Code більше немає безкоштовного входу. Відкрий її один раз у терміналі, введи /auth і вибери свого провайдера (наприклад, Coding Plan від Alibaba Cloud або ключ іншого провайдера). Rimling використовуватиме саме те, що ти там налаштуєш.\n\nВартість: ти платиш тому провайдеру, якого вибрав у Qwen Code — за щомісячним тарифом або за кожне використання, залежно від того, що в тебе підключено. Сам Rimling не додає жодних власних витрат.</Rimling.Cli.Explain.QwenCode>
+  <Rimling.Cli.Explain.ClaudeCompatible>Rimling використовує програму Claude Code на твоєму комп'ютері, але замість Claude звертається до {0}. Rimling непомітно запускає Claude Code у фоновому режимі суто для себе й дозволяє їй користуватися лише ігровими інструментами Rimling — доступу до твоїх файлів вона не має. Твої звичайні налаштування Claude Code і вхід у Claude залишаються без змін.\n\nЩо тобі знадобиться: встановлена на цьому комп'ютері Claude Code (обліковий запис Claude не потрібен) і ключ від {0}. Натисни «Увійти», щоб відкрити сторінку отримання ключа, а потім встав його в поле для ключа.\n\nВартість: ти платиш {0} своїм власним ключем — за тарифом для кодингу або за кожне використання, залежно від того, що в тебе підключено. Твоя підписка Claude не використовується. Rimling не бачить, скільки коштує кожна відповідь — перевіряй використання на сайті {0}.\n\nЩе не протестовано наживо з кожним провайдером. Якщо щось піде не так, перевір ключ та адресу.</Rimling.Cli.Explain.ClaudeCompatible>
+  <Rimling.Cli.Err.McpOff>MCP-сервер Rimling вимкнено. Постав прапорець «Увімкнути MCP-сервер» у налаштуваннях Rimling на вкладці «Розширені».</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>Не було чого надсилати.</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>Не вдалося запустити {0} ({1}).</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>Роботу {0} було неочікувано завершено. Rimling перезапустить його з твоїм наступним повідомленням.</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0} постійно аварійно завершує роботу. Rimling спробує знову через {1} с.</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0} занадто довго відповідає (понад {1} с).</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>Скасовано.</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0} все ще зайнятий попереднім повідомленням.</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>У {0} не виконано вхід. Відкрий налаштування Rimling і натисни «Увійти».</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>Ліміт твого тарифу для {0} зараз вичерпано. Спробуй пізніше або вибери інший ШІ в налаштуваннях.</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>ШІ-модель «{1}» недоступна в {0}. Вибери іншу модель у налаштуваннях Rimling.</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0} не зміг під'єднатися до MCP-сервера Rimling. Спробуй ще раз або натисни «Перезапустити сервер» у налаштуваннях Rimling на вкладці «Розширені».</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0} повідомляє про проблему: {1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravity — експериментальна функція, яка потребує твоєї згоди: постав прапорець під Antigravity в налаштуваннях Rimling на вкладці «Підписка (CLI)».</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>Вхід в Antigravity не виконано на цьому комп'ютері. Відкрий Antigravity один раз і увійди за допомогою свого облікового запису Google.</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimling не зміг налаштувати власну допоміжну папку для {0} ({1}).</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.AgyPrivate>Rimling не зміг захистити свою допоміжну папку для {0} так, щоб доступ до неї мав лише ти. Задля безпеки твого входу {0} не було запущено. Переконайся, що папка збережень RimWorld розташована на звичайному диску цього комп'ютера.</Rimling.Cli.Err.AgyPrivate>
+  <Rimling.Cli.Err.CodexForeignTools>У {0}, можливо, все ще увімкнені твої власні підключення інструментів (MCP-сервери), і Rimling не зміг вимкнути їх для своїх чатів. Задля безпеки комп'ютера Rimling не використовуватиме {0} у такому стані. Вимкни ці підключення у власних налаштуваннях {0} або вибери інший ШІ в налаштуваннях Rimling.</Rimling.Cli.Err.CodexForeignTools>
+  <Rimling.Cli.Err.QwenNotSetUp>У {0} ще не налаштовано провайдера. Відкрий налаштування Rimling і натисни «Увійти», а потім введи /auth у вікні, що відкриється.</Rimling.Cli.Err.QwenNotSetUp>
+  <Rimling.Cli.Err.CompatNoUrl>Введи адресу свого провайдера (базовий URL) у налаштуваннях Rimling на вкладці «Підписка (CLI)».</Rimling.Cli.Err.CompatNoUrl>
+  <Rimling.Cli.Err.CompatNoKey>Введи свій ключ від {0} у налаштуваннях Rimling на вкладці «Підписка (CLI)».</Rimling.Cli.Err.CompatNoKey>
+  <Rimling.Cli.Err.CompatKey>{0} не прийняв твій ключ. Перевір ключ та адресу в налаштуваннях Rimling.</Rimling.Cli.Err.CompatKey>
+  <Rimling.Cli.Err.CompatLimit>Твій ліміт у {0} зараз вичерпано. Спробуй пізніше або вибери інший ШІ в налаштуваннях.</Rimling.Cli.Err.CompatLimit>
+  <Rimling.Cli.Err.CompatModel>{0} не пропонує модель «{1}». Вибери іншу модель у налаштуваннях Rimling.</Rimling.Cli.Err.CompatModel>
+  <Rimling.Cli.Models.AgyLevels>Рівень (Низький / Середній / Високий) визначає, як довго ШІ розмірковує. Не кожна модель має всі рівні — у такому разі Rimling вибирає найближчий.</Rimling.Cli.Models.AgyLevels>
+  <Rimling.Cli.Models.QwenOwn>Залиш поле моделі порожнім, щоб використовувати ту, яку ти вибрав у Qwen Code.</Rimling.Cli.Models.QwenOwn>
+  <Rimling.Cli.Models.Compat>Моделі від {0}. Ти також можеш ввести іншу назву моделі від {0}.</Rimling.Cli.Models.Compat>
+  <Rimling.Cli.Models.CompatCustom>Введи назву моделі, яку надає твій провайдер.</Rimling.Cli.Models.CompatCustom>
+</LanguageData>

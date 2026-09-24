@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Voice.KeyCategoryLabel>Rimling</Rimling.Voice.KeyCategoryLabel>
+  <Rimling.Voice.KeyCategoryDesc>작은 동반자 Rimling을 위한 단축키예요.</Rimling.Voice.KeyCategoryDesc>
+  <Rimling.Voice.PushToTalkLabel>Rimling에게 말하기 (길게 누르기)</Rimling.Voice.PushToTalkLabel>
+  <Rimling.Voice.PushToTalkDesc>이 키를 누른 채로 말하세요. 손을 떼면 말한 내용이 Rimling에게 전달돼요.</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>Rimling에게 말하기 (길게 누르기) – Mac에서는 사용 불가</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>macOS에서 RimWorld의 마이크 접근을 허용하지 않아서 Mac에서는 음성 입력을 쓸 수 없어요. 대신 Rimling 채팅창에 텍스트로 입력해 주세요.</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.Why.InputOff>음성 입력이 꺼져 있어요. Rimling 설정에서 켤 수 있어요.</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>macOS에서 RimWorld의 마이크 접근을 허용하지 않아서 Mac에서는 목소리로 대화할 수 없어요. 대신 텍스트로 말을 걸어주세요!</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.MacMic>macOS에서 RimWorld의 마이크 접근을 허용하지 않아요. 대신 텍스트로 입력해 주세요.</Rimling.Voice.Why.MacMic>
+  <Rimling.Voice.Why.MicBroken>지난번에 마이크에서 아무 소리도 들리지 않았어요. 음소거되어 있지 않은지 확인하고 Rimling 설정에서 다시 테스트해 보세요. 아니면 그냥 텍스트로 적어주셔도 돼요.</Rimling.Voice.Why.MicBroken>
+  <Rimling.Voice.Why.NoConsent>먼저 Rimling 설정에서 마이크 사용을 허용해 주세요.</Rimling.Voice.Why.NoConsent>
+  <Rimling.Voice.Why.NoDevice>마이크를 찾을 수 없어요.</Rimling.Voice.Why.NoDevice>
+  <Rimling.Voice.Why.NoStt>음성 인식이 아직 설정되지 않았어요. OpenRouter 키나 전용 음성 서비스가 필요해요.</Rimling.Voice.Why.NoStt>
+  <Rimling.Voice.Why.SttOff>Rimling 설정에서 음성 인식이 꺼져 있어요.</Rimling.Voice.Why.SttOff>
+  <Rimling.Voice.Why.Busy>잠시만요, 무슨 말인지 아직 파악하고 있어요.</Rimling.Voice.Why.Busy>
+  <Rimling.Voice.HeardNothing>아무것도 듣지 못했어요.</Rimling.Voice.HeardNothing>
+  <Rimling.Voice.MicSilent>마이크에서 아무 소리도 들리지 않아요. 음소거되어 있나요? Rimling 설정에서 테스트해 볼 수 있어요. 아니면 그냥 텍스트로 적어주셔도 돼요.</Rimling.Voice.MicSilent>
+  <Rimling.Voice.MicStartFailed>마이크를 켤 수 없었어요.</Rimling.Voice.MicStartFailed>
+  <Rimling.Voice.SttFailed>음성 인식에 실패했어요: {0}</Rimling.Voice.SttFailed>
+  <Rimling.Voice.ProbeOk>마이크가 잘 작동해요!</Rimling.Voice.ProbeOk>
+  <Rimling.Voice.ProbeQuiet>마이크는 작동하지만 소리가 너무 작아요. 조금 더 크게 말하거나 마이크 가까이 다가가 보세요.</Rimling.Voice.ProbeQuiet>
+  <Rimling.Voice.ProbeBusy>지금 이미 듣고 있어요. 잠시 후에 다시 시도해 주세요.</Rimling.Voice.ProbeBusy>
+  <Rimling.Voice.ProbeCancelled>마이크 테스트가 취소되었어요.</Rimling.Voice.ProbeCancelled>
+  <Rimling.Voice.DefaultTestText>안녕하세요! 저는 Rimling이에요. 제 목소리 들려요?</Rimling.Voice.DefaultTestText>
+  <Rimling.Voice.TestOk>잘 들려요! 음성: {0}</Rimling.Voice.TestOk>
+  <Rimling.Voice.TestBabbleOk>이건 제 옹알이 음성이에요. 진짜 목소리를 원하시면 설정에서 음성 출력을 변경해 보세요.</Rimling.Voice.TestBabbleOk>
+  <Rimling.Voice.TestNoEngine>사용 가능한 음성이 없어요: {0}</Rimling.Voice.TestNoEngine>
+  <Rimling.Voice.TestFailed>음성 테스트에 실패했어요: {0}</Rimling.Voice.TestFailed>
+  <Rimling.Voice.LinkWord>링크</Rimling.Voice.LinkWord>
+  <Rimling.Voice.Engine.OpenRouter>OpenRouter 음성 ({0})</Rimling.Voice.Engine.OpenRouter>
+  <Rimling.Voice.Engine.OpenRouterStt>OpenRouter 음성 인식 ({0})</Rimling.Voice.Engine.OpenRouterStt>
+  <Rimling.Voice.Engine.Custom>자체 음성 서비스</Rimling.Voice.Engine.Custom>
+  <Rimling.Voice.Engine.CustomStt>자체 음성 인식 서비스</Rimling.Voice.Engine.CustomStt>
+  <Rimling.Voice.Engine.System>컴퓨터 내장 음성 (무료)</Rimling.Voice.Engine.System>
+  <Rimling.Voice.Tts.Off>음성 출력이 꺼져 있어요.</Rimling.Voice.Tts.Off>
+  <Rimling.Voice.Tts.NoKey>아직 OpenRouter 키가 없어요.</Rimling.Voice.Tts.NoKey>
+  <Rimling.Voice.Tts.NoCustom>자체 음성 서비스 주소가 아직 설정되지 않았어요.</Rimling.Voice.Tts.NoCustom>
+  <Rimling.Voice.Tts.NoSystemVoice>사용할 수 있는 컴퓨터 내장 음성이 없어요.</Rimling.Voice.Tts.NoSystemVoice>
+  <Rimling.Voice.Tts.NoSystemVoiceLinux>사용할 수 있는 컴퓨터 내장 음성이 없어요. 무료 프로그램인 "espeak-ng"를 설치하면 음성을 사용할 수 있어요.</Rimling.Voice.Tts.NoSystemVoiceLinux>
+  <Rimling.Voice.Label.Off>꺼짐</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>옹알이 (무료)</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>자체 음성 서비스</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>컴퓨터 음성 (무료)</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>설정된 음성 없음 – 대신 옹알이 중</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} – 지출 한도 도달, 당분간 옹알이 중</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Mac에서 사용 불가 – 텍스트 입력</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>꺼짐 – 텍스트 입력</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>자체 음성 인식</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>미설정 – OpenRouter 키 필요</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>마이크에서 아무 소리도 들리지 않음</Rimling.Voice.Label.HearMicSilent>
+  <Rimling.Voice.SpeechFailedBabble>AI 음성이 작동하지 않았어요 – {0}. 당분간 옹알이로 말할게요.</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>사용 가능한 음성이 없어요: {0} 대신 옹알이로 말할게요.</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>시간당 또는 일일 지출 한도에 도달해서 AI 음성 대신 옹알이로 말하고 있어요.</Rimling.Voice.CapBabble>
+  <Rimling.Voice.Err.NotConfigured>아직 설정되지 않았어요</Rimling.Voice.Err.NotConfigured>
+  <Rimling.Voice.Err.Auth>키가 거부되었어요. 설정에서 확인해 주세요</Rimling.Voice.Err.Auth>
+  <Rimling.Voice.Err.Credits>OpenRouter 크레딧을 모두 소진했어요</Rimling.Voice.Err.Credits>
+  <Rimling.Voice.Err.RateLimit>지금 요청이 너무 많아요. 잠시 후에 다시 시도해 주세요</Rimling.Voice.Err.RateLimit>
+  <Rimling.Voice.Err.Timeout>음성 서비스 응답 시간이 초과되었어요</Rimling.Voice.Err.Timeout>
+  <Rimling.Voice.Err.Network>서비스에 연결할 수 없었어요. 인터넷에 연결되어 있나요?</Rimling.Voice.Err.Network>
+  <Rimling.Voice.Err.BadVoice>선택한 모델에 존재하지 않는 음성이에요</Rimling.Voice.Err.BadVoice>
+  <Rimling.Voice.Err.BadModel>선택한 모델이 더 이상 존재하지 않아요</Rimling.Voice.Err.BadModel>
+  <Rimling.Voice.Err.Privacy>개인정보 보호 모드가 켜져 있지만, 이 모델에는 데이터를 저장하지 않는 제공업체가 없어요</Rimling.Voice.Err.Privacy>
+  <Rimling.Voice.Err.Unsupported>재생할 수 없는 오디오 형식으로 사운드가 전송되었어요</Rimling.Voice.Err.Unsupported>
+  <Rimling.Voice.Err.NoAudio>서비스에서 오디오를 보내지 않았어요</Rimling.Voice.Err.NoAudio>
+  <Rimling.Voice.Err.Process>컴퓨터 내장 음성 프로그램에 문제가 발생했어요 ({0})</Rimling.Voice.Err.Process>
+  <Rimling.Voice.Err.Cancelled>취소되었어요</Rimling.Voice.Err.Cancelled>
+  <Rimling.Voice.Err.Provider>서비스에서 오류를 보고했어요 ({0})</Rimling.Voice.Err.Provider>
+</LanguageData>

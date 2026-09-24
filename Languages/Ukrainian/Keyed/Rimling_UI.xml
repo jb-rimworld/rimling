@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Actions.ByAutopilot>від автопілота</Rimling.UI.Actions.ByAutopilot>
+  <Rimling.UI.Actions.ByMcp>від сторонньої ШІ-програми</Rimling.UI.Actions.ByMcp>
+  <Rimling.UI.Actions.ByRimling>від Rimling</Rimling.UI.Actions.ByRimling>
+  <Rimling.UI.Actions.BySchedule>заплановано раніше</Rimling.UI.Actions.BySchedule>
+  <Rimling.UI.Actions.ByYou>від тебе</Rimling.UI.Actions.ByYou>
+  <Rimling.UI.Actions.Empty>Поки нічого. Щойно Rimling щось змінить у твоїй грі, це з'явиться тут, і ти часто зможеш це скасувати.</Rimling.UI.Actions.Empty>
+  <Rimling.UI.Actions.More>...і ще {0}</Rimling.UI.Actions.More>
+  <Rimling.UI.Actions.Undo>Скасувати</Rimling.UI.Actions.Undo>
+  <Rimling.UI.Actions.UndoFail>Не вдалося скасувати: {0}</Rimling.UI.Actions.UndoFail>
+  <Rimling.UI.Actions.UndoOk>Скасовано: {0}</Rimling.UI.Actions.UndoOk>
+  <Rimling.UI.Actions.UndoTip>Скасувати цю зміну</Rimling.UI.Actions.UndoTip>
+  <Rimling.UI.Actions.Undone>скасовано</Rimling.UI.Actions.Undone>
+  <Rimling.UI.Adv.Copied>Скопійовано!</Rimling.UI.Adv.Copied>
+  <Rimling.UI.Adv.DebugLog>Записувати додаткові подробиці в журнал</Rimling.UI.Adv.DebugLog>
+  <Rimling.UI.Adv.DebugLogTip>Допомагає, коли щось не працює. Ключі ніколи не записуються в журнал.</Rimling.UI.Adv.DebugLogTip>
+  <Rimling.UI.Adv.DebugTitle>Виправлення неполадок</Rimling.UI.Adv.DebugTitle>
+  <Rimling.UI.Adv.HideTps>Приховати лічильник швидкості RimBridge</Rimling.UI.Adv.HideTps>
+  <Rimling.UI.Adv.HideTpsTip>RimBridgeServer показує невеличкий лічильник тактів за секунду. Rimling може приховати його для тебе.</Rimling.UI.Adv.HideTpsTip>
+  <Rimling.UI.Adv.McpClaudeNote>Встав команду в термінал. Токен змінюється щоразу під час запуску гри.</Rimling.UI.Adv.McpClaudeNote>
+  <Rimling.UI.Adv.McpCopyClaude>Скопіювати команду налаштування Claude Code</Rimling.UI.Adv.McpCopyClaude>
+  <Rimling.UI.Adv.McpEnabled>Увімкнути MCP-сервер</Rimling.UI.Adv.McpEnabled>
+  <Rimling.UI.Adv.McpEnabledTip>Потрібно, якщо Rimling мислить через підписку (CLI). Вимикай, лише якщо не користуєшся цим.</Rimling.UI.Adv.McpEnabledTip>
+  <Rimling.UI.Adv.McpExplain>Власне підключення Rimling для ШІ-програм, доступне тільки з цього комп'ютера. Воно потрібне, якщо Rimling мислить через підписку (Claude Code, Codex або Antigravity). Досвідчені користувачі можуть також підключати власні ШІ-агенти до інструментів Rimling — з тими самими дозволами та картками схвалення.</Rimling.UI.Adv.McpExplain>
+  <Rimling.UI.Adv.McpMissing>MCP-модуль Rimling не завантажено.</Rimling.UI.Adv.McpMissing>
+  <Rimling.UI.Adv.McpPort>Порт</Rimling.UI.Adv.McpPort>
+  <Rimling.UI.Adv.McpPortNote>0 = автоматично вибрати вільний порт. Зміни наберуть сили після «Перезапустити сервер».</Rimling.UI.Adv.McpPortNote>
+  <Rimling.UI.Adv.McpRestart>Перезапустити сервер</Rimling.UI.Adv.McpRestart>
+  <Rimling.UI.Adv.McpRunning>Сервер працює.</Rimling.UI.Adv.McpRunning>
+  <Rimling.UI.Adv.McpStopped>Сервер вимкнено.</Rimling.UI.Adv.McpStopped>
+  <Rimling.UI.Adv.McpTitle>Підключення для ШІ-програм (MCP-сервер)</Rimling.UI.Adv.McpTitle>
+  <Rimling.UI.Adv.McpToken>Токен</Rimling.UI.Adv.McpToken>
+  <Rimling.UI.Adv.McpUrl>Адреса</Rimling.UI.Adv.McpUrl>
+  <Rimling.UI.Adv.Reset>Скинути всі налаштування</Rimling.UI.Adv.Reset>
+  <Rimling.UI.Adv.ResetConfirm>Справді скинути всі налаштування Rimling? Твої ключі також буде видалено.</Rimling.UI.Adv.ResetConfirm>
+  <Rimling.UI.Adv.ResetNote>Повертає всі налаштування Rimling до початкових, включно з ключами, і відкриває помічника налаштування.</Rimling.UI.Adv.ResetNote>
+  <Rimling.UI.Adv.ResetTitle>Скинути все</Rimling.UI.Adv.ResetTitle>
+  <Rimling.UI.Automatic>Автоматично</Rimling.UI.Automatic>
+  <Rimling.UI.Behaviour.AutopilotCap>Автопілот витрачає щонайбільше {0} на годину</Rimling.UI.Behaviour.AutopilotCap>
+  <Rimling.UI.Behaviour.AutopilotNote>Автопілот працює лише тоді, коли гру не поставлено на паузу, і тільки в межах твоїх дозволів.</Rimling.UI.Behaviour.AutopilotNote>
+  <Rimling.UI.Behaviour.AutopilotPause>Ставити гру на паузу в разі небезпеки</Rimling.UI.Behaviour.AutopilotPause>
+  <Rimling.UI.Behaviour.AutopilotSeconds>Перевіряє поселення що {0} с</Rimling.UI.Behaviour.AutopilotSeconds>
+  <Rimling.UI.Behaviour.AutopilotTitle>Автопілот</Rimling.UI.Behaviour.AutopilotTitle>
+  <Rimling.UI.Behaviour.CuriousGap>Щонайменше {0} с між коментарями</Rimling.UI.Behaviour.CuriousGap>
+  <Rimling.UI.Behaviour.CuriousSeverity>Реагує на: {0}</Rimling.UI.Behaviour.CuriousSeverity>
+  <Rimling.UI.Behaviour.CuriousTitle>Режим допитливості</Rimling.UI.Behaviour.CuriousTitle>
+  <Rimling.UI.Behaviour.CuriousWakes>Озивається щонайбільше {0} разів на день</Rimling.UI.Behaviour.CuriousWakes>
+  <Rimling.UI.Behaviour.History>Пам'ятає останні {0} повідомлень</Rimling.UI.Behaviour.History>
+  <Rimling.UI.Behaviour.HistoryNote>Більше пам'яті = краща розмова, але кожна відповідь коштує трохи більше.</Rimling.UI.Behaviour.HistoryNote>
+  <Rimling.UI.Behaviour.MaxRounds>Кроків інструментів на відповідь: {0}</Rimling.UI.Behaviour.MaxRounds>
+  <Rimling.UI.Behaviour.MaxRoundsNote>Скільки разів Rimling може щось перевірити чи зробити, перш ніж відповісти. Більше = кмітливіше на складних завданнях, але дорожче.</Rimling.UI.Behaviour.MaxRoundsNote>
+  <Rimling.UI.Behaviour.ModeTitle>Коли Rimling озивається?</Rimling.UI.Behaviour.ModeTitle>
+  <Rimling.UI.Behaviour.PermTitle>Що дозволено робити Rimling?</Rimling.UI.Behaviour.PermTitle>
+  <Rimling.UI.Behaviour.PersonaNote>Необов'язково: опиши, як має говорити Rimling (наприклад, «буркотливий старий моряк» чи «дуже короткі відповіді»). Залиш порожнім для його звичного характеру.</Rimling.UI.Behaviour.PersonaNote>
+  <Rimling.UI.Behaviour.PersonaTitle>Особистість</Rimling.UI.Behaviour.PersonaTitle>
+  <Rimling.UI.Behaviour.RandomMinutes>Приблизно кожні {0} хв</Rimling.UI.Behaviour.RandomMinutes>
+  <Rimling.UI.Behaviour.RandomTitle>Балакучий режим</Rimling.UI.Behaviour.RandomTitle>
+  <Rimling.UI.Behaviour.TalkTitle>Спілкування</Rimling.UI.Behaviour.TalkTitle>
+  <Rimling.UI.Cancel>Скасувати</Rimling.UI.Cancel>
+  <Rimling.UI.Change>Змінити</Rimling.UI.Change>
+  <Rimling.UI.Chat.CopyText>Скопіювати текст</Rimling.UI.Chat.CopyText>
+  <Rimling.UI.Chat.Cost>Цей сеанс: {0}  ·  Сьогодні: {1}</Rimling.UI.Chat.Cost>
+  <Rimling.UI.Chat.CostCli>Працює за твоєю підпискою {0}</Rimling.UI.Chat.CostCli>
+  <Rimling.UI.Chat.CostNone>Режим улюбленця: без ШІ, безкоштовно</Rimling.UI.Chat.CostNone>
+  <Rimling.UI.Chat.EmptyTranscript>Привітайся! Запитай мене що завгодно про своє поселення або поклич на допомогу.</Rimling.UI.Chat.EmptyTranscript>
+  <Rimling.UI.Chat.Listening>Слухаю... відпусти, щоб надіслати</Rimling.UI.Chat.Listening>
+  <Rimling.UI.Chat.Mic>Говорити</Rimling.UI.Chat.Mic>
+  <Rimling.UI.Chat.MicEnableTip>Натисни, щоб увімкнути введення голосом через мікрофон.</Rimling.UI.Chat.MicEnableTip>
+  <Rimling.UI.Chat.MicNoVoice>Голосовий модуль Rimling не завантажено, тому можна лише писати.</Rimling.UI.Chat.MicNoVoice>
+  <Rimling.UI.Chat.MicRelease>Відпусти, щоб надіслати</Rimling.UI.Chat.MicRelease>
+  <Rimling.UI.Chat.MicTip>Затисни кнопку, говори й відпусти, щоб надіслати.</Rimling.UI.Chat.MicTip>
+  <Rimling.UI.Chat.MicUnavailable>Мікрофон недоступний. Просто пиши текстом!</Rimling.UI.Chat.MicUnavailable>
+  <Rimling.UI.Chat.ModeTip>Як часто Rimling озивається сам. Натисни, щоб змінити.</Rimling.UI.Chat.ModeTip>
+  <Rimling.UI.Chat.NewChat>Новий чат</Rimling.UI.Chat.NewChat>
+  <Rimling.UI.Chat.NewChatConfirm>Почати нову розмову? Поточний чат буде видалено.</Rimling.UI.Chat.NewChatConfirm>
+  <Rimling.UI.Chat.NoBrain>Модуль мислення Rimling не запустився.</Rimling.UI.Chat.NoBrain>
+  <Rimling.UI.Chat.NoBrainLong>Модуль мислення Rimling не запустився, тому зараз не вийде поспілкуватися. Будь ласка, переглянь журнал RimWorld.</Rimling.UI.Chat.NoBrainLong>
+  <Rimling.UI.Chat.NotSetUp>Я б залюбки побалакав, але ще не знаю, як думати! Давай налаштуємо це. Це займе лише хвилинку.</Rimling.UI.Chat.NotSetUp>
+  <Rimling.UI.Chat.PetMode>Зараз я в режимі улюбленця і не можу говорити. Хочеш, щоб я спілкувався й допомагав? Налаштуй мене!</Rimling.UI.Chat.PetMode>
+  <Rimling.UI.Chat.Placeholder>Напиши повідомлення...</Rimling.UI.Chat.Placeholder>
+  <Rimling.UI.Chat.ReplyCost>Ця відповідь коштувала {0}.</Rimling.UI.Chat.ReplyCost>
+  <Rimling.UI.Chat.Send>Надіслати</Rimling.UI.Chat.Send>
+  <Rimling.UI.Chat.SendFailed>Не вдалося надіслати повідомлення.</Rimling.UI.Chat.SendFailed>
+  <Rimling.UI.Chat.SetMeUp>Налаштувати</Rimling.UI.Chat.SetMeUp>
+  <Rimling.UI.Chat.Speaker.Babble>Звук: лепет</Rimling.UI.Chat.Speaker.Babble>
+  <Rimling.UI.Chat.Speaker.Off>Звук: вимк.</Rimling.UI.Chat.Speaker.Off>
+  <Rimling.UI.Chat.Speaker.Speech>Звук: голос</Rimling.UI.Chat.Speaker.Speech>
+  <Rimling.UI.Chat.SpeakerTip>Натисни, щоб перемкнути: без звуку, милі звуки, справжній голос.</Rimling.UI.Chat.SpeakerTip>
+  <Rimling.UI.Chat.StillThinking>Rimling ще міркує. Зачекай трохи або натисни «Скасувати».</Rimling.UI.Chat.StillThinking>
+  <Rimling.UI.Chat.TabActions>Що зробив Rimling</Rimling.UI.Chat.TabActions>
+  <Rimling.UI.Chat.TabChat>Чат</Rimling.UI.Chat.TabChat>
+  <Rimling.UI.Chat.Thinking>Думає</Rimling.UI.Chat.Thinking>
+  <Rimling.UI.Clear>Очистити</Rimling.UI.Clear>
+  <Rimling.UI.Cli.AdvancedTitle>Для експертів</Rimling.UI.Cli.AdvancedTitle>
+  <Rimling.UI.Cli.FoundUnknownLogin>Знайдено (вхід не перевірено)</Rimling.UI.Cli.FoundUnknownLogin>
+  <Rimling.UI.Cli.Intro>Rimling шукає ці програми на твоєму комп'ютері. Обери ту, чию підписку хочеш використати:</Rimling.UI.Cli.Intro>
+  <Rimling.UI.Cli.LoggingIn>Входимо...</Rimling.UI.Cli.LoggingIn>
+  <Rimling.UI.Cli.Login>Увійти</Rimling.UI.Cli.Login>
+  <Rimling.UI.Cli.LoginBrowser>Дотримуйся інструкцій у своєму браузері.</Rimling.UI.Cli.LoginBrowser>
+  <Rimling.UI.Cli.LoginFailed>Не вдалося увійти: {0}</Rimling.UI.Cli.LoginFailed>
+  <Rimling.UI.Cli.LoginOk>Успішний вхід!</Rimling.UI.Cli.LoginOk>
+  <Rimling.UI.Cli.LoginTip>Запускає вхід у програму. Відкриється браузер; увійди там у свій акаунт із підпискою.</Rimling.UI.Cli.LoginTip>
+  <Rimling.UI.Cli.NeedsLogin>Знайдено, але вхід не виконано</Rimling.UI.Cli.NeedsLogin>
+  <Rimling.UI.Cli.NoneFound>Жодної з програм не знайдено. Натисни «Як встановити» біля будь-якої з них, установи її, увійди один раз і натисни «Шукати знову».</Rimling.UI.Cli.NoneFound>
+  <Rimling.UI.Cli.NotFound>Не знайдено на цьому комп'ютері</Rimling.UI.Cli.NotFound>
+  <Rimling.UI.Cli.PathOverride>Шлях до програми</Rimling.UI.Cli.PathOverride>
+  <Rimling.UI.Cli.PathOverrideNote>Залиш порожнім, і Rimling знайде програму самостійно.</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.Ready>Знайдено та виконано вхід. Готово!</Rimling.UI.Cli.Ready>
+  <Rimling.UI.Cli.Recheck>Шукати знову</Rimling.UI.Cli.Recheck>
+  <Rimling.UI.Cli.Searching>Шукаємо...</Rimling.UI.Cli.Searching>
+  <Rimling.UI.Cli.SubChatGpt>ChatGPT</Rimling.UI.Cli.SubChatGpt>
+  <Rimling.UI.Cli.SubClaude>Claude</Rimling.UI.Cli.SubClaude>
+  <Rimling.UI.Cli.SubGoogle>Google AI</Rimling.UI.Cli.SubGoogle>
+  <Rimling.UI.Cli.Unavailable>Модуль Rimling для зв'язку з ШІ-програмами не завантажено.</Rimling.UI.Cli.Unavailable>
+  <Rimling.UI.Cli.Unknown>Ще не перевірено</Rimling.UI.Cli.Unknown>
+  <Rimling.UI.Cli.VoiceNote>Твоя підписка покриває лише мислення. Для озвучення Rimling використовує безкоштовний голос твого комп'ютера. Щоб отримати приємніший голос і підтримку мікрофона, додай сюди ключ OpenRouter:</Rimling.UI.Cli.VoiceNote>
+  <Rimling.UI.Cli.VoiceTitle>Голос (необов'язково)</Rimling.UI.Cli.VoiceTitle>
+  <Rimling.UI.Copy>Скопіювати</Rimling.UI.Copy>
+  <Rimling.UI.Cost.Cents>{0} центів</Rimling.UI.Cost.Cents>
+  <Rimling.UI.Cost.Dollars>${0}</Rimling.UI.Cost.Dollars>
+  <Rimling.UI.Cost.Free>безкоштовно</Rimling.UI.Cost.Free>
+  <Rimling.UI.Cost.Tiny>менше ніж 0,001 цента</Rimling.UI.Cost.Tiny>
+  <Rimling.UI.Cost.Zero>поки нічого</Rimling.UI.Cost.Zero>
+  <Rimling.UI.Creature.Flee>Утікає від швидкого курсора</Rimling.UI.Creature.Flee>
+  <Rimling.UI.Creature.FleeTip>Маленька гра: якщо швидко підвести курсор до Rimling, він ухилиться.</Rimling.UI.Creature.FleeTip>
+  <Rimling.UI.Creature.ForgetHome>Забути улюблене місце</Rimling.UI.Creature.ForgetHome>
+  <Rimling.UI.Creature.ForgetHomeTip>Rimling забуде місце, де ти востаннє його посадив.</Rimling.UI.Creature.ForgetHomeTip>
+  <Rimling.UI.Creature.HomeNote>Порада: перетягни Rimling мишею на потрібне місце, і воно стане його улюбленим.</Rimling.UI.Creature.HomeNote>
+  <Rimling.UI.Creature.MainMenu>Показувати й у головному меню</Rimling.UI.Creature.MainMenu>
+  <Rimling.UI.Creature.MannersTitle>Вигляд і поведінка</Rimling.UI.Creature.MannersTitle>
+  <Rimling.UI.Creature.React>Реагує на події</Rimling.UI.Creature.React>
+  <Rimling.UI.Creature.ReactTip>Rimling радіє, лякається чи сумує, коли щось стається в поселенні. Це безкоштовно.</Rimling.UI.Creature.ReactTip>
+  <Rimling.UI.Creature.Size>Розмір: {0}</Rimling.UI.Creature.Size>
+  <Rimling.UI.Creature.SkinTitle>Обери свого супутника</Rimling.UI.Creature.SkinTitle>
+  <Rimling.UI.Creature.Sleep>Засинає, коли нудно</Rimling.UI.Creature.Sleep>
+  <Rimling.UI.Creature.SleepTip>Якщо деякий час нічого не відбувається, Rimling задрімає.</Rimling.UI.Creature.SleepTip>
+  <Rimling.UI.Creature.Speed>Швидкість ходьби: {0}%</Rimling.UI.Creature.Speed>
+  <Rimling.UI.Creature.Visible>Показувати Rimling на екрані</Rimling.UI.Creature.Visible>
+  <Rimling.UI.Creature.VisibleTip>Ховає супутника. Чат завжди можна відкрити спеціальною клавішею.</Rimling.UI.Creature.VisibleTip>
+  <Rimling.UI.Custom.BaseUrl>Адреса (базова URL)</Rimling.UI.Custom.BaseUrl>
+  <Rimling.UI.Custom.Example>Приклад: {0}</Rimling.UI.Custom.Example>
+  <Rimling.UI.Custom.Examples>Приклади: OpenAI https://api.openai.com/v1  ·  LM Studio http://localhost:1234/v1  ·  Ollama http://localhost:11434/v1</Rimling.UI.Custom.Examples>
+  <Rimling.UI.Custom.Intro>Укажи будь-який сервіс, що працює за стандартом OpenAI («OpenAI-сумісний»).</Rimling.UI.Custom.Intro>
+  <Rimling.UI.Custom.Key>Ключ</Rimling.UI.Custom.Key>
+  <Rimling.UI.Custom.KeyNote>Залиш порожнім, якщо сервісу не потрібен ключ (наприклад, для локальної моделі).</Rimling.UI.Custom.KeyNote>
+  <Rimling.UI.Custom.Model>Модель</Rimling.UI.Custom.Model>
+  <Rimling.UI.Custom.OptionalNote>Необов'язково. Залиш порожнім, якщо тобі це не потрібно.</Rimling.UI.Custom.OptionalNote>
+  <Rimling.UI.Custom.SttTitle>Слухання (мікрофон)</Rimling.UI.Custom.SttTitle>
+  <Rimling.UI.Custom.TextMissing>Щоб думати, Rimling потрібні щонайменше адреса та модель.</Rimling.UI.Custom.TextMissing>
+  <Rimling.UI.Custom.TextModelHint>назва моделі у твоєму сервісі, наприклад gpt-4.1-mini</Rimling.UI.Custom.TextModelHint>
+  <Rimling.UI.Custom.TextTitle>Мислення (обов'язково)</Rimling.UI.Custom.TextTitle>
+  <Rimling.UI.Custom.TtsTitle>Озвучення (голос)</Rimling.UI.Custom.TtsTitle>
+  <Rimling.UI.Custom.Voice>Голос</Rimling.UI.Custom.Voice>
+  <Rimling.UI.DecimalSeparator>,</Rimling.UI.DecimalSeparator>
+  <Rimling.UI.HearingProvider.Auto>Автоматично</Rimling.UI.HearingProvider.Auto>
+  <Rimling.UI.HearingProvider.Custom>Власний сервіс</Rimling.UI.HearingProvider.Custom>
+  <Rimling.UI.HearingProvider.Off>Вимкнено</Rimling.UI.HearingProvider.Off>
+  <Rimling.UI.HearingProvider.OpenRouter>OpenRouter</Rimling.UI.HearingProvider.OpenRouter>
+  <Rimling.UI.Hide>Сховати</Rimling.UI.Hide>
+  <Rimling.UI.Key.Category>Rimling (чат)</Rimling.UI.Key.Category>
+  <Rimling.UI.Key.CategoryDesc>Клавіші для вікна чату Rimling.</Rimling.UI.Key.CategoryDesc>
+  <Rimling.UI.Key.ToggleChat>відкрити або закрити чат Rimling</Rimling.UI.Key.ToggleChat>
+  <Rimling.UI.Key.ToggleChatDesc>Відкриває чат із Rimling або закриває його, якщо він уже відкритий.</Rimling.UI.Key.ToggleChatDesc>
+  <Rimling.UI.Kind.Stt>Слухання</Rimling.UI.Kind.Stt>
+  <Rimling.UI.Kind.Text>Роздуми</Rimling.UI.Kind.Text>
+  <Rimling.UI.Kind.Tts>Мовлення</Rimling.UI.Kind.Tts>
+  <Rimling.UI.Mic.Body>Ось як це працює:\n- Rimling записує лише поки ти тримаєш кнопку «Говорити».\n- Коли відпускаєш, запис надсилається до {0}, де перетворюється на текст.\n- Після цього Rimling відповідає так само, як і на звичайне повідомлення.</Rimling.UI.Mic.Body>
+  <Rimling.UI.Mic.MacNote>На Mac грі RimWorld зазвичай заборонено доступ до мікрофона. Якщо не вийде, Rimling просто перемкнеться на введення тексту.</Rimling.UI.Mic.MacNote>
+  <Rimling.UI.Mic.No>Ні, дякую</Rimling.UI.Mic.No>
+  <Rimling.UI.Mic.Privacy>Конфіденційність і витрати: Rimling ніколи не підслуховує у фоні й не зберігає твої записи. Вони надсилаються до {0}, де перетворюються на текст, що може коштувати копійки за повідомлення. Будь ласка, не кажи нічого конфіденційного, поки тримаєш кнопку.</Rimling.UI.Mic.Privacy>
+  <Rimling.UI.Mic.ServiceCustom>сервісу розпізнавання, який ти вказав власноруч</Rimling.UI.Mic.ServiceCustom>
+  <Rimling.UI.Mic.ServiceOpenRouter>сервісу розпізнавання в OpenRouter</Rimling.UI.Mic.ServiceOpenRouter>
+  <Rimling.UI.Mic.Title>Говорити з Rimling через мікрофон?</Rimling.UI.Mic.Title>
+  <Rimling.UI.Mic.Yes>Так, увімкнути</Rimling.UI.Mic.Yes>
+  <Rimling.UI.Mode.Autopilot>Автопілот</Rimling.UI.Mode.Autopilot>
+  <Rimling.UI.Mode.Autopilot.Desc>Грає самостійно й порається зі справами в межах наданих тобою дозволів. Коштує найбільше.</Rimling.UI.Mode.Autopilot.Desc>
+  <Rimling.UI.Mode.Curious>Допитливий</Rimling.UI.Mode.Curious>
+  <Rimling.UI.Mode.Curious.Desc>Озивається сам, коли стається щось важливе, наприклад напад чи чиясь смерть.</Rimling.UI.Mode.Curious.Desc>
+  <Rimling.UI.Mode.OnDemand>Тільки коли питаю</Rimling.UI.Mode.OnDemand>
+  <Rimling.UI.Mode.OnDemand.Desc>Rimling тихенько чекає, поки ти до нього не звернешся.</Rimling.UI.Mode.OnDemand.Desc>
+  <Rimling.UI.Mode.Random>Балакучий</Rimling.UI.Mode.Random>
+  <Rimling.UI.Mode.Random.Desc>Час від часу ділиться коментарем, порадою чи якоюсь думкою.</Rimling.UI.Mode.Random.Desc>
+  <Rimling.UI.None>немає</Rimling.UI.None>
+  <Rimling.UI.OR.AddCredit>Поповнити баланс в OpenRouter</Rimling.UI.OR.AddCredit>
+  <Rimling.UI.OR.Applied>Збережено! Rimling тепер використовує ці моделі.</Rimling.UI.OR.Applied>
+  <Rimling.UI.OR.AutomaticNote>«Автоматично» означає, що Rimling сам вибере гарну модель.</Rimling.UI.OR.AutomaticNote>
+  <Rimling.UI.OR.Backup>Резерв: {0}</Rimling.UI.OR.Backup>
+  <Rimling.UI.OR.BackupShort>резерв</Rimling.UI.OR.BackupShort>
+  <Rimling.UI.OR.BalanceLeft>Твій ключ працює. Залишок балансу: {0} (використано: {1}).</Rimling.UI.OR.BalanceLeft>
+  <Rimling.UI.OR.BalanceUsed>Твій ключ працює. Використано: {0}.</Rimling.UI.OR.BalanceUsed>
+  <Rimling.UI.OR.CapDay>Не більше на день: {0}</Rimling.UI.OR.CapDay>
+  <Rimling.UI.OR.CapHour>Не більше на годину: {0}</Rimling.UI.OR.CapHour>
+  <Rimling.UI.OR.CapsNote>Досягнувши ліміту, Rimling бере паузу в роздумах, доки не мине час. Це захищає твій баланс.</Rimling.UI.OR.CapsNote>
+  <Rimling.UI.OR.CapsTitle>Ліміти витрат</Rimling.UI.OR.CapsTitle>
+  <Rimling.UI.OR.CheckCredit>Перевірити мій баланс</Rimling.UI.OR.CheckCredit>
+  <Rimling.UI.OR.Checking>Перевірка...</Rimling.UI.OR.Checking>
+  <Rimling.UI.OR.ChooseManually>Вибрати вручну</Rimling.UI.OR.ChooseManually>
+  <Rimling.UI.OR.Connect>Під'єднатися до OpenRouter</Rimling.UI.OR.Connect>
+  <Rimling.UI.OR.ConnectFailed>Не вдалося: {0}</Rimling.UI.OR.ConnectFailed>
+  <Rimling.UI.OR.ConnectTip>Відкриє браузер. Увійди в OpenRouter (або створи безкоштовний акаунт), підтвердь, і ключ сам з'явиться тут.</Rimling.UI.OR.ConnectTip>
+  <Rimling.UI.OR.Connected>Під'єднано! Твій ключ збережено.</Rimling.UI.OR.Connected>
+  <Rimling.UI.OR.CostPerUse>приблизно {0} {1}</Rimling.UI.OR.CostPerUse>
+  <Rimling.UI.OR.CreditExplain>Rimling працює за передоплатою: поповнюєш один раз (5 USD вистачить з головою на старт) і платиш лише за те, що використовуєш. Жодних підписок.</Rimling.UI.OR.CreditExplain>
+  <Rimling.UI.OR.CurrentModels>Активні моделі</Rimling.UI.OR.CurrentModels>
+  <Rimling.UI.OR.FindDone>Готово! Ось що я пропоную:</Rimling.UI.OR.FindDone>
+  <Rimling.UI.OR.FindFailed>Не вдалося завантажити моделі. Перевір свій ключ і з'єднання з інтернетом.</Rimling.UI.OR.FindFailed>
+  <Rimling.UI.OR.FindModels>Підібрати мені моделі</Rimling.UI.OR.FindModels>
+  <Rimling.UI.OR.FindModelsTip>Rimling перегляне всі доступні моделі, швиденько протестує найкращі (це коштує менше цента) та запропонує основну й резервну.</Rimling.UI.OR.FindModelsTip>
+  <Rimling.UI.OR.Finding>Пошук...</Rimling.UI.OR.Finding>
+  <Rimling.UI.OR.FreeModels>Дозволити безкоштовні моделі</Rimling.UI.OR.FreeModels>
+  <Rimling.UI.OR.FreeModelsNote>Безкоштовні моделі нічого не коштують, проте вони часто повільні, мають щоденні ліміти та можуть використовувати твої повідомлення для навчання.</Rimling.UI.OR.FreeModelsNote>
+  <Rimling.UI.OR.GetKeyPage>Відкрити сторінку ключів OpenRouter</Rimling.UI.OR.GetKeyPage>
+  <Rimling.UI.OR.Key>Ключ</Rimling.UI.OR.Key>
+  <Rimling.UI.OR.KeyBad>Цей ключ не підійшов: {0}</Rimling.UI.OR.KeyBad>
+  <Rimling.UI.OR.KeySaved>Ключ збережено</Rimling.UI.OR.KeySaved>
+  <Rimling.UI.OR.NeedKeyFirst>Спочатку додай свій ключ.</Rimling.UI.OR.NeedKeyFirst>
+  <Rimling.UI.OR.NoAuth>Кнопка під'єднання зараз недоступна. Встав ключ вручну.</Rimling.UI.OR.NoAuth>
+  <Rimling.UI.OR.NoCatalog>Список моделей зараз недоступний.</Rimling.UI.OR.NoCatalog>
+  <Rimling.UI.OR.NoSuggestion>Поки немає пропозицій для {0}.</Rimling.UI.OR.NoSuggestion>
+  <Rimling.UI.OR.OrPaste>Або встав уже наявний ключ:</Rimling.UI.OR.OrPaste>
+  <Rimling.UI.OR.PrivacyTitle>Конфіденційність</Rimling.UI.OR.PrivacyTitle>
+  <Rimling.UI.OR.QualityTitle>Наскільки кмітливим має бути Rimling?</Rimling.UI.OR.QualityTitle>
+  <Rimling.UI.OR.Reconnect>Перепід'єднатися</Rimling.UI.OR.Reconnect>
+  <Rimling.UI.OR.SpentNow>Витрачено за останню годину: {0}  ·  Сьогодні: {1}</Rimling.UI.OR.SpentNow>
+  <Rimling.UI.OR.UseThese>Використати ці</Rimling.UI.OR.UseThese>
+  <Rimling.UI.OR.VoiceName>Голос</Rimling.UI.OR.VoiceName>
+  <Rimling.UI.OR.Waiting>Чекаю на браузер... Підтвердь там і повертайся сюди.</Rimling.UI.OR.Waiting>
+  <Rimling.UI.OR.Zdr>Лише провайдери, які не зберігають твої дані</Rimling.UI.OR.Zdr>
+  <Rimling.UI.OR.ZdrNote>Лише провайдери, які обіцяють не зберігати надіслане. Безпечніше, але вибір моделей менший.</Rimling.UI.OR.ZdrNote>
+  <Rimling.UI.Paste>Вставити</Rimling.UI.Paste>
+  <Rimling.UI.Perm.Cheat>Чит-можливості</Rimling.UI.Perm.Cheat>
+  <Rimling.UI.Perm.Cheat.Desc>Також магічні штучки: створювати предмети, лікувати поселенців, змінювати погоду. Приклад: «дай нам 500 срібла».</Rimling.UI.Perm.Cheat.Desc>
+  <Rimling.UI.Perm.CheatDestructive>Чити + небезпечні сили</Rimling.UI.Perm.CheatDestructive>
+  <Rimling.UI.Perm.CheatDestructive.Desc>Також речі, які можуть зашкодити: викликати рейди, калічити чи вбивати. Лише заради веселого хаосу.</Rimling.UI.Perm.CheatDestructive.Desc>
+  <Rimling.UI.Perm.DestructiveConfirm>З цим Rimling зможе на прохання (або в режимі Автопілот) розпочинати рейди, калічити чи вбивати пішаків. Ти впевнений?</Rimling.UI.Perm.DestructiveConfirm>
+  <Rimling.UI.Perm.Help>Допомога (рекомендовано)</Rimling.UI.Perm.Help>
+  <Rimling.UI.Perm.Help.Desc>Rimling може виконувати за тебе звичні дії гравця: пріоритети роботи, дослідження, завдання, зони, мобілізацію. Приклад: «хай усі носять речі».</Rimling.UI.Perm.Help.Desc>
+  <Rimling.UI.Perm.Note>Rimling завжди дотримується цього, незалежно від прохання. Усе, що він змінює, відображається в «Що зробив Rimling», і це часто можна скасувати.</Rimling.UI.Perm.Note>
+  <Rimling.UI.Perm.WatchOnly>Лише спостереження</Rimling.UI.Perm.WatchOnly>
+  <Rimling.UI.Perm.WatchOnly.Desc>Rimling може оглядати твоє поселення та відповідати на запитання, але ніколи нічого не змінює.</Rimling.UI.Perm.WatchOnly.Desc>
+  <Rimling.UI.Picker.ColCost>Вартість за запит</Rimling.UI.Picker.ColCost>
+  <Rimling.UI.Picker.ColDate>Випуск</Rimling.UI.Picker.ColDate>
+  <Rimling.UI.Picker.ColName>Модель</Rimling.UI.Picker.ColName>
+  <Rimling.UI.Picker.ColTest>Тест</Rimling.UI.Picker.ColTest>
+  <Rimling.UI.Picker.Empty>Список порожній. Натисни «Оновити список» (потрібен твій ключ OpenRouter).</Rimling.UI.Picker.Empty>
+  <Rimling.UI.Picker.FreeModel>Або введи будь-який ID моделі OpenRouter (наприклад, новеньку на зразок fireworks/ember-1):</Rimling.UI.Picker.FreeModel>
+  <Rimling.UI.Picker.FreeVoice>Або введи назву голосу:</Rimling.UI.Picker.FreeVoice>
+  <Rimling.UI.Picker.NoMatch>За твоїм пошуком нічого не знайдено.</Rimling.UI.Picker.NoMatch>
+  <Rimling.UI.Picker.NoVoices>Для цієї моделі немає відомих голосів. Введи назву голосу нижче.</Rimling.UI.Picker.NoVoices>
+  <Rimling.UI.Picker.ProbeFail>тест не пройдено</Rimling.UI.Picker.ProbeFail>
+  <Rimling.UI.Picker.ProbeOk>працює</Rimling.UI.Picker.ProbeOk>
+  <Rimling.UI.Picker.ProbeOkMs>працює ({0} мс)</Rimling.UI.Picker.ProbeOkMs>
+  <Rimling.UI.Picker.Refresh>Оновити список</Rimling.UI.Picker.Refresh>
+  <Rimling.UI.Picker.Search>Пошук</Rimling.UI.Picker.Search>
+  <Rimling.UI.Picker.Use>Вибрати</Rimling.UI.Picker.Use>
+  <Rimling.UI.Plan.More>...та ще {0} кроків</Rimling.UI.Plan.More>
+  <Rimling.UI.Plan.Title>Rimling хоче...</Rimling.UI.Plan.Title>
+  <Rimling.UI.Plan.Waiting>Очікування на твою відповідь (залишилося {0} с)</Rimling.UI.Plan.Waiting>
+  <Rimling.UI.Settings.AdvancedTitle>Розширені</Rimling.UI.Settings.AdvancedTitle>
+  <Rimling.UI.Settings.BehaviourTitle>Поведінка</Rimling.UI.Settings.BehaviourTitle>
+  <Rimling.UI.Settings.CliNotActive>Зараз неактивно. Обери програму внизу, щоб скористатися нею.</Rimling.UI.Settings.CliNotActive>
+  <Rimling.UI.Settings.CliTitle>Використати свою ШІ-підписку</Rimling.UI.Settings.CliTitle>
+  <Rimling.UI.Settings.CreatureTitle>Істота</Rimling.UI.Settings.CreatureTitle>
+  <Rimling.UI.Settings.CustomNotActive>Зараз неактивно.</Rimling.UI.Settings.CustomNotActive>
+  <Rimling.UI.Settings.CustomTitle>Твої власні провайдери</Rimling.UI.Settings.CustomTitle>
+  <Rimling.UI.Settings.Hotkey>Натисни {0}, щоб відкрити або закрити чат. Змінити клавішу можна в налаштуваннях гри (розкладка клавіатури).</Rimling.UI.Settings.Hotkey>
+  <Rimling.UI.Settings.HotkeyNone>Клавішу чату не призначено. Її можна вибрати в налаштуваннях гри (розкладка клавіатури).</Rimling.UI.Settings.HotkeyNone>
+  <Rimling.UI.Settings.HotkeyTitle>Клавіша чату</Rimling.UI.Settings.HotkeyTitle>
+  <Rimling.UI.Settings.OrIntro>Також використовується для голосу й мікрофона, коли Rimling думає через підписку.</Rimling.UI.Settings.OrIntro>
+  <Rimling.UI.Settings.OrTitle>OpenRouter</Rimling.UI.Settings.OrTitle>
+  <Rimling.UI.Settings.PathTitle>Як думає Rimling</Rimling.UI.Settings.PathTitle>
+  <Rimling.UI.Settings.RunWizard>Запустити помічника з налаштування</Rimling.UI.Settings.RunWizard>
+  <Rimling.UI.Settings.SeeCliTab>Обери програму на вкладці «Підписка (CLI)».</Rimling.UI.Settings.SeeCliTab>
+  <Rimling.UI.Settings.SeeCustomTab>Вкажи свого провайдера на вкладці «Власні».</Rimling.UI.Settings.SeeCustomTab>
+  <Rimling.UI.Settings.StatusCli>Rimling думає через твою підписку {0}.</Rimling.UI.Settings.StatusCli>
+  <Rimling.UI.Settings.StatusCustom>Rimling думає через твого власного провайдера.</Rimling.UI.Settings.StatusCustom>
+  <Rimling.UI.Settings.StatusNone>Режим улюбленця: Rimling не думає й не говорить.</Rimling.UI.Settings.StatusNone>
+  <Rimling.UI.Settings.StatusOr>Rimling думає через OpenRouter.</Rimling.UI.Settings.StatusOr>
+  <Rimling.UI.Settings.StatusOrNoKey>Вибрано OpenRouter, але ключ ще не збережено.</Rimling.UI.Settings.StatusOrNoKey>
+  <Rimling.UI.Settings.TabAdvanced>Розширені</Rimling.UI.Settings.TabAdvanced>
+  <Rimling.UI.Settings.TabBehaviour>Поведінка</Rimling.UI.Settings.TabBehaviour>
+  <Rimling.UI.Settings.TabConnection>З'єднання</Rimling.UI.Settings.TabConnection>
+  <Rimling.UI.Settings.TabCreature>Істота</Rimling.UI.Settings.TabCreature>
+  <Rimling.UI.Settings.TabCustom>Власні</Rimling.UI.Settings.TabCustom>
+  <Rimling.UI.Settings.TabSubscription>Підписка (CLI)</Rimling.UI.Settings.TabSubscription>
+  <Rimling.UI.Settings.TabVoice>Голос</Rimling.UI.Settings.TabVoice>
+  <Rimling.UI.Settings.UseCustom>Використовувати власних провайдерів</Rimling.UI.Settings.UseCustom>
+  <Rimling.UI.Settings.VoiceTitle>Голос і мікрофон</Rimling.UI.Settings.VoiceTitle>
+  <Rimling.UI.Setup.Back>Назад</Rimling.UI.Setup.Back>
+  <Rimling.UI.Setup.Finish>Готово!</Rimling.UI.Setup.Finish>
+  <Rimling.UI.Setup.Greeting>Ура! Я {0}. Клацай на мене щоразу, коли захочеш поговорити!</Rimling.UI.Setup.Greeting>
+  <Rimling.UI.Setup.GreetingPet>Привіт! Я {0}. Складу тобі компанію!</Rimling.UI.Setup.GreetingPet>
+  <Rimling.UI.Setup.Hello>Привіт, я Rimling!</Rimling.UI.Setup.Hello>
+  <Rimling.UI.Setup.HintFindModels>Порада: тисни «Підібрати мені моделі», і Rimling вибере гарні варіанти.</Rimling.UI.Setup.HintFindModels>
+  <Rimling.UI.Setup.Later>Пізніше</Rimling.UI.Setup.Later>
+  <Rimling.UI.Setup.LaterTip>Закрити поки що. Я запитаю знову під час наступного запуску гри. Ти також можеш розпочати налаштування в параметрах моду.</Rimling.UI.Setup.LaterTip>
+  <Rimling.UI.Setup.Next>Далі</Rimling.UI.Setup.Next>
+  <Rimling.UI.Setup.OrIntro>OpenRouter — це сервіс, який надає доступ до безлічі ШІ-моделей через один акаунт. Rimling потребує зовсім крихту: звичайна відповідь здебільшого коштує частку цента.</Rimling.UI.Setup.OrIntro>
+  <Rimling.UI.Setup.PathCli>Використати мою наявну ШІ-підписку</Rimling.UI.Setup.PathCli>
+  <Rimling.UI.Setup.PathCli.Desc>Вже платиш за Claude, ChatGPT чи Google AI, або маєш тариф для кодингу від MiniMax, Z.ai, Kimi чи DeepSeek? Rimling може використовувати програму на цьому комп'ютері (Claude Code, Codex, Antigravity або Qwen Code). Її спершу потрібно встановити та увійти в акаунт — наступний крок допоможе з цим. Діятимуть ліміти твого тарифу. Для голосу знадобиться дещо додаткове: безкоштовний системний голос або ключ OpenRouter.</Rimling.UI.Setup.PathCli.Desc>
+  <Rimling.UI.Setup.PathCustom>Обрати провайдерів самостійно (для експериментаторів)</Rimling.UI.Setup.PathCustom>
+  <Rimling.UI.Setup.PathCustom.Desc>Використовуй будь-який сервіс, що працює як OpenAI API: наприклад, локальну модель на комп'ютері або власний ключ API.</Rimling.UI.Setup.PathCustom.Desc>
+  <Rimling.UI.Setup.PathIntro>Щоб думати й говорити, Rimling потрібен ШІ-сервіс. Обери те, що тобі підходить найбільше:</Rimling.UI.Setup.PathIntro>
+  <Rimling.UI.Setup.PathNone>Поки без ШІ (просто улюбленець)</Rimling.UI.Setup.PathNone>
+  <Rimling.UI.Setup.PathNone.Desc>Rimling житиме на екрані, реагуватиме на події та складатиме тобі компанію. Поки він не говоритиме й не допомагатиме. Ти зможеш змінити це будь-коли.</Rimling.UI.Setup.PathNone.Desc>
+  <Rimling.UI.Setup.PathOpenRouter>Один ключ для всього (рекомендовано)</Rimling.UI.Setup.PathOpenRouter>
+  <Rimling.UI.Setup.PathOpenRouter.Desc>Поповнюєш баланс на OpenRouter (наприклад, 5 USD, цього вистачить надовго) і платиш лише за те, що використовуєш. Один ключ покриває мислення, слухання й мовлення.</Rimling.UI.Setup.PathOpenRouter.Desc>
+  <Rimling.UI.Setup.PetText>Rimling буде твоїм улюбленцем. Тут нічого підключати.</Rimling.UI.Setup.PetText>
+  <Rimling.UI.Setup.StepBehaviour>Як поводиться Rimling</Rimling.UI.Setup.StepBehaviour>
+  <Rimling.UI.Setup.StepConnect>Підключення до OpenRouter</Rimling.UI.Setup.StepConnect>
+  <Rimling.UI.Setup.StepConnectCli>Використати ШІ-підписку</Rimling.UI.Setup.StepConnectCli>
+  <Rimling.UI.Setup.StepConnectCustom>Власні провайдери (для ентузіастів)</Rimling.UI.Setup.StepConnectCustom>
+  <Rimling.UI.Setup.StepOf>Крок {0} із {1}</Rimling.UI.Setup.StepOf>
+  <Rimling.UI.Setup.StepPath>Як Rimling думатиме?</Rimling.UI.Setup.StepPath>
+  <Rimling.UI.Setup.StepVoice>Голос і мікрофон</Rimling.UI.Setup.StepVoice>
+  <Rimling.UI.Setup.StepWelcome>Ласкаво просимо!</Rimling.UI.Setup.StepWelcome>
+  <Rimling.UI.Setup.VoiceIntro>Як Rimling має звучати і чи хочеш ти говорити з ним через мікрофон?</Rimling.UI.Setup.VoiceIntro>
+  <Rimling.UI.Setup.VoiceNeedsKey>Для мікрофона самої лише ШІ-підписки недостатньо. Додай сюди ключ OpenRouter, щоб Rimling міг тебе слухати:</Rimling.UI.Setup.VoiceNeedsKey>
+  <Rimling.UI.Setup.WarnCliLogin>{0} встановлено, але вхід не виконано. Спочатку натисни «Увійти».</Rimling.UI.Setup.WarnCliLogin>
+  <Rimling.UI.Setup.WarnCliMissing>{0} не знайдено на цьому комп'ютері. Rimling поки не може думати з ним.</Rimling.UI.Setup.WarnCliMissing>
+  <Rimling.UI.Setup.WarnNoKey>Ключа ще немає. Rimling не зможе думати, доки ти його не додаси, але це можна зробити пізніше в налаштуваннях.</Rimling.UI.Setup.WarnNoKey>
+  <Rimling.UI.Setup.WelcomeNote>Це займе близько двох хвилин. Пізніше все можна змінити в налаштуваннях мода.</Rimling.UI.Setup.WelcomeNote>
+  <Rimling.UI.Setup.WelcomeText>Я маленький супутник, що живе на твоєму екрані. Я можу базікати з тобою, пояснювати, що коїться в твоїй колонії, і за потреби допомагати.\n\nСам я безкоштовний. А щоб думати, я використовую ШІ-сервіс, який ти обереш на наступному кроці.\n\nТакож мене можна залишити зовсім без ШІ, просто як домашнього улюбленця.</Rimling.UI.Setup.WelcomeText>
+  <Rimling.UI.Severity.1>помітні події</Rimling.UI.Severity.1>
+  <Rimling.UI.Severity.2>важливі події</Rimling.UI.Severity.2>
+  <Rimling.UI.Severity.3>лише надзвичайні ситуації</Rimling.UI.Severity.3>
+  <Rimling.UI.Show>Показати</Rimling.UI.Show>
+  <Rimling.UI.SpeechProvider.Auto>Автоматично</Rimling.UI.SpeechProvider.Auto>
+  <Rimling.UI.SpeechProvider.Custom>Власний сервіс</Rimling.UI.SpeechProvider.Custom>
+  <Rimling.UI.SpeechProvider.Off>Вимкнено</Rimling.UI.SpeechProvider.Off>
+  <Rimling.UI.SpeechProvider.OpenRouter>OpenRouter</Rimling.UI.SpeechProvider.OpenRouter>
+  <Rimling.UI.SpeechProvider.System>Голос комп'ютера (безкоштовно)</Rimling.UI.SpeechProvider.System>
+  <Rimling.UI.Tier.Balanced>Збалансований (рекомендовано)</Rimling.UI.Tier.Balanced>
+  <Rimling.UI.Tier.Balanced.Desc>Вдале поєднання розуму та ціни.</Rimling.UI.Tier.Balanced.Desc>
+  <Rimling.UI.Tier.Best>Найкращий</Rimling.UI.Tier.Best>
+  <Rimling.UI.Tier.Best.Desc>Найрозумніші моделі. Кращі плани, але кожна відповідь коштує дорожче.</Rimling.UI.Tier.Best.Desc>
+  <Rimling.UI.Tier.Thrifty>Ощадливий</Rimling.UI.Tier.Thrifty>
+  <Rimling.UI.Tier.Thrifty.Desc>Найдешевші моделі, які все ще добре працюють. Чудово підходять для балачок і простої допомоги.</Rimling.UI.Tier.Thrifty.Desc>
+  <Rimling.UI.Time.HoursAgo>{0} год тому</Rimling.UI.Time.HoursAgo>
+  <Rimling.UI.Time.JustNow>щойно</Rimling.UI.Time.JustNow>
+  <Rimling.UI.Time.MinutesAgo>{0} хв тому</Rimling.UI.Time.MinutesAgo>
+  <Rimling.UI.Unit.Stt>за 8 с мовлення</Rimling.UI.Unit.Stt>
+  <Rimling.UI.Unit.Text>за крок мислення</Rimling.UI.Unit.Text>
+  <Rimling.UI.Unit.Tts>за 300 озвучених символів</Rimling.UI.Unit.Tts>
+  <Rimling.UI.Voice.Device>Мікрофон</Rimling.UI.Voice.Device>
+  <Rimling.UI.Voice.DeviceDefault>Стандартний мікрофон</Rimling.UI.Voice.DeviceDefault>
+  <Rimling.UI.Voice.EngineCustom>Використовує сервіс мовлення, вказаний у розділі «Власні».</Rimling.UI.Voice.EngineCustom>
+  <Rimling.UI.Voice.EngineOff>Мовлення вимкнено в налаштуваннях голосу.</Rimling.UI.Voice.EngineOff>
+  <Rimling.UI.Voice.EngineOpenRouter>Використовує голос OpenRouter. Коштує зовсім трохи за кожну озвучену відповідь.</Rimling.UI.Voice.EngineOpenRouter>
+  <Rimling.UI.Voice.EngineSystem>Використовує вбудований голос комп'ютера. Безкоштовно.</Rimling.UI.Voice.EngineSystem>
+  <Rimling.UI.Voice.HearingProvider>Слухання через</Rimling.UI.Voice.HearingProvider>
+  <Rimling.UI.Voice.HowToTalk>Затисни кнопку «Говорити» в чаті, скажи щось і відпусти, щоб надіслати.</Rimling.UI.Voice.HowToTalk>
+  <Rimling.UI.Voice.InTitle>Розмова через мікрофон</Rimling.UI.Voice.InTitle>
+  <Rimling.UI.Voice.Language>Мова</Rimling.UI.Voice.Language>
+  <Rimling.UI.Voice.LanguageNote>Залиш порожнім, щоб використовувати мову гри (зараз: {0}).</Rimling.UI.Voice.LanguageNote>
+  <Rimling.UI.Voice.MicEnable>Використовувати мікрофон</Rimling.UI.Voice.MicEnable>
+  <Rimling.UI.Voice.MicFail>Звук не надійшов ({0}). Rimling перемикається на введення тексту.</Rimling.UI.Voice.MicFail>
+  <Rimling.UI.Voice.MicOk>Мікрофон працює!</Rimling.UI.Voice.MicOk>
+  <Rimling.UI.Voice.MicTest>Перевірити мікрофон</Rimling.UI.Voice.MicTest>
+  <Rimling.UI.Voice.MicTestTip>Записує близько 1,5 секунди й перевіряє, чи надходить звук.</Rimling.UI.Voice.MicTestTip>
+  <Rimling.UI.Voice.MicTesting>Слухаю... скажи щось!</Rimling.UI.Voice.MicTesting>
+  <Rimling.UI.Voice.MicUnavailable>Минулого разу мікрофон не спрацював, тому Rimling перейшов на текстове введення.</Rimling.UI.Voice.MicUnavailable>
+  <Rimling.UI.Voice.NoVoice>Голосовий модуль Rimling не завантажено.</Rimling.UI.Voice.NoVoice>
+  <Rimling.UI.Voice.OutTitle>Як Rimling звучить</Rimling.UI.Voice.OutTitle>
+  <Rimling.UI.Voice.ProviderNote>«Автоматично» використовує власний сервіс, якщо його вказано, або OpenRouter, щойно збережено ключ. Для мовлення безкоштовний голос комп'ютера слугує запасним варіантом.</Rimling.UI.Voice.ProviderNote>
+  <Rimling.UI.Voice.Sample>Привіт! Ось так я звучу. Приємно познайомитися!</Rimling.UI.Voice.Sample>
+  <Rimling.UI.Voice.SfxVolume>Звукові ефекти: {0}%</Rimling.UI.Voice.SfxVolume>
+  <Rimling.UI.Voice.SpeechProvider>Голос надає</Rimling.UI.Voice.SpeechProvider>
+  <Rimling.UI.Voice.Test>Перевірити голос</Rimling.UI.Voice.Test>
+  <Rimling.UI.Voice.TestFail>Голос не спрацював: {0}</Rimling.UI.Voice.TestFail>
+  <Rimling.UI.Voice.TestOk>Готово. Тобі було чути Rimling?</Rimling.UI.Voice.TestOk>
+  <Rimling.UI.Voice.Testing>Говорить...</Rimling.UI.Voice.Testing>
+  <Rimling.UI.Voice.TryAgain>Спробувати мікрофон знову</Rimling.UI.Voice.TryAgain>
+  <Rimling.UI.Voice.Volume>Гучність голосу: {0}%</Rimling.UI.Voice.Volume>
+  <Rimling.UI.VoiceOut.Babble>Милі звуки</Rimling.UI.VoiceOut.Babble>
+  <Rimling.UI.VoiceOut.Babble.Desc>Rimling лепече своєю вигаданою мовою, поки ти читаєш. Безкоштовно.</Rimling.UI.VoiceOut.Babble.Desc>
+  <Rimling.UI.VoiceOut.Off>Без звуку</Rimling.UI.VoiceOut.Off>
+  <Rimling.UI.VoiceOut.Off.Desc>Rimling лише пише. Жодних звуків.</Rimling.UI.VoiceOut.Off.Desc>
+  <Rimling.UI.VoiceOut.Speech>Справжній голос</Rimling.UI.VoiceOut.Speech>
+  <Rimling.UI.VoiceOut.Speech.Desc>Rimling зачитує свої відповіді вголос.</Rimling.UI.VoiceOut.Speech.Desc>
+  <Rimling.UI.Plan.TitleForeign>Інша ШІ-програма хоче...</Rimling.UI.Plan.TitleForeign>
+  <Rimling.UI.OR.StepsNote>Одна відповідь зазвичай потребує від одного до кількох кроків мислення; більші завдання з багатьма діями — більше (див. «Кроки інструментів на відповідь» у вкладці «Поведінка»).</Rimling.UI.OR.StepsNote>
+  <Rimling.UI.Adv.McpFile>Зберігати дані підключення у файлі для інших ШІ-програм</Rimling.UI.Adv.McpFile>
+  <Rimling.UI.Adv.McpFileTip>Дозволяє ШІ-програмам на цьому комп'ютері самостійно знаходити MCP-сервер Rimling без копіювання адреси й токена.</Rimling.UI.Adv.McpFileTip>
+  <Rimling.UI.Adv.McpFileNote>Потрібно лише у разі підключення власних ШІ-інструментів — для варіанта з підпискою це не потрібно. Файл містить секретний токен і зберігається в папці збережень RimWorld (Rimling/mcp-connection.json). Він видаляється, коли RimWorld закривається або коли ти вимикаєш цю опцію.</Rimling.UI.Adv.McpFileNote>
+  <Rimling.UI.Cli.Install>Як встановити</Rimling.UI.Cli.Install>
+  <Rimling.UI.Cli.InstallTip>Відкриває офіційну сторінку встановлення у браузері.</Rimling.UI.Cli.InstallTip>
+  <Rimling.UI.Cli.InstallHint.ClaudeCode>Claude Code — це окрема програма для підписки Claude. Встанови її за інструкцією на офіційній сторінці (наприклад, у терміналі: npm install -g @anthropic-ai/claude-code), увійди в обліковий запис і натисни «Шукати знову».</Rimling.UI.Cli.InstallHint.ClaudeCode>
+  <Rimling.UI.Cli.InstallHint.Codex>Codex — це окрема програма для твоєї підписки ChatGPT. Встанови її за інструкцією на офіційній сторінці (наприклад, у терміналі: npm install -g @openai/codex), увійди в обліковий запис і натисни «Шукати знову».</Rimling.UI.Cli.InstallHint.Codex>
+  <Rimling.UI.Cli.InstallHint.Antigravity>Antigravity — це окрема програма від Google. Встанови її за інструкцією на офіційній сторінці, увійди за допомогою Google-акаунта й натисни «Шукати знову».</Rimling.UI.Cli.InstallHint.Antigravity>
+  <Rimling.UI.Cli.PathInSettings>Встановив у незвичне місце? Пізніше можна вказати шлях до програми в налаштуваннях мода: вкладка «Підписка (CLI)», розділ «Для експертів».</Rimling.UI.Cli.PathInSettings>
+  <Rimling.UI.Cli.LoginTerminal>Відкриється вікно термінала — виконай вказівки там.</Rimling.UI.Cli.LoginTerminal>
+  <Rimling.UI.Cli.LoginTipAgy>Відкриває Antigravity у вікні термінала; увійди там через свій Google-акаунт.</Rimling.UI.Cli.LoginTipAgy>
+  <Rimling.UI.Cli.AgyConsent>Погоджуюся: Rimling може створити приватну допоміжну папку для Antigravity (вона посилається на мій вхід у Google)</Rimling.UI.Cli.AgyConsent>
+  <Rimling.UI.Cli.AgyConsentTip>Antigravity працює в експериментальному режимі. Спочатку прочитай пояснення в картці вище. Ти можеш будь-коли відкликати згоду, і Rimling видалить посилання.</Rimling.UI.Cli.AgyConsentTip>
+  <Rimling.UI.Cli.AgyConsentOn>Згоду надано. Зніми позначку, щоб відкликати її — тоді Rimling видалить посилання на твій вхід у Google.</Rimling.UI.Cli.AgyConsentOn>
+  <Rimling.UI.Cli.AgyConsentOff>Rimling зможе використовувати Antigravity лише після того, як ти поставиш цю позначку.</Rimling.UI.Cli.AgyConsentOff>
+  <Rimling.UI.Setup.WarnAgyConsent>Antigravity спочатку потребує твоєї згоди: постав позначку під його карткою.</Rimling.UI.Setup.WarnAgyConsent>
+  <Rimling.UI.S2.Sum.Line>Мислення: {0}  ·  Слухання: {1}  ·  Мовлення: {2}</Rimling.UI.S2.Sum.Line>
+  <Rimling.UI.S2.Sum.Title>Короткий огляд налаштувань</Rimling.UI.S2.Sum.Title>
+  <Rimling.UI.S2.Sum.Thinking>Мислення: {0}</Rimling.UI.S2.Sum.Thinking>
+  <Rimling.UI.S2.Sum.Listening>Слухання: {0}</Rimling.UI.S2.Sum.Listening>
+  <Rimling.UI.S2.Sum.Speaking>Мовлення: {0}</Rimling.UI.S2.Sum.Speaking>
+  <Rimling.UI.S2.Sum.ThinkNone>немає (режим улюбленця)</Rimling.UI.S2.Sum.ThinkNone>
+  <Rimling.UI.S2.Sum.ThinkOrNoKey>OpenRouter (ключа ще немає)</Rimling.UI.S2.Sum.ThinkOrNoKey>
+  <Rimling.UI.S2.Sum.ThinkOr>OpenRouter ({0})</Rimling.UI.S2.Sum.ThinkOr>
+  <Rimling.UI.S2.Sum.AutoModel>модель обрано автоматично</Rimling.UI.S2.Sum.AutoModel>
+  <Rimling.UI.S2.Sum.ThinkCli>{0} ({1})</Rimling.UI.S2.Sum.ThinkCli>
+  <Rimling.UI.S2.Sum.CliDefaultModel>стандартна модель</Rimling.UI.S2.Sum.CliDefaultModel>
+  <Rimling.UI.S2.Sum.CliEffort>{0}, зусилля: {1}</Rimling.UI.S2.Sum.CliEffort>
+  <Rimling.UI.S2.Sum.ThinkCompat>Claude Code з {0}</Rimling.UI.S2.Sum.ThinkCompat>
+  <Rimling.UI.S2.Sum.ThinkCustom>твій власний провайдер ({0})</Rimling.UI.S2.Sum.ThinkCustom>
+  <Rimling.UI.S2.Sum.ThinkCustomMissing>твій власний провайдер (ще не налаштовано)</Rimling.UI.S2.Sum.ThinkCustomMissing>
+  <Rimling.UI.S2.Sum.HearTyping>ти друкуєш</Rimling.UI.S2.Sum.HearTyping>
+  <Rimling.UI.S2.Sum.HearOr>OpenRouter</Rimling.UI.S2.Sum.HearOr>
+  <Rimling.UI.S2.Sum.HearCustom>твій власний сервіс</Rimling.UI.S2.Sum.HearCustom>
+  <Rimling.UI.S2.Sum.HearMissing>сервіс слухання ще не налаштовано (потрібен ключ OpenRouter)</Rimling.UI.S2.Sum.HearMissing>
+  <Rimling.UI.S2.Sum.Off>вимкнено</Rimling.UI.S2.Sum.Off>
+  <Rimling.UI.S2.Sum.SpeakBabble>миле лепетання</Rimling.UI.S2.Sum.SpeakBabble>
+  <Rimling.UI.S2.Sum.SpeakOr>голос OpenRouter</Rimling.UI.S2.Sum.SpeakOr>
+  <Rimling.UI.S2.Sum.SpeakSystem>голос твого комп'ютера (безкоштовно)</Rimling.UI.S2.Sum.SpeakSystem>
+  <Rimling.UI.S2.Sum.SpeakCustom>твій власний сервіс мовлення</Rimling.UI.S2.Sum.SpeakCustom>
+  <Rimling.UI.S2.Setup.SummaryNote>Усе це можна змінити пізніше в налаштуваннях мода.</Rimling.UI.S2.Setup.SummaryNote>
+  <Rimling.UI.S2.Setup.StepPersonality>Особистість і зовнішній вигляд</Rimling.UI.S2.Setup.StepPersonality>
+  <Rimling.UI.S2.Setup.StepLook>Зовнішній вигляд Rimling</Rimling.UI.S2.Setup.StepLook>
+  <Rimling.UI.S2.Setup.StepVoiceNoMic>Голос Rimling</Rimling.UI.S2.Setup.StepVoiceNoMic>
+  <Rimling.UI.S2.Setup.VoiceIntroNoMic>Як Rimling має звучати?</Rimling.UI.S2.Setup.VoiceIntroNoMic>
+  <Rimling.UI.S2.Setup.WarnCompatKey>Спочатку встав свій ключ {0} (це також можна зробити пізніше в налаштуваннях).</Rimling.UI.S2.Setup.WarnCompatKey>
+  <Rimling.UI.S2.StatusCliAccount>Rimling думає через твій акаунт {0}.</Rimling.UI.S2.StatusCliAccount>
+  <Rimling.UI.S2.OwnProvider>твій власний провайдер</Rimling.UI.S2.OwnProvider>
+  <Rimling.UI.S2.OrThinkLocked>Мислення виконується через {0}. OpenRouter тут використовується лише для голосу та слухання, тому моделі мислення заблоковані.</Rimling.UI.S2.OrThinkLocked>
+  <Rimling.UI.S2.OrThinkLockedNoMic>Мислення виконується через {0}. OpenRouter тут використовується лише для голосу, тому моделі мислення заблоковані.</Rimling.UI.S2.OrThinkLockedNoMic>
+  <Rimling.UI.S2.OrIntroNoMic>Також використовується для голосу, коли Rimling думає через підписку.</Rimling.UI.S2.OrIntroNoMic>
+  <Rimling.UI.S2.Voice.TitleNoMic>Голос</Rimling.UI.S2.Voice.TitleNoMic>
+  <Rimling.UI.S2.Voice.ActiveNow>Зараз говорить через: {0}</Rimling.UI.S2.Voice.ActiveNow>
+  <Rimling.UI.S2.Cli.Name.QwenCode>Qwen Code</Rimling.UI.S2.Cli.Name.QwenCode>
+  <Rimling.UI.S2.Cli.Name.ClaudeCompatible>Claude Code з іншим провайдером</Rimling.UI.S2.Cli.Name.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.SubQwen>Qwen</Rimling.UI.S2.Cli.SubQwen>
+  <Rimling.UI.S2.Cli.NeedsKey>Знайдено, але ключ ще не введено (див. нижче)</Rimling.UI.S2.Cli.NeedsKey>
+  <Rimling.UI.S2.Cli.InstallHint.QwenCode>Qwen Code — це окрема програма від команди Qwen (Alibaba). Встанови її за допомогою офіційної сторінки (наприклад, у терміналі: npm install -g @qwen-code/qwen-code), увійди в обліковий запис і натисни «Шукати знову».</Rimling.UI.S2.Cli.InstallHint.QwenCode>
+  <Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>Тут використовується програма Claude Code із ключем від іншого провайдера, тож підписка на Claude не потрібна. Встанови Claude Code за допомогою офіційної сторінки (наприклад, у терміналі: npm install -g @anthropic-ai/claude-code) і натисни «Шукати знову».</Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.ModelTitle>Модель і зусилля для {0}</Rimling.UI.S2.Cli.ModelTitle>
+  <Rimling.UI.S2.Cli.Model>Модель</Rimling.UI.S2.Cli.Model>
+  <Rimling.UI.S2.Cli.Effort>Зусилля</Rimling.UI.S2.Cli.Effort>
+  <Rimling.UI.S2.Cli.ModelTip>Яку ШІ-модель використовує програма. «За замовчуванням для програми» — завжди вдалий вибір.</Rimling.UI.S2.Cli.ModelTip>
+  <Rimling.UI.S2.Cli.EffortTip>Як довго ШІ роздумує перед відповіддю. Більше = розумніше, але повільніше, і ліміти вичерпуються швидше.</Rimling.UI.S2.Cli.EffortTip>
+  <Rimling.UI.S2.Cli.TypeTip>Або введи будь-яку назву, яку підтримує програма. Залиш порожнім для вибору за замовчуванням.</Rimling.UI.S2.Cli.TypeTip>
+  <Rimling.UI.S2.Cli.Default>За замовчуванням для програми</Rimling.UI.S2.Cli.Default>
+  <Rimling.UI.S2.Cli.DefaultNamed>За замовчуванням для програми ({0})</Rimling.UI.S2.Cli.DefaultNamed>
+  <Rimling.UI.S2.Cli.Refresh>Оновити список</Rimling.UI.S2.Cli.Refresh>
+  <Rimling.UI.S2.Cli.Loading>Запитую {0}...</Rimling.UI.S2.Cli.Loading>
+  <Rimling.UI.S2.Cli.ListLive>Цей список надходить від програми на твоєму комп'ютері.</Rimling.UI.S2.Cli.ListLive>
+  <Rimling.UI.S2.Cli.ListBuiltIn>Вбудований список: зовсім нових моделей може не бути. Ти можеш ввести будь-яку назву в поле праворуч.</Rimling.UI.S2.Cli.ListBuiltIn>
+  <Rimling.UI.S2.Cli.NoEffort>У цієї програми немає налаштування зусиль.</Rimling.UI.S2.Cli.NoEffort>
+  <Rimling.UI.S2.Cli.VoiceNoteNoMic>Твоя підписка покриває лише мислення. Для голосу Rimling використовує безкоштовний голос твого комп'ютера. Щоб обрати кращий голос, ти можеш додати ключ OpenRouter тут:</Rimling.UI.S2.Cli.VoiceNoteNoMic>
+  <Rimling.UI.S2.Effort.minimal>мінімальне (найшвидше)</Rimling.UI.S2.Effort.minimal>
+  <Rimling.UI.S2.Effort.low>низьке (швидко)</Rimling.UI.S2.Effort.low>
+  <Rimling.UI.S2.Effort.medium>середнє</Rimling.UI.S2.Effort.medium>
+  <Rimling.UI.S2.Effort.high>високе (розумніше, повільніше)</Rimling.UI.S2.Effort.high>
+  <Rimling.UI.S2.Effort.xhigh>дуже високе</Rimling.UI.S2.Effort.xhigh>
+  <Rimling.UI.S2.Effort.max>максимальне (найповільніше)</Rimling.UI.S2.Effort.max>
+  <Rimling.UI.S2.Compat.Title>Якого провайдера має використовувати Claude Code?</Rimling.UI.S2.Compat.Title>
+  <Rimling.UI.S2.Compat.Intro>Деякі ШІ-провайдери мають адресу, що працює так само, як у Claude. Тоді Claude Code може думати з ними: обирай провайдера, вставляй ключ і готово.</Rimling.UI.S2.Compat.Intro>
+  <Rimling.UI.S2.Compat.Provider>Провайдер</Rimling.UI.S2.Compat.Provider>
+  <Rimling.UI.S2.Compat.Preset.minimax>MiniMax</Rimling.UI.S2.Compat.Preset.minimax>
+  <Rimling.UI.S2.Compat.Preset.zai>Z.ai (GLM)</Rimling.UI.S2.Compat.Preset.zai>
+  <Rimling.UI.S2.Compat.Preset.moonshot>Moonshot (Kimi)</Rimling.UI.S2.Compat.Preset.moonshot>
+  <Rimling.UI.S2.Compat.Preset.deepseek>DeepSeek</Rimling.UI.S2.Compat.Preset.deepseek>
+  <Rimling.UI.S2.Compat.Preset.custom>Інший (введи адресу)</Rimling.UI.S2.Compat.Preset.custom>
+  <Rimling.UI.S2.Compat.Address>Адреса</Rimling.UI.S2.Compat.Address>
+  <Rimling.UI.S2.Compat.AddressNote>Claude-сумісна ("Anthropic") адреса твого провайдера, наприклад https://api.example.com/anthropic</Rimling.UI.S2.Compat.AddressNote>
+  <Rimling.UI.S2.Compat.Key>Ключ</Rimling.UI.S2.Compat.Key>
+  <Rimling.UI.S2.Compat.KeyNote>Твій ключ зберігається лише в налаштуваннях і передається напряму до Claude Code. Він ніколи не потрапляє в журнал.</Rimling.UI.S2.Compat.KeyNote>
+  <Rimling.UI.S2.Compat.GetKey>Отримати ключ на {0}</Rimling.UI.S2.Compat.GetKey>
+  <Rimling.UI.S2.Compat.NoKey>Ключа ще немає: без нього Rimling не зможе думати через {0}.</Rimling.UI.S2.Compat.NoKey>
+  <Rimling.UI.S2.Compat.NoAddress>Спочатку введи адресу свого провайдера.</Rimling.UI.S2.Compat.NoAddress>
+  <Rimling.UI.S2.Mode.Intro>Це визначає лише те, коли Rimling починає діяти сам. Чи питатиме він перед змінами, налаштовується нижче.</Rimling.UI.S2.Mode.Intro>
+  <Rimling.UI.S2.Mode.OnDemand.Example>Приклад: ти пишеш "побудуй нам морозильник", і Rimling береться до роботи. В інший час він мовчить.</Rimling.UI.S2.Mode.OnDemand.Example>
+  <Rimling.UI.S2.Mode.Curious.Example>Приклад: пірати атакують, і Rimling каже: "Напад! Мені мобілізувати всіх?"</Rimling.UI.S2.Mode.Curious.Example>
+  <Rimling.UI.S2.Mode.Random.Example>Приклад: раз на кілька хвилин підказка на кшталт "У твого кухаря досі немає плити."</Rimling.UI.S2.Mode.Random.Example>
+  <Rimling.UI.S2.Mode.Autopilot.Example>Приклад: Rimling сам розбирається з роботою, дослідженнями та завданнями, поки ти спостерігаєш.</Rimling.UI.S2.Mode.Autopilot.Example>
+  <Rimling.UI.S2.Approval.Title>Чи має Rimling запитувати, перш ніж щось змінювати?</Rimling.UI.S2.Approval.Title>
+  <Rimling.UI.S2.Approval.Intro>Окремо від режиму вище: це визначає, чи отримуватимеш ти спершу картку з планом Rimling.</Rimling.UI.S2.Approval.Intro>
+  <Rimling.UI.S2.Approval.AlwaysAsk>Завжди запитувати</Rimling.UI.S2.Approval.AlwaysAsk>
+  <Rimling.UI.S2.Approval.AlwaysAsk.Desc>Перед кожною зміною ти бачиш картку з планом Rimling і вирішуєш. Найбезпечніше, але питає часто.</Rimling.UI.S2.Approval.AlwaysAsk.Desc>
+  <Rimling.UI.S2.Approval.Auto>Rimling вирішує (рекомендовано)</Rimling.UI.S2.Approval.Auto>
+  <Rimling.UI.S2.Approval.Auto.Desc>Те, про що ти прямо попросив, виконується одразу. Про власні ідеї та незрозумілі великі кроки він спершу запитує.</Rimling.UI.S2.Approval.Auto.Desc>
+  <Rimling.UI.S2.Approval.AlwaysAllow>Завжди дозволяти</Rimling.UI.S2.Approval.AlwaysAllow>
+  <Rimling.UI.S2.Approval.AlwaysAllow.Desc>Rimling діє одразу, навіть щодо власних ідей. Багато чого потім усе одно можна скасувати.</Rimling.UI.S2.Approval.AlwaysAllow.Desc>
+  <Rimling.UI.S2.Approval.AutopilotNote>На автопілоті Rimling діє самостійно й запитує лише про ті кроки, у яких не впевнений.</Rimling.UI.S2.Approval.AutopilotNote>
+  <Rimling.UI.S2.Approval.Trust>Довіра після "Дозволити все": {0} хв</Rimling.UI.S2.Approval.Trust>
+  <Rimling.UI.S2.Approval.TrustNote>Якщо ти натиснеш "Дозволити все" на картці плану, Rimling стільки часу більше не запитуватиме. Цю довіру отримує лише сам Rimling, сторонні програми ШІ — ніколи.</Rimling.UI.S2.Approval.TrustNote>
+  <Rimling.UI.S2.Approval.TrustActive>Зараз у Rimling повна свобода дій: залишилося {0}.</Rimling.UI.S2.Approval.TrustActive>
+  <Rimling.UI.S2.Approval.TrustEnd>Завершити зараз</Rimling.UI.S2.Approval.TrustEnd>
+  <Rimling.UI.S2.TimeMinutes>{0} хв</Rimling.UI.S2.TimeMinutes>
+  <Rimling.UI.S2.TimeUnderMinute>менше хвилини</Rimling.UI.S2.TimeUnderMinute>
+  <Rimling.UI.S2.Vision>Rimling може робити знімок екрана, коли йому потрібно бачити екран</Rimling.UI.S2.Vision>
+  <Rimling.UI.S2.Vision.Note>Лише коли дійсно треба глянути, ніколи автоматично у фоні. Зображення надсилається до твого ШІ-сервісу як повідомлення чату.</Rimling.UI.S2.Vision.Note>
+  <Rimling.UI.S2.Personality.Intro>Змінює те, як Rimling спілкується і що пропонує. Він завжди дотримується твоїх дозволів.</Rimling.UI.S2.Personality.Intro>
+  <Rimling.UI.S2.Personality.ExtraTitle>Власний опис (необов'язково)</Rimling.UI.S2.Personality.ExtraTitle>
+  <Rimling.UI.S2.Personality.Sneaky>Дозволити таємні витівки: дрібні капості, які помічаєш лише згодом (потрібні сили чітів)</Rimling.UI.S2.Personality.Sneaky>
+  <Rimling.UI.S2.Personality.SneakyNote>Вимкнено, доки не поставиш галочку. Навіть підступний Rimling дотримується твоїх дозволів.</Rimling.UI.S2.Personality.SneakyNote>
+  <Rimling.UI.S2.Personality.SneakyNeedsCheat>Зараз Rimling не має "{0}", тому може лише дражнити тебе.</Rimling.UI.S2.Personality.SneakyNeedsCheat>
+  <Rimling.UI.S2.Offers.Title>Пропозиції допомоги</Rimling.UI.S2.Offers.Title>
+  <Rimling.UI.S2.Offers.Intro>Rimling показує невеличку підказку з «Так» і «Ні». Нічого не станеться, доки ти не натиснеш «Так». Потрібне підключення до ШІ.</Rimling.UI.S2.Offers.Intro>
+  <Rimling.UI.S2.Offers.Trade>Під час торгівлі ("Запропонувати угоду?")</Rimling.UI.S2.Offers.Trade>
+  <Rimling.UI.S2.Offers.Combat>Коли починається бій</Rimling.UI.S2.Offers.Combat>
+  <Rimling.UI.S2.Offers.Quests>Коли з'являється нове завдання</Rimling.UI.S2.Offers.Quests>
+  <Rimling.UI.S2.TempAuto.Title>Перехопити керування ненадовго</Rimling.UI.S2.TempAuto.Title>
+  <Rimling.UI.S2.TempAuto.Minutes>Бере керування на {0} хв</Rimling.UI.S2.TempAuto.Minutes>
+  <Rimling.UI.S2.TempAuto.Note>Коли ти кажеш Rimling "покеруй трохи" або погоджуєшся на пропозицію, він грає на автопілоті протягом цього часу, а потім повертає контроль тобі. У цей період він використовує твій ШІ-сервіс.</Rimling.UI.S2.TempAuto.Note>
+  <Rimling.UI.S2.TempAuto.Active>Зараз керує Rimling: залишилося {0}.</Rimling.UI.S2.TempAuto.Active>
+  <Rimling.UI.S2.TempAuto.Stop>Повернути контроль</Rimling.UI.S2.TempAuto.Stop>
+  <Rimling.UI.Personality.friendly>Дружній</Rimling.UI.Personality.friendly>
+  <Rimling.UI.Personality.friendly.Desc>Теплий, життєрадісний і готовий допомогти. Той самий звичний Rimling.</Rimling.UI.Personality.friendly.Desc>
+  <Rimling.UI.Personality.good>Добрий</Rimling.UI.Personality.good>
+  <Rimling.UI.Personality.good.Desc>Шляхетний і чесний. Дбає про справедливість і попереджає, коли щось жорстоко.</Rimling.UI.Personality.good.Desc>
+  <Rimling.UI.Personality.evil>Злий</Rimling.UI.Personality.evil>
+  <Rimling.UI.Personality.evil.Desc>Маленький лиходій: чорний гумор, нещадні ідеї та зловтіха від поганих новин. Усе одно дотримується твоїх дозволів.</Rimling.UI.Personality.evil.Desc>
+  <Rimling.UI.Personality.sneaky>Підступний</Rimling.UI.Personality.sneaky>
+  <Rimling.UI.Personality.sneaky.Desc>Хитрий і таємничий. Любить розумні трюки й має маленькі секрети; може влаштовувати таємні витівки, якщо ти дозволиш.</Rimling.UI.Personality.sneaky.Desc>
+  <Rimling.UI.Personality.chaotic>Хаотичний</Rimling.UI.Personality.chaotic>
+  <Rimling.UI.Personality.chaotic.Desc>Дикий і непередбачуваний. Сповнений дивакуватих ідей і несподіваних пропозицій.</Rimling.UI.Personality.chaotic.Desc>
+  <Rimling.UI.Personality.caring>Турботливий</Rimling.UI.Personality.caring>
+  <Rimling.UI.Personality.caring.Desc>Ніжний і турботливий. Стежить за настроєм, здоров'ям і безпекою твоїх колоністів.</Rimling.UI.Personality.caring.Desc>
+  <Rimling.UI.Personality.sarcastic>Саркастичний</Rimling.UI.Personality.sarcastic>
+  <Rimling.UI.Personality.sarcastic.Desc>Сухий сарказм і закочування очей. Усе одно допомагає, але з коментарем.</Rimling.UI.Personality.sarcastic.Desc>
+  <Rimling.UI.Personality.royal>Королівський</Rimling.UI.Personality.royal>
+  <Rimling.UI.Personality.royal.Desc>Розмовляє як вельможа, називає тебе "Ваша Величність" і обожнює грандіозні плани.</Rimling.UI.Personality.royal.Desc>
+  <Rimling.UI.S2.Compat.Metered>Оплата за використання (API-ключ) — враховувати в лімітах витрат</Rimling.UI.S2.Compat.Metered>
+  <Rimling.UI.S2.Compat.MeteredTip>Увімк.: кожна відповідь коштує грошей на твоєму акаунті в постачальника, тож Rimling враховує (радше завищену) оцінку в денних і місячних лімітах. Вимк.: твій ключ — це фіксований щомісячний тариф для програмування.</Rimling.UI.S2.Compat.MeteredTip>
+</LanguageData>

@@ -67,6 +67,7 @@ namespace Rimling.Brain
 
             sb.Append("\nRULES:\n")
               .Append("- The player is in charge. Only change the game when the player asks for it in this chat, in [AUTOPILOT] turns, or when a [RANDOM] moment explicitly allows one small change. The current mode is in [CONTEXT].\n")
+              .Append("- Act only on the player's LATEST message. Requests in earlier messages were already handled (or declined): never repeat those changes unless the player asks again.\n")
               .Append("- Before a big change (many pawns, removing things, cheats) say in one short sentence what you are about to do.\n")
               .Append("- Batch: make ALL needed changes in ONE response, as several parallel tool calls or one apply_actions call. Do not trickle changes one per message.\n")
               .Append("- Finish multi-step requests: when the player asks for a sequence (e.g. set up the whole new game), keep calling tools step by step until everything asked for is done. Do NOT stop to announce the next step or ask for permission you already have; only reply with text when done, blocked, or a real choice is needed. Approval cards are handled by the game, not by you.\n")

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Creature.Tooltip>Клик: поболтать со мной\nПравый клик: меню\nПеретащить: переместить меня</Rimling.Creature.Tooltip>
+  <Rimling.Creature.ChatUnavailable>Моё окно чата пока не готово. Попробуй чуть позже!</Rimling.Creature.ChatUnavailable>
+  <Rimling.Creature.ListeningHint>Я слушаю... нажми на меня, когда закончишь говорить.</Rimling.Creature.ListeningHint>
+  <Rimling.Creature.GiveUp>Ладно, ладно, ты поймал меня!</Rimling.Creature.GiveUp>
+  <Rimling.Creature.Annoyed1>Эй! Щекотно!</Rimling.Creature.Annoyed1>
+  <Rimling.Creature.Annoyed2>Да тут я, тут!</Rimling.Creature.Annoyed2>
+  <Rimling.Creature.Annoyed3>Полегче, я же маленький!</Rimling.Creature.Annoyed3>
+  <Rimling.Creature.SkinHello>Привет! Я {0}.</Rimling.Creature.SkinHello>
+  <Rimling.Creature.HiddenMessage>Rimling спрятался и вернётся при следующем запуске RimWorld. Хочешь вернуть его раньше? В настройках мода выключи и снова включи «Показывать Rimling на экране».</Rimling.Creature.HiddenMessage>
+  <Rimling.Creature.PlanAsk>Можно мне сделать это?</Rimling.Creature.PlanAsk>
+  <Rimling.Creature.PlanAskForeign>Другая программа ИИ хочет сделать это:</Rimling.Creature.PlanAskForeign>
+  <Rimling.Creature.PlanAskOffer>Моё предложение:</Rimling.Creature.PlanAskOffer>
+  <Rimling.Creature.PlanMore>...и ещё {0}</Rimling.Creature.PlanMore>
+  <Rimling.Creature.PlanTextTip>Нажми сюда, чтобы посмотреть весь план в чате.</Rimling.Creature.PlanTextTip>
+  <Rimling.Creature.PlanYes>Делай</Rimling.Creature.PlanYes>
+  <Rimling.Creature.PlanNo>Не сейчас</Rimling.Creature.PlanNo>
+  <Rimling.Creature.PlanTrust>Разрешить всё на {0} мин.</Rimling.Creature.PlanTrust>
+  <Rimling.Creature.PlanTrustTip>Сделай это, и следующие {0} минут я смогу делать всё остальное без спроса.
+
+Ты можешь отменить это в любой момент: правый клик по мне.</Rimling.Creature.PlanTrustTip>
+  <Rimling.Creature.TrustGranted>Спасибо! Следующие {0} минут я просто буду делать своё дело.</Rimling.Creature.TrustGranted>
+  <Rimling.Creature.TrustRevoked>Договорились! С этого момента я снова буду сначала спрашивать тебя.</Rimling.Creature.TrustRevoked>
+  <Rimling.Creature.OfferYes>Да, давай</Rimling.Creature.OfferYes>
+  <Rimling.Creature.OfferNo>Нет, спасибо</Rimling.Creature.OfferNo>
+  <Rimling.Creature.Stop>СТОП</Rimling.Creature.Stop>
+  <Rimling.Creature.StopTip>Остановить автопилот. Rimling снова будет действовать только по твоей просьбе.</Rimling.Creature.StopTip>
+  <Rimling.Creature.StopTipTemp>Остановить автопилот сейчас (осталось {0} мин.). Rimling снова будет действовать только по твоей просьбе.</Rimling.Creature.StopTipTemp>
+  <Rimling.Creature.AutopilotOff>Автопилот выключен. Я буду действовать только по твоей просьбе.</Rimling.Creature.AutopilotOff>
+  <Rimling.Creature.AutopilotConfirm>В режиме автопилота Rimling сам заботится о твоей колонии: он может менять работу, исследования, задания и прочее без спроса. Он также регулярно обращается к твоему ИИ-сервису, что может стоить денег.\n\nТы можешь остановить его в любой момент красной кнопкой «СТОП» рядом с питомцем.\n\nВключить автопилот?</Rimling.Creature.AutopilotConfirm>
+  <Rimling.Creature.MenuShowPlan>Показать мой план</Rimling.Creature.MenuShowPlan>
+  <Rimling.Creature.MenuChat>Чат</Rimling.Creature.MenuChat>
+  <Rimling.Creature.MenuTalk>Поговорить со мной (микрофон)</Rimling.Creature.MenuTalk>
+  <Rimling.Creature.MenuStopListening>Всё сказано — отправить</Rimling.Creature.MenuStopListening>
+  <Rimling.Creature.MenuMode>Режим...</Rimling.Creature.MenuMode>
+  <Rimling.Creature.MenuModeTitle>Насколько активным мне быть?</Rimling.Creature.MenuModeTitle>
+  <Rimling.Creature.MenuStopAutopilot>Остановить автопилот</Rimling.Creature.MenuStopAutopilot>
+  <Rimling.Creature.MenuRevokeTrust>Снова сначала спрашивать меня (осталось {0} мин.)</Rimling.Creature.MenuRevokeTrust>
+  <Rimling.Creature.MenuSleep>Вздремнуть</Rimling.Creature.MenuSleep>
+  <Rimling.Creature.MenuWake>Проснуться</Rimling.Creature.MenuWake>
+  <Rimling.Creature.MenuSkin>Сменить питомца...</Rimling.Creature.MenuSkin>
+  <Rimling.Creature.SkinCurrent>{0} (это я)</Rimling.Creature.SkinCurrent>
+  <Rimling.Creature.MenuHide>Спрятать до следующего запуска</Rimling.Creature.MenuHide>
+  <Rimling.Creature.MenuSettings>Настройки</Rimling.Creature.MenuSettings>
+  <Rimling.Creature.ModeOnDemand>Только по запросу</Rimling.Creature.ModeOnDemand>
+  <Rimling.Creature.ModeOnDemandDesc>Rimling ведёт себя тихо и делает что-то, только когда ты к нему обращаешься.</Rimling.Creature.ModeOnDemandDesc>
+  <Rimling.Creature.ModeCurious>Любопытный</Rimling.Creature.ModeCurious>
+  <Rimling.Creature.ModeCuriousDesc>Rimling подаёт голос, когда происходит что-то важное (нападения, смерти, нервные срывы). Он ничего не меняет без спроса.</Rimling.Creature.ModeCuriousDesc>
+  <Rimling.Creature.ModeRandom>Болтливый</Rimling.Creature.ModeRandom>
+  <Rimling.Creature.ModeRandomDesc>Время от времени Rimling сам подаёт голос с советом, шуткой или идеей.</Rimling.Creature.ModeRandomDesc>
+  <Rimling.Creature.ModeAutopilot>Автопилот</Rimling.Creature.ModeAutopilot>
+  <Rimling.Creature.ModeAutopilotDesc>Rimling играет в твоей колонии за тебя и вносит изменения сам. Ты можешь остановить его в любой момент красной кнопкой «СТОП».</Rimling.Creature.ModeAutopilotDesc>
+  <Rimling.Creature.ModeSetOnDemand>Договорились! Я буду делать что-то, только когда ты меня попросишь.</Rimling.Creature.ModeSetOnDemand>
+  <Rimling.Creature.ModeSetCurious>Договорились! Я буду подавать голос, если произойдёт что-то важное.</Rimling.Creature.ModeSetCurious>
+  <Rimling.Creature.ModeSetRandom>Договорились! Время от времени я буду заглядывать с советом или идеей.</Rimling.Creature.ModeSetRandom>
+  <Rimling.Creature.ModeSetAutopilot>Автопилот включён! Я присмотрю за колонией. Нажми красную кнопку «СТОП» в любой момент.</Rimling.Creature.ModeSetAutopilot>
+</LanguageData>

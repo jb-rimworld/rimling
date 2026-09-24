@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cheats.Error.PawnIdNotFound>Rimling artık {0} ID'sine sahip kimseyi bulamıyor.</Rimling.Cheats.Error.PawnIdNotFound>
+  <Rimling.Cheats.Error.PawnNameRequired>Rimling'e kimi kastettiğini söyle. Yakındakiler: {0}.</Rimling.Cheats.Error.PawnNameRequired>
+  <Rimling.Cheats.Error.PawnAmbiguous>"{0}" için birden fazla eşleşme var: {1}. Biraz daha açık ol.</Rimling.Cheats.Error.PawnAmbiguous>
+  <Rimling.Cheats.Error.PawnNotFound>Rimling "{0}" adında birini bulamıyor. Yakındakiler: {1}.</Rimling.Cheats.Error.PawnNotFound>
+  <Rimling.Cheats.Error.NoColonistsHere>şu anda seçebileceğin kimse yok</Rimling.Cheats.Error.NoColonistsHere>
+  <Rimling.Cheats.Preview.EditPawn>Rimling {0} üzerinde değişiklik yapmak istiyor: {1}.</Rimling.Cheats.Preview.EditPawn>
+  <Rimling.Cheats.Preview.Heal>Rimling {0} tamamen iyileşsin istiyor.</Rimling.Cheats.Preview.Heal>
+  <Rimling.Cheats.Word.AllColonists>tüm kolonistler</Rimling.Cheats.Word.AllColonists>
+  <Rimling.Cheats.Preview.Inspire>Rimling {0} için bir ilham parıltısı bahşetmek istiyor.</Rimling.Cheats.Preview.Inspire>
+  <Rimling.Cheats.Preview.GiveItems>Rimling koloninin yakınına bir hediye bırakmak istiyor: {0}.</Rimling.Cheats.Preview.GiveItems>
+  <Rimling.Cheats.Preview.SpawnPawns>Rimling {0}x {1} getirmek istiyor ({2}).</Rimling.Cheats.Preview.SpawnPawns>
+  <Rimling.Cheats.Preview.FireIncident>Rimling şunu tetiklemek istiyor: {0}.</Rimling.Cheats.Preview.FireIncident>
+  <Rimling.Cheats.Preview.StartCondition>Rimling bir dünya olayı başlatmak istiyor: {0}, {1} saatliğine.</Rimling.Cheats.Preview.StartCondition>
+  <Rimling.Cheats.Preview.SetWeather>Rimling havayı {0} olarak değiştirmek istiyor.</Rimling.Cheats.Preview.SetWeather>
+  <Rimling.Cheats.Preview.SetFactor>Rimling {0} ayarını {1} yapmak istiyor.</Rimling.Cheats.Preview.SetFactor>
+  <Rimling.Cheats.Preview.AffectGoodwill>Rimling, {0} tarafının sana olan görüşünü {1} kadar değiştirmek istiyor.</Rimling.Cheats.Preview.AffectGoodwill>
+  <Rimling.Cheats.Preview.FinishResearch>Rimling araştırmayı anında tamamlamak istiyor: {0}.</Rimling.Cheats.Preview.FinishResearch>
+  <Rimling.Cheats.Preview.GroupAction>Rimling bu gruptaki herkesi {0} istiyor: {1}.</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.FireRaid>Rimling bir baskın göndermek istiyor: Yaklaşık {1} puanla {0}.</Rimling.Cheats.Preview.FireRaid>
+  <Rimling.Cheats.Preview.Inflict>Rimling "{0}" etkisini şuna uygulamak istiyor: {1}.</Rimling.Cheats.Preview.Inflict>
+  <Rimling.Cheats.Preview.OfferPactFallback>Rimling'in sana bir teklifi var…</Rimling.Cheats.Preview.OfferPactFallback>
+  <Rimling.Cheats.Undo.EditPawn>Geri al: {0} becerilerini/özelliklerini/yaşını geri yükle</Rimling.Cheats.Undo.EditPawn>
+  <Rimling.Cheats.Undo.SetWeather>Geri al: {0} havasını geri getir</Rimling.Cheats.Undo.SetWeather>
+  <Rimling.Cheats.Undo.SetFactor>Geri al: {0} ayarını tekrar {1} yap</Rimling.Cheats.Undo.SetFactor>
+  <Rimling.Cheats.Msg.WeatherChanged>Gökyüzü dalgalanıyor — hava {0} durumuna dönüyor.</Rimling.Cheats.Msg.WeatherChanged>
+  <Rimling.Cheats.Msg.FactorChanged>Perde arkasında bir şeyler değişiyor: {0} artık {1}.</Rimling.Cheats.Msg.FactorChanged>
+  <Rimling.Cheats.Msg.GoodwillChanged>{0} tarafının sana olan görüşü {1} değişti (artık {2}).</Rimling.Cheats.Msg.GoodwillChanged>
+  <Rimling.Cheats.Msg.ResearchFinished>Ani bir aydınlanma! {0} tamamlandı.</Rimling.Cheats.Msg.ResearchFinished>
+  <Rimling.Cheats.Msg.PactPriceCollected>Bir paktın vadesi geldi: {0}.</Rimling.Cheats.Msg.PactPriceCollected>
+  <Rimling.Cheats.Msg.PactBoonFailed>Pakt suya düştü — vadedilen lütuf gerçekleşmedi, bu yüzden borcun yok ({0}).</Rimling.Cheats.Msg.PactBoonFailed>
+  <Rimling.Cheats.Pact.BoonLine>Şimdi alacağın: {0}</Rimling.Cheats.Pact.BoonLine>
+  <Rimling.Cheats.Pact.PriceLine>{1} sonra ödenecek bedel: {0}</Rimling.Cheats.Pact.PriceLine>
+  <Rimling.Cheats.Msg.PactPriceWaived>Bir paktın bedeli tahsil edilemedi, bu yüzden bağışlandı: {0}.</Rimling.Cheats.Msg.PactPriceWaived>
+  <Rimling.Cheats.Msg.PactPriceForbidden>Bir paktın vadesi geldi ama artık Rimling'in bunu yapmasına izin vermiyorsun, bu yüzden bedel bağışlandı: {0}.</Rimling.Cheats.Msg.PactPriceForbidden>
+  <Rimling.Cheats.Msg.PactPlaceGone>Paktın yapıldığı yer artık yok, bu yüzden bedeli bağışlandı: {0}.</Rimling.Cheats.Msg.PactPlaceGone>
+  <Rimling.Cheats.Msg.PactForeign>Bu kayıt dosyasındaki pakt bu bilgisayarda yapılmamış, bu yüzden Rimling onu iptal etti: {0}.</Rimling.Cheats.Msg.PactForeign>
+  <Rimling.Cheats.Msg.PactWrongPlace>Pakt başka bir yer içindi, bu yüzden gerçekleşmedi. Borcun yok ({0}).</Rimling.Cheats.Msg.PactWrongPlace>
+  <Rimling.Cheats.Msg.PactNotAllowedNow>Pakt suya düştü: artık gereken şeye izin vermiyorsun. Borcun yok ({0}).</Rimling.Cheats.Msg.PactNotAllowedNow>
+  <Rimling.Cheats.Msg.PactCancelled>Pakt iptal edildi, borcun yok: {0}.</Rimling.Cheats.Msg.PactCancelled>
+  <Rimling.Cheats.Change.Incident>Olay tetiklendi: {0}</Rimling.Cheats.Change.Incident>
+  <Rimling.Cheats.Change.Condition>Dünya olayı başladı: {0} ({1} saat)</Rimling.Cheats.Change.Condition>
+  <Rimling.Cheats.Change.Weather>Hava {0} olarak değiştirildi</Rimling.Cheats.Change.Weather>
+  <Rimling.Cheats.Change.Delivered>Fırlatma kapsülüyle teslim edildi: {0}</Rimling.Cheats.Change.Delivered>
+  <Rimling.Cheats.Change.Spawned>{0}x {1} ulaştı ({2})</Rimling.Cheats.Change.Spawned>
+  <Rimling.Cheats.Change.Factor>Zorluk ayarı değişti: {0} artık {1}</Rimling.Cheats.Change.Factor>
+  <Rimling.Cheats.Change.Goodwill>{0} tarafının sana olan görüşü: {1} (artık {2})</Rimling.Cheats.Change.Goodwill>
+  <Rimling.Cheats.Change.Research>Araştırma tamamlandı: {0}</Rimling.Cheats.Change.Research>
+  <Rimling.Cheats.Change.Raid>Baskın gönderildi: Yaklaşık {1} puanla {0}</Rimling.Cheats.Change.Raid>
+  <Rimling.Cheats.Change.Inflicted>{0} şuna uygulandı: {1}</Rimling.Cheats.Change.Inflicted>
+  <Rimling.Cheats.Change.Group>“{1}” grubu: {0} ({2} etkilendi)</Rimling.Cheats.Change.Group>
+  <Rimling.Cheats.Change.Healed>{0} tamamen iyileştirildi</Rimling.Cheats.Change.Healed>
+  <Rimling.Cheats.Change.HealedCount>{0} kolonist tamamen iyileştirildi</Rimling.Cheats.Change.HealedCount>
+  <Rimling.Cheats.Change.Inspired>{0} ilham aldı: {1}</Rimling.Cheats.Change.Inspired>
+  <Rimling.Cheats.Change.Skill>{0}: {1} seviye {2} yapıldı</Rimling.Cheats.Change.Skill>
+  <Rimling.Cheats.Change.Passion>{0}: {1} tutkusu artık {2}</Rimling.Cheats.Change.Passion>
+  <Rimling.Cheats.Change.TraitAdded>{0}, {1} özelliğini kazandı</Rimling.Cheats.Change.TraitAdded>
+  <Rimling.Cheats.Change.TraitRemoved>{0}, {1} özelliğini kaybetti</Rimling.Cheats.Change.TraitRemoved>
+  <Rimling.Cheats.Change.BadHediffsRemoved>{0}: {1} sağlık sorunu giderildi</Rimling.Cheats.Change.BadHediffsRemoved>
+  <Rimling.Cheats.Change.HediffAdded>{0} artık şuna sahip: {1}</Rimling.Cheats.Change.HediffAdded>
+  <Rimling.Cheats.Change.Age>{0} artık {1} yaşında</Rimling.Cheats.Change.Age>
+  <Rimling.Cheats.Change.Weapon>{0} artık {1} kuşanıyor</Rimling.Cheats.Change.Weapon>
+  <Rimling.Cheats.Change.OldWeapon>{0} eski silahı bıraktı: {1}</Rimling.Cheats.Change.OldWeapon>
+  <Rimling.Cheats.Change.Apparel>{0} artık {1} giyiyor</Rimling.Cheats.Change.Apparel>
+  <Rimling.Cheats.Change.Inventory>{0} şunları taşıyor: {1}</Rimling.Cheats.Change.Inventory>
+  <Rimling.Cheats.EditPart.Skills>beceriler ({0})</Rimling.Cheats.EditPart.Skills>
+  <Rimling.Cheats.EditPart.Passions>tutkular ({0})</Rimling.Cheats.EditPart.Passions>
+  <Rimling.Cheats.EditPart.TraitsAdd>yeni özellikler: {0}</Rimling.Cheats.EditPart.TraitsAdd>
+  <Rimling.Cheats.EditPart.TraitsRemove>özellikleri kaldır: {0}</Rimling.Cheats.EditPart.TraitsRemove>
+  <Rimling.Cheats.EditPart.Heal>tamamen iyileştir</Rimling.Cheats.EditPart.Heal>
+  <Rimling.Cheats.EditPart.RemoveBad>tüm sağlık sorunlarını gider</Rimling.Cheats.EditPart.RemoveBad>
+  <Rimling.Cheats.EditPart.AddHediff>şunu ver: {0}</Rimling.Cheats.EditPart.AddHediff>
+  <Rimling.Cheats.EditPart.Age>yaş {0}</Rimling.Cheats.EditPart.Age>
+  <Rimling.Cheats.EditPart.Weapon>silah: {0}</Rimling.Cheats.EditPart.Weapon>
+  <Rimling.Cheats.EditPart.Apparel>giysi: {0}</Rimling.Cheats.EditPart.Apparel>
+  <Rimling.Cheats.EditPart.Inventory>taşınacak eşyalar: {0}</Rimling.Cheats.EditPart.Inventory>
+  <Rimling.Cheats.Word.On>açık</Rimling.Cheats.Word.On>
+  <Rimling.Cheats.Word.Off>kapalı</Rimling.Cheats.Word.Off>
+  <Rimling.Cheats.Word.RandomEnemy>rastgele bir düşman fraksiyon</Rimling.Cheats.Word.RandomEnemy>
+  <Rimling.Cheats.Action.heal>iyileştirmek</Rimling.Cheats.Action.heal>
+  <Rimling.Cheats.Action.recruit>saflarına katmak</Rimling.Cheats.Action.recruit>
+  <Rimling.Cheats.Action.tame>evcilleştirmek</Rimling.Cheats.Action.tame>
+  <Rimling.Cheats.Action.release>serbest bırakmak</Rimling.Cheats.Action.release>
+  <Rimling.Cheats.Action.down>yere sermek</Rimling.Cheats.Action.down>
+  <Rimling.Cheats.Action.wound>yaralamak</Rimling.Cheats.Action.wound>
+  <Rimling.Cheats.Action.kill>öldürmek</Rimling.Cheats.Action.kill>
+  <Rimling.Cheats.Action.enslave>köleleştirmek</Rimling.Cheats.Action.enslave>
+  <Rimling.Cheats.Group.colonists>kolonistler</Rimling.Cheats.Group.colonists>
+  <Rimling.Cheats.Group.prisoners>tutsaklar</Rimling.Cheats.Group.prisoners>
+  <Rimling.Cheats.Group.slaves>köleler</Rimling.Cheats.Group.slaves>
+  <Rimling.Cheats.Group.enemies>düşmanlar</Rimling.Cheats.Group.enemies>
+  <Rimling.Cheats.Group.raiders>baskıncılar</Rimling.Cheats.Group.raiders>
+  <Rimling.Cheats.Group.downed_enemies>yere serilmiş düşmanlar</Rimling.Cheats.Group.downed_enemies>
+  <Rimling.Cheats.Group.wild_animals>vahşi hayvanlar</Rimling.Cheats.Group.wild_animals>
+  <Rimling.Cheats.Group.all_humans>tüm insanlar</Rimling.Cheats.Group.all_humans>
+  <Rimling.Cheats.Passion.none>yok</Rimling.Cheats.Passion.none>
+  <Rimling.Cheats.Passion.minor>ilgili</Rimling.Cheats.Passion.minor>
+  <Rimling.Cheats.Passion.major>tutkulu</Rimling.Cheats.Passion.major>
+  <Rimling.Cheats.SpawnMode.join>sana katılırlar</Rimling.Cheats.SpawnMode.join>
+  <Rimling.Cheats.SpawnMode.gift>hediye olarak</Rimling.Cheats.SpawnMode.gift>
+  <Rimling.Cheats.SpawnMode.prisoner>tutsak olarak</Rimling.Cheats.SpawnMode.prisoner>
+  <Rimling.Cheats.SpawnMode.corpse>ceset olarak</Rimling.Cheats.SpawnMode.corpse>
+  <Rimling.Cheats.SpawnMode.hostile>düşman olarak</Rimling.Cheats.SpawnMode.hostile>
+  <Rimling.Cheats.Target.random>rastgele bir kolonist</Rimling.Cheats.Target.random>
+  <Rimling.Cheats.Target.all>tüm kolonistler</Rimling.Cheats.Target.all>
+  <Rimling.Cheats.Target.worst>en ağır yaralı kolonist</Rimling.Cheats.Target.worst>
+</LanguageData>

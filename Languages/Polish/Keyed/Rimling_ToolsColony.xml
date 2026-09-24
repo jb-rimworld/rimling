@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Colony.PreviewProblem>Tak się nie da: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>To raczej nie zadziała. Rimling wyjaśni ci na czacie dlaczego.</Rimling.Colony.PreviewProblemGeneric>
+  <Rimling.Colony.ListMore>{0} i jeszcze {1}</Rimling.Colony.ListMore>
+  <Rimling.Colony.Off>wyłączone</Rimling.Colony.Off>
+  <Rimling.Colony.Nothing>nic</Rimling.Colony.Nothing>
+  <Rimling.Colony.Unrestricted>bez ograniczeń</Rimling.Colony.Unrestricted>
+  <Rimling.Colony.ThingsCount>{0} rzeczy</Rimling.Colony.ThingsCount>
+  <Rimling.Colony.DirNorth>północ</Rimling.Colony.DirNorth>
+  <Rimling.Colony.DirEast>wschód</Rimling.Colony.DirEast>
+  <Rimling.Colony.DirSouth>południe</Rimling.Colony.DirSouth>
+  <Rimling.Colony.DirWest>zachód</Rimling.Colony.DirWest>
+  <Rimling.Colony.UndoRestore>Przywróć poprzedni stan</Rimling.Colony.UndoRestore>
+  <Rimling.Colony.PreviewWork>Zmień priorytety pracy: {0}</Rimling.Colony.PreviewWork>
+  <Rimling.Colony.PreviewManualOn>(W tym celu włączone zostaną priorytety ręczne.)</Rimling.Colony.PreviewManualOn>
+  <Rimling.Colony.ChangeWork>{0}: {1} {2} → {3}</Rimling.Colony.ChangeWork>
+  <Rimling.Colony.ChangeManualOn>Włączono ręczne priorytety pracy</Rimling.Colony.ChangeManualOn>
+  <Rimling.Colony.PreviewSchedule>Zmień plan dnia dla {0}: {1}</Rimling.Colony.PreviewSchedule>
+  <Rimling.Colony.ChangeSchedule>{0}: plan dnia {1}</Rimling.Colony.ChangeSchedule>
+  <Rimling.Colony.PreviewResearch>Rozpocznij badania: {0}</Rimling.Colony.PreviewResearch>
+  <Rimling.Colony.ChangeResearch>Badania: {0} → {1}</Rimling.Colony.ChangeResearch>
+  <Rimling.Colony.UndoResearch>Wróć do poprzednich badań ({0})</Rimling.Colony.UndoResearch>
+  <Rimling.Colony.ModeForever>w nieskończoność</Rimling.Colony.ModeForever>
+  <Rimling.Colony.ModeCount>{0} razy</Rimling.Colony.ModeCount>
+  <Rimling.Colony.ModeTarget>aż będziesz mieć {0}</Rimling.Colony.ModeTarget>
+  <Rimling.Colony.PreviewAddBill>Dodaj zlecenie '{1}' ({2}) do {0}</Rimling.Colony.PreviewAddBill>
+  <Rimling.Colony.ChangeBillAdded>{0}: nowe zlecenie '{1}' ({2})</Rimling.Colony.ChangeBillAdded>
+  <Rimling.Colony.PreviewModifyBill>Zmień zlecenie '{1}' w {0}: {2}</Rimling.Colony.PreviewModifyBill>
+  <Rimling.Colony.ChangeBillModified>{0}: zmieniono zlecenie '{1}': {2}</Rimling.Colony.ChangeBillModified>
+  <Rimling.Colony.BillSuspended>wstrzymane</Rimling.Colony.BillSuspended>
+  <Rimling.Colony.BillResumed>wznowione</Rimling.Colony.BillResumed>
+  <Rimling.Colony.PreviewRemoveBill>Usuń zlecenie '{1}' z {0}</Rimling.Colony.PreviewRemoveBill>
+  <Rimling.Colony.ChangeBillRemoved>{0}: usunięto zlecenie '{1}'</Rimling.Colony.ChangeBillRemoved>
+  <Rimling.Colony.UndoRemoveBill>Usuń ponownie nowe zlecenie</Rimling.Colony.UndoRemoveBill>
+  <Rimling.Colony.UndoRestoreBill>Przywróć zlecenie</Rimling.Colony.UndoRestoreBill>
+  <Rimling.Colony.PreviewDraft>Włącz tryb bojowy dla {0}</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>Wyłącz tryb bojowy dla {0}</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0} w trybie bojowym</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0}: wyłączono tryb bojowy</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>Włącz ponownie tryb bojowy</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>Wyłącz tryb bojowy</Rimling.Colony.UndoUndraft>
+  <Rimling.Colony.PreviewMove>Wyślij {0} do {1}</Rimling.Colony.PreviewMove>
+  <Rimling.Colony.PreviewMoveDraft>(Najpierw włączony zostanie tryb bojowy.)</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.ChangeMove>{0} idzie do {1}</Rimling.Colony.ChangeMove>
+  <Rimling.Colony.PreviewArea>Dozwolony obszar dla {0}: {1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}: dozwolony obszar {1} → {2}</Rimling.Colony.ChangeArea>
+  <Rimling.Colony.KindApparel>ubrania</Rimling.Colony.KindApparel>
+  <Rimling.Colony.KindFood>jedzenie</Rimling.Colony.KindFood>
+  <Rimling.Colony.KindDrug>używki</Rimling.Colony.KindDrug>
+  <Rimling.Colony.PreviewPolicy>Ustaw dla {0} politykę '{2}' ({1})</Rimling.Colony.PreviewPolicy>
+  <Rimling.Colony.ChangePolicy>{0}: polityka ({1}) {2} → {3}</Rimling.Colony.ChangePolicy>
+  <Rimling.Colony.SpeedPaused>pauza</Rimling.Colony.SpeedPaused>
+  <Rimling.Colony.SpeedNormal>normalna</Rimling.Colony.SpeedNormal>
+  <Rimling.Colony.SpeedFast>szybka</Rimling.Colony.SpeedFast>
+  <Rimling.Colony.SpeedSuperfast>bardzo szybka</Rimling.Colony.SpeedSuperfast>
+  <Rimling.Colony.PreviewSpeed>Ustaw prędkość gry na: {0}</Rimling.Colony.PreviewSpeed>
+  <Rimling.Colony.ChangeSpeed>Prędkość gry: {0} → {1}</Rimling.Colony.ChangeSpeed>
+  <Rimling.Colony.PreviewForbid>Zabroń {0}</Rimling.Colony.PreviewForbid>
+  <Rimling.Colony.PreviewAllow>Zezwól na {0}</Rimling.Colony.PreviewAllow>
+  <Rimling.Colony.ChangeForbid>Zabronione: {0}</Rimling.Colony.ChangeForbid>
+  <Rimling.Colony.ChangeAllow>Dozwolone: {0}</Rimling.Colony.ChangeAllow>
+  <Rimling.Colony.Act_harvest>zbierz plony</Rimling.Colony.Act_harvest>
+  <Rimling.Colony.Act_cut>zetnij rośliny</Rimling.Colony.Act_cut>
+  <Rimling.Colony.Act_chop_wood>rąb drewno</Rimling.Colony.Act_chop_wood>
+  <Rimling.Colony.Act_mine>kop</Rimling.Colony.Act_mine>
+  <Rimling.Colony.Act_deconstruct>rozbierz</Rimling.Colony.Act_deconstruct>
+  <Rimling.Colony.Act_haul>przenieś do magazynu</Rimling.Colony.Act_haul>
+  <Rimling.Colony.Act_hunt>poluj</Rimling.Colony.Act_hunt>
+  <Rimling.Colony.Act_tame>oswajaj</Rimling.Colony.Act_tame>
+  <Rimling.Colony.Act_cancel>anuluj rozkazy</Rimling.Colony.Act_cancel>
+  <Rimling.Colony.PreviewDesignate>Rozkaz: {0} ({1} celów)</Rimling.Colony.PreviewDesignate>
+  <Rimling.Colony.ChangeDesignate>Wydano rozkaz: {0} ({1} celów)</Rimling.Colony.ChangeDesignate>
+  <Rimling.Colony.WarnManhunter>Ostrożnie: {0} może się bronić podczas polowania (szansa: {1}).</Rimling.Colony.WarnManhunter>
+  <Rimling.Colony.UndoDesignate>Cofnij rozkazy</Rimling.Colony.UndoDesignate>
+  <Rimling.Colony.PreviewBlueprints>Postaw {0} planów budowy: {1}</Rimling.Colony.PreviewBlueprints>
+  <Rimling.Colony.PreviewReplaces>(zastępuje {0} istniejących planów)</Rimling.Colony.PreviewReplaces>
+  <Rimling.Colony.Shortage>Jeszcze za mało {0}: potrzeba {1}, w magazynie {2}.</Rimling.Colony.Shortage>
+  <Rimling.Colony.ChangeBlueprint>Zaplanowano: {0} w {1}</Rimling.Colony.ChangeBlueprint>
+  <Rimling.Colony.ChangeBlueprints>Zaplanowano {0} planów budowy</Rimling.Colony.ChangeBlueprints>
+  <Rimling.Colony.UndoBlueprints>Usuń jeszcze niewybudowane plany</Rimling.Colony.UndoBlueprints>
+  <Rimling.Colony.PreviewRoom>Zbuduj pokój ({0}x{1}) w {2}: ściany z: {3}, drzwi w stronę: {4}.</Rimling.Colony.PreviewRoom>
+  <Rimling.Colony.PreviewRoomFurniture>Meble: {0}.</Rimling.Colony.PreviewRoomFurniture>
+  <Rimling.Colony.ChangeRoom>Zaplanowano pokój ({0}x{1}) w {2} ({3} planów)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>(Rimling wybrał miejsce. Jest zaznaczone na mapie.)</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>Zbuduj {0} pomieszczeń jako jeden budynek ({1}x{2} pól) w {3}: {4}. Ściany z: {5}.</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>Zbuduj pokój ({0}x{1} pól) w {2}: {3}. Ściany z: {4}.</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>{0} szt. mebli.</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>Zaplanowano {0} pomieszczeń ({1}x{2}) w {3} ({4} planów)</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>sypialnia</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>koszary</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>kuchnia</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>chłodnia</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>jadalnia</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>szpital</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>magazyn</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>warsztat</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>laboratorium</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>więzienie</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>pokój</Rimling.Colony.Role_other>
+  <Rimling.Colony.PreviewStockpile>Utwórz strefę składowania ({0} pól) w {1}</Rimling.Colony.PreviewStockpile>
+  <Rimling.Colony.PreviewGrowing>Utwórz strefę uprawną ({0} pól) w {1} dla: {2}</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.ChangeZoneCreated>Utworzono: {0} ({1} pól)</Rimling.Colony.ChangeZoneCreated>
+  <Rimling.Colony.UndoZone>Usuń nową strefę</Rimling.Colony.UndoZone>
+  <Rimling.Colony.PreviewHomeAdd>Dodaj {0} pól do obszaru domowego</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>Usuń {0} pól z obszaru domowego</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>Obszar domowy: +{0} pól</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>Obszar domowy: -{0} pól</Rimling.Colony.ChangeHomeRemove>
+</LanguageData>

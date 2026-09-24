@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cheats.Error.PawnIdNotFound>Rimling більше не може знайти нікого з ID {0}.</Rimling.Cheats.Error.PawnIdNotFound>
+  <Rimling.Cheats.Error.PawnNameRequired>Скажи Rimling, кого ти маєш на увазі. Поруч: {0}.</Rimling.Cheats.Error.PawnNameRequired>
+  <Rimling.Cheats.Error.PawnAmbiguous>Кілька збігів для «{0}»: {1}. Уточни, будь ласка.</Rimling.Cheats.Error.PawnAmbiguous>
+  <Rimling.Cheats.Error.PawnNotFound>Rimling не може знайти нікого на ім'я «{0}». Поруч: {1}.</Rimling.Cheats.Error.PawnNotFound>
+  <Rimling.Cheats.Error.NoColonistsHere>зараз тут немає кого вибрати</Rimling.Cheats.Error.NoColonistsHere>
+  <Rimling.Cheats.Preview.EditPawn>Rimling хоче змінити {0}: {1}.</Rimling.Cheats.Preview.EditPawn>
+  <Rimling.Cheats.Preview.Heal>Rimling хоче повністю зцілити {0}.</Rimling.Cheats.Preview.Heal>
+  <Rimling.Cheats.Word.AllColonists>усі поселенці</Rimling.Cheats.Word.AllColonists>
+  <Rimling.Cheats.Preview.Inspire>Rimling хоче окрилити {0} спалахом натхнення.</Rimling.Cheats.Preview.Inspire>
+  <Rimling.Cheats.Preview.GiveItems>Rimling хоче скинути подарунок біля поселення: {0}.</Rimling.Cheats.Preview.GiveItems>
+  <Rimling.Cheats.Preview.SpawnPawns>Rimling хоче доправити {0}x {1} ({2}).</Rimling.Cheats.Preview.SpawnPawns>
+  <Rimling.Cheats.Preview.FireIncident>Rimling хоче запустити подію: {0}.</Rimling.Cheats.Preview.FireIncident>
+  <Rimling.Cheats.Preview.StartCondition>Rimling хоче розпочати світову подію: {0}, на {1} год.</Rimling.Cheats.Preview.StartCondition>
+  <Rimling.Cheats.Preview.SetWeather>Rimling хоче змінити погоду на {0}.</Rimling.Cheats.Preview.SetWeather>
+  <Rimling.Cheats.Preview.SetFactor>Rimling хоче встановити {0} на {1}.</Rimling.Cheats.Preview.SetFactor>
+  <Rimling.Cheats.Preview.AffectGoodwill>Rimling хоче змінити ставлення {0} до тебе на {1}.</Rimling.Cheats.Preview.AffectGoodwill>
+  <Rimling.Cheats.Preview.FinishResearch>Rimling хоче миттєво завершити дослідження: {0}.</Rimling.Cheats.Preview.FinishResearch>
+  <Rimling.Cheats.Preview.GroupAction>Rimling хоче {0} усіх у цій групі: {1}.</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.FireRaid>Rimling хоче нацькувати напад: {0} десь на {1} очок.</Rimling.Cheats.Preview.FireRaid>
+  <Rimling.Cheats.Preview.Inflict>Rimling хоче накласти «{0}» на: {1}.</Rimling.Cheats.Preview.Inflict>
+  <Rimling.Cheats.Preview.OfferPactFallback>У Rimling є для тебе пропозиція…</Rimling.Cheats.Preview.OfferPactFallback>
+  <Rimling.Cheats.Undo.EditPawn>Скасувати: відновити навички/риси/вік {0}</Rimling.Cheats.Undo.EditPawn>
+  <Rimling.Cheats.Undo.SetWeather>Скасувати: повернути погоду {0}</Rimling.Cheats.Undo.SetWeather>
+  <Rimling.Cheats.Undo.SetFactor>Скасувати: повернути {0} на {1}</Rimling.Cheats.Undo.SetFactor>
+  <Rimling.Cheats.Msg.WeatherChanged>Небо тремтить — погода змінюється на {0}.</Rimling.Cheats.Msg.WeatherChanged>
+  <Rimling.Cheats.Msg.FactorChanged>Щось змінюється за лаштунками: {0} тепер {1}.</Rimling.Cheats.Msg.FactorChanged>
+  <Rimling.Cheats.Msg.GoodwillChanged>Ставлення {0} до тебе змінюється на {1} (тепер {2}).</Rimling.Cheats.Msg.GoodwillChanged>
+  <Rimling.Cheats.Msg.ResearchFinished>Раптове осяяння! Дослідження «{0}» завершено.</Rimling.Cheats.Msg.ResearchFinished>
+  <Rimling.Cheats.Msg.PactPriceCollected>Настав час розплати за пакт: {0}.</Rimling.Cheats.Msg.PactPriceCollected>
+  <Rimling.Cheats.Msg.PactBoonFailed>Пакт зірвався — обіцяний дарунок не відбувся, тож платити нічого не треба ({0}).</Rimling.Cheats.Msg.PactBoonFailed>
+  <Rimling.Cheats.Pact.BoonLine>Ти отримуєш одразу: {0}</Rimling.Cheats.Pact.BoonLine>
+  <Rimling.Cheats.Pact.PriceLine>Плата, яку треба внести через {1}: {0}</Rimling.Cheats.Pact.PriceLine>
+  <Rimling.Cheats.Msg.PactPriceWaived>Плату за пакт не вдалося стягнути, тож її пробачено: {0}.</Rimling.Cheats.Msg.PactPriceWaived>
+  <Rimling.Cheats.Msg.PactPriceForbidden>Настав час платити за пакт, але ти більше не дозволяєш Rimling це робити, тож плату пробачено: {0}.</Rimling.Cheats.Msg.PactPriceForbidden>
+  <Rimling.Cheats.Msg.PactPlaceGone>Місця, де було укладено пакт, більше немає, тож плату пробачено: {0}.</Rimling.Cheats.Msg.PactPlaceGone>
+  <Rimling.Cheats.Msg.PactForeign>Пакт у цьому збереженні було укладено не на цьому комп'ютері, тому Rimling скасовує його: {0}.</Rimling.Cheats.Msg.PactForeign>
+  <Rimling.Cheats.Msg.PactWrongPlace>Пакт призначався для іншого місця, тому не відбувся. Платити нічого не треба ({0}).</Rimling.Cheats.Msg.PactWrongPlace>
+  <Rimling.Cheats.Msg.PactNotAllowedNow>Пакт зірвався: ти більше не дозволяєш того, що для нього потрібно. Платити нічого не треба ({0}).</Rimling.Cheats.Msg.PactNotAllowedNow>
+  <Rimling.Cheats.Msg.PactCancelled>Пакт скасовано, платити нічого не треба: {0}.</Rimling.Cheats.Msg.PactCancelled>
+  <Rimling.Cheats.Change.Incident>Подію активовано: {0}</Rimling.Cheats.Change.Incident>
+  <Rimling.Cheats.Change.Condition>Світову подію розпочато: {0} ({1} год)</Rimling.Cheats.Change.Condition>
+  <Rimling.Cheats.Change.Weather>Погоду змінено на {0}</Rimling.Cheats.Change.Weather>
+  <Rimling.Cheats.Change.Delivered>Доправлено транспортною капсулою: {0}</Rimling.Cheats.Change.Delivered>
+  <Rimling.Cheats.Change.Spawned>{0}x {1} прибули ({2})</Rimling.Cheats.Change.Spawned>
+  <Rimling.Cheats.Change.Factor>Налаштування складності змінено: {0} тепер {1}</Rimling.Cheats.Change.Factor>
+  <Rimling.Cheats.Change.Goodwill>Ставлення {0} до тебе: {1} (тепер {2})</Rimling.Cheats.Change.Goodwill>
+  <Rimling.Cheats.Change.Research>Дослідження завершено: {0}</Rimling.Cheats.Change.Research>
+  <Rimling.Cheats.Change.Raid>Надіслано напад: {0} приблизно на {1} очок</Rimling.Cheats.Change.Raid>
+  <Rimling.Cheats.Change.Inflicted>«{0}» накладено на: {1}</Rimling.Cheats.Change.Inflicted>
+  <Rimling.Cheats.Change.Group>Група «{1}»: {0} (зачепило {2})</Rimling.Cheats.Change.Group>
+  <Rimling.Cheats.Change.Healed>{0} повністю зцілено</Rimling.Cheats.Change.Healed>
+  <Rimling.Cheats.Change.HealedCount>{0} поселенців повністю зцілено</Rimling.Cheats.Change.HealedCount>
+  <Rimling.Cheats.Change.Inspired>{0} отримує натхнення: {1}</Rimling.Cheats.Change.Inspired>
+  <Rimling.Cheats.Change.Skill>{0}: {1} встановлено на рівень {2}</Rimling.Cheats.Change.Skill>
+  <Rimling.Cheats.Change.Passion>{0}: пристрасть до {1} тепер {2}</Rimling.Cheats.Change.Passion>
+  <Rimling.Cheats.Change.TraitAdded>{0} отримує рису «{1}»</Rimling.Cheats.Change.TraitAdded>
+  <Rimling.Cheats.Change.TraitRemoved>{0} втрачає рису «{1}»</Rimling.Cheats.Change.TraitRemoved>
+  <Rimling.Cheats.Change.BadHediffsRemoved>{0}: усунуто проблем зі здоров'ям: {1}</Rimling.Cheats.Change.BadHediffsRemoved>
+  <Rimling.Cheats.Change.HediffAdded>{0} тепер має: {1}</Rimling.Cheats.Change.HediffAdded>
+  <Rimling.Cheats.Change.Age>{0}: вік тепер становить {1} р.</Rimling.Cheats.Change.Age>
+  <Rimling.Cheats.Change.Weapon>{0} тепер озброєний: {1}</Rimling.Cheats.Change.Weapon>
+  <Rimling.Cheats.Change.OldWeapon>{0} відкладає стару зброю: {1}</Rimling.Cheats.Change.OldWeapon>
+  <Rimling.Cheats.Change.Apparel>{0} тепер носить: {1}</Rimling.Cheats.Change.Apparel>
+  <Rimling.Cheats.Change.Inventory>{0} несе із собою: {1}</Rimling.Cheats.Change.Inventory>
+  <Rimling.Cheats.EditPart.Skills>навички ({0})</Rimling.Cheats.EditPart.Skills>
+  <Rimling.Cheats.EditPart.Passions>пристрасті ({0})</Rimling.Cheats.EditPart.Passions>
+  <Rimling.Cheats.EditPart.TraitsAdd>нові риси: {0}</Rimling.Cheats.EditPart.TraitsAdd>
+  <Rimling.Cheats.EditPart.TraitsRemove>прибрати риси: {0}</Rimling.Cheats.EditPart.TraitsRemove>
+  <Rimling.Cheats.EditPart.Heal>повністю зцілити</Rimling.Cheats.EditPart.Heal>
+  <Rimling.Cheats.EditPart.RemoveBad>прибрати всі проблеми зі здоров'ям</Rimling.Cheats.EditPart.RemoveBad>
+  <Rimling.Cheats.EditPart.AddHediff>накласти: {0}</Rimling.Cheats.EditPart.AddHediff>
+  <Rimling.Cheats.EditPart.Age>вік {0}</Rimling.Cheats.EditPart.Age>
+  <Rimling.Cheats.EditPart.Weapon>зброя: {0}</Rimling.Cheats.EditPart.Weapon>
+  <Rimling.Cheats.EditPart.Apparel>одяг: {0}</Rimling.Cheats.EditPart.Apparel>
+  <Rimling.Cheats.EditPart.Inventory>речі з собою: {0}</Rimling.Cheats.EditPart.Inventory>
+  <Rimling.Cheats.Word.On>увімк.</Rimling.Cheats.Word.On>
+  <Rimling.Cheats.Word.Off>вимк.</Rimling.Cheats.Word.Off>
+  <Rimling.Cheats.Word.RandomEnemy>випадкова ворожа фракція</Rimling.Cheats.Word.RandomEnemy>
+  <Rimling.Cheats.Action.heal>зцілити</Rimling.Cheats.Action.heal>
+  <Rimling.Cheats.Action.recruit>завербувати</Rimling.Cheats.Action.recruit>
+  <Rimling.Cheats.Action.tame>приручити</Rimling.Cheats.Action.tame>
+  <Rimling.Cheats.Action.release>відпустити</Rimling.Cheats.Action.release>
+  <Rimling.Cheats.Action.down>знерухомити</Rimling.Cheats.Action.down>
+  <Rimling.Cheats.Action.wound>поранити</Rimling.Cheats.Action.wound>
+  <Rimling.Cheats.Action.kill>вбити</Rimling.Cheats.Action.kill>
+  <Rimling.Cheats.Action.enslave>поневолити</Rimling.Cheats.Action.enslave>
+  <Rimling.Cheats.Group.colonists>поселенці</Rimling.Cheats.Group.colonists>
+  <Rimling.Cheats.Group.prisoners>в'язні</Rimling.Cheats.Group.prisoners>
+  <Rimling.Cheats.Group.slaves>раби</Rimling.Cheats.Group.slaves>
+  <Rimling.Cheats.Group.enemies>вороги</Rimling.Cheats.Group.enemies>
+  <Rimling.Cheats.Group.raiders>нападники</Rimling.Cheats.Group.raiders>
+  <Rimling.Cheats.Group.downed_enemies>знерухомлені вороги</Rimling.Cheats.Group.downed_enemies>
+  <Rimling.Cheats.Group.wild_animals>дикі тварини</Rimling.Cheats.Group.wild_animals>
+  <Rimling.Cheats.Group.all_humans>усі люди</Rimling.Cheats.Group.all_humans>
+  <Rimling.Cheats.Passion.none>немає</Rimling.Cheats.Passion.none>
+  <Rimling.Cheats.Passion.minor>інтерес</Rimling.Cheats.Passion.minor>
+  <Rimling.Cheats.Passion.major>пристрасть</Rimling.Cheats.Passion.major>
+  <Rimling.Cheats.SpawnMode.join>вони приєднуються до тебе</Rimling.Cheats.SpawnMode.join>
+  <Rimling.Cheats.SpawnMode.gift>як подарунок</Rimling.Cheats.SpawnMode.gift>
+  <Rimling.Cheats.SpawnMode.prisoner>як в'язні</Rimling.Cheats.SpawnMode.prisoner>
+  <Rimling.Cheats.SpawnMode.corpse>як трупи</Rimling.Cheats.SpawnMode.corpse>
+  <Rimling.Cheats.SpawnMode.hostile>як нападники</Rimling.Cheats.SpawnMode.hostile>
+  <Rimling.Cheats.Target.random>випадковий поселенець</Rimling.Cheats.Target.random>
+  <Rimling.Cheats.Target.all>усі поселенці</Rimling.Cheats.Target.all>
+  <Rimling.Cheats.Target.worst>найтяжче поранений поселенець</Rimling.Cheats.Target.worst>
+</LanguageData>

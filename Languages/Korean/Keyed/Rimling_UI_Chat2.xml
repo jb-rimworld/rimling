@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.C2.BrainVia>{0} 경유 · {1}</Rimling.UI.C2.BrainVia>
+  <Rimling.UI.C2.BrainViaNoModel>{0} 경유</Rimling.UI.C2.BrainViaNoModel>
+  <Rimling.UI.C2.BrainNone>AI 두뇌 미설정 (반려동물 모드)</Rimling.UI.C2.BrainNone>
+  <Rimling.UI.C2.BrainTipNone>Rimling에게 아직 AI 두뇌가 없어서 대화하거나 도와줄 수 없어요. 채팅창의 버튼이나 모드 설정에서 설정해 보세요.</Rimling.UI.C2.BrainTipNone>
+  <Rimling.UI.C2.BrainTipOpenRouter>Rimling은 OpenRouter를 통해 {0}(으)로 생각해요.\n\n답변할 때마다 OpenRouter 크레딧이 조금씩 차감돼요. 얼마나 드는지는 채팅창 하단에서 확인할 수 있어요.\n\n두뇌는 모드 설정에서 변경할 수 있어요.</Rimling.UI.C2.BrainTipOpenRouter>
+  <Rimling.UI.C2.BrainTipCli>Rimling은 {0} ({1})(으)로 생각해요.\n\n보유 중인 {2} 구독으로 실행되므로 생각하는 데 OpenRouter 비용은 들지 않지만, 구독 이용 한도에 포함돼요.\n\n프로그램과 모델은 모드 설정에서 변경할 수 있어요.</Rimling.UI.C2.BrainTipCli>
+  <Rimling.UI.C2.BrainTipCompat>Rimling은 {0} ({1})에 연결된 Claude Code 프로그램으로 생각해요.\n\nOpenRouter가 아닌 해당 {0} API 키로 요금이 청구돼요.\n\n모드 설정에서 이 설정을 변경할 수 있어요.</Rimling.UI.C2.BrainTipCompat>
+  <Rimling.UI.C2.BrainTipCustom>Rimling은 자체 서버({1})의 {0}(으)로 생각해요.\n\nOpenRouter가 아닌 해당 서버 제공업체에서 요금이 청구돼요.\n\n모드 설정에서 이 설정을 변경할 수 있어요.</Rimling.UI.C2.BrainTipCustom>
+  <Rimling.UI.C2.DefaultModel>기본 모델</Rimling.UI.C2.DefaultModel>
+  <Rimling.UI.C2.CustomApi>자체 서버</Rimling.UI.C2.CustomApi>
+  <Rimling.UI.C2.CompatName>Claude Code + {0}</Rimling.UI.C2.CompatName>
+  <Rimling.UI.C2.CliName.QwenCode>Qwen Code</Rimling.UI.C2.CliName.QwenCode>
+  <Rimling.UI.C2.CliName.ClaudeCompatible>Claude Code (다른 제공업체)</Rimling.UI.C2.CliName.ClaudeCompatible>
+  <Rimling.UI.C2.SubQwen>Qwen</Rimling.UI.C2.SubQwen>
+  <Rimling.UI.C2.CostCompat>{0}에서 청구 (해당 API 키 사용)</Rimling.UI.C2.CostCompat>
+  <Rimling.UI.C2.Provider.minimax>MiniMax</Rimling.UI.C2.Provider.minimax>
+  <Rimling.UI.C2.Provider.zai>Z.ai (GLM)</Rimling.UI.C2.Provider.zai>
+  <Rimling.UI.C2.Provider.moonshot>Kimi (Moonshot)</Rimling.UI.C2.Provider.moonshot>
+  <Rimling.UI.C2.Provider.deepseek>DeepSeek</Rimling.UI.C2.Provider.deepseek>
+  <Rimling.UI.C2.Provider.custom>자체 엔드포인트</Rimling.UI.C2.Provider.custom>
+  <Rimling.UI.C2.PlanDo>진행해요</Rimling.UI.C2.PlanDo>
+  <Rimling.UI.C2.PlanNotNow>지금은 안 할래요</Rimling.UI.C2.PlanNotNow>
+  <Rimling.UI.C2.PlanTrust>{0}분 동안 모두 허용</Rimling.UI.C2.PlanTrust>
+  <Rimling.UI.C2.PlanDoTip>Rimling이 이번 단계만 처리하고 다음번에 다시 물어봐요.</Rimling.UI.C2.PlanDoTip>
+  <Rimling.UI.C2.PlanNotNowTip>Rimling이 이 작업을 하지 않아요.</Rimling.UI.C2.PlanNotNowTip>
+  <Rimling.UI.C2.PlanTrustTip>이 작업을 진행하고, 다음 {0}분 동안 Rimling이 묻지 않고 행동하도록 허용해요.\n\n채팅창 상단에서 언제든지 종료할 수 있어요. Rimling이 변경한 모든 내용은 "Rimling이 한 일"에 표시되며 거기서 되돌릴 수 있어요.</Rimling.UI.C2.PlanTrustTip>
+  <Rimling.UI.C2.TrustActive>Rimling이 묻지 않고 행동 가능: {0} 남음</Rimling.UI.C2.TrustActive>
+  <Rimling.UI.C2.TrustTip>Rimling이 당분간 묻지 않고 행동하도록 허용했어요. 변경된 모든 내용은 "Rimling이 한 일"에 표시되며 거기서 되돌릴 수 있어요.</Rimling.UI.C2.TrustTip>
+  <Rimling.UI.C2.TrustStop>지금 종료</Rimling.UI.C2.TrustStop>
+  <Rimling.UI.C2.TrustStopTip>자유 허용을 즉시 종료해요. 이후에는 기존 승인 설정이 다시 적용돼요.</Rimling.UI.C2.TrustStopTip>
+  <Rimling.UI.C2.TrustStopped>완료: Rimling이 다시 기존 승인 설정을 따라요.</Rimling.UI.C2.TrustStopped>
+  <Rimling.UI.C2.TempAuto>Rimling이 관리 중: {0} 남음</Rimling.UI.C2.TempAuto>
+  <Rimling.UI.C2.TempAutoTip>Rimling에게 잠시 관리를 맡겼어요. 시간이 끝날 때까지 스스로 정착지를 돌봐요.</Rimling.UI.C2.TempAutoTip>
+  <Rimling.UI.C2.TempAutoStop>직접 관리</Rimling.UI.C2.TempAutoStop>
+  <Rimling.UI.C2.TempAutoStopTip>Rimling의 자율 제어를 즉시 중단해요.</Rimling.UI.C2.TempAutoStopTip>
+  <Rimling.UI.C2.TempAutoStopped>이제 다시 직접 관리해요.</Rimling.UI.C2.TempAutoStopped>
+</LanguageData>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Colony.PreviewProblem>Так не выйдет: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>Похоже, это не сработает. Rimling объяснит тебе в чате почему.</Rimling.Colony.PreviewProblemGeneric>
+  <Rimling.Colony.ListMore>{0} и ещё {1}</Rimling.Colony.ListMore>
+  <Rimling.Colony.Off>выкл.</Rimling.Colony.Off>
+  <Rimling.Colony.Nothing>ничего</Rimling.Colony.Nothing>
+  <Rimling.Colony.Unrestricted>без ограничений</Rimling.Colony.Unrestricted>
+  <Rimling.Colony.ThingsCount>{0} предм.</Rimling.Colony.ThingsCount>
+  <Rimling.Colony.DirNorth>север</Rimling.Colony.DirNorth>
+  <Rimling.Colony.DirEast>восток</Rimling.Colony.DirEast>
+  <Rimling.Colony.DirSouth>юг</Rimling.Colony.DirSouth>
+  <Rimling.Colony.DirWest>запад</Rimling.Colony.DirWest>
+  <Rimling.Colony.UndoRestore>Вернуть как было</Rimling.Colony.UndoRestore>
+  <Rimling.Colony.PreviewWork>Изменить приоритеты работы: {0}</Rimling.Colony.PreviewWork>
+  <Rimling.Colony.PreviewManualOn>(Для этого включим ручные приоритеты.)</Rimling.Colony.PreviewManualOn>
+  <Rimling.Colony.ChangeWork>{0}: {1} {2} → {3}</Rimling.Colony.ChangeWork>
+  <Rimling.Colony.ChangeManualOn>Ручные приоритеты работы включены</Rimling.Colony.ChangeManualOn>
+  <Rimling.Colony.PreviewSchedule>Изменить расписание для {0}: {1}</Rimling.Colony.PreviewSchedule>
+  <Rimling.Colony.ChangeSchedule>{0}: расписание {1}</Rimling.Colony.ChangeSchedule>
+  <Rimling.Colony.PreviewResearch>Начать исследование: {0}</Rimling.Colony.PreviewResearch>
+  <Rimling.Colony.ChangeResearch>Исследования: {0} → {1}</Rimling.Colony.ChangeResearch>
+  <Rimling.Colony.UndoResearch>Вернуться к предыдущему исследованию ({0})</Rimling.Colony.UndoResearch>
+  <Rimling.Colony.ModeForever>бесконечно</Rimling.Colony.ModeForever>
+  <Rimling.Colony.ModeCount>{0} раз</Rimling.Colony.ModeCount>
+  <Rimling.Colony.ModeTarget>пока не будет {0}</Rimling.Colony.ModeTarget>
+  <Rimling.Colony.PreviewAddBill>Добавить задание «{1}» ({2}) на {0}</Rimling.Colony.PreviewAddBill>
+  <Rimling.Colony.ChangeBillAdded>{0}: новое задание «{1}» ({2})</Rimling.Colony.ChangeBillAdded>
+  <Rimling.Colony.PreviewModifyBill>Изменить задание «{1}» на {0}: {2}</Rimling.Colony.PreviewModifyBill>
+  <Rimling.Colony.ChangeBillModified>{0}: задание «{1}» изменено: {2}</Rimling.Colony.ChangeBillModified>
+  <Rimling.Colony.BillSuspended>на паузе</Rimling.Colony.BillSuspended>
+  <Rimling.Colony.BillResumed>возобновлено</Rimling.Colony.BillResumed>
+  <Rimling.Colony.PreviewRemoveBill>Удалить задание «{1}» с {0}</Rimling.Colony.PreviewRemoveBill>
+  <Rimling.Colony.ChangeBillRemoved>{0}: задание «{1}» удалено</Rimling.Colony.ChangeBillRemoved>
+  <Rimling.Colony.UndoRemoveBill>Снова удалить новое задание</Rimling.Colony.UndoRemoveBill>
+  <Rimling.Colony.UndoRestoreBill>Вернуть задание</Rimling.Colony.UndoRestoreBill>
+  <Rimling.Colony.PreviewDraft>Призвать к оружию: {0}</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>Распустить {0}</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0}: в боевом режиме</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0}: боевой режим снят</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>Снова призвать к оружию</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>Снова распустить</Rimling.Colony.UndoUndraft>
+  <Rimling.Colony.PreviewMove>Отправить {0} в {1}</Rimling.Colony.PreviewMove>
+  <Rimling.Colony.PreviewMoveDraft>(Сначала переведём в боевой режим.)</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.ChangeMove>{0} идёт в {1}</Rimling.Colony.ChangeMove>
+  <Rimling.Colony.PreviewArea>Разрешённая область для {0}: {1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}: разрешённая область {1} → {2}</Rimling.Colony.ChangeArea>
+  <Rimling.Colony.KindApparel>одежда</Rimling.Colony.KindApparel>
+  <Rimling.Colony.KindFood>еда</Rimling.Colony.KindFood>
+  <Rimling.Colony.KindDrug>наркотики</Rimling.Colony.KindDrug>
+  <Rimling.Colony.PreviewPolicy>Назначить для {0} политику «{2}» ({1})</Rimling.Colony.PreviewPolicy>
+  <Rimling.Colony.ChangePolicy>{0}: политика ({1}) {2} → {3}</Rimling.Colony.ChangePolicy>
+  <Rimling.Colony.SpeedPaused>пауза</Rimling.Colony.SpeedPaused>
+  <Rimling.Colony.SpeedNormal>обычная</Rimling.Colony.SpeedNormal>
+  <Rimling.Colony.SpeedFast>быстрая</Rimling.Colony.SpeedFast>
+  <Rimling.Colony.SpeedSuperfast>очень быстрая</Rimling.Colony.SpeedSuperfast>
+  <Rimling.Colony.PreviewSpeed>Поставить скорость игры на {0}</Rimling.Colony.PreviewSpeed>
+  <Rimling.Colony.ChangeSpeed>Скорость игры: {0} → {1}</Rimling.Colony.ChangeSpeed>
+  <Rimling.Colony.PreviewForbid>Запретить {0}</Rimling.Colony.PreviewForbid>
+  <Rimling.Colony.PreviewAllow>Разрешить {0}</Rimling.Colony.PreviewAllow>
+  <Rimling.Colony.ChangeForbid>Запрещено: {0}</Rimling.Colony.ChangeForbid>
+  <Rimling.Colony.ChangeAllow>Разрешено: {0}</Rimling.Colony.ChangeAllow>
+  <Rimling.Colony.Act_harvest>собрать урожай</Rimling.Colony.Act_harvest>
+  <Rimling.Colony.Act_cut>срезать растения</Rimling.Colony.Act_cut>
+  <Rimling.Colony.Act_chop_wood>рубить деревья</Rimling.Colony.Act_chop_wood>
+  <Rimling.Colony.Act_mine>добывать</Rimling.Colony.Act_mine>
+  <Rimling.Colony.Act_deconstruct>разобрать</Rimling.Colony.Act_deconstruct>
+  <Rimling.Colony.Act_haul>отнести на склад</Rimling.Colony.Act_haul>
+  <Rimling.Colony.Act_hunt>охотиться</Rimling.Colony.Act_hunt>
+  <Rimling.Colony.Act_tame>приручить</Rimling.Colony.Act_tame>
+  <Rimling.Colony.Act_cancel>отменить приказы</Rimling.Colony.Act_cancel>
+  <Rimling.Colony.PreviewDesignate>Приказ: {0} (целей: {1})</Rimling.Colony.PreviewDesignate>
+  <Rimling.Colony.ChangeDesignate>Назначено: {0} (целей: {1})</Rimling.Colony.ChangeDesignate>
+  <Rimling.Colony.WarnManhunter>Осторожно: {0} может напасть при охоте (шанс: {1}).</Rimling.Colony.WarnManhunter>
+  <Rimling.Colony.UndoDesignate>Отменить приказы</Rimling.Colony.UndoDesignate>
+  <Rimling.Colony.PreviewBlueprints>Разместить чертежи ({0}): {1}</Rimling.Colony.PreviewBlueprints>
+  <Rimling.Colony.PreviewReplaces>(заменит чертежей: {0})</Rimling.Colony.PreviewReplaces>
+  <Rimling.Colony.Shortage>Пока не хватает ресурса «{0}»: нужно {1}, на складе {2}.</Rimling.Colony.Shortage>
+  <Rimling.Colony.ChangeBlueprint>Запланировано: {0} на {1}</Rimling.Colony.ChangeBlueprint>
+  <Rimling.Colony.ChangeBlueprints>Запланировано чертежей: {0}</Rimling.Colony.ChangeBlueprints>
+  <Rimling.Colony.UndoBlueprints>Убрать ещё не построенные чертежи</Rimling.Colony.UndoBlueprints>
+  <Rimling.Colony.PreviewRoom>Построить комнату {0}x{1} на {2}: стены из {3}, дверь на {4}.</Rimling.Colony.PreviewRoom>
+  <Rimling.Colony.PreviewRoomFurniture>Мебель: {0}.</Rimling.Colony.PreviewRoomFurniture>
+  <Rimling.Colony.ChangeRoom>Запланирована комната {0}x{1} на {2} ({3} черт.)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>(Rimling выбрал место. Оно отмечено на карте.)</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>Построить {0} комнат одним зданием ({1}x{2} кл.) на {3}: {4}. Стены из {5}.</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>Построить комнату ({0}x{1} кл.) на {2}: {3}. Стены из {4}.</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>Мебель: {0} шт.</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>Запланировано комнат: {0} ({1}x{2}) на {3} ({4} черт.)</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>спальня</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>барак</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>кухня</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>морозилка</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>столовая</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>госпиталь</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>склад</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>мастерская</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>лаборатория</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>тюрьма</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>комната</Rimling.Colony.Role_other>
+  <Rimling.Colony.PreviewStockpile>Создать склад на {0} кл. на {1}</Rimling.Colony.PreviewStockpile>
+  <Rimling.Colony.PreviewGrowing>Создать зону посадок на {0} кл. на {1} для {2}</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.ChangeZoneCreated>Создана зона {0} ({1} кл.)</Rimling.Colony.ChangeZoneCreated>
+  <Rimling.Colony.UndoZone>Снова удалить новую зону</Rimling.Colony.UndoZone>
+  <Rimling.Colony.PreviewHomeAdd>Добавить {0} кл. в домашнюю область</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>Убрать {0} кл. из домашней области</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>Домашняя область: +{0} кл.</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>Домашняя область: -{0} кл.</Rimling.Colony.ChangeHomeRemove>
+</LanguageData>

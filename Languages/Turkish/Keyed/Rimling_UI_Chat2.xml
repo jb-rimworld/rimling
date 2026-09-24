@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.C2.BrainVia>{0} üzerinden · {1}</Rimling.UI.C2.BrainVia>
+  <Rimling.UI.C2.BrainViaNoModel>{0} üzerinden</Rimling.UI.C2.BrainViaNoModel>
+  <Rimling.UI.C2.BrainNone>Yapay zeka beyni ayarlanmadı (evcil hayvan modu)</Rimling.UI.C2.BrainNone>
+  <Rimling.UI.C2.BrainTipNone>Rimling'in henüz bir yapay zeka beyni yok, bu yüzden sohbet edemez veya yardım edemez. Sohbet içindeki düğmeyle veya mod ayarlarından ayarlayabilirsin.</Rimling.UI.C2.BrainTipNone>
+  <Rimling.UI.C2.BrainTipOpenRouter>Rimling, OpenRouter üzerinden {0} ile düşünüyor.\n\nHer yanıt OpenRouter bakiyenden biraz harcar. Ne kadar harcadığı sohbetin altındaki satırda gösterilir.\n\nBeyni mod ayarlarından değiştirebilirsin.</Rimling.UI.C2.BrainTipOpenRouter>
+  <Rimling.UI.C2.BrainTipCli>Rimling, {0} ({1}) ile düşünüyor.\n\nBu kendi {2} aboneliğin üzerinden çalışır: düşünme için OpenRouter masrafı olmaz, ancak aboneliğinin sınırlarına sayılır.\n\nProgramı ve modeli mod ayarlarından değiştirebilirsin.</Rimling.UI.C2.BrainTipCli>
+  <Rimling.UI.C2.BrainTipCompat>Rimling, {0} ({1}) ile bağlı Claude Code programıyla düşünüyor.\n\n{0}, OpenRouter yerine oradaki API anahtarını faturalandırır.\n\nBunu mod ayarlarından değiştirebilirsin.</Rimling.UI.C2.BrainTipCompat>
+  <Rimling.UI.C2.BrainTipCustom>Rimling, kendi sunucundaki {0} ({1}) ile düşünüyor.\n\nOpenRouter yerine o sunucunun sağlayıcısı seni faturalandırır.\n\nBunu mod ayarlarından değiştirebilirsin.</Rimling.UI.C2.BrainTipCustom>
+  <Rimling.UI.C2.DefaultModel>varsayılan model</Rimling.UI.C2.DefaultModel>
+  <Rimling.UI.C2.CustomApi>kendi sunucun</Rimling.UI.C2.CustomApi>
+  <Rimling.UI.C2.CompatName>Claude Code + {0}</Rimling.UI.C2.CompatName>
+  <Rimling.UI.C2.CliName.QwenCode>Qwen Code</Rimling.UI.C2.CliName.QwenCode>
+  <Rimling.UI.C2.CliName.ClaudeCompatible>Claude Code (diğer sağlayıcı)</Rimling.UI.C2.CliName.ClaudeCompatible>
+  <Rimling.UI.C2.SubQwen>Qwen</Rimling.UI.C2.SubQwen>
+  <Rimling.UI.C2.CostCompat>{0} tarafından faturalandırılır (oradaki API anahtarın)</Rimling.UI.C2.CostCompat>
+  <Rimling.UI.C2.Provider.minimax>MiniMax</Rimling.UI.C2.Provider.minimax>
+  <Rimling.UI.C2.Provider.zai>Z.ai (GLM)</Rimling.UI.C2.Provider.zai>
+  <Rimling.UI.C2.Provider.moonshot>Kimi (Moonshot)</Rimling.UI.C2.Provider.moonshot>
+  <Rimling.UI.C2.Provider.deepseek>DeepSeek</Rimling.UI.C2.Provider.deepseek>
+  <Rimling.UI.C2.Provider.custom>kendi uç noktan</Rimling.UI.C2.Provider.custom>
+  <Rimling.UI.C2.PlanDo>Yap</Rimling.UI.C2.PlanDo>
+  <Rimling.UI.C2.PlanNotNow>Şimdi değil</Rimling.UI.C2.PlanNotNow>
+  <Rimling.UI.C2.PlanTrust>{0} dk her şeye izin ver</Rimling.UI.C2.PlanTrust>
+  <Rimling.UI.C2.PlanDoTip>Rimling yalnızca bu adımları yapar ve bir dahaki sefere tekrar sorar.</Rimling.UI.C2.PlanDoTip>
+  <Rimling.UI.C2.PlanNotNowTip>Rimling bunu yapmaz.</Rimling.UI.C2.PlanNotNowTip>
+  <Rimling.UI.C2.PlanTrustTip>Bunu yap ve Rimling'in önümüzdeki {0} dakika boyunca sormadan hareket etmesine izin ver.\n\nBunu sohbetin üst kısmından istediğin zaman sonlandırabilirsin. Rimling'in değiştirdiği her şey "Rimling ne yaptı" altında listelenir ve oradan geri alınabilir.</Rimling.UI.C2.PlanTrustTip>
+  <Rimling.UI.C2.TrustActive>Rimling sormadan hareket edebilir: kalan {0}</Rimling.UI.C2.TrustActive>
+  <Rimling.UI.C2.TrustTip>Rimling'e bir süreliğine sormadan hareket etme izni verdin. Değiştirdiği her şey "Rimling ne yaptı" altında listelenir ve oradan geri alınabilir.</Rimling.UI.C2.TrustTip>
+  <Rimling.UI.C2.TrustStop>Şimdi bitir</Rimling.UI.C2.TrustStop>
+  <Rimling.UI.C2.TrustStopTip>Serbest izni hemen sonlandırır. Ardından onay ayarın tekrar geçerli olur.</Rimling.UI.C2.TrustStopTip>
+  <Rimling.UI.C2.TrustStopped>Tamamlandı: Rimling yeniden onay ayarlarına uyuyor.</Rimling.UI.C2.TrustStopped>
+  <Rimling.UI.C2.TempAuto>Kontrol Rimling'de: kalan {0}</Rimling.UI.C2.TempAuto>
+  <Rimling.UI.C2.TempAutoTip>Rimling'den bir süreliğine yönetimi devralmasını istedin. Süre dolana kadar koloniyle kendi başına ilgilenir.</Rimling.UI.C2.TempAutoTip>
+  <Rimling.UI.C2.TempAutoStop>Geri al</Rimling.UI.C2.TempAutoStop>
+  <Rimling.UI.C2.TempAutoStopTip>Rimling'in kontrolleri yönetmesini hemen durdurur.</Rimling.UI.C2.TempAutoStopTip>
+  <Rimling.UI.C2.TempAutoStopped>Kontrol tekrar sende.</Rimling.UI.C2.TempAutoStopped>
+</LanguageData>

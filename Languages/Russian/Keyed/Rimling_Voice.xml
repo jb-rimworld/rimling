@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Voice.KeyCategoryLabel>Rimling</Rimling.Voice.KeyCategoryLabel>
+  <Rimling.Voice.KeyCategoryDesc>Клавиши для твоего маленького спутника Rimling.</Rimling.Voice.KeyCategoryDesc>
+  <Rimling.Voice.PushToTalkLabel>Говорить с Rimling (удерживать)</Rimling.Voice.PushToTalkLabel>
+  <Rimling.Voice.PushToTalkDesc>Удерживай эту клавишу и говори. Отпусти, чтобы отправить сказанное Rimling.</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>Говорить с Rimling (удерживать) — недоступно на Mac</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>Голосовой ввод не работает на Mac, потому что macOS не дает RimWorld доступ к микрофону. Просто пиши Rimling в чате.</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.Why.InputOff>Голосовой ввод выключен. Ты можешь включить его в настройках Rimling.</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>Поговорить со мной голосом на Mac не получится: macOS не дает RimWorld доступ к микрофону. Просто пиши мне в чат!</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.MacMic>macOS не дает RimWorld доступ к микрофону — пожалуйста, пиши текстом.</Rimling.Voice.Why.MacMic>
+  <Rimling.Voice.Why.MicBroken>В прошлый раз с твоего микрофона шла только тишина. Проверь, не выключен ли звук, и протестируй его в настройках Rimling — или просто пиши текстом.</Rimling.Voice.Why.MicBroken>
+  <Rimling.Voice.Why.NoConsent>Сначала разреши использование микрофона в настройках Rimling.</Rimling.Voice.Why.NoConsent>
+  <Rimling.Voice.Why.NoDevice>Я не нахожу микрофон.</Rimling.Voice.Why.NoDevice>
+  <Rimling.Voice.Why.NoStt>Распознавание речи еще не настроено. Для него нужен ключ OpenRouter или собственный голосовой сервис.</Rimling.Voice.Why.NoStt>
+  <Rimling.Voice.Why.SttOff>Распознавание речи выключено в настройках Rimling.</Rimling.Voice.Why.SttOff>
+  <Rimling.Voice.Why.Busy>Секундочку, я еще разбираю то, что ты сказал.</Rimling.Voice.Why.Busy>
+  <Rimling.Voice.HeardNothing>Я ничего не услышал.</Rimling.Voice.HeardNothing>
+  <Rimling.Voice.MicSilent>С твоего микрофона идет только тишина. Звук не выключен? Ты можешь протестировать его в настройках Rimling — или просто пиши текстом.</Rimling.Voice.MicSilent>
+  <Rimling.Voice.MicStartFailed>Не удалось включить микрофон.</Rimling.Voice.MicStartFailed>
+  <Rimling.Voice.SttFailed>Распознавание речи не сработало: {0}</Rimling.Voice.SttFailed>
+  <Rimling.Voice.ProbeOk>Твой микрофон работает!</Rimling.Voice.ProbeOk>
+  <Rimling.Voice.ProbeQuiet>Твой микрофон работает, но очень тихо. Говори погромче или подвинься поближе.</Rimling.Voice.ProbeQuiet>
+  <Rimling.Voice.ProbeBusy>Я уже слушаю — попробуй еще раз через секунду.</Rimling.Voice.ProbeBusy>
+  <Rimling.Voice.ProbeCancelled>Проверка микрофона отменена.</Rimling.Voice.ProbeCancelled>
+  <Rimling.Voice.DefaultTestText>Привет! Я Rimling. Ты меня слышишь?</Rimling.Voice.DefaultTestText>
+  <Rimling.Voice.TestOk>Звучит отлично! Голос: {0}</Rimling.Voice.TestOk>
+  <Rimling.Voice.TestBabbleOk>Это мой голос-бормотание. Чтобы включить настоящий голос, переключи озвучку в настройках.</Rimling.Voice.TestBabbleOk>
+  <Rimling.Voice.TestNoEngine>Голос недоступен: {0}</Rimling.Voice.TestNoEngine>
+  <Rimling.Voice.TestFailed>Проверка голоса не удалась: {0}</Rimling.Voice.TestFailed>
+  <Rimling.Voice.LinkWord>ссылка</Rimling.Voice.LinkWord>
+  <Rimling.Voice.Engine.OpenRouter>Голос OpenRouter ({0})</Rimling.Voice.Engine.OpenRouter>
+  <Rimling.Voice.Engine.OpenRouterStt>Распознавание речи OpenRouter ({0})</Rimling.Voice.Engine.OpenRouterStt>
+  <Rimling.Voice.Engine.Custom>твой собственный голосовой сервис</Rimling.Voice.Engine.Custom>
+  <Rimling.Voice.Engine.CustomStt>твой собственный сервис распознавания речи</Rimling.Voice.Engine.CustomStt>
+  <Rimling.Voice.Engine.System>встроенный голос твоего компьютера (бесплатно)</Rimling.Voice.Engine.System>
+  <Rimling.Voice.Tts.Off>Озвучка выключена.</Rimling.Voice.Tts.Off>
+  <Rimling.Voice.Tts.NoKey>Ключ OpenRouter еще не указан.</Rimling.Voice.Tts.NoKey>
+  <Rimling.Voice.Tts.NoCustom>У твоего голосового сервиса еще нет адреса.</Rimling.Voice.Tts.NoCustom>
+  <Rimling.Voice.Tts.NoSystemVoice>На твоем компьютере нет встроенного голоса, который можно использовать.</Rimling.Voice.Tts.NoSystemVoice>
+  <Rimling.Voice.Tts.NoSystemVoiceLinux>На твоем компьютере нет встроенного голоса, который можно использовать. Установи бесплатную программу "espeak-ng", чтобы он появился.</Rimling.Voice.Tts.NoSystemVoiceLinux>
+  <Rimling.Voice.Label.Off>Выкл.</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>Бормотание (бесплатно)</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>Свой голосовой сервис</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>Голос компьютера (бесплатно)</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>Голос не настроен — вместо него бормочу</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} — лимит расходов достигнут, пока бормочу</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Недоступно на Mac — пиши текстом</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>Выкл. — пиши текстом</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>Свое распознавание речи</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>Не настроено — нужен ключ OpenRouter</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>С микрофона идет только тишина</Rimling.Voice.Label.HearMicSilent>
+  <Rimling.Voice.SpeechFailedBabble>С моим ИИ-голосом возникли неполадки — {0}. Пока просто побормочу.</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>Голос недоступен: {0} Буду бормотать вместо него.</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>Твой лимит расходов на этот час или день исчерпан, поэтому я бормочу вместо своего ИИ-голоса.</Rimling.Voice.CapBabble>
+  <Rimling.Voice.Err.NotConfigured>это еще не настроено</Rimling.Voice.Err.NotConfigured>
+  <Rimling.Voice.Err.Auth>ключ отклонен — проверь его в настройках</Rimling.Voice.Err.Auth>
+  <Rimling.Voice.Err.Credits>баланс на OpenRouter закончился</Rimling.Voice.Err.Credits>
+  <Rimling.Voice.Err.RateLimit>сейчас слишком много запросов — попробуй еще раз чуть позже</Rimling.Voice.Err.RateLimit>
+  <Rimling.Voice.Err.Timeout>голосовой сервис отвечал слишком долго</Rimling.Voice.Err.Timeout>
+  <Rimling.Voice.Err.Network>не удалось связаться с сервисом — ты в сети?</Rimling.Voice.Err.Network>
+  <Rimling.Voice.Err.BadVoice>такого голоса нет у выбранной модели</Rimling.Voice.Err.BadVoice>
+  <Rimling.Voice.Err.BadModel>выбранная модель больше не существует</Rimling.Voice.Err.BadModel>
+  <Rimling.Voice.Err.Privacy>для этой модели нет провайдера, сохраняющего конфиденциальность (включен режим приватности)</Rimling.Voice.Err.Privacy>
+  <Rimling.Voice.Err.Unsupported>сервис прислал звук в формате, который я не умею воспроизводить</Rimling.Voice.Err.Unsupported>
+  <Rimling.Voice.Err.NoAudio>сервис не прислал звук</Rimling.Voice.Err.NoAudio>
+  <Rimling.Voice.Err.Process>в системной программе синтеза речи произошел сбой ({0})</Rimling.Voice.Err.Process>
+  <Rimling.Voice.Err.Cancelled>действие отменено</Rimling.Voice.Err.Cancelled>
+  <Rimling.Voice.Err.Provider>сервис сообщил об ошибке ({0})</Rimling.Voice.Err.Provider>
+</LanguageData>

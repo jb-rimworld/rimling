@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>Натиснути «{0}» у {1}</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>Натиснути кнопку поруч із «{0}» у {1}</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>Натиснути кнопку без підпису у {0}</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Натиснути кнопку у відкритому вікні</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>Натиснуто «{0}» у {1}</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>Натиснуто кнопку поруч із «{0}» у {1}</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>Натиснуто кнопку без підпису у {0}</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Натиснуто кнопку у відкритому вікні</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>командних кнопках твого вибору</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>інфо-вкладках твого вибору</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>відкритому вікні</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>Rimling не зміг відкрити локальне з'єднання для допоміжних програм ШІ, бо порти від {0} до {1} усі зайняті. Чат через Claude Code, Codex або Antigravity зараз не працюватиме. Обери інший порт у налаштуваннях Rimling (Додатково) або перезапусти RimWorld.</Rimling.Mcp.StartFailed>
+</LanguageData>

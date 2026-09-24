@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cheats.Error.PawnIdNotFound>Rimling 已经找不到 ID 为 {0} 的人了。</Rimling.Cheats.Error.PawnIdNotFound>
+  <Rimling.Cheats.Error.PawnNameRequired>跟 Rimling 说说你指的是谁吧。附近的人：{0}。</Rimling.Cheats.Error.PawnNameRequired>
+  <Rimling.Cheats.Error.PawnAmbiguous>找到了多个“{0}”：{1}。说得更具体点吧。</Rimling.Cheats.Error.PawnAmbiguous>
+  <Rimling.Cheats.Error.PawnNotFound>Rimling 找不到叫“{0}”的人。附近的人：{1}。</Rimling.Cheats.Error.PawnNotFound>
+  <Rimling.Cheats.Error.NoColonistsHere>现在这里没有人可选</Rimling.Cheats.Error.NoColonistsHere>
+  <Rimling.Cheats.Preview.EditPawn>Rimling 想要修改 {0}：{1}。</Rimling.Cheats.Preview.EditPawn>
+  <Rimling.Cheats.Preview.Heal>Rimling 想要完全治愈 {0}。</Rimling.Cheats.Preview.Heal>
+  <Rimling.Cheats.Word.AllColonists>所有殖民者</Rimling.Cheats.Word.AllColonists>
+  <Rimling.Cheats.Preview.Inspire>Rimling 想要给 {0} 一丝灵感。</Rimling.Cheats.Preview.Inspire>
+  <Rimling.Cheats.Preview.GiveItems>Rimling 想要在殖民地附近空投一份礼物：{0}。</Rimling.Cheats.Preview.GiveItems>
+  <Rimling.Cheats.Preview.SpawnPawns>Rimling 想要送来 {0} 个 {1}（{2}）。</Rimling.Cheats.Preview.SpawnPawns>
+  <Rimling.Cheats.Preview.FireIncident>Rimling 想要触发事件：{0}。</Rimling.Cheats.Preview.FireIncident>
+  <Rimling.Cheats.Preview.StartCondition>Rimling 想要启动一个世界事件：{0}，持续 {1} 小时。</Rimling.Cheats.Preview.StartCondition>
+  <Rimling.Cheats.Preview.SetWeather>Rimling 想要把天气改为 {0}。</Rimling.Cheats.Preview.SetWeather>
+  <Rimling.Cheats.Preview.SetFactor>Rimling 想要把 {0} 设为 {1}。</Rimling.Cheats.Preview.SetFactor>
+  <Rimling.Cheats.Preview.AffectGoodwill>Rimling 想要将 {0} 对你的好感度改变 {1}。</Rimling.Cheats.Preview.AffectGoodwill>
+  <Rimling.Cheats.Preview.FinishResearch>Rimling 想要立即完成研究：{0}。</Rimling.Cheats.Preview.FinishResearch>
+  <Rimling.Cheats.Preview.GroupAction>Rimling 想要{0}“{1}”组里的所有人。</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.FireRaid>Rimling 想要发起袭击：{0}，点数约 {1}。</Rimling.Cheats.Preview.FireRaid>
+  <Rimling.Cheats.Preview.Inflict>Rimling 想要将“{0}”施加给：{1}。</Rimling.Cheats.Preview.Inflict>
+  <Rimling.Cheats.Preview.OfferPactFallback>Rimling 想和你做个交易……</Rimling.Cheats.Preview.OfferPactFallback>
+  <Rimling.Cheats.Undo.EditPawn>撤销：恢复 {0} 的技能/特质/年龄</Rimling.Cheats.Undo.EditPawn>
+  <Rimling.Cheats.Undo.SetWeather>撤销：恢复 {0} 天气</Rimling.Cheats.Undo.SetWeather>
+  <Rimling.Cheats.Undo.SetFactor>撤销：将 {0} 恢复为 {1}</Rimling.Cheats.Undo.SetFactor>
+  <Rimling.Cheats.Msg.WeatherChanged>天空泛起涟漪——天气变成了 {0}。</Rimling.Cheats.Msg.WeatherChanged>
+  <Rimling.Cheats.Msg.FactorChanged>幕后悄然改变：{0} 现在是 {1} 了。</Rimling.Cheats.Msg.FactorChanged>
+  <Rimling.Cheats.Msg.GoodwillChanged>{0} 对你的看法改变了 {1}（现在为 {2}）。</Rimling.Cheats.Msg.GoodwillChanged>
+  <Rimling.Cheats.Msg.ResearchFinished>灵光一闪！{0} 已完成。</Rimling.Cheats.Msg.ResearchFinished>
+  <Rimling.Cheats.Msg.PactPriceCollected>一份契约到期了：{0}。</Rimling.Cheats.Msg.PactPriceCollected>
+  <Rimling.Cheats.Msg.PactBoonFailed>契约告吹了——承诺的好处没有实现，所以你无需付出任何代价（{0}）。</Rimling.Cheats.Msg.PactBoonFailed>
+  <Rimling.Cheats.Pact.BoonLine>你立刻获得：{0}</Rimling.Cheats.Pact.BoonLine>
+  <Rimling.Cheats.Pact.PriceLine>代价，在 {1} 后到期：{0}</Rimling.Cheats.Pact.PriceLine>
+  <Rimling.Cheats.Msg.PactPriceWaived>一份契约的代价无法收取，因此已免除：{0}。</Rimling.Cheats.Msg.PactPriceWaived>
+  <Rimling.Cheats.Msg.PactPriceForbidden>一份契约到期了，但你不再允许 Rimling 这么做，因此代价已免除：{0}。</Rimling.Cheats.Msg.PactPriceForbidden>
+  <Rimling.Cheats.Msg.PactPlaceGone>订立契约的地方已经不存在了，因此代价已免除：{0}。</Rimling.Cheats.Msg.PactPlaceGone>
+  <Rimling.Cheats.Msg.PactForeign>此存档中的某份契约不是在这台电脑上订立的，所以 Rimling 取消了它：{0}。</Rimling.Cheats.Msg.PactForeign>
+  <Rimling.Cheats.Msg.PactWrongPlace>这份契约是为另一个地点订立的，因此未能生效。你无需付出任何代价（{0}）。</Rimling.Cheats.Msg.PactWrongPlace>
+  <Rimling.Cheats.Msg.PactNotAllowedNow>契约落空了：你不再允许它所需的操作。你无需付出任何代价（{0}）。</Rimling.Cheats.Msg.PactNotAllowedNow>
+  <Rimling.Cheats.Msg.PactCancelled>契约已取消，无需付出任何代价：{0}。</Rimling.Cheats.Msg.PactCancelled>
+  <Rimling.Cheats.Change.Incident>事件已触发：{0}</Rimling.Cheats.Change.Incident>
+  <Rimling.Cheats.Change.Condition>世界事件已开始：{0}（{1} 小时）</Rimling.Cheats.Change.Condition>
+  <Rimling.Cheats.Change.Weather>天气已变为：{0}</Rimling.Cheats.Change.Weather>
+  <Rimling.Cheats.Change.Delivered>空投舱送达：{0}</Rimling.Cheats.Change.Delivered>
+  <Rimling.Cheats.Change.Spawned>{0}x {1} 已到达（{2}）</Rimling.Cheats.Change.Spawned>
+  <Rimling.Cheats.Change.Factor>难度设置已更改：{0} 现在是 {1}</Rimling.Cheats.Change.Factor>
+  <Rimling.Cheats.Change.Goodwill>{0} 对你的看法：{1}（现为 {2}）</Rimling.Cheats.Change.Goodwill>
+  <Rimling.Cheats.Change.Research>研究完成：{0}</Rimling.Cheats.Change.Research>
+  <Rimling.Cheats.Change.Raid>袭击已派出：{0}，点数约 {1}</Rimling.Cheats.Change.Raid>
+  <Rimling.Cheats.Change.Inflicted>已施加 {0} 于：{1}</Rimling.Cheats.Change.Inflicted>
+  <Rimling.Cheats.Change.Group>“{1}”组：{0}（{2} 个受影响）</Rimling.Cheats.Change.Group>
+  <Rimling.Cheats.Change.Healed>{0} 已完全治愈</Rimling.Cheats.Change.Healed>
+  <Rimling.Cheats.Change.HealedCount>已完全治愈 {0} 名殖民者</Rimling.Cheats.Change.HealedCount>
+  <Rimling.Cheats.Change.Inspired>{0} 获得了灵感：{1}</Rimling.Cheats.Change.Inspired>
+  <Rimling.Cheats.Change.Skill>{0}：{1} 设为等级 {2}</Rimling.Cheats.Change.Skill>
+  <Rimling.Cheats.Change.Passion>{0}：对 {1} 的兴趣现在是 {2}</Rimling.Cheats.Change.Passion>
+  <Rimling.Cheats.Change.TraitAdded>{0} 获得了特质 {1}</Rimling.Cheats.Change.TraitAdded>
+  <Rimling.Cheats.Change.TraitRemoved>{0} 失去了特质 {1}</Rimling.Cheats.Change.TraitRemoved>
+  <Rimling.Cheats.Change.BadHediffsRemoved>{0}：移除了 {1} 个健康问题</Rimling.Cheats.Change.BadHediffsRemoved>
+  <Rimling.Cheats.Change.HediffAdded>{0} 现在有了：{1}</Rimling.Cheats.Change.HediffAdded>
+  <Rimling.Cheats.Change.Age>{0} 现在是 {1} 岁了</Rimling.Cheats.Change.Age>
+  <Rimling.Cheats.Change.Weapon>{0} 现在装备了 {1}</Rimling.Cheats.Change.Weapon>
+  <Rimling.Cheats.Change.OldWeapon>{0} 放下了旧武器：{1}</Rimling.Cheats.Change.OldWeapon>
+  <Rimling.Cheats.Change.Apparel>{0} 现在穿上了 {1}</Rimling.Cheats.Change.Apparel>
+  <Rimling.Cheats.Change.Inventory>{0} 携带着：{1}</Rimling.Cheats.Change.Inventory>
+  <Rimling.Cheats.EditPart.Skills>技能（{0}）</Rimling.Cheats.EditPart.Skills>
+  <Rimling.Cheats.EditPart.Passions>兴趣（{0}）</Rimling.Cheats.EditPart.Passions>
+  <Rimling.Cheats.EditPart.TraitsAdd>新增特质：{0}</Rimling.Cheats.EditPart.TraitsAdd>
+  <Rimling.Cheats.EditPart.TraitsRemove>移除特质：{0}</Rimling.Cheats.EditPart.TraitsRemove>
+  <Rimling.Cheats.EditPart.Heal>完全治愈</Rimling.Cheats.EditPart.Heal>
+  <Rimling.Cheats.EditPart.RemoveBad>移除所有健康问题</Rimling.Cheats.EditPart.RemoveBad>
+  <Rimling.Cheats.EditPart.AddHediff>赋予：{0}</Rimling.Cheats.EditPart.AddHediff>
+  <Rimling.Cheats.EditPart.Age>年龄 {0}</Rimling.Cheats.EditPart.Age>
+  <Rimling.Cheats.EditPart.Weapon>武器：{0}</Rimling.Cheats.EditPart.Weapon>
+  <Rimling.Cheats.EditPart.Apparel>服装：{0}</Rimling.Cheats.EditPart.Apparel>
+  <Rimling.Cheats.EditPart.Inventory>携带物品：{0}</Rimling.Cheats.EditPart.Inventory>
+  <Rimling.Cheats.Word.On>开</Rimling.Cheats.Word.On>
+  <Rimling.Cheats.Word.Off>关</Rimling.Cheats.Word.Off>
+  <Rimling.Cheats.Word.RandomEnemy>随机敌对派系</Rimling.Cheats.Word.RandomEnemy>
+  <Rimling.Cheats.Action.heal>治愈</Rimling.Cheats.Action.heal>
+  <Rimling.Cheats.Action.recruit>招募</Rimling.Cheats.Action.recruit>
+  <Rimling.Cheats.Action.tame>驯服</Rimling.Cheats.Action.tame>
+  <Rimling.Cheats.Action.release>释放</Rimling.Cheats.Action.release>
+  <Rimling.Cheats.Action.down>击倒</Rimling.Cheats.Action.down>
+  <Rimling.Cheats.Action.wound>击伤</Rimling.Cheats.Action.wound>
+  <Rimling.Cheats.Action.kill>击杀</Rimling.Cheats.Action.kill>
+  <Rimling.Cheats.Action.enslave>奴役</Rimling.Cheats.Action.enslave>
+  <Rimling.Cheats.Group.colonists>殖民者</Rimling.Cheats.Group.colonists>
+  <Rimling.Cheats.Group.prisoners>囚犯</Rimling.Cheats.Group.prisoners>
+  <Rimling.Cheats.Group.slaves>奴隶</Rimling.Cheats.Group.slaves>
+  <Rimling.Cheats.Group.enemies>敌人</Rimling.Cheats.Group.enemies>
+  <Rimling.Cheats.Group.raiders>袭击者</Rimling.Cheats.Group.raiders>
+  <Rimling.Cheats.Group.downed_enemies>倒地的敌人</Rimling.Cheats.Group.downed_enemies>
+  <Rimling.Cheats.Group.wild_animals>野生动物</Rimling.Cheats.Group.wild_animals>
+  <Rimling.Cheats.Group.all_humans>所有人</Rimling.Cheats.Group.all_humans>
+  <Rimling.Cheats.Passion.none>无</Rimling.Cheats.Passion.none>
+  <Rimling.Cheats.Passion.minor>感兴趣</Rimling.Cheats.Passion.minor>
+  <Rimling.Cheats.Passion.major>狂热</Rimling.Cheats.Passion.major>
+  <Rimling.Cheats.SpawnMode.join>加入你</Rimling.Cheats.SpawnMode.join>
+  <Rimling.Cheats.SpawnMode.gift>作为礼物</Rimling.Cheats.SpawnMode.gift>
+  <Rimling.Cheats.SpawnMode.prisoner>作为囚犯</Rimling.Cheats.SpawnMode.prisoner>
+  <Rimling.Cheats.SpawnMode.corpse>作为尸体</Rimling.Cheats.SpawnMode.corpse>
+  <Rimling.Cheats.SpawnMode.hostile>作为袭击者</Rimling.Cheats.SpawnMode.hostile>
+  <Rimling.Cheats.Target.random>一名随机殖民者</Rimling.Cheats.Target.random>
+  <Rimling.Cheats.Target.all>所有殖民者</Rimling.Cheats.Target.all>
+  <Rimling.Cheats.Target.worst>伤势最重的殖民者</Rimling.Cheats.Target.worst>
+</LanguageData>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Colony.PreviewProblem>Bunu yapamazsın: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>Bu adım muhtemelen işe yaramayacak. Rimling nedenini sohbette açıklayacak.</Rimling.Colony.PreviewProblemGeneric>
+  <Rimling.Colony.ListMore>{0} ve {1} tane daha</Rimling.Colony.ListMore>
+  <Rimling.Colony.Off>kapalı</Rimling.Colony.Off>
+  <Rimling.Colony.Nothing>hiçbiri</Rimling.Colony.Nothing>
+  <Rimling.Colony.Unrestricted>kısıtlamasız</Rimling.Colony.Unrestricted>
+  <Rimling.Colony.ThingsCount>{0} nesne</Rimling.Colony.ThingsCount>
+  <Rimling.Colony.DirNorth>kuzey</Rimling.Colony.DirNorth>
+  <Rimling.Colony.DirEast>doğu</Rimling.Colony.DirEast>
+  <Rimling.Colony.DirSouth>güney</Rimling.Colony.DirSouth>
+  <Rimling.Colony.DirWest>batı</Rimling.Colony.DirWest>
+  <Rimling.Colony.UndoRestore>Önceki durumu geri yükle</Rimling.Colony.UndoRestore>
+  <Rimling.Colony.PreviewWork>İş önceliklerini değiştir: {0}</Rimling.Colony.PreviewWork>
+  <Rimling.Colony.PreviewManualOn>(Bunun için manuel öncelikler açılacak.)</Rimling.Colony.PreviewManualOn>
+  <Rimling.Colony.ChangeWork>{0}: {1} {2} → {3}</Rimling.Colony.ChangeWork>
+  <Rimling.Colony.ChangeManualOn>Manuel iş öncelikleri açıldı</Rimling.Colony.ChangeManualOn>
+  <Rimling.Colony.PreviewSchedule>{0} için programı değiştir: {1}</Rimling.Colony.PreviewSchedule>
+  <Rimling.Colony.ChangeSchedule>{0}: program {1}</Rimling.Colony.ChangeSchedule>
+  <Rimling.Colony.PreviewResearch>{0} araştırmasına başla</Rimling.Colony.PreviewResearch>
+  <Rimling.Colony.ChangeResearch>Araştırma: {0} → {1}</Rimling.Colony.ChangeResearch>
+  <Rimling.Colony.UndoResearch>Önceki araştırmaya ({0}) geri dön</Rimling.Colony.UndoResearch>
+  <Rimling.Colony.ModeForever>sürekli</Rimling.Colony.ModeForever>
+  <Rimling.Colony.ModeCount>{0} kez</Rimling.Colony.ModeCount>
+  <Rimling.Colony.ModeTarget>{0} adet olana kadar</Rimling.Colony.ModeTarget>
+  <Rimling.Colony.PreviewAddBill>{0} için '{1}' ({2}) iş emrini ekle</Rimling.Colony.PreviewAddBill>
+  <Rimling.Colony.ChangeBillAdded>{0}: yeni iş emri '{1}' ({2})</Rimling.Colony.ChangeBillAdded>
+  <Rimling.Colony.PreviewModifyBill>{0} üzerindeki '{1}' iş emrini değiştir: {2}</Rimling.Colony.PreviewModifyBill>
+  <Rimling.Colony.ChangeBillModified>{0}: '{1}' iş emri değiştirildi: {2}</Rimling.Colony.ChangeBillModified>
+  <Rimling.Colony.BillSuspended>duraklatıldı</Rimling.Colony.BillSuspended>
+  <Rimling.Colony.BillResumed>devam ettirildi</Rimling.Colony.BillResumed>
+  <Rimling.Colony.PreviewRemoveBill>{0} üzerinden '{1}' iş emrini kaldır</Rimling.Colony.PreviewRemoveBill>
+  <Rimling.Colony.ChangeBillRemoved>{0}: '{1}' iş emri kaldırıldı</Rimling.Colony.ChangeBillRemoved>
+  <Rimling.Colony.UndoRemoveBill>Yeni iş emrini tekrar kaldır</Rimling.Colony.UndoRemoveBill>
+  <Rimling.Colony.UndoRestoreBill>İş emrini geri getir</Rimling.Colony.UndoRestoreBill>
+  <Rimling.Colony.PreviewDraft>{0} askere çağır</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>{0} terhis et</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0} askere çağrıldı</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0} terhis edildi</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>Tekrar askere çağır</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>Tekrar terhis et</Rimling.Colony.UndoUndraft>
+  <Rimling.Colony.PreviewMove>{0} kişisini {1} konumuna gönder</Rimling.Colony.PreviewMove>
+  <Rimling.Colony.PreviewMoveDraft>(Önce askere çağrılacaklar.)</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.ChangeMove>{0}, {1} konumuna gidiyor</Rimling.Colony.ChangeMove>
+  <Rimling.Colony.PreviewArea>{0} için izin verilen alan: {1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}: izin verilen alan {1} → {2}</Rimling.Colony.ChangeArea>
+  <Rimling.Colony.KindApparel>kıyafet</Rimling.Colony.KindApparel>
+  <Rimling.Colony.KindFood>yemek</Rimling.Colony.KindFood>
+  <Rimling.Colony.KindDrug>madde</Rimling.Colony.KindDrug>
+  <Rimling.Colony.PreviewPolicy>{0} için {1} politikasını '{2}' olarak ayarla</Rimling.Colony.PreviewPolicy>
+  <Rimling.Colony.ChangePolicy>{0}: {1} politikası {2} → {3}</Rimling.Colony.ChangePolicy>
+  <Rimling.Colony.SpeedPaused>duraklatıldı</Rimling.Colony.SpeedPaused>
+  <Rimling.Colony.SpeedNormal>normal</Rimling.Colony.SpeedNormal>
+  <Rimling.Colony.SpeedFast>hızlı</Rimling.Colony.SpeedFast>
+  <Rimling.Colony.SpeedSuperfast>çok hızlı</Rimling.Colony.SpeedSuperfast>
+  <Rimling.Colony.PreviewSpeed>Oyun hızını {0} yap</Rimling.Colony.PreviewSpeed>
+  <Rimling.Colony.ChangeSpeed>Oyun hızı: {0} → {1}</Rimling.Colony.ChangeSpeed>
+  <Rimling.Colony.PreviewForbid>{0} yasakla</Rimling.Colony.PreviewForbid>
+  <Rimling.Colony.PreviewAllow>{0} izin ver</Rimling.Colony.PreviewAllow>
+  <Rimling.Colony.ChangeForbid>Yasaklandı: {0}</Rimling.Colony.ChangeForbid>
+  <Rimling.Colony.ChangeAllow>İzin verildi: {0}</Rimling.Colony.ChangeAllow>
+  <Rimling.Colony.Act_harvest>hasat et</Rimling.Colony.Act_harvest>
+  <Rimling.Colony.Act_cut>bitkileri kes</Rimling.Colony.Act_cut>
+  <Rimling.Colony.Act_chop_wood>ağaç kes</Rimling.Colony.Act_chop_wood>
+  <Rimling.Colony.Act_mine>maden kaz</Rimling.Colony.Act_mine>
+  <Rimling.Colony.Act_deconstruct>yık</Rimling.Colony.Act_deconstruct>
+  <Rimling.Colony.Act_haul>depoya taşı</Rimling.Colony.Act_haul>
+  <Rimling.Colony.Act_hunt>avla</Rimling.Colony.Act_hunt>
+  <Rimling.Colony.Act_tame>evcilleştir</Rimling.Colony.Act_tame>
+  <Rimling.Colony.Act_cancel>emirleri iptal et</Rimling.Colony.Act_cancel>
+  <Rimling.Colony.PreviewDesignate>Emir: {0} ({1} hedef)</Rimling.Colony.PreviewDesignate>
+  <Rimling.Colony.ChangeDesignate>Emredildi: {0} ({1} hedef)</Rimling.Colony.ChangeDesignate>
+  <Rimling.Colony.WarnManhunter>Dikkat: {0} avlanırken karşılık verebilir ({1} ihtimal).</Rimling.Colony.WarnManhunter>
+  <Rimling.Colony.UndoDesignate>Emirleri geri al</Rimling.Colony.UndoDesignate>
+  <Rimling.Colony.PreviewBlueprints>{0} inşaat planı yerleştir: {1}</Rimling.Colony.PreviewBlueprints>
+  <Rimling.Colony.PreviewReplaces>(mevcut {0} planın yerine geçer)</Rimling.Colony.PreviewReplaces>
+  <Rimling.Colony.Shortage>Henüz yeterli {0} yok: {1} gerekli, {2} stokta var.</Rimling.Colony.Shortage>
+  <Rimling.Colony.ChangeBlueprint>Planlandı: {1} konumunda {0}</Rimling.Colony.ChangeBlueprint>
+  <Rimling.Colony.ChangeBlueprints>{0} inşaat planı yerleştirildi</Rimling.Colony.ChangeBlueprints>
+  <Rimling.Colony.UndoBlueprints>Henüz inşa edilmemiş planları kaldır</Rimling.Colony.UndoBlueprints>
+  <Rimling.Colony.PreviewRoom>{2} konumunda {0}x{1} boyutunda bir oda inşa et: {3} duvarlar, kapı {4} yönünde.</Rimling.Colony.PreviewRoom>
+  <Rimling.Colony.PreviewRoomFurniture>Mobilya: {0}.</Rimling.Colony.PreviewRoomFurniture>
+  <Rimling.Colony.ChangeRoom>{2} konumunda {0}x{1} boyutunda bir oda planlandı ({3} inşaat planı)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>(Yeri Rimling seçti. Haritada işaretlendi.)</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>{3} konumunda tek bina olarak {0} oda ({1}x{2} kare) inşa et: {4}. {5} duvarlar.</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>{2} konumunda bir oda ({0}x{1} kare) inşa et: {3}. {4} duvarlar.</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>{0} parça mobilya.</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>{3} konumunda {0} oda ({1}x{2}) planlandı ({4} inşaat planı)</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>yatak odası</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>koğuş</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>mutfak</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>buzhane</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>yemek odası</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>hastane</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>depo</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>atölye</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>laboratuvar</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>hapishane</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>oda</Rimling.Colony.Role_other>
+  <Rimling.Colony.PreviewStockpile>{1} konumunda {0} karelik depolama alanı oluştur</Rimling.Colony.PreviewStockpile>
+  <Rimling.Colony.PreviewGrowing>{1} konumunda {2} için {0} karelik tarım alanı oluştur</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.ChangeZoneCreated>{0} oluşturuldu ({1} kare)</Rimling.Colony.ChangeZoneCreated>
+  <Rimling.Colony.UndoZone>Yeni alanı tekrar kaldır</Rimling.Colony.UndoZone>
+  <Rimling.Colony.PreviewHomeAdd>Ev alanına {0} kare ekle</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>Ev alanından {0} kare çıkar</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>Ev alanı: +{0} kare</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>Ev alanı: -{0} kare</Rimling.Colony.ChangeHomeRemove>
+</LanguageData>

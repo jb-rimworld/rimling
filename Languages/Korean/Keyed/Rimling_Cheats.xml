@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cheats.Error.PawnIdNotFound>Rimling이 ID {0}인 대상을 더 이상 찾을 수 없어요.</Rimling.Cheats.Error.PawnIdNotFound>
+  <Rimling.Cheats.Error.PawnNameRequired>누구를 말하는 건지 Rimling에게 알려주세요. 근처: {0}.</Rimling.Cheats.Error.PawnNameRequired>
+  <Rimling.Cheats.Error.PawnAmbiguous>"{0}"(으)로 여러 명이 검색됐어요: {1}. 좀 더 구체적으로 알려주세요.</Rimling.Cheats.Error.PawnAmbiguous>
+  <Rimling.Cheats.Error.PawnNotFound>Rimling이 "{0}"라는 대상을 찾을 수 없어요. 근처: {1}.</Rimling.Cheats.Error.PawnNotFound>
+  <Rimling.Cheats.Error.NoColonistsHere>지금은 선택할 수 있는 사람이 여기에 없어요</Rimling.Cheats.Error.NoColonistsHere>
+  <Rimling.Cheats.Preview.EditPawn>Rimling이 {0}의 상태를 변경하려고 해요: {1}.</Rimling.Cheats.Preview.EditPawn>
+  <Rimling.Cheats.Preview.Heal>Rimling이 {0}을(를) 완전히 치료하려고 해요.</Rimling.Cheats.Preview.Heal>
+  <Rimling.Cheats.Word.AllColonists>모든 정착민</Rimling.Cheats.Word.AllColonists>
+  <Rimling.Cheats.Preview.Inspire>Rimling이 {0}에게 영감을 불어넣어 주려고 해요.</Rimling.Cheats.Preview.Inspire>
+  <Rimling.Cheats.Preview.GiveItems>Rimling이 정착지 근처에 선물을 떨어뜨려 주려고 해요: {0}.</Rimling.Cheats.Preview.GiveItems>
+  <Rimling.Cheats.Preview.SpawnPawns>Rimling이 {0}x {1}을(를) 데려오려고 해요 ({2}).</Rimling.Cheats.Preview.SpawnPawns>
+  <Rimling.Cheats.Preview.FireIncident>Rimling이 다음 이벤트를 발생시키려고 해요: {0}.</Rimling.Cheats.Preview.FireIncident>
+  <Rimling.Cheats.Preview.StartCondition>Rimling이 세계 이벤트를 시작하려고 해요: {0} ({1}시간 동안).</Rimling.Cheats.Preview.StartCondition>
+  <Rimling.Cheats.Preview.SetWeather>Rimling이 날씨를 {0}(으)로 바꾸려고 해요.</Rimling.Cheats.Preview.SetWeather>
+  <Rimling.Cheats.Preview.SetFactor>Rimling이 {0}의 값을 {1}(으)로 설정하려고 해요.</Rimling.Cheats.Preview.SetFactor>
+  <Rimling.Cheats.Preview.AffectGoodwill>Rimling이 당신을 향한 {0}의 호감도를 {1}만큼 변경하려고 해요.</Rimling.Cheats.Preview.AffectGoodwill>
+  <Rimling.Cheats.Preview.FinishResearch>Rimling이 연구를 즉시 완료하려고 해요: {0}.</Rimling.Cheats.Preview.FinishResearch>
+  <Rimling.Cheats.Preview.GroupAction>Rimling이 이 그룹의 모든 대상을 {0}하려고 해요: {1}.</Rimling.Cheats.Preview.GroupAction>
+  <Rimling.Cheats.Preview.FireRaid>Rimling이 습격을 보내려고 해요: {0} (약 {1} 포인트).</Rimling.Cheats.Preview.FireRaid>
+  <Rimling.Cheats.Preview.Inflict>Rimling이 {1}에게 "{0}" 상태를 부여하려고 해요.</Rimling.Cheats.Preview.Inflict>
+  <Rimling.Cheats.Preview.OfferPactFallback>Rimling이 제안할 거래가 있어요…</Rimling.Cheats.Preview.OfferPactFallback>
+  <Rimling.Cheats.Undo.EditPawn>되돌리기: {0}의 능력/특성/나이 복구</Rimling.Cheats.Undo.EditPawn>
+  <Rimling.Cheats.Undo.SetWeather>되돌리기: 날씨를 다시 {0}(으)로 복구</Rimling.Cheats.Undo.SetWeather>
+  <Rimling.Cheats.Undo.SetFactor>되돌리기: {0}의 값을 다시 {1}(으)로 복구</Rimling.Cheats.Undo.SetFactor>
+  <Rimling.Cheats.Msg.WeatherChanged>하늘이 일렁이며 날씨가 {0}(으)로 바뀌었어요.</Rimling.Cheats.Msg.WeatherChanged>
+  <Rimling.Cheats.Msg.FactorChanged>보이지 않는 곳에서 무언가 바뀌었어요: {0}의 값이 이제 {1}이에요.</Rimling.Cheats.Msg.FactorChanged>
+  <Rimling.Cheats.Msg.GoodwillChanged>당신을 향한 {0}의 호감도가 {1}만큼 변했어요 (현재 {2}).</Rimling.Cheats.Msg.GoodwillChanged>
+  <Rimling.Cheats.Msg.ResearchFinished>번뜩이는 깨달음! {0} 연구가 완료되었어요.</Rimling.Cheats.Msg.ResearchFinished>
+  <Rimling.Cheats.Msg.PactPriceCollected>계약의 대가를 치를 때가 되었어요: {0}.</Rimling.Cheats.Msg.PactPriceCollected>
+  <Rimling.Cheats.Msg.PactBoonFailed>계약이 무산되었어요. 약속된 혜택이 주어지지 않았으므로 대가도 치르지 않아요 ({0}).</Rimling.Cheats.Msg.PactBoonFailed>
+  <Rimling.Cheats.Pact.BoonLine>지금 받는 것: {0}</Rimling.Cheats.Pact.BoonLine>
+  <Rimling.Cheats.Pact.PriceLine>{1} 후에 치를 대가: {0}</Rimling.Cheats.Pact.PriceLine>
+  <Rimling.Cheats.Msg.PactPriceWaived>계약의 대가를 회수할 수 없어서 면제되었어요: {0}.</Rimling.Cheats.Msg.PactPriceWaived>
+  <Rimling.Cheats.Msg.PactPriceForbidden>계약 대가를 치를 때가 되었지만, 더 이상 Rimling에게 해당 작업을 허용하지 않아 대가가 면제되었어요: {0}.</Rimling.Cheats.Msg.PactPriceForbidden>
+  <Rimling.Cheats.Msg.PactPlaceGone>계약을 맺은 장소가 사라져서 대가가 면제되었어요: {0}.</Rimling.Cheats.Msg.PactPlaceGone>
+  <Rimling.Cheats.Msg.PactForeign>이 저장 파일의 계약은 현재 컴퓨터에서 맺은 것이 아니어서 Rimling이 취소했어요: {0}.</Rimling.Cheats.Msg.PactForeign>
+  <Rimling.Cheats.Msg.PactWrongPlace>다른 장소를 위한 계약이었기 때문에 실행되지 않았어요. 아무런 대가도 치르지 않아요 ({0}).</Rimling.Cheats.Msg.PactWrongPlace>
+  <Rimling.Cheats.Msg.PactNotAllowedNow>계약이 성사되지 않았어요: 필요한 권한을 더 이상 허용하지 않아요. 아무런 대가도 치르지 않아요 ({0}).</Rimling.Cheats.Msg.PactNotAllowedNow>
+  <Rimling.Cheats.Msg.PactCancelled>계약이 취소되었어요. 대가는 없어요: {0}.</Rimling.Cheats.Msg.PactCancelled>
+  <Rimling.Cheats.Change.Incident>이벤트 발생: {0}</Rimling.Cheats.Change.Incident>
+  <Rimling.Cheats.Change.Condition>세계 이벤트 시작: {0} ({1}시간)</Rimling.Cheats.Change.Condition>
+  <Rimling.Cheats.Change.Weather>날씨 변경: {0}</Rimling.Cheats.Change.Weather>
+  <Rimling.Cheats.Change.Delivered>수송 포드로 배달됨: {0}</Rimling.Cheats.Change.Delivered>
+  <Rimling.Cheats.Change.Spawned>{0}x {1} 도착함 ({2})</Rimling.Cheats.Change.Spawned>
+  <Rimling.Cheats.Change.Factor>난이도 설정 변경: {0}의 값이 이제 {1}</Rimling.Cheats.Change.Factor>
+  <Rimling.Cheats.Change.Goodwill>당신을 향한 {0}의 호감도: {1} (현재 {2})</Rimling.Cheats.Change.Goodwill>
+  <Rimling.Cheats.Change.Research>연구 완료: {0}</Rimling.Cheats.Change.Research>
+  <Rimling.Cheats.Change.Raid>습격 발생: {0} (약 {1} 포인트)</Rimling.Cheats.Change.Raid>
+  <Rimling.Cheats.Change.Inflicted>{1}에게 {0} 부여됨</Rimling.Cheats.Change.Inflicted>
+  <Rimling.Cheats.Change.Group>그룹 “{1}”: {0} ({2}명 영향받음)</Rimling.Cheats.Change.Group>
+  <Rimling.Cheats.Change.Healed>{0} 완전히 치료됨</Rimling.Cheats.Change.Healed>
+  <Rimling.Cheats.Change.HealedCount>정착민 {0}명 완전히 치료됨</Rimling.Cheats.Change.HealedCount>
+  <Rimling.Cheats.Change.Inspired>{0} 영감 받음: {1}</Rimling.Cheats.Change.Inspired>
+  <Rimling.Cheats.Change.Skill>{0}: {1} 레벨이 {2}(으)로 설정됨</Rimling.Cheats.Change.Skill>
+  <Rimling.Cheats.Change.Passion>{0}: {1} 열정이 이제 {2}</Rimling.Cheats.Change.Passion>
+  <Rimling.Cheats.Change.TraitAdded>{0}에게 {1} 특성 추가됨</Rimling.Cheats.Change.TraitAdded>
+  <Rimling.Cheats.Change.TraitRemoved>{0}에게서 {1} 특성 제거됨</Rimling.Cheats.Change.TraitRemoved>
+  <Rimling.Cheats.Change.BadHediffsRemoved>{0}: 건강 이상 {1}개 제거됨</Rimling.Cheats.Change.BadHediffsRemoved>
+  <Rimling.Cheats.Change.HediffAdded>{0}에게 추가됨: {1}</Rimling.Cheats.Change.HediffAdded>
+  <Rimling.Cheats.Change.Age>{0}의 나이가 이제 {1}세</Rimling.Cheats.Change.Age>
+  <Rimling.Cheats.Change.Weapon>{0}이(가) 이제 {1} 착용 중</Rimling.Cheats.Change.Weapon>
+  <Rimling.Cheats.Change.OldWeapon>{0}이(가) 기존 무기를 내려놓음: {1}</Rimling.Cheats.Change.OldWeapon>
+  <Rimling.Cheats.Change.Apparel>{0}이(가) 이제 {1} 착용 중</Rimling.Cheats.Change.Apparel>
+  <Rimling.Cheats.Change.Inventory>{0} 소지품: {1}</Rimling.Cheats.Change.Inventory>
+  <Rimling.Cheats.EditPart.Skills>능력 ({0})</Rimling.Cheats.EditPart.Skills>
+  <Rimling.Cheats.EditPart.Passions>열정 ({0})</Rimling.Cheats.EditPart.Passions>
+  <Rimling.Cheats.EditPart.TraitsAdd>새 특성: {0}</Rimling.Cheats.EditPart.TraitsAdd>
+  <Rimling.Cheats.EditPart.TraitsRemove>특성 제거: {0}</Rimling.Cheats.EditPart.TraitsRemove>
+  <Rimling.Cheats.EditPart.Heal>완전 치료</Rimling.Cheats.EditPart.Heal>
+  <Rimling.Cheats.EditPart.RemoveBad>모든 건강 이상 제거</Rimling.Cheats.EditPart.RemoveBad>
+  <Rimling.Cheats.EditPart.AddHediff>부여: {0}</Rimling.Cheats.EditPart.AddHediff>
+  <Rimling.Cheats.EditPart.Age>나이 {0}</Rimling.Cheats.EditPart.Age>
+  <Rimling.Cheats.EditPart.Weapon>무기: {0}</Rimling.Cheats.EditPart.Weapon>
+  <Rimling.Cheats.EditPart.Apparel>의류: {0}</Rimling.Cheats.EditPart.Apparel>
+  <Rimling.Cheats.EditPart.Inventory>소지품: {0}</Rimling.Cheats.EditPart.Inventory>
+  <Rimling.Cheats.Word.On>켬</Rimling.Cheats.Word.On>
+  <Rimling.Cheats.Word.Off>끔</Rimling.Cheats.Word.Off>
+  <Rimling.Cheats.Word.RandomEnemy>무작위 적대 세력</Rimling.Cheats.Word.RandomEnemy>
+  <Rimling.Cheats.Action.heal>치료</Rimling.Cheats.Action.heal>
+  <Rimling.Cheats.Action.recruit>포섭</Rimling.Cheats.Action.recruit>
+  <Rimling.Cheats.Action.tame>조련</Rimling.Cheats.Action.tame>
+  <Rimling.Cheats.Action.release>석방</Rimling.Cheats.Action.release>
+  <Rimling.Cheats.Action.down>무력화</Rimling.Cheats.Action.down>
+  <Rimling.Cheats.Action.wound>부상 입히기</Rimling.Cheats.Action.wound>
+  <Rimling.Cheats.Action.kill>처치</Rimling.Cheats.Action.kill>
+  <Rimling.Cheats.Action.enslave>노예화</Rimling.Cheats.Action.enslave>
+  <Rimling.Cheats.Group.colonists>정착민</Rimling.Cheats.Group.colonists>
+  <Rimling.Cheats.Group.prisoners>수감자</Rimling.Cheats.Group.prisoners>
+  <Rimling.Cheats.Group.slaves>노예</Rimling.Cheats.Group.slaves>
+  <Rimling.Cheats.Group.enemies>적</Rimling.Cheats.Group.enemies>
+  <Rimling.Cheats.Group.raiders>습격자</Rimling.Cheats.Group.raiders>
+  <Rimling.Cheats.Group.downed_enemies>쓰러진 적</Rimling.Cheats.Group.downed_enemies>
+  <Rimling.Cheats.Group.wild_animals>야생 동물</Rimling.Cheats.Group.wild_animals>
+  <Rimling.Cheats.Group.all_humans>모든 인간</Rimling.Cheats.Group.all_humans>
+  <Rimling.Cheats.Passion.none>없음</Rimling.Cheats.Passion.none>
+  <Rimling.Cheats.Passion.minor>관심</Rimling.Cheats.Passion.minor>
+  <Rimling.Cheats.Passion.major>열정적</Rimling.Cheats.Passion.major>
+  <Rimling.Cheats.SpawnMode.join>정착민 합류</Rimling.Cheats.SpawnMode.join>
+  <Rimling.Cheats.SpawnMode.gift>선물</Rimling.Cheats.SpawnMode.gift>
+  <Rimling.Cheats.SpawnMode.prisoner>수감자</Rimling.Cheats.SpawnMode.prisoner>
+  <Rimling.Cheats.SpawnMode.corpse>시체</Rimling.Cheats.SpawnMode.corpse>
+  <Rimling.Cheats.SpawnMode.hostile>습격자</Rimling.Cheats.SpawnMode.hostile>
+  <Rimling.Cheats.Target.random>무작위 정착민</Rimling.Cheats.Target.random>
+  <Rimling.Cheats.Target.all>모든 정착민</Rimling.Cheats.Target.all>
+  <Rimling.Cheats.Target.worst>가장 부상이 심한 정착민</Rimling.Cheats.Target.worst>
+</LanguageData>

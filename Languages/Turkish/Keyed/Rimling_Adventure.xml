@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Adventure.PreviewProblem>Bu yapılamaz: {0}</Rimling.Adventure.PreviewProblem>
+  <Rimling.Adventure.PreviewProblemGeneric>Bu adım muhtemelen işe yaramayacak. Rimling nedenini sohbette açıklayacak.</Rimling.Adventure.PreviewProblemGeneric>
+  <Rimling.Adventure.ListMore>{0} ve {1} tane daha</Rimling.Adventure.ListMore>
+  <Rimling.Adventure.CountOf>{0}× {1}</Rimling.Adventure.CountOf>
+  <Rimling.Adventure.On>açık</Rimling.Adventure.On>
+  <Rimling.Adventure.Off>kapalı</Rimling.Adventure.Off>
+  <Rimling.Adventure.PreviewTrade>Ticaret penceresine işle (oradan kendin onaylarsın): {0}.</Rimling.Adventure.PreviewTrade>
+  <Rimling.Adventure.TradeBuy>{0} satın al</Rimling.Adventure.TradeBuy>
+  <Rimling.Adventure.TradeSell>{0} sat</Rimling.Adventure.TradeSell>
+  <Rimling.Adventure.TradeGift>{0} hediye et</Rimling.Adventure.TradeGift>
+  <Rimling.Adventure.TradeNothing>değişiklik yok</Rimling.Adventure.TradeNothing>
+  <Rimling.Adventure.TradeYouPay>{0} gümüş ödersin.</Rimling.Adventure.TradeYouPay>
+  <Rimling.Adventure.TradeYouGet>{0} gümüş alırsın.</Rimling.Adventure.TradeYouGet>
+  <Rimling.Adventure.TradeYouPayFavor>{0} kraliyet lütfu ödersin.</Rimling.Adventure.TradeYouPayFavor>
+  <Rimling.Adventure.TradeYouGetFavor>{0} kraliyet lütfu alırsın.</Rimling.Adventure.TradeYouGetFavor>
+  <Rimling.Adventure.PreviewTradeReset>Ticaret penceresindeki tüm miktarları 0'a sıfırla</Rimling.Adventure.PreviewTradeReset>
+  <Rimling.Adventure.ChangeTradeBuy>Ticaret penceresi: {0}× {1} satın al</Rimling.Adventure.ChangeTradeBuy>
+  <Rimling.Adventure.ChangeTradeSell>Ticaret penceresi: {0}× {1} sat</Rimling.Adventure.ChangeTradeSell>
+  <Rimling.Adventure.ChangeTradeGift>Ticaret penceresi: {0}× {1} hediye et</Rimling.Adventure.ChangeTradeGift>
+  <Rimling.Adventure.ChangeTradeClear>Ticaret penceresi: {0} tekrar 0</Rimling.Adventure.ChangeTradeClear>
+  <Rimling.Adventure.ChangeTradeReset>Ticaret penceresi temizlendi ({0} satır)</Rimling.Adventure.ChangeTradeReset>
+  <Rimling.Adventure.UndoTrade>Ticaret penceresindeki önceki miktarları geri yükle</Rimling.Adventure.UndoTrade>
+  <Rimling.Adventure.PreviewAcceptQuest>“{0}” görevini kabul et</Rimling.Adventure.PreviewAcceptQuest>
+  <Rimling.Adventure.PreviewAcceptQuestReward>“{0}” görevini şu ödülle kabul et: {1}</Rimling.Adventure.PreviewAcceptQuestReward>
+  <Rimling.Adventure.PreviewAcceptQuestBy>({0} tarafından kabul edildi)</Rimling.Adventure.PreviewAcceptQuestBy>
+  <Rimling.Adventure.ChangeAcceptQuest>Görev kabul edildi: {0}</Rimling.Adventure.ChangeAcceptQuest>
+  <Rimling.Adventure.PreviewDeclineQuest>“{0}” görev teklifini reddet (listeden kaybolur)</Rimling.Adventure.PreviewDeclineQuest>
+  <Rimling.Adventure.ChangeDeclineQuest>Görev teklifi reddedildi: {0}</Rimling.Adventure.ChangeDeclineQuest>
+  <Rimling.Adventure.UndoDeclineQuest>Görev teklifini tekrar göster</Rimling.Adventure.UndoDeclineQuest>
+  <Rimling.Adventure.PreviewFormCaravan>{0} ile kervan oluştur ve {1} konumuna gönder</Rimling.Adventure.PreviewFormCaravan>
+  <Rimling.Adventure.PreviewFormCaravanNoDest>{0} ile kervan oluştur (dünya haritasında koloninin yanında bekler)</Rimling.Adventure.PreviewFormCaravanNoDest>
+  <Rimling.Adventure.PreviewCaravanItems>Yüklenenler: {0}.</Rimling.Adventure.PreviewCaravanItems>
+  <Rimling.Adventure.ChangeFormCaravan>Kervan yükleniyor: {0}</Rimling.Adventure.ChangeFormCaravan>
+  <Rimling.Adventure.UndoFormCaravan>Kervan hazırlığını durdur</Rimling.Adventure.UndoFormCaravan>
+  <Rimling.Adventure.PreviewSendCaravan>{0}, {1} konumuna gönder</Rimling.Adventure.PreviewSendCaravan>
+  <Rimling.Adventure.PreviewSendCaravanAction>{0}: {1}</Rimling.Adventure.PreviewSendCaravanAction>
+  <Rimling.Adventure.ChangeSendCaravan>{0}, {1} konumuna seyahat ediyor</Rimling.Adventure.ChangeSendCaravan>
+  <Rimling.Adventure.UndoSendCaravan>Kervanın önceki rotasını geri yükle</Rimling.Adventure.UndoSendCaravan>
+  <Rimling.Adventure.PreviewAddOperation>{0} için ameliyat planla: {1}</Rimling.Adventure.PreviewAddOperation>
+  <Rimling.Adventure.PreviewOperationRisk>Dikkat: Bu, {0} için riskli bir ameliyat. Yalnızca gerçekten istiyorsan kabul et.</Rimling.Adventure.PreviewOperationRisk>
+  <Rimling.Adventure.ChangeAddOperation>{0}: ameliyat planlandı: {1}</Rimling.Adventure.ChangeAddOperation>
+  <Rimling.Adventure.UndoAddOperation>Planlanan ameliyatı kaldır</Rimling.Adventure.UndoAddOperation>
+  <Rimling.Adventure.PreviewRemoveOperation>{0} için planlanan ameliyatı iptal et: {1}</Rimling.Adventure.PreviewRemoveOperation>
+  <Rimling.Adventure.ChangeRemoveOperation>{0}: ameliyat iptal edildi: {1}</Rimling.Adventure.ChangeRemoveOperation>
+  <Rimling.Adventure.UndoRemoveOperation>Ameliyatı tekrar planla</Rimling.Adventure.UndoRemoveOperation>
+  <Rimling.Adventure.PreviewDraftAll>Askere al: {0}</Rimling.Adventure.PreviewDraftAll>
+  <Rimling.Adventure.PreviewUndraftAll>Serbest bırak: {0}</Rimling.Adventure.PreviewUndraftAll>
+  <Rimling.Adventure.ChangeDrafted>{0} askere alındı</Rimling.Adventure.ChangeDrafted>
+  <Rimling.Adventure.ChangeUndrafted>{0} serbest bırakıldı</Rimling.Adventure.ChangeUndrafted>
+  <Rimling.Adventure.UndoUndraft>Tekrar serbest bırak</Rimling.Adventure.UndoUndraft>
+  <Rimling.Adventure.UndoDraft>Tekrar askere al</Rimling.Adventure.UndoDraft>
+  <Rimling.Adventure.PreviewMoveTo>{0}, {1} konumuna gönder</Rimling.Adventure.PreviewMoveTo>
+  <Rimling.Adventure.PreviewRetreat>{0}: {1} konumuna geri çekil</Rimling.Adventure.PreviewRetreat>
+  <Rimling.Adventure.PreviewRetreatHome>{0}: üsse geri çekil</Rimling.Adventure.PreviewRetreatHome>
+  <Rimling.Adventure.PreviewMoveDraft>(Askere alınmamış olanlar önce askere alınır.)</Rimling.Adventure.PreviewMoveDraft>
+  <Rimling.Adventure.ChangeMove>{0} → {1}</Rimling.Adventure.ChangeMove>
+  <Rimling.Adventure.PreviewAttack>{0}: {1} hedefine saldır</Rimling.Adventure.PreviewAttack>
+  <Rimling.Adventure.ChangeAttack>{0}, {1} hedefine saldırıyor</Rimling.Adventure.ChangeAttack>
+  <Rimling.Adventure.ChangeApproach>{0}, {1} atış menziline giriyor</Rimling.Adventure.ChangeApproach>
+  <Rimling.Adventure.PreviewTakeCover>{0}: siper al</Rimling.Adventure.PreviewTakeCover>
+  <Rimling.Adventure.ChangeCover>{0}, {1} arkasında siper alıyor (%{2} siper)</Rimling.Adventure.ChangeCover>
+  <Rimling.Adventure.PreviewFireAtWill>{0} için serbest ateş: {1}</Rimling.Adventure.PreviewFireAtWill>
+  <Rimling.Adventure.ChangeFireAtWill>{0}: serbest ateş {1}</Rimling.Adventure.ChangeFireAtWill>
+  <Rimling.Adventure.UndoFireAtWill>Serbest ateşi eski haline getir</Rimling.Adventure.UndoFireAtWill>
+</LanguageData>

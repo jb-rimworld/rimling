@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.ActionLog.ManyChanges>{0} modifications</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>Il n'y a plus rien à annuler ici.</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>Annulé : {0}</Rimling.ActionLog.Undone>
+</LanguageData>

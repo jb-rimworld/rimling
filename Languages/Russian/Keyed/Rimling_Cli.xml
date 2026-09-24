@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+  <Rimling.Cli.Name.QwenCode>Qwen Code</Rimling.Cli.Name.QwenCode>
+  <Rimling.Cli.Name.ClaudeCompatible>Claude Code с другим провайдером</Rimling.Cli.Name.ClaudeCompatible>
+  <Rimling.Cli.Compat.Name.minimax>MiniMax</Rimling.Cli.Compat.Name.minimax>
+  <Rimling.Cli.Compat.Name.zai>Z.ai (GLM)</Rimling.Cli.Compat.Name.zai>
+  <Rimling.Cli.Compat.Name.moonshot>Moonshot (Kimi)</Rimling.Cli.Compat.Name.moonshot>
+  <Rimling.Cli.Compat.Name.deepseek>DeepSeek</Rimling.Cli.Compat.Name.deepseek>
+  <Rimling.Cli.Compat.Name.custom>Другой (укажи адрес)</Rimling.Cli.Compat.Name.custom>
+  <Rimling.Cli.Compat.YourProvider>твоего провайдера</Rimling.Cli.Compat.YourProvider>
+  <Rimling.Cli.Status.Looking>Ищу {0} на этом компьютере…</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>{0} не установлен на этом компьютере или Rimling не может его найти. Установи его или укажи путь к нему в настройках.</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>Путь, который ты указал для {0}, не существует.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>{0} найден, но не отвечает. Попробуй еще раз или переустанови его.</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1} готов к работе, вход выполнен.</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1} готов к работе, вход выполнен ({2}).</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0} установлен, но вход еще не выполнен. Нажми «Войти».</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>{0} {1} найден. Rimling не удалось проверить, выполнен ли вход, — просто попробуй.</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>{0} {1} найден. Это экспериментальная функция, для нее нужно твое согласие — почитай пояснение ниже.</Rimling.Cli.Status.AgyNeedsConsent>
+  <Rimling.Cli.Status.QwenReady>{0} {1} найден, и провайдер в нем уже настроен.</Rimling.Cli.Status.QwenReady>
+  <Rimling.Cli.Status.QwenNotSetUp>{0} {1} найден, но провайдер в нем еще не настроен. Нажми «Войти»: откроется окно с Qwen Code, введи там /auth и выбери своего провайдера.</Rimling.Cli.Status.QwenNotSetUp>
+  <Rimling.Cli.Status.CompatReady>{0} {1} готов к работе и общается с API {2}.</Rimling.Cli.Status.CompatReady>
+  <Rimling.Cli.Status.CompatFound>{0} {1} найден.</Rimling.Cli.Status.CompatFound>
+  <Rimling.Cli.Login.Success>Ты вошел в {0}. Rimling теперь может его использовать.</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>Не удалось войти в {0}. Попробуй еще раз или открой терминал сам, введи {1} и следуй инструкциям.</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>Вход в {0} занял слишком много времени. Попробуй снова, когда будешь готов.</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>Открылось окно терминала с {0}. Войди в аккаунт там, затем закрой окно и нажми «Искать снова».</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimling не удалось открыть окно терминала для {0}. Открой терминал сам, введи {1} и выполни вход.</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>Вход в {0} уже идет — проверь браузер.</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>Если окно браузера не открылось, перейди по этому адресу: {0}</Rimling.Cli.Login.VisitUrl>
+  <Rimling.Cli.Login.QwenTerminal>Открылось окно терминала с {0}. Введи там /auth, выбери своего провайдера и следуй инструкциям. Затем закрой окно и нажми «Искать снова».</Rimling.Cli.Login.QwenTerminal>
+  <Rimling.Cli.Login.CompatReady>Ключ для {0} указан. Rimling теперь может его использовать.</Rimling.Cli.Login.CompatReady>
+  <Rimling.Cli.Login.CompatKeyPage>В твоем браузере открывается страница, где можно получить ключ от {0} ({1}). Скопируй ключ оттуда и вставь его в поле ключа в настройках Rimling.</Rimling.Cli.Login.CompatKeyPage>
+  <Rimling.Cli.Explain.ClaudeCode>Rimling использует программу Claude Code, которая уже установлена на твоем компьютере и в которой выполнен вход в твой аккаунт Claude. Она незаметно запускается в фоновом режиме и имеет доступ только к игровым инструментам Rimling — к твоим файлам доступа нет.\n\nСтоимость: расходует твою подписку Claude и идет в счет ее лимитов. Объем зависит от твоего тарифа — подробности смотри в своем аккаунте Claude.</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimling использует программу Codex, которая уже установлена на твоем компьютере и в которой выполнен вход через аккаунт ChatGPT. Она незаметно запускается в фоновом режиме и имеет доступ только к игровым инструментам Rimling — никаких команд, изменения файлов или выхода в интернет.\n\nСтоимость: идет в счет еженедельного лимита Codex по твоей подписке ChatGPT.</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>Экспериментально. Rimling использует программу Antigravity (agy) от Google, в которой выполнен вход через твой аккаунт Google.\n\nСтоимость: расходует подписку Google AI.\n\nЧтобы не трогать твои обычные настройки Antigravity, Rimling создает отдельную служебную папку со ссылкой на вход в Google. Antigravity поддерживает сессию через эту ссылку и время от времени обновляет файл входа. Rimling создаст папку только с твоего согласия и удалит ссылку, если ты его отзовешь.\n\nОбрати внимание: Antigravity — полноценный ИИ-помощник со своими инструментами. Rimling отключает всё, что возможно (команды, изменение файлов, открытие веб-страниц, поиск в сети), и блокирует доступ к личным папкам. Тем не менее Antigravity потенциально может читать файлы на компьютере и отправлять их фрагменты в Google. Включай только в том случае, если тебя это устраивает.\n\nК сведению: Antigravity тратит много токенов на каждый вопрос (часто от 13 000 до 40 000), поэтому лимит по тарифу может закончиться быстрее, чем с другими программами.</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.QwenCode>Экспериментально — пока не тестировалось на реальной установке Qwen Code. Rimling использует программу Qwen Code (qwen), установленную на твоем компьютере. Она незаметно запускается в фоновом режиме и имеет доступ только к игровым инструментам Rimling — никаких команд, изменения файлов или выхода в интернет.\n\nНастройка: в Qwen Code больше нет бесплатного входа. Открой программу один раз в терминале, введи /auth и выбери провайдера (например, Coding Plan от Alibaba Cloud или ключ другого сервиса). Rimling будет использовать именно то, что настроено там.\n\nСтоимость: ты платишь провайдеру, выбранному в Qwen Code, по его ежемесячному тарифу или за запросы — смотря что подключено. Сам Rimling ничего дополнительно не берет.</Rimling.Cli.Explain.QwenCode>
+  <Rimling.Cli.Explain.ClaudeCompatible>Rimling использует программу Claude Code на твоем компьютере, но вместо Claude обращается к сервису {0}. Rimling незаметно запускает Claude Code в фоновом режиме исключительно для себя и дает доступ только к игровым инструментам Rimling — к твоим файлам доступа нет. Твои обычные настройки Claude Code и вход в аккаунт Claude останутся нетронутыми.\n\nЧто понадобится: установленный Claude Code (аккаунт Claude не нужен) и ключ от {0}. Нажми «Войти», чтобы открыть страницу получения ключа, а затем вставь его в поле ключа.\n\nСтоимость: оплата идет сервису {0} по твоему личному ключу — по тарифу для кода или за каждый запрос, смотря что там выбрано. Подписка Claude не расходуется. Rimling не видит стоимость ответов — проверяй свои расходы на сайте {0}.\n\nПока протестировано не со всеми провайдерами. Если что-то пойдет не так, проверь ключ и адрес.</Rimling.Cli.Explain.ClaudeCompatible>
+  <Rimling.Cli.Err.McpOff>MCP-сервер Rimling выключен. Поставь галочку «Включить MCP-сервер» в настройках Rimling на вкладке «Дополнительно».</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>Нечего отправлять.</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>Не удалось запустить {0} ({1}).</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>{0} неожиданно завершил работу. Rimling перезапустит его при следующем сообщении.</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0} постоянно завершает работу. Rimling повторит попытку через {1} сек.</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0} отвечал слишком долго (более {1} сек.).</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>Отменено.</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0} все еще занят предыдущим сообщением.</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>Вход в {0} не выполнен. Открой настройки Rimling и нажми «Войти».</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>Лимит по тарифу для {0} сейчас исчерпан. Попробуй позже или выбери другой ИИ в настройках.</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>Модель ИИ «{1}» недоступна в {0}. Выбери другую модель в настройках Rimling.</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0} не смог подключиться к MCP-серверу Rimling. Попробуй еще раз или нажми «Перезапустить сервер» в настройках Rimling на вкладке «Дополнительно».</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0} сообщает об ошибке: {1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravity — экспериментальная функция, для нее нужно твое согласие: поставь галочку под Antigravity в настройках Rimling на вкладке «Подписка (CLI)».</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>Вход в Antigravity на этом компьютере не выполнен. Запусти Antigravity один раз и войди через свой аккаунт Google.</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimling не удалось настроить служебную папку для {0} ({1}).</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.AgyPrivate>Rimling не удалось ограничить доступ к служебной папке для {0}, чтобы открывать ее мог только ты. Ради безопасности твоих данных {0} не был запущен. Убедись, что папка сохранений RimWorld находится на обычном диске этого компьютера.</Rimling.Cli.Err.AgyPrivate>
+  <Rimling.Cli.Err.CodexForeignTools>В {0} могут быть включены твои собственные подключения инструментов (MCP-серверы), и Rimling не смог отключить их для своих чатов. В целях безопасности компьютера Rimling не станет запускать {0} в таком виде. Отключи эти подключения в собственных настройках {0} или выбери другой ИИ в настройках Rimling.</Rimling.Cli.Err.CodexForeignTools>
+  <Rimling.Cli.Err.QwenNotSetUp>В {0} еще не настроен провайдер. Открой настройки Rimling, нажми «Войти» и введи /auth в открывшемся окне.</Rimling.Cli.Err.QwenNotSetUp>
+  <Rimling.Cli.Err.CompatNoUrl>Укажи адрес своего провайдера (base URL) в настройках Rimling на вкладке «Подписка (CLI)».</Rimling.Cli.Err.CompatNoUrl>
+  <Rimling.Cli.Err.CompatNoKey>Укажи свой ключ от {0} в настройках Rimling на вкладке «Подписка (CLI)».</Rimling.Cli.Err.CompatNoKey>
+  <Rimling.Cli.Err.CompatKey>Сервис {0} не принял твой ключ. Проверь ключ и адрес в настройках Rimling.</Rimling.Cli.Err.CompatKey>
+  <Rimling.Cli.Err.CompatLimit>Твой лимит у {0} сейчас исчерпан. Попробуй позже или выбери другой ИИ в настройках.</Rimling.Cli.Err.CompatLimit>
+  <Rimling.Cli.Err.CompatModel>У {0} нет модели «{1}». Выбери другую модель в настройках Rimling.</Rimling.Cli.Err.CompatModel>
+  <Rimling.Cli.Models.AgyLevels>Уровень (Низкий / Средний / Высокий) определяет, как долго ИИ размышляет. Не все уровни доступны для каждой модели — в таком случае Rimling выберет ближайший.</Rimling.Cli.Models.AgyLevels>
+  <Rimling.Cli.Models.QwenOwn>Оставь поле модели пустым, чтобы использовать ту, что выбрана в Qwen Code.</Rimling.Cli.Models.QwenOwn>
+  <Rimling.Cli.Models.Compat>Модели от {0}. Ты также можешь ввести другое название модели от {0}.</Rimling.Cli.Models.Compat>
+  <Rimling.Cli.Models.CompatCustom>Введи название модели, которое указал твой провайдер.</Rimling.Cli.Models.CompatCustom>
+</LanguageData>

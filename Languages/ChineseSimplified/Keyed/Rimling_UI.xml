@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Actions.ByAutopilot>由自动驾驶</Rimling.UI.Actions.ByAutopilot>
+  <Rimling.UI.Actions.ByMcp>由外部 AI 程序</Rimling.UI.Actions.ByMcp>
+  <Rimling.UI.Actions.ByRimling>由 Rimling</Rimling.UI.Actions.ByRimling>
+  <Rimling.UI.Actions.BySchedule>早先安排</Rimling.UI.Actions.BySchedule>
+  <Rimling.UI.Actions.ByYou>由你</Rimling.UI.Actions.ByYou>
+  <Rimling.UI.Actions.Empty>还没有记录。每当 Rimling 在你的游戏里做出改动，都会显示在这里，而且你通常可以撤销它。</Rimling.UI.Actions.Empty>
+  <Rimling.UI.Actions.More>……还有 {0} 项</Rimling.UI.Actions.More>
+  <Rimling.UI.Actions.Undo>撤销</Rimling.UI.Actions.Undo>
+  <Rimling.UI.Actions.UndoFail>无法撤销：{0}</Rimling.UI.Actions.UndoFail>
+  <Rimling.UI.Actions.UndoOk>已撤销：{0}</Rimling.UI.Actions.UndoOk>
+  <Rimling.UI.Actions.UndoTip>撤销此项更改</Rimling.UI.Actions.UndoTip>
+  <Rimling.UI.Actions.Undone>已撤销</Rimling.UI.Actions.Undone>
+  <Rimling.UI.Adv.Copied>已复制！</Rimling.UI.Adv.Copied>
+  <Rimling.UI.Adv.DebugLog>在日志中记录更多详情</Rimling.UI.Adv.DebugLog>
+  <Rimling.UI.Adv.DebugLogTip>在出现问题时很有帮助。密钥绝不会写入日志。</Rimling.UI.Adv.DebugLogTip>
+  <Rimling.UI.Adv.DebugTitle>故障排查</Rimling.UI.Adv.DebugTitle>
+  <Rimling.UI.Adv.HideTps>隐藏 RimBridge 速度计数器</Rimling.UI.Adv.HideTps>
+  <Rimling.UI.Adv.HideTpsTip>RimBridgeServer 会显示一个很小的 TPS（每秒刻数）计数器。Rimling 可以为你隐藏它。</Rimling.UI.Adv.HideTpsTip>
+  <Rimling.UI.Adv.McpClaudeNote>把命令粘贴到终端里。每次游戏启动时 Token 都会改变。</Rimling.UI.Adv.McpClaudeNote>
+  <Rimling.UI.Adv.McpCopyClaude>复制 Claude Code 配置命令</Rimling.UI.Adv.McpCopyClaude>
+  <Rimling.UI.Adv.McpEnabled>开启 MCP 服务器</Rimling.UI.Adv.McpEnabled>
+  <Rimling.UI.Adv.McpEnabledTip>当 Rimling 使用订阅服务（CLI）思考时需要开启。如果不用就关掉吧。</Rimling.UI.Adv.McpEnabledTip>
+  <Rimling.UI.Adv.McpExplain>Rimling 专为 AI 程序提供的本地连接，仅限本机访问。当 Rimling 使用订阅服务（Claude Code、Codex 或 Antigravity）思考时需要此连接。高级用户也可以借此将自己的 AI Agent 接入 Rimling 的工具——同样享有对应的权限和审批卡片。</Rimling.UI.Adv.McpExplain>
+  <Rimling.UI.Adv.McpMissing>Rimling 的 MCP 模块未加载。</Rimling.UI.Adv.McpMissing>
+  <Rimling.UI.Adv.McpPort>端口</Rimling.UI.Adv.McpPort>
+  <Rimling.UI.Adv.McpPortNote>0 = 自动选择空闲端口。更改在“重启服务器”后生效。</Rimling.UI.Adv.McpPortNote>
+  <Rimling.UI.Adv.McpRestart>重启服务器</Rimling.UI.Adv.McpRestart>
+  <Rimling.UI.Adv.McpRunning>服务器运行中。</Rimling.UI.Adv.McpRunning>
+  <Rimling.UI.Adv.McpStopped>服务器已关闭。</Rimling.UI.Adv.McpStopped>
+  <Rimling.UI.Adv.McpTitle>AI 程序连接（MCP 服务器）</Rimling.UI.Adv.McpTitle>
+  <Rimling.UI.Adv.McpToken>Token</Rimling.UI.Adv.McpToken>
+  <Rimling.UI.Adv.McpUrl>地址</Rimling.UI.Adv.McpUrl>
+  <Rimling.UI.Adv.Reset>重置所有设置</Rimling.UI.Adv.Reset>
+  <Rimling.UI.Adv.ResetConfirm>确定要重置所有 Rimling 设置吗？你的密钥也会被一并删除。</Rimling.UI.Adv.ResetConfirm>
+  <Rimling.UI.Adv.ResetNote>将所有 Rimling 设置恢复为初始状态（包括你的密钥），并打开设置向导。</Rimling.UI.Adv.ResetNote>
+  <Rimling.UI.Adv.ResetTitle>全部重置</Rimling.UI.Adv.ResetTitle>
+  <Rimling.UI.Automatic>自动</Rimling.UI.Automatic>
+  <Rimling.UI.Behaviour.AutopilotCap>自动驾驶每小时最多花费 {0}</Rimling.UI.Behaviour.AutopilotCap>
+  <Rimling.UI.Behaviour.AutopilotNote>自动驾驶仅在游戏未暂停且在你授予的权限范围内运行。</Rimling.UI.Behaviour.AutopilotNote>
+  <Rimling.UI.Behaviour.AutopilotPause>危险来临时暂停游戏</Rimling.UI.Behaviour.AutopilotPause>
+  <Rimling.UI.Behaviour.AutopilotSeconds>每 {0} 秒检查一次殖民地</Rimling.UI.Behaviour.AutopilotSeconds>
+  <Rimling.UI.Behaviour.AutopilotTitle>自动驾驶</Rimling.UI.Behaviour.AutopilotTitle>
+  <Rimling.UI.Behaviour.CuriousGap>发言间隔至少 {0} 秒</Rimling.UI.Behaviour.CuriousGap>
+  <Rimling.UI.Behaviour.CuriousSeverity>对这些做出反应：{0}</Rimling.UI.Behaviour.CuriousSeverity>
+  <Rimling.UI.Behaviour.CuriousTitle>好奇模式</Rimling.UI.Behaviour.CuriousTitle>
+  <Rimling.UI.Behaviour.CuriousWakes>每天最多主动发言 {0} 次</Rimling.UI.Behaviour.CuriousWakes>
+  <Rimling.UI.Behaviour.History>记住最近 {0} 条消息</Rimling.UI.Behaviour.History>
+  <Rimling.UI.Behaviour.HistoryNote>记忆越多 = 对话效果越好，但每次回答的开销也会稍多一些。</Rimling.UI.Behaviour.HistoryNote>
+  <Rimling.UI.Behaviour.MaxRounds>每次回答允许的工具步数：{0}</Rimling.UI.Behaviour.MaxRounds>
+  <Rimling.UI.Behaviour.MaxRoundsNote>Rimling 在给出回答前可以查询信息或采取行动的次数。步数越多 = 处理复杂任务时越聪明，但开销也会更多。</Rimling.UI.Behaviour.MaxRoundsNote>
+  <Rimling.UI.Behaviour.ModeTitle>Rimling 何时主动发言？</Rimling.UI.Behaviour.ModeTitle>
+  <Rimling.UI.Behaviour.PermTitle>允许 Rimling 做些什么？</Rimling.UI.Behaviour.PermTitle>
+  <Rimling.UI.Behaviour.PersonaNote>可选：描述 Rimling 的说话风格（例如“脾气暴躁的老水手”或“回答非常简短”）。留空则使用默认个性。</Rimling.UI.Behaviour.PersonaNote>
+  <Rimling.UI.Behaviour.PersonaTitle>个性</Rimling.UI.Behaviour.PersonaTitle>
+  <Rimling.UI.Behaviour.RandomMinutes>大约每 {0} 分钟一次</Rimling.UI.Behaviour.RandomMinutes>
+  <Rimling.UI.Behaviour.RandomTitle>健谈模式</Rimling.UI.Behaviour.RandomTitle>
+  <Rimling.UI.Behaviour.TalkTitle>对话</Rimling.UI.Behaviour.TalkTitle>
+  <Rimling.UI.Cancel>取消</Rimling.UI.Cancel>
+  <Rimling.UI.Change>更改</Rimling.UI.Change>
+  <Rimling.UI.Chat.CopyText>复制文本</Rimling.UI.Chat.CopyText>
+  <Rimling.UI.Chat.Cost>本次会话：{0}  ·  今日：{1}</Rimling.UI.Chat.Cost>
+  <Rimling.UI.Chat.CostCli>使用你的 {0} 订阅运行</Rimling.UI.Chat.CostCli>
+  <Rimling.UI.Chat.CostNone>宠物模式：无 AI，零费用</Rimling.UI.Chat.CostNone>
+  <Rimling.UI.Chat.EmptyTranscript>打个招呼吧！你可以问我关于殖民地的任何事情，或者让我来帮你的忙。</Rimling.UI.Chat.EmptyTranscript>
+  <Rimling.UI.Chat.Listening>正在聆听……松开即可发送</Rimling.UI.Chat.Listening>
+  <Rimling.UI.Chat.Mic>说话</Rimling.UI.Chat.Mic>
+  <Rimling.UI.Chat.MicEnableTip>点击以开启麦克风语音交流。</Rimling.UI.Chat.MicEnableTip>
+  <Rimling.UI.Chat.MicNoVoice>Rimling 的语音模块未加载，你只能通过打字输入。</Rimling.UI.Chat.MicNoVoice>
+  <Rimling.UI.Chat.MicRelease>松开发送</Rimling.UI.Chat.MicRelease>
+  <Rimling.UI.Chat.MicTip>按住此按钮说话，松开即可发送。</Rimling.UI.Chat.MicTip>
+  <Rimling.UI.Chat.MicUnavailable>麦克风不可用。直接打字吧！</Rimling.UI.Chat.MicUnavailable>
+  <Rimling.UI.Chat.ModeTip>Rimling 自行发言的频率。点击以更改。</Rimling.UI.Chat.ModeTip>
+  <Rimling.UI.Chat.NewChat>新对话</Rimling.UI.Chat.NewChat>
+  <Rimling.UI.Chat.NewChatConfirm>开启新对话？当前的聊天记录将被清空。</Rimling.UI.Chat.NewChatConfirm>
+  <Rimling.UI.Chat.NoBrain>Rimling 的思考模块未启动。</Rimling.UI.Chat.NoBrain>
+  <Rimling.UI.Chat.NoBrainLong>Rimling 的思考模块未启动，因此现在无法聊天。请查看 RimWorld 日志。</Rimling.UI.Chat.NoBrainLong>
+  <Rimling.UI.Chat.NotSetUp>我很想跟你聊天，但我还不知道该怎么思考呢！快帮我设置一下吧，只要一分钟。</Rimling.UI.Chat.NotSetUp>
+  <Rimling.UI.Chat.PetMode>我现在处于宠物模式，还不会说话。想让我陪你聊天、帮你做事吗？快去设置里配置我吧！</Rimling.UI.Chat.PetMode>
+  <Rimling.UI.Chat.Placeholder>输入消息……</Rimling.UI.Chat.Placeholder>
+  <Rimling.UI.Chat.ReplyCost>本次回答花费了 {0}。</Rimling.UI.Chat.ReplyCost>
+  <Rimling.UI.Chat.Send>发送</Rimling.UI.Chat.Send>
+  <Rimling.UI.Chat.SendFailed>消息发送失败。</Rimling.UI.Chat.SendFailed>
+  <Rimling.UI.Chat.SetMeUp>帮我设置</Rimling.UI.Chat.SetMeUp>
+  <Rimling.UI.Chat.Speaker.Babble>声音：咿呀声</Rimling.UI.Chat.Speaker.Babble>
+  <Rimling.UI.Chat.Speaker.Off>声音：关闭</Rimling.UI.Chat.Speaker.Off>
+  <Rimling.UI.Chat.Speaker.Speech>声音：语音</Rimling.UI.Chat.Speaker.Speech>
+  <Rimling.UI.Chat.SpeakerTip>点击切换：静音、可爱萌音、真实语音。</Rimling.UI.Chat.SpeakerTip>
+  <Rimling.UI.Chat.StillThinking>Rimling 还在思考中。请稍候或点击“取消”。</Rimling.UI.Chat.StillThinking>
+  <Rimling.UI.Chat.TabActions>Rimling 的行动</Rimling.UI.Chat.TabActions>
+  <Rimling.UI.Chat.TabChat>聊天</Rimling.UI.Chat.TabChat>
+  <Rimling.UI.Chat.Thinking>思考中</Rimling.UI.Chat.Thinking>
+  <Rimling.UI.Clear>清空</Rimling.UI.Clear>
+  <Rimling.UI.Cli.AdvancedTitle>高级选项</Rimling.UI.Cli.AdvancedTitle>
+  <Rimling.UI.Cli.FoundUnknownLogin>已找到（未检查登录状态）</Rimling.UI.Cli.FoundUnknownLogin>
+  <Rimling.UI.Cli.Intro>Rimling 会在你电脑上查找这些程序。选择你想使用的订阅服务：</Rimling.UI.Cli.Intro>
+  <Rimling.UI.Cli.LoggingIn>正在登录……</Rimling.UI.Cli.LoggingIn>
+  <Rimling.UI.Cli.Login>登录</Rimling.UI.Cli.Login>
+  <Rimling.UI.Cli.LoginBrowser>请按照浏览器中的步骤操作。</Rimling.UI.Cli.LoginBrowser>
+  <Rimling.UI.Cli.LoginFailed>登录失败：{0}</Rimling.UI.Cli.LoginFailed>
+  <Rimling.UI.Cli.LoginOk>登录成功！</Rimling.UI.Cli.LoginOk>
+  <Rimling.UI.Cli.LoginTip>启动该程序自身的登录流程。浏览器打开后，请在其中登录你的订阅账户。</Rimling.UI.Cli.LoginTip>
+  <Rimling.UI.Cli.NeedsLogin>已找到，但未登录</Rimling.UI.Cli.NeedsLogin>
+  <Rimling.UI.Cli.NoneFound>未找到任何程序。请点击其中一个程序的“如何安装”，安装并登录一次，然后点击“重新搜索”。</Rimling.UI.Cli.NoneFound>
+  <Rimling.UI.Cli.NotFound>未在此电脑上找到</Rimling.UI.Cli.NotFound>
+  <Rimling.UI.Cli.PathOverride>程序路径</Rimling.UI.Cli.PathOverride>
+  <Rimling.UI.Cli.PathOverrideNote>留空即可，Rimling 会自动查找该程序。</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.Ready>已找到并登录。准备就绪！</Rimling.UI.Cli.Ready>
+  <Rimling.UI.Cli.Recheck>重新搜索</Rimling.UI.Cli.Recheck>
+  <Rimling.UI.Cli.Searching>正在搜索……</Rimling.UI.Cli.Searching>
+  <Rimling.UI.Cli.SubChatGpt>ChatGPT</Rimling.UI.Cli.SubChatGpt>
+  <Rimling.UI.Cli.SubClaude>Claude</Rimling.UI.Cli.SubClaude>
+  <Rimling.UI.Cli.SubGoogle>Google AI</Rimling.UI.Cli.SubGoogle>
+  <Rimling.UI.Cli.Unavailable>Rimling 中用于与 AI 程序通信的模块未加载。</Rimling.UI.Cli.Unavailable>
+  <Rimling.UI.Cli.Unknown>尚未检查</Rimling.UI.Cli.Unknown>
+  <Rimling.UI.Cli.VoiceNote>你的订阅仅包含思考功能。在语音方面，Rimling 默认使用你电脑自带的免费系统语音。如果想要更好的音质并使用麦克风，可以在此处添加 OpenRouter 密钥：</Rimling.UI.Cli.VoiceNote>
+  <Rimling.UI.Cli.VoiceTitle>语音（可选）</Rimling.UI.Cli.VoiceTitle>
+  <Rimling.UI.Copy>复制</Rimling.UI.Copy>
+  <Rimling.UI.Cost.Cents>{0} 美分</Rimling.UI.Cost.Cents>
+  <Rimling.UI.Cost.Dollars>${0}</Rimling.UI.Cost.Dollars>
+  <Rimling.UI.Cost.Free>免费</Rimling.UI.Cost.Free>
+  <Rimling.UI.Cost.Tiny>低于 0.001 美分</Rimling.UI.Cost.Tiny>
+  <Rimling.UI.Cost.Zero>暂无花费</Rimling.UI.Cost.Zero>
+  <Rimling.UI.Creature.Flee>躲避快速移动的鼠标</Rimling.UI.Creature.Flee>
+  <Rimling.UI.Creature.FleeTip>一个小互动：如果你用鼠标快速冲向 Rimling，它会灵巧地躲开。</Rimling.UI.Creature.FleeTip>
+  <Rimling.UI.Creature.ForgetHome>忘记最喜欢的位置</Rimling.UI.Creature.ForgetHome>
+  <Rimling.UI.Creature.ForgetHomeTip>让 Rimling 忘记你上次放置它的位置。</Rimling.UI.Creature.ForgetHomeTip>
+  <Rimling.UI.Creature.HomeNote>提示：用鼠标将 Rimling 拖动到一个位置，那里就会变成它最喜欢的位置。</Rimling.UI.Creature.HomeNote>
+  <Rimling.UI.Creature.MainMenu>在主菜单中也显示</Rimling.UI.Creature.MainMenu>
+  <Rimling.UI.Creature.MannersTitle>外观与举止</Rimling.UI.Creature.MannersTitle>
+  <Rimling.UI.Creature.React>对事件做出反应</Rimling.UI.Creature.React>
+  <Rimling.UI.Creature.ReactTip>当你的殖民地发生事件时，Rimling 会欢呼、受惊或难过。这完全免费。</Rimling.UI.Creature.ReactTip>
+  <Rimling.UI.Creature.Size>大小：{0}</Rimling.UI.Creature.Size>
+  <Rimling.UI.Creature.SkinTitle>选择你的伙伴</Rimling.UI.Creature.SkinTitle>
+  <Rimling.UI.Creature.Sleep>无聊时会睡着</Rimling.UI.Creature.Sleep>
+  <Rimling.UI.Creature.SleepTip>如果一段时间没有事情发生，Rimling 就会小睡一会儿。</Rimling.UI.Creature.SleepTip>
+  <Rimling.UI.Creature.Speed>移动速度：{0}%</Rimling.UI.Creature.Speed>
+  <Rimling.UI.Creature.Visible>在屏幕上显示 Rimling</Rimling.UI.Creature.Visible>
+  <Rimling.UI.Creature.VisibleTip>隐藏该同伴。你仍然可以通过聊天快捷键打开聊天窗口。</Rimling.UI.Creature.VisibleTip>
+  <Rimling.UI.Custom.BaseUrl>地址（Base URL）</Rimling.UI.Custom.BaseUrl>
+  <Rimling.UI.Custom.Example>示例：{0}</Rimling.UI.Custom.Example>
+  <Rimling.UI.Custom.Examples>示例：OpenAI https://api.openai.com/v1  ·  LM Studio http://localhost:1234/v1  ·  Ollama http://localhost:11434/v1</Rimling.UI.Custom.Examples>
+  <Rimling.UI.Custom.Intro>输入任何兼容 OpenAI API 的服务（“OpenAI 兼容”）。</Rimling.UI.Custom.Intro>
+  <Rimling.UI.Custom.Key>密钥</Rimling.UI.Custom.Key>
+  <Rimling.UI.Custom.KeyNote>如果服务不需要密钥（例如本地模型），请留空。</Rimling.UI.Custom.KeyNote>
+  <Rimling.UI.Custom.Model>模型</Rimling.UI.Custom.Model>
+  <Rimling.UI.Custom.OptionalNote>可选。如果不需要请留空。</Rimling.UI.Custom.OptionalNote>
+  <Rimling.UI.Custom.SttTitle>语音输入（麦克风）</Rimling.UI.Custom.SttTitle>
+  <Rimling.UI.Custom.TextMissing>要进行思考，Rimling 至少需要一个地址和一个模型。</Rimling.UI.Custom.TextMissing>
+  <Rimling.UI.Custom.TextModelHint>你的服务所使用的模型名称，例如 gpt-4.1-mini</Rimling.UI.Custom.TextModelHint>
+  <Rimling.UI.Custom.TextTitle>思考（必填）</Rimling.UI.Custom.TextTitle>
+  <Rimling.UI.Custom.TtsTitle>说话（语音）</Rimling.UI.Custom.TtsTitle>
+  <Rimling.UI.Custom.Voice>声音</Rimling.UI.Custom.Voice>
+  <Rimling.UI.DecimalSeparator>.</Rimling.UI.DecimalSeparator>
+  <Rimling.UI.HearingProvider.Auto>自动</Rimling.UI.HearingProvider.Auto>
+  <Rimling.UI.HearingProvider.Custom>自定义服务</Rimling.UI.HearingProvider.Custom>
+  <Rimling.UI.HearingProvider.Off>关闭</Rimling.UI.HearingProvider.Off>
+  <Rimling.UI.HearingProvider.OpenRouter>OpenRouter</Rimling.UI.HearingProvider.OpenRouter>
+  <Rimling.UI.Hide>隐藏</Rimling.UI.Hide>
+  <Rimling.UI.Key.Category>Rimling（聊天）</Rimling.UI.Key.Category>
+  <Rimling.UI.Key.CategoryDesc>Rimling 聊天窗口的快捷键。</Rimling.UI.Key.CategoryDesc>
+  <Rimling.UI.Key.ToggleChat>打开或关闭 Rimling 聊天</Rimling.UI.Key.ToggleChat>
+  <Rimling.UI.Key.ToggleChatDesc>打开与 Rimling 的聊天窗口，若已打开则将其关闭。</Rimling.UI.Key.ToggleChatDesc>
+  <Rimling.UI.Kind.Stt>倾听</Rimling.UI.Kind.Stt>
+  <Rimling.UI.Kind.Text>思考</Rimling.UI.Kind.Text>
+  <Rimling.UI.Kind.Tts>说话</Rimling.UI.Kind.Tts>
+  <Rimling.UI.Mic.Body>工作原理如下：\n- Rimling 仅在你按住“说话”按钮时才会录音。\n- 松开时，录音会发送到 {0} 并转成文本。\n- 接着 Rimling 就会像收到打字消息一样回复你。</Rimling.UI.Mic.Body>
+  <Rimling.UI.Mic.MacNote>在 Mac 上，RimWorld 通常没有权限访问麦克风。如果用不了，Rimling 会自动切换回打字模式。</Rimling.UI.Mic.MacNote>
+  <Rimling.UI.Mic.No>不用了，谢谢</Rimling.UI.Mic.No>
+  <Rimling.UI.Mic.Privacy>隐私与费用：Rimling 绝不会在后台偷听，也不会保留你的录音。录音会被发送至 {0} 转换为文字，每条消息可能会产生少许费用。按住按钮时请不要说任何私密内容。</Rimling.UI.Mic.Privacy>
+  <Rimling.UI.Mic.ServiceCustom>你自己填写的语音识别服务</Rimling.UI.Mic.ServiceCustom>
+  <Rimling.UI.Mic.ServiceOpenRouter>OpenRouter 的语音识别服务</Rimling.UI.Mic.ServiceOpenRouter>
+  <Rimling.UI.Mic.Title>想用麦克风和 Rimling 聊天吗？</Rimling.UI.Mic.Title>
+  <Rimling.UI.Mic.Yes>好，开启</Rimling.UI.Mic.Yes>
+  <Rimling.UI.Mode.Autopilot>自动驾驶</Rimling.UI.Mode.Autopilot>
+  <Rimling.UI.Mode.Autopilot.Desc>在你的授权范围内自主玩游戏、处理事务。花费最高。</Rimling.UI.Mode.Autopilot.Desc>
+  <Rimling.UI.Mode.Curious>好奇</Rimling.UI.Mode.Curious>
+  <Rimling.UI.Mode.Curious.Desc>发生大事（如袭击或有人死亡）时会主动说话。</Rimling.UI.Mode.Curious.Desc>
+  <Rimling.UI.Mode.OnDemand>有问才答</Rimling.UI.Mode.OnDemand>
+  <Rimling.UI.Mode.OnDemand.Desc>Rimling 会安静待着，直到你主动找它聊。</Rimling.UI.Mode.OnDemand.Desc>
+  <Rimling.UI.Mode.Random>健谈</Rimling.UI.Mode.Random>
+  <Rimling.UI.Mode.Random.Desc>时不时会说两句：分享个想法、给个提示或冒个小点子。</Rimling.UI.Mode.Random.Desc>
+  <Rimling.UI.None>无</Rimling.UI.None>
+  <Rimling.UI.OR.AddCredit>前往 OpenRouter 充值</Rimling.UI.OR.AddCredit>
+  <Rimling.UI.OR.Applied>已保存！Rimling 现在使用这些模型。</Rimling.UI.OR.Applied>
+  <Rimling.UI.OR.AutomaticNote>“自动”表示 Rimling 会自己挑选一个好用的模型。</Rimling.UI.OR.AutomaticNote>
+  <Rimling.UI.OR.Backup>备选：{0}</Rimling.UI.OR.Backup>
+  <Rimling.UI.OR.BackupShort>备选</Rimling.UI.OR.BackupShort>
+  <Rimling.UI.OR.BalanceLeft>你的密钥有效。剩余额度：{0}（已使用：{1}）。</Rimling.UI.OR.BalanceLeft>
+  <Rimling.UI.OR.BalanceUsed>你的密钥有效。已使用：{0}。</Rimling.UI.OR.BalanceUsed>
+  <Rimling.UI.OR.CapDay>每日上限：{0}</Rimling.UI.OR.CapDay>
+  <Rimling.UI.OR.CapHour>每小时上限：{0}</Rimling.UI.OR.CapHour>
+  <Rimling.UI.OR.CapsNote>当达到限额时，Rimling 会暂停思考直到周期刷新。这样能保护你的余额安全。</Rimling.UI.OR.CapsNote>
+  <Rimling.UI.OR.CapsTitle>支出限额</Rimling.UI.OR.CapsTitle>
+  <Rimling.UI.OR.CheckCredit>查询我的余额</Rimling.UI.OR.CheckCredit>
+  <Rimling.UI.OR.Checking>查询中...</Rimling.UI.OR.Checking>
+  <Rimling.UI.OR.ChooseManually>手动选择</Rimling.UI.OR.ChooseManually>
+  <Rimling.UI.OR.Connect>连接到 OpenRouter</Rimling.UI.OR.Connect>
+  <Rimling.UI.OR.ConnectFailed>连接失败：{0}</Rimling.UI.OR.ConnectFailed>
+  <Rimling.UI.OR.ConnectTip>将打开你的浏览器。登录 OpenRouter（或免费注册），确认授权后，密钥会自动填到这里。</Rimling.UI.OR.ConnectTip>
+  <Rimling.UI.OR.Connected>已连接！你的密钥已保存。</Rimling.UI.OR.Connected>
+  <Rimling.UI.OR.CostPerUse>约 {0} {1}</Rimling.UI.OR.CostPerUse>
+  <Rimling.UI.OR.CreditExplain>Rimling 采用预付费充值：充一次（刚开始 5 美元就足够用很久），用多少扣多少，无需订阅。</Rimling.UI.OR.CreditExplain>
+  <Rimling.UI.OR.CurrentModels>当前使用的模型</Rimling.UI.OR.CurrentModels>
+  <Rimling.UI.OR.FindDone>搞定！这是我为你挑选的：</Rimling.UI.OR.FindDone>
+  <Rimling.UI.OR.FindFailed>无法加载模型。请检查你的密钥和网络连接。</Rimling.UI.OR.FindFailed>
+  <Rimling.UI.OR.FindModels>帮我寻找模型</Rimling.UI.OR.FindModels>
+  <Rimling.UI.OR.FindModelsTip>Rimling 会查看所有可用模型，简单测试其中最优秀的几个（花费不到一分钱），并推荐一个主力模型和一个备选模型。</Rimling.UI.OR.FindModelsTip>
+  <Rimling.UI.OR.Finding>正在寻找...</Rimling.UI.OR.Finding>
+  <Rimling.UI.OR.FreeModels>允许免费模型</Rimling.UI.OR.FreeModels>
+  <Rimling.UI.OR.FreeModelsNote>免费模型不花钱，但通常较慢，有每日限额，并且可能会拿你的消息去训练模型。</Rimling.UI.OR.FreeModelsNote>
+  <Rimling.UI.OR.GetKeyPage>打开 OpenRouter 密钥页面</Rimling.UI.OR.GetKeyPage>
+  <Rimling.UI.OR.Key>密钥</Rimling.UI.OR.Key>
+  <Rimling.UI.OR.KeyBad>该密钥无效：{0}</Rimling.UI.OR.KeyBad>
+  <Rimling.UI.OR.KeySaved>密钥已保存</Rimling.UI.OR.KeySaved>
+  <Rimling.UI.OR.NeedKeyFirst>请先添加你的密钥。</Rimling.UI.OR.NeedKeyFirst>
+  <Rimling.UI.OR.NoAuth>连接按钮当前不可用，请直接粘贴密钥。</Rimling.UI.OR.NoAuth>
+  <Rimling.UI.OR.NoCatalog>模型列表当前不可用。</Rimling.UI.OR.NoCatalog>
+  <Rimling.UI.OR.NoSuggestion>暂无针对 {0} 的建议。</Rimling.UI.OR.NoSuggestion>
+  <Rimling.UI.OR.OrPaste>或者粘贴你已有的密钥：</Rimling.UI.OR.OrPaste>
+  <Rimling.UI.OR.PrivacyTitle>隐私</Rimling.UI.OR.PrivacyTitle>
+  <Rimling.UI.OR.QualityTitle>你希望 Rimling 有多聪明？</Rimling.UI.OR.QualityTitle>
+  <Rimling.UI.OR.Reconnect>重新连接</Rimling.UI.OR.Reconnect>
+  <Rimling.UI.OR.SpentNow>过去一小时花费：{0}  ·  今日：{1}</Rimling.UI.OR.SpentNow>
+  <Rimling.UI.OR.UseThese>使用这些</Rimling.UI.OR.UseThese>
+  <Rimling.UI.OR.VoiceName>声音</Rimling.UI.OR.VoiceName>
+  <Rimling.UI.OR.Waiting>正在等待浏览器... 请在那里确认，然后返回这里。</Rimling.UI.OR.Waiting>
+  <Rimling.UI.OR.Zdr>仅使用不存储数据的提供商</Rimling.UI.OR.Zdr>
+  <Rimling.UI.OR.ZdrNote>仅使用承诺不保留你所发送内容的提供商。更安全，但可选的模型会变少。</Rimling.UI.OR.ZdrNote>
+  <Rimling.UI.Paste>粘贴</Rimling.UI.Paste>
+  <Rimling.UI.Perm.Cheat>作弊权限</Rimling.UI.Perm.Cheat>
+  <Rimling.UI.Perm.Cheat.Desc>还包含魔法操作：刷出物品、治疗殖民者、改变天气。例如：“给我们 500 白银”。</Rimling.UI.Perm.Cheat.Desc>
+  <Rimling.UI.Perm.CheatDestructive>作弊 + 危险权限</Rimling.UI.Perm.CheatDestructive>
+  <Rimling.UI.Perm.CheatDestructive.Desc>还包含可能危害你的行为：引发袭击、击杀或致伤。仅用于搞搞破坏找乐子。</Rimling.UI.Perm.CheatDestructive.Desc>
+  <Rimling.UI.Perm.DestructiveConfirm>开启后，Rimling 可能会按要求（或在自动驾驶时）触发袭击，甚至伤害或杀死殖民者。你确定吗？</Rimling.UI.Perm.DestructiveConfirm>
+  <Rimling.UI.Perm.Help>协助（推荐）</Rimling.UI.Perm.Help>
+  <Rimling.UI.Perm.Help.Desc>Rimling 可以代你执行常规玩家操作：工作优先级、研究、清单、区域、征召。例如：“让大家去搬运”。</Rimling.UI.Perm.Help.Desc>
+  <Rimling.UI.Perm.Note>无论谁提出要求，Rimling 都会严格遵守此设置。它做出的所有改动都会显示在“Rimling 做了什么”中，通常还可以撤销。</Rimling.UI.Perm.Note>
+  <Rimling.UI.Perm.WatchOnly>仅旁观</Rimling.UI.Perm.WatchOnly>
+  <Rimling.UI.Perm.WatchOnly.Desc>Rimling 可以观察你的殖民地并回答问题，但绝不会做任何改动。</Rimling.UI.Perm.WatchOnly.Desc>
+  <Rimling.UI.Picker.ColCost>单次花费</Rimling.UI.Picker.ColCost>
+  <Rimling.UI.Picker.ColDate>发布时间</Rimling.UI.Picker.ColDate>
+  <Rimling.UI.Picker.ColName>模型</Rimling.UI.Picker.ColName>
+  <Rimling.UI.Picker.ColTest>测试</Rimling.UI.Picker.ColTest>
+  <Rimling.UI.Picker.Empty>列表为空。请点击“重新加载列表”（需要你的 OpenRouter 密钥）。</Rimling.UI.Picker.Empty>
+  <Rimling.UI.Picker.FreeModel>或者输入任意 OpenRouter 模型 ID（例如全新的 fireworks/ember-1）：</Rimling.UI.Picker.FreeModel>
+  <Rimling.UI.Picker.FreeVoice>或者输入声音名称：</Rimling.UI.Picker.FreeVoice>
+  <Rimling.UI.Picker.NoMatch>没有匹配的搜索结果。</Rimling.UI.Picker.NoMatch>
+  <Rimling.UI.Picker.NoVoices>该模型暂无已知声音。请在下方输入声音名称。</Rimling.UI.Picker.NoVoices>
+  <Rimling.UI.Picker.ProbeFail>测试失败</Rimling.UI.Picker.ProbeFail>
+  <Rimling.UI.Picker.ProbeOk>可用</Rimling.UI.Picker.ProbeOk>
+  <Rimling.UI.Picker.ProbeOkMs>可用（{0} 毫秒）</Rimling.UI.Picker.ProbeOkMs>
+  <Rimling.UI.Picker.Refresh>重新加载列表</Rimling.UI.Picker.Refresh>
+  <Rimling.UI.Picker.Search>搜索</Rimling.UI.Picker.Search>
+  <Rimling.UI.Picker.Use>选用</Rimling.UI.Picker.Use>
+  <Rimling.UI.Plan.More>...还有另外 {0} 步</Rimling.UI.Plan.More>
+  <Rimling.UI.Plan.Title>Rimling 想要...</Rimling.UI.Plan.Title>
+  <Rimling.UI.Plan.Waiting>等待你的答复（还剩 {0} 秒）</Rimling.UI.Plan.Waiting>
+  <Rimling.UI.Settings.AdvancedTitle>高级</Rimling.UI.Settings.AdvancedTitle>
+  <Rimling.UI.Settings.BehaviourTitle>行为</Rimling.UI.Settings.BehaviourTitle>
+  <Rimling.UI.Settings.CliNotActive>当前未激活。点击下方程序即可使用。</Rimling.UI.Settings.CliNotActive>
+  <Rimling.UI.Settings.CliTitle>使用你的 AI 订阅</Rimling.UI.Settings.CliTitle>
+  <Rimling.UI.Settings.CreatureTitle>伙伴</Rimling.UI.Settings.CreatureTitle>
+  <Rimling.UI.Settings.CustomNotActive>当前未激活。</Rimling.UI.Settings.CustomNotActive>
+  <Rimling.UI.Settings.CustomTitle>自定义提供商</Rimling.UI.Settings.CustomTitle>
+  <Rimling.UI.Settings.Hotkey>按 {0} 可打开或关闭聊天。你可以在游戏选项（按键设置）中更改按键。</Rimling.UI.Settings.Hotkey>
+  <Rimling.UI.Settings.HotkeyNone>未设置聊天快捷键。你可以在游戏选项（按键设置）中指定一个。</Rimling.UI.Settings.HotkeyNone>
+  <Rimling.UI.Settings.HotkeyTitle>聊天快捷键</Rimling.UI.Settings.HotkeyTitle>
+  <Rimling.UI.Settings.OrIntro>当 Rimling 使用订阅思考时，声音和麦克风也会使用该服务。</Rimling.UI.Settings.OrIntro>
+  <Rimling.UI.Settings.OrTitle>OpenRouter</Rimling.UI.Settings.OrTitle>
+  <Rimling.UI.Settings.PathTitle>Rimling 的思考方式</Rimling.UI.Settings.PathTitle>
+  <Rimling.UI.Settings.RunWizard>运行设置向导</Rimling.UI.Settings.RunWizard>
+  <Rimling.UI.Settings.SeeCliTab>在“订阅 (CLI)”标签页中选择你的程序。</Rimling.UI.Settings.SeeCliTab>
+  <Rimling.UI.Settings.SeeCustomTab>在“自定义”标签页中输入你的提供商。</Rimling.UI.Settings.SeeCustomTab>
+  <Rimling.UI.Settings.StatusCli>Rimling 正在使用你的 {0} 订阅思考。</Rimling.UI.Settings.StatusCli>
+  <Rimling.UI.Settings.StatusCustom>Rimling 正在使用你的自定义提供商思考。</Rimling.UI.Settings.StatusCustom>
+  <Rimling.UI.Settings.StatusNone>宠物模式：Rimling 不会思考或说话。</Rimling.UI.Settings.StatusNone>
+  <Rimling.UI.Settings.StatusOr>Rimling 正在使用 OpenRouter 思考。</Rimling.UI.Settings.StatusOr>
+  <Rimling.UI.Settings.StatusOrNoKey>已选择 OpenRouter，但尚未保存密钥。</Rimling.UI.Settings.StatusOrNoKey>
+  <Rimling.UI.Settings.TabAdvanced>高级</Rimling.UI.Settings.TabAdvanced>
+  <Rimling.UI.Settings.TabBehaviour>行为</Rimling.UI.Settings.TabBehaviour>
+  <Rimling.UI.Settings.TabConnection>连接</Rimling.UI.Settings.TabConnection>
+  <Rimling.UI.Settings.TabCreature>伙伴</Rimling.UI.Settings.TabCreature>
+  <Rimling.UI.Settings.TabCustom>自定义</Rimling.UI.Settings.TabCustom>
+  <Rimling.UI.Settings.TabSubscription>订阅 (CLI)</Rimling.UI.Settings.TabSubscription>
+  <Rimling.UI.Settings.TabVoice>声音</Rimling.UI.Settings.TabVoice>
+  <Rimling.UI.Settings.UseCustom>使用我自己的提供商</Rimling.UI.Settings.UseCustom>
+  <Rimling.UI.Settings.VoiceTitle>声音与麦克风</Rimling.UI.Settings.VoiceTitle>
+  <Rimling.UI.Setup.Back>返回</Rimling.UI.Setup.Back>
+  <Rimling.UI.Setup.Finish>完成！</Rimling.UI.Setup.Finish>
+  <Rimling.UI.Setup.Greeting>好耶！我是 {0}。想聊天的时候随时点我！</Rimling.UI.Setup.Greeting>
+  <Rimling.UI.Setup.GreetingPet>嗨！我是 {0}。我会一直陪着你！</Rimling.UI.Setup.GreetingPet>
+  <Rimling.UI.Setup.Hello>嗨，我是 Rimling！</Rimling.UI.Setup.Hello>
+  <Rimling.UI.Setup.HintFindModels>提示：点击“帮我寻找模型”，Rimling 会自动挑好用的。</Rimling.UI.Setup.HintFindModels>
+  <Rimling.UI.Setup.Later>稍后再说</Rimling.UI.Setup.Later>
+  <Rimling.UI.Setup.LaterTip>先关闭。下次启动游戏时我还会再问你。你也可以随时在模组设置中启动向导。</Rimling.UI.Setup.LaterTip>
+  <Rimling.UI.Setup.Next>下一步</Rimling.UI.Setup.Next>
+  <Rimling.UI.Setup.OrIntro>OpenRouter 是一项用单个账号就能调用众多 AI 模型的服务。Rimling 的用量极低：一次普通回答通常只需几厘钱。</Rimling.UI.Setup.OrIntro>
+  <Rimling.UI.Setup.PathCli>使用我现有的 AI 订阅</Rimling.UI.Setup.PathCli>
+  <Rimling.UI.Setup.PathCli.Desc>已经订阅了 Claude、ChatGPT 或 Google AI，或者有 MiniMax、Z.ai、Kimi 或 DeepSeek 的编程套餐？Rimling 可以调用这台电脑上的程序（Claude Code、Codex、Antigravity 或 Qwen Code）。这些程序需要先安装并登录——下一步会协助你搞定。使用时受你套餐本身的额度限制。如果想要声音，还需要额外配置：使用免费的电脑本地语音，或者一个 OpenRouter 密钥。</Rimling.UI.Setup.PathCli.Desc>
+  <Rimling.UI.Setup.PathCustom>自己选择提供商（适合折腾）</Rimling.UI.Setup.PathCustom>
+  <Rimling.UI.Setup.PathCustom.Desc>使用任何兼容 OpenAI API 的服务，比如你电脑上的本地模型或你自己的 API 密钥。</Rimling.UI.Setup.PathCustom.Desc>
+  <Rimling.UI.Setup.PathIntro>Rimling 需要 AI 服务来进行思考和对话。选一个最适合你的吧：</Rimling.UI.Setup.PathIntro>
+  <Rimling.UI.Setup.PathNone>暂时不用 AI（仅作宠物）</Rimling.UI.Setup.PathNone>
+  <Rimling.UI.Setup.PathNone.Desc>Rimling 会住在你的屏幕上，对游戏中发生的事做出反应并陪伴你。它暂时不会说话或提供协助。你可以随时更改这项设置。</Rimling.UI.Setup.PathNone.Desc>
+  <Rimling.UI.Setup.PathOpenRouter>一个密钥搞定全部（推荐）</Rimling.UI.Setup.PathOpenRouter>
+  <Rimling.UI.Setup.PathOpenRouter.Desc>在 OpenRouter 充值余额（比如 5 美元就能用很久），用多少付多少。一个密钥就能同时搞定思考、倾听和说话。</Rimling.UI.Setup.PathOpenRouter.Desc>
+  <Rimling.UI.Setup.PetText>Rimling 会成为你的宠物。这里不需要连接任何服务。</Rimling.UI.Setup.PetText>
+  <Rimling.UI.Setup.StepBehaviour>Rimling 的行为方式</Rimling.UI.Setup.StepBehaviour>
+  <Rimling.UI.Setup.StepConnect>连接到 OpenRouter</Rimling.UI.Setup.StepConnect>
+  <Rimling.UI.Setup.StepConnectCli>使用你的 AI 订阅</Rimling.UI.Setup.StepConnectCli>
+  <Rimling.UI.Setup.StepConnectCustom>自定义服务商（适合折腾）</Rimling.UI.Setup.StepConnectCustom>
+  <Rimling.UI.Setup.StepOf>第 {0} 步，共 {1} 步</Rimling.UI.Setup.StepOf>
+  <Rimling.UI.Setup.StepPath>你想让 Rimling 如何思考？</Rimling.UI.Setup.StepPath>
+  <Rimling.UI.Setup.StepVoice>语音与麦克风</Rimling.UI.Setup.StepVoice>
+  <Rimling.UI.Setup.StepWelcome>欢迎！</Rimling.UI.Setup.StepWelcome>
+  <Rimling.UI.Setup.VoiceIntro>你想让 Rimling 用什么样的声音说话？你想用麦克风和它聊天吗？</Rimling.UI.Setup.VoiceIntro>
+  <Rimling.UI.Setup.VoiceNeedsKey>使用麦克风需要额外支持，单靠你的 AI 订阅还不够。请在这里添加 OpenRouter 密钥，这样 Rimling 才能听懂你说话：</Rimling.UI.Setup.VoiceNeedsKey>
+  <Rimling.UI.Setup.WarnCliLogin>{0} 已安装但尚未登录。请先点击“登录”。</Rimling.UI.Setup.WarnCliLogin>
+  <Rimling.UI.Setup.WarnCliMissing>在这台电脑上未找到 {0}。Rimling 暂时无法用它来进行思考。</Rimling.UI.Setup.WarnCliMissing>
+  <Rimling.UI.Setup.WarnNoKey>还没有添加密钥。添加密钥前 Rimling 无法思考，不过你也可以稍后在设置中添加。</Rimling.UI.Setup.WarnNoKey>
+  <Rimling.UI.Setup.WelcomeNote>这大概需要两分钟。你之后随时可以在 Mod 设置中修改所有内容。</Rimling.UI.Setup.WelcomeNote>
+  <Rimling.UI.Setup.WelcomeText>我是住在你屏幕上的小跟班。我可以陪你聊天，解释殖民地里发生的各种事，如果你需要的话，还能帮上一把。\n\n我本身是完全免费的。不过思考时需要用到 AI 服务，你可以在下一步中自行选择。\n\n你也可以完全不开启任何 AI，只把我当成一只小宠物。</Rimling.UI.Setup.WelcomeText>
+  <Rimling.UI.Severity.1>值得注意的事</Rimling.UI.Severity.1>
+  <Rimling.UI.Severity.2>重要事项</Rimling.UI.Severity.2>
+  <Rimling.UI.Severity.3>仅紧急状况</Rimling.UI.Severity.3>
+  <Rimling.UI.Show>显示</Rimling.UI.Show>
+  <Rimling.UI.SpeechProvider.Auto>自动</Rimling.UI.SpeechProvider.Auto>
+  <Rimling.UI.SpeechProvider.Custom>自定义服务</Rimling.UI.SpeechProvider.Custom>
+  <Rimling.UI.SpeechProvider.Off>关闭</Rimling.UI.SpeechProvider.Off>
+  <Rimling.UI.SpeechProvider.OpenRouter>OpenRouter</Rimling.UI.SpeechProvider.OpenRouter>
+  <Rimling.UI.SpeechProvider.System>系统语音（免费）</Rimling.UI.SpeechProvider.System>
+  <Rimling.UI.Tier.Balanced>均衡（推荐）</Rimling.UI.Tier.Balanced>
+  <Rimling.UI.Tier.Balanced.Desc>在聪明度与价格之间取得良好平衡。</Rimling.UI.Tier.Balanced.Desc>
+  <Rimling.UI.Tier.Best>最佳</Rimling.UI.Tier.Best>
+  <Rimling.UI.Tier.Best.Desc>最聪明的模型。能制定更出色的计划，但每次回答的花费也更高。</Rimling.UI.Tier.Best.Desc>
+  <Rimling.UI.Tier.Thrifty>实惠</Rimling.UI.Tier.Thrifty>
+  <Rimling.UI.Tier.Thrifty.Desc>最便宜且效果不错的模型。非常适合闲聊和提供简单帮助。</Rimling.UI.Tier.Thrifty.Desc>
+  <Rimling.UI.Time.HoursAgo>{0} 小时前</Rimling.UI.Time.HoursAgo>
+  <Rimling.UI.Time.JustNow>刚刚</Rimling.UI.Time.JustNow>
+  <Rimling.UI.Time.MinutesAgo>{0} 分钟前</Rimling.UI.Time.MinutesAgo>
+  <Rimling.UI.Unit.Stt>每 8 秒语音</Rimling.UI.Unit.Stt>
+  <Rimling.UI.Unit.Text>每思考一步</Rimling.UI.Unit.Text>
+  <Rimling.UI.Unit.Tts>每 300 个朗读字符</Rimling.UI.Unit.Tts>
+  <Rimling.UI.Voice.Device>麦克风</Rimling.UI.Voice.Device>
+  <Rimling.UI.Voice.DeviceDefault>默认麦克风</Rimling.UI.Voice.DeviceDefault>
+  <Rimling.UI.Voice.EngineCustom>使用你在“自定义”中填入的语音服务。</Rimling.UI.Voice.EngineCustom>
+  <Rimling.UI.Voice.EngineOff>语音设置中已关闭朗读功能。</Rimling.UI.Voice.EngineOff>
+  <Rimling.UI.Voice.EngineOpenRouter>使用 OpenRouter 语音。每次语音回答会产生极少费用。</Rimling.UI.Voice.EngineOpenRouter>
+  <Rimling.UI.Voice.EngineSystem>使用电脑内置语音。完全免费。</Rimling.UI.Voice.EngineSystem>
+  <Rimling.UI.Voice.HearingProvider>倾听服务使用</Rimling.UI.Voice.HearingProvider>
+  <Rimling.UI.Voice.HowToTalk>在聊天界面按住“说话”按钮，说话完毕后松开即可发送。</Rimling.UI.Voice.HowToTalk>
+  <Rimling.UI.Voice.InTitle>使用麦克风交流</Rimling.UI.Voice.InTitle>
+  <Rimling.UI.Voice.Language>语言</Rimling.UI.Voice.Language>
+  <Rimling.UI.Voice.LanguageNote>留空则使用游戏当前语言（当前为：{0}）。</Rimling.UI.Voice.LanguageNote>
+  <Rimling.UI.Voice.MicEnable>启用麦克风</Rimling.UI.Voice.MicEnable>
+  <Rimling.UI.Voice.MicFail>未收到任何声音（{0}）。Rimling 已切换为打字模式。</Rimling.UI.Voice.MicFail>
+  <Rimling.UI.Voice.MicOk>你的麦克风工作正常！</Rimling.UI.Voice.MicOk>
+  <Rimling.UI.Voice.MicTest>测试麦克风</Rimling.UI.Voice.MicTest>
+  <Rimling.UI.Voice.MicTestTip>录音约 1.5 秒，检测是否有声音输入。</Rimling.UI.Voice.MicTestTip>
+  <Rimling.UI.Voice.MicTesting>正在听……说点什么吧！</Rimling.UI.Voice.MicTesting>
+  <Rimling.UI.Voice.MicUnavailable>上次你的麦克风未能正常工作，因此 Rimling 会使用打字方式。</Rimling.UI.Voice.MicUnavailable>
+  <Rimling.UI.Voice.NoVoice>Rimling 的语音模块未加载。</Rimling.UI.Voice.NoVoice>
+  <Rimling.UI.Voice.OutTitle>Rimling 的声音</Rimling.UI.Voice.OutTitle>
+  <Rimling.UI.Voice.ProviderNote>“自动”会优先使用你填写的自定义服务，如果没有填写但在保存了密钥时则使用 OpenRouter。朗读时，免费的电脑内置语音会作为最终备选方案。</Rimling.UI.Voice.ProviderNote>
+  <Rimling.UI.Voice.Sample>你好！这就是我的声音。很高兴认识你！</Rimling.UI.Voice.Sample>
+  <Rimling.UI.Voice.SfxVolume>音效：{0}%</Rimling.UI.Voice.SfxVolume>
+  <Rimling.UI.Voice.SpeechProvider>语音来源</Rimling.UI.Voice.SpeechProvider>
+  <Rimling.UI.Voice.Test>测试语音</Rimling.UI.Voice.Test>
+  <Rimling.UI.Voice.TestFail>语音测试失败：{0}</Rimling.UI.Voice.TestFail>
+  <Rimling.UI.Voice.TestOk>测试完毕。听到 Rimling 的声音了吗？</Rimling.UI.Voice.TestOk>
+  <Rimling.UI.Voice.Testing>正在说话……</Rimling.UI.Voice.Testing>
+  <Rimling.UI.Voice.TryAgain>重新测试麦克风</Rimling.UI.Voice.TryAgain>
+  <Rimling.UI.Voice.Volume>语音音量：{0}%</Rimling.UI.Voice.Volume>
+  <Rimling.UI.VoiceOut.Babble>可爱拟声</Rimling.UI.VoiceOut.Babble>
+  <Rimling.UI.VoiceOut.Babble.Desc>Rimling 会在你阅读时用它自己的小语言嘟囔念叨。完全免费。</Rimling.UI.VoiceOut.Babble.Desc>
+  <Rimling.UI.VoiceOut.Off>静音</Rimling.UI.VoiceOut.Off>
+  <Rimling.UI.VoiceOut.Off.Desc>Rimling 仅通过打字沟通。无任何声音。</Rimling.UI.VoiceOut.Off.Desc>
+  <Rimling.UI.VoiceOut.Speech>真实语音</Rimling.UI.VoiceOut.Speech>
+  <Rimling.UI.VoiceOut.Speech.Desc>Rimling 会大声朗读它的回答。</Rimling.UI.VoiceOut.Speech.Desc>
+  <Rimling.UI.Plan.TitleForeign>另一个 AI 程序想要……</Rimling.UI.Plan.TitleForeign>
+  <Rimling.UI.OR.StepsNote>一次回答通常需要一步到几次思考步骤；包含大量操作的复杂任务需要更多步骤（详见“行为”标签页中的“每次回答的工具调用步数”）。</Rimling.UI.OR.StepsNote>
+  <Rimling.UI.Adv.McpFile>将连接信息保存到文件，供其他 AI 程序使用</Rimling.UI.Adv.McpFile>
+  <Rimling.UI.Adv.McpFileTip>让这台电脑上的其他 AI 程序能自动发现 Rimling 的 MCP 服务器，无需手动复制地址与 Token。</Rimling.UI.Adv.McpFileTip>
+  <Rimling.UI.Adv.McpFileNote>仅在你接入自己的外部 AI 工具时需要——使用订阅方式时无需开启。该文件包含机密 Token，位于你的 RimWorld 存档文件夹中（Rimling/mcp-connection.json）。当 RimWorld 关闭或你关闭此选项时，该文件会被自动删除。</Rimling.UI.Adv.McpFileNote>
+  <Rimling.UI.Cli.Install>安装指引</Rimling.UI.Cli.Install>
+  <Rimling.UI.Cli.InstallTip>在浏览器中打开官方安装页面。</Rimling.UI.Cli.InstallTip>
+  <Rimling.UI.Cli.InstallHint.ClaudeCode>Claude Code 是专门配合你的 Claude 订阅使用的独立程序。请参考官方页面进行安装（例如在终端中运行：npm install -g @anthropic-ai/claude-code），登录一次后点击“重新扫描”。</Rimling.UI.Cli.InstallHint.ClaudeCode>
+  <Rimling.UI.Cli.InstallHint.Codex>Codex 是专门配合你的 ChatGPT 套餐使用的独立程序。请参考官方页面进行安装（例如在终端中运行：npm install -g @openai/codex），登录一次后点击“重新扫描”。</Rimling.UI.Cli.InstallHint.Codex>
+  <Rimling.UI.Cli.InstallHint.Antigravity>Antigravity 是来自 Google 的独立程序。请参考官方页面进行安装，使用你的 Google 账号登录一次后点击“重新扫描”。</Rimling.UI.Cli.InstallHint.Antigravity>
+  <Rimling.UI.Cli.PathInSettings>安装在了非常规路径？稍后你可以在 Mod 设置中指定程序位置：进入“订阅 (CLI)”标签页下的“专家设置”区域。</Rimling.UI.Cli.PathInSettings>
+  <Rimling.UI.Cli.LoginTerminal>终端窗口即将打开——请按照其中的提示进行操作。</Rimling.UI.Cli.LoginTerminal>
+  <Rimling.UI.Cli.LoginTipAgy>在终端窗口中打开 Antigravity；请在那里使用你的 Google 账号登录。</Rimling.UI.Cli.LoginTipAgy>
+  <Rimling.UI.Cli.AgyConsent>我同意：允许 Rimling 为 Antigravity 创建专属辅助文件夹（将关联我的 Google 登录凭据）</Rimling.UI.Cli.AgyConsent>
+  <Rimling.UI.Cli.AgyConsentTip>Antigravity 仍处于实验阶段。请先阅读上方卡片中的说明。你可以随时撤回许可，Rimling 随后会移除该关联。</Rimling.UI.Cli.AgyConsentTip>
+  <Rimling.UI.Cli.AgyConsentOn>已获得许可。取消勾选即可撤回——Rimling 随后会移除与你 Google 登录凭据的关联。</Rimling.UI.Cli.AgyConsentOn>
+  <Rimling.UI.Cli.AgyConsentOff>勾选此框后，Rimling 才能使用 Antigravity。</Rimling.UI.Cli.AgyConsentOff>
+  <Rimling.UI.Setup.WarnAgyConsent>使用 Antigravity 需要先获得你的许可：请勾选其卡片下方的复选框。</Rimling.UI.Setup.WarnAgyConsent>
+  <Rimling.UI.S2.Sum.Line>思考：{0}  ·  倾听：{1}  ·  说话：{2}</Rimling.UI.S2.Sum.Line>
+  <Rimling.UI.S2.Sum.Title>配置一览</Rimling.UI.S2.Sum.Title>
+  <Rimling.UI.S2.Sum.Thinking>思考：{0}</Rimling.UI.S2.Sum.Thinking>
+  <Rimling.UI.S2.Sum.Listening>倾听：{0}</Rimling.UI.S2.Sum.Listening>
+  <Rimling.UI.S2.Sum.Speaking>说话：{0}</Rimling.UI.S2.Sum.Speaking>
+  <Rimling.UI.S2.Sum.ThinkNone>无（宠物模式）</Rimling.UI.S2.Sum.ThinkNone>
+  <Rimling.UI.S2.Sum.ThinkOrNoKey>OpenRouter（尚未填入密钥）</Rimling.UI.S2.Sum.ThinkOrNoKey>
+  <Rimling.UI.S2.Sum.ThinkOr>OpenRouter ({0})</Rimling.UI.S2.Sum.ThinkOr>
+  <Rimling.UI.S2.Sum.AutoModel>自动选择模型</Rimling.UI.S2.Sum.AutoModel>
+  <Rimling.UI.S2.Sum.ThinkCli>{0} ({1})</Rimling.UI.S2.Sum.ThinkCli>
+  <Rimling.UI.S2.Sum.CliDefaultModel>标准模型</Rimling.UI.S2.Sum.CliDefaultModel>
+  <Rimling.UI.S2.Sum.CliEffort>{0}，思考深度：{1}</Rimling.UI.S2.Sum.CliEffort>
+  <Rimling.UI.S2.Sum.ThinkCompat>Claude Code（搭配 {0}）</Rimling.UI.S2.Sum.ThinkCompat>
+  <Rimling.UI.S2.Sum.ThinkCustom>自定义服务商（{0}）</Rimling.UI.S2.Sum.ThinkCustom>
+  <Rimling.UI.S2.Sum.ThinkCustomMissing>自定义服务商（尚未配置）</Rimling.UI.S2.Sum.ThinkCustomMissing>
+  <Rimling.UI.S2.Sum.HearTyping>打字输入</Rimling.UI.S2.Sum.HearTyping>
+  <Rimling.UI.S2.Sum.HearOr>OpenRouter</Rimling.UI.S2.Sum.HearOr>
+  <Rimling.UI.S2.Sum.HearCustom>自定义服务</Rimling.UI.S2.Sum.HearCustom>
+  <Rimling.UI.S2.Sum.HearMissing>暂无倾听服务（需要 OpenRouter 密钥）</Rimling.UI.S2.Sum.HearMissing>
+  <Rimling.UI.S2.Sum.Off>关闭</Rimling.UI.S2.Sum.Off>
+  <Rimling.UI.S2.Sum.SpeakBabble>可爱嘟囔拟声</Rimling.UI.S2.Sum.SpeakBabble>
+  <Rimling.UI.S2.Sum.SpeakOr>OpenRouter 语音</Rimling.UI.S2.Sum.SpeakOr>
+  <Rimling.UI.S2.Sum.SpeakSystem>系统语音（免费）</Rimling.UI.S2.Sum.SpeakSystem>
+  <Rimling.UI.S2.Sum.SpeakCustom>自定义语音服务</Rimling.UI.S2.Sum.SpeakCustom>
+  <Rimling.UI.S2.Setup.SummaryNote>你随时可以在 Mod 设置中修改所有这些内容。</Rimling.UI.S2.Setup.SummaryNote>
+  <Rimling.UI.S2.Setup.StepPersonality>性格与外观</Rimling.UI.S2.Setup.StepPersonality>
+  <Rimling.UI.S2.Setup.StepLook>Rimling 的外观</Rimling.UI.S2.Setup.StepLook>
+  <Rimling.UI.S2.Setup.StepVoiceNoMic>Rimling 的声音</Rimling.UI.S2.Setup.StepVoiceNoMic>
+  <Rimling.UI.S2.Setup.VoiceIntroNoMic>你想让 Rimling 的声音听起来怎样？</Rimling.UI.S2.Setup.VoiceIntroNoMic>
+  <Rimling.UI.S2.Setup.WarnCompatKey>请先粘贴你的 {0} 密钥（也可以稍后在设置中完成）。</Rimling.UI.S2.Setup.WarnCompatKey>
+  <Rimling.UI.S2.StatusCliAccount>Rimling 正在使用你的 {0} 账号进行思考。</Rimling.UI.S2.StatusCliAccount>
+  <Rimling.UI.S2.OwnProvider>你的自定义服务商</Rimling.UI.S2.OwnProvider>
+  <Rimling.UI.S2.OrThinkLocked>思考功能由 {0} 负责。在此处 OpenRouter 仅用于语音和倾听，因此思考模型已被锁定。</Rimling.UI.S2.OrThinkLocked>
+  <Rimling.UI.S2.OrThinkLockedNoMic>思考功能由 {0} 负责。在此处 OpenRouter 仅用于语音，因此思考模型已被锁定。</Rimling.UI.S2.OrThinkLockedNoMic>
+  <Rimling.UI.S2.OrIntroNoMic>当 Rimling 使用订阅进行思考时，这里也用于提供语音服务。</Rimling.UI.S2.OrIntroNoMic>
+  <Rimling.UI.S2.Voice.TitleNoMic>语音</Rimling.UI.S2.Voice.TitleNoMic>
+  <Rimling.UI.S2.Voice.ActiveNow>当前发音使用：{0}</Rimling.UI.S2.Voice.ActiveNow>
+  <Rimling.UI.S2.Cli.Name.QwenCode>Qwen Code</Rimling.UI.S2.Cli.Name.QwenCode>
+  <Rimling.UI.S2.Cli.Name.ClaudeCompatible>Claude Code（搭配其他服务商）</Rimling.UI.S2.Cli.Name.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.SubQwen>Qwen</Rimling.UI.S2.Cli.SubQwen>
+  <Rimling.UI.S2.Cli.NeedsKey>已找到，但尚未输入密钥（见下方）</Rimling.UI.S2.Cli.NeedsKey>
+  <Rimling.UI.S2.Cli.InstallHint.QwenCode>Qwen Code 是来自 Qwen 团队（阿里巴巴）的独立程序。请参考官方页面进行安装（例如在终端中运行：npm install -g @qwen-code/qwen-code），登录一次后点击“重新扫描”。</Rimling.UI.S2.Cli.InstallHint.QwenCode>
+  <Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>此方式通过搭配其他服务商的密钥来运行 Claude Code 程序，因此你不需要订阅 Claude。请参考官方页面安装 Claude Code（例如在终端中运行：npm install -g @anthropic-ai/claude-code），然后点击“重新扫描”。</Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.ModelTitle>{0} 的模型与思考深度</Rimling.UI.S2.Cli.ModelTitle>
+  <Rimling.UI.S2.Cli.Model>模型</Rimling.UI.S2.Cli.Model>
+  <Rimling.UI.S2.Cli.Effort>思考深度</Rimling.UI.S2.Cli.Effort>
+  <Rimling.UI.S2.Cli.ModelTip>程序所使用的 AI 模型。“程序默认”始终是一个稳妥的选择。</Rimling.UI.S2.Cli.ModelTip>
+  <Rimling.UI.S2.Cli.EffortTip>AI 在回答前思考多久。设置越高 = 越聪明，但速度也越慢，并且会更快消耗你的限额。</Rimling.UI.S2.Cli.EffortTip>
+  <Rimling.UI.S2.Cli.TypeTip>或者手动输入该程序支持的任意模型名称。留空则使用程序默认值。</Rimling.UI.S2.Cli.TypeTip>
+  <Rimling.UI.S2.Cli.Default>程序默认</Rimling.UI.S2.Cli.Default>
+  <Rimling.UI.S2.Cli.DefaultNamed>程序默认 ({0})</Rimling.UI.S2.Cli.DefaultNamed>
+  <Rimling.UI.S2.Cli.Refresh>刷新列表</Rimling.UI.S2.Cli.Refresh>
+  <Rimling.UI.S2.Cli.Loading>正在询问 {0}……</Rimling.UI.S2.Cli.Loading>
+  <Rimling.UI.S2.Cli.ListLive>这个列表来自你电脑上的程序。</Rimling.UI.S2.Cli.ListLive>
+  <Rimling.UI.S2.Cli.ListBuiltIn>内置列表：可能缺少最新的模型。你可以在右侧输入框里填写任意名称。</Rimling.UI.S2.Cli.ListBuiltIn>
+  <Rimling.UI.S2.Cli.NoEffort>这个程序没有思考深度设置。</Rimling.UI.S2.Cli.NoEffort>
+  <Rimling.UI.S2.Cli.VoiceNoteNoMic>你的订阅只包含思考功能。语音方面，Rimling 会使用你电脑自带的免费语音。如果你想要更好的语音，可以在这里添加一个 OpenRouter 密钥：</Rimling.UI.S2.Cli.VoiceNoteNoMic>
+  <Rimling.UI.S2.Effort.minimal>最低（最快）</Rimling.UI.S2.Effort.minimal>
+  <Rimling.UI.S2.Effort.low>低（快）</Rimling.UI.S2.Effort.low>
+  <Rimling.UI.S2.Effort.medium>中等</Rimling.UI.S2.Effort.medium>
+  <Rimling.UI.S2.Effort.high>高（更聪明，较慢）</Rimling.UI.S2.Effort.high>
+  <Rimling.UI.S2.Effort.xhigh>极高</Rimling.UI.S2.Effort.xhigh>
+  <Rimling.UI.S2.Effort.max>最高（最慢）</Rimling.UI.S2.Effort.max>
+  <Rimling.UI.S2.Compat.Title>Claude Code 应该使用哪个提供商？</Rimling.UI.S2.Compat.Title>
+  <Rimling.UI.S2.Compat.Intro>一些 AI 提供商的接口地址与 Claude 兼容。这样 Claude Code 就能通过它们进行思考：选好提供商，粘贴你的密钥，搞定。</Rimling.UI.S2.Compat.Intro>
+  <Rimling.UI.S2.Compat.Provider>提供商</Rimling.UI.S2.Compat.Provider>
+  <Rimling.UI.S2.Compat.Preset.minimax>MiniMax</Rimling.UI.S2.Compat.Preset.minimax>
+  <Rimling.UI.S2.Compat.Preset.zai>Z.ai (GLM)</Rimling.UI.S2.Compat.Preset.zai>
+  <Rimling.UI.S2.Compat.Preset.moonshot>Moonshot (Kimi)</Rimling.UI.S2.Compat.Preset.moonshot>
+  <Rimling.UI.S2.Compat.Preset.deepseek>DeepSeek</Rimling.UI.S2.Compat.Preset.deepseek>
+  <Rimling.UI.S2.Compat.Preset.custom>其他（自行输入地址）</Rimling.UI.S2.Compat.Preset.custom>
+  <Rimling.UI.S2.Compat.Address>地址</Rimling.UI.S2.Compat.Address>
+  <Rimling.UI.S2.Compat.AddressNote>你提供商的兼容 Claude（"Anthropic"）的地址，例如 https://api.example.com/anthropic</Rimling.UI.S2.Compat.AddressNote>
+  <Rimling.UI.S2.Compat.Key>密钥</Rimling.UI.S2.Compat.Key>
+  <Rimling.UI.S2.Compat.KeyNote>你的密钥仅保存在设置中，并直接传递给 Claude Code。它绝不会出现在日志里。</Rimling.UI.S2.Compat.KeyNote>
+  <Rimling.UI.S2.Compat.GetKey>从 {0} 获取密钥</Rimling.UI.S2.Compat.GetKey>
+  <Rimling.UI.S2.Compat.NoKey>还没有密钥：没有它，Rimling 无法通过 {0} 进行思考。</Rimling.UI.S2.Compat.NoKey>
+  <Rimling.UI.S2.Compat.NoAddress>请先输入提供商的地址。</Rimling.UI.S2.Compat.NoAddress>
+  <Rimling.UI.S2.Mode.Intro>这里只决定 Rimling 何时主动开始行动。至于修改内容前是否询问，可以在下方设置。</Rimling.UI.S2.Mode.Intro>
+  <Rimling.UI.S2.Mode.OnDemand.Example>例如：你输入“给我们建个冷库”，Rimling 就会开始行动。平时它会保持安静。</Rimling.UI.S2.Mode.OnDemand.Example>
+  <Rimling.UI.S2.Mode.Curious.Example>例如：海盗来袭时 Rimling 会说：“袭击来了！要征召所有人吗？”</Rimling.UI.S2.Mode.Curious.Example>
+  <Rimling.UI.S2.Mode.Random.Example>例如：每隔几分钟提醒一句，像“你的厨师还没灶台用呢”。</Rimling.UI.S2.Mode.Random.Example>
+  <Rimling.UI.S2.Mode.Autopilot.Example>例如：Rimling 会自行安排工作、研究和清单，你只需在一旁旁观。</Rimling.UI.S2.Mode.Autopilot.Example>
+  <Rimling.UI.S2.Approval.Title>Rimling 在做出改动前需要询问你吗？</Rimling.UI.S2.Approval.Title>
+  <Rimling.UI.S2.Approval.Intro>独立于上述模式：这里决定你是否会先收到一张包含 Rimling 计划的卡片。</Rimling.UI.S2.Approval.Intro>
+  <Rimling.UI.S2.Approval.AlwaysAsk>总是询问我</Rimling.UI.S2.Approval.AlwaysAsk>
+  <Rimling.UI.S2.Approval.AlwaysAsk.Desc>每次改动前你都会看到包含 Rimling 计划的卡片并由你决定。最安全，但询问较频繁。</Rimling.UI.S2.Approval.AlwaysAsk.Desc>
+  <Rimling.UI.S2.Approval.Auto>由 Rimling 决定（推荐）</Rimling.UI.S2.Approval.Auto>
+  <Rimling.UI.S2.Approval.Auto.Desc>你明确要求的事情会直接执行。它自己的想法和不明确的重大步骤会先询问。</Rimling.UI.S2.Approval.Auto.Desc>
+  <Rimling.UI.S2.Approval.AlwaysAllow>总是允许</Rimling.UI.S2.Approval.AlwaysAllow>
+  <Rimling.UI.S2.Approval.AlwaysAllow.Desc>Rimling 会立刻付诸行动，即使是它自己的想法也是如此。事后你依然可以撤销许多操作。</Rimling.UI.S2.Approval.AlwaysAllow.Desc>
+  <Rimling.UI.S2.Approval.AutopilotNote>在自动驾驶模式下，Rimling 会自行行动，只在对某些步骤拿不准时才询问。</Rimling.UI.S2.Approval.AutopilotNote>
+  <Rimling.UI.S2.Approval.Trust>点击“全部允许”后的信任时间：{0} 分钟</Rimling.UI.S2.Approval.Trust>
+  <Rimling.UI.S2.Approval.TrustNote>如果你在计划卡片上点击“全部允许”，Rimling 在这段时间内不会再次询问。只有 Rimling 本身能获得此信任，外部 AI 程序绝不会获得。</Rimling.UI.S2.Approval.TrustNote>
+  <Rimling.UI.S2.Approval.TrustActive>Rimling 目前拥有完全自主权：还剩 {0}。</Rimling.UI.S2.Approval.TrustActive>
+  <Rimling.UI.S2.Approval.TrustEnd>立即结束</Rimling.UI.S2.Approval.TrustEnd>
+  <Rimling.UI.S2.TimeMinutes>{0} 分钟</Rimling.UI.S2.TimeMinutes>
+  <Rimling.UI.S2.TimeUnderMinute>不到一分钟</Rimling.UI.S2.TimeUnderMinute>
+  <Rimling.UI.S2.Vision>当需要查看屏幕时，允许 Rimling 截取屏幕截图</Rimling.UI.S2.Vision>
+  <Rimling.UI.S2.Vision.Note>仅在确实需要查看时进行，绝不会在后台自动截图。图片会像聊天消息一样发送给你的 AI 服务。</Rimling.UI.S2.Vision.Note>
+  <Rimling.UI.S2.Personality.Intro>改变 Rimling 的说话方式和建议内容。它始终会遵守你的权限设置。</Rimling.UI.S2.Personality.Intro>
+  <Rimling.UI.S2.Personality.ExtraTitle>自定义描述（可选）</Rimling.UI.S2.Personality.ExtraTitle>
+  <Rimling.UI.S2.Personality.Sneaky>允许偷偷搞恶作剧：你事后才会发现的小把戏（需要作弊权限）</Rimling.UI.S2.Personality.Sneaky>
+  <Rimling.UI.S2.Personality.SneakyNote>默认关闭，除非勾选。即使搞小动作，Rimling 也会严格遵守你的权限设置。</Rimling.UI.S2.Personality.SneakyNote>
+  <Rimling.UI.S2.Personality.SneakyNeedsCheat>Rimling 目前没有“{0}”，所以它只能口头逗逗你。</Rimling.UI.S2.Personality.SneakyNeedsCheat>
+  <Rimling.UI.S2.Offers.Title>主动提供帮助</Rimling.UI.S2.Offers.Title>
+  <Rimling.UI.S2.Offers.Intro>Rimling 会显示带有“是”和“否”的小气泡。除非你点击“是”，否则什么都不会发生。需要连接到 AI。</Rimling.UI.S2.Offers.Intro>
+  <Rimling.UI.S2.Offers.Trade>交易时（“要我提个交易方案吗？”）</Rimling.UI.S2.Offers.Trade>
+  <Rimling.UI.S2.Offers.Combat>战斗开始时</Rimling.UI.S2.Offers.Combat>
+  <Rimling.UI.S2.Offers.Quests>出现新任务时</Rimling.UI.S2.Offers.Quests>
+  <Rimling.UI.S2.TempAuto.Title>代管一段时间</Rimling.UI.S2.TempAuto.Title>
+  <Rimling.UI.S2.TempAuto.Minutes>代管 {0} 分钟</Rimling.UI.S2.TempAuto.Minutes>
+  <Rimling.UI.S2.TempAuto.Note>当你对 Rimling 说“替我玩会儿”或接受提议时，它会在此时间内以自动驾驶模式游玩，之后将控制权交还给你。期间会使用你的 AI 服务。</Rimling.UI.S2.TempAuto.Note>
+  <Rimling.UI.S2.TempAuto.Active>Rimling 目前正在代管：还剩 {0}。</Rimling.UI.S2.TempAuto.Active>
+  <Rimling.UI.S2.TempAuto.Stop>收回控制权</Rimling.UI.S2.TempAuto.Stop>
+  <Rimling.UI.Personality.friendly>友善</Rimling.UI.Personality.friendly>
+  <Rimling.UI.Personality.friendly.Desc>热情、开朗又乐于助人。正是你熟悉的 Rimling。</Rimling.UI.Personality.friendly.Desc>
+  <Rimling.UI.Personality.good>善良</Rimling.UI.Personality.good>
+  <Rimling.UI.Personality.good.Desc>高尚而正直。注重公平，会在事情显得残酷时提醒你。</Rimling.UI.Personality.good.Desc>
+  <Rimling.UI.Personality.evil>邪恶</Rimling.UI.Personality.evil>
+  <Rimling.UI.Personality.evil.Desc>活脱脱一个小反派：满嘴黑色幽默、手段狠辣，还喜欢幸灾乐祸。不过依然会遵守你的权限设置。</Rimling.UI.Personality.evil.Desc>
+  <Rimling.UI.Personality.sneaky>狡黠</Rimling.UI.Personality.sneaky>
+  <Rimling.UI.Personality.sneaky.Desc>狡黠又神秘。喜欢耍小聪明、藏小秘密；如果你允许，还会偷偷搞恶作剧。</Rimling.UI.Personality.sneaky.Desc>
+  <Rimling.UI.Personality.chaotic>混乱</Rimling.UI.Personality.chaotic>
+  <Rimling.UI.Personality.chaotic.Desc>狂野且难以捉摸。脑子里全是不着边际的点子和令人意外的建议。</Rimling.UI.Personality.chaotic.Desc>
+  <Rimling.UI.Personality.caring>体贴</Rimling.UI.Personality.caring>
+  <Rimling.UI.Personality.caring.Desc>温柔且富有保护欲。时刻关注你殖民者的心情、健康与安全。</Rimling.UI.Personality.caring.Desc>
+  <Rimling.UI.Personality.sarcastic>毒舌</Rimling.UI.Personality.sarcastic>
+  <Rimling.UI.Personality.sarcastic.Desc>冷幽默加日常翻白眼。虽然少不了吐槽，但该帮的忙还是会帮。</Rimling.UI.Personality.sarcastic.Desc>
+  <Rimling.UI.Personality.royal>贵族</Rimling.UI.Personality.royal>
+  <Rimling.UI.Personality.royal.Desc>说话像个贵族，称呼你为“陛下”，热衷于宏伟的计划。</Rimling.UI.Personality.royal.Desc>
+  <Rimling.UI.S2.Compat.Metered>按使用计费（API 密钥）— 计入花费上限</Rimling.UI.S2.Compat.Metered>
+  <Rimling.UI.S2.Compat.MeteredTip>开启：每次回答都会在你的服务商账户上产生费用，因此 Rimling 会把一个（偏高的）估算计入你的每日/每月上限。关闭：你的密钥是固定月费的编程套餐。</Rimling.UI.S2.Compat.MeteredTip>
+</LanguageData>

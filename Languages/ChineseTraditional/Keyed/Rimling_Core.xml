@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.ActionLog.ManyChanges>{0} 項變更</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>這裡已經沒有可以復原的了。</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>已復原：{0}</Rimling.ActionLog.Undone>
+</LanguageData>

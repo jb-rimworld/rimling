@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Colony.PreviewProblem>이렇게는 못 해요: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>이 작업은 아마 안 될 거예요. Rimling이 채팅에서 이유를 알려줄게요.</Rimling.Colony.PreviewProblemGeneric>
+  <Rimling.Colony.ListMore>{0} 외 {1}개</Rimling.Colony.ListMore>
+  <Rimling.Colony.Off>꺼짐</Rimling.Colony.Off>
+  <Rimling.Colony.Nothing>없음</Rimling.Colony.Nothing>
+  <Rimling.Colony.Unrestricted>제한 없음</Rimling.Colony.Unrestricted>
+  <Rimling.Colony.ThingsCount>물품 {0}개</Rimling.Colony.ThingsCount>
+  <Rimling.Colony.DirNorth>북쪽</Rimling.Colony.DirNorth>
+  <Rimling.Colony.DirEast>동쪽</Rimling.Colony.DirEast>
+  <Rimling.Colony.DirSouth>남쪽</Rimling.Colony.DirSouth>
+  <Rimling.Colony.DirWest>서쪽</Rimling.Colony.DirWest>
+  <Rimling.Colony.UndoRestore>이전 상태로 되돌리기</Rimling.Colony.UndoRestore>
+  <Rimling.Colony.PreviewWork>작업 우선순위 변경: {0}</Rimling.Colony.PreviewWork>
+  <Rimling.Colony.PreviewManualOn>(이를 위해 수동 우선순위가 켜져요.)</Rimling.Colony.PreviewManualOn>
+  <Rimling.Colony.ChangeWork>{0}: {1} {2} → {3}</Rimling.Colony.ChangeWork>
+  <Rimling.Colony.ChangeManualOn>수동 작업 우선순위 켜짐</Rimling.Colony.ChangeManualOn>
+  <Rimling.Colony.PreviewSchedule>{0}의 일정 변경: {1}</Rimling.Colony.PreviewSchedule>
+  <Rimling.Colony.ChangeSchedule>{0}: 일정 {1}</Rimling.Colony.ChangeSchedule>
+  <Rimling.Colony.PreviewResearch>{0} 연구 시작</Rimling.Colony.PreviewResearch>
+  <Rimling.Colony.ChangeResearch>연구: {0} → {1}</Rimling.Colony.ChangeResearch>
+  <Rimling.Colony.UndoResearch>이전 연구({0})로 돌아가기</Rimling.Colony.UndoResearch>
+  <Rimling.Colony.ModeForever>계속 반복</Rimling.Colony.ModeForever>
+  <Rimling.Colony.ModeCount>{0}회 반복</Rimling.Colony.ModeCount>
+  <Rimling.Colony.ModeTarget>{0}개 보유할 때까지</Rimling.Colony.ModeTarget>
+  <Rimling.Colony.PreviewAddBill>{0}에 '{1}'({2}) 계획서 추가</Rimling.Colony.PreviewAddBill>
+  <Rimling.Colony.ChangeBillAdded>{0}: 새 계획서 '{1}' ({2})</Rimling.Colony.ChangeBillAdded>
+  <Rimling.Colony.PreviewModifyBill>{0}의 '{1}' 계획서 변경: {2}</Rimling.Colony.PreviewModifyBill>
+  <Rimling.Colony.ChangeBillModified>{0}: '{1}' 계획서 변경됨: {2}</Rimling.Colony.ChangeBillModified>
+  <Rimling.Colony.BillSuspended>일시중지됨</Rimling.Colony.BillSuspended>
+  <Rimling.Colony.BillResumed>재개됨</Rimling.Colony.BillResumed>
+  <Rimling.Colony.PreviewRemoveBill>{0}에서 '{1}' 계획서 삭제</Rimling.Colony.PreviewRemoveBill>
+  <Rimling.Colony.ChangeBillRemoved>{0}: '{1}' 계획서 삭제됨</Rimling.Colony.ChangeBillRemoved>
+  <Rimling.Colony.UndoRemoveBill>새 계획서 다시 삭제하기</Rimling.Colony.UndoRemoveBill>
+  <Rimling.Colony.UndoRestoreBill>계획서 복구하기</Rimling.Colony.UndoRestoreBill>
+  <Rimling.Colony.PreviewDraft>{0} 소집하기</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>{0} 소집 해제하기</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0} 소집됨</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0} 소집 해제됨</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>다시 소집하기</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>소집 해제하기</Rimling.Colony.UndoUndraft>
+  <Rimling.Colony.PreviewMove>{0}을(를) {1}(으)로 보내기</Rimling.Colony.PreviewMove>
+  <Rimling.Colony.PreviewMoveDraft>(먼저 소집 상태로 전환돼요.)</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.ChangeMove>{0}이(가) {1}(으)로 이동</Rimling.Colony.ChangeMove>
+  <Rimling.Colony.PreviewArea>{0}의 허가 구역: {1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}: 허가 구역 {1} → {2}</Rimling.Colony.ChangeArea>
+  <Rimling.Colony.KindApparel>복장</Rimling.Colony.KindApparel>
+  <Rimling.Colony.KindFood>음식</Rimling.Colony.KindFood>
+  <Rimling.Colony.KindDrug>약물</Rimling.Colony.KindDrug>
+  <Rimling.Colony.PreviewPolicy>{0}에게 {1} 정책 '{2}' 적용</Rimling.Colony.PreviewPolicy>
+  <Rimling.Colony.ChangePolicy>{0}: {1} 정책 {2} → {3}</Rimling.Colony.ChangePolicy>
+  <Rimling.Colony.SpeedPaused>일시정지</Rimling.Colony.SpeedPaused>
+  <Rimling.Colony.SpeedNormal>보통</Rimling.Colony.SpeedNormal>
+  <Rimling.Colony.SpeedFast>빠름</Rimling.Colony.SpeedFast>
+  <Rimling.Colony.SpeedSuperfast>매우 빠름</Rimling.Colony.SpeedSuperfast>
+  <Rimling.Colony.PreviewSpeed>게임 속도를 {0}(으)로 설정</Rimling.Colony.PreviewSpeed>
+  <Rimling.Colony.ChangeSpeed>게임 속도: {0} → {1}</Rimling.Colony.ChangeSpeed>
+  <Rimling.Colony.PreviewForbid>{0} 상호작용 금지</Rimling.Colony.PreviewForbid>
+  <Rimling.Colony.PreviewAllow>{0} 상호작용 허가</Rimling.Colony.PreviewAllow>
+  <Rimling.Colony.ChangeForbid>금지됨: {0}</Rimling.Colony.ChangeForbid>
+  <Rimling.Colony.ChangeAllow>허가됨: {0}</Rimling.Colony.ChangeAllow>
+  <Rimling.Colony.Act_harvest>수확</Rimling.Colony.Act_harvest>
+  <Rimling.Colony.Act_cut>제초</Rimling.Colony.Act_cut>
+  <Rimling.Colony.Act_chop_wood>벌목</Rimling.Colony.Act_chop_wood>
+  <Rimling.Colony.Act_mine>채굴</Rimling.Colony.Act_mine>
+  <Rimling.Colony.Act_deconstruct>철거</Rimling.Colony.Act_deconstruct>
+  <Rimling.Colony.Act_haul>저장구역으로 운반</Rimling.Colony.Act_haul>
+  <Rimling.Colony.Act_hunt>사냥</Rimling.Colony.Act_hunt>
+  <Rimling.Colony.Act_tame>조련</Rimling.Colony.Act_tame>
+  <Rimling.Colony.Act_cancel>명령 취소</Rimling.Colony.Act_cancel>
+  <Rimling.Colony.PreviewDesignate>명령: {0} ({1}개 대상)</Rimling.Colony.PreviewDesignate>
+  <Rimling.Colony.ChangeDesignate>지정됨: {0} ({1}개 대상)</Rimling.Colony.ChangeDesignate>
+  <Rimling.Colony.WarnManhunter>조심해요: {0}은(는) 사냥할 때 반격할 수도 있어요 ({1} 확률).</Rimling.Colony.WarnManhunter>
+  <Rimling.Colony.UndoDesignate>명령 되돌리기</Rimling.Colony.UndoDesignate>
+  <Rimling.Colony.PreviewBlueprints>청사진 {0}개 배치: {1}</Rimling.Colony.PreviewBlueprints>
+  <Rimling.Colony.PreviewReplaces>(기존 계획 {0}개 대체)</Rimling.Colony.PreviewReplaces>
+  <Rimling.Colony.Shortage>{0}이(가) 아직 부족해요: {1}개 필요, {2}개 보유 중.</Rimling.Colony.Shortage>
+  <Rimling.Colony.ChangeBlueprint>{1}에 {0} 계획됨</Rimling.Colony.ChangeBlueprint>
+  <Rimling.Colony.ChangeBlueprints>청사진 {0}개 배치됨</Rimling.Colony.ChangeBlueprints>
+  <Rimling.Colony.UndoBlueprints>아직 건설되지 않은 청사진 제거</Rimling.Colony.UndoBlueprints>
+  <Rimling.Colony.PreviewRoom>{2} 위치에 {0}x{1} 방 건설: {3} 벽, {4} 방향 문.</Rimling.Colony.PreviewRoom>
+  <Rimling.Colony.PreviewRoomFurniture>가구: {0}.</Rimling.Colony.PreviewRoomFurniture>
+  <Rimling.Colony.ChangeRoom>{2} 위치에 {0}x{1} 방 계획됨 (청사진 {3}개)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>(Rimling이 위치를 골랐어요. 지도에 표시되어 있어요.)</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>{3} 위치에 건물 하나로 방 {0}개({1}x{2}칸) 건설: {4}. {5} 벽.</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>{2} 위치에 방({0}x{1}칸) 건설: {3}. {4} 벽.</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>가구 {0}개.</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>{3} 위치에 방 {0}개({1}x{2}) 계획됨 (청사진 {4}개)</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>침실</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>막사</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>조리실</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>냉동고</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>식당</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>병실</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>저장실</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>작업실</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>연구실</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>감옥</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>방</Rimling.Colony.Role_other>
+  <Rimling.Colony.PreviewStockpile>{1} 위치에 {0}칸 크기의 저장구역 생성</Rimling.Colony.PreviewStockpile>
+  <Rimling.Colony.PreviewGrowing>{1} 위치에 {2} 재배를 위한 {0}칸 크기의 재배구역 생성</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.ChangeZoneCreated>{0} 생성됨 ({1}칸)</Rimling.Colony.ChangeZoneCreated>
+  <Rimling.Colony.UndoZone>새 구역 다시 제거하기</Rimling.Colony.UndoZone>
+  <Rimling.Colony.PreviewHomeAdd>주거구역에 {0}칸 추가</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>주거구역에서 {0}칸 제거</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>주거구역: +{0}칸</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>주거구역: -{0}칸</Rimling.Colony.ChangeHomeRemove>
+</LanguageData>

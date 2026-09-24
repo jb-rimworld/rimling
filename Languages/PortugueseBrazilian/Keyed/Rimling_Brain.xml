@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Brain.Busy.Thinking>pensando…</Rimling.Brain.Busy.Thinking>
+  <Rimling.Brain.Busy.Tools>conferindo {0} coisa(s)…</Rimling.Brain.Busy.Tools>
+  <Rimling.Brain.Busy.Working>trabalhando nisso…</Rimling.Brain.Busy.Working>
+  <Rimling.Brain.Busy.Planning>preparando um plano…</Rimling.Brain.Busy.Planning>
+  <Rimling.Brain.Busy.Applying>executando o plano…</Rimling.Brain.Busy.Applying>
+  <Rimling.Brain.Busy.Observing>dando uma olhada…</Rimling.Brain.Busy.Observing>
+  <Rimling.Brain.Busy.Autopilot>o piloto automático está conferindo a colônia…</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>esperando o jogo terminar de carregar…</Rimling.Brain.Busy.WaitingForGame>
+  <Rimling.Brain.ViaVoice>por voz</Rimling.Brain.ViaVoice>
+  <Rimling.Brain.Queued>Beleza! Já respondo isso logo em seguida.</Rimling.Brain.Queued>
+  <Rimling.Brain.StillBusy>Ainda estou ocupado com a sua última mensagem. Espera só um instante, por favor.</Rimling.Brain.StillBusy>
+  <Rimling.Brain.Cancelled>Beleza, parei.</Rimling.Brain.Cancelled>
+  <Rimling.Brain.EmptyReply>Hmm, fiquei sem palavras. Pode falar de outro jeito?</Rimling.Brain.EmptyReply>
+  <Rimling.Brain.EmptyAfterActions>Pronto!</Rimling.Brain.EmptyAfterActions>
+  <Rimling.Brain.FallbackTag>modelo reserva</Rimling.Brain.FallbackTag>
+  <Rimling.Brain.NoBackend>Ainda não consigo pensar porque nenhum cérebro está conectado. Abra as configurações (Opções &gt; Configurações de mod &gt; Rimling, ou clique com o botão direito em mim) e escolha como devo pensar: com uma chave do OpenRouter, com um app de IA que você já usa ou com o seu próprio provedor.</Rimling.Brain.NoBackend>
+  <Rimling.Brain.NoBackend.Bubble>Primeiro eu preciso de um cérebro! Clique com o botão direito em mim e abra as configurações.</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>Ainda não estou totalmente pronto. Dá uma olhada na minha mensagem!</Rimling.Brain.NotReady.Bubble>
+  <Rimling.Brain.PlanSummary>Gostaria de fazer {0} alteração(ões):</Rimling.Brain.PlanSummary>
+  <Rimling.Brain.PlanBubble>Tenho um plano. Dá uma olhada!</Rimling.Brain.PlanBubble>
+  <Rimling.Brain.PlanAccepted>Plano aceito. Fazendo isso agora.</Rimling.Brain.PlanAccepted>
+  <Rimling.Brain.PlanDeclined>Plano recusado. Nada foi alterado.</Rimling.Brain.PlanDeclined>
+  <Rimling.Brain.PlanDropped>O plano anterior foi descartado. Nada foi alterado.</Rimling.Brain.PlanDropped>
+  <Rimling.Brain.PlanCancelled>Plano cancelado. Nada foi alterado.</Rimling.Brain.PlanCancelled>
+  <Rimling.Brain.PlanDoneLater>O plano foi executado.</Rimling.Brain.PlanDoneLater>
+  <Rimling.Brain.ForeignPlan>Uma ferramenta de IA conectada quer fazer {0} alteração(ões):</Rimling.Brain.ForeignPlan>
+  <Rimling.Brain.ForeignPlanBubble>Outra ferramenta de IA quer alterar o seu jogo. Por favor, confira o plano!</Rimling.Brain.ForeignPlanBubble>
+  <Rimling.Brain.Error.Generic>Opa, deu algo errado enquanto eu pensava. Tente de novo, por favor.</Rimling.Brain.Error.Generic>
+  <Rimling.Brain.Error.Timeout>Demorou demais. A conexão pode estar lenta agora, tente de novo por favor.</Rimling.Brain.Error.Timeout>
+  <Rimling.Brain.Error.Auth>Meu acesso não está funcionando (mais). Por favor, confira a chave ou o login nas configurações do Rimling.</Rimling.Brain.Error.Auth>
+  <Rimling.Brain.Error.Credits>Seus créditos de IA parecem ter acabado. Recarregue-os ou escolha um modelo mais barato nas configurações do Rimling.</Rimling.Brain.Error.Credits>
+  <Rimling.Brain.Error.RateLimit>O serviço de IA está muito ocupado agora. Me dá um minutinho e tenta de novo.</Rimling.Brain.Error.RateLimit>
+  <Rimling.Brain.Error.Network>Não consigo me conectar ao serviço de IA. Você está conectado à internet?</Rimling.Brain.Error.Network>
+  <Rimling.Brain.Error.Model>O modelo de IA escolhido não está disponível no momento. Escolha outro nas configurações do Rimling, por favor.</Rimling.Brain.Error.Model>
+  <Rimling.Brain.Error.Bubble>Ai, meu cérebro deu um soluço.</Rimling.Brain.Error.Bubble>
+  <Rimling.Brain.Budget.Hour>Alcancei seu limite de gastos para esta hora ({0}). Você pode aumentá-lo nas configurações do Rimling ou esperar um pouco.</Rimling.Brain.Budget.Hour>
+  <Rimling.Brain.Budget.Day>Alcancei seu limite de gastos para hoje ({0}). Você pode aumentá-lo nas configurações do Rimling ou tentar de novo amanhã.</Rimling.Brain.Budget.Day>
+  <Rimling.Brain.Budget.Bubble>Minha mesada acabou por enquanto.</Rimling.Brain.Budget.Bubble>
+  <Rimling.Brain.UsdFormat>US$ {0}</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>,</Rimling.Brain.DecimalSeparator>
+  <Rimling.Brain.AutopilotLine>Piloto automático: {0}</Rimling.Brain.AutopilotLine>
+  <Rimling.Brain.AutopilotDidN>Fiz {0} alteração(ões).</Rimling.Brain.AutopilotDidN>
+  <Rimling.Brain.AutopilotCap>O piloto automático está dando uma pausa: ele usou seu orçamento de {0} para esta hora. Ele continuará sozinho mais tarde.</Rimling.Brain.AutopilotCap>
+  <Rimling.Brain.AutopilotCapBubble>O piloto automático está fazendo uma pausa rápida.</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotNoBackend>O piloto automático não pode iniciar porque nenhum cérebro está conectado ainda. Configure um nas configurações do Rimling, por favor.</Rimling.Brain.AutopilotNoBackend>
+  <Rimling.Brain.AutopilotThreat>Perigo: {0}! Pausei o jogo para você assumir o controle. O piloto automático continua quando você tirar da pausa.</Rimling.Brain.AutopilotThreat>
+  <Rimling.Brain.AutopilotThreatBubble>Perigo! Pausei o jogo.</Rimling.Brain.AutopilotThreatBubble>
+  <Rimling.Brain.ThreatUnknown>uma ameaça</Rimling.Brain.ThreatUnknown>
+  <Rimling.Brain.PlanAcceptedTrust>Plano aceito. Pelos próximos {0} minuto(s), vou agir sem perguntar antes.</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>Meu passe livre acabou: de agora em diante, vou te perguntar de novo antes de fazer mudanças que precisem do seu OK.</Rimling.Brain.TrustEnded>
+  <Rimling.Brain.TempAutopilot.Started>Vou assumir o controle por {0} minuto(s) de jogo. Você pode retomar o controle a qualquer momento.</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>Vou assumir o controle por {0} minuto(s) de jogo. Meu objetivo: {1}. Você pode retomar o controle a qualquer momento.</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>Deixa comigo!</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>vencer a luta e cuidar dos feridos</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>O tempo acabou! Devolvendo a colônia para você.</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>Objetivo alcançado! A colônia é toda sua de novo.</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>Objetivo alcançado: {0} A colônia é toda sua de novo.</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>Beleza, parei de assumir o controle. A colônia é toda sua de novo.</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>Sua vez de novo!</Rimling.Brain.TempAutopilot.EndedBubble>
+  <Rimling.Brain.Offer.Trade>Quer que eu proponha uma negociação?</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>Quer que eu sugira o que levar na caravana?</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>Uma nova missão! Quer que eu dê uma olhada nela para você?</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>Inimigos! Quer que eu assuma o comando do combate?</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>Quer ajuda com isso?</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>Sim, por favor</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>Não, obrigado</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>Sim: {0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>A janela já fechou, então vou deixar isso para lá por enquanto.</Rimling.Brain.Offer.TooLate>
+  <Rimling.Brain.PrankReveal>Hehe, lembra disso? {0} Fui eu!</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>Feito em segredo mais cedo: {0}</Rimling.Brain.PrankRevealAction>
+</LanguageData>

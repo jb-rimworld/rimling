@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Voice.KeyCategoryLabel>Rimling</Rimling.Voice.KeyCategoryLabel>
+  <Rimling.Voice.KeyCategoryDesc>小さな相棒Rimlingのためのキー設定。</Rimling.Voice.KeyCategoryDesc>
+  <Rimling.Voice.PushToTalkLabel>Rimlingと話す（長押し）</Rimling.Voice.PushToTalkLabel>
+  <Rimling.Voice.PushToTalkDesc>キーを押しながら話しかけてね。離すと話した内容がRimlingに届くよ。</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>Rimlingと話す（長押し）– Macでは利用不可</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>macOSがRimWorldによるマイク使用を許可しないため、Macでは音声入力が使えないんだ。代わりにRimlingのチャットでテキストを入力してね。</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.Why.InputOff>音声入力がオフになっているよ。Rimlingの設定でオンにできるよ。</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>macOSがRimWorldによるマイク使用を許可しないから、Macではボクと声で話せないんだ。代わりにテキストで話しかけてね！</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.MacMic>macOSがRimWorldにマイクへのアクセスを許可していないよ – 代わりにテキストで入力してね。</Rimling.Voice.Why.MacMic>
+  <Rimling.Voice.Why.MicBroken>前回マイクから無音しか届かなかったよ。ミュートになっていないか確認して、Rimlingの設定でもう一度テストしてみてね – テキスト入力でも大丈夫だよ。</Rimling.Voice.Why.MicBroken>
+  <Rimling.Voice.Why.NoConsent>まずはRimlingの設定でマイクの使用を許可してね。</Rimling.Voice.Why.NoConsent>
+  <Rimling.Voice.Why.NoDevice>マイクが見つからないよ。</Rimling.Voice.Why.NoDevice>
+  <Rimling.Voice.Why.NoStt>音声認識がまだ設定されていないよ。OpenRouterキーか自前の音声サービスが必要だよ。</Rimling.Voice.Why.NoStt>
+  <Rimling.Voice.Why.SttOff>Rimlingの設定で音声認識がオフになっているよ。</Rimling.Voice.Why.SttOff>
+  <Rimling.Voice.Why.Busy>ちょっと待ってね、何を言ったか確認しているところだよ。</Rimling.Voice.Why.Busy>
+  <Rimling.Voice.HeardNothing>何も聞こえなかったよ</Rimling.Voice.HeardNothing>
+  <Rimling.Voice.MicSilent>マイクから無音しか届かないよ。ミュートになってない？Rimlingの設定でテストできるよ – テキストで入力してもいいよ。</Rimling.Voice.MicSilent>
+  <Rimling.Voice.MicStartFailed>マイクを起動できなかったよ。</Rimling.Voice.MicStartFailed>
+  <Rimling.Voice.SttFailed>音声認識がうまく動かなかったよ: {0}</Rimling.Voice.SttFailed>
+  <Rimling.Voice.ProbeOk>マイクはちゃんと動いているよ！</Rimling.Voice.ProbeOk>
+  <Rimling.Voice.ProbeQuiet>マイクは動いているけど、音がとても小さいよ。もう少し大きな声で話すか、近づいてみてね。</Rimling.Voice.ProbeQuiet>
+  <Rimling.Voice.ProbeBusy>いま聞き取り中だよ – 少し待ってからもう一度試してみてね。</Rimling.Voice.ProbeBusy>
+  <Rimling.Voice.ProbeCancelled>マイクテストがキャンセルされたよ。</Rimling.Voice.ProbeCancelled>
+  <Rimling.Voice.DefaultTestText>やあ！ボクはRimlingだよ。声、聞こえる？</Rimling.Voice.DefaultTestText>
+  <Rimling.Voice.TestOk>バッチリ聞こえるよ！ボイス: {0}</Rimling.Voice.TestOk>
+  <Rimling.Voice.TestBabbleOk>これはボクのモゴモゴ声だよ。本物の声にするには、設定で音声出力を切り替えてね。</Rimling.Voice.TestBabbleOk>
+  <Rimling.Voice.TestNoEngine>利用可能なボイスがないよ: {0}</Rimling.Voice.TestNoEngine>
+  <Rimling.Voice.TestFailed>ボイステストがうまく動かなかったよ: {0}</Rimling.Voice.TestFailed>
+  <Rimling.Voice.LinkWord>リンク</Rimling.Voice.LinkWord>
+  <Rimling.Voice.Engine.OpenRouter>OpenRouterボイス ({0})</Rimling.Voice.Engine.OpenRouter>
+  <Rimling.Voice.Engine.OpenRouterStt>OpenRouter音声認識 ({0})</Rimling.Voice.Engine.OpenRouterStt>
+  <Rimling.Voice.Engine.Custom>自前の音声サービス</Rimling.Voice.Engine.Custom>
+  <Rimling.Voice.Engine.CustomStt>自前の音声認識サービス</Rimling.Voice.Engine.CustomStt>
+  <Rimling.Voice.Engine.System>PC内蔵の音声（無料）</Rimling.Voice.Engine.System>
+  <Rimling.Voice.Tts.Off>音声出力はオフになっているよ。</Rimling.Voice.Tts.Off>
+  <Rimling.Voice.Tts.NoKey>OpenRouterキーがまだ設定されていないよ。</Rimling.Voice.Tts.NoKey>
+  <Rimling.Voice.Tts.NoCustom>自前の音声サービスのアドレスがまだ設定されていないよ。</Rimling.Voice.Tts.NoCustom>
+  <Rimling.Voice.Tts.NoSystemVoice>このPCにはボクが使える内蔵音声がないみたい。</Rimling.Voice.Tts.NoSystemVoice>
+  <Rimling.Voice.Tts.NoSystemVoiceLinux>このPCにはボクが使える内蔵音声がないみたい。無料の「espeak-ng」をインストールすれば使えるようになるよ。</Rimling.Voice.Tts.NoSystemVoiceLinux>
+  <Rimling.Voice.Label.Off>オフ</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>モゴモゴ声（無料）</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>自前の音声サービス</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>PCの音声（無料）</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>ボイス未設定 – モゴモゴ声で代用</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} – 利用制限到達、モゴモゴ声で代用中</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Macでは利用不可 – テキスト入力</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>オフ – テキスト入力</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>自前の音声認識</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>未設定 – OpenRouterキーが必要</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>マイクから無音のみ</Rimling.Voice.Label.HearMicSilent>
+  <Rimling.Voice.SpeechFailedBabble>AIボイスがうまく動かなかったよ – {0}。ひとまずモゴモゴ声で話すね。</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>利用可能なボイスがないよ: {0} 代わりにモゴモゴ声で話すね。</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>今時間または今日の利用制限に達したから、AIボイスの代わりにモゴモゴ声で話すね。</Rimling.Voice.CapBabble>
+  <Rimling.Voice.Err.NotConfigured>まだ設定されていないよ</Rimling.Voice.Err.NotConfigured>
+  <Rimling.Voice.Err.Auth>キーが拒否されたよ – 設定を確認してみてね</Rimling.Voice.Err.Auth>
+  <Rimling.Voice.Err.Credits>OpenRouterのクレジットを使い切ったよ</Rimling.Voice.Err.Credits>
+  <Rimling.Voice.Err.RateLimit>リクエストが多すぎるよ – 少し待ってからもう一度試してみてね</Rimling.Voice.Err.RateLimit>
+  <Rimling.Voice.Err.Timeout>音声サービスからの応答に時間がかかりすぎたよ</Rimling.Voice.Err.Timeout>
+  <Rimling.Voice.Err.Network>サービスに接続できなかったよ – オンラインになっている？</Rimling.Voice.Err.Network>
+  <Rimling.Voice.Err.BadVoice>選択されたモデルにはそのボイスが存在しないよ</Rimling.Voice.Err.BadVoice>
+  <Rimling.Voice.Err.BadModel>選択されたモデルはもう存在しないみたい</Rimling.Voice.Err.BadModel>
+  <Rimling.Voice.Err.Privacy>プライバシーを保護できるプロバイダーがこのモデルにはないよ（プライバシーモードが有効です）</Rimling.Voice.Err.Privacy>
+  <Rimling.Voice.Err.Unsupported>サービスから再生できない形式の音声が届いたよ</Rimling.Voice.Err.Unsupported>
+  <Rimling.Voice.Err.NoAudio>サービスから音声が届かなかったよ</Rimling.Voice.Err.NoAudio>
+  <Rimling.Voice.Err.Process>内蔵音声プログラムで問題が発生したよ ({0})</Rimling.Voice.Err.Process>
+  <Rimling.Voice.Err.Cancelled>キャンセルされたよ</Rimling.Voice.Err.Cancelled>
+  <Rimling.Voice.Err.Provider>サービス側でエラーが発生したよ ({0})</Rimling.Voice.Err.Provider>
+</LanguageData>

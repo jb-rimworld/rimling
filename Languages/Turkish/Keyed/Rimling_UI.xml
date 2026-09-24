@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Actions.ByAutopilot>otopilot tarafından</Rimling.UI.Actions.ByAutopilot>
+  <Rimling.UI.Actions.ByMcp>harici bir yapay zekâ programı tarafından</Rimling.UI.Actions.ByMcp>
+  <Rimling.UI.Actions.ByRimling>Rimling tarafından</Rimling.UI.Actions.ByRimling>
+  <Rimling.UI.Actions.BySchedule>önceden planlandı</Rimling.UI.Actions.BySchedule>
+  <Rimling.UI.Actions.ByYou>senin tarafından</Rimling.UI.Actions.ByYou>
+  <Rimling.UI.Actions.Empty>Henüz bir şey yok. Rimling oyununda bir şeyi değiştirdiğinde burada görünür ve çoğu zaman bunu geri alabilirsin.</Rimling.UI.Actions.Empty>
+  <Rimling.UI.Actions.More>...ve {0} tane daha</Rimling.UI.Actions.More>
+  <Rimling.UI.Actions.Undo>Geri Al</Rimling.UI.Actions.Undo>
+  <Rimling.UI.Actions.UndoFail>Geri alınamadı: {0}</Rimling.UI.Actions.UndoFail>
+  <Rimling.UI.Actions.UndoOk>Geri alındı: {0}</Rimling.UI.Actions.UndoOk>
+  <Rimling.UI.Actions.UndoTip>Bu değişikliği geri al</Rimling.UI.Actions.UndoTip>
+  <Rimling.UI.Actions.Undone>geri alındı</Rimling.UI.Actions.Undone>
+  <Rimling.UI.Adv.Copied>Kopyalandı!</Rimling.UI.Adv.Copied>
+  <Rimling.UI.Adv.DebugLog>Günlüğe ekstra ayrıntı yaz</Rimling.UI.Adv.DebugLog>
+  <Rimling.UI.Adv.DebugLogTip>Bir şeyler çalışmadığında işe yarar. Anahtarlar asla günlüğe yazılmaz.</Rimling.UI.Adv.DebugLogTip>
+  <Rimling.UI.Adv.DebugTitle>Sorun Giderme</Rimling.UI.Adv.DebugTitle>
+  <Rimling.UI.Adv.HideTps>RimBridge hız sayacını gizle</Rimling.UI.Adv.HideTps>
+  <Rimling.UI.Adv.HideTpsTip>RimBridgeServer saniye başına tık sayısını gösteren küçük bir sayaç görüntüler. Rimling bunu senin için gizleyebilir.</Rimling.UI.Adv.HideTpsTip>
+  <Rimling.UI.Adv.McpClaudeNote>Komutu bir terminale yapıştır. Token oyun her başladığında değişir.</Rimling.UI.Adv.McpClaudeNote>
+  <Rimling.UI.Adv.McpCopyClaude>Claude Code kurulum komutunu kopyala</Rimling.UI.Adv.McpCopyClaude>
+  <Rimling.UI.Adv.McpEnabled>MCP sunucusunu aç</Rimling.UI.Adv.McpEnabled>
+  <Rimling.UI.Adv.McpEnabledTip>Rimling bir abonelikle (CLI) düşündüğünde gereklidir. Sadece bunu kullanmıyorsan kapat.</Rimling.UI.Adv.McpEnabledTip>
+  <Rimling.UI.Adv.McpExplain>Rimling'in yapay zekâ programları için kendi bağlantısıdır ve yalnızca bu bilgisayardan erişilebilir. Rimling bir abonelikle (Claude Code, Codex veya Antigravity) düşündüğünde gereklidir. İleri düzey kullanıcılar kendi yapay zekâ ajanlarını da aynı izinler ve onay kartlarıyla Rimling'in araçlarına bağlayabilir.</Rimling.UI.Adv.McpExplain>
+  <Rimling.UI.Adv.McpMissing>Rimling'in MCP bileşeni yüklenmedi.</Rimling.UI.Adv.McpMissing>
+  <Rimling.UI.Adv.McpPort>Port</Rimling.UI.Adv.McpPort>
+  <Rimling.UI.Adv.McpPortNote>0 = boş bir portu otomatik seç. Değişiklikler "Sunucuyu yeniden başlat" dedikten sonra geçerli olur.</Rimling.UI.Adv.McpPortNote>
+  <Rimling.UI.Adv.McpRestart>Sunucuyu yeniden başlat</Rimling.UI.Adv.McpRestart>
+  <Rimling.UI.Adv.McpRunning>Sunucu çalışıyor.</Rimling.UI.Adv.McpRunning>
+  <Rimling.UI.Adv.McpStopped>Sunucu kapalı.</Rimling.UI.Adv.McpStopped>
+  <Rimling.UI.Adv.McpTitle>Yapay zekâ programları bağlantısı (MCP sunucusu)</Rimling.UI.Adv.McpTitle>
+  <Rimling.UI.Adv.McpToken>Token</Rimling.UI.Adv.McpToken>
+  <Rimling.UI.Adv.McpUrl>Adres</Rimling.UI.Adv.McpUrl>
+  <Rimling.UI.Adv.Reset>Tüm ayarları sıfırla</Rimling.UI.Adv.Reset>
+  <Rimling.UI.Adv.ResetConfirm>Tüm Rimling ayarları gerçekten sıfırlansın mı? Anahtarların da silinecek.</Rimling.UI.Adv.ResetConfirm>
+  <Rimling.UI.Adv.ResetNote>Anahtarların da dâhil tüm Rimling ayarlarını başlangıç durumuna döndürür ve kurulum yardımcısını açar.</Rimling.UI.Adv.ResetNote>
+  <Rimling.UI.Adv.ResetTitle>Her şeyi sıfırla</Rimling.UI.Adv.ResetTitle>
+  <Rimling.UI.Automatic>Otomatik</Rimling.UI.Automatic>
+  <Rimling.UI.Behaviour.AutopilotCap>Otopilot saatte en fazla {0} harcar</Rimling.UI.Behaviour.AutopilotCap>
+  <Rimling.UI.Behaviour.AutopilotNote>Otopilot yalnızca oyun duraklatılmadığında ve sadece senin izinlerin dâhilinde çalışır.</Rimling.UI.Behaviour.AutopilotNote>
+  <Rimling.UI.Behaviour.AutopilotPause>Tehlike baş gösterdiğinde oyunu duraklat</Rimling.UI.Behaviour.AutopilotPause>
+  <Rimling.UI.Behaviour.AutopilotSeconds>Koloniyi her {0} sn.de bir kontrol eder</Rimling.UI.Behaviour.AutopilotSeconds>
+  <Rimling.UI.Behaviour.AutopilotTitle>Otopilot</Rimling.UI.Behaviour.AutopilotTitle>
+  <Rimling.UI.Behaviour.CuriousGap>Yorumlar arasında en az {0} sn.</Rimling.UI.Behaviour.CuriousGap>
+  <Rimling.UI.Behaviour.CuriousSeverity>Şuna tepki verir: {0}</Rimling.UI.Behaviour.CuriousSeverity>
+  <Rimling.UI.Behaviour.CuriousTitle>Meraklı modu</Rimling.UI.Behaviour.CuriousTitle>
+  <Rimling.UI.Behaviour.CuriousWakes>Günde en fazla {0} kez konuşur</Rimling.UI.Behaviour.CuriousWakes>
+  <Rimling.UI.Behaviour.History>Son {0} mesajı hatırlar</Rimling.UI.Behaviour.History>
+  <Rimling.UI.Behaviour.HistoryNote>Daha çok hafıza = daha iyi sohbet, ama her yanıt biraz daha pahalıya mal olur.</Rimling.UI.Behaviour.HistoryNote>
+  <Rimling.UI.Behaviour.MaxRounds>Yanıt başına araç adımı: {0}</Rimling.UI.Behaviour.MaxRounds>
+  <Rimling.UI.Behaviour.MaxRoundsNote>Rimling'in yanıt vermeden önce kaç kez bir şeyleri kontrol edebileceği veya eylemde bulunabileceği. Daha fazla = büyük görevlerde daha akıllı, ancak daha maliyetli.</Rimling.UI.Behaviour.MaxRoundsNote>
+  <Rimling.UI.Behaviour.ModeTitle>Rimling ne zaman konuşsun?</Rimling.UI.Behaviour.ModeTitle>
+  <Rimling.UI.Behaviour.PermTitle>Rimling ne yapmaya yetkili?</Rimling.UI.Behaviour.PermTitle>
+  <Rimling.UI.Behaviour.PersonaNote>İsteğe bağlı: Rimling'in nasıl konuşacağını tarif et (örneğin "huysuz yaşlı denizci" veya "çok kısa yanıtlar"). Doğal hâli için boş bırak.</Rimling.UI.Behaviour.PersonaNote>
+  <Rimling.UI.Behaviour.PersonaTitle>Kişilik</Rimling.UI.Behaviour.PersonaTitle>
+  <Rimling.UI.Behaviour.RandomMinutes>Yaklaşık her {0} dakikada bir</Rimling.UI.Behaviour.RandomMinutes>
+  <Rimling.UI.Behaviour.RandomTitle>Geveze modu</Rimling.UI.Behaviour.RandomTitle>
+  <Rimling.UI.Behaviour.TalkTitle>Sohbet</Rimling.UI.Behaviour.TalkTitle>
+  <Rimling.UI.Cancel>İptal</Rimling.UI.Cancel>
+  <Rimling.UI.Change>Değiştir</Rimling.UI.Change>
+  <Rimling.UI.Chat.CopyText>Metni kopyala</Rimling.UI.Chat.CopyText>
+  <Rimling.UI.Chat.Cost>Bu oturum: {0}  ·  Bugün: {1}</Rimling.UI.Chat.Cost>
+  <Rimling.UI.Chat.CostCli>{0} aboneliğin üzerinden çalışır</Rimling.UI.Chat.CostCli>
+  <Rimling.UI.Chat.CostNone>Evcil hayvan modu: yapay zekâ yok, maliyet yok</Rimling.UI.Chat.CostNone>
+  <Rimling.UI.Chat.EmptyTranscript>Selam de! Kolonin hakkında bana her şeyi sorabilir veya yardım isteyebilirsin.</Rimling.UI.Chat.EmptyTranscript>
+  <Rimling.UI.Chat.Listening>Dinliyor... göndermek için bırak</Rimling.UI.Chat.Listening>
+  <Rimling.UI.Chat.Mic>Konuş</Rimling.UI.Chat.Mic>
+  <Rimling.UI.Chat.MicEnableTip>Mikrofonla konuşmayı açmak için tıkla.</Rimling.UI.Chat.MicEnableTip>
+  <Rimling.UI.Chat.MicNoVoice>Rimling'in ses bileşeni yüklenmedi, bu yüzden yalnızca yazabilirsin.</Rimling.UI.Chat.MicNoVoice>
+  <Rimling.UI.Chat.MicRelease>Göndermek için bırak</Rimling.UI.Chat.MicRelease>
+  <Rimling.UI.Chat.MicTip>Bu düğmeyi basılı tut, konuş ve göndermek için bırak.</Rimling.UI.Chat.MicTip>
+  <Rimling.UI.Chat.MicUnavailable>Mikrofon kullanılamıyor. Onun yerine yazman yeterli!</Rimling.UI.Chat.MicUnavailable>
+  <Rimling.UI.Chat.ModeTip>Rimling'in kendiliğinden ne sıklıkla konuşacağı. Değiştirmek için tıkla.</Rimling.UI.Chat.ModeTip>
+  <Rimling.UI.Chat.NewChat>Yeni sohbet</Rimling.UI.Chat.NewChat>
+  <Rimling.UI.Chat.NewChatConfirm>Yeni bir sohbete başlansın mı? Mevcut sohbet silinecek.</Rimling.UI.Chat.NewChatConfirm>
+  <Rimling.UI.Chat.NoBrain>Rimling'in düşünme bileşeni başlamadı.</Rimling.UI.Chat.NoBrain>
+  <Rimling.UI.Chat.NoBrainLong>Rimling'in düşünme bileşeni başlamadı, bu yüzden şu an sohbet edemiyor. Lütfen RimWorld günlüğünü kontrol et.</Rimling.UI.Chat.NoBrainLong>
+  <Rimling.UI.Chat.NotSetUp>Sohbet etmeyi çok isterdim ama henüz nasıl düşüneceğimi bilmiyorum! Hadi ayarlayalım. Yalnızca bir dakika sürer.</Rimling.UI.Chat.NotSetUp>
+  <Rimling.UI.Chat.PetMode>Şu anda evcil hayvan modundayım, bu yüzden konuşamıyorum. Sohbet edip yardım etmemi ister misin? Beni ayarla!</Rimling.UI.Chat.PetMode>
+  <Rimling.UI.Chat.Placeholder>Bir mesaj yaz...</Rimling.UI.Chat.Placeholder>
+  <Rimling.UI.Chat.ReplyCost>Bu yanıt {0} tuttu.</Rimling.UI.Chat.ReplyCost>
+  <Rimling.UI.Chat.Send>Gönder</Rimling.UI.Chat.Send>
+  <Rimling.UI.Chat.SendFailed>Mesaj gönderilemedi.</Rimling.UI.Chat.SendFailed>
+  <Rimling.UI.Chat.SetMeUp>Beni ayarla</Rimling.UI.Chat.SetMeUp>
+  <Rimling.UI.Chat.Speaker.Babble>Ses: mırıldanma</Rimling.UI.Chat.Speaker.Babble>
+  <Rimling.UI.Chat.Speaker.Off>Ses: kapalı</Rimling.UI.Chat.Speaker.Off>
+  <Rimling.UI.Chat.Speaker.Speech>Ses: konuşma</Rimling.UI.Chat.Speaker.Speech>
+  <Rimling.UI.Chat.SpeakerTip>Değiştirmek için tıkla: sessiz, sevimli sesler, gerçek ses.</Rimling.UI.Chat.SpeakerTip>
+  <Rimling.UI.Chat.StillThinking>Rimling hâlâ düşünüyor. Biraz bekle ya da İptal'e bas.</Rimling.UI.Chat.StillThinking>
+  <Rimling.UI.Chat.TabActions>Rimling'in yaptıkları</Rimling.UI.Chat.TabActions>
+  <Rimling.UI.Chat.TabChat>Sohbet</Rimling.UI.Chat.TabChat>
+  <Rimling.UI.Chat.Thinking>Düşünüyor</Rimling.UI.Chat.Thinking>
+  <Rimling.UI.Clear>Temizle</Rimling.UI.Clear>
+  <Rimling.UI.Cli.AdvancedTitle>Uzmanlar için</Rimling.UI.Cli.AdvancedTitle>
+  <Rimling.UI.Cli.FoundUnknownLogin>Bulundu (giriş kontrol edilmedi)</Rimling.UI.Cli.FoundUnknownLogin>
+  <Rimling.UI.Cli.Intro>Rimling bilgisayarında bu programları arar. Aboneliğini kullanmak istediğin programı seç:</Rimling.UI.Cli.Intro>
+  <Rimling.UI.Cli.LoggingIn>Giriş yapılıyor...</Rimling.UI.Cli.LoggingIn>
+  <Rimling.UI.Cli.Login>Giriş yap</Rimling.UI.Cli.Login>
+  <Rimling.UI.Cli.LoginBrowser>Tarayıcındaki adımları izle.</Rimling.UI.Cli.LoginBrowser>
+  <Rimling.UI.Cli.LoginFailed>Giriş başarısız oldu: {0}</Rimling.UI.Cli.LoginFailed>
+  <Rimling.UI.Cli.LoginOk>Giriş yapıldı!</Rimling.UI.Cli.LoginOk>
+  <Rimling.UI.Cli.LoginTip>Programın kendi giriş sürecini başlatır. Tarayıcın açılır; orada abonelik hesabınla giriş yap.</Rimling.UI.Cli.LoginTip>
+  <Rimling.UI.Cli.NeedsLogin>Bulundu ama giriş yapılmadı</Rimling.UI.Cli.NeedsLogin>
+  <Rimling.UI.Cli.NoneFound>Programların hiçbiri bulunamadı. Birinin üzerindeki "Nasıl kurulur" seçeneğine tıkla, kur, bir kez giriş yap ve ardından "Yeniden ara" düğmesine bas.</Rimling.UI.Cli.NoneFound>
+  <Rimling.UI.Cli.NotFound>Bu bilgisayarda bulunamadı</Rimling.UI.Cli.NotFound>
+  <Rimling.UI.Cli.PathOverride>Program yolu</Rimling.UI.Cli.PathOverride>
+  <Rimling.UI.Cli.PathOverrideNote>Boş bırakırsan Rimling programı kendisi bulur.</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.Ready>Bulundu ve giriş yapıldı. Hazır!</Rimling.UI.Cli.Ready>
+  <Rimling.UI.Cli.Recheck>Yeniden ara</Rimling.UI.Cli.Recheck>
+  <Rimling.UI.Cli.Searching>Aranıyor...</Rimling.UI.Cli.Searching>
+  <Rimling.UI.Cli.SubChatGpt>ChatGPT</Rimling.UI.Cli.SubChatGpt>
+  <Rimling.UI.Cli.SubClaude>Claude</Rimling.UI.Cli.SubClaude>
+  <Rimling.UI.Cli.SubGoogle>Google AI</Rimling.UI.Cli.SubGoogle>
+  <Rimling.UI.Cli.Unavailable>Rimling'in yapay zekâ programlarıyla konuşan bileşeni yüklenmedi.</Rimling.UI.Cli.Unavailable>
+  <Rimling.UI.Cli.Unknown>Henüz kontrol edilmedi</Rimling.UI.Cli.Unknown>
+  <Rimling.UI.Cli.VoiceNote>Aboneliğin yalnızca düşünmeyi kapsar. Sesi için Rimling bilgisayarının ücretsiz sesini kullanır. Daha hoş bir ses ve mikrofon için buraya bir OpenRouter anahtarı ekleyebilirsin:</Rimling.UI.Cli.VoiceNote>
+  <Rimling.UI.Cli.VoiceTitle>Ses (isteğe bağlı)</Rimling.UI.Cli.VoiceTitle>
+  <Rimling.UI.Copy>Kopyala</Rimling.UI.Copy>
+  <Rimling.UI.Cost.Cents>{0} sent</Rimling.UI.Cost.Cents>
+  <Rimling.UI.Cost.Dollars>${0}</Rimling.UI.Cost.Dollars>
+  <Rimling.UI.Cost.Free>ücretsiz</Rimling.UI.Cost.Free>
+  <Rimling.UI.Cost.Tiny>0,001 sentten az</Rimling.UI.Cost.Tiny>
+  <Rimling.UI.Cost.Zero>henüz bir şey yok</Rimling.UI.Cost.Zero>
+  <Rimling.UI.Creature.Flee>Hızlı fareden kaçar</Rimling.UI.Creature.Flee>
+  <Rimling.UI.Creature.FleeTip>Küçük bir oyun: Fareyle aniden Rimling'in üzerine gelirsen yana kaçar.</Rimling.UI.Creature.FleeTip>
+  <Rimling.UI.Creature.ForgetHome>Favori noktayı unut</Rimling.UI.Creature.ForgetHome>
+  <Rimling.UI.Creature.ForgetHomeTip>Rimling onu en son bıraktığın yeri unutur.</Rimling.UI.Creature.ForgetHomeTip>
+  <Rimling.UI.Creature.HomeNote>İpucu: Rimling'i fareyle bir yere sürükle, orası onun favori noktası olur.</Rimling.UI.Creature.HomeNote>
+  <Rimling.UI.Creature.MainMenu>Ana menüde de göster</Rimling.UI.Creature.MainMenu>
+  <Rimling.UI.Creature.MannersTitle>Görünüş ve davranış</Rimling.UI.Creature.MannersTitle>
+  <Rimling.UI.Creature.React>Olaylara tepki verir</Rimling.UI.Creature.React>
+  <Rimling.UI.Creature.ReactTip>Koloninde bir şeyler olduğunda Rimling sevinir, korkar veya üzülür. Bunun hiçbir maliyeti yoktur.</Rimling.UI.Creature.ReactTip>
+  <Rimling.UI.Creature.Size>Boyut: {0}</Rimling.UI.Creature.Size>
+  <Rimling.UI.Creature.SkinTitle>Yoldaşını seç</Rimling.UI.Creature.SkinTitle>
+  <Rimling.UI.Creature.Sleep>Sıkılınca uyuyakalır</Rimling.UI.Creature.Sleep>
+  <Rimling.UI.Creature.SleepTip>Bir süre hiçbir şey olmadığında Rimling kestirir.</Rimling.UI.Creature.SleepTip>
+  <Rimling.UI.Creature.Speed>Yürüme hızı: %{0}</Rimling.UI.Creature.Speed>
+  <Rimling.UI.Creature.Visible>Rimling'i ekranda göster</Rimling.UI.Creature.Visible>
+  <Rimling.UI.Creature.VisibleTip>Yoldaşı gizler. Sohbeti yine de sohbet tuşuyla açabilirsin.</Rimling.UI.Creature.VisibleTip>
+  <Rimling.UI.Custom.BaseUrl>Adres (temel URL)</Rimling.UI.Custom.BaseUrl>
+  <Rimling.UI.Custom.Example>Örnek: {0}</Rimling.UI.Custom.Example>
+  <Rimling.UI.Custom.Examples>Örnekler: OpenAI https://api.openai.com/v1  ·  LM Studio http://localhost:1234/v1  ·  Ollama http://localhost:11434/v1</Rimling.UI.Custom.Examples>
+  <Rimling.UI.Custom.Intro>OpenAI API'si gibi çalışan ("OpenAI uyumlu") herhangi bir hizmeti gir.</Rimling.UI.Custom.Intro>
+  <Rimling.UI.Custom.Key>Anahtar</Rimling.UI.Custom.Key>
+  <Rimling.UI.Custom.KeyNote>Hizmet bir anahtar gerektirmiyorsa boş bırak (örneğin yerel bir model).</Rimling.UI.Custom.KeyNote>
+  <Rimling.UI.Custom.Model>Model</Rimling.UI.Custom.Model>
+  <Rimling.UI.Custom.OptionalNote>İsteğe bağlı. İhtiyacın yoksa boş bırak.</Rimling.UI.Custom.OptionalNote>
+  <Rimling.UI.Custom.SttTitle>Dinleme (mikrofon)</Rimling.UI.Custom.SttTitle>
+  <Rimling.UI.Custom.TextMissing>Düşünmek için Rimling'in en azından bir adrese ve bir modele ihtiyacı vardır.</Rimling.UI.Custom.TextMissing>
+  <Rimling.UI.Custom.TextModelHint>hizmetinin kullandığı model adı, örn. gpt-4.1-mini</Rimling.UI.Custom.TextModelHint>
+  <Rimling.UI.Custom.TextTitle>Düşünme (gerekli)</Rimling.UI.Custom.TextTitle>
+  <Rimling.UI.Custom.TtsTitle>Konuşma (ses)</Rimling.UI.Custom.TtsTitle>
+  <Rimling.UI.Custom.Voice>Ses</Rimling.UI.Custom.Voice>
+  <Rimling.UI.DecimalSeparator>,</Rimling.UI.DecimalSeparator>
+  <Rimling.UI.HearingProvider.Auto>Otomatik</Rimling.UI.HearingProvider.Auto>
+  <Rimling.UI.HearingProvider.Custom>Kendi servisim</Rimling.UI.HearingProvider.Custom>
+  <Rimling.UI.HearingProvider.Off>Kapalı</Rimling.UI.HearingProvider.Off>
+  <Rimling.UI.HearingProvider.OpenRouter>OpenRouter</Rimling.UI.HearingProvider.OpenRouter>
+  <Rimling.UI.Hide>Gizle</Rimling.UI.Hide>
+  <Rimling.UI.Key.Category>Rimling (sohbet)</Rimling.UI.Key.Category>
+  <Rimling.UI.Key.CategoryDesc>Rimling'in sohbet penceresi tuşları.</Rimling.UI.Key.CategoryDesc>
+  <Rimling.UI.Key.ToggleChat>Rimling'in sohbetini aç veya kapat</Rimling.UI.Key.ToggleChat>
+  <Rimling.UI.Key.ToggleChatDesc>Rimling ile sohbeti açar ya da açıksa kapatır.</Rimling.UI.Key.ToggleChatDesc>
+  <Rimling.UI.Kind.Stt>Dinleme</Rimling.UI.Kind.Stt>
+  <Rimling.UI.Kind.Text>Düşünme</Rimling.UI.Kind.Text>
+  <Rimling.UI.Kind.Tts>Konuşma</Rimling.UI.Kind.Tts>
+  <Rimling.UI.Mic.Body>Şöyle çalışır:\n- Rimling sadece sen "Konuş" düğmesini basılı tuttuğunda kayıt alır.\n- Bıraktığında kayıt {0} gönderilir ve metne dönüştürülür.\n- Ardından Rimling tıpkı yazılmış bir mesaj gibi yanıt verir.</Rimling.UI.Mic.Body>
+  <Rimling.UI.Mic.MacNote>Mac'te RimWorld'ün mikrofona erişim izni genellikle olmaz. Çalışmazsa Rimling doğrudan yazmaya geçer.</Rimling.UI.Mic.MacNote>
+  <Rimling.UI.Mic.No>Hayır, teşekkürler</Rimling.UI.Mic.No>
+  <Rimling.UI.Mic.Privacy>Gizlilik ve ücretler: Rimling asla arka planda dinlemez ve kayıtlarını saklamaz. Kayıtlar metne dönüştürülmek üzere {0} gönderilir; bu da mesaj başına çok küçük bir ücrete mal olabilir. Düğmeyi basılı tutarken lütfen özel bir şey söyleme.</Rimling.UI.Mic.Privacy>
+  <Rimling.UI.Mic.ServiceCustom>kendi eklediğin dinleme servisine</Rimling.UI.Mic.ServiceCustom>
+  <Rimling.UI.Mic.ServiceOpenRouter>OpenRouter'daki dinleme servisine</Rimling.UI.Mic.ServiceOpenRouter>
+  <Rimling.UI.Mic.Title>Rimling ile mikrofonla konuşmak ister misin?</Rimling.UI.Mic.Title>
+  <Rimling.UI.Mic.Yes>Evet, aç</Rimling.UI.Mic.Yes>
+  <Rimling.UI.Mode.Autopilot>Otopilot</Rimling.UI.Mode.Autopilot>
+  <Rimling.UI.Mode.Autopilot.Desc>Verdiğin izinler dahilinde kendi kendine oynar ve işlerle ilgilenir. En maliyetli moddur.</Rimling.UI.Mode.Autopilot.Desc>
+  <Rimling.UI.Mode.Curious>Meraklı</Rimling.UI.Mode.Curious>
+  <Rimling.UI.Mode.Curious.Desc>Baskın veya ölüm gibi önemli bir şey olduğunda kendiliğinden lafa girer.</Rimling.UI.Mode.Curious.Desc>
+  <Rimling.UI.Mode.OnDemand>Yalnızca sorarsam</Rimling.UI.Mode.OnDemand>
+  <Rimling.UI.Mode.OnDemand.Desc>Rimling sen onunla konuşana kadar sessizce bekler.</Rimling.UI.Mode.OnDemand.Desc>
+  <Rimling.UI.Mode.Random>Konuşkan</Rimling.UI.Mode.Random>
+  <Rimling.UI.Mode.Random.Desc>Arada sırada bir yorum, ipucu veya ufak bir fikir paylaşır.</Rimling.UI.Mode.Random.Desc>
+  <Rimling.UI.None>yok</Rimling.UI.None>
+  <Rimling.UI.OR.AddCredit>OpenRouter'a bakiye yükle</Rimling.UI.OR.AddCredit>
+  <Rimling.UI.OR.Applied>Kaydedildi! Rimling artık bu modelleri kullanıyor.</Rimling.UI.OR.Applied>
+  <Rimling.UI.OR.AutomaticNote>"Otomatik", Rimling'in iyi bir modeli kendisinin seçmesi anlamına gelir.</Rimling.UI.OR.AutomaticNote>
+  <Rimling.UI.OR.Backup>Yedek: {0}</Rimling.UI.OR.Backup>
+  <Rimling.UI.OR.BackupShort>yedek</Rimling.UI.OR.BackupShort>
+  <Rimling.UI.OR.BalanceLeft>Anahtarın çalışıyor. Kalan bakiye: {0} (şu ana kadar harcanan: {1}).</Rimling.UI.OR.BalanceLeft>
+  <Rimling.UI.OR.BalanceUsed>Anahtarın çalışıyor. Şu ana kadar harcanan: {0}.</Rimling.UI.OR.BalanceUsed>
+  <Rimling.UI.OR.CapDay>Günlük en fazla: {0}</Rimling.UI.OR.CapDay>
+  <Rimling.UI.OR.CapHour>Saatlik en fazla: {0}</Rimling.UI.OR.CapHour>
+  <Rimling.UI.OR.CapsNote>Rimling bir limite ulaştığında, süre dolana kadar düşünmeye ara verir. Bu sayede bakiyen korunur.</Rimling.UI.OR.CapsNote>
+  <Rimling.UI.OR.CapsTitle>Harcama limitleri</Rimling.UI.OR.CapsTitle>
+  <Rimling.UI.OR.CheckCredit>Bakiyemi kontrol et</Rimling.UI.OR.CheckCredit>
+  <Rimling.UI.OR.Checking>Kontrol ediliyor...</Rimling.UI.OR.Checking>
+  <Rimling.UI.OR.ChooseManually>Kendim seçeceğim</Rimling.UI.OR.ChooseManually>
+  <Rimling.UI.OR.Connect>OpenRouter ile bağlan</Rimling.UI.OR.Connect>
+  <Rimling.UI.OR.ConnectFailed>Bu işe yaramadı: {0}</Rimling.UI.OR.ConnectFailed>
+  <Rimling.UI.OR.ConnectTip>Tarayıcını açar. OpenRouter'a giriş yap (veya ücretsiz hesap aç), onayla; anahtar buraya kendiliğinden gelir.</Rimling.UI.OR.ConnectTip>
+  <Rimling.UI.OR.Connected>Bağlandı! Anahtarın kaydedildi.</Rimling.UI.OR.Connected>
+  <Rimling.UI.OR.CostPerUse>yaklaşık {0} {1}</Rimling.UI.OR.CostPerUse>
+  <Rimling.UI.OR.CreditExplain>Rimling ön ödemeli bakiye kullanır: Bir kez yüklersin (başlangıç için 5 USD fazlasıyla yeter) ve sadece kullandığın kadarını ödersin. Abonelik yok.</Rimling.UI.OR.CreditExplain>
+  <Rimling.UI.OR.CurrentModels>Kullanılan modeller</Rimling.UI.OR.CurrentModels>
+  <Rimling.UI.OR.FindDone>Tamamdır! İşte önerim:</Rimling.UI.OR.FindDone>
+  <Rimling.UI.OR.FindFailed>Modeller yüklenemedi. Anahtarını ve internet bağlantını kontrol et.</Rimling.UI.OR.FindFailed>
+  <Rimling.UI.OR.FindModels>Bana model bul</Rimling.UI.OR.FindModels>
+  <Rimling.UI.OR.FindModelsTip>Rimling mevcut tüm modellere göz atar, en iyilerini kısaca test eder (bir centten az tutar) ve ana model ile yedek bir model önerir.</Rimling.UI.OR.FindModelsTip>
+  <Rimling.UI.OR.Finding>Aranıyor...</Rimling.UI.OR.Finding>
+  <Rimling.UI.OR.FreeModels>Ücretsiz modellere izin ver</Rimling.UI.OR.FreeModels>
+  <Rimling.UI.OR.FreeModelsNote>Ücretsiz modeller para tutmaz ancak genellikle yavaştır, günlük limitleri vardır ve mesajlarını yapay zeka eğitiminde kullanabilir.</Rimling.UI.OR.FreeModelsNote>
+  <Rimling.UI.OR.GetKeyPage>OpenRouter anahtar sayfasını aç</Rimling.UI.OR.GetKeyPage>
+  <Rimling.UI.OR.Key>Anahtar</Rimling.UI.OR.Key>
+  <Rimling.UI.OR.KeyBad>Bu anahtar çalışmadı: {0}</Rimling.UI.OR.KeyBad>
+  <Rimling.UI.OR.KeySaved>Anahtar kaydedildi</Rimling.UI.OR.KeySaved>
+  <Rimling.UI.OR.NeedKeyFirst>Önce anahtarını ekle.</Rimling.UI.OR.NeedKeyFirst>
+  <Rimling.UI.OR.NoAuth>Bağlan butonu şu anda kullanılamıyor. Bunun yerine bir anahtar yapıştır.</Rimling.UI.OR.NoAuth>
+  <Rimling.UI.OR.NoCatalog>Model listesi şu anda kullanılamıyor.</Rimling.UI.OR.NoCatalog>
+  <Rimling.UI.OR.NoSuggestion>{0} için henüz bir öneri yok.</Rimling.UI.OR.NoSuggestion>
+  <Rimling.UI.OR.OrPaste>Veya elindeki anahtarı buraya yapıştır:</Rimling.UI.OR.OrPaste>
+  <Rimling.UI.OR.PrivacyTitle>Gizlilik</Rimling.UI.OR.PrivacyTitle>
+  <Rimling.UI.OR.QualityTitle>Rimling ne kadar zeki olsun?</Rimling.UI.OR.QualityTitle>
+  <Rimling.UI.OR.Reconnect>Yeniden bağlan</Rimling.UI.OR.Reconnect>
+  <Rimling.UI.OR.SpentNow>Son bir saatte harcanan: {0}  ·  Bugün: {1}</Rimling.UI.OR.SpentNow>
+  <Rimling.UI.OR.UseThese>Bunları kullan</Rimling.UI.OR.UseThese>
+  <Rimling.UI.OR.VoiceName>Ses</Rimling.UI.OR.VoiceName>
+  <Rimling.UI.OR.Waiting>Tarayıcın bekleniyor... Oradan onayla, sonra buraya geri dön.</Rimling.UI.OR.Waiting>
+  <Rimling.UI.OR.Zdr>Yalnızca verilerini saklamayan sağlayıcıları kullan</Rimling.UI.OR.Zdr>
+  <Rimling.UI.OR.ZdrNote>Yalnızca gönderdiğin hiçbir şeyi tutmayacağına söz veren sağlayıcılar. Daha güvenlidir ancak seçilebilecek model sayısı daha azdır.</Rimling.UI.OR.ZdrNote>
+  <Rimling.UI.Paste>Yapıştır</Rimling.UI.Paste>
+  <Rimling.UI.Perm.Cheat>Hile güçleri</Rimling.UI.Perm.Cheat>
+  <Rimling.UI.Perm.Cheat.Desc>Sihirli numaralar da dahil: eşya yaratma, kolonistleri iyileştirme, hava durumunu değiştirme. Örnek: "bize 500 gümüş ver".</Rimling.UI.Perm.Cheat.Desc>
+  <Rimling.UI.Perm.CheatDestructive>Hile + tehlikeli güçler</Rimling.UI.Perm.CheatDestructive>
+  <Rimling.UI.Perm.CheatDestructive.Desc>Sana zarar verebilecek şeyler de dahil: baskın başlatma, öldürme veya yaralama. Sadece eğlenceli bir kaos için.</Rimling.UI.Perm.CheatDestructive.Desc>
+  <Rimling.UI.Perm.DestructiveConfirm>Bununla birlikte Rimling istendiğinde (veya Otopilot modunda) baskın başlatabilir, kolonistleri yaralayabilir ya da öldürebilir. Emin misin?</Rimling.UI.Perm.DestructiveConfirm>
+  <Rimling.UI.Perm.Help>Yardım (önerilen)</Rimling.UI.Perm.Help>
+  <Rimling.UI.Perm.Help.Desc>Rimling senin yerine normal oyuncu eylemlerini yapabilir: iş öncelikleri, araştırma, üretim emirleri, bölgeler, askere alma. Örnek: "herkes taşıma yapsın".</Rimling.UI.Perm.Help.Desc>
+  <Rimling.UI.Perm.Note>Kimin ne istediğinden bağımsız olarak Rimling her zaman buna bağlı kalır. Değiştirdiği her şey "Rimling'in yaptıkları" altında görünür ve genellikle geri alınabilir.</Rimling.UI.Perm.Note>
+  <Rimling.UI.Perm.WatchOnly>Yalnızca izle</Rimling.UI.Perm.WatchOnly>
+  <Rimling.UI.Perm.WatchOnly.Desc>Rimling kolonine bakıp soruları yanıtlayabilir ama asla hiçbir şeyi değiştirmez.</Rimling.UI.Perm.WatchOnly.Desc>
+  <Rimling.UI.Picker.ColCost>Kullanım başına maliyet</Rimling.UI.Picker.ColCost>
+  <Rimling.UI.Picker.ColDate>Çıkış tarihi</Rimling.UI.Picker.ColDate>
+  <Rimling.UI.Picker.ColName>Model</Rimling.UI.Picker.ColName>
+  <Rimling.UI.Picker.ColTest>Test</Rimling.UI.Picker.ColTest>
+  <Rimling.UI.Picker.Empty>Liste boş. "Listeyi yenile" butonuna bas (OpenRouter anahtarın gerekir).</Rimling.UI.Picker.Empty>
+  <Rimling.UI.Picker.FreeModel>Veya herhangi bir OpenRouter model kimliği yaz (örneğin fireworks/ember-1 gibi yepyeni bir model):</Rimling.UI.Picker.FreeModel>
+  <Rimling.UI.Picker.FreeVoice>Veya bir ses adı yaz:</Rimling.UI.Picker.FreeVoice>
+  <Rimling.UI.Picker.NoMatch>Aramanla eşleşen hiçbir şey bulunamadı.</Rimling.UI.Picker.NoMatch>
+  <Rimling.UI.Picker.NoVoices>Bu model için bilinen bir ses yok. Aşağıya bir ses adı yaz.</Rimling.UI.Picker.NoVoices>
+  <Rimling.UI.Picker.ProbeFail>test başarısız</Rimling.UI.Picker.ProbeFail>
+  <Rimling.UI.Picker.ProbeOk>çalışıyor</Rimling.UI.Picker.ProbeOk>
+  <Rimling.UI.Picker.ProbeOkMs>çalışıyor ({0} ms)</Rimling.UI.Picker.ProbeOkMs>
+  <Rimling.UI.Picker.Refresh>Listeyi yenile</Rimling.UI.Picker.Refresh>
+  <Rimling.UI.Picker.Search>Ara</Rimling.UI.Picker.Search>
+  <Rimling.UI.Picker.Use>Bunu kullan</Rimling.UI.Picker.Use>
+  <Rimling.UI.Plan.More>...ve {0} adım daha</Rimling.UI.Plan.More>
+  <Rimling.UI.Plan.Title>Rimling şunu yapmak istiyor...</Rimling.UI.Plan.Title>
+  <Rimling.UI.Plan.Waiting>Cevabın bekleniyor ({0} sn kaldı)</Rimling.UI.Plan.Waiting>
+  <Rimling.UI.Settings.AdvancedTitle>Gelişmiş</Rimling.UI.Settings.AdvancedTitle>
+  <Rimling.UI.Settings.BehaviourTitle>Davranış</Rimling.UI.Settings.BehaviourTitle>
+  <Rimling.UI.Settings.CliNotActive>Şu anda aktif değil. Kullanmak için aşağıdaki bir programa tıkla.</Rimling.UI.Settings.CliNotActive>
+  <Rimling.UI.Settings.CliTitle>Yapay zeka aboneliğini kullan</Rimling.UI.Settings.CliTitle>
+  <Rimling.UI.Settings.CreatureTitle>Yoldaş</Rimling.UI.Settings.CreatureTitle>
+  <Rimling.UI.Settings.CustomNotActive>Şu anda aktif değil.</Rimling.UI.Settings.CustomNotActive>
+  <Rimling.UI.Settings.CustomTitle>Kendi sağlayıcıların</Rimling.UI.Settings.CustomTitle>
+  <Rimling.UI.Settings.Hotkey>Sohbeti açmak veya kapatmak için {0} tuşuna bas. Tuşu oyun ayarlarından (klavye ayarları) değiştirebilirsin.</Rimling.UI.Settings.Hotkey>
+  <Rimling.UI.Settings.HotkeyNone>Ayarlanmış bir sohbet tuşu yok. Oyun ayarlarından (klavye ayarları) bir tuş seçebilirsin.</Rimling.UI.Settings.HotkeyNone>
+  <Rimling.UI.Settings.HotkeyTitle>Sohbet tuşu</Rimling.UI.Settings.HotkeyTitle>
+  <Rimling.UI.Settings.OrIntro>Rimling bir abonelikle düşünürken ses ve mikrofon için de kullanılır.</Rimling.UI.Settings.OrIntro>
+  <Rimling.UI.Settings.OrTitle>OpenRouter</Rimling.UI.Settings.OrTitle>
+  <Rimling.UI.Settings.PathTitle>Rimling nasıl düşünsün</Rimling.UI.Settings.PathTitle>
+  <Rimling.UI.Settings.RunWizard>Kurulum sihirbazını başlat</Rimling.UI.Settings.RunWizard>
+  <Rimling.UI.Settings.SeeCliTab>"Abonelik (CLI)" sekmesinden programını seç.</Rimling.UI.Settings.SeeCliTab>
+  <Rimling.UI.Settings.SeeCustomTab>"Özel" sekmesinden sağlayıcını gir.</Rimling.UI.Settings.SeeCustomTab>
+  <Rimling.UI.Settings.StatusCli>Rimling {0} aboneliğinle düşünüyor.</Rimling.UI.Settings.StatusCli>
+  <Rimling.UI.Settings.StatusCustom>Rimling kendi sağlayıcınla düşünüyor.</Rimling.UI.Settings.StatusCustom>
+  <Rimling.UI.Settings.StatusNone>Evcil hayvan modu: Rimling düşünmez ve konuşmaz.</Rimling.UI.Settings.StatusNone>
+  <Rimling.UI.Settings.StatusOr>Rimling OpenRouter ile düşünüyor.</Rimling.UI.Settings.StatusOr>
+  <Rimling.UI.Settings.StatusOrNoKey>OpenRouter seçildi ancak henüz kaydedilmiş bir anahtar yok.</Rimling.UI.Settings.StatusOrNoKey>
+  <Rimling.UI.Settings.TabAdvanced>Gelişmiş</Rimling.UI.Settings.TabAdvanced>
+  <Rimling.UI.Settings.TabBehaviour>Davranış</Rimling.UI.Settings.TabBehaviour>
+  <Rimling.UI.Settings.TabConnection>Bağlantı</Rimling.UI.Settings.TabConnection>
+  <Rimling.UI.Settings.TabCreature>Yoldaş</Rimling.UI.Settings.TabCreature>
+  <Rimling.UI.Settings.TabCustom>Özel</Rimling.UI.Settings.TabCustom>
+  <Rimling.UI.Settings.TabSubscription>Abonelik (CLI)</Rimling.UI.Settings.TabSubscription>
+  <Rimling.UI.Settings.TabVoice>Ses</Rimling.UI.Settings.TabVoice>
+  <Rimling.UI.Settings.UseCustom>Kendi sağlayıcılarımı kullan</Rimling.UI.Settings.UseCustom>
+  <Rimling.UI.Settings.VoiceTitle>Ses ve mikrofon</Rimling.UI.Settings.VoiceTitle>
+  <Rimling.UI.Setup.Back>Geri</Rimling.UI.Setup.Back>
+  <Rimling.UI.Setup.Finish>Bitti!</Rimling.UI.Setup.Finish>
+  <Rimling.UI.Setup.Greeting>Yaşasın! Ben {0}. Konuşmak istediğin her an bana tıkla!</Rimling.UI.Setup.Greeting>
+  <Rimling.UI.Setup.GreetingPet>Selam! Ben {0}. Sana arkadaşlık edeceğim!</Rimling.UI.Setup.GreetingPet>
+  <Rimling.UI.Setup.Hello>Selam, ben Rimling!</Rimling.UI.Setup.Hello>
+  <Rimling.UI.Setup.HintFindModels>İpucu: "Bana model bul" butonuna bas, Rimling senin için iyi olanları seçsin.</Rimling.UI.Setup.HintFindModels>
+  <Rimling.UI.Setup.Later>Daha sonra</Rimling.UI.Setup.Later>
+  <Rimling.UI.Setup.LaterTip>Şimdilik kapat. Oyunu bir sonraki başlatışında tekrar sorarım. Kurulumu mod ayarlarından da başlatabilirsin.</Rimling.UI.Setup.LaterTip>
+  <Rimling.UI.Setup.Next>İleri</Rimling.UI.Setup.Next>
+  <Rimling.UI.Setup.OrIntro>OpenRouter, tek bir hesapla birçok yapay zeka modeli sunan bir servistir. Rimling yalnızca çok küçük miktarlara ihtiyaç duyar: Normal bir yanıt genellikle bir centin çok ufak bir kısmına mal olur.</Rimling.UI.Setup.OrIntro>
+  <Rimling.UI.Setup.PathCli>Mevcut yapay zeka aboneliğimi kullan</Rimling.UI.Setup.PathCli>
+  <Rimling.UI.Setup.PathCli.Desc>Zaten Claude, ChatGPT veya Google AI için ödeme yapıyor musun ya da MiniMax, Z.ai, Kimi veya DeepSeek kodlama planın mı var? O halde Rimling bu bilgisayardaki bir programı kullanabilir (Claude Code, Codex, Antigravity veya Qwen Code). Öncesinde yüklenmiş ve giriş yapılmış olması gerekir; bir sonraki adım bu konuda sana yardımcı olacak. Tarifenin limitleri geçerlidir. Ses için ekstra bir şeye ihtiyacın var: ücretsiz bilgisayar sesi veya bir OpenRouter anahtarı.</Rimling.UI.Setup.PathCli.Desc>
+  <Rimling.UI.Setup.PathCustom>Sağlayıcıları kendim seçeyim (kurcalamayı sevenler için)</Rimling.UI.Setup.PathCustom>
+  <Rimling.UI.Setup.PathCustom.Desc>OpenAI API'si gibi çalışan herhangi bir hizmeti kullan; örneğin bilgisayarındaki yerel bir modeli ya da kendi API anahtarını.</Rimling.UI.Setup.PathCustom.Desc>
+  <Rimling.UI.Setup.PathIntro>Rimling'in düşünüp konuşabilmesi için bir yapay zekâ hizmetine ihtiyacı var. Sana en uygun olanı seç:</Rimling.UI.Setup.PathIntro>
+  <Rimling.UI.Setup.PathNone>Şimdilik yapay zekâ yok (sadece evcil hayvan)</Rimling.UI.Setup.PathNone>
+  <Rimling.UI.Setup.PathNone.Desc>Rimling ekranında yaşar, olup bitene tepki verir ve sana arkadaşlık eder. Şimdilik konuşmaz veya yardım etmez. Bunu istediğin zaman değiştirebilirsin.</Rimling.UI.Setup.PathNone.Desc>
+  <Rimling.UI.Setup.PathOpenRouter>Her şey için tek anahtar (önerilen)</Rimling.UI.Setup.PathOpenRouter>
+  <Rimling.UI.Setup.PathOpenRouter.Desc>OpenRouter'a ön ödemeli bakiye yüklersin (örneğin uzun süre yetecek 5 USD) ve sadece kullandığın kadarını ödersin. Tek bir anahtar düşünmeyi, dinlemeyi ve konuşmayı karşılar.</Rimling.UI.Setup.PathOpenRouter.Desc>
+  <Rimling.UI.Setup.PetText>Rimling evcil hayvanın olacak. Burada bağlanacak bir şey yok.</Rimling.UI.Setup.PetText>
+  <Rimling.UI.Setup.StepBehaviour>Rimling nasıl davranır</Rimling.UI.Setup.StepBehaviour>
+  <Rimling.UI.Setup.StepConnect>OpenRouter'a bağlan</Rimling.UI.Setup.StepConnect>
+  <Rimling.UI.Setup.StepConnectCli>Yapay zekâ aboneliğini kullan</Rimling.UI.Setup.StepConnectCli>
+  <Rimling.UI.Setup.StepConnectCustom>Kendi sağlayıcıların (kurcalamayı sevenler için)</Rimling.UI.Setup.StepConnectCustom>
+  <Rimling.UI.Setup.StepOf>Adım {0} / {1}</Rimling.UI.Setup.StepOf>
+  <Rimling.UI.Setup.StepPath>Rimling nasıl düşünsün?</Rimling.UI.Setup.StepPath>
+  <Rimling.UI.Setup.StepVoice>Ses ve mikrofon</Rimling.UI.Setup.StepVoice>
+  <Rimling.UI.Setup.StepWelcome>Hoş geldin!</Rimling.UI.Setup.StepWelcome>
+  <Rimling.UI.Setup.VoiceIntro>Rimling'in sesi nasıl çıksın ve onunla mikrofonunla konuşmak ister misin?</Rimling.UI.Setup.VoiceIntro>
+  <Rimling.UI.Setup.VoiceNeedsKey>Mikrofon için yapay zekâ aboneliğinden fazlası gerekiyor. Rimling'in seni dinleyebilmesi için buraya bir OpenRouter anahtarı ekle:</Rimling.UI.Setup.VoiceNeedsKey>
+  <Rimling.UI.Setup.WarnCliLogin>{0} yüklü ancak giriş yapılmamış. Önce "Giriş yap" butonuna bas.</Rimling.UI.Setup.WarnCliLogin>
+  <Rimling.UI.Setup.WarnCliMissing>{0} bu bilgisayarda bulunamadı. Rimling henüz bununla düşünemez.</Rimling.UI.Setup.WarnCliMissing>
+  <Rimling.UI.Setup.WarnNoKey>Henüz anahtar yok. Bir tane ekleyene kadar Rimling düşünemez ama bunu daha sonra ayarlardan da yapabilirsin.</Rimling.UI.Setup.WarnNoKey>
+  <Rimling.UI.Setup.WelcomeNote>Bu işlem yaklaşık iki dakika sürer. Daha sonra her şeyi mod ayarlarından değiştirebilirsin.</Rimling.UI.Setup.WelcomeNote>
+  <Rimling.UI.Setup.WelcomeText>Ekranında yaşayan küçük bir yoldaşım. Seninle sohbet edebilir, koloninde neler olup bittiğini anlatabilir ve istersen yardım eli uzatabilirim.\n\nBenim için hiçbir ücret ödemezsin. Düşünmek için bir sonraki adımda seçeceğin bir yapay zekâ hizmetini kullanırım.\n\nİstersen beni hiçbir yapay zekâ olmadan, sadece bir evcil hayvan olarak da yanında tutabilirsin.</Rimling.UI.Setup.WelcomeText>
+  <Rimling.UI.Severity.1>dikkat çeken şeyler</Rimling.UI.Severity.1>
+  <Rimling.UI.Severity.2>önemli şeyler</Rimling.UI.Severity.2>
+  <Rimling.UI.Severity.3>yalnızca acil durumlar</Rimling.UI.Severity.3>
+  <Rimling.UI.Show>Göster</Rimling.UI.Show>
+  <Rimling.UI.SpeechProvider.Auto>Otomatik</Rimling.UI.SpeechProvider.Auto>
+  <Rimling.UI.SpeechProvider.Custom>Kendi hizmetim</Rimling.UI.SpeechProvider.Custom>
+  <Rimling.UI.SpeechProvider.Off>Kapalı</Rimling.UI.SpeechProvider.Off>
+  <Rimling.UI.SpeechProvider.OpenRouter>OpenRouter</Rimling.UI.SpeechProvider.OpenRouter>
+  <Rimling.UI.SpeechProvider.System>Bilgisayar sesi (ücretsiz)</Rimling.UI.SpeechProvider.System>
+  <Rimling.UI.Tier.Balanced>Dengeli (önerilen)</Rimling.UI.Tier.Balanced>
+  <Rimling.UI.Tier.Balanced.Desc>Zekâ ve fiyatın iyi bir dengesi.</Rimling.UI.Tier.Balanced.Desc>
+  <Rimling.UI.Tier.Best>En İyisi</Rimling.UI.Tier.Best>
+  <Rimling.UI.Tier.Best.Desc>En akıllı modeller. Daha iyi planlar sunar ama yanıt başına maliyeti daha yüksektir.</Rimling.UI.Tier.Best.Desc>
+  <Rimling.UI.Tier.Thrifty>Tasarruflu</Rimling.UI.Tier.Thrifty>
+  <Rimling.UI.Tier.Thrifty.Desc>Hâlâ iyi çalışan en ucuz modeller. Sohbet etmek ve basit yardımlar için harika.</Rimling.UI.Tier.Thrifty.Desc>
+  <Rimling.UI.Time.HoursAgo>{0} sa. önce</Rimling.UI.Time.HoursAgo>
+  <Rimling.UI.Time.JustNow>az önce</Rimling.UI.Time.JustNow>
+  <Rimling.UI.Time.MinutesAgo>{0} dk. önce</Rimling.UI.Time.MinutesAgo>
+  <Rimling.UI.Unit.Stt>8 sn. konuşma başına</Rimling.UI.Unit.Stt>
+  <Rimling.UI.Unit.Text>düşünme adımı başına</Rimling.UI.Unit.Text>
+  <Rimling.UI.Unit.Tts>seslendirilen 300 karakter başına</Rimling.UI.Unit.Tts>
+  <Rimling.UI.Voice.Device>Mikrofon</Rimling.UI.Voice.Device>
+  <Rimling.UI.Voice.DeviceDefault>Varsayılan mikrofon</Rimling.UI.Voice.DeviceDefault>
+  <Rimling.UI.Voice.EngineCustom>"Özel" altında girdiğin konuşma hizmetini kullanır.</Rimling.UI.Voice.EngineCustom>
+  <Rimling.UI.Voice.EngineOff>Konuşma, ses ayarlarından kapatıldı.</Rimling.UI.Voice.EngineOff>
+  <Rimling.UI.Voice.EngineOpenRouter>OpenRouter sesini kullanır. Seslendirilen yanıt başına cüzi bir ücreti vardır.</Rimling.UI.Voice.EngineOpenRouter>
+  <Rimling.UI.Voice.EngineSystem>Bilgisayarının yerleşik sesini kullanır. Ücretsizdir.</Rimling.UI.Voice.EngineSystem>
+  <Rimling.UI.Voice.HearingProvider>Dinleme hizmeti</Rimling.UI.Voice.HearingProvider>
+  <Rimling.UI.Voice.HowToTalk>Sohbette "Konuş" butonuna basılı tut, konuş ve göndermek için bırak.</Rimling.UI.Voice.HowToTalk>
+  <Rimling.UI.Voice.InTitle>Mikrofonla konuşma</Rimling.UI.Voice.InTitle>
+  <Rimling.UI.Voice.Language>Dil</Rimling.UI.Voice.Language>
+  <Rimling.UI.Voice.LanguageNote>Oyunun dilini kullanmak için boş bırak (şu anki: {0}).</Rimling.UI.Voice.LanguageNote>
+  <Rimling.UI.Voice.MicEnable>Mikrofonu kullan</Rimling.UI.Voice.MicEnable>
+  <Rimling.UI.Voice.MicFail>Ses gelmedi ({0}). Rimling yazmaya geçiyor.</Rimling.UI.Voice.MicFail>
+  <Rimling.UI.Voice.MicOk>Mikrofonun çalışıyor!</Rimling.UI.Voice.MicOk>
+  <Rimling.UI.Voice.MicTest>Mikrofonu test et</Rimling.UI.Voice.MicTest>
+  <Rimling.UI.Voice.MicTestTip>Yaklaşık 1,5 saniye kayıt yapar ve ses gelip gelmediğini kontrol eder.</Rimling.UI.Voice.MicTestTip>
+  <Rimling.UI.Voice.MicTesting>Dinliyor... bir şeyler söyle!</Rimling.UI.Voice.MicTesting>
+  <Rimling.UI.Voice.MicUnavailable>Mikrofonun geçen sefer çalışmadı, bu yüzden Rimling yazmayı kullanıyor.</Rimling.UI.Voice.MicUnavailable>
+  <Rimling.UI.Voice.NoVoice>Rimling'in ses modülü yüklenmedi.</Rimling.UI.Voice.NoVoice>
+  <Rimling.UI.Voice.OutTitle>Rimling'in sesi</Rimling.UI.Voice.OutTitle>
+  <Rimling.UI.Voice.ProviderNote>"Otomatik", girdiysen kendi hizmetini kullanır; yoksa bir anahtar kaydedilir kaydedilmez OpenRouter'a geçer. Konuşma için ücretsiz bilgisayar sesi son çaredir.</Rimling.UI.Voice.ProviderNote>
+  <Rimling.UI.Voice.Sample>Merhaba! Sesim böyle çıkıyor. Tanıştığımıza sevindim!</Rimling.UI.Voice.Sample>
+  <Rimling.UI.Voice.SfxVolume>Ses efektleri: %{0}</Rimling.UI.Voice.SfxVolume>
+  <Rimling.UI.Voice.SpeechProvider>Ses kaynağı</Rimling.UI.Voice.SpeechProvider>
+  <Rimling.UI.Voice.Test>Sesi test et</Rimling.UI.Voice.Test>
+  <Rimling.UI.Voice.TestFail>Ses çalışmadı: {0}</Rimling.UI.Voice.TestFail>
+  <Rimling.UI.Voice.TestOk>Tamamlandı. Rimling'i duydun mu?</Rimling.UI.Voice.TestOk>
+  <Rimling.UI.Voice.Testing>Konuşuyor...</Rimling.UI.Voice.Testing>
+  <Rimling.UI.Voice.TryAgain>Mikrofonu tekrar dene</Rimling.UI.Voice.TryAgain>
+  <Rimling.UI.Voice.Volume>Ses düzeyi: %{0}</Rimling.UI.Voice.Volume>
+  <Rimling.UI.VoiceOut.Babble>Sevimli sesler</Rimling.UI.VoiceOut.Babble>
+  <Rimling.UI.VoiceOut.Babble.Desc>Sen okurken Rimling kendi minik dilinde mırıldanır. Ücretsizdir.</Rimling.UI.VoiceOut.Babble.Desc>
+  <Rimling.UI.VoiceOut.Off>Sessiz</Rimling.UI.VoiceOut.Off>
+  <Rimling.UI.VoiceOut.Off.Desc>Rimling sadece yazar. Ses çıkarmaz.</Rimling.UI.VoiceOut.Off.Desc>
+  <Rimling.UI.VoiceOut.Speech>Gerçek ses</Rimling.UI.VoiceOut.Speech>
+  <Rimling.UI.VoiceOut.Speech.Desc>Rimling yanıtlarını sesli okur.</Rimling.UI.VoiceOut.Speech.Desc>
+  <Rimling.UI.Plan.TitleForeign>Başka bir yapay zekâ programı şunu yapmak istiyor...</Rimling.UI.Plan.TitleForeign>
+  <Rimling.UI.OR.StepsNote>Bir yanıt genellikle bir ila birkaç düşünme adımı sürer; çok eylemli büyük işler daha fazlasını gerektirir (Davranış sekmesindeki "Yanıt başına araç adımı" bölümüne bak).</Rimling.UI.OR.StepsNote>
+  <Rimling.UI.Adv.McpFile>Bağlantı ayrıntılarını diğer yapay zekâ programları için bir dosyaya kaydet</Rimling.UI.Adv.McpFile>
+  <Rimling.UI.Adv.McpFileTip>Bu bilgisayardaki yapay zekâ programlarının adresi ve belirteci kopyalamadan Rimling'in MCP sunucusunu kendiliğinden bulmasını sağlar.</Rimling.UI.Adv.McpFileTip>
+  <Rimling.UI.Adv.McpFileNote>Yalnızca kendi yapay zekâ araçlarını bağlıyorsan gereklidir; abonelik yolunda buna gerek yoktur. Dosya gizli belirteci içerir ve RimWorld kayıt klasöründe yer alır (Rimling/mcp-connection.json). RimWorld kapandığında veya bunu kapattığında silinir.</Rimling.UI.Adv.McpFileNote>
+  <Rimling.UI.Cli.Install>Nasıl kurulur</Rimling.UI.Cli.Install>
+  <Rimling.UI.Cli.InstallTip>Resmi yükleme sayfasını tarayıcında açar.</Rimling.UI.Cli.InstallTip>
+  <Rimling.UI.Cli.InstallHint.ClaudeCode>Claude Code, Claude aboneliğin için ayrı bir programdır. Resmi sayfa yardımıyla kur (örneğin terminalde: npm install -g @anthropic-ai/claude-code), bir kez giriş yap ve ardından "Tekrar ara" butonuna bas.</Rimling.UI.Cli.InstallHint.ClaudeCode>
+  <Rimling.UI.Cli.InstallHint.Codex>Codex, ChatGPT planın için ayrı bir programdır. Resmi sayfa yardımıyla kur (örneğin terminalde: npm install -g @openai/codex), bir kez giriş yap ve ardından "Tekrar ara" butonuna bas.</Rimling.UI.Cli.InstallHint.Codex>
+  <Rimling.UI.Cli.InstallHint.Antigravity>Antigravity, Google tarafından geliştirilen ayrı bir programdır. Resmi sayfa yardımıyla kur, Google hesabınla bir kez giriş yap ve ardından "Tekrar ara" butonuna bas.</Rimling.UI.Cli.InstallHint.Antigravity>
+  <Rimling.UI.Cli.PathInSettings>Alışılmışın dışında bir yere mi kurdun? Daha sonra programın nerede olduğunu mod ayarlarından girebilirsin: "Abonelik (CLI)" sekmesi, "Uzmanlar için" bölümü.</Rimling.UI.Cli.PathInSettings>
+  <Rimling.UI.Cli.LoginTerminal>Bir terminal penceresi açılır; oradaki adımları takip et.</Rimling.UI.Cli.LoginTerminal>
+  <Rimling.UI.Cli.LoginTipAgy>Antigravity'yi bir terminal penceresinde açar; orada Google hesabınla giriş yap.</Rimling.UI.Cli.LoginTipAgy>
+  <Rimling.UI.Cli.AgyConsent>Kabul ediyorum: Rimling, Antigravity için kendi özel yardımcı klasörünü oluşturabilir (Google girişime bağlanır)</Rimling.UI.Cli.AgyConsent>
+  <Rimling.UI.Cli.AgyConsentTip>Antigravity deneyseldir. Önce yukarıdaki kartta bulunan açıklamayı oku. Onayını istediğin zaman geri alabilirsin; bu durumda Rimling bağlantıyı tekrar kaldırır.</Rimling.UI.Cli.AgyConsentTip>
+  <Rimling.UI.Cli.AgyConsentOn>Onay verildi. Geri almak için işareti kaldır; Rimling Google girişine olan bağlantıyı kaldıracaktır.</Rimling.UI.Cli.AgyConsentOn>
+  <Rimling.UI.Cli.AgyConsentOff>Rimling, Antigravity'yi ancak bu kutuyu işaretledikten sonra kullanabilir.</Rimling.UI.Cli.AgyConsentOff>
+  <Rimling.UI.Setup.WarnAgyConsent>Antigravity için önce onayın gerekiyor: kartının altındaki kutuyu işaretle.</Rimling.UI.Setup.WarnAgyConsent>
+  <Rimling.UI.S2.Sum.Line>Düşünme: {0}  ·  Dinleme: {1}  ·  Konuşma: {2}</Rimling.UI.S2.Sum.Line>
+  <Rimling.UI.S2.Sum.Title>Ayarlarına genel bakış</Rimling.UI.S2.Sum.Title>
+  <Rimling.UI.S2.Sum.Thinking>Düşünme: {0}</Rimling.UI.S2.Sum.Thinking>
+  <Rimling.UI.S2.Sum.Listening>Dinleme: {0}</Rimling.UI.S2.Sum.Listening>
+  <Rimling.UI.S2.Sum.Speaking>Konuşma: {0}</Rimling.UI.S2.Sum.Speaking>
+  <Rimling.UI.S2.Sum.ThinkNone>hiçbiri (evcil hayvan modu)</Rimling.UI.S2.Sum.ThinkNone>
+  <Rimling.UI.S2.Sum.ThinkOrNoKey>OpenRouter (henüz anahtar yok)</Rimling.UI.S2.Sum.ThinkOrNoKey>
+  <Rimling.UI.S2.Sum.ThinkOr>OpenRouter ({0})</Rimling.UI.S2.Sum.ThinkOr>
+  <Rimling.UI.S2.Sum.AutoModel>model otomatik seçildi</Rimling.UI.S2.Sum.AutoModel>
+  <Rimling.UI.S2.Sum.ThinkCli>{0} ({1})</Rimling.UI.S2.Sum.ThinkCli>
+  <Rimling.UI.S2.Sum.CliDefaultModel>varsayılan model</Rimling.UI.S2.Sum.CliDefaultModel>
+  <Rimling.UI.S2.Sum.CliEffort>{0}, düşünme düzeyi: {1}</Rimling.UI.S2.Sum.CliEffort>
+  <Rimling.UI.S2.Sum.ThinkCompat>{0} ile Claude Code</Rimling.UI.S2.Sum.ThinkCompat>
+  <Rimling.UI.S2.Sum.ThinkCustom>kendi sağlayıcın ({0})</Rimling.UI.S2.Sum.ThinkCustom>
+  <Rimling.UI.S2.Sum.ThinkCustomMissing>kendi sağlayıcın (henüz ayarlanmadı)</Rimling.UI.S2.Sum.ThinkCustomMissing>
+  <Rimling.UI.S2.Sum.HearTyping>sen yazarsın</Rimling.UI.S2.Sum.HearTyping>
+  <Rimling.UI.S2.Sum.HearOr>OpenRouter</Rimling.UI.S2.Sum.HearOr>
+  <Rimling.UI.S2.Sum.HearCustom>kendi hizmetin</Rimling.UI.S2.Sum.HearCustom>
+  <Rimling.UI.S2.Sum.HearMissing>henüz dinleme hizmeti yok (OpenRouter anahtarı gerekir)</Rimling.UI.S2.Sum.HearMissing>
+  <Rimling.UI.S2.Sum.Off>kapalı</Rimling.UI.S2.Sum.Off>
+  <Rimling.UI.S2.Sum.SpeakBabble>sevimli mırıltılar</Rimling.UI.S2.Sum.SpeakBabble>
+  <Rimling.UI.S2.Sum.SpeakOr>bir OpenRouter sesi</Rimling.UI.S2.Sum.SpeakOr>
+  <Rimling.UI.S2.Sum.SpeakSystem>bilgisayarının sesi (ücretsiz)</Rimling.UI.S2.Sum.SpeakSystem>
+  <Rimling.UI.S2.Sum.SpeakCustom>kendi ses hizmetin</Rimling.UI.S2.Sum.SpeakCustom>
+  <Rimling.UI.S2.Setup.SummaryNote>Tüm bunları daha sonra mod ayarlarından değiştirebilirsin.</Rimling.UI.S2.Setup.SummaryNote>
+  <Rimling.UI.S2.Setup.StepPersonality>Kişilik ve görünüm</Rimling.UI.S2.Setup.StepPersonality>
+  <Rimling.UI.S2.Setup.StepLook>Rimling'in görünümü</Rimling.UI.S2.Setup.StepLook>
+  <Rimling.UI.S2.Setup.StepVoiceNoMic>Rimling'in sesi</Rimling.UI.S2.Setup.StepVoiceNoMic>
+  <Rimling.UI.S2.Setup.VoiceIntroNoMic>Rimling'in sesi nasıl çıksın?</Rimling.UI.S2.Setup.VoiceIntroNoMic>
+  <Rimling.UI.S2.Setup.WarnCompatKey>Önce {0} anahtarını yapıştır (bunu daha sonra ayarlardan da yapabilirsin).</Rimling.UI.S2.Setup.WarnCompatKey>
+  <Rimling.UI.S2.StatusCliAccount>Rimling, {0} hesabınla düşünür.</Rimling.UI.S2.StatusCliAccount>
+  <Rimling.UI.S2.OwnProvider>kendi sağlayıcın</Rimling.UI.S2.OwnProvider>
+  <Rimling.UI.S2.OrThinkLocked>Düşünme {0} üzerinden yürütülür. OpenRouter burada yalnızca ses ve dinleme için kullanılır, bu yüzden düşünme modelleri kilitlidir.</Rimling.UI.S2.OrThinkLocked>
+  <Rimling.UI.S2.OrThinkLockedNoMic>Düşünme {0} üzerinden yürütülür. OpenRouter burada yalnızca ses için kullanılır, bu yüzden düşünme modelleri kilitlidir.</Rimling.UI.S2.OrThinkLockedNoMic>
+  <Rimling.UI.S2.OrIntroNoMic>Rimling bir abonelikle düşündüğünde ses için de kullanılır.</Rimling.UI.S2.OrIntroNoMic>
+  <Rimling.UI.S2.Voice.TitleNoMic>Ses</Rimling.UI.S2.Voice.TitleNoMic>
+  <Rimling.UI.S2.Voice.ActiveNow>Şu anda şununla konuşuyor: {0}</Rimling.UI.S2.Voice.ActiveNow>
+  <Rimling.UI.S2.Cli.Name.QwenCode>Qwen Code</Rimling.UI.S2.Cli.Name.QwenCode>
+  <Rimling.UI.S2.Cli.Name.ClaudeCompatible>Başka bir sağlayıcıyla Claude Code</Rimling.UI.S2.Cli.Name.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.SubQwen>Qwen</Rimling.UI.S2.Cli.SubQwen>
+  <Rimling.UI.S2.Cli.NeedsKey>Bulundu ama henüz anahtar girilmedi (aşağıya bak)</Rimling.UI.S2.Cli.NeedsKey>
+  <Rimling.UI.S2.Cli.InstallHint.QwenCode>Qwen Code, Qwen ekibinin (Alibaba) ayrı bir programıdır. Resmi sayfa yardımıyla kur (örneğin terminalde: npm install -g @qwen-code/qwen-code), bir kez giriş yap ve ardından "Tekrar ara" butonuna bas.</Rimling.UI.S2.Cli.InstallHint.QwenCode>
+  <Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>Bu seçenek Claude Code programını başka bir sağlayıcının anahtarıyla kullanır; dolayısıyla Claude aboneliğine ihtiyacın olmaz. Resmi sayfa yardımıyla Claude Code'u kur (örneğin terminalde: npm install -g @anthropic-ai/claude-code) ve ardından "Tekrar ara" butonuna bas.</Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.ModelTitle>{0} için model ve düşünme düzeyi</Rimling.UI.S2.Cli.ModelTitle>
+  <Rimling.UI.S2.Cli.Model>Model</Rimling.UI.S2.Cli.Model>
+  <Rimling.UI.S2.Cli.Effort>Düşünme düzeyi</Rimling.UI.S2.Cli.Effort>
+  <Rimling.UI.S2.Cli.ModelTip>Programın hangi yapay zekâ modelini kullanacağı. "Program varsayılanı" her zaman güvenli bir seçimdir.</Rimling.UI.S2.Cli.ModelTip>
+  <Rimling.UI.S2.Cli.EffortTip>Yapay zekânın yanıt vermeden önce ne kadar süre düşüneceği. Daha yüksek = daha akıllı ama daha yavaş ve kullanım kotanı daha hızlı tüketir.</Rimling.UI.S2.Cli.EffortTip>
+  <Rimling.UI.S2.Cli.TypeTip>Veya programın tanıdığı herhangi bir adı yaz. Program varsayılanı için boş bırak.</Rimling.UI.S2.Cli.TypeTip>
+  <Rimling.UI.S2.Cli.Default>Program varsayılanı</Rimling.UI.S2.Cli.Default>
+  <Rimling.UI.S2.Cli.DefaultNamed>Program varsayılanı ({0})</Rimling.UI.S2.Cli.DefaultNamed>
+  <Rimling.UI.S2.Cli.Refresh>Listeyi yenile</Rimling.UI.S2.Cli.Refresh>
+  <Rimling.UI.S2.Cli.Loading>{0} sorgulanıyor...</Rimling.UI.S2.Cli.Loading>
+  <Rimling.UI.S2.Cli.ListLive>Bu liste bilgisayarındaki programdan geliyor.</Rimling.UI.S2.Cli.ListLive>
+  <Rimling.UI.S2.Cli.ListBuiltIn>Yerleşik liste: Yepyeni modeller eksik olabilir. Sağdaki alana istediğin adı yazabilirsin.</Rimling.UI.S2.Cli.ListBuiltIn>
+  <Rimling.UI.S2.Cli.NoEffort>Bu programda efor ayarı yok.</Rimling.UI.S2.Cli.NoEffort>
+  <Rimling.UI.S2.Cli.VoiceNoteNoMic>Aboneliğin yalnızca düşünmeyi kapsıyor. Rimling ses için bilgisayarının ücretsiz sesini kullanır. Daha güzel bir ses için buraya bir OpenRouter anahtarı ekleyebilirsin:</Rimling.UI.S2.Cli.VoiceNoteNoMic>
+  <Rimling.UI.S2.Effort.minimal>minimum (en hızlı)</Rimling.UI.S2.Effort.minimal>
+  <Rimling.UI.S2.Effort.low>düşük (hızlı)</Rimling.UI.S2.Effort.low>
+  <Rimling.UI.S2.Effort.medium>orta</Rimling.UI.S2.Effort.medium>
+  <Rimling.UI.S2.Effort.high>yüksek (daha akıllı, daha yavaş)</Rimling.UI.S2.Effort.high>
+  <Rimling.UI.S2.Effort.xhigh>çok yüksek</Rimling.UI.S2.Effort.xhigh>
+  <Rimling.UI.S2.Effort.max>maksimum (en yavaş)</Rimling.UI.S2.Effort.max>
+  <Rimling.UI.S2.Compat.Title>Claude Code hangi sağlayıcıyı kullansın?</Rimling.UI.S2.Compat.Title>
+  <Rimling.UI.S2.Compat.Intro>Bazı yapay zekâ sağlayıcılarının Claude gibi çalışan bir adresi vardır. Claude Code bu sayede onlarla düşünebilir: Bir sağlayıcı seç, anahtarını yapıştır, bitti.</Rimling.UI.S2.Compat.Intro>
+  <Rimling.UI.S2.Compat.Provider>Sağlayıcı</Rimling.UI.S2.Compat.Provider>
+  <Rimling.UI.S2.Compat.Preset.minimax>MiniMax</Rimling.UI.S2.Compat.Preset.minimax>
+  <Rimling.UI.S2.Compat.Preset.zai>Z.ai (GLM)</Rimling.UI.S2.Compat.Preset.zai>
+  <Rimling.UI.S2.Compat.Preset.moonshot>Moonshot (Kimi)</Rimling.UI.S2.Compat.Preset.moonshot>
+  <Rimling.UI.S2.Compat.Preset.deepseek>DeepSeek</Rimling.UI.S2.Compat.Preset.deepseek>
+  <Rimling.UI.S2.Compat.Preset.custom>Diğer (adresi kendin yaz)</Rimling.UI.S2.Compat.Preset.custom>
+  <Rimling.UI.S2.Compat.Address>Adres</Rimling.UI.S2.Compat.Address>
+  <Rimling.UI.S2.Compat.AddressNote>Sağlayıcının Claude uyumlu ("Anthropic") adresi, örneğin https://api.example.com/anthropic</Rimling.UI.S2.Compat.AddressNote>
+  <Rimling.UI.S2.Compat.Key>Anahtar</Rimling.UI.S2.Compat.Key>
+  <Rimling.UI.S2.Compat.KeyNote>Anahtarın yalnızca ayarlarına kaydedilir ve doğrudan Claude Code'a iletilir. Günlükte asla görünmez.</Rimling.UI.S2.Compat.KeyNote>
+  <Rimling.UI.S2.Compat.GetKey>{0} üzerinden anahtar al</Rimling.UI.S2.Compat.GetKey>
+  <Rimling.UI.S2.Compat.NoKey>Henüz anahtar yok: O olmadan Rimling {0} ile düşünemez.</Rimling.UI.S2.Compat.NoKey>
+  <Rimling.UI.S2.Compat.NoAddress>Önce sağlayıcının adresini gir.</Rimling.UI.S2.Compat.NoAddress>
+  <Rimling.UI.S2.Mode.Intro>Bu yalnızca Rimling'in ne zaman kendiliğinden başlayacağını belirler. Bir şeyleri değiştirmeden önce sorup sormayacağı aşağıda ayarlanır.</Rimling.UI.S2.Mode.Intro>
+  <Rimling.UI.S2.Mode.OnDemand.Example>Örnek: "Bize bir dondurucu yap" yazarsın ve Rimling işe koyulur. Yoksa sessiz kalır.</Rimling.UI.S2.Mode.OnDemand.Example>
+  <Rimling.UI.S2.Mode.Curious.Example>Örnek: Korsanlar saldırır ve Rimling "Baskın! Herkesi göreve çağırayım mı?" der.</Rimling.UI.S2.Mode.Curious.Example>
+  <Rimling.UI.S2.Mode.Random.Example>Örnek: Birkaç dakikada bir "Aşçının hâlâ ocağı yok." gibi bir ipucu.</Rimling.UI.S2.Mode.Random.Example>
+  <Rimling.UI.S2.Mode.Autopilot.Example>Örnek: Sen izlerken Rimling işleri, araştırmayı ve üretim emirlerini kendi başına halleder.</Rimling.UI.S2.Mode.Autopilot.Example>
+  <Rimling.UI.S2.Approval.Title>Rimling bir şeyi değiştirmeden önce sorsun mu?</Rimling.UI.S2.Approval.Title>
+  <Rimling.UI.S2.Approval.Intro>Yukarıdaki moddan bağımsız olarak: Bu, önce Rimling'in planını gösteren bir kart alıp almayacağını belirler.</Rimling.UI.S2.Approval.Intro>
+  <Rimling.UI.S2.Approval.AlwaysAsk>Bana her zaman sor</Rimling.UI.S2.Approval.AlwaysAsk>
+  <Rimling.UI.S2.Approval.AlwaysAsk.Desc>Her değişiklikten önce Rimling'in planını içeren bir kart görür ve kendin karar verirsin. En güvenlisidir ama çok sık sorar.</Rimling.UI.S2.Approval.AlwaysAsk.Desc>
+  <Rimling.UI.S2.Approval.Auto>Rimling karar versin (önerilen)</Rimling.UI.S2.Approval.Auto>
+  <Rimling.UI.S2.Approval.Auto.Desc>Açıkça istediğin şeyler doğrudan yapılır. Kendi fikirleri ve belirsiz büyük adımlar önce sorulur.</Rimling.UI.S2.Approval.Auto.Desc>
+  <Rimling.UI.S2.Approval.AlwaysAllow>Her zaman izin ver</Rimling.UI.S2.Approval.AlwaysAllow>
+  <Rimling.UI.S2.Approval.AlwaysAllow.Desc>Rimling kendi fikirlerinde bile anında harekete geçer. Yine de sonradan birçok şeyi geri alabilirsin.</Rimling.UI.S2.Approval.AlwaysAllow.Desc>
+  <Rimling.UI.S2.Approval.AutopilotNote>Otopilotta Rimling kendi başına hareket eder ve yalnızca emin olmadığı adımları sorar.</Rimling.UI.S2.Approval.AutopilotNote>
+  <Rimling.UI.S2.Approval.Trust>"Tümüne izin ver" sonrası güven süresi: {0} dk.</Rimling.UI.S2.Approval.Trust>
+  <Rimling.UI.S2.Approval.TrustNote>Bir plan kartında "tümüne izin ver"e tıklarsan Rimling bu süre boyunca tekrar sormaz. Bu güven yalnızca Rimling'in kendisine tanınır, asla harici bir yapay zekâ programına verilmez.</Rimling.UI.S2.Approval.TrustNote>
+  <Rimling.UI.S2.Approval.TrustActive>Rimling'in eli şu anda serbest: {0} kaldı.</Rimling.UI.S2.Approval.TrustActive>
+  <Rimling.UI.S2.Approval.TrustEnd>Şimdi sonlandır</Rimling.UI.S2.Approval.TrustEnd>
+  <Rimling.UI.S2.TimeMinutes>{0} dk.</Rimling.UI.S2.TimeMinutes>
+  <Rimling.UI.S2.TimeUnderMinute>bir dakikadan az</Rimling.UI.S2.TimeUnderMinute>
+  <Rimling.UI.S2.Vision>Rimling ekranı görmesi gerektiğinde ekran görüntüsü alabilir</Rimling.UI.S2.Vision>
+  <Rimling.UI.S2.Vision.Note>Yalnızca gerçekten bakması gerektiğinde, asla arka planda otomatik olarak değil. Resim, yapay zekâ hizmetine tıpkı bir sohbet mesajı gibi gider.</Rimling.UI.S2.Vision.Note>
+  <Rimling.UI.S2.Personality.Intro>Rimling'in nasıl konuştuğunu ve neler önerdiğini değiştirir. İzinlerine her zaman sadık kalır.</Rimling.UI.S2.Personality.Intro>
+  <Rimling.UI.S2.Personality.ExtraTitle>Kendi sözlerin (isteğe bağlı)</Rimling.UI.S2.Personality.ExtraTitle>
+  <Rimling.UI.S2.Personality.Sneaky>Gizli şakalara izin ver: Sonradan keşfedeceğin küçük numaralar (Hile güçleri gerektirir)</Rimling.UI.S2.Personality.Sneaky>
+  <Rimling.UI.S2.Personality.SneakyNote>İşaretlemediğin sürece kapalıdır. Rimling sinsi davransa bile izinlerine sadık kalır.</Rimling.UI.S2.Personality.SneakyNote>
+  <Rimling.UI.S2.Personality.SneakyNeedsCheat>Rimling şu anda "{0}" yetkisine sahip değil, bu yüzden seninle yalnızca uğraşabilir.</Rimling.UI.S2.Personality.SneakyNeedsCheat>
+  <Rimling.UI.S2.Offers.Title>Yardım teklif etme</Rimling.UI.S2.Offers.Title>
+  <Rimling.UI.S2.Offers.Intro>Rimling Evet ve Hayır seçenekli küçük bir baloncuk gösterir. Sen Evet'e tıklamadıkça hiçbir şey olmaz. Bir yapay zekâ bağlantısı gerektirir.</Rimling.UI.S2.Offers.Intro>
+  <Rimling.UI.S2.Offers.Trade>Ticaret yaparken ("Bir takas teklif edeyim mi?")</Rimling.UI.S2.Offers.Trade>
+  <Rimling.UI.S2.Offers.Combat>Bir savaş başladığında</Rimling.UI.S2.Offers.Combat>
+  <Rimling.UI.S2.Offers.Quests>Yeni bir görev belirdiğinde</Rimling.UI.S2.Offers.Quests>
+  <Rimling.UI.S2.TempAuto.Title>Bir süreliğine devral</Rimling.UI.S2.TempAuto.Title>
+  <Rimling.UI.S2.TempAuto.Minutes>{0} dakika boyunca devralır</Rimling.UI.S2.TempAuto.Minutes>
+  <Rimling.UI.S2.TempAuto.Note>Rimling'e "biraz devral" dediğinde veya bir teklifi kabul ettiğinde, bu süre boyunca otopilotta oynar ve ardından kontrolü sana geri verir. Bu süre zarfında yapay zekâ hizmetini kullanır.</Rimling.UI.S2.TempAuto.Note>
+  <Rimling.UI.S2.TempAuto.Active>Şu an kontrol Rimling'de: {0} kaldı.</Rimling.UI.S2.TempAuto.Active>
+  <Rimling.UI.S2.TempAuto.Stop>Kontrolü geri al</Rimling.UI.S2.TempAuto.Stop>
+  <Rimling.UI.Personality.friendly>Dost Canlısı</Rimling.UI.Personality.friendly>
+  <Rimling.UI.Personality.friendly.Desc>Sıcakkanlı, neşeli ve yardımsever. Bildiğin Rimling.</Rimling.UI.Personality.friendly.Desc>
+  <Rimling.UI.Personality.good>İyi</Rimling.UI.Personality.good>
+  <Rimling.UI.Personality.good.Desc>Asil ve dürüst. Adalete önem verir ve bir şey zalimce olduğunda sana söyler.</Rimling.UI.Personality.good.Desc>
+  <Rimling.UI.Personality.evil>Kötü</Rimling.UI.Personality.evil>
+  <Rimling.UI.Personality.evil.Desc>Küçük bir kötü adam: Kara mizah, acımasız fikirler ve kötü haberlere duyulan sevinç. Yine de izinlerine uyar.</Rimling.UI.Personality.evil.Desc>
+  <Rimling.UI.Personality.sneaky>Sinsi</Rimling.UI.Personality.sneaky>
+  <Rimling.UI.Personality.sneaky.Desc>Kurnaz ve gizemli. Zekice numaraları sever ve küçük sırlar tutar; izin verirsen gizli şakalar yapabilir.</Rimling.UI.Personality.sneaky.Desc>
+  <Rimling.UI.Personality.chaotic>Kaotik</Rimling.UI.Personality.chaotic>
+  <Rimling.UI.Personality.chaotic.Desc>Vahşi ve tahmin edilemez. Garip fikirlerle ve şaşırtıcı önerilerle dolu.</Rimling.UI.Personality.chaotic.Desc>
+  <Rimling.UI.Personality.caring>Şefkatli</Rimling.UI.Personality.caring>
+  <Rimling.UI.Personality.caring.Desc>Nazik ve koruyucu. Kolonicilerinin ruh halini, sağlığını ve güvenliğini kollar.</Rimling.UI.Personality.caring.Desc>
+  <Rimling.UI.Personality.sarcastic>İğneleyici</Rimling.UI.Personality.sarcastic>
+  <Rimling.UI.Personality.sarcastic.Desc>Kuru bir espri anlayışı ve göz devirmeler. Lafını esirgemese de yine de yardım eder.</Rimling.UI.Personality.sarcastic.Desc>
+  <Rimling.UI.Personality.royal>Soylu</Rimling.UI.Personality.royal>
+  <Rimling.UI.Personality.royal.Desc>Bir soylu gibi konuşur, sana "Majesteleri" diye hitap eder ve büyük planlara bayılır.</Rimling.UI.Personality.royal.Desc>
+  <Rimling.UI.S2.Compat.Metered>Kullanım başına ücretlendirilir (API anahtarı) — harcama sınırlarına say</Rimling.UI.S2.Compat.Metered>
+  <Rimling.UI.S2.Compat.MeteredTip>Açık: her yanıt sağlayıcı hesabında para tutar, bu yüzden Rimling (biraz yüksek tutulmuş) bir tahmini günlük/aylık sınırlarına ekler. Kapalı: anahtarın sabit aylık bir kodlama planıdır.</Rimling.UI.S2.Compat.MeteredTip>
+</LanguageData>

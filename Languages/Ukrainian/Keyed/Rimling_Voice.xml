@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Voice.KeyCategoryLabel>Rimling</Rimling.Voice.KeyCategoryLabel>
+  <Rimling.Voice.KeyCategoryDesc>Клавіші для твого маленького компаньйона Rimling.</Rimling.Voice.KeyCategoryDesc>
+  <Rimling.Voice.PushToTalkLabel>говорити з Rimling (утримувати)</Rimling.Voice.PushToTalkLabel>
+  <Rimling.Voice.PushToTalkDesc>Утримуй цю клавішу й говори. Відпусти, щоб надіслати сказане Rimling.</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>говорити з Rimling (утримувати) — недоступно на Mac</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>Голосове введення не працює на Mac, бо macOS не дає RimWorld доступу до мікрофона. Натомість просто пиши в чаті Rimling.</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.Why.InputOff>Голосове введення вимкнено. Ти можеш увімкнути його в налаштуваннях Rimling.</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>Спілкуватися зі мною голосом на Mac не вийде, бо macOS не дає RimWorld доступу до мікрофона. Просто пиши мені!</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.MacMic>macOS не дає RimWorld доступу до мікрофона — будь ласка, пиши текстом.</Rimling.Voice.Why.MacMic>
+  <Rimling.Voice.Why.MicBroken>Минулого разу з твого мікрофона була лише тиша. Перевір, чи він не вимкнений, і протестуй знову в налаштуваннях Rimling — або просто пиши.</Rimling.Voice.Why.MicBroken>
+  <Rimling.Voice.Why.NoConsent>Спершу дозволь використання мікрофона в налаштуваннях Rimling.</Rimling.Voice.Why.NoConsent>
+  <Rimling.Voice.Why.NoDevice>Я не можу знайти мікрофон.</Rimling.Voice.Why.NoDevice>
+  <Rimling.Voice.Why.NoStt>Розпізнавання мовлення ще не налаштовано. Для нього потрібен ключ OpenRouter або власний сервіс розпізнавання.</Rimling.Voice.Why.NoStt>
+  <Rimling.Voice.Why.SttOff>Розпізнавання мовлення вимкнено в налаштуваннях Rimling.</Rimling.Voice.Why.SttOff>
+  <Rimling.Voice.Why.Busy>Хвилинку, я ще розбираю, що ти сказав.</Rimling.Voice.Why.Busy>
+  <Rimling.Voice.HeardNothing>Я нічого не почув.</Rimling.Voice.HeardNothing>
+  <Rimling.Voice.MicSilent>Твій мікрофон передає лише тишу. Звук вимкнено? Ти можеш протестувати його в налаштуваннях Rimling — або просто пиши.</Rimling.Voice.MicSilent>
+  <Rimling.Voice.MicStartFailed>Я не зміг увімкнути мікрофон.</Rimling.Voice.MicStartFailed>
+  <Rimling.Voice.SttFailed>Розпізнавання мовлення не спрацювало: {0}</Rimling.Voice.SttFailed>
+  <Rimling.Voice.ProbeOk>Твій мікрофон працює!</Rimling.Voice.ProbeOk>
+  <Rimling.Voice.ProbeQuiet>Твій мікрофон працює, але дуже тихо. Говори трохи голосніше або присунься ближче.</Rimling.Voice.ProbeQuiet>
+  <Rimling.Voice.ProbeBusy>Я вже слухаю — спробуй ще раз за мить.</Rimling.Voice.ProbeBusy>
+  <Rimling.Voice.ProbeCancelled>Тест мікрофона скасовано.</Rimling.Voice.ProbeCancelled>
+  <Rimling.Voice.DefaultTestText>Привіт! Я Rimling. Ти мене чуєш?</Rimling.Voice.DefaultTestText>
+  <Rimling.Voice.TestOk>Звучить чудово! Голос: {0}</Rimling.Voice.TestOk>
+  <Rimling.Voice.TestBabbleOk>Це мій голос лепетання. Щоб увімкнути справжній голос, зміни голосовий вивід у налаштуваннях.</Rimling.Voice.TestBabbleOk>
+  <Rimling.Voice.TestNoEngine>Жоден голос недоступний: {0}</Rimling.Voice.TestNoEngine>
+  <Rimling.Voice.TestFailed>Тест голосу не вдався: {0}</Rimling.Voice.TestFailed>
+  <Rimling.Voice.LinkWord>посилання</Rimling.Voice.LinkWord>
+  <Rimling.Voice.Engine.OpenRouter>Голос OpenRouter ({0})</Rimling.Voice.Engine.OpenRouter>
+  <Rimling.Voice.Engine.OpenRouterStt>Розпізнавання мовлення OpenRouter ({0})</Rimling.Voice.Engine.OpenRouterStt>
+  <Rimling.Voice.Engine.Custom>твій власний голосовий сервіс</Rimling.Voice.Engine.Custom>
+  <Rimling.Voice.Engine.CustomStt>твій власний сервіс розпізнавання мовлення</Rimling.Voice.Engine.CustomStt>
+  <Rimling.Voice.Engine.System>вбудований голос твого комп'ютера (безкоштовно)</Rimling.Voice.Engine.System>
+  <Rimling.Voice.Tts.Off>Озвучення вимкнено.</Rimling.Voice.Tts.Off>
+  <Rimling.Voice.Tts.NoKey>Ключ OpenRouter ще не вказано.</Rimling.Voice.Tts.NoKey>
+  <Rimling.Voice.Tts.NoCustom>У твого власного голосового сервісу ще немає адреси.</Rimling.Voice.Tts.NoCustom>
+  <Rimling.Voice.Tts.NoSystemVoice>На твоєму комп'ютері немає вбудованого голосу, який я міг би використати.</Rimling.Voice.Tts.NoSystemVoice>
+  <Rimling.Voice.Tts.NoSystemVoiceLinux>На твоєму комп'ютері немає вбудованого голосу, який я міг би використати. Якщо встановити безкоштовну програму "espeak-ng", він у мене з'явиться.</Rimling.Voice.Tts.NoSystemVoiceLinux>
+  <Rimling.Voice.Label.Off>Вимк.</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>Звуки лепетання (безкоштовно)</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>Власний голосовий сервіс</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>Комп'ютерний голос (безкоштовно)</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>Голос не налаштовано — натомість лепочу</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} — ліміт витрат вичерпано, поки що лепочу</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Недоступно на Mac — пиши текстом</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>Вимк. — пиши текстом</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>Власне розпізнавання мовлення</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>Не налаштовано — потрібен ключ OpenRouter</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>Мікрофон передає лише тишу</Rimling.Voice.Label.HearMicSilent>
+  <Rimling.Voice.SpeechFailedBabble>Мій ШІ-голос не спрацював — {0}. Поки що я лепотітиму.</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>Жоден голос недоступний: {0} Натомість я лепотітиму.</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>Твій ліміт витрат на цю годину або день вичерпано, тому замість ШІ-голосу я лепочу.</Rimling.Voice.CapBabble>
+  <Rimling.Voice.Err.NotConfigured>це ще не налаштовано</Rimling.Voice.Err.NotConfigured>
+  <Rimling.Voice.Err.Auth>ключ відхилено — будь ласка, перевір його в налаштуваннях</Rimling.Voice.Err.Auth>
+  <Rimling.Voice.Err.Credits>твій баланс OpenRouter вичерпано</Rimling.Voice.Err.Credits>
+  <Rimling.Voice.Err.RateLimit>зараз забагато запитів — спробуй ще раз за мить</Rimling.Voice.Err.RateLimit>
+  <Rimling.Voice.Err.Timeout>голосовий сервіс занадто довго відповідав</Rimling.Voice.Err.Timeout>
+  <Rimling.Voice.Err.Network>не вдалося зв'язатися із сервісом — ти в мережі?</Rimling.Voice.Err.Network>
+  <Rimling.Voice.Err.BadVoice>для обраної моделі немає такого голосу</Rimling.Voice.Err.BadVoice>
+  <Rimling.Voice.Err.BadModel>обрана модель (більше) не існує</Rimling.Voice.Err.BadModel>
+  <Rimling.Voice.Err.Privacy>для цієї моделі немає провайдера, що зберігає приватність даних (режим приватності увімкнено)</Rimling.Voice.Err.Privacy>
+  <Rimling.Voice.Err.Unsupported>сервіс надіслав аудіо у форматі, який я не можу відтворити</Rimling.Voice.Err.Unsupported>
+  <Rimling.Voice.Err.NoAudio>сервіс не надіслав аудіо</Rimling.Voice.Err.NoAudio>
+  <Rimling.Voice.Err.Process>у системній голосовій програмі сталася помилка ({0})</Rimling.Voice.Err.Process>
+  <Rimling.Voice.Err.Cancelled>дію скасовано</Rimling.Voice.Err.Cancelled>
+  <Rimling.Voice.Err.Provider>сервіс повідомив про проблему ({0})</Rimling.Voice.Err.Provider>
+</LanguageData>

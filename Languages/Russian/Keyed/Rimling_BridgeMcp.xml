@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>Нажать «{0}» в {1}</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>Нажать кнопку рядом с «{0}» в {1}</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>Нажать кнопку без подписи в {0}</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Нажать кнопку в открытом окне</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>Нажато «{0}» в {1}</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>Нажата кнопка рядом с «{0}» в {1}</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>Нажата кнопка без подписи в {0}</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Нажата кнопка в открытом окне</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>командных кнопках твоего выбора</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>инфо-вкладках твоего выбора</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>открытом окне</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>Rimling не смог открыть локальное подключение для ИИ-помощников, так как порты с {0} по {1} заняты. Чат через Claude Code, Codex или Antigravity сейчас работать не будет. Выбери другой порт в настройках Rimling (Дополнительно) или перезапусти RimWorld.</Rimling.Mcp.StartFailed>
+</LanguageData>

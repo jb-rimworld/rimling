@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Actions.ByAutopilot>por el piloto automático</Rimling.UI.Actions.ByAutopilot>
+  <Rimling.UI.Actions.ByMcp>por un programa de IA externo</Rimling.UI.Actions.ByMcp>
+  <Rimling.UI.Actions.ByRimling>por Rimling</Rimling.UI.Actions.ByRimling>
+  <Rimling.UI.Actions.BySchedule>programado antes</Rimling.UI.Actions.BySchedule>
+  <Rimling.UI.Actions.ByYou>por ti</Rimling.UI.Actions.ByYou>
+  <Rimling.UI.Actions.Empty>Nada por aquí todavía. Cada vez que Rimling cambie algo en tu partida aparecerá aquí, y a menudo podrás deshacerlo.</Rimling.UI.Actions.Empty>
+  <Rimling.UI.Actions.More>... y {0} más</Rimling.UI.Actions.More>
+  <Rimling.UI.Actions.Undo>Deshacer</Rimling.UI.Actions.Undo>
+  <Rimling.UI.Actions.UndoFail>No se pudo deshacer: {0}</Rimling.UI.Actions.UndoFail>
+  <Rimling.UI.Actions.UndoOk>Deshecho: {0}</Rimling.UI.Actions.UndoOk>
+  <Rimling.UI.Actions.UndoTip>Deshacer este cambio</Rimling.UI.Actions.UndoTip>
+  <Rimling.UI.Actions.Undone>deshecho</Rimling.UI.Actions.Undone>
+  <Rimling.UI.Adv.Copied>¡Copiado!</Rimling.UI.Adv.Copied>
+  <Rimling.UI.Adv.DebugLog>Escribir detalles adicionales en el registro</Rimling.UI.Adv.DebugLog>
+  <Rimling.UI.Adv.DebugLogTip>Útil si algo no funciona. Las claves nunca se guardan en el registro.</Rimling.UI.Adv.DebugLogTip>
+  <Rimling.UI.Adv.DebugTitle>Solución de problemas</Rimling.UI.Adv.DebugTitle>
+  <Rimling.UI.Adv.HideTps>Ocultar el contador de velocidad de RimBridge</Rimling.UI.Adv.HideTps>
+  <Rimling.UI.Adv.HideTpsTip>RimBridgeServer muestra un pequeño contador de ticks por segundo. Rimling puede ocultártelo.</Rimling.UI.Adv.HideTpsTip>
+  <Rimling.UI.Adv.McpClaudeNote>Pega el comando en una terminal. El token cambia cada vez que inicias el juego.</Rimling.UI.Adv.McpClaudeNote>
+  <Rimling.UI.Adv.McpCopyClaude>Copiar comando para Claude Code</Rimling.UI.Adv.McpCopyClaude>
+  <Rimling.UI.Adv.McpEnabled>Activar servidor MCP</Rimling.UI.Adv.McpEnabled>
+  <Rimling.UI.Adv.McpEnabledTip>Necesario si Rimling piensa mediante suscripción (CLI). Desactívalo solo si no lo usas.</Rimling.UI.Adv.McpEnabledTip>
+  <Rimling.UI.Adv.McpExplain>La conexión propia de Rimling para programas de IA, accesible únicamente desde este equipo. Se necesita cuando Rimling piensa con una suscripción (Claude Code, Codex o Antigravity). Los usuarios avanzados también pueden conectar sus propios agentes de IA a las herramientas de Rimling, con los mismos permisos y tarjetas de confirmación.</Rimling.UI.Adv.McpExplain>
+  <Rimling.UI.Adv.McpMissing>El módulo MCP de Rimling no está cargado.</Rimling.UI.Adv.McpMissing>
+  <Rimling.UI.Adv.McpPort>Puerto</Rimling.UI.Adv.McpPort>
+  <Rimling.UI.Adv.McpPortNote>0 = elegir un puerto libre automáticamente. Los cambios se aplican tras "Reiniciar servidor".</Rimling.UI.Adv.McpPortNote>
+  <Rimling.UI.Adv.McpRestart>Reiniciar servidor</Rimling.UI.Adv.McpRestart>
+  <Rimling.UI.Adv.McpRunning>El servidor está en marcha.</Rimling.UI.Adv.McpRunning>
+  <Rimling.UI.Adv.McpStopped>El servidor está apagado.</Rimling.UI.Adv.McpStopped>
+  <Rimling.UI.Adv.McpTitle>Conexión para programas de IA (servidor MCP)</Rimling.UI.Adv.McpTitle>
+  <Rimling.UI.Adv.McpToken>Token</Rimling.UI.Adv.McpToken>
+  <Rimling.UI.Adv.McpUrl>Dirección</Rimling.UI.Adv.McpUrl>
+  <Rimling.UI.Adv.Reset>Restablecer todos los ajustes</Rimling.UI.Adv.Reset>
+  <Rimling.UI.Adv.ResetConfirm>¿Seguro que quieres restablecer todos los ajustes de Rimling? También se borrarán tus claves.</Rimling.UI.Adv.ResetConfirm>
+  <Rimling.UI.Adv.ResetNote>Devuelve todos los ajustes de Rimling a su estado inicial, incluidas tus claves, y abre el asistente de configuración.</Rimling.UI.Adv.ResetNote>
+  <Rimling.UI.Adv.ResetTitle>Restablecer todo</Rimling.UI.Adv.ResetTitle>
+  <Rimling.UI.Automatic>Automático</Rimling.UI.Automatic>
+  <Rimling.UI.Behaviour.AutopilotCap>El piloto automático gasta como máximo {0} por hora</Rimling.UI.Behaviour.AutopilotCap>
+  <Rimling.UI.Behaviour.AutopilotNote>El piloto automático solo funciona si el juego no está pausado y siempre dentro de tus permisos.</Rimling.UI.Behaviour.AutopilotNote>
+  <Rimling.UI.Behaviour.AutopilotPause>Pausar el juego si hay peligro</Rimling.UI.Behaviour.AutopilotPause>
+  <Rimling.UI.Behaviour.AutopilotSeconds>Revisa la colonia cada {0} s</Rimling.UI.Behaviour.AutopilotSeconds>
+  <Rimling.UI.Behaviour.AutopilotTitle>Piloto automático</Rimling.UI.Behaviour.AutopilotTitle>
+  <Rimling.UI.Behaviour.CuriousGap>Al menos {0} s entre comentarios</Rimling.UI.Behaviour.CuriousGap>
+  <Rimling.UI.Behaviour.CuriousSeverity>Reacciona a: {0}</Rimling.UI.Behaviour.CuriousSeverity>
+  <Rimling.UI.Behaviour.CuriousTitle>Modo curioso</Rimling.UI.Behaviour.CuriousTitle>
+  <Rimling.UI.Behaviour.CuriousWakes>Comenta como máximo {0} veces al día</Rimling.UI.Behaviour.CuriousWakes>
+  <Rimling.UI.Behaviour.History>Recuerda los últimos {0} mensajes</Rimling.UI.Behaviour.History>
+  <Rimling.UI.Behaviour.HistoryNote>Más memoria = mejores conversaciones, pero cada respuesta cuesta un poco más.</Rimling.UI.Behaviour.HistoryNote>
+  <Rimling.UI.Behaviour.MaxRounds>Pasos de herramientas por respuesta: {0}</Rimling.UI.Behaviour.MaxRounds>
+  <Rimling.UI.Behaviour.MaxRoundsNote>Cuántas veces puede consultar cosas o actuar Rimling antes de tener que responder. Más pasos = más ingenioso en tareas grandes, pero cuesta más.</Rimling.UI.Behaviour.MaxRoundsNote>
+  <Rimling.UI.Behaviour.ModeTitle>¿Cuándo interviene Rimling?</Rimling.UI.Behaviour.ModeTitle>
+  <Rimling.UI.Behaviour.PermTitle>¿Qué tiene permitido hacer Rimling?</Rimling.UI.Behaviour.PermTitle>
+  <Rimling.UI.Behaviour.PersonaNote>Opcional: describe cómo debería hablar Rimling (por ejemplo, "viejo marinero gruñón" o "respuestas muy cortas"). Déjalo vacío para su personalidad natural.</Rimling.UI.Behaviour.PersonaNote>
+  <Rimling.UI.Behaviour.PersonaTitle>Personalidad</Rimling.UI.Behaviour.PersonaTitle>
+  <Rimling.UI.Behaviour.RandomMinutes>Cada {0} minutos aprox.</Rimling.UI.Behaviour.RandomMinutes>
+  <Rimling.UI.Behaviour.RandomTitle>Modo parlanchín</Rimling.UI.Behaviour.RandomTitle>
+  <Rimling.UI.Behaviour.TalkTitle>Conversación</Rimling.UI.Behaviour.TalkTitle>
+  <Rimling.UI.Cancel>Cancelar</Rimling.UI.Cancel>
+  <Rimling.UI.Change>Cambiar</Rimling.UI.Change>
+  <Rimling.UI.Chat.CopyText>Copiar texto</Rimling.UI.Chat.CopyText>
+  <Rimling.UI.Chat.Cost>Esta sesión: {0}  ·  Hoy: {1}</Rimling.UI.Chat.Cost>
+  <Rimling.UI.Chat.CostCli>Usa tu suscripción de {0}</Rimling.UI.Chat.CostCli>
+  <Rimling.UI.Chat.CostNone>Modo mascota: sin IA, sin costes</Rimling.UI.Chat.CostNone>
+  <Rimling.UI.Chat.EmptyTranscript>¡Salúdame! Pregúntame lo que quieras sobre tu colonia o pídeme una mano.</Rimling.UI.Chat.EmptyTranscript>
+  <Rimling.UI.Chat.Listening>Escuchando... suelta para enviar</Rimling.UI.Chat.Listening>
+  <Rimling.UI.Chat.Mic>Hablar</Rimling.UI.Chat.Mic>
+  <Rimling.UI.Chat.MicEnableTip>Haz clic para activar el micrófono y hablar.</Rimling.UI.Chat.MicEnableTip>
+  <Rimling.UI.Chat.MicNoVoice>El módulo de voz de Rimling no está cargado, así que solo puedes escribir.</Rimling.UI.Chat.MicNoVoice>
+  <Rimling.UI.Chat.MicRelease>Suelta para enviar</Rimling.UI.Chat.MicRelease>
+  <Rimling.UI.Chat.MicTip>Mantén pulsado este botón, habla y suelta para enviar.</Rimling.UI.Chat.MicTip>
+  <Rimling.UI.Chat.MicUnavailable>El micrófono no está disponible. ¡Escribe en su lugar!</Rimling.UI.Chat.MicUnavailable>
+  <Rimling.UI.Chat.ModeTip>Con qué frecuencia habla Rimling por su cuenta. Haz clic para cambiarlo.</Rimling.UI.Chat.ModeTip>
+  <Rimling.UI.Chat.NewChat>Nuevo chat</Rimling.UI.Chat.NewChat>
+  <Rimling.UI.Chat.NewChatConfirm>¿Empezar una conversación nueva? Se borrará el chat actual.</Rimling.UI.Chat.NewChatConfirm>
+  <Rimling.UI.Chat.NoBrain>El módulo de pensamiento de Rimling no se inició.</Rimling.UI.Chat.NoBrain>
+  <Rimling.UI.Chat.NoBrainLong>El módulo de pensamiento de Rimling no se inició, así que ahora mismo no puede chatear. Por favor, revisa el registro de RimWorld.</Rimling.UI.Chat.NoBrainLong>
+  <Rimling.UI.Chat.NotSetUp>¡Me encantaría charlar, pero aún no sé cómo pensar! Vamos a configurarlo. Solo te llevará un minuto.</Rimling.UI.Chat.NotSetUp>
+  <Rimling.UI.Chat.PetMode>Ahora mismo estoy en modo mascota y no puedo hablar. ¿Quieres que charlemos y te ayude? ¡Configúrame!</Rimling.UI.Chat.PetMode>
+  <Rimling.UI.Chat.Placeholder>Escribe un mensaje...</Rimling.UI.Chat.Placeholder>
+  <Rimling.UI.Chat.ReplyCost>Esta respuesta costó {0}.</Rimling.UI.Chat.ReplyCost>
+  <Rimling.UI.Chat.Send>Enviar</Rimling.UI.Chat.Send>
+  <Rimling.UI.Chat.SendFailed>No se pudo enviar el mensaje.</Rimling.UI.Chat.SendFailed>
+  <Rimling.UI.Chat.SetMeUp>Configúrame</Rimling.UI.Chat.SetMeUp>
+  <Rimling.UI.Chat.Speaker.Babble>Sonido: balbuceos</Rimling.UI.Chat.Speaker.Babble>
+  <Rimling.UI.Chat.Speaker.Off>Sonido: apagado</Rimling.UI.Chat.Speaker.Off>
+  <Rimling.UI.Chat.Speaker.Speech>Sonido: voz</Rimling.UI.Chat.Speaker.Speech>
+  <Rimling.UI.Chat.SpeakerTip>Haz clic para alternar: silencio, soniditos tiernos o voz real.</Rimling.UI.Chat.SpeakerTip>
+  <Rimling.UI.Chat.StillThinking>Rimling sigue pensando. Espera un momento o pulsa Cancelar.</Rimling.UI.Chat.StillThinking>
+  <Rimling.UI.Chat.TabActions>Acciones de Rimling</Rimling.UI.Chat.TabActions>
+  <Rimling.UI.Chat.TabChat>Chat</Rimling.UI.Chat.TabChat>
+  <Rimling.UI.Chat.Thinking>Pensando</Rimling.UI.Chat.Thinking>
+  <Rimling.UI.Clear>Borrar</Rimling.UI.Clear>
+  <Rimling.UI.Cli.AdvancedTitle>Para expertos</Rimling.UI.Cli.AdvancedTitle>
+  <Rimling.UI.Cli.FoundUnknownLogin>Encontrado (sesión no comprobada)</Rimling.UI.Cli.FoundUnknownLogin>
+  <Rimling.UI.Cli.Intro>Rimling busca estos programas en tu ordenador. Elige el que tenga la suscripción que quieras usar:</Rimling.UI.Cli.Intro>
+  <Rimling.UI.Cli.LoggingIn>Iniciando sesión...</Rimling.UI.Cli.LoggingIn>
+  <Rimling.UI.Cli.Login>Iniciar sesión</Rimling.UI.Cli.Login>
+  <Rimling.UI.Cli.LoginBrowser>Sigue los pasos en tu navegador.</Rimling.UI.Cli.LoginBrowser>
+  <Rimling.UI.Cli.LoginFailed>No se pudo iniciar sesión: {0}</Rimling.UI.Cli.LoginFailed>
+  <Rimling.UI.Cli.LoginOk>¡Sesión iniciada!</Rimling.UI.Cli.LoginOk>
+  <Rimling.UI.Cli.LoginTip>Inicia la sesión del propio programa. Se abrirá tu navegador; inicia sesión allí con la cuenta de tu suscripción.</Rimling.UI.Cli.LoginTip>
+  <Rimling.UI.Cli.NeedsLogin>Encontrado, pero sin sesión iniciada</Rimling.UI.Cli.NeedsLogin>
+  <Rimling.UI.Cli.NoneFound>No se encontró ninguno de los programas. Haz clic en "Cómo instalar" en uno de ellos, instálalo, inicia sesión una vez y pulsa "Buscar de nuevo".</Rimling.UI.Cli.NoneFound>
+  <Rimling.UI.Cli.NotFound>No encontrado en este equipo</Rimling.UI.Cli.NotFound>
+  <Rimling.UI.Cli.PathOverride>Ruta del programa</Rimling.UI.Cli.PathOverride>
+  <Rimling.UI.Cli.PathOverrideNote>Déjalo vacío y Rimling buscará el programa automáticamente.</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.Ready>¡Encontrado y con sesión iniciada. ¡Listo!</Rimling.UI.Cli.Ready>
+  <Rimling.UI.Cli.Recheck>Buscar de nuevo</Rimling.UI.Cli.Recheck>
+  <Rimling.UI.Cli.Searching>Buscando...</Rimling.UI.Cli.Searching>
+  <Rimling.UI.Cli.SubChatGpt>ChatGPT</Rimling.UI.Cli.SubChatGpt>
+  <Rimling.UI.Cli.SubClaude>Claude</Rimling.UI.Cli.SubClaude>
+  <Rimling.UI.Cli.SubGoogle>Google AI</Rimling.UI.Cli.SubGoogle>
+  <Rimling.UI.Cli.Unavailable>El módulo de Rimling que se comunica con programas de IA no está cargado.</Rimling.UI.Cli.Unavailable>
+  <Rimling.UI.Cli.Unknown>Aún sin comprobar</Rimling.UI.Cli.Unknown>
+  <Rimling.UI.Cli.VoiceNote>Tu suscripción solo cubre el pensamiento. Para la voz, Rimling usará la voz gratuita del sistema. Si quieres una voz de mejor calidad y usar el micrófono, puedes añadir aquí una clave de OpenRouter:</Rimling.UI.Cli.VoiceNote>
+  <Rimling.UI.Cli.VoiceTitle>Voz (opcional)</Rimling.UI.Cli.VoiceTitle>
+  <Rimling.UI.Copy>Copiar</Rimling.UI.Copy>
+  <Rimling.UI.Cost.Cents>{0} céntimos</Rimling.UI.Cost.Cents>
+  <Rimling.UI.Cost.Dollars>{0} $</Rimling.UI.Cost.Dollars>
+  <Rimling.UI.Cost.Free>gratis</Rimling.UI.Cost.Free>
+  <Rimling.UI.Cost.Tiny>menos de 0,001 céntimos</Rimling.UI.Cost.Tiny>
+  <Rimling.UI.Cost.Zero>nada aún</Rimling.UI.Cost.Zero>
+  <Rimling.UI.Creature.Flee>Huye de un ratón rápido</Rimling.UI.Creature.Flee>
+  <Rimling.UI.Creature.FleeTip>Un minijuego: si te lanzas hacia Rimling con el ratón, lo esquivará.</Rimling.UI.Creature.FleeTip>
+  <Rimling.UI.Creature.ForgetHome>Olvidar rincón favorito</Rimling.UI.Creature.ForgetHome>
+  <Rimling.UI.Creature.ForgetHomeTip>Rimling olvida el lugar donde lo dejaste por última vez.</Rimling.UI.Creature.ForgetHomeTip>
+  <Rimling.UI.Creature.HomeNote>Consejo: arrastra a Rimling con el ratón a un sitio y ese será su rincón favorito.</Rimling.UI.Creature.HomeNote>
+  <Rimling.UI.Creature.MainMenu>Mostrar también en el menú principal</Rimling.UI.Creature.MainMenu>
+  <Rimling.UI.Creature.MannersTitle>Aspecto y comportamiento</Rimling.UI.Creature.MannersTitle>
+  <Rimling.UI.Creature.React>Reacciona a eventos</Rimling.UI.Creature.React>
+  <Rimling.UI.Creature.ReactTip>Rimling se alegra, se asusta o se entristece con lo que pasa en tu colonia. Esto no cuesta nada.</Rimling.UI.Creature.ReactTip>
+  <Rimling.UI.Creature.Size>Tamaño: {0}</Rimling.UI.Creature.Size>
+  <Rimling.UI.Creature.SkinTitle>Elige a tu compañero</Rimling.UI.Creature.SkinTitle>
+  <Rimling.UI.Creature.Sleep>Se duerme cuando se aburre</Rimling.UI.Creature.Sleep>
+  <Rimling.UI.Creature.SleepTip>Cuando no pasa nada durante un rato, Rimling se echa una siesta.</Rimling.UI.Creature.SleepTip>
+  <Rimling.UI.Creature.Speed>Velocidad al andar: {0} %</Rimling.UI.Creature.Speed>
+  <Rimling.UI.Creature.Visible>Mostrar a Rimling en pantalla</Rimling.UI.Creature.Visible>
+  <Rimling.UI.Creature.VisibleTip>Oculta a la criatura. Podrás seguir abriendo el chat con la tecla de chat.</Rimling.UI.Creature.VisibleTip>
+  <Rimling.UI.Custom.BaseUrl>Dirección (URL base)</Rimling.UI.Custom.BaseUrl>
+  <Rimling.UI.Custom.Example>Ejemplo: {0}</Rimling.UI.Custom.Example>
+  <Rimling.UI.Custom.Examples>Ejemplos: OpenAI https://api.openai.com/v1  ·  LM Studio http://localhost:1234/v1  ·  Ollama http://localhost:11434/v1</Rimling.UI.Custom.Examples>
+  <Rimling.UI.Custom.Intro>Introduce cualquier servicio compatible con la API de OpenAI ("compatible con OpenAI").</Rimling.UI.Custom.Intro>
+  <Rimling.UI.Custom.Key>Clave</Rimling.UI.Custom.Key>
+  <Rimling.UI.Custom.KeyNote>Déjalo vacío si el servicio no necesita clave (por ejemplo, un modelo local).</Rimling.UI.Custom.KeyNote>
+  <Rimling.UI.Custom.Model>Modelo</Rimling.UI.Custom.Model>
+  <Rimling.UI.Custom.OptionalNote>Opcional. Déjalo vacío si no lo necesitas.</Rimling.UI.Custom.OptionalNote>
+  <Rimling.UI.Custom.SttTitle>Escucha (micrófono)</Rimling.UI.Custom.SttTitle>
+  <Rimling.UI.Custom.TextMissing>Para pensar, Rimling necesita al menos una dirección y un modelo.</Rimling.UI.Custom.TextMissing>
+  <Rimling.UI.Custom.TextModelHint>el nombre del modelo de tu servicio, p. ej. gpt-4.1-mini</Rimling.UI.Custom.TextModelHint>
+  <Rimling.UI.Custom.TextTitle>Pensamiento (obligatorio)</Rimling.UI.Custom.TextTitle>
+  <Rimling.UI.Custom.TtsTitle>Hablar (voz)</Rimling.UI.Custom.TtsTitle>
+  <Rimling.UI.Custom.Voice>Voz</Rimling.UI.Custom.Voice>
+  <Rimling.UI.DecimalSeparator>,</Rimling.UI.DecimalSeparator>
+  <Rimling.UI.HearingProvider.Auto>Automático</Rimling.UI.HearingProvider.Auto>
+  <Rimling.UI.HearingProvider.Custom>Mi propio servicio</Rimling.UI.HearingProvider.Custom>
+  <Rimling.UI.HearingProvider.Off>Desactivado</Rimling.UI.HearingProvider.Off>
+  <Rimling.UI.HearingProvider.OpenRouter>OpenRouter</Rimling.UI.HearingProvider.OpenRouter>
+  <Rimling.UI.Hide>Ocultar</Rimling.UI.Hide>
+  <Rimling.UI.Key.Category>Rimling (chat)</Rimling.UI.Key.Category>
+  <Rimling.UI.Key.CategoryDesc>Teclas para la ventana de chat de Rimling.</Rimling.UI.Key.CategoryDesc>
+  <Rimling.UI.Key.ToggleChat>abrir o cerrar el chat de Rimling</Rimling.UI.Key.ToggleChat>
+  <Rimling.UI.Key.ToggleChatDesc>Abre el chat con Rimling o lo cierra si ya está abierto.</Rimling.UI.Key.ToggleChatDesc>
+  <Rimling.UI.Kind.Stt>Escuchando</Rimling.UI.Kind.Stt>
+  <Rimling.UI.Kind.Text>Pensando</Rimling.UI.Kind.Text>
+  <Rimling.UI.Kind.Tts>Hablando</Rimling.UI.Kind.Tts>
+  <Rimling.UI.Mic.Body>Así funciona:\n- Rimling solo graba mientras mantienes pulsado el botón "Hablar".\n- Al soltarlo, la grabación se envía a {0}, que la convierte en texto.\n- Rimling responde después igual que a un mensaje escrito.</Rimling.UI.Mic.Body>
+  <Rimling.UI.Mic.MacNote>En Mac, RimWorld no suele tener permiso para usar el micrófono. Si no funciona, Rimling simplemente pasa a escribir.</Rimling.UI.Mic.MacNote>
+  <Rimling.UI.Mic.No>No, gracias</Rimling.UI.Mic.No>
+  <Rimling.UI.Mic.Privacy>Privacidad y costes: Rimling nunca escucha en segundo plano ni guarda tus grabaciones. Se envían a {0} para pasarlas a texto, lo que puede costar una cantidad diminuta por mensaje. No digas nada privado mientras mantengas pulsado el botón.</Rimling.UI.Mic.Privacy>
+  <Rimling.UI.Mic.ServiceCustom>el servicio de escucha que configuraste tú</Rimling.UI.Mic.ServiceCustom>
+  <Rimling.UI.Mic.ServiceOpenRouter>el servicio de escucha en OpenRouter</Rimling.UI.Mic.ServiceOpenRouter>
+  <Rimling.UI.Mic.Title>¿Hablar con Rimling usando el micrófono?</Rimling.UI.Mic.Title>
+  <Rimling.UI.Mic.Yes>Sí, activar</Rimling.UI.Mic.Yes>
+  <Rimling.UI.Mode.Autopilot>Piloto automático</Rimling.UI.Mode.Autopilot>
+  <Rimling.UI.Mode.Autopilot.Desc>Juega por su cuenta y se encarga de las cosas, dentro de los permisos que le des. Es el que más cuesta.</Rimling.UI.Mode.Autopilot.Desc>
+  <Rimling.UI.Mode.Curious>Curioso</Rimling.UI.Mode.Curious>
+  <Rimling.UI.Mode.Curious.Desc>Habla por su cuenta cuando pasa algo importante, como un asalto o una muerte.</Rimling.UI.Mode.Curious.Desc>
+  <Rimling.UI.Mode.OnDemand>Solo cuando pregunte</Rimling.UI.Mode.OnDemand>
+  <Rimling.UI.Mode.OnDemand.Desc>Rimling espera en silencio hasta que le hables.</Rimling.UI.Mode.OnDemand.Desc>
+  <Rimling.UI.Mode.Random>Hablador</Rimling.UI.Mode.Random>
+  <Rimling.UI.Mode.Random.Desc>De vez en cuando suelta un comentario, un consejo o una pequeña idea.</Rimling.UI.Mode.Random.Desc>
+  <Rimling.UI.None>ninguno</Rimling.UI.None>
+  <Rimling.UI.OR.AddCredit>Añadir saldo en OpenRouter</Rimling.UI.OR.AddCredit>
+  <Rimling.UI.OR.Applied>¡Guardado! Rimling ahora usa estos modelos.</Rimling.UI.OR.Applied>
+  <Rimling.UI.OR.AutomaticNote>"Automático" significa que Rimling busca por sí mismo un buen modelo.</Rimling.UI.OR.AutomaticNote>
+  <Rimling.UI.OR.Backup>Respaldo: {0}</Rimling.UI.OR.Backup>
+  <Rimling.UI.OR.BackupShort>respaldo</Rimling.UI.OR.BackupShort>
+  <Rimling.UI.OR.BalanceLeft>Tu clave funciona. Saldo restante: {0} (usado hasta ahora: {1}).</Rimling.UI.OR.BalanceLeft>
+  <Rimling.UI.OR.BalanceUsed>Tu clave funciona. Usado hasta ahora: {0}.</Rimling.UI.OR.BalanceUsed>
+  <Rimling.UI.OR.CapDay>Como máximo al día: {0}</Rimling.UI.OR.CapDay>
+  <Rimling.UI.OR.CapHour>Como máximo por hora: {0}</Rimling.UI.OR.CapHour>
+  <Rimling.UI.OR.CapsNote>Cuando Rimling alcanza un límite, se toma un descanso de pensar hasta que termine el tiempo. Así se protege tu saldo.</Rimling.UI.OR.CapsNote>
+  <Rimling.UI.OR.CapsTitle>Límites de gasto</Rimling.UI.OR.CapsTitle>
+  <Rimling.UI.OR.CheckCredit>Comprobar mi saldo</Rimling.UI.OR.CheckCredit>
+  <Rimling.UI.OR.Checking>Comprobando...</Rimling.UI.OR.Checking>
+  <Rimling.UI.OR.ChooseManually>Elegir a mano</Rimling.UI.OR.ChooseManually>
+  <Rimling.UI.OR.Connect>Conectar con OpenRouter</Rimling.UI.OR.Connect>
+  <Rimling.UI.OR.ConnectFailed>No ha funcionado: {0}</Rimling.UI.OR.ConnectFailed>
+  <Rimling.UI.OR.ConnectTip>Abre tu navegador. Inicia sesión en OpenRouter (o crea una cuenta gratis), confirma y la clave llegará sola aquí.</Rimling.UI.OR.ConnectTip>
+  <Rimling.UI.OR.Connected>¡Conectado! Tu clave está guardada.</Rimling.UI.OR.Connected>
+  <Rimling.UI.OR.CostPerUse>aprox. {0} {1}</Rimling.UI.OR.CostPerUse>
+  <Rimling.UI.OR.CreditExplain>Rimling usa saldo prepagado: recargas una vez (con 5 USD sobra para empezar) y solo pagas lo que usas. Sin suscripciones.</Rimling.UI.OR.CreditExplain>
+  <Rimling.UI.OR.CurrentModels>Modelos en uso</Rimling.UI.OR.CurrentModels>
+  <Rimling.UI.OR.FindDone>¡Listo! Esto es lo que sugiero:</Rimling.UI.OR.FindDone>
+  <Rimling.UI.OR.FindFailed>No se pudieron cargar los modelos. Revisa tu clave y tu conexión a internet.</Rimling.UI.OR.FindFailed>
+  <Rimling.UI.OR.FindModels>Buscar modelos para mí</Rimling.UI.OR.FindModels>
+  <Rimling.UI.OR.FindModelsTip>Rimling examina todos los modelos disponibles, prueba brevemente los mejores (cuesta menos de un centavo) y sugiere un modelo principal y uno de respaldo.</Rimling.UI.OR.FindModelsTip>
+  <Rimling.UI.OR.Finding>Buscando...</Rimling.UI.OR.Finding>
+  <Rimling.UI.OR.FreeModels>Permitir modelos gratuitos</Rimling.UI.OR.FreeModels>
+  <Rimling.UI.OR.FreeModelsNote>Los modelos gratuitos no cuestan nada, pero suelen ser lentos, tienen límites diarios y podrían usar tus mensajes para entrenamiento.</Rimling.UI.OR.FreeModelsNote>
+  <Rimling.UI.OR.GetKeyPage>Abrir página de claves en OpenRouter</Rimling.UI.OR.GetKeyPage>
+  <Rimling.UI.OR.Key>Clave</Rimling.UI.OR.Key>
+  <Rimling.UI.OR.KeyBad>Esa clave no ha funcionado: {0}</Rimling.UI.OR.KeyBad>
+  <Rimling.UI.OR.KeySaved>Clave guardada</Rimling.UI.OR.KeySaved>
+  <Rimling.UI.OR.NeedKeyFirst>Introduce primero tu clave.</Rimling.UI.OR.NeedKeyFirst>
+  <Rimling.UI.OR.NoAuth>El botón de conectar no está disponible ahora mismo. Pega una clave en su lugar.</Rimling.UI.OR.NoAuth>
+  <Rimling.UI.OR.NoCatalog>La lista de modelos no está disponible ahora mismo.</Rimling.UI.OR.NoCatalog>
+  <Rimling.UI.OR.NoSuggestion>Aún no hay sugerencias para {0}.</Rimling.UI.OR.NoSuggestion>
+  <Rimling.UI.OR.OrPaste>O pega una clave que ya tengas:</Rimling.UI.OR.OrPaste>
+  <Rimling.UI.OR.PrivacyTitle>Privacidad</Rimling.UI.OR.PrivacyTitle>
+  <Rimling.UI.OR.QualityTitle>¿Cómo de listo quieres que sea Rimling?</Rimling.UI.OR.QualityTitle>
+  <Rimling.UI.OR.Reconnect>Volver a conectar</Rimling.UI.OR.Reconnect>
+  <Rimling.UI.OR.SpentNow>Gastado en la última hora: {0}  ·  Hoy: {1}</Rimling.UI.OR.SpentNow>
+  <Rimling.UI.OR.UseThese>Usar estos</Rimling.UI.OR.UseThese>
+  <Rimling.UI.OR.VoiceName>Voz</Rimling.UI.OR.VoiceName>
+  <Rimling.UI.OR.Waiting>Esperando a tu navegador... Confirma allí y vuelve aquí.</Rimling.UI.OR.Waiting>
+  <Rimling.UI.OR.Zdr>Usar solo proveedores que no guarden tus datos</Rimling.UI.OR.Zdr>
+  <Rimling.UI.OR.ZdrNote>Solo proveedores que prometen no guardar lo que envías. Más seguro, pero con menos modelos para elegir.</Rimling.UI.OR.ZdrNote>
+  <Rimling.UI.Paste>Pegar</Rimling.UI.Paste>
+  <Rimling.UI.Perm.Cheat>Poderes de trampa</Rimling.UI.Perm.Cheat>
+  <Rimling.UI.Perm.Cheat.Desc>También trucos de magia: crear objetos, curar colonos, cambiar el clima. Ejemplo: "danos 500 de plata".</Rimling.UI.Perm.Cheat.Desc>
+  <Rimling.UI.Perm.CheatDestructive>Trampas + poderes peligrosos</Rimling.UI.Perm.CheatDestructive>
+  <Rimling.UI.Perm.CheatDestructive.Desc>También cosas que te pueden perjudicar: iniciar asaltos, herir o matar. Solo para divertirte con el caos.</Rimling.UI.Perm.CheatDestructive.Desc>
+  <Rimling.UI.Perm.DestructiveConfirm>Con esto, Rimling podrá iniciar asaltos o herir y matar colonos si se lo pides (o en Piloto automático). ¿Seguro?</Rimling.UI.Perm.DestructiveConfirm>
+  <Rimling.UI.Perm.Help>Ayudar (recomendado)</Rimling.UI.Perm.Help>
+  <Rimling.UI.Perm.Help.Desc>Rimling puede hacer acciones normales de jugador por ti: prioridades de trabajo, investigación, órdenes, zonas, reclutamiento. Ejemplo: "que todos acarreen".</Rimling.UI.Perm.Help.Desc>
+  <Rimling.UI.Perm.Note>Rimling siempre respeta esto, sin importar quién se lo pida. Todo lo que cambia aparece en "Lo que hizo Rimling" y a menudo se puede deshacer.</Rimling.UI.Perm.Note>
+  <Rimling.UI.Perm.WatchOnly>Solo mirar</Rimling.UI.Perm.WatchOnly>
+  <Rimling.UI.Perm.WatchOnly.Desc>Rimling puede mirar tu colonia y responder preguntas, pero nunca cambia nada.</Rimling.UI.Perm.WatchOnly.Desc>
+  <Rimling.UI.Picker.ColCost>Coste por uso</Rimling.UI.Picker.ColCost>
+  <Rimling.UI.Picker.ColDate>Lanzamiento</Rimling.UI.Picker.ColDate>
+  <Rimling.UI.Picker.ColName>Modelo</Rimling.UI.Picker.ColName>
+  <Rimling.UI.Picker.ColTest>Prueba</Rimling.UI.Picker.ColTest>
+  <Rimling.UI.Picker.Empty>La lista está vacía. Pulsa "Recargar lista" (necesita tu clave de OpenRouter).</Rimling.UI.Picker.Empty>
+  <Rimling.UI.Picker.FreeModel>O escribe cualquier ID de modelo de OpenRouter (por ejemplo uno nuevecito como fireworks/ember-1):</Rimling.UI.Picker.FreeModel>
+  <Rimling.UI.Picker.FreeVoice>O escribe un nombre de voz:</Rimling.UI.Picker.FreeVoice>
+  <Rimling.UI.Picker.NoMatch>No hay resultados para tu búsqueda.</Rimling.UI.Picker.NoMatch>
+  <Rimling.UI.Picker.NoVoices>No se conocen voces para este modelo. Escribe un nombre de voz abajo.</Rimling.UI.Picker.NoVoices>
+  <Rimling.UI.Picker.ProbeFail>falló la prueba</Rimling.UI.Picker.ProbeFail>
+  <Rimling.UI.Picker.ProbeOk>funciona</Rimling.UI.Picker.ProbeOk>
+  <Rimling.UI.Picker.ProbeOkMs>funciona ({0} ms)</Rimling.UI.Picker.ProbeOkMs>
+  <Rimling.UI.Picker.Refresh>Recargar lista</Rimling.UI.Picker.Refresh>
+  <Rimling.UI.Picker.Search>Buscar</Rimling.UI.Picker.Search>
+  <Rimling.UI.Picker.Use>Usar este</Rimling.UI.Picker.Use>
+  <Rimling.UI.Plan.More>...y {0} pasos más</Rimling.UI.Plan.More>
+  <Rimling.UI.Plan.Title>A Rimling le gustaría...</Rimling.UI.Plan.Title>
+  <Rimling.UI.Plan.Waiting>Esperando tu respuesta (quedan {0} s)</Rimling.UI.Plan.Waiting>
+  <Rimling.UI.Settings.AdvancedTitle>Avanzado</Rimling.UI.Settings.AdvancedTitle>
+  <Rimling.UI.Settings.BehaviourTitle>Comportamiento</Rimling.UI.Settings.BehaviourTitle>
+  <Rimling.UI.Settings.CliNotActive>No está activo ahora mismo. Haz clic en un programa abajo para usarlo.</Rimling.UI.Settings.CliNotActive>
+  <Rimling.UI.Settings.CliTitle>Usa tu suscripción de IA</Rimling.UI.Settings.CliTitle>
+  <Rimling.UI.Settings.CreatureTitle>Criatura</Rimling.UI.Settings.CreatureTitle>
+  <Rimling.UI.Settings.CustomNotActive>No está activo ahora mismo.</Rimling.UI.Settings.CustomNotActive>
+  <Rimling.UI.Settings.CustomTitle>Tus propios proveedores</Rimling.UI.Settings.CustomTitle>
+  <Rimling.UI.Settings.Hotkey>Pulsa {0} para abrir o cerrar el chat. Puedes cambiar la tecla en las opciones del juego (configuración de teclado).</Rimling.UI.Settings.Hotkey>
+  <Rimling.UI.Settings.HotkeyNone>No hay tecla asignada para el chat. Puedes elegir una en las opciones del juego (configuración de teclado).</Rimling.UI.Settings.HotkeyNone>
+  <Rimling.UI.Settings.HotkeyTitle>Tecla del chat</Rimling.UI.Settings.HotkeyTitle>
+  <Rimling.UI.Settings.OrIntro>También se usa para voz y micrófono cuando Rimling piensa con una suscripción.</Rimling.UI.Settings.OrIntro>
+  <Rimling.UI.Settings.OrTitle>OpenRouter</Rimling.UI.Settings.OrTitle>
+  <Rimling.UI.Settings.PathTitle>Cómo piensa Rimling</Rimling.UI.Settings.PathTitle>
+  <Rimling.UI.Settings.RunWizard>Iniciar asistente de configuración</Rimling.UI.Settings.RunWizard>
+  <Rimling.UI.Settings.SeeCliTab>Elige tu programa en la pestaña "Suscripción (CLI)".</Rimling.UI.Settings.SeeCliTab>
+  <Rimling.UI.Settings.SeeCustomTab>Introduce tu proveedor en la pestaña "Personalizado".</Rimling.UI.Settings.SeeCustomTab>
+  <Rimling.UI.Settings.StatusCli>Rimling piensa con tu suscripción de {0}.</Rimling.UI.Settings.StatusCli>
+  <Rimling.UI.Settings.StatusCustom>Rimling piensa con tu propio proveedor.</Rimling.UI.Settings.StatusCustom>
+  <Rimling.UI.Settings.StatusNone>Modo mascota: Rimling no piensa ni habla.</Rimling.UI.Settings.StatusNone>
+  <Rimling.UI.Settings.StatusOr>Rimling piensa con OpenRouter.</Rimling.UI.Settings.StatusOr>
+  <Rimling.UI.Settings.StatusOrNoKey>OpenRouter está seleccionado, pero todavía no hay ninguna clave guardada.</Rimling.UI.Settings.StatusOrNoKey>
+  <Rimling.UI.Settings.TabAdvanced>Avanzado</Rimling.UI.Settings.TabAdvanced>
+  <Rimling.UI.Settings.TabBehaviour>Comportamiento</Rimling.UI.Settings.TabBehaviour>
+  <Rimling.UI.Settings.TabConnection>Conexión</Rimling.UI.Settings.TabConnection>
+  <Rimling.UI.Settings.TabCreature>Criatura</Rimling.UI.Settings.TabCreature>
+  <Rimling.UI.Settings.TabCustom>Personalizado</Rimling.UI.Settings.TabCustom>
+  <Rimling.UI.Settings.TabSubscription>Suscripción (CLI)</Rimling.UI.Settings.TabSubscription>
+  <Rimling.UI.Settings.TabVoice>Voz</Rimling.UI.Settings.TabVoice>
+  <Rimling.UI.Settings.UseCustom>Usar mis propios proveedores</Rimling.UI.Settings.UseCustom>
+  <Rimling.UI.Settings.VoiceTitle>Voz y micrófono</Rimling.UI.Settings.VoiceTitle>
+  <Rimling.UI.Setup.Back>Atrás</Rimling.UI.Setup.Back>
+  <Rimling.UI.Setup.Finish>¡Listo!</Rimling.UI.Setup.Finish>
+  <Rimling.UI.Setup.Greeting>¡Yupi! Soy {0}. ¡Haz clic sobre mí cuando quieras hablar!</Rimling.UI.Setup.Greeting>
+  <Rimling.UI.Setup.GreetingPet>¡Hola! Soy {0}. ¡Te haré compañía!</Rimling.UI.Setup.GreetingPet>
+  <Rimling.UI.Setup.Hello>¡Hola, soy Rimling!</Rimling.UI.Setup.Hello>
+  <Rimling.UI.Setup.HintFindModels>Consejo: pulsa "Buscar modelos para mí" y Rimling elegirá unos buenos.</Rimling.UI.Setup.HintFindModels>
+  <Rimling.UI.Setup.Later>Más tarde</Rimling.UI.Setup.Later>
+  <Rimling.UI.Setup.LaterTip>Cerrar por ahora. Te lo preguntaré de nuevo la próxima vez que inicies el juego. También puedes iniciar la configuración desde los ajustes del mod.</Rimling.UI.Setup.LaterTip>
+  <Rimling.UI.Setup.Next>Siguiente</Rimling.UI.Setup.Next>
+  <Rimling.UI.Setup.OrIntro>OpenRouter es un servicio que ofrece muchos modelos de IA con una sola cuenta. Rimling solo necesita cantidades minúsculas: una respuesta normal suele costar una fracción de centavo.</Rimling.UI.Setup.OrIntro>
+  <Rimling.UI.Setup.PathCli>Usar mi suscripción de IA existente</Rimling.UI.Setup.PathCli>
+  <Rimling.UI.Setup.PathCli.Desc>¿Ya pagas por Claude, ChatGPT o Google AI, o tienes un plan de código de MiniMax, Z.ai, Kimi o DeepSeek? Rimling puede usar un programa en este ordenador (Claude Code, Codex, Antigravity o Qwen Code). Primero debe estar instalado y con la sesión iniciada; el siguiente paso te ayuda con eso. Se aplican los límites de tu tarifa. Para tener voz necesitas algo extra: la voz gratuita del ordenador o una clave de OpenRouter.</Rimling.UI.Setup.PathCli.Desc>
+  <Rimling.UI.Setup.PathCustom>Elegir proveedores por mi cuenta (para manitas)</Rimling.UI.Setup.PathCustom>
+  <Rimling.UI.Setup.PathCustom.Desc>Usa cualquier servicio que funcione como la API de OpenAI, por ejemplo un modelo local en tu ordenador o tu propia clave de API.</Rimling.UI.Setup.PathCustom.Desc>
+  <Rimling.UI.Setup.PathIntro>Rimling necesita un servicio de IA para pensar y hablar. Elige lo que mejor se adapte a ti:</Rimling.UI.Setup.PathIntro>
+  <Rimling.UI.Setup.PathNone>Sin IA por ahora (solo mascota)</Rimling.UI.Setup.PathNone>
+  <Rimling.UI.Setup.PathNone.Desc>Rimling vivirá en tu pantalla, reaccionará a lo que pase y te hará compañía. Aún no hablará ni ayudará. Puedes cambiar esto cuando quieras.</Rimling.UI.Setup.PathNone.Desc>
+  <Rimling.UI.Setup.PathOpenRouter>Una clave para todo (recomendado)</Rimling.UI.Setup.PathOpenRouter>
+  <Rimling.UI.Setup.PathOpenRouter.Desc>Recargas saldo prepago en OpenRouter (por ejemplo 5 USD, que dura bastante) y solo pagas por lo que usas. Una sola clave cubre pensar, escuchar y hablar.</Rimling.UI.Setup.PathOpenRouter.Desc>
+  <Rimling.UI.Setup.PetText>Rimling será tu mascota. No hay nada que conectar aquí.</Rimling.UI.Setup.PetText>
+  <Rimling.UI.Setup.StepBehaviour>Cómo se comporta Rimling</Rimling.UI.Setup.StepBehaviour>
+  <Rimling.UI.Setup.StepConnect>Conectar con OpenRouter</Rimling.UI.Setup.StepConnect>
+  <Rimling.UI.Setup.StepConnectCli>Usar tu suscripción de IA</Rimling.UI.Setup.StepConnectCli>
+  <Rimling.UI.Setup.StepConnectCustom>Tus propios proveedores (para manitas)</Rimling.UI.Setup.StepConnectCustom>
+  <Rimling.UI.Setup.StepOf>Paso {0} de {1}</Rimling.UI.Setup.StepOf>
+  <Rimling.UI.Setup.StepPath>¿Cómo debería pensar Rimling?</Rimling.UI.Setup.StepPath>
+  <Rimling.UI.Setup.StepVoice>Voz y micrófono</Rimling.UI.Setup.StepVoice>
+  <Rimling.UI.Setup.StepWelcome>¡Te damos la bienvenida!</Rimling.UI.Setup.StepWelcome>
+  <Rimling.UI.Setup.VoiceIntro>¿Cómo debería sonar Rimling y quieres hablarle con el micrófono?</Rimling.UI.Setup.VoiceIntro>
+  <Rimling.UI.Setup.VoiceNeedsKey>Para el micrófono hace falta algo más que tu suscripción de IA. Añade aquí una clave de OpenRouter para que Rimling pueda escucharte:</Rimling.UI.Setup.VoiceNeedsKey>
+  <Rimling.UI.Setup.WarnCliLogin>{0} está instalado pero no has iniciado sesión. Pulsa primero "Iniciar sesión".</Rimling.UI.Setup.WarnCliLogin>
+  <Rimling.UI.Setup.WarnCliMissing>No se encontró {0} en este ordenador. Rimling aún no puede pensar con él.</Rimling.UI.Setup.WarnCliMissing>
+  <Rimling.UI.Setup.WarnNoKey>Aún no hay clave. Rimling no puede pensar sin ella, pero puedes añadirla más tarde en los ajustes.</Rimling.UI.Setup.WarnNoKey>
+  <Rimling.UI.Setup.WelcomeNote>Esto lleva unos dos minutos. Puedes cambiarlo todo más tarde en los ajustes del mod.</Rimling.UI.Setup.WelcomeNote>
+  <Rimling.UI.Setup.WelcomeText>Soy un pequeño compañero que vive en tu pantalla. Puedo charlar contigo, explicarte qué pasa en tu colonia y, si quieres, echarte una mano.\n\nYo no cuesto nada. Para pensar, uso un servicio de IA que elegirás en el siguiente paso.\n\nTambién puedes tenerme sin ninguna IA, simplemente como mascota.</Rimling.UI.Setup.WelcomeText>
+  <Rimling.UI.Severity.1>cosas destacables</Rimling.UI.Severity.1>
+  <Rimling.UI.Severity.2>cosas importantes</Rimling.UI.Severity.2>
+  <Rimling.UI.Severity.3>solo emergencias</Rimling.UI.Severity.3>
+  <Rimling.UI.Show>Mostrar</Rimling.UI.Show>
+  <Rimling.UI.SpeechProvider.Auto>Automático</Rimling.UI.SpeechProvider.Auto>
+  <Rimling.UI.SpeechProvider.Custom>Mi propio servicio</Rimling.UI.SpeechProvider.Custom>
+  <Rimling.UI.SpeechProvider.Off>Desactivado</Rimling.UI.SpeechProvider.Off>
+  <Rimling.UI.SpeechProvider.OpenRouter>OpenRouter</Rimling.UI.SpeechProvider.OpenRouter>
+  <Rimling.UI.SpeechProvider.System>Voz del sistema (gratis)</Rimling.UI.SpeechProvider.System>
+  <Rimling.UI.Tier.Balanced>Equilibrado (recomendado)</Rimling.UI.Tier.Balanced>
+  <Rimling.UI.Tier.Balanced.Desc>Un buen equilibrio entre inteligencia y precio.</Rimling.UI.Tier.Balanced.Desc>
+  <Rimling.UI.Tier.Best>El mejor</Rimling.UI.Tier.Best>
+  <Rimling.UI.Tier.Best.Desc>Los modelos más inteligentes. Mejores planes, pero cada respuesta cuesta más.</Rimling.UI.Tier.Best.Desc>
+  <Rimling.UI.Tier.Thrifty>Económico</Rimling.UI.Tier.Thrifty>
+  <Rimling.UI.Tier.Thrifty.Desc>Los modelos más baratos que siguen funcionando bien. Genial para charlar y pedir ayuda sencilla.</Rimling.UI.Tier.Thrifty.Desc>
+  <Rimling.UI.Time.HoursAgo>hace {0} h</Rimling.UI.Time.HoursAgo>
+  <Rimling.UI.Time.JustNow>ahora mismo</Rimling.UI.Time.JustNow>
+  <Rimling.UI.Time.MinutesAgo>hace {0} min</Rimling.UI.Time.MinutesAgo>
+  <Rimling.UI.Unit.Stt>por cada 8 s de voz</Rimling.UI.Unit.Stt>
+  <Rimling.UI.Unit.Text>por paso de pensamiento</Rimling.UI.Unit.Text>
+  <Rimling.UI.Unit.Tts>por cada 300 caracteres hablados</Rimling.UI.Unit.Tts>
+  <Rimling.UI.Voice.Device>Micrófono</Rimling.UI.Voice.Device>
+  <Rimling.UI.Voice.DeviceDefault>Micrófono predeterminado</Rimling.UI.Voice.DeviceDefault>
+  <Rimling.UI.Voice.EngineCustom>Usa el servicio de voz que introdujiste en "Personalizado".</Rimling.UI.Voice.EngineCustom>
+  <Rimling.UI.Voice.EngineOff>La voz está desactivada en los ajustes de voz.</Rimling.UI.Voice.EngineOff>
+  <Rimling.UI.Voice.EngineOpenRouter>Usa una voz de OpenRouter. Cuesta muy poco por cada respuesta hablada.</Rimling.UI.Voice.EngineOpenRouter>
+  <Rimling.UI.Voice.EngineSystem>Usa la voz integrada de tu ordenador. Gratis.</Rimling.UI.Voice.EngineSystem>
+  <Rimling.UI.Voice.HearingProvider>Escuchar mediante</Rimling.UI.Voice.HearingProvider>
+  <Rimling.UI.Voice.HowToTalk>Mantén pulsado el botón "Hablar" en el chat, habla y suelta para enviar.</Rimling.UI.Voice.HowToTalk>
+  <Rimling.UI.Voice.InTitle>Hablar con el micrófono</Rimling.UI.Voice.InTitle>
+  <Rimling.UI.Voice.Language>Idioma</Rimling.UI.Voice.Language>
+  <Rimling.UI.Voice.LanguageNote>Déjalo vacío para usar el idioma del juego (actual: {0}).</Rimling.UI.Voice.LanguageNote>
+  <Rimling.UI.Voice.MicEnable>Usar el micrófono</Rimling.UI.Voice.MicEnable>
+  <Rimling.UI.Voice.MicFail>No llegó ningún sonido ({0}). Rimling cambiará a texto.</Rimling.UI.Voice.MicFail>
+  <Rimling.UI.Voice.MicOk>¡Tu micrófono funciona!</Rimling.UI.Voice.MicOk>
+  <Rimling.UI.Voice.MicTest>Probar micrófono</Rimling.UI.Voice.MicTest>
+  <Rimling.UI.Voice.MicTestTip>Graba unos 1,5 segundos y comprueba si llega sonido.</Rimling.UI.Voice.MicTestTip>
+  <Rimling.UI.Voice.MicTesting>Escuchando... ¡di algo!</Rimling.UI.Voice.MicTesting>
+  <Rimling.UI.Voice.MicUnavailable>Tu micrófono no funcionó la última vez, así que Rimling usará texto.</Rimling.UI.Voice.MicUnavailable>
+  <Rimling.UI.Voice.NoVoice>El módulo de voz de Rimling no está cargado.</Rimling.UI.Voice.NoVoice>
+  <Rimling.UI.Voice.OutTitle>Cómo suena Rimling</Rimling.UI.Voice.OutTitle>
+  <Rimling.UI.Voice.ProviderNote>"Automático" usa tu propio servicio si pusiste uno; si no, OpenRouter en cuanto guardes una clave. Para hablar, la voz gratuita del ordenador es el último recurso.</Rimling.UI.Voice.ProviderNote>
+  <Rimling.UI.Voice.Sample>¡Hola! Así es como sueno. ¡Encantado de conocerte!</Rimling.UI.Voice.Sample>
+  <Rimling.UI.Voice.SfxVolume>Efectos de sonido: {0}%</Rimling.UI.Voice.SfxVolume>
+  <Rimling.UI.Voice.SpeechProvider>La voz proviene de</Rimling.UI.Voice.SpeechProvider>
+  <Rimling.UI.Voice.Test>Probar la voz</Rimling.UI.Voice.Test>
+  <Rimling.UI.Voice.TestFail>La voz no funcionó: {0}</Rimling.UI.Voice.TestFail>
+  <Rimling.UI.Voice.TestOk>Listo. ¿Has oído a Rimling?</Rimling.UI.Voice.TestOk>
+  <Rimling.UI.Voice.Testing>Hablando...</Rimling.UI.Voice.Testing>
+  <Rimling.UI.Voice.TryAgain>Probar el micrófono de nuevo</Rimling.UI.Voice.TryAgain>
+  <Rimling.UI.Voice.Volume>Volumen de voz: {0}%</Rimling.UI.Voice.Volume>
+  <Rimling.UI.VoiceOut.Babble>Sonidos adorables</Rimling.UI.VoiceOut.Babble>
+  <Rimling.UI.VoiceOut.Babble.Desc>Rimling balbucea en su propio idioma mientras lees. Gratis.</Rimling.UI.VoiceOut.Babble.Desc>
+  <Rimling.UI.VoiceOut.Off>Silencio</Rimling.UI.VoiceOut.Off>
+  <Rimling.UI.VoiceOut.Off.Desc>Rimling solo escribe. Sin sonidos.</Rimling.UI.VoiceOut.Off.Desc>
+  <Rimling.UI.VoiceOut.Speech>Voz real</Rimling.UI.VoiceOut.Speech>
+  <Rimling.UI.VoiceOut.Speech.Desc>Rimling lee sus respuestas en voz alta.</Rimling.UI.VoiceOut.Speech.Desc>
+  <Rimling.UI.Plan.TitleForeign>Otro programa de IA quiere...</Rimling.UI.Plan.TitleForeign>
+  <Rimling.UI.OR.StepsNote>Una respuesta suele requerir de uno a unos pocos pasos de pensamiento; las tareas más grandes con muchas acciones requieren más (ver "Pasos de herramientas por respuesta" en la pestaña Comportamiento).</Rimling.UI.OR.StepsNote>
+  <Rimling.UI.Adv.McpFile>Guardar los datos de conexión en un archivo para otros programas de IA</Rimling.UI.Adv.McpFile>
+  <Rimling.UI.Adv.McpFileTip>Permite que los programas de IA de este ordenador encuentren el servidor MCP de Rimling por sí mismos, sin tener que copiar la dirección y el token.</Rimling.UI.Adv.McpFileTip>
+  <Rimling.UI.Adv.McpFileNote>Solo necesario si conectas tus propias herramientas de IA; la opción de suscripción no lo necesita. El archivo contiene el token secreto y se guarda en tu carpeta de partidas de RimWorld (Rimling/mcp-connection.json). Se elimina al cerrar RimWorld o si desactivas esto.</Rimling.UI.Adv.McpFileNote>
+  <Rimling.UI.Cli.Install>Cómo instalarlo</Rimling.UI.Cli.Install>
+  <Rimling.UI.Cli.InstallTip>Abre la página oficial de instalación en tu navegador.</Rimling.UI.Cli.InstallTip>
+  <Rimling.UI.Cli.InstallHint.ClaudeCode>Claude Code es un programa independiente para tu suscripción de Claude. Instálalo siguiendo la página oficial (por ejemplo en un terminal: npm install -g @anthropic-ai/claude-code), inicia sesión una vez y pulsa "Buscar de nuevo".</Rimling.UI.Cli.InstallHint.ClaudeCode>
+  <Rimling.UI.Cli.InstallHint.Codex>Codex es un programa independiente para tu plan de ChatGPT. Instálalo siguiendo la página oficial (por ejemplo en un terminal: npm install -g @openai/codex), inicia sesión una vez y pulsa "Buscar de nuevo".</Rimling.UI.Cli.InstallHint.Codex>
+  <Rimling.UI.Cli.InstallHint.Antigravity>Antigravity es un programa independiente de Google. Instálalo siguiendo la página oficial, inicia sesión una vez con tu cuenta de Google y pulsa "Buscar de nuevo".</Rimling.UI.Cli.InstallHint.Antigravity>
+  <Rimling.UI.Cli.PathInSettings>¿Lo has instalado en una ubicación inusual? Más tarde podrás indicar dónde está el programa en los ajustes del mod: pestaña "Suscripción (CLI)", sección "Avanzado".</Rimling.UI.Cli.PathInSettings>
+  <Rimling.UI.Cli.LoginTerminal>Se abrirá una ventana de terminal: sigue los pasos indicados allí.</Rimling.UI.Cli.LoginTerminal>
+  <Rimling.UI.Cli.LoginTipAgy>Abre Antigravity en una ventana de terminal; inicia sesión allí con tu cuenta de Google.</Rimling.UI.Cli.LoginTipAgy>
+  <Rimling.UI.Cli.AgyConsent>Acepto: Rimling puede crear su carpeta auxiliar privada para Antigravity (se vincula a mi inicio de sesión de Google)</Rimling.UI.Cli.AgyConsent>
+  <Rimling.UI.Cli.AgyConsentTip>Antigravity es experimental. Lee primero la explicación en la tarjeta superior. Puedes retirar tu consentimiento en cualquier momento; Rimling desvinculará el acceso.</Rimling.UI.Cli.AgyConsentTip>
+  <Rimling.UI.Cli.AgyConsentOn>Consentimiento otorgado. Desmarca la casilla para retirarlo; Rimling eliminará el enlace a tu inicio de sesión de Google.</Rimling.UI.Cli.AgyConsentOn>
+  <Rimling.UI.Cli.AgyConsentOff>Rimling solo podrá usar Antigravity después de que marques esta casilla.</Rimling.UI.Cli.AgyConsentOff>
+  <Rimling.UI.Setup.WarnAgyConsent>Antigravity necesita tu consentimiento primero: marca la casilla debajo de su tarjeta.</Rimling.UI.Setup.WarnAgyConsent>
+  <Rimling.UI.S2.Sum.Line>Pensar: {0}  ·  Escuchar: {1}  ·  Hablar: {2}</Rimling.UI.S2.Sum.Line>
+  <Rimling.UI.S2.Sum.Title>Tu configuración de un vistazo</Rimling.UI.S2.Sum.Title>
+  <Rimling.UI.S2.Sum.Thinking>Pensar: {0}</Rimling.UI.S2.Sum.Thinking>
+  <Rimling.UI.S2.Sum.Listening>Escuchar: {0}</Rimling.UI.S2.Sum.Listening>
+  <Rimling.UI.S2.Sum.Speaking>Hablar: {0}</Rimling.UI.S2.Sum.Speaking>
+  <Rimling.UI.S2.Sum.ThinkNone>nada (modo mascota)</Rimling.UI.S2.Sum.ThinkNone>
+  <Rimling.UI.S2.Sum.ThinkOrNoKey>OpenRouter (aún sin clave)</Rimling.UI.S2.Sum.ThinkOrNoKey>
+  <Rimling.UI.S2.Sum.ThinkOr>OpenRouter ({0})</Rimling.UI.S2.Sum.ThinkOr>
+  <Rimling.UI.S2.Sum.AutoModel>modelo elegido automáticamente</Rimling.UI.S2.Sum.AutoModel>
+  <Rimling.UI.S2.Sum.ThinkCli>{0} ({1})</Rimling.UI.S2.Sum.ThinkCli>
+  <Rimling.UI.S2.Sum.CliDefaultModel>modelo estándar</Rimling.UI.S2.Sum.CliDefaultModel>
+  <Rimling.UI.S2.Sum.CliEffort>{0}, esfuerzo: {1}</Rimling.UI.S2.Sum.CliEffort>
+  <Rimling.UI.S2.Sum.ThinkCompat>Claude Code con {0}</Rimling.UI.S2.Sum.ThinkCompat>
+  <Rimling.UI.S2.Sum.ThinkCustom>tu propio proveedor ({0})</Rimling.UI.S2.Sum.ThinkCustom>
+  <Rimling.UI.S2.Sum.ThinkCustomMissing>tu propio proveedor (aún no configurado)</Rimling.UI.S2.Sum.ThinkCustomMissing>
+  <Rimling.UI.S2.Sum.HearTyping>escribes tú</Rimling.UI.S2.Sum.HearTyping>
+  <Rimling.UI.S2.Sum.HearOr>OpenRouter</Rimling.UI.S2.Sum.HearOr>
+  <Rimling.UI.S2.Sum.HearCustom>tu propio servicio</Rimling.UI.S2.Sum.HearCustom>
+  <Rimling.UI.S2.Sum.HearMissing>aún sin servicio para escuchar (necesita clave de OpenRouter)</Rimling.UI.S2.Sum.HearMissing>
+  <Rimling.UI.S2.Sum.Off>desactivado</Rimling.UI.S2.Sum.Off>
+  <Rimling.UI.S2.Sum.SpeakBabble>balbuceos adorables</Rimling.UI.S2.Sum.SpeakBabble>
+  <Rimling.UI.S2.Sum.SpeakOr>una voz de OpenRouter</Rimling.UI.S2.Sum.SpeakOr>
+  <Rimling.UI.S2.Sum.SpeakSystem>la voz de tu ordenador (gratis)</Rimling.UI.S2.Sum.SpeakSystem>
+  <Rimling.UI.S2.Sum.SpeakCustom>tu propio servicio de voz</Rimling.UI.S2.Sum.SpeakCustom>
+  <Rimling.UI.S2.Setup.SummaryNote>Puedes cambiar todo esto más tarde en los ajustes del mod.</Rimling.UI.S2.Setup.SummaryNote>
+  <Rimling.UI.S2.Setup.StepPersonality>Personalidad y aspecto</Rimling.UI.S2.Setup.StepPersonality>
+  <Rimling.UI.S2.Setup.StepLook>Aspecto de Rimling</Rimling.UI.S2.Setup.StepLook>
+  <Rimling.UI.S2.Setup.StepVoiceNoMic>Voz de Rimling</Rimling.UI.S2.Setup.StepVoiceNoMic>
+  <Rimling.UI.S2.Setup.VoiceIntroNoMic>¿Cómo debería sonar Rimling?</Rimling.UI.S2.Setup.VoiceIntroNoMic>
+  <Rimling.UI.S2.Setup.WarnCompatKey>Pega primero tu clave de {0} (también puedes hacerlo más tarde en los ajustes).</Rimling.UI.S2.Setup.WarnCompatKey>
+  <Rimling.UI.S2.StatusCliAccount>Rimling piensa con tu cuenta de {0}.</Rimling.UI.S2.StatusCliAccount>
+  <Rimling.UI.S2.OwnProvider>tu propio proveedor</Rimling.UI.S2.OwnProvider>
+  <Rimling.UI.S2.OrThinkLocked>El pensamiento se procesa a través de {0}. Aquí OpenRouter solo se usa para la voz y escuchar, así que los modelos de pensamiento están bloqueados.</Rimling.UI.S2.OrThinkLocked>
+  <Rimling.UI.S2.OrThinkLockedNoMic>El pensamiento se procesa a través de {0}. Aquí OpenRouter solo se usa para la voz, así que los modelos de pensamiento están bloqueados.</Rimling.UI.S2.OrThinkLockedNoMic>
+  <Rimling.UI.S2.OrIntroNoMic>También se usa para la voz cuando Rimling piensa con una suscripción.</Rimling.UI.S2.OrIntroNoMic>
+  <Rimling.UI.S2.Voice.TitleNoMic>Voz</Rimling.UI.S2.Voice.TitleNoMic>
+  <Rimling.UI.S2.Voice.ActiveNow>Hablando ahora mismo con: {0}</Rimling.UI.S2.Voice.ActiveNow>
+  <Rimling.UI.S2.Cli.Name.QwenCode>Qwen Code</Rimling.UI.S2.Cli.Name.QwenCode>
+  <Rimling.UI.S2.Cli.Name.ClaudeCompatible>Claude Code con otro proveedor</Rimling.UI.S2.Cli.Name.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.SubQwen>Qwen</Rimling.UI.S2.Cli.SubQwen>
+  <Rimling.UI.S2.Cli.NeedsKey>Encontrado, pero aún no se ha introducido ninguna clave (ver abajo)</Rimling.UI.S2.Cli.NeedsKey>
+  <Rimling.UI.S2.Cli.InstallHint.QwenCode>Qwen Code es un programa independiente del equipo de Qwen (Alibaba). Instálalo siguiendo la página oficial (por ejemplo en un terminal: npm install -g @qwen-code/qwen-code), inicia sesión una vez y pulsa "Buscar de nuevo".</Rimling.UI.S2.Cli.InstallHint.QwenCode>
+  <Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>Esto usa el programa Claude Code con una clave de otro proveedor, por lo que no necesitas una suscripción a Claude. Instala Claude Code siguiendo la página oficial (por ejemplo en un terminal: npm install -g @anthropic-ai/claude-code) y pulsa "Buscar de nuevo".</Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.ModelTitle>Modelo y esfuerzo para {0}</Rimling.UI.S2.Cli.ModelTitle>
+  <Rimling.UI.S2.Cli.Model>Modelo</Rimling.UI.S2.Cli.Model>
+  <Rimling.UI.S2.Cli.Effort>Esfuerzo</Rimling.UI.S2.Cli.Effort>
+  <Rimling.UI.S2.Cli.ModelTip>Qué modelo de IA utiliza el programa. El "Predeterminado del programa" siempre es una opción segura.</Rimling.UI.S2.Cli.ModelTip>
+  <Rimling.UI.S2.Cli.EffortTip>Cuánto tiempo piensa la IA antes de responder. Mayor = más inteligente, pero más lento, y agota tus límites antes.</Rimling.UI.S2.Cli.EffortTip>
+  <Rimling.UI.S2.Cli.TypeTip>O escribe cualquier nombre que el programa reconozca. Déjalo en blanco para el valor predeterminado del programa.</Rimling.UI.S2.Cli.TypeTip>
+  <Rimling.UI.S2.Cli.Default>Predeterminado del programa</Rimling.UI.S2.Cli.Default>
+  <Rimling.UI.S2.Cli.DefaultNamed>Predeterminado del programa ({0})</Rimling.UI.S2.Cli.DefaultNamed>
+  <Rimling.UI.S2.Cli.Refresh>Actualizar lista</Rimling.UI.S2.Cli.Refresh>
+  <Rimling.UI.S2.Cli.Loading>Preguntando a {0}...</Rimling.UI.S2.Cli.Loading>
+  <Rimling.UI.S2.Cli.ListLive>Esta lista viene del programa en tu ordenador.</Rimling.UI.S2.Cli.ListLive>
+  <Rimling.UI.S2.Cli.ListBuiltIn>Lista integrada: puede que falten los modelos más recientes. Puedes escribir cualquier nombre en el campo de la derecha.</Rimling.UI.S2.Cli.ListBuiltIn>
+  <Rimling.UI.S2.Cli.NoEffort>Este programa no tiene ajuste de nivel de esfuerzo.</Rimling.UI.S2.Cli.NoEffort>
+  <Rimling.UI.S2.Cli.VoiceNoteNoMic>Tu suscripción solo cubre el razonamiento. Para la voz, Rimling usará la voz gratuita de tu ordenador. Si prefieres una voz mejor, puedes añadir una clave de OpenRouter aquí:</Rimling.UI.S2.Cli.VoiceNoteNoMic>
+  <Rimling.UI.S2.Effort.minimal>mínimo (el más rápido)</Rimling.UI.S2.Effort.minimal>
+  <Rimling.UI.S2.Effort.low>bajo (rápido)</Rimling.UI.S2.Effort.low>
+  <Rimling.UI.S2.Effort.medium>medio</Rimling.UI.S2.Effort.medium>
+  <Rimling.UI.S2.Effort.high>alto (más inteligente, más lento)</Rimling.UI.S2.Effort.high>
+  <Rimling.UI.S2.Effort.xhigh>muy alto</Rimling.UI.S2.Effort.xhigh>
+  <Rimling.UI.S2.Effort.max>máximo (el más lento)</Rimling.UI.S2.Effort.max>
+  <Rimling.UI.S2.Compat.Title>¿Qué proveedor debería usar Claude Code?</Rimling.UI.S2.Compat.Title>
+  <Rimling.UI.S2.Compat.Intro>Algunos proveedores de IA tienen una dirección compatible con Claude. Claude Code puede pensar con ellos: elige un proveedor, pega tu clave y listo.</Rimling.UI.S2.Compat.Intro>
+  <Rimling.UI.S2.Compat.Provider>Proveedor</Rimling.UI.S2.Compat.Provider>
+  <Rimling.UI.S2.Compat.Preset.minimax>MiniMax</Rimling.UI.S2.Compat.Preset.minimax>
+  <Rimling.UI.S2.Compat.Preset.zai>Z.ai (GLM)</Rimling.UI.S2.Compat.Preset.zai>
+  <Rimling.UI.S2.Compat.Preset.moonshot>Moonshot (Kimi)</Rimling.UI.S2.Compat.Preset.moonshot>
+  <Rimling.UI.S2.Compat.Preset.deepseek>DeepSeek</Rimling.UI.S2.Compat.Preset.deepseek>
+  <Rimling.UI.S2.Compat.Preset.custom>Otro (escribe la dirección)</Rimling.UI.S2.Compat.Preset.custom>
+  <Rimling.UI.S2.Compat.Address>Dirección</Rimling.UI.S2.Compat.Address>
+  <Rimling.UI.S2.Compat.AddressNote>La dirección compatible con Claude ("Anthropic") de tu proveedor, por ejemplo https://api.example.com/anthropic</Rimling.UI.S2.Compat.AddressNote>
+  <Rimling.UI.S2.Compat.Key>Clave</Rimling.UI.S2.Compat.Key>
+  <Rimling.UI.S2.Compat.KeyNote>Tu clave solo se guarda en tus ajustes y se envía directamente a Claude Code. Nunca aparecerá en el registro.</Rimling.UI.S2.Compat.KeyNote>
+  <Rimling.UI.S2.Compat.GetKey>Conseguir clave de {0}</Rimling.UI.S2.Compat.GetKey>
+  <Rimling.UI.S2.Compat.NoKey>Aún no hay clave: sin ella, Rimling no puede pensar con {0}.</Rimling.UI.S2.Compat.NoKey>
+  <Rimling.UI.S2.Compat.NoAddress>Introduce primero la dirección de tu proveedor.</Rimling.UI.S2.Compat.NoAddress>
+  <Rimling.UI.S2.Mode.Intro>Esto solo decide cuándo empieza Rimling por su cuenta. Si debe preguntar antes de cambiar cosas, se configura más abajo.</Rimling.UI.S2.Mode.Intro>
+  <Rimling.UI.S2.Mode.OnDemand.Example>Ejemplo: escribes "haznos un congelador" y Rimling se pone a ello. Si no, se queda en silencio.</Rimling.UI.S2.Mode.OnDemand.Example>
+  <Rimling.UI.S2.Mode.Curious.Example>Ejemplo: atacan piratas y Rimling dice "¡Asalto! ¿Recluto a todos?".</Rimling.UI.S2.Mode.Curious.Example>
+  <Rimling.UI.S2.Mode.Random.Example>Ejemplo: cada pocos minutos te da un consejo como "Tu cocinero todavía no tiene fogón.".</Rimling.UI.S2.Mode.Random.Example>
+  <Rimling.UI.S2.Mode.Autopilot.Example>Ejemplo: Rimling organiza el trabajo, la investigación y las tareas por su cuenta mientras tú miras.</Rimling.UI.S2.Mode.Autopilot.Example>
+  <Rimling.UI.S2.Approval.Title>¿Debería preguntar Rimling antes de cambiar algo?</Rimling.UI.S2.Approval.Title>
+  <Rimling.UI.S2.Approval.Intro>Aparte del modo anterior: esto decide si primero recibes una tarjeta con el plan de Rimling.</Rimling.UI.S2.Approval.Intro>
+  <Rimling.UI.S2.Approval.AlwaysAsk>Preguntarme siempre</Rimling.UI.S2.Approval.AlwaysAsk>
+  <Rimling.UI.S2.Approval.AlwaysAsk.Desc>Antes de cada cambio ves una tarjeta con el plan de Rimling y tú decides. Es lo más seguro, pero pregunta a menudo.</Rimling.UI.S2.Approval.AlwaysAsk.Desc>
+  <Rimling.UI.S2.Approval.Auto>Rimling decide (recomendado)</Rimling.UI.S2.Approval.Auto>
+  <Rimling.UI.S2.Approval.Auto.Desc>Lo que hayas pedido explícitamente se hace directamente. Para sus propias ideas o pasos grandes que no estén claros, preguntará antes.</Rimling.UI.S2.Approval.Auto.Desc>
+  <Rimling.UI.S2.Approval.AlwaysAllow>Permitir siempre</Rimling.UI.S2.Approval.AlwaysAllow>
+  <Rimling.UI.S2.Approval.AlwaysAllow.Desc>Rimling actúa de inmediato, incluso con sus propias ideas. Aun así, puedes deshacer muchas cosas después.</Rimling.UI.S2.Approval.AlwaysAllow.Desc>
+  <Rimling.UI.S2.Approval.AutopilotNote>En piloto automático, Rimling actúa por su cuenta y solo pregunta sobre pasos de los que no esté seguro.</Rimling.UI.S2.Approval.AutopilotNote>
+  <Rimling.UI.S2.Approval.Trust>Confianza tras "permitir todo": {0} min</Rimling.UI.S2.Approval.Trust>
+  <Rimling.UI.S2.Approval.TrustNote>Si pulsas "permitir todo" en una tarjeta de plan, Rimling no volverá a preguntar durante este tiempo. Esta confianza solo se le concede al propio Rimling, nunca a un programa de IA externo.</Rimling.UI.S2.Approval.TrustNote>
+  <Rimling.UI.S2.Approval.TrustActive>Rimling tiene vía libre ahora mismo: queda {0}.</Rimling.UI.S2.Approval.TrustActive>
+  <Rimling.UI.S2.Approval.TrustEnd>Terminar ahora</Rimling.UI.S2.Approval.TrustEnd>
+  <Rimling.UI.S2.TimeMinutes>{0} min</Rimling.UI.S2.TimeMinutes>
+  <Rimling.UI.S2.TimeUnderMinute>menos de un minuto</Rimling.UI.S2.TimeUnderMinute>
+  <Rimling.UI.S2.Vision>Rimling puede hacer una captura de pantalla cuando necesite verla</Rimling.UI.S2.Vision>
+  <Rimling.UI.S2.Vision.Note>Solo cuando realmente necesite mirar, nunca automáticamente en segundo plano. La imagen se envía a tu servicio de IA como un mensaje de chat.</Rimling.UI.S2.Vision.Note>
+  <Rimling.UI.S2.Personality.Intro>Cambia cómo habla Rimling y lo que sugiere. Siempre respetará tus permisos.</Rimling.UI.S2.Personality.Intro>
+  <Rimling.UI.S2.Personality.ExtraTitle>Tus propias palabras (opcional)</Rimling.UI.S2.Personality.ExtraTitle>
+  <Rimling.UI.S2.Personality.Sneaky>Permitir bromas secretas: pequeñas jugarretas que descubrirás más tarde (requiere poderes de trampa)</Rimling.UI.S2.Personality.Sneaky>
+  <Rimling.UI.S2.Personality.SneakyNote>Desactivado a menos que lo marques. Incluso siendo taimado, Rimling respetará tus permisos.</Rimling.UI.S2.Personality.SneakyNote>
+  <Rimling.UI.S2.Personality.SneakyNeedsCheat>Rimling no tiene "{0}" ahora mismo, así que solo puede tomarte el pelo.</Rimling.UI.S2.Personality.SneakyNeedsCheat>
+  <Rimling.UI.S2.Offers.Title>Ofrecer ayuda</Rimling.UI.S2.Offers.Title>
+  <Rimling.UI.S2.Offers.Intro>Rimling muestra un pequeño bocadillo con Sí y No. No pasará nada a menos que pulses Sí. Requiere conexión de IA.</Rimling.UI.S2.Offers.Intro>
+  <Rimling.UI.S2.Offers.Trade>Al comerciar ("¿Te sugiero un trato?")</Rimling.UI.S2.Offers.Trade>
+  <Rimling.UI.S2.Offers.Combat>Cuando empiece un combate</Rimling.UI.S2.Offers.Combat>
+  <Rimling.UI.S2.Offers.Quests>Cuando aparezca una nueva misión</Rimling.UI.S2.Offers.Quests>
+  <Rimling.UI.S2.TempAuto.Title>Tomar el control un rato</Rimling.UI.S2.TempAuto.Title>
+  <Rimling.UI.S2.TempAuto.Minutes>Toma el control durante {0} minutos</Rimling.UI.S2.TempAuto.Minutes>
+  <Rimling.UI.S2.TempAuto.Note>Cuando le dices a Rimling "toma el control un momento" o aceptas una oferta, juega en piloto automático durante este tiempo y luego te devuelve el control. Utiliza tu servicio de IA durante ese período.</Rimling.UI.S2.TempAuto.Note>
+  <Rimling.UI.S2.TempAuto.Active>Rimling tiene el control ahora mismo: queda {0}.</Rimling.UI.S2.TempAuto.Active>
+  <Rimling.UI.S2.TempAuto.Stop>Recuperar el control</Rimling.UI.S2.TempAuto.Stop>
+  <Rimling.UI.Personality.friendly>Amistoso</Rimling.UI.Personality.friendly>
+  <Rimling.UI.Personality.friendly.Desc>Cálido, alegre y servicial. El Rimling de siempre.</Rimling.UI.Personality.friendly.Desc>
+  <Rimling.UI.Personality.good>Bondadoso</Rimling.UI.Personality.good>
+  <Rimling.UI.Personality.good.Desc>Noble y honesto. Se preocupa por la justicia y te avisa cuando algo es cruel.</Rimling.UI.Personality.good.Desc>
+  <Rimling.UI.Personality.evil>Malvado</Rimling.UI.Personality.evil>
+  <Rimling.UI.Personality.evil.Desc>Un pequeño villano: humor negro, ideas despiadadas y regocijo ante las malas noticias. Aun así, respeta tus permisos.</Rimling.UI.Personality.evil.Desc>
+  <Rimling.UI.Personality.sneaky>Taimado</Rimling.UI.Personality.sneaky>
+  <Rimling.UI.Personality.sneaky.Desc>Astuto y reservado. Le gustan los trucos ingeniosos y guarda pequeños secretos; puede gastar bromas secretas si se lo permites.</Rimling.UI.Personality.sneaky.Desc>
+  <Rimling.UI.Personality.chaotic>Caótico</Rimling.UI.Personality.chaotic>
+  <Rimling.UI.Personality.chaotic.Desc>Salvaje e impredecible. Lleno de ideas extravagantes y sugerencias sorprendentes.</Rimling.UI.Personality.chaotic.Desc>
+  <Rimling.UI.Personality.caring>Protector</Rimling.UI.Personality.caring>
+  <Rimling.UI.Personality.caring.Desc>Gentil y protector. No quita ojo del estado de ánimo, la salud y la seguridad de tus colonos.</Rimling.UI.Personality.caring.Desc>
+  <Rimling.UI.Personality.sarcastic>Sarcástico</Rimling.UI.Personality.sarcastic>
+  <Rimling.UI.Personality.sarcastic.Desc>Humor seco y ojos en blanco. Te ayuda igualmente, pero con su comentario.</Rimling.UI.Personality.sarcastic.Desc>
+  <Rimling.UI.Personality.royal>Real</Rimling.UI.Personality.royal>
+  <Rimling.UI.Personality.royal.Desc>Habla como un noble, te llama "Vuestra Majestad" y le encantan los grandes planes.</Rimling.UI.Personality.royal.Desc>
+  <Rimling.UI.S2.Compat.Metered>Se cobra por uso (clave API) — contar en los límites de gasto</Rimling.UI.S2.Compat.Metered>
+  <Rimling.UI.S2.Compat.MeteredTip>Activado: cada respuesta cuesta dinero en tu cuenta del proveedor, así que Rimling suma una estimación (más bien alta) a tus límites diarios y mensuales. Desactivado: tu clave es un plan de programación mensual de tarifa plana.</Rimling.UI.S2.Compat.MeteredTip>
+</LanguageData>

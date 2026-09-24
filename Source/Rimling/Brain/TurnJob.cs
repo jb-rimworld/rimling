@@ -72,6 +72,7 @@ namespace Rimling.Brain
         // In-process calls of this job carry this turn (never registered in AgentTurnContext, so MCP never binds to
         // it): ToolRegistry applies its policy, action budget and TierCap; tools can tell Rimling's own brain apart.
         public AgentTurn LocalTurn;
+        public bool PreGame;                   // started on the new-game setup pages (long step-by-step flows)
         public int ContinueNudges;             // self-check rounds used ("is anything still open?")
         public InputSource Source = InputSource.Text;
         public string Trigger;                 // signal text / wake detail (for history + entry detail)

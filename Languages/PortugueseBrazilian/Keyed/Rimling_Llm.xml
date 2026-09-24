@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Llm.Backend.OpenRouter>OpenRouter</Rimling.Llm.Backend.OpenRouter>
+  <Rimling.Llm.Backend.Custom>Seu próprio provedor de IA</Rimling.Llm.Backend.Custom>
+  <Rimling.Llm.DecimalSeparator>,</Rimling.Llm.DecimalSeparator>
+  <Rimling.Llm.UsdFormat>US$ {0}</Rimling.Llm.UsdFormat>
+  <Rimling.Llm.CentsFormat>{0} centavos</Rimling.Llm.CentsFormat>
+  <Rimling.Llm.CentsTiny>uma fração minúscula de um centavo</Rimling.Llm.CentsTiny>
+  <Rimling.Llm.Ago.Never>nunca</Rimling.Llm.Ago.Never>
+  <Rimling.Llm.Ago.JustNow>agora mesmo</Rimling.Llm.Ago.JustNow>
+  <Rimling.Llm.Ago.Minutes>há {0} minutos</Rimling.Llm.Ago.Minutes>
+  <Rimling.Llm.Ago.Hours>há {0} horas</Rimling.Llm.Ago.Hours>
+  <Rimling.Llm.Ago.Days>há {0} dias</Rimling.Llm.Ago.Days>
+  <Rimling.Llm.Kind.Text>pensar</Rimling.Llm.Kind.Text>
+  <Rimling.Llm.Kind.Tts>falar</Rimling.Llm.Kind.Tts>
+  <Rimling.Llm.Kind.Stt>ouvir</Rimling.Llm.Kind.Stt>
+  <Rimling.Llm.Unit.Text>por etapa de pensamento</Rimling.Llm.Unit.Text>
+  <Rimling.Llm.Unit.Tts>por resposta falada (300 caracteres)</Rimling.Llm.Unit.Tts>
+  <Rimling.Llm.Unit.Stt>por frase falada (8 segundos)</Rimling.Llm.Unit.Stt>
+  <Rimling.Llm.Explain.Main>{0} custa cerca de {1} {2}.</Rimling.Llm.Explain.Main>
+  <Rimling.Llm.Explain.Tested>Passou em um teste rápido ao vivo e respondeu em {0} segundos.</Rimling.Llm.Explain.Tested>
+  <Rimling.Llm.Explain.Tier.Thrifty>Escolhido principalmente pelo preço baixo.</Rimling.Llm.Explain.Tier.Thrifty>
+  <Rimling.Llm.Explain.Tier.Balanced>Escolhido por equilibrar bem preço, velocidade e um criador conhecido.</Rimling.Llm.Explain.Tier.Balanced>
+  <Rimling.Llm.Explain.Tier.Best>Escolhido pela qualidade: criador conhecido, o preço importa menos.</Rimling.Llm.Explain.Tier.Best>
+  <Rimling.Llm.Explain.Fallback>Se falhar, o Rimling muda para o {0} de outra empresa, que custa cerca de {1} {2}.</Rimling.Llm.Explain.Fallback>
+  <Rimling.Llm.Explain.NoFallback>Não há modelo reserva de outra empresa.</Rimling.Llm.Explain.NoFallback>
+  <Rimling.Llm.Explain.Free>Esse modelo é grátis, mas modelos gratuitos costumam ser lentos ou ficar fora do ar.</Rimling.Llm.Explain.Free>
+  <Rimling.Llm.Explain.Widened>Havia poucos modelos novos, então modelos mais antigos (de até 12 meses) foram incluídos.</Rimling.Llm.Explain.Widened>
+  <Rimling.Llm.Explain.None>Nenhum modelo compatível encontrado. Carregue a lista de novo ou libere modelos gratuitos nas configurações.</Rimling.Llm.Explain.None>
+  <Rimling.Llm.Status.NotLoaded>A lista de modelos ainda não foi carregada.</Rimling.Llm.Status.NotLoaded>
+  <Rimling.Llm.Status.Loading>Carregando a lista de modelos do OpenRouter...</Rimling.Llm.Status.Loading>
+  <Rimling.Llm.Status.Testing>Testando os melhores modelos com uma requisição minúscula ({0} de {1})...</Rimling.Llm.Status.Testing>
+  <Rimling.Llm.Status.Loaded>{0} modelos de pensamento, {1} de fala e {2} de escuta disponíveis (atualizado {3}).</Rimling.Llm.Status.Loaded>
+  <Rimling.Llm.Status.Failed>Não foi possível carregar a lista de modelos: {0}</Rimling.Llm.Status.Failed>
+  <Rimling.Llm.Status.KeptOld>A última atualização falhou ({0}), então a lista salva está sendo usada.</Rimling.Llm.Status.KeptOld>
+  <Rimling.Llm.Status.Widened>Para {0}, havia poucos modelos novos, então modelos dos últimos 12 meses também foram incluídos.</Rimling.Llm.Status.Widened>
+  <Rimling.Llm.Status.ProbeNoKey>Teste ao vivo ignorado: conecte uma chave do OpenRouter primeiro.</Rimling.Llm.Status.ProbeNoKey>
+  <Rimling.Llm.Status.ProbeCap>Teste ao vivo interrompido: seu limite de gastos foi atingido.</Rimling.Llm.Status.ProbeCap>
+  <Rimling.Llm.Status.ProbeDone>Teste ao vivo: {0} de {1} modelos passaram (custo {2}).</Rimling.Llm.Status.ProbeDone>
+  <Rimling.Llm.Err.NotSetUp>O Rimling ainda não está conectado a nenhuma IA. Abra as configurações do Rimling para configurá-lo.</Rimling.Llm.Err.NotSetUp>
+  <Rimling.Llm.Err.CliMissing>Não dá para usar sua assinatura do {0} agora (o assistente do Rimling para isso não iniciou).</Rimling.Llm.Err.CliMissing>
+  <Rimling.Llm.Err.Unexpected>Algo deu errado: {0}</Rimling.Llm.Err.Unexpected>
+  <Rimling.Llm.Err.MainThread>Erro interno: uma requisição de IA foi iniciada de um jeito que travaria o jogo. Por favor, relate isso.</Rimling.Llm.Err.MainThread>
+  <Rimling.Llm.Err.NoKey>Nenhuma chave do OpenRouter ainda. Conecte o Rimling ao OpenRouter nas configurações.</Rimling.Llm.Err.NoKey>
+  <Rimling.Llm.Err.NoModel>Nenhum modelo de IA escolhido ainda. Escolha um nas configurações do Rimling.</Rimling.Llm.Err.NoModel>
+  <Rimling.Llm.Err.NoModelLoading>Nenhum modelo de IA escolhido ainda. A lista de modelos ainda está carregando, tente de novo em instantes.</Rimling.Llm.Err.NoModelLoading>
+  <Rimling.Llm.Err.CustomIncomplete>Seu próprio provedor de IA precisa de um endereço e de um nome de modelo nas configurações do Rimling.</Rimling.Llm.Err.CustomIncomplete>
+  <Rimling.Llm.Err.Cancelled>Cancelado.</Rimling.Llm.Err.Cancelled>
+  <Rimling.Llm.Err.Timeout>Tempo esgotado: a IA demorou demais para responder.</Rimling.Llm.Err.Timeout>
+  <Rimling.Llm.Err.Network>Sem conexão com o serviço de IA ({0}). Verifique sua conexão com a internet.</Rimling.Llm.Err.Network>
+  <Rimling.Llm.Err.Unreadable>O serviço de IA enviou uma resposta que o Rimling não consegue ler.</Rimling.Llm.Err.Unreadable>
+  <Rimling.Llm.Err.Empty>A IA enviou uma resposta vazia.</Rimling.Llm.Err.Empty>
+  <Rimling.Llm.Err.CutOff>A resposta foi cortada antes de terminar.</Rimling.Llm.Err.CutOff>
+  <Rimling.Llm.Err.KeyRejected>A chave do OpenRouter foi recusada (401). Conecte o Rimling ao OpenRouter novamente nas configurações.</Rimling.Llm.Err.KeyRejected>
+  <Rimling.Llm.Err.KeyRejectedCustom>Seu provedor de IA recusou a chave (401). Verifique a chave nas configurações do Rimling.</Rimling.Llm.Err.KeyRejectedCustom>
+  <Rimling.Llm.Err.NoCredits>Sem créditos restantes (402). Recarregue sua conta do OpenRouter ou escolha um modelo mais barato.</Rimling.Llm.Err.NoCredits>
+  <Rimling.Llm.Err.NoCreditsCustom>Seu provedor de IA informa que não há créditos restantes (402).</Rimling.Llm.Err.NoCreditsCustom>
+  <Rimling.Llm.Err.Forbidden>O serviço de IA recusou esta requisição (403): {0}</Rimling.Llm.Err.Forbidden>
+  <Rimling.Llm.Err.TooLong>A conversa é longa demais para esse modelo (413). Limpe o chat ou escolha um modelo com mais memória.</Rimling.Llm.Err.TooLong>
+  <Rimling.Llm.Err.RateLimited>Muitas requisições no momento (429). Por favor, aguarde um instante.</Rimling.Llm.Err.RateLimited>
+  <Rimling.Llm.Err.Privacy>Nenhum provedor deste modelo atende à sua configuração de privacidade (sem retenção de dados). Escolha outro modelo ou desative essa opção.</Rimling.Llm.Err.Privacy>
+  <Rimling.Llm.Err.NoToolSupport>Esse modelo não consegue usar as ferramentas do Rimling. Por favor, escolha outro modelo.</Rimling.Llm.Err.NoToolSupport>
+  <Rimling.Llm.Err.ModelUnavailable>Modelo indisponível ({0}). Ele pode ter sido removido, então escolha outro nas configurações.</Rimling.Llm.Err.ModelUnavailable>
+  <Rimling.Llm.Err.BadRequest>O serviço de IA rejeitou a requisição (400): {0}</Rimling.Llm.Err.BadRequest>
+  <Rimling.Llm.Err.ServerError>O serviço de IA está com problemas no momento ({0}). Por favor, tente novamente mais tarde.</Rimling.Llm.Err.ServerError>
+  <Rimling.Llm.Err.Http>O serviço de IA respondeu com o erro {0}: {1}</Rimling.Llm.Err.Http>
+  <Rimling.Llm.Err.BackupAlsoFailed>{0} O modelo reserva também não funcionou.</Rimling.Llm.Err.BackupAlsoFailed>
+  <Rimling.Llm.Err.BudgetHour>O Rimling gastou {0} na última hora e atingiu seu limite de {1}. Ele pode voltar a pensar mais tarde, ou você pode aumentar o limite nas configurações.</Rimling.Llm.Err.BudgetHour>
+  <Rimling.Llm.Err.BudgetDay>O Rimling gastou {0} hoje e atingiu seu limite diário de {1}. Ele pode voltar a pensar amanhã, ou você pode aumentar o limite nas configurações.</Rimling.Llm.Err.BudgetDay>
+  <Rimling.Llm.Err.BudgetAutopilot>O piloto automático gastou {0} na última hora e atingiu o limite de {1}. Ele vai fazer uma pausa por enquanto.</Rimling.Llm.Err.BudgetAutopilot>
+  <Rimling.Llm.Auth.AlreadyRunning>Uma conexão com o OpenRouter já está em andamento. Conclua-a no seu navegador.</Rimling.Llm.Auth.AlreadyRunning>
+  <Rimling.Llm.Auth.NoPort>Não foi possível abrir uma porta local ({0}-{1}) para receber a chave. Feche os programas que usam essas portas ou cole a chave manualmente.</Rimling.Llm.Auth.NoPort>
+  <Rimling.Llm.Auth.Timeout>Nenhuma resposta do navegador em 5 minutos. Por favor, tente de novo.</Rimling.Llm.Auth.Timeout>
+  <Rimling.Llm.Auth.Cancelled>Conexão cancelada.</Rimling.Llm.Auth.Cancelled>
+  <Rimling.Llm.Auth.Denied>O OpenRouter não concedeu permissão ({0}).</Rimling.Llm.Auth.Denied>
+  <Rimling.Llm.Auth.ExchangeFailed>Não foi possível obter a chave do OpenRouter: {0}</Rimling.Llm.Auth.ExchangeFailed>
+  <Rimling.Llm.Auth.Failed>A conexão com o OpenRouter falhou: {0}</Rimling.Llm.Auth.Failed>
+  <Rimling.Llm.Auth.PageOkTitle>Conectado!</Rimling.Llm.Auth.PageOkTitle>
+  <Rimling.Llm.Auth.PageOkBody>O Rimling agora está conectado ao OpenRouter. Você pode fechar esta aba e voltar ao RimWorld.</Rimling.Llm.Auth.PageOkBody>
+  <Rimling.Llm.Auth.PageFailTitle>Não deu certo</Rimling.Llm.Auth.PageFailTitle>
+  <Rimling.Llm.Auth.PageFailBody>O Rimling não conseguiu concluir a conexão. Por favor, volte ao RimWorld e tente de novo.</Rimling.Llm.Auth.PageFailBody>
+  <Rimling.Llm.Key.Empty>Nenhuma chave inserida.</Rimling.Llm.Key.Empty>
+  <Rimling.Llm.Key.Ok>A chave funciona. Usado até agora: {0}. Ainda disponível: {1}.</Rimling.Llm.Key.Ok>
+  <Rimling.Llm.Key.OkNoLimit>A chave funciona. Usado até agora: {0}. Esta chave não tem limite de gastos próprio.</Rimling.Llm.Key.OkNoLimit>
+  <Rimling.Llm.Key.Failed>Não foi possível verificar a chave: {0}</Rimling.Llm.Key.Failed>
+  <Rimling.Llm.Cli.ClaudeCompatible>Claude Code (outro provedor)</Rimling.Llm.Cli.ClaudeCompatible>
+</LanguageData>

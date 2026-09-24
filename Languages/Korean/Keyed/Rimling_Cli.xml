@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+  <Rimling.Cli.Name.QwenCode>Qwen Code</Rimling.Cli.Name.QwenCode>
+  <Rimling.Cli.Name.ClaudeCompatible>다른 제공자를 사용하는 Claude Code</Rimling.Cli.Name.ClaudeCompatible>
+  <Rimling.Cli.Compat.Name.minimax>MiniMax</Rimling.Cli.Compat.Name.minimax>
+  <Rimling.Cli.Compat.Name.zai>Z.ai (GLM)</Rimling.Cli.Compat.Name.zai>
+  <Rimling.Cli.Compat.Name.moonshot>Moonshot (Kimi)</Rimling.Cli.Compat.Name.moonshot>
+  <Rimling.Cli.Compat.Name.deepseek>DeepSeek</Rimling.Cli.Compat.Name.deepseek>
+  <Rimling.Cli.Compat.Name.custom>기타 (주소 직접 입력)</Rimling.Cli.Compat.Name.custom>
+  <Rimling.Cli.Compat.YourProvider>지정한 제공자</Rimling.Cli.Compat.YourProvider>
+  <Rimling.Cli.Status.Looking>이 컴퓨터에서 {0} 찾는 중…</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>이 컴퓨터에 {0}이(가) 설치되어 있지 않거나 Rimling이 찾지 못했어요. 직접 설치하거나 설정에서 위치를 입력해 주세요.</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>{0}의 위치로 입력한 경로가 존재하지 않아요.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>{0}을(를) 찾았지만 응답이 없어요. 다시 시도하거나 재설치해 보세요.</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1} 준비가 완료되었고 로그인되어 있어요.</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1} 준비가 완료되었고 로그인되어 있어요 ({2}).</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0}이(가) 설치되어 있지만 아직 로그인하지 않았어요. “로그인”을 눌러 주세요.</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>{0} {1}을(를) 찾았어요. 로그인되어 있는지는 Rimling이 확인할 수 없으니, 일단 한번 사용해 보세요.</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>{0} {1}을(를) 찾았어요. 실험적인 기능이라 먼저 동의가 필요해요. 아래 설명을 읽어보세요.</Rimling.Cli.Status.AgyNeedsConsent>
+  <Rimling.Cli.Status.QwenReady>{0} {1}을(를) 찾았고, 제공자 설정도 완료되어 있어요.</Rimling.Cli.Status.QwenReady>
+  <Rimling.Cli.Status.QwenNotSetUp>{0} {1}을(를) 찾았지만 아직 제공자가 설정되지 않았어요. “로그인”을 누르면 Qwen Code 창이 열려요. 거기에 /auth를 입력하고 제공자를 선택해 주세요.</Rimling.Cli.Status.QwenNotSetUp>
+  <Rimling.Cli.Status.CompatReady>{0} {1} 준비가 완료되었고 {2}와 대화할 수 있어요.</Rimling.Cli.Status.CompatReady>
+  <Rimling.Cli.Status.CompatFound>{0} {1}을(를) 찾았어요.</Rimling.Cli.Status.CompatFound>
+  <Rimling.Cli.Login.Success>{0}에 로그인되었어요. 이제 Rimling에서 사용할 수 있어요.</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>{0} 로그인에 실패했어요. 다시 시도하거나, 직접 터미널을 열고 {1}을(를) 입력한 뒤 안내에 따라보세요.</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>{0} 로그인 시간이 너무 오래 걸렸어요. 준비되면 언제든 다시 시도해 보세요.</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>{0} 터미널 창이 열렸어요. 거기서 로그인하고 창을 닫은 뒤, “다시 찾기”를 눌러 주세요.</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimling이 {0} 터미널 창을 열지 못했어요. 직접 터미널을 열고 {1}을(를) 입력해 로그인해 주세요.</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>이미 {0} 로그인이 진행 중이에요. 브라우저를 확인해 보세요.</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>브라우저 창이 열리지 않았다면 이 주소로 접속해 보세요: {0}</Rimling.Cli.Login.VisitUrl>
+  <Rimling.Cli.Login.QwenTerminal>{0} 터미널 창이 열렸어요. 거기에 /auth를 입력하고 제공자를 고른 뒤 안내를 따라주세요. 창을 닫은 다음 “다시 찾기”를 눌러 주세요.</Rimling.Cli.Login.QwenTerminal>
+  <Rimling.Cli.Login.CompatReady>{0} 키가 입력되었어요. 이제 Rimling에서 사용할 수 있어요.</Rimling.Cli.Login.CompatReady>
+  <Rimling.Cli.Login.CompatKeyPage>브라우저에서 {0} 키를 발급받을 수 있는 페이지를 열고 있어요 ({1}). 거기서 키를 복사한 다음 Rimling 설정의 키 필드에 붙여넣어 주세요.</Rimling.Cli.Login.CompatKeyPage>
+  <Rimling.Cli.Explain.ClaudeCode>Rimling은 컴퓨터에 이미 설치되어 있고 Claude 계정으로 로그인된 Claude Code 프로그램을 사용해요. 백그라운드에서 조용히 실행하며 Rimling의 게임 도구만 사용하도록 제한하므로 내 파일에는 전혀 접근하지 않아요.\n\n비용: Claude 구독을 사용하며 해당 이용량 한도에서 차감돼요. 포함된 사용량은 요금제에 따라 다르며 자세한 내용은 Claude 계정에서 확인할 수 있어요.</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimling은 컴퓨터에 이미 설치되어 있고 ChatGPT 계정으로 로그인된 Codex 프로그램을 사용해요. 백그라운드에서 조용히 실행하며 Rimling의 게임 도구만 쓰도록 제한해요. 명령어 실행, 파일 변경, 웹 접속은 일절 하지 않아요.\n\n비용: ChatGPT 요금제의 주간 Codex 한도에서 차감돼요.</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>실험적 기능이에요. Rimling은 Google 계정으로 로그인된 Google의 Antigravity 프로그램(agy)을 사용해요.\n\n비용: Google AI 요금제를 사용해요.\n\n기존 Antigravity 설정을 그대로 보존하기 위해 Rimling은 Google 로그인과 연결되는 전용 보조 폴더를 사용해요. Antigravity는 이 연결을 통해 로그인을 갱신하므로 가끔 로그인 파일이 업데이트될 수 있어요. 이 폴더는 동의하신 경우에만 생성되며, 동의를 취소하면 연결도 다시 제거돼요.\n\n참고: Antigravity는 자체 도구를 갖춘 완전한 AI 어시스턴트예요. Rimling은 비활성화할 수 있는 모든 기능(명령어 실행, 파일 변경, 웹페이지 접속, 웹 검색)을 끄고 개인 폴더 접근을 차단해요. 하지만 Antigravity가 이 컴퓨터의 파일을 읽고 일부를 Google에 전송할 가능성이 있어요. 그래도 괜찮으신 경우에만 동의해 주세요.\n\n주의: Antigravity는 질문 하나당 많은 토큰(보통 13,000~40,000개)을 소모하므로 다른 프로그램보다 요금제 한도가 더 빨리 소진될 수 있어요.</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.QwenCode>실험적 기능 – 아직 실제 Qwen Code 설치 환경에서 테스트되지 않았어요. Rimling은 컴퓨터에 설치된 Qwen Code 프로그램(qwen)을 사용해요. 백그라운드에서 조용히 실행하며 Rimling의 게임 도구만 쓰도록 제한해요. 명령어 실행, 파일 변경, 웹 접속은 일절 하지 않아요.\n\n설정 방법: Qwen Code에는 더 이상 무료 로그인이 제공되지 않아요. 터미널에서 한 번 실행한 뒤 /auth를 입력하고 제공자(예: Alibaba Cloud의 Coding Plan 또는 다른 제공자의 키)를 선택해 주세요. 그러면 Rimling이 거기서 설정한 내용을 그대로 사용해요.\n\n비용: Qwen Code에서 선택한 제공자의 월간 요금제나 사용량 기반 요금제에 따라 해당 제공자에게 직접 비용을 지불해요. Rimling 자체에서 청구하는 추가 비용은 없어요.</Rimling.Cli.Explain.QwenCode>
+  <Rimling.Cli.Explain.ClaudeCompatible>Rimling은 컴퓨터에 있는 Claude Code 프로그램을 사용하지만, Claude 대신 {0}와 대화해요. 오직 Rimling만을 위해 Claude Code를 백그라운드에서 조용히 실행하며, Rimling의 게임 도구만 쓰도록 제한하므로 내 파일에는 전혀 접근하지 않아요. 기존 Claude Code 설정과 Claude 로그인 상태는 그대로 유지돼요.\n\n필요한 것: 이 컴퓨터에 설치된 Claude Code(Claude 계정은 필요 없어요)와 {0}의 키가 필요해요. “로그인”을 눌러 키를 발급받을 수 있는 페이지를 열고, 키 필드에 붙여넣어 주세요.\n\n비용: 직접 준비한 키로 {0}에 비용을 지불해요. 코딩 요금제나 종량제 등 선택한 방식에 따라 청구돼요. Claude 구독은 사용되지 않아요. Rimling은 답변당 비용을 확인할 수 없으니 {0} 웹사이트에서 사용량을 확인해 보세요.\n\n아직 모든 제공자와 실환경 테스트를 거치지는 못했어요. 잘 작동하지 않는다면 키와 주소를 확인해 보세요.</Rimling.Cli.Explain.ClaudeCompatible>
+  <Rimling.Cli.Err.McpOff>Rimling의 MCP 서버가 꺼져 있어요. Rimling 설정의 “고급” 탭에서 “MCP 서버 켜기”를 체크해 주세요.</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>보낼 내용이 없어요.</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>{0}을(를) 시작할 수 없었어요 ({1}).</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>{0}이(가) 예기치 않게 종료되었어요. 다음 메시지를 보낼 때 Rimling이 다시 시작할게요.</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0}이(가) 계속 종료되고 있어요. Rimling이 {1}초 후에 다시 시도할게요.</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0}의 응답 시간이 너무 오래 걸렸어요 ({1}초 초과).</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>취소되었어요.</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0}이(가) 아직 이전 메시지를 처리하고 있어요.</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>{0}에 로그인되어 있지 않아요. Rimling 설정을 열고 “로그인”을 눌러 주세요.</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>현재 {0}의 요금제 사용 한도를 모두 소진했어요. 나중에 다시 시도하거나 설정에서 다른 AI를 선택해 보세요.</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>{0}에서 “{1}” AI 모델을 사용할 수 없어요. Rimling 설정에서 다른 모델을 선택해 보세요.</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0}이(가) Rimling의 MCP 서버에 연결하지 못했어요. 다시 시도하거나 Rimling 설정의 “고급” 탭에서 “서버 재시작”을 눌러 주세요.</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0}에서 문제가 발생했어요: {1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravity는 실험적 기능이라 먼저 동의가 필요해요. Rimling 설정의 “구독 (CLI)” 탭에서 Antigravity 항목 아래의 체크박스를 선택해 주세요.</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>이 컴퓨터에 Antigravity가 로그인되어 있지 않아요. Antigravity를 한 번 열고 Google 계정으로 로그인해 주세요.</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimling이 {0}의 전용 보조 폴더를 설정하지 못했어요 ({1}).</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.AgyPrivate>Rimling이 본인만 열 수 있도록 {0}의 전용 보조 폴더 보안을 설정하지 못했어요. 로그인 정보를 안전하게 보호하기 위해 {0}을(를) 시작하지 않았어요. RimWorld 저장 폴더가 이 컴퓨터의 일반 드라이브에 있는지 확인해 주세요.</Rimling.Cli.Err.AgyPrivate>
+  <Rimling.Cli.Err.CodexForeignTools>{0}에 개인 도구 연결(MCP 서버)이 아직 켜져 있을 수 있으며, Rimling 대화 중에 이를 끌 수 없었어요. 컴퓨터 보안을 유지하기 위해 이 상태로는 {0}을(를) 사용하지 않아요. {0}의 자체 설정에서 해당 연결을 끄거나 Rimling 설정에서 다른 AI를 선택해 주세요.</Rimling.Cli.Err.CodexForeignTools>
+  <Rimling.Cli.Err.QwenNotSetUp>{0}에 아직 제공자가 설정되지 않았어요. Rimling 설정을 열고 “로그인”을 누른 뒤, 열리는 창에 /auth를 입력해 주세요.</Rimling.Cli.Err.QwenNotSetUp>
+  <Rimling.Cli.Err.CompatNoUrl>Rimling 설정의 “구독 (CLI)” 탭에 제공자 주소(기본 URL)를 입력해 주세요.</Rimling.Cli.Err.CompatNoUrl>
+  <Rimling.Cli.Err.CompatNoKey>Rimling 설정의 “구독 (CLI)” 탭에 {0} 키를 입력해 주세요.</Rimling.Cli.Err.CompatNoKey>
+  <Rimling.Cli.Err.CompatKey>{0}에서 키를 수락하지 않았어요. Rimling 설정에서 키와 주소를 확인해 보세요.</Rimling.Cli.Err.CompatKey>
+  <Rimling.Cli.Err.CompatLimit>현재 {0}의 이용 한도를 모두 소진했어요. 나중에 다시 시도하거나 설정에서 다른 AI를 선택해 보세요.</Rimling.Cli.Err.CompatLimit>
+  <Rimling.Cli.Err.CompatModel>{0}에서 “{1}” 모델을 제공하지 않아요. Rimling 설정에서 다른 모델을 선택해 보세요.</Rimling.Cli.Err.CompatModel>
+  <Rimling.Cli.Models.AgyLevels>수준(낮음 / 중간 / 높음)은 AI가 생각하는 시간을 의미해요. 모든 모델이 모든 수준을 지원하지는 않으며, 이 경우 Rimling이 가장 가까운 수준을 선택해요.</Rimling.Cli.Models.AgyLevels>
+  <Rimling.Cli.Models.QwenOwn>모델을 비워두면 Qwen Code에서 선택한 모델을 사용해요.</Rimling.Cli.Models.QwenOwn>
+  <Rimling.Cli.Models.Compat>{0}의 모델 목록이에요. {0}에서 지원하는 다른 모델명을 직접 입력할 수도 있어요.</Rimling.Cli.Models.Compat>
+  <Rimling.Cli.Models.CompatCustom>제공자가 안내한 모델명을 입력해 주세요.</Rimling.Cli.Models.CompatCustom>
+</LanguageData>

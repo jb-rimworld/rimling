@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>{1}の「{0}」をクリック</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>{1}の「{0}」の隣のボタンをクリック</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>{0}のラベルのないボタンをクリック</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>開いているウィンドウのボタンをクリック</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>{1}の「{0}」をクリックした</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>{1}の「{0}」の隣のボタンをクリックした</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>{0}のラベルのないボタンをクリックした</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>開いているウィンドウのボタンをクリックした</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>選択中のコマンドボタン</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>選択中の情報タブ</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>開いているウィンドウ</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>ポート{0}から{1}がすべて使用中だから、RimlingはAIアシスタント用のローカル接続を開けなかったよ。今はClaude Code、Codex、Antigravity経由のチャットが使えないんだ。Rimlingの設定（詳細）で別のポートを選ぶか、RimWorldを再起動してみてね。</Rimling.Mcp.StartFailed>
+</LanguageData>

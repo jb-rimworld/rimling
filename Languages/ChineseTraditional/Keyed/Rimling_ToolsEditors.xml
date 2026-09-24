@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Editors.UndoTooLate>新遊戲已經開始，所以無法再復原了。</Rimling.Editors.UndoTooLate>
+  <Rimling.Editors.UndoGone>因為開局設定已經變動，所以無法再復原了。</Rimling.Editors.UndoGone>
+  <Rimling.Editors.Preview.Blocked>現在大概沒辦法執行。Rimling 會在聊天中向你解釋原因。</Rimling.Editors.Preview.Blocked>
+  <Rimling.Editors.Preview.BlockedWhy>現在無法執行：{0}</Rimling.Editors.Preview.BlockedWhy>
+  <Rimling.Editors.Preview.Problem>問題：{0}</Rimling.Editors.Preview.Problem>
+  <Rimling.Editors.Preview.ProblemGeneric>這個步驟出了點問題；Rimling 會在聊天中向你說明。</Rimling.Editors.Preview.ProblemGeneric>
+  <Rimling.Editors.Preview.Generic>Rimling 想要修改你的新遊戲開局設定。</Rimling.Editors.Preview.Generic>
+  <Rimling.Editors.Open.NewColony>開啟「建立新殖民地」畫面</Rimling.Editors.Open.NewColony>
+  <Rimling.Editors.Open.LoadGame>開啟存檔列表</Rimling.Editors.Open.LoadGame>
+  <Rimling.Editors.Open.Options>開啟遊戲選項</Rimling.Editors.Open.Options>
+  <Rimling.Editors.Open.Mods>開啟模組管理員</Rimling.Editors.Open.Mods>
+  <Rimling.Editors.Scen.PreviewHeader>修改劇本：</Rimling.Editors.Scen.PreviewHeader>
+  <Rimling.Editors.Scen.PreviewGeneric>套用所請求的劇本變更</Rimling.Editors.Scen.PreviewGeneric>
+  <Rimling.Editors.Scen.OpensEditor>以可編輯的複本開啟劇本編輯器</Rimling.Editors.Scen.OpensEditor>
+  <Rimling.Editors.Scen.UsesCopy>使用內建劇本的可編輯複本（原始劇本保持不變）</Rimling.Editors.Scen.UsesCopy>
+  <Rimling.Editors.Scen.Added>已新增至劇本：{0}</Rimling.Editors.Scen.Added>
+  <Rimling.Editors.Scen.Removed>已從劇本移除：{0}</Rimling.Editors.Scen.Removed>
+  <Rimling.Editors.Scen.Changed>劇本已修改：{0}</Rimling.Editors.Scen.Changed>
+  <Rimling.Editors.Scen.Item>初始物品：{0}</Rimling.Editors.Scen.Item>
+  <Rimling.Editors.Scen.Scatter>{1}：{0}</Rimling.Editors.Scen.Scatter>
+  <Rimling.Editors.Scen.Animal>初始動物：{1}x {0}</Rimling.Editors.Scen.Animal>
+  <Rimling.Editors.Scen.RandomPet>隨機寵物</Rimling.Editors.Scen.RandomPet>
+  <Rimling.Editors.Scen.Research>初始研究：{0}</Rimling.Editors.Scen.Research>
+  <Rimling.Editors.Scen.Trait>強制特性：{0}（{1} 機率）</Rimling.Editors.Scen.Trait>
+  <Rimling.Editors.Scen.Hediff>強制健康狀態：{0}（{1} 機率）</Rimling.Editors.Scen.Hediff>
+  <Rimling.Editors.Scen.Stat>屬性乘數：{0} 設為 {1}</Rimling.Editors.Scen.Stat>
+  <Rimling.Editors.Scen.IncidentOff>已停用事件：{0}</Rimling.Editors.Scen.IncidentOff>
+  <Rimling.Editors.Scen.IncidentOn>已排定事件：{0}</Rimling.Editors.Scen.IncidentOn>
+  <Rimling.Editors.Scen.Name>劇本名稱：{0}</Rimling.Editors.Scen.Name>
+  <Rimling.Editors.Scen.Summary>劇本摘要已重寫</Rimling.Editors.Scen.Summary>
+  <Rimling.Editors.Scen.Description>劇本描述已重寫</Rimling.Editors.Scen.Description>
+  <Rimling.Editors.Scen.PawnCount>開局殖民者：{0}（從 {1} 中挑選）</Rimling.Editors.Scen.PawnCount>
+  <Rimling.Editors.Scen.Faction>玩家派系：{0}</Rimling.Editors.Scen.Faction>
+  <Rimling.Editors.Scen.Undo>復原劇本變更</Rimling.Editors.Scen.Undo>
+  <Rimling.Editors.Story.Teller>敘事者：{0}</Rimling.Editors.Story.Teller>
+  <Rimling.Editors.Story.Difficulty>難度：{0}</Rimling.Editors.Story.Difficulty>
+  <Rimling.Editors.Story.Commitment>存檔模式：承諾模式（僅有一個存檔）</Rimling.Editors.Story.Commitment>
+  <Rimling.Editors.Story.Reload>存檔模式：隨時重新載入</Rimling.Editors.Story.Reload>
+  <Rimling.Editors.Story.Undo>復原敘事者選擇</Rimling.Editors.Story.Undo>
+  <Rimling.Editors.Ideo.PreviewHeader>修改理念 {0}：</Rimling.Editors.Ideo.PreviewHeader>
+  <Rimling.Editors.Ideo.Memes>模因：{0}</Rimling.Editors.Ideo.Memes>
+  <Rimling.Editors.Ideo.PreceptsAdjusted>已調整戒律以符合模因</Rimling.Editors.Ideo.PreceptsAdjusted>
+  <Rimling.Editors.Ideo.PreceptsRerolled>所有戒律已重新隨機生成</Rimling.Editors.Ideo.PreceptsRerolled>
+  <Rimling.Editors.Ideo.FluidOn>此理念現在為流動理念（可隨時間發展演進）</Rimling.Editors.Ideo.FluidOn>
+  <Rimling.Editors.Ideo.FluidOff>此理念現在已固定</Rimling.Editors.Ideo.FluidOff>
+  <Rimling.Editors.Ideo.Culture>文化：{0}</Rimling.Editors.Ideo.Culture>
+  <Rimling.Editors.Ideo.Precept>戒律 {0}：{1}</Rimling.Editors.Ideo.Precept>
+  <Rimling.Editors.Ideo.PreceptRemoved>已移除戒律：{0}</Rimling.Editors.Ideo.PreceptRemoved>
+  <Rimling.Editors.Ideo.Name>理念名稱：{0}</Rimling.Editors.Ideo.Name>
+  <Rimling.Editors.Ideo.Adjective>形容詞：{0}</Rimling.Editors.Ideo.Adjective>
+  <Rimling.Editors.Ideo.Member>信徒稱呼：{0}</Rimling.Editors.Ideo.Member>
+  <Rimling.Editors.Ideo.Deities>神明已重新命名：{0}</Rimling.Editors.Ideo.Deities>
+  <Rimling.Editors.Ideo.DeitiesNew>新神明：{0}</Rimling.Editors.Ideo.DeitiesNew>
+  <Rimling.Editors.Ideo.DeitiesNone>此理念現在沒有神明</Rimling.Editors.Ideo.DeitiesNone>
+  <Rimling.Editors.Ideo.DeitiesWillChange>神明將會重新產生</Rimling.Editors.Ideo.DeitiesWillChange>
+  <Rimling.Editors.Ideo.GenPreview>根據這些模因建立新理念並在編輯器中開啟：{0}</Rimling.Editors.Ideo.GenPreview>
+  <Rimling.Editors.Ideo.GenPreviewFluid>根據此模因建立新的流動理念並在編輯器中開啟：{0}</Rimling.Editors.Ideo.GenPreviewFluid>
+  <Rimling.Editors.Ideo.Generated>已建立新理念 {0}（模因：{1}）</Rimling.Editors.Ideo.Generated>
+  <Rimling.Editors.Ideo.Undo>復原理念變更</Rimling.Editors.Ideo.Undo>
+  <Rimling.Editors.Xeno.Preview>儲存自訂異種胚 {0}：{1} 個基因，複雜度 {2}，代謝率 {3}</Rimling.Editors.Xeno.Preview>
+  <Rimling.Editors.Xeno.PreviewOverwrite>覆蓋自訂異種胚 {0}：{1} 個基因，複雜度 {2}，代謝率 {3}</Rimling.Editors.Xeno.PreviewOverwrite>
+  <Rimling.Editors.Xeno.Created>已儲存自訂異種胚：{0}（{1} 個基因）</Rimling.Editors.Xeno.Created>
+  <Rimling.Editors.Xeno.Overwritten>已覆蓋自訂異種胚：{0}（{1} 個基因）</Rimling.Editors.Xeno.Overwritten>
+  <Rimling.Editors.Xeno.UndoCreate>再次刪除自訂異種胚 {0}</Rimling.Editors.Xeno.UndoCreate>
+  <Rimling.Editors.Xeno.UndoOverwrite>還原先前的異種胚 {0}</Rimling.Editors.Xeno.UndoOverwrite>
+  <Rimling.Editors.Xeno.ApplyPreview>{0} 變成 {1}（重新產生為不同的人）</Rimling.Editors.Xeno.ApplyPreview>
+  <Rimling.Editors.Xeno.Applied>{0} 已重新產生為 {1}：{2}</Rimling.Editors.Xeno.Applied>
+  <Rimling.Editors.Pawn.Name>姓名：{0}</Rimling.Editors.Pawn.Name>
+  <Rimling.Editors.Pawn.Age>{0}：年齡 {1}</Rimling.Editors.Pawn.Age>
+  <Rimling.Editors.Pawn.Gender>性別：{0}</Rimling.Editors.Pawn.Gender>
+  <Rimling.Editors.Pawn.Xenotype>異種胚：{0}</Rimling.Editors.Pawn.Xenotype>
+  <Rimling.Editors.Pawn.Childhood>{0}：童年 {1}</Rimling.Editors.Pawn.Childhood>
+  <Rimling.Editors.Pawn.Adulthood>{0}：成年 {1}</Rimling.Editors.Pawn.Adulthood>
+  <Rimling.Editors.Pawn.TraitAdded>{0}：新特性 {1}</Rimling.Editors.Pawn.TraitAdded>
+  <Rimling.Editors.Pawn.TraitRemoved>{0}：已移除特性 {1}</Rimling.Editors.Pawn.TraitRemoved>
+  <Rimling.Editors.Pawn.Skill>{0}：{1} 設為 {2}</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}：技能已根據新的背景故事調整：{1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}：體型現在符合新的成年背景</Rimling.Editors.Pawn.BodyFromBackstory>
+  <Rimling.Editors.Pawn.Passion>{0}：對 {1} 的興趣現在為 {2}</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>無</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>感興趣</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>狂熱</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.RegenWarn>為此將會重新產生 {0}（變成不同的人）</Rimling.Editors.Pawn.RegenWarn>
+  <Rimling.Editors.Pawn.Regenerated>{0} 已被 {1} 取代</Rimling.Editors.Pawn.Regenerated>
+  <Rimling.Editors.Pawn.RerollPreview>隨機重骰 {0}（變成不同的人）</Rimling.Editors.Pawn.RerollPreview>
+  <Rimling.Editors.Pawn.Swapped>已交換位置：{0} 和 {1}</Rimling.Editors.Pawn.Swapped>
+  <Rimling.Editors.Pawn.Count>開局殖民者：{0}</Rimling.Editors.Pawn.Count>
+  <Rimling.Editors.Pawn.CountPreview>將開局殖民者人數設為 {0}</Rimling.Editors.Pawn.CountPreview>
+  <Rimling.Editors.Pawn.Undo>復原對 {0} 的變更</Rimling.Editors.Pawn.Undo>
+  <Rimling.Editors.Pawn.UndoSwap>復原交換</Rimling.Editors.Pawn.UndoSwap>
+  <Rimling.Editors.Pawn.UndoCount>回復為 {0} 位開局殖民者</Rimling.Editors.Pawn.UndoCount>
+  <Rimling.Editors.Nav.Next>前往下一頁（從「{0}」）</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>返回上一頁（從「{0}」）</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>挑選一個不錯的隨機降落點</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>在此生態系挑選降落點：{0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>已選擇降落點：{0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>將遊戲儲存為「{0}」</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>遊戲已儲存為「{0}」</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>載入存檔「{0}」（未儲存的進度將會遺失）</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>載入存檔「{0}」</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>將遊戲儲存至專屬存檔「{0}」（承諾模式）</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>將遊戲儲存為「{0}」並覆蓋同名的現有存檔</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>遊戲已儲存為「{0}」（同名的舊存檔已被覆蓋）</Rimling.Editors.Save.DoneOverwrite>
+</LanguageData>

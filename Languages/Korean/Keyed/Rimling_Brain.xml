@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Brain.Busy.Thinking>생각 중…</Rimling.Brain.Busy.Thinking>
+  <Rimling.Brain.Busy.Tools>{0}개 확인 중…</Rimling.Brain.Busy.Tools>
+  <Rimling.Brain.Busy.Working>작업 중…</Rimling.Brain.Busy.Working>
+  <Rimling.Brain.Busy.Planning>계획 준비 중…</Rimling.Brain.Busy.Planning>
+  <Rimling.Brain.Busy.Applying>계획 적용 중…</Rimling.Brain.Busy.Applying>
+  <Rimling.Brain.Busy.Observing>둘러보는 중…</Rimling.Brain.Busy.Observing>
+  <Rimling.Brain.Busy.Autopilot>오토파일럿이 정착지를 확인하는 중…</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>게임 로딩이 끝날 때까지 기다리는 중…</Rimling.Brain.Busy.WaitingForGame>
+  <Rimling.Brain.ViaVoice>음성</Rimling.Brain.ViaVoice>
+  <Rimling.Brain.Queued>알겠어요! 이것 끝나고 바로 답해 줄게요.</Rimling.Brain.Queued>
+  <Rimling.Brain.StillBusy>아직 지난번 메시지를 처리하고 있어요. 잠시만 기다려 줘요.</Rimling.Brain.StillBusy>
+  <Rimling.Brain.Cancelled>알겠어요, 멈췄어요.</Rimling.Brain.Cancelled>
+  <Rimling.Brain.EmptyReply>음, 뭐라고 해야 할지 모르겠어요. 다른 방식으로 말해 줄래요?</Rimling.Brain.EmptyReply>
+  <Rimling.Brain.EmptyAfterActions>다 했어요!</Rimling.Brain.EmptyAfterActions>
+  <Rimling.Brain.FallbackTag>대체 모델</Rimling.Brain.FallbackTag>
+  <Rimling.Brain.NoBackend>연결된 두뇌가 없어서 아직 생각할 수 없어요. 설정(옵션 &gt; 모드 설정 &gt; Rimling, 또는 나를 우클릭)을 열고 어떻게 생각할지 골라 줘요. OpenRouter 키, 이미 사용 중인 AI 앱, 또는 직접 설정한 공급자 중에서 고를 수 있어요.</Rimling.Brain.NoBackend>
+  <Rimling.Brain.NoBackend.Bubble>두뇌가 먼저 필요해요! 나를 우클릭해서 설정을 열어 줘요.</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>아직 준비가 덜 됐어요. 내 메시지를 확인해 줘요!</Rimling.Brain.NotReady.Bubble>
+  <Rimling.Brain.PlanSummary>{0}가지 변경 사항을 적용하고 싶어요:</Rimling.Brain.PlanSummary>
+  <Rimling.Brain.PlanBubble>계획이 있어요. 한번 확인해 봐요!</Rimling.Brain.PlanBubble>
+  <Rimling.Brain.PlanAccepted>계획을 수락했어요. 지금 진행할게요.</Rimling.Brain.PlanAccepted>
+  <Rimling.Brain.PlanDeclined>계획을 거절했어요. 아무것도 변경되지 않았어요.</Rimling.Brain.PlanDeclined>
+  <Rimling.Brain.PlanDropped>이전 계획을 폐기했어요. 아무것도 변경되지 않았어요.</Rimling.Brain.PlanDropped>
+  <Rimling.Brain.PlanCancelled>계획이 취소되었어요. 아무것도 변경되지 않았어요.</Rimling.Brain.PlanCancelled>
+  <Rimling.Brain.PlanDoneLater>계획을 모두 실행했어요.</Rimling.Brain.PlanDoneLater>
+  <Rimling.Brain.ForeignPlan>연결된 AI 도구가 {0}가지 변경 사항을 적용하려고 해요:</Rimling.Brain.ForeignPlan>
+  <Rimling.Brain.ForeignPlanBubble>다른 AI 도구가 게임을 변경하려고 해요. 계획을 확인해 줘요!</Rimling.Brain.ForeignPlanBubble>
+  <Rimling.Brain.Error.Generic>앗, 생각하는 동안 문제가 생겼어요. 다시 시도해 줘요.</Rimling.Brain.Error.Generic>
+  <Rimling.Brain.Error.Timeout>시간이 너무 오래 걸렸어요. 연결이 느릴 수 있으니 다시 시도해 줘요.</Rimling.Brain.Error.Timeout>
+  <Rimling.Brain.Error.Auth>접속 권한이 더 이상 작동하지 않아요. Rimling 설정에서 키나 로그인을 확인해 줘요.</Rimling.Brain.Error.Auth>
+  <Rimling.Brain.Error.Credits>AI 크레딧을 다 쓴 것 같아요. 크레딧을 충전하거나 Rimling 설정에서 더 저렴한 모델을 골라 줘요.</Rimling.Brain.Error.Credits>
+  <Rimling.Brain.Error.RateLimit>AI 서비스 사용량이 지금 너무 많아요. 잠시 후에 다시 시도해 줘요.</Rimling.Brain.Error.RateLimit>
+  <Rimling.Brain.Error.Network>AI 서비스에 연결할 수 없어요. 인터넷에 연결되어 있나요?</Rimling.Brain.Error.Network>
+  <Rimling.Brain.Error.Model>선택한 AI 모델을 지금 사용할 수 없어요. Rimling 설정에서 다른 모델을 골라 줘요.</Rimling.Brain.Error.Model>
+  <Rimling.Brain.Error.Bubble>아야, 내 두뇌에 딸꾹질이 났나 봐요.</Rimling.Brain.Error.Bubble>
+  <Rimling.Brain.Budget.Hour>이번 시간 지출 한도({0})에 도달했어요. Rimling 설정에서 한도를 늘리거나 조금만 기다려 줘요.</Rimling.Brain.Budget.Hour>
+  <Rimling.Brain.Budget.Day>오늘 지출 한도({0})에 도달했어요. Rimling 설정에서 한도를 늘리거나 내일 다시 시도해 줘요.</Rimling.Brain.Budget.Day>
+  <Rimling.Brain.Budget.Bubble>당분간 쓸 수 있는 용돈이 다 떨어졌어요.</Rimling.Brain.Budget.Bubble>
+  <Rimling.Brain.UsdFormat>${0}</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>.</Rimling.Brain.DecimalSeparator>
+  <Rimling.Brain.AutopilotLine>오토파일럿: {0}</Rimling.Brain.AutopilotLine>
+  <Rimling.Brain.AutopilotDidN>{0}가지 변경 사항을 적용했어요.</Rimling.Brain.AutopilotDidN>
+  <Rimling.Brain.AutopilotCap>오토파일럿이 쉬는 중이에요. 이번 시간 예산인 {0}을(를) 다 썼어요. 나중에 알아서 다시 시작할게요.</Rimling.Brain.AutopilotCap>
+  <Rimling.Brain.AutopilotCapBubble>오토파일럿이 잠깐 쉬는 중이에요.</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotNoBackend>연결된 두뇌가 아직 없어서 오토파일럿을 시작할 수 없어요. Rimling 설정에서 두뇌를 설정해 줘요.</Rimling.Brain.AutopilotNoBackend>
+  <Rimling.Brain.AutopilotThreat>위험: {0}! 직접 지휘할 수 있게 게임을 일시정지했어요. 일시정지를 풀면 오토파일럿이 다시 진행해요.</Rimling.Brain.AutopilotThreat>
+  <Rimling.Brain.AutopilotThreatBubble>위험해요! 게임을 일시정지했어요.</Rimling.Brain.AutopilotThreatBubble>
+  <Rimling.Brain.ThreatUnknown>위협</Rimling.Brain.ThreatUnknown>
+  <Rimling.Brain.PlanAcceptedTrust>계획을 수락했어요. 앞으로 {0}분 동안은 먼저 묻지 않고 바로 행동할게요.</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>자유 이용권이 끝났어요. 이제 승인이 필요한 변경 사항은 다시 먼저 물어볼게요.</Rimling.Brain.TrustEnded>
+  <Rimling.Brain.TempAutopilot.Started>게임 시간 기준 {0}분 동안 제가 맡을게요. 언제든지 직접 다시 지휘할 수 있어요.</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>게임 시간 기준 {0}분 동안 제가 맡을게요. 목표: {1}. 언제든지 직접 다시 지휘할 수 있어요.</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>나한테 맡겨 줘요!</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>전투에서 승리하고 부상자 치료하기</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>시간이 다 됐어요! 정착지를 다시 넘겨줄게요.</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>목표 달성! 정착지는 이제 다시 온전히 당신 차례예요.</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>목표 달성: {0} 정착지는 이제 다시 온전히 당신 차례예요.</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>알겠어요, 대리를 중단했어요. 정착지는 이제 다시 온전히 당신 차례예요.</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>다시 당신 차례예요!</Rimling.Brain.TempAutopilot.EndedBubble>
+  <Rimling.Brain.Offer.Trade>거래를 제안해 볼까요?</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>상단에 챙겨갈 물품을 추천해 줄까요?</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>새로운 퀘스트예요! 대신 살펴봐 줄까요?</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>적이다! 전투 지휘를 맡아 줄까요?</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>이걸 도와줄까요?</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>네, 부탁해요</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>괜찮아요</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>네: {0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>창이 이미 닫혀서 일단 그냥 둘게요.</Rimling.Brain.Offer.TooLate>
+  <Rimling.Brain.PrankReveal>히히, 이거 기억나요? {0} 그거 사실 나였어요!</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>이전에 몰래 완료함: {0}</Rimling.Brain.PrankRevealAction>
+</LanguageData>

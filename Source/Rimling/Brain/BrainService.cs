@@ -143,6 +143,8 @@ namespace Rimling.Brain
         {
             var job = active;
             if (job == null || job.Kind == TurnKind.Chat) return;
+            // Work already queued for the main thread must not change anything after the stop either.
+            try { job.LocalTurn?.RevokeMutations(); job.AgentTurn?.RevokeMutations(); } catch { }
             try { job.Cts?.Cancel(); } catch { }
             EndAgentTurn(job);
             active = null;
@@ -340,6 +342,8 @@ namespace Rimling.Brain
             Launch(job);
         }
 
+        static bool SafePreGame() { try { return ToolRegistry.CurrentScope() == ToolScope.PreGame; } catch { return false; } }
+
         TurnJob NewJob(TurnKind kind, ILlmBackend backend, ILlmBackend fallback)
         {
             var s = RimlingMod.Settings;
@@ -351,7 +355,8 @@ namespace Rimling.Brain
                 Fallback = fallback,
                 MaxRounds = Math.Max(2, Math.Min(20, s != null ? s.maxRounds : 6)),
                 ContextKey = Store.ContextKey,
-                StartedAt = PlanBroker.RealtimeApprox()
+                StartedAt = PlanBroker.RealtimeApprox(),
+                PreGame = SafePreGame()
             };
         }
 

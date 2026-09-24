@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.C2.BrainVia>через {0} · {1}</Rimling.UI.C2.BrainVia>
+  <Rimling.UI.C2.BrainViaNoModel>через {0}</Rimling.UI.C2.BrainViaNoModel>
+  <Rimling.UI.C2.BrainNone>ШІ-мозок не налаштовано (режим улюбленця)</Rimling.UI.C2.BrainNone>
+  <Rimling.UI.C2.BrainTipNone>У Rimling ще немає ШІ-мозку, тому він не може спілкуватися чи допомагати. Налаштуй його кнопкою в чаті або в налаштуваннях мода.</Rimling.UI.C2.BrainTipNone>
+  <Rimling.UI.C2.BrainTipOpenRouter>Rimling думає за допомогою {0} через OpenRouter.\n\nКожна відповідь коштує трохи твого балансу OpenRouter. Рядок унизу чату показує скільки.\n\nТи можеш змінити мозок у налаштуваннях мода.</Rimling.UI.C2.BrainTipOpenRouter>
+  <Rimling.UI.C2.BrainTipCli>Rimling думає за допомогою {0} ({1}).\n\nЦе працює через твою власну підписку {2}: жодних витрат OpenRouter на роздуми, але це зараховується до лімітів твоєї підписки.\n\nТи можеш змінити програму та модель у налаштуваннях мода.</Rimling.UI.C2.BrainTipCli>
+  <Rimling.UI.C2.BrainTipCompat>Rimling думає через програму Claude Code, підключену до {0} ({1}).\n\n{0} списує кошти за твоїм API-ключем там, а не через OpenRouter.\n\nТи можеш змінити це в налаштуваннях мода.</Rimling.UI.C2.BrainTipCompat>
+  <Rimling.UI.C2.BrainTipCustom>Rimling думає за допомогою {0} на твоєму власному сервері ({1}).\n\nРахунок виставляє провайдер цього сервера, а не OpenRouter.\n\nТи можеш змінити це в налаштуваннях мода.</Rimling.UI.C2.BrainTipCustom>
+  <Rimling.UI.C2.DefaultModel>стандартна модель</Rimling.UI.C2.DefaultModel>
+  <Rimling.UI.C2.CustomApi>власний сервер</Rimling.UI.C2.CustomApi>
+  <Rimling.UI.C2.CompatName>Claude Code + {0}</Rimling.UI.C2.CompatName>
+  <Rimling.UI.C2.CliName.QwenCode>Qwen Code</Rimling.UI.C2.CliName.QwenCode>
+  <Rimling.UI.C2.CliName.ClaudeCompatible>Claude Code (інший провайдер)</Rimling.UI.C2.CliName.ClaudeCompatible>
+  <Rimling.UI.C2.SubQwen>Qwen</Rimling.UI.C2.SubQwen>
+  <Rimling.UI.C2.CostCompat>Оплата через {0} (твій API-ключ там)</Rimling.UI.C2.CostCompat>
+  <Rimling.UI.C2.Provider.minimax>MiniMax</Rimling.UI.C2.Provider.minimax>
+  <Rimling.UI.C2.Provider.zai>Z.ai (GLM)</Rimling.UI.C2.Provider.zai>
+  <Rimling.UI.C2.Provider.moonshot>Kimi (Moonshot)</Rimling.UI.C2.Provider.moonshot>
+  <Rimling.UI.C2.Provider.deepseek>DeepSeek</Rimling.UI.C2.Provider.deepseek>
+  <Rimling.UI.C2.Provider.custom>твій власний ендпоінт</Rimling.UI.C2.Provider.custom>
+  <Rimling.UI.C2.PlanDo>Зроби це</Rimling.UI.C2.PlanDo>
+  <Rimling.UI.C2.PlanNotNow>Не зараз</Rimling.UI.C2.PlanNotNow>
+  <Rimling.UI.C2.PlanTrust>Дозволити все на {0} хв</Rimling.UI.C2.PlanTrust>
+  <Rimling.UI.C2.PlanDoTip>Rimling виконає лише ці кроки і наступного разу знову запитає.</Rimling.UI.C2.PlanDoTip>
+  <Rimling.UI.C2.PlanNotNowTip>Rimling цього не робитиме.</Rimling.UI.C2.PlanNotNowTip>
+  <Rimling.UI.C2.PlanTrustTip>Зроби це та дозволь Rimling діяти без запитань наступні {0} хв.\n\nТи можеш скасувати це будь-коли вгорі чату. Усе, що Rimling змінить, зазначено в розділі \"Що зробив Rimling\", і це можна скасувати там.</Rimling.UI.C2.PlanTrustTip>
+  <Rimling.UI.C2.TrustActive>Rimling може діяти без запитань: залишилося {0}</Rimling.UI.C2.TrustActive>
+  <Rimling.UI.C2.TrustTip>Ти дозволив Rimling деякий час діяти без запитань. Усе, що він змінює, зазначено в розділі \"Що зробив Rimling\", і це можна скасувати там.</Rimling.UI.C2.TrustTip>
+  <Rimling.UI.C2.TrustStop>Завершити зараз</Rimling.UI.C2.TrustStop>
+  <Rimling.UI.C2.TrustStopTip>Негайно скасовує вільний доступ. Після цього знову діятиме твоє налаштування схвалення.</Rimling.UI.C2.TrustStopTip>
+  <Rimling.UI.C2.TrustStopped>Готово: Rimling знову дотримується твоїх налаштувань схвалення.</Rimling.UI.C2.TrustStopped>
+  <Rimling.UI.C2.TempAuto>Rimling керує: залишилося {0}</Rimling.UI.C2.TempAuto>
+  <Rimling.UI.C2.TempAutoTip>Ти попросив Rimling перехопити керування на деякий час. Він сам дбатиме про колонію, поки не спливе час.</Rimling.UI.C2.TempAutoTip>
+  <Rimling.UI.C2.TempAutoStop>Повернути контроль</Rimling.UI.C2.TempAutoStop>
+  <Rimling.UI.C2.TempAutoStopTip>Негайно припиняє керування Rimling.</Rimling.UI.C2.TempAutoStopTip>
+  <Rimling.UI.C2.TempAutoStopped>Керування знову в твоїх руках.</Rimling.UI.C2.TempAutoStopped>
+</LanguageData>

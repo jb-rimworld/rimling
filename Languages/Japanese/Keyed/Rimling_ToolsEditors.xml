@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Editors.UndoTooLate>もう新しいゲームが始まっちゃったから、元には戻せないよ。</Rimling.Editors.UndoTooLate>
+  <Rimling.Editors.UndoGone>それ以降に設定が変わっちゃったから、元には戻せないよ。</Rimling.Editors.UndoGone>
+  <Rimling.Editors.Preview.Blocked>今はたぶんできないよ。理由はRimlingがチャットで教えるね。</Rimling.Editors.Preview.Blocked>
+  <Rimling.Editors.Preview.BlockedWhy>今はできないよ：{0}</Rimling.Editors.Preview.BlockedWhy>
+  <Rimling.Editors.Preview.Problem>問題発生：{0}</Rimling.Editors.Preview.Problem>
+  <Rimling.Editors.Preview.ProblemGeneric>このステップで問題が起きたみたい。Rimlingがチャットで説明するね。</Rimling.Editors.Preview.ProblemGeneric>
+  <Rimling.Editors.Preview.Generic>Rimlingが初期設定を変更したがってるよ。</Rimling.Editors.Preview.Generic>
+  <Rimling.Editors.Open.NewColony>「新しいコロニー」画面を開く</Rimling.Editors.Open.NewColony>
+  <Rimling.Editors.Open.LoadGame>セーブデータ一覧を開く</Rimling.Editors.Open.LoadGame>
+  <Rimling.Editors.Open.Options>ゲーム設定を開く</Rimling.Editors.Open.Options>
+  <Rimling.Editors.Open.Mods>Mod管理を開く</Rimling.Editors.Open.Mods>
+  <Rimling.Editors.Scen.PreviewHeader>シナリオの変更：</Rimling.Editors.Scen.PreviewHeader>
+  <Rimling.Editors.Scen.PreviewGeneric>リクエストされたシナリオの変更を適用</Rimling.Editors.Scen.PreviewGeneric>
+  <Rimling.Editors.Scen.OpensEditor>編集用のコピーを作成してシナリオエディターを開くよ</Rimling.Editors.Scen.OpensEditor>
+  <Rimling.Editors.Scen.UsesCopy>組み込みシナリオの編集用コピーを使用（オリジナルはそのまま残るよ）</Rimling.Editors.Scen.UsesCopy>
+  <Rimling.Editors.Scen.Added>シナリオに追加：{0}</Rimling.Editors.Scen.Added>
+  <Rimling.Editors.Scen.Removed>シナリオから削除：{0}</Rimling.Editors.Scen.Removed>
+  <Rimling.Editors.Scen.Changed>シナリオを変更：{0}</Rimling.Editors.Scen.Changed>
+  <Rimling.Editors.Scen.Item>初期アイテム：{0}</Rimling.Editors.Scen.Item>
+  <Rimling.Editors.Scen.Scatter>{1}：{0}</Rimling.Editors.Scen.Scatter>
+  <Rimling.Editors.Scen.Animal>初期動物：{0} ×{1}</Rimling.Editors.Scen.Animal>
+  <Rimling.Editors.Scen.RandomPet>ランダムなペット</Rimling.Editors.Scen.RandomPet>
+  <Rimling.Editors.Scen.Research>初期研究：{0}</Rimling.Editors.Scen.Research>
+  <Rimling.Editors.Scen.Trait>指定特性：{0}（確率 {1}）</Rimling.Editors.Scen.Trait>
+  <Rimling.Editors.Scen.Hediff>指定の健康状態：{0}（確率 {1}）</Rimling.Editors.Scen.Hediff>
+  <Rimling.Editors.Scen.Stat>能力値倍率：{0} を {1} に</Rimling.Editors.Scen.Stat>
+  <Rimling.Editors.Scen.IncidentOff>無効化されたイベント：{0}</Rimling.Editors.Scen.IncidentOff>
+  <Rimling.Editors.Scen.IncidentOn>発生予定のイベント：{0}</Rimling.Editors.Scen.IncidentOn>
+  <Rimling.Editors.Scen.Name>シナリオ名：{0}</Rimling.Editors.Scen.Name>
+  <Rimling.Editors.Scen.Summary>シナリオの要約を書き直したよ</Rimling.Editors.Scen.Summary>
+  <Rimling.Editors.Scen.Description>シナリオの説明文を書き直したよ</Rimling.Editors.Scen.Description>
+  <Rimling.Editors.Scen.PawnCount>初期入植者：{0}人（{1}人から選択）</Rimling.Editors.Scen.PawnCount>
+  <Rimling.Editors.Scen.Faction>プレイヤー派閥：{0}</Rimling.Editors.Scen.Faction>
+  <Rimling.Editors.Scen.Undo>シナリオの変更を元に戻す</Rimling.Editors.Scen.Undo>
+  <Rimling.Editors.Story.Teller>ストーリーテラー：{0}</Rimling.Editors.Story.Teller>
+  <Rimling.Editors.Story.Difficulty>難易度：{0}</Rimling.Editors.Story.Difficulty>
+  <Rimling.Editors.Story.Commitment>セーブモード：コミットメント（セーブ枠は1つだけ）</Rimling.Editors.Story.Commitment>
+  <Rimling.Editors.Story.Reload>セーブモード：いつでもリロード可能</Rimling.Editors.Story.Reload>
+  <Rimling.Editors.Story.Undo>ストーリーテラーの選択を元に戻す</Rimling.Editors.Story.Undo>
+  <Rimling.Editors.Ideo.PreviewHeader>思想「{0}」を変更：</Rimling.Editors.Ideo.PreviewHeader>
+  <Rimling.Editors.Ideo.Memes>ミーム：{0}</Rimling.Editors.Ideo.Memes>
+  <Rimling.Editors.Ideo.PreceptsAdjusted>ミームに合わせて戒律を調整したよ</Rimling.Editors.Ideo.PreceptsAdjusted>
+  <Rimling.Editors.Ideo.PreceptsRerolled>すべての戒律を再抽選したよ</Rimling.Editors.Ideo.PreceptsRerolled>
+  <Rimling.Editors.Ideo.FluidOn>思想が流動的になったよ（時間とともに発展可能）</Rimling.Editors.Ideo.FluidOn>
+  <Rimling.Editors.Ideo.FluidOff>思想を固定にしたよ</Rimling.Editors.Ideo.FluidOff>
+  <Rimling.Editors.Ideo.Culture>文化：{0}</Rimling.Editors.Ideo.Culture>
+  <Rimling.Editors.Ideo.Precept>戒律 {0}：{1}</Rimling.Editors.Ideo.Precept>
+  <Rimling.Editors.Ideo.PreceptRemoved>戒律を削除：{0}</Rimling.Editors.Ideo.PreceptRemoved>
+  <Rimling.Editors.Ideo.Name>思想名：{0}</Rimling.Editors.Ideo.Name>
+  <Rimling.Editors.Ideo.Adjective>形容詞：{0}</Rimling.Editors.Ideo.Adjective>
+  <Rimling.Editors.Ideo.Member>信徒の呼称：{0}</Rimling.Editors.Ideo.Member>
+  <Rimling.Editors.Ideo.Deities>神々の名前を変更：{0}</Rimling.Editors.Ideo.Deities>
+  <Rimling.Editors.Ideo.DeitiesNew>新しい神々：{0}</Rimling.Editors.Ideo.DeitiesNew>
+  <Rimling.Editors.Ideo.DeitiesNone>この思想には神がいなくなったよ</Rimling.Editors.Ideo.DeitiesNone>
+  <Rimling.Editors.Ideo.DeitiesWillChange>神々が新しく再生成されるよ</Rimling.Editors.Ideo.DeitiesWillChange>
+  <Rimling.Editors.Ideo.GenPreview>これらのミームから新しい思想を作成してエディターで開くよ：{0}</Rimling.Editors.Ideo.GenPreview>
+  <Rimling.Editors.Ideo.GenPreviewFluid>このミームから新しい流動思想を作成してエディターで開くよ：{0}</Rimling.Editors.Ideo.GenPreviewFluid>
+  <Rimling.Editors.Ideo.Generated>新しい思想「{0}」を作成したよ（ミーム：{1}）</Rimling.Editors.Ideo.Generated>
+  <Rimling.Editors.Ideo.Undo>思想の変更を元に戻す</Rimling.Editors.Ideo.Undo>
+  <Rimling.Editors.Xeno.Preview>カスタムゼノタイプ「{0}」を保存：遺伝子 {1}個、複雑性 {2}、代謝 {3}</Rimling.Editors.Xeno.Preview>
+  <Rimling.Editors.Xeno.PreviewOverwrite>カスタムゼノタイプ「{0}」を上書き：遺伝子 {1}個、複雑性 {2}、代謝 {3}</Rimling.Editors.Xeno.PreviewOverwrite>
+  <Rimling.Editors.Xeno.Created>カスタムゼノタイプを保存したよ：{0}（遺伝子 {1}個）</Rimling.Editors.Xeno.Created>
+  <Rimling.Editors.Xeno.Overwritten>カスタムゼノタイプを上書きしたよ：{0}（遺伝子 {1}個）</Rimling.Editors.Xeno.Overwritten>
+  <Rimling.Editors.Xeno.UndoCreate>カスタムゼノタイプ「{0}」を削除して元に戻す</Rimling.Editors.Xeno.UndoCreate>
+  <Rimling.Editors.Xeno.UndoOverwrite>前のゼノタイプ「{0}」を復元する</Rimling.Editors.Xeno.UndoOverwrite>
+  <Rimling.Editors.Xeno.ApplyPreview>{0}が{1}になるよ（別人として新しく再生成されます）</Rimling.Editors.Xeno.ApplyPreview>
+  <Rimling.Editors.Xeno.Applied>{0}を{1}として新しく再生成したよ：{2}</Rimling.Editors.Xeno.Applied>
+  <Rimling.Editors.Pawn.Name>名前：{0}</Rimling.Editors.Pawn.Name>
+  <Rimling.Editors.Pawn.Age>{0}：年齢 {1}</Rimling.Editors.Pawn.Age>
+  <Rimling.Editors.Pawn.Gender>性別：{0}</Rimling.Editors.Pawn.Gender>
+  <Rimling.Editors.Pawn.Xenotype>ゼノタイプ：{0}</Rimling.Editors.Pawn.Xenotype>
+  <Rimling.Editors.Pawn.Childhood>{0}：幼年期 {1}</Rimling.Editors.Pawn.Childhood>
+  <Rimling.Editors.Pawn.Adulthood>{0}：成人期 {1}</Rimling.Editors.Pawn.Adulthood>
+  <Rimling.Editors.Pawn.TraitAdded>{0}：新しい特性 {1}</Rimling.Editors.Pawn.TraitAdded>
+  <Rimling.Editors.Pawn.TraitRemoved>{0}：特性 {1} を削除</Rimling.Editors.Pawn.TraitRemoved>
+  <Rimling.Editors.Pawn.Skill>{0}：{1}を{2}に設定</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}：新しい生い立ちに合わせてスキルを調整したよ：{1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}：体型が新しい成人期に合致したよ</Rimling.Editors.Pawn.BodyFromBackstory>
+  <Rimling.Editors.Pawn.Passion>{0}：{1}の情熱を「{2}」にしたよ</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>なし</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>興味あり</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>情熱</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.RegenWarn>この変更で{0}は新しく再生成されるよ（別人になります）</Rimling.Editors.Pawn.RegenWarn>
+  <Rimling.Editors.Pawn.Regenerated>{0}が{1}に置き換わったよ</Rimling.Editors.Pawn.Regenerated>
+  <Rimling.Editors.Pawn.RerollPreview>{0}をランダムに再抽選（別人になります）</Rimling.Editors.Pawn.RerollPreview>
+  <Rimling.Editors.Pawn.Swapped>{0}と{1}の順番を入れ替えたよ</Rimling.Editors.Pawn.Swapped>
+  <Rimling.Editors.Pawn.Count>初期入植者：{0}人</Rimling.Editors.Pawn.Count>
+  <Rimling.Editors.Pawn.CountPreview>初期入植者の人数を{0}人に設定</Rimling.Editors.Pawn.CountPreview>
+  <Rimling.Editors.Pawn.Undo>{0}への変更を元に戻す</Rimling.Editors.Pawn.Undo>
+  <Rimling.Editors.Pawn.UndoSwap>入れ替えを元に戻す</Rimling.Editors.Pawn.UndoSwap>
+  <Rimling.Editors.Pawn.UndoCount>初期入植者を{0}人に戻す</Rimling.Editors.Pawn.UndoCount>
+  <Rimling.Editors.Nav.Next>次のページへ進む（「{0}」から）</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>前のページへ戻る（「{0}」から）</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>おすすめの着陸地点をランダムに選ぶ</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>このバイオームで着陸地点を選ぶ：{0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>着陸地点を選択したよ：{0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>「{0}」としてセーブする</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>「{0}」としてセーブしたよ</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>セーブデータ「{0}」をロード（セーブしていない進行状況は失われます）</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>セーブデータ「{0}」をロード</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>専用セーブデータ「{0}」にセーブ（コミットメントモード）</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>「{0}」としてセーブ（同名の既存セーブデータを上書き）</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>「{0}」としてセーブしたよ（同名の古いセーブデータを上書きしました）</Rimling.Editors.Save.DoneOverwrite>
+</LanguageData>

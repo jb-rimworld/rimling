@@ -97,6 +97,7 @@ namespace Rimling.Tools.Editors
         }
 
         static PlanetTile lastChosenSite = PlanetTile.Invalid;
+        static World lastChosenWorld;   // the site only counts for the world it was chosen on
 
         static Page TopPage(out string error)
         {
@@ -135,7 +136,7 @@ namespace Rimling.Tools.Editors
                     // scenario file (the edited copy is still used for this game), like answering "No".
                     // The world selector sometimes drops a programmatic selection (e.g. after a click elsewhere);
                     // re-apply the site Rimling chose so Next does not fail with "Please select a site".
-                    if (p is Page_SelectStartingSite && lastChosenSite.Valid && Find.WorldInterface != null && !Find.WorldInterface.SelectedTile.Valid)
+                    if (p is Page_SelectStartingSite && lastChosenSite.Valid && Find.World != null && ReferenceEquals(Find.World, lastChosenWorld) && Find.WorldInterface != null && !Find.WorldInterface.SelectedTile.Valid)
                     { try { Find.WorldInterface.SelectedTile = lastChosenSite; } catch { } }
                     if (p is Page_ScenarioEditor && NeedsSave != null) { try { NeedsSave(p as Page_ScenarioEditor) = false; } catch { } }
                     // CanDoNext shows the page's own message when something is missing; collect it for the model.
@@ -204,6 +205,7 @@ namespace Rimling.Tools.Editors
             var old = Find.WorldInterface.SelectedTile;
             Find.WorldInterface.SelectedTile = found;
             lastChosenSite = found;
+            lastChosenWorld = Find.World;
             try { Find.WorldCameraDriver?.JumpTo(found); } catch { }
             var tile = Find.WorldGrid[found];
             string desc = (tile.PrimaryBiome?.LabelCap.ToString() ?? "?");

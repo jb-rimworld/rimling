@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>{1} içinde "{0}" ögesine tıkla</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>{1} içinde "{0}" yanındaki düğmeye tıkla</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>{0} içinde etiketsiz bir düğmeye tıkla</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Açık bir pencerede bir düğmeye tıkla</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>{1} içinde "{0}" ögesine tıklandı</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>{1} içinde "{0}" yanındaki düğmeye tıklandı</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>{0} içinde etiketsiz bir düğmeye tıklandı</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Açık bir pencerede bir düğmeye tıklandı</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>seçiminin komut düğmeleri</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>seçiminin bilgi sekmeleri</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>açık bir pencere</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>Rimling, {0} ile {1} arasındaki portların tümü kullanımda olduğu için yapay zeka yardımcı programları için yerel bağlantısını açamadı. Claude Code, Codex veya Antigravity üzerinden sohbet etmek şu an çalışmayacak. Rimling'in ayarlarından (Gelişmiş) başka bir port seç veya RimWorld'ü yeniden başlat.</Rimling.Mcp.StartFailed>
+</LanguageData>

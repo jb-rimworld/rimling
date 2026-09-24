@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Llm.Backend.OpenRouter>OpenRouter</Rimling.Llm.Backend.OpenRouter>
+  <Rimling.Llm.Backend.Custom>自定义 AI 提供商</Rimling.Llm.Backend.Custom>
+  <Rimling.Llm.DecimalSeparator>.</Rimling.Llm.DecimalSeparator>
+  <Rimling.Llm.UsdFormat>${0}</Rimling.Llm.UsdFormat>
+  <Rimling.Llm.CentsFormat>{0} 美分</Rimling.Llm.CentsFormat>
+  <Rimling.Llm.CentsTiny>不足一美分的微小金额</Rimling.Llm.CentsTiny>
+  <Rimling.Llm.Ago.Never>从未</Rimling.Llm.Ago.Never>
+  <Rimling.Llm.Ago.JustNow>刚刚</Rimling.Llm.Ago.JustNow>
+  <Rimling.Llm.Ago.Minutes>{0} 分钟前</Rimling.Llm.Ago.Minutes>
+  <Rimling.Llm.Ago.Hours>{0} 小时前</Rimling.Llm.Ago.Hours>
+  <Rimling.Llm.Ago.Days>{0} 天前</Rimling.Llm.Ago.Days>
+  <Rimling.Llm.Kind.Text>思考</Rimling.Llm.Kind.Text>
+  <Rimling.Llm.Kind.Tts>说话</Rimling.Llm.Kind.Tts>
+  <Rimling.Llm.Kind.Stt>倾听</Rimling.Llm.Kind.Stt>
+  <Rimling.Llm.Unit.Text>每次思考</Rimling.Llm.Unit.Text>
+  <Rimling.Llm.Unit.Tts>每段语音回答（300字符）</Rimling.Llm.Unit.Tts>
+  <Rimling.Llm.Unit.Stt>每句语音（8秒）</Rimling.Llm.Unit.Stt>
+  <Rimling.Llm.Explain.Main>{0} 的花费大约是 {1} {2}。</Rimling.Llm.Explain.Main>
+  <Rimling.Llm.Explain.Tested>它通过了快速实测，并在 {0} 秒内做出了响应。</Rimling.Llm.Explain.Tested>
+  <Rimling.Llm.Explain.Tier.Thrifty>入选主要是因为价格亲民。</Rimling.Llm.Explain.Tier.Thrifty>
+  <Rimling.Llm.Explain.Tier.Balanced>入选是因为在价格、速度和大厂品质之间取得了很好的平衡。</Rimling.Llm.Explain.Tier.Balanced>
+  <Rimling.Llm.Explain.Tier.Best>入选只为顶级品质：来自知名大厂，价格次之。</Rimling.Llm.Explain.Tier.Best>
+  <Rimling.Llm.Explain.Fallback>如果它出现故障，Rimling 会切换到另一家公司的 {0}，花费大约是 {1} {2}。</Rimling.Llm.Explain.Fallback>
+  <Rimling.Llm.Explain.NoFallback>没有来自其他公司的备用模型。</Rimling.Llm.Explain.NoFallback>
+  <Rimling.Llm.Explain.Free>该模型是免费的，但免费模型往往响应较慢或经常不可用。</Rimling.Llm.Explain.Free>
+  <Rimling.Llm.Explain.Widened>由于较新的模型较少，因此也收录了发布时间更早（最长 12 个月内）的模型。</Rimling.Llm.Explain.Widened>
+  <Rimling.Llm.Explain.None>没有找到合适的模型。重新加载一下列表，或者在设置里允许使用免费模型吧。</Rimling.Llm.Explain.None>
+  <Rimling.Llm.Status.NotLoaded>模型列表还没加载。</Rimling.Llm.Status.NotLoaded>
+  <Rimling.Llm.Status.Loading>正在从 OpenRouter 加载模型列表...</Rimling.Llm.Status.Loading>
+  <Rimling.Llm.Status.Testing>正在用微请求测试最佳模型（{0} / {1}）...</Rimling.Llm.Status.Testing>
+  <Rimling.Llm.Status.Loaded>现有 {0} 个思考、{1} 个说话和 {2} 个倾听模型可用（更新于 {3}）。</Rimling.Llm.Status.Loaded>
+  <Rimling.Llm.Status.Failed>无法加载模型列表：{0}</Rimling.Llm.Status.Failed>
+  <Rimling.Llm.Status.KeptOld>上次更新失败（{0}），因此将继续使用已保存的列表。</Rimling.Llm.Status.KeptOld>
+  <Rimling.Llm.Status.Widened>针对 {0} 的新模型较少，因此最近 12 个月内的模型也已包含在内。</Rimling.Llm.Status.Widened>
+  <Rimling.Llm.Status.ProbeNoKey>已跳过实测：请先连接 OpenRouter 密钥。</Rimling.Llm.Status.ProbeNoKey>
+  <Rimling.Llm.Status.ProbeCap>实测已停止：已达到你的支出限额。</Rimling.Llm.Status.ProbeCap>
+  <Rimling.Llm.Status.ProbeDone>实测完成：{0}/{1} 个模型通过测试（花费 {2}）。</Rimling.Llm.Status.ProbeDone>
+  <Rimling.Llm.Err.NotSetUp>Rimling 还没连接到任何 AI 呢。打开 Rimling 设置配置一下吧。</Rimling.Llm.Err.NotSetUp>
+  <Rimling.Llm.Err.CliMissing>目前无法使用你的 {0} 订阅（Rimling 对应的助手服务未能启动）。</Rimling.Llm.Err.CliMissing>
+  <Rimling.Llm.Err.Unexpected>出错了：{0}</Rimling.Llm.Err.Unexpected>
+  <Rimling.Llm.Err.MainThread>内部错误：发起 AI 请求的方式可能会导致游戏卡死。请向我们反馈此问题。</Rimling.Llm.Err.MainThread>
+  <Rimling.Llm.Err.NoKey>还没有 OpenRouter 密钥。快去设置里将 Rimling 连接到 OpenRouter 吧。</Rimling.Llm.Err.NoKey>
+  <Rimling.Llm.Err.NoModel>还没有选择 AI 模型。去 Rimling 设置里挑选一个吧。</Rimling.Llm.Err.NoModel>
+  <Rimling.Llm.Err.NoModelLoading>还没有选择 AI 模型。模型列表还在加载中，稍后再试一次吧。</Rimling.Llm.Err.NoModelLoading>
+  <Rimling.Llm.Err.CustomIncomplete>你的自定义 AI 提供商需要在 Rimling 设置中填写地址和模型名称。</Rimling.Llm.Err.CustomIncomplete>
+  <Rimling.Llm.Err.Cancelled>已取消。</Rimling.Llm.Err.Cancelled>
+  <Rimling.Llm.Err.Timeout>超时：AI 响应时间过长。</Rimling.Llm.Err.Timeout>
+  <Rimling.Llm.Err.Network>无法连接到 AI 服务（{0}）。检查一下你的网络连接吧。</Rimling.Llm.Err.Network>
+  <Rimling.Llm.Err.Unreadable>AI 服务返回了 Rimling 无法识别的回复。</Rimling.Llm.Err.Unreadable>
+  <Rimling.Llm.Err.Empty>AI 返回了空回复。</Rimling.Llm.Err.Empty>
+  <Rimling.Llm.Err.CutOff>回复还没说完就被截断了。</Rimling.Llm.Err.CutOff>
+  <Rimling.Llm.Err.KeyRejected>OpenRouter 密钥被拒绝 (401)。请在设置里重新将 Rimling 连接到 OpenRouter。</Rimling.Llm.Err.KeyRejected>
+  <Rimling.Llm.Err.KeyRejectedCustom>你的 AI 提供商拒绝了该密钥 (401)。去 Rimling 设置里检查一下密钥吧。</Rimling.Llm.Err.KeyRejectedCustom>
+  <Rimling.Llm.Err.NoCredits>余额不足 (402)。请充值你的 OpenRouter 账户，或者选个更便宜的模型吧。</Rimling.Llm.Err.NoCredits>
+  <Rimling.Llm.Err.NoCreditsCustom>你的 AI 提供商提示余额已用尽 (402)。</Rimling.Llm.Err.NoCreditsCustom>
+  <Rimling.Llm.Err.Forbidden>AI 服务拒绝了此请求 (403)：{0}</Rimling.Llm.Err.Forbidden>
+  <Rimling.Llm.Err.TooLong>对话内容对于该模型来说太长了 (413)。清空聊天记录，或者选个上下文容量更大的模型吧。</Rimling.Llm.Err.TooLong>
+  <Rimling.Llm.Err.RateLimited>当前请求过多 (429)。请稍等片刻。</Rimling.Llm.Err.RateLimited>
+  <Rimling.Llm.Err.Privacy>该模型没有任何提供商符合你的隐私设置（不存储数据）。换个模型或者把隐私选项关掉吧。</Rimling.Llm.Err.Privacy>
+  <Rimling.Llm.Err.NoToolSupport>该模型不支持使用 Rimling 的工具。请挑选另一个模型吧。</Rimling.Llm.Err.NoToolSupport>
+  <Rimling.Llm.Err.ModelUnavailable>模型不可用（{0}）。它可能已被移除，去设置里挑选另一个吧。</Rimling.Llm.Err.ModelUnavailable>
+  <Rimling.Llm.Err.BadRequest>AI 服务拒绝了该请求 (400)：{0}</Rimling.Llm.Err.BadRequest>
+  <Rimling.Llm.Err.ServerError>AI 服务目前出了点状况（{0}）。请稍后重试。</Rimling.Llm.Err.ServerError>
+  <Rimling.Llm.Err.Http>AI 服务返回错误 {0}：{1}</Rimling.Llm.Err.Http>
+  <Rimling.Llm.Err.BackupAlsoFailed>{0} 备用模型也同样失效了。</Rimling.Llm.Err.BackupAlsoFailed>
+  <Rimling.Llm.Err.BudgetHour>Rimling 在过去一小时已花费 {0}，达到了你设置的 {1} 上限。它稍后才能继续思考，或者你也可以在设置中调高上限。</Rimling.Llm.Err.BudgetHour>
+  <Rimling.Llm.Err.BudgetDay>Rimling 今天已花费 {0}，达到了你设置的每日 {1} 上限。它明天才能继续思考，或者你也可以在设置中调高上限。</Rimling.Llm.Err.BudgetDay>
+  <Rimling.Llm.Err.BudgetAutopilot>自动驾驶在过去一小时已花费 {0}，达到了 {1} 的限额。它现在先休息一会儿。</Rimling.Llm.Err.BudgetAutopilot>
+  <Rimling.Llm.Auth.AlreadyRunning>与 OpenRouter 的连接已在进行中。请在浏览器中完成该操作。</Rimling.Llm.Auth.AlreadyRunning>
+  <Rimling.Llm.Auth.NoPort>无法打开本地端口（{0}-{1}）以接收密钥。请关闭占用这些端口的程序，或者手动粘贴密钥。</Rimling.Llm.Auth.NoPort>
+  <Rimling.Llm.Auth.Timeout>5 分钟内未收到来自浏览器的响应。请再试一次。</Rimling.Llm.Auth.Timeout>
+  <Rimling.Llm.Auth.Cancelled>连接已取消。</Rimling.Llm.Auth.Cancelled>
+  <Rimling.Llm.Auth.Denied>OpenRouter 未授权许可（{0}）。</Rimling.Llm.Auth.Denied>
+  <Rimling.Llm.Auth.ExchangeFailed>无法从 OpenRouter 获取密钥：{0}</Rimling.Llm.Auth.ExchangeFailed>
+  <Rimling.Llm.Auth.Failed>连接到 OpenRouter 失败：{0}</Rimling.Llm.Auth.Failed>
+  <Rimling.Llm.Auth.PageOkTitle>连接成功！</Rimling.Llm.Auth.PageOkTitle>
+  <Rimling.Llm.Auth.PageOkBody>Rimling 现已连接到 OpenRouter。你可以关闭此标签页并返回 RimWorld 了。</Rimling.Llm.Auth.PageOkBody>
+  <Rimling.Llm.Auth.PageFailTitle>连接失败了</Rimling.Llm.Auth.PageFailTitle>
+  <Rimling.Llm.Auth.PageFailBody>Rimling 无法完成连接。请返回 RimWorld 重试一次吧。</Rimling.Llm.Auth.PageFailBody>
+  <Rimling.Llm.Key.Empty>未输入密钥。</Rimling.Llm.Key.Empty>
+  <Rimling.Llm.Key.Ok>密钥有效。目前已用：{0}。剩余可用：{1}。</Rimling.Llm.Key.Ok>
+  <Rimling.Llm.Key.OkNoLimit>密钥有效。目前已用：{0}。该密钥本身没有支出限额。</Rimling.Llm.Key.OkNoLimit>
+  <Rimling.Llm.Key.Failed>无法验证密钥：{0}</Rimling.Llm.Key.Failed>
+  <Rimling.Llm.Cli.ClaudeCompatible>Claude Code（其他提供商）</Rimling.Llm.Cli.ClaudeCompatible>
+</LanguageData>

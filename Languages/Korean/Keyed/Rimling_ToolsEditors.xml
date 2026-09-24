@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Editors.UndoTooLate>새 게임이 이미 시작돼서 이제 되돌릴 수 없어요.</Rimling.Editors.UndoTooLate>
+  <Rimling.Editors.UndoGone>그사이에 설정이 변경되어서 이제 되돌릴 수 없어요.</Rimling.Editors.UndoGone>
+  <Rimling.Editors.Preview.Blocked>지금은 아마 어려울 것 같아요. 이유는 Rimling이 채팅으로 알려줄게요.</Rimling.Editors.Preview.Blocked>
+  <Rimling.Editors.Preview.BlockedWhy>지금은 불가능해요: {0}</Rimling.Editors.Preview.BlockedWhy>
+  <Rimling.Editors.Preview.Problem>문제: {0}</Rimling.Editors.Preview.Problem>
+  <Rimling.Editors.Preview.ProblemGeneric>이 단계에 문제가 있어요. Rimling이 채팅으로 설명해 줄게요.</Rimling.Editors.Preview.ProblemGeneric>
+  <Rimling.Editors.Preview.Generic>Rimling이 새 게임 설정에서 무언가를 변경하려고 해요.</Rimling.Editors.Preview.Generic>
+  <Rimling.Editors.Open.NewColony>'새 정착지' 화면 열기</Rimling.Editors.Open.NewColony>
+  <Rimling.Editors.Open.LoadGame>저장된 게임 목록 열기</Rimling.Editors.Open.LoadGame>
+  <Rimling.Editors.Open.Options>게임 설정 열기</Rimling.Editors.Open.Options>
+  <Rimling.Editors.Open.Mods>모드 관리자 열기</Rimling.Editors.Open.Mods>
+  <Rimling.Editors.Scen.PreviewHeader>시나리오 변경:</Rimling.Editors.Scen.PreviewHeader>
+  <Rimling.Editors.Scen.PreviewGeneric>요청된 시나리오 변경사항 적용하기</Rimling.Editors.Scen.PreviewGeneric>
+  <Rimling.Editors.Scen.OpensEditor>편집 가능한 복사본으로 시나리오 편집기를 열어요</Rimling.Editors.Scen.OpensEditor>
+  <Rimling.Editors.Scen.UsesCopy>기본 시나리오의 편집 가능한 복사본을 사용해요 (원본은 변경되지 않아요)</Rimling.Editors.Scen.UsesCopy>
+  <Rimling.Editors.Scen.Added>시나리오에 추가됨: {0}</Rimling.Editors.Scen.Added>
+  <Rimling.Editors.Scen.Removed>시나리오에서 제거됨: {0}</Rimling.Editors.Scen.Removed>
+  <Rimling.Editors.Scen.Changed>시나리오에서 변경됨: {0}</Rimling.Editors.Scen.Changed>
+  <Rimling.Editors.Scen.Item>시작 아이템: {0}</Rimling.Editors.Scen.Item>
+  <Rimling.Editors.Scen.Scatter>{1}: {0}</Rimling.Editors.Scen.Scatter>
+  <Rimling.Editors.Scen.Animal>시작 동물: {1}x {0}</Rimling.Editors.Scen.Animal>
+  <Rimling.Editors.Scen.RandomPet>무작위 애완동물</Rimling.Editors.Scen.RandomPet>
+  <Rimling.Editors.Scen.Research>시작 연구: {0}</Rimling.Editors.Scen.Research>
+  <Rimling.Editors.Scen.Trait>강제 특성: {0} (확률 {1})</Rimling.Editors.Scen.Trait>
+  <Rimling.Editors.Scen.Hediff>강제 건강 상태: {0} (확률 {1})</Rimling.Editors.Scen.Hediff>
+  <Rimling.Editors.Scen.Stat>능력치 계수: {0} ({1})</Rimling.Editors.Scen.Stat>
+  <Rimling.Editors.Scen.IncidentOff>비활성화된 사건: {0}</Rimling.Editors.Scen.IncidentOff>
+  <Rimling.Editors.Scen.IncidentOn>예정된 사건: {0}</Rimling.Editors.Scen.IncidentOn>
+  <Rimling.Editors.Scen.Name>시나리오 이름: {0}</Rimling.Editors.Scen.Name>
+  <Rimling.Editors.Scen.Summary>시나리오 요약 다시 작성됨</Rimling.Editors.Scen.Summary>
+  <Rimling.Editors.Scen.Description>시나리오 설명 다시 작성됨</Rimling.Editors.Scen.Description>
+  <Rimling.Editors.Scen.PawnCount>시작 정착민: {0}명 ({1}명 중 선택)</Rimling.Editors.Scen.PawnCount>
+  <Rimling.Editors.Scen.Faction>플레이어 세력: {0}</Rimling.Editors.Scen.Faction>
+  <Rimling.Editors.Scen.Undo>시나리오 변경사항 되돌리기</Rimling.Editors.Scen.Undo>
+  <Rimling.Editors.Story.Teller>스토리텔러: {0}</Rimling.Editors.Story.Teller>
+  <Rimling.Editors.Story.Difficulty>난이도: {0}</Rimling.Editors.Story.Difficulty>
+  <Rimling.Editors.Story.Commitment>저장 모드: 철인 모드 (저장 파일 1개)</Rimling.Editors.Story.Commitment>
+  <Rimling.Editors.Story.Reload>저장 모드: 언제든 불러오기 가능</Rimling.Editors.Story.Reload>
+  <Rimling.Editors.Story.Undo>스토리텔러 선택 되돌리기</Rimling.Editors.Story.Undo>
+  <Rimling.Editors.Ideo.PreviewHeader>사상 {0} 변경:</Rimling.Editors.Ideo.PreviewHeader>
+  <Rimling.Editors.Ideo.Memes>규율: {0}</Rimling.Editors.Ideo.Memes>
+  <Rimling.Editors.Ideo.PreceptsAdjusted>규율에 맞게 계율을 조정했어요</Rimling.Editors.Ideo.PreceptsAdjusted>
+  <Rimling.Editors.Ideo.PreceptsRerolled>모든 계율을 새로 무작위 설정했어요</Rimling.Editors.Ideo.PreceptsRerolled>
+  <Rimling.Editors.Ideo.FluidOn>이제 유동적 사상이에요 (시간이 지나면서 발전할 수 있어요)</Rimling.Editors.Ideo.FluidOn>
+  <Rimling.Editors.Ideo.FluidOff>이제 고정된 사상이에요</Rimling.Editors.Ideo.FluidOff>
+  <Rimling.Editors.Ideo.Culture>문화: {0}</Rimling.Editors.Ideo.Culture>
+  <Rimling.Editors.Ideo.Precept>계율 {0}: {1}</Rimling.Editors.Ideo.Precept>
+  <Rimling.Editors.Ideo.PreceptRemoved>계율 제거됨: {0}</Rimling.Editors.Ideo.PreceptRemoved>
+  <Rimling.Editors.Ideo.Name>사상 이름: {0}</Rimling.Editors.Ideo.Name>
+  <Rimling.Editors.Ideo.Adjective>형용사: {0}</Rimling.Editors.Ideo.Adjective>
+  <Rimling.Editors.Ideo.Member>구성원 명칭: {0}</Rimling.Editors.Ideo.Member>
+  <Rimling.Editors.Ideo.Deities>신 이름 변경됨: {0}</Rimling.Editors.Ideo.Deities>
+  <Rimling.Editors.Ideo.DeitiesNew>새로운 신: {0}</Rimling.Editors.Ideo.DeitiesNew>
+  <Rimling.Editors.Ideo.DeitiesNone>사상에 이제 신이 없어요</Rimling.Editors.Ideo.DeitiesNone>
+  <Rimling.Editors.Ideo.DeitiesWillChange>신이 새로 생성될 거예요</Rimling.Editors.Ideo.DeitiesWillChange>
+  <Rimling.Editors.Ideo.GenPreview>이 규율들로 새 사상을 만들어 편집기에서 열기: {0}</Rimling.Editors.Ideo.GenPreview>
+  <Rimling.Editors.Ideo.GenPreviewFluid>이 규율로 새 유동적 사상을 만들어 편집기에서 열기: {0}</Rimling.Editors.Ideo.GenPreviewFluid>
+  <Rimling.Editors.Ideo.Generated>새 사상 {0} 생성됨 (규율: {1})</Rimling.Editors.Ideo.Generated>
+  <Rimling.Editors.Ideo.Undo>사상 변경사항 되돌리기</Rimling.Editors.Ideo.Undo>
+  <Rimling.Editors.Xeno.Preview>사용자 지정 이종형태 {0} 저장하기: 유전자 {1}개, 복잡도 {2}, 대사효율 {3}</Rimling.Editors.Xeno.Preview>
+  <Rimling.Editors.Xeno.PreviewOverwrite>사용자 지정 이종형태 {0} 덮어쓰기: 유전자 {1}개, 복잡도 {2}, 대사효율 {3}</Rimling.Editors.Xeno.PreviewOverwrite>
+  <Rimling.Editors.Xeno.Created>사용자 지정 이종형태 저장됨: {0} (유전자 {1}개)</Rimling.Editors.Xeno.Created>
+  <Rimling.Editors.Xeno.Overwritten>사용자 지정 이종형태 덮어씀: {0} (유전자 {1}개)</Rimling.Editors.Xeno.Overwritten>
+  <Rimling.Editors.Xeno.UndoCreate>사용자 지정 이종형태 {0} 다시 삭제하기</Rimling.Editors.Xeno.UndoCreate>
+  <Rimling.Editors.Xeno.UndoOverwrite>이전 이종형태 {0} 되돌리기</Rimling.Editors.Xeno.UndoOverwrite>
+  <Rimling.Editors.Xeno.ApplyPreview>{0}이(가) {1}(으)로 변경돼요 (다른 인물로 새로 생성돼요)</Rimling.Editors.Xeno.ApplyPreview>
+  <Rimling.Editors.Xeno.Applied>{0}이(가) {1}(으)로 새로 생성되었어요: {2}</Rimling.Editors.Xeno.Applied>
+  <Rimling.Editors.Pawn.Name>이름: {0}</Rimling.Editors.Pawn.Name>
+  <Rimling.Editors.Pawn.Age>{0}: 나이 {1}</Rimling.Editors.Pawn.Age>
+  <Rimling.Editors.Pawn.Gender>성별: {0}</Rimling.Editors.Pawn.Gender>
+  <Rimling.Editors.Pawn.Xenotype>이종형태: {0}</Rimling.Editors.Pawn.Xenotype>
+  <Rimling.Editors.Pawn.Childhood>{0}: 유년기 {1}</Rimling.Editors.Pawn.Childhood>
+  <Rimling.Editors.Pawn.Adulthood>{0}: 성년기 {1}</Rimling.Editors.Pawn.Adulthood>
+  <Rimling.Editors.Pawn.TraitAdded>{0}: 새 특성 {1}</Rimling.Editors.Pawn.TraitAdded>
+  <Rimling.Editors.Pawn.TraitRemoved>{0}: 특성 {1} 제거됨</Rimling.Editors.Pawn.TraitRemoved>
+  <Rimling.Editors.Pawn.Skill>{0}: {1} {2}(으)로 설정됨</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}: 새 배경에 맞게 능력이 조정되었어요: {1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}: 이제 체형이 새 성년기에 맞게 변경되었어요</Rimling.Editors.Pawn.BodyFromBackstory>
+  <Rimling.Editors.Pawn.Passion>{0}: {1} 열정이 이제 {2} 상태예요</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>없음</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>관심</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>불타는 열정</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.RegenWarn>{0}은(는) 이를 위해 새로 생성돼요 (다른 인물이 돼요)</Rimling.Editors.Pawn.RegenWarn>
+  <Rimling.Editors.Pawn.Regenerated>{0}이(가) {1}(으)로 교체되었어요</Rimling.Editors.Pawn.Regenerated>
+  <Rimling.Editors.Pawn.RerollPreview>{0} 무작위 재설정 (다른 인물로 생성)</Rimling.Editors.Pawn.RerollPreview>
+  <Rimling.Editors.Pawn.Swapped>맞바꾼 위치: {0} 및 {1}</Rimling.Editors.Pawn.Swapped>
+  <Rimling.Editors.Pawn.Count>시작 정착민: {0}명</Rimling.Editors.Pawn.Count>
+  <Rimling.Editors.Pawn.CountPreview>시작 정착민 수를 {0}명으로 설정하기</Rimling.Editors.Pawn.CountPreview>
+  <Rimling.Editors.Pawn.Undo>{0} 변경사항 되돌리기</Rimling.Editors.Pawn.Undo>
+  <Rimling.Editors.Pawn.UndoSwap>맞바꾸기 되돌리기</Rimling.Editors.Pawn.UndoSwap>
+  <Rimling.Editors.Pawn.UndoCount>시작 정착민 수를 다시 {0}명으로</Rimling.Editors.Pawn.UndoCount>
+  <Rimling.Editors.Nav.Next>다음 페이지로 이동 ('{0}'에서)</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>이전 페이지로 이동 ('{0}'에서)</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>괜찮은 무작위 착륙지 선택하기</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>이 생물군계에서 착륙지 선택하기: {0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>착륙지 선택됨: {0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>'{0}'(으)로 게임 저장하기</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>'{0}'(으)로 게임 저장됨</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>저장된 게임 '{0}' 불러오기 (저장되지 않은 진행 상황은 사라져요)</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>저장된 게임 '{0}' 불러오기</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>'{0}' 저장 파일에 게임 저장하기 (철인 모드)</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>'{0}'(으)로 게임을 저장하고 기존 저장 파일 덮어쓰기</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>'{0}'(으)로 게임 저장됨 (해당 이름의 기존 저장 파일을 덮어썼어요)</Rimling.Editors.Save.DoneOverwrite>
+</LanguageData>

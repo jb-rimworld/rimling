@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Brain.Busy.Thinking>正在思考…</Rimling.Brain.Busy.Thinking>
+  <Rimling.Brain.Busy.Tools>正在檢查 {0} 件事…</Rimling.Brain.Busy.Tools>
+  <Rimling.Brain.Busy.Working>努力處理中…</Rimling.Brain.Busy.Working>
+  <Rimling.Brain.Busy.Planning>正在規劃…</Rimling.Brain.Busy.Planning>
+  <Rimling.Brain.Busy.Applying>正在執行計畫…</Rimling.Brain.Busy.Applying>
+  <Rimling.Brain.Busy.Observing>正在查看情況…</Rimling.Brain.Busy.Observing>
+  <Rimling.Brain.Busy.Autopilot>自動駕駛正在巡視殖民地…</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>等待遊戲載入完成…</Rimling.Brain.Busy.WaitingForGame>
+  <Rimling.Brain.ViaVoice>語音</Rimling.Brain.ViaVoice>
+  <Rimling.Brain.Queued>收到！我處理完這件事就馬上回覆你。</Rimling.Brain.Queued>
+  <Rimling.Brain.StillBusy>我還在忙著處理你上一則訊息，請稍等一下喔。</Rimling.Brain.StillBusy>
+  <Rimling.Brain.Cancelled>好的，我停下來了。</Rimling.Brain.Cancelled>
+  <Rimling.Brain.EmptyReply>唔，我一時不知道該說什麼。你能換個說法嗎？</Rimling.Brain.EmptyReply>
+  <Rimling.Brain.EmptyAfterActions>搞定！</Rimling.Brain.EmptyAfterActions>
+  <Rimling.Brain.FallbackTag>備用模型</Rimling.Brain.FallbackTag>
+  <Rimling.Brain.NoBackend>我還沒辦法思考，因為還沒連接大腦。請開啟設定（選項 &gt; Mod 設定 &gt; Rimling，或對我點右鍵），選擇要如何讓我思考：使用 OpenRouter 金鑰、你常用的 AI 應用程式，或是自訂提供商。</Rimling.Brain.NoBackend>
+  <Rimling.Brain.NoBackend.Bubble>我需要先裝個大腦！對我點右鍵開啟設定吧。</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>我還沒完全準備好，看一下我的訊息吧！</Rimling.Brain.NotReady.Bubble>
+  <Rimling.Brain.PlanSummary>我想進行 {0} 項變更：</Rimling.Brain.PlanSummary>
+  <Rimling.Brain.PlanBubble>我有個計畫，快來看看！</Rimling.Brain.PlanBubble>
+  <Rimling.Brain.PlanAccepted>計畫已接受，馬上執行。</Rimling.Brain.PlanAccepted>
+  <Rimling.Brain.PlanDeclined>計畫已拒絕，未做任何變更。</Rimling.Brain.PlanDeclined>
+  <Rimling.Brain.PlanDropped>已捨棄先前的計畫，未做任何變更。</Rimling.Brain.PlanDropped>
+  <Rimling.Brain.PlanCancelled>計畫已取消，未做任何變更。</Rimling.Brain.PlanCancelled>
+  <Rimling.Brain.PlanDoneLater>計畫已執行完畢。</Rimling.Brain.PlanDoneLater>
+  <Rimling.Brain.ForeignPlan>已連接的 AI 工具想要進行 {0} 項變更：</Rimling.Brain.ForeignPlan>
+  <Rimling.Brain.ForeignPlanBubble>有其他 AI 工具想要變動你的遊戲，請確認一下計畫！</Rimling.Brain.ForeignPlanBubble>
+  <Rimling.Brain.Error.Generic>哎呀，我剛才思考時出了點問題，請再試一次。</Rimling.Brain.Error.Generic>
+  <Rimling.Brain.Error.Timeout>花費的時間太長了，可能是連線有點慢，請再試一次。</Rimling.Brain.Error.Timeout>
+  <Rimling.Brain.Error.Auth>我的存取權限失效了。請在 Rimling 設定中檢查金鑰或登入狀態。</Rimling.Brain.Error.Auth>
+  <Rimling.Brain.Error.Credits>你的 AI 額度似乎用完了。請去儲值，或在 Rimling 設定中選擇更便宜的模型。</Rimling.Brain.Error.Credits>
+  <Rimling.Brain.Error.RateLimit>AI 服務目前非常忙碌，給我一分鐘後再試試看。</Rimling.Brain.Error.RateLimit>
+  <Rimling.Brain.Error.Network>我連不上 AI 服務，你有連上網際網路嗎？</Rimling.Brain.Error.Network>
+  <Rimling.Brain.Error.Model>選定的 AI 模型目前無法使用，請在 Rimling 設定中換一個吧。</Rimling.Brain.Error.Model>
+  <Rimling.Brain.Error.Bubble>哎呀，我的大腦打嗝了。</Rimling.Brain.Error.Bubble>
+  <Rimling.Brain.Budget.Hour>我已達到你這小時的花費上限（{0}）。你可以在 Rimling 設定中調高上限，或是稍等一下。</Rimling.Brain.Budget.Hour>
+  <Rimling.Brain.Budget.Day>我已達到你今天的花費上限（{0}）。你可以在 Rimling 設定中調高上限，或是明天再試。</Rimling.Brain.Budget.Day>
+  <Rimling.Brain.Budget.Bubble>我的零用錢暫時花光了。</Rimling.Brain.Budget.Bubble>
+  <Rimling.Brain.UsdFormat>${0}</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>.</Rimling.Brain.DecimalSeparator>
+  <Rimling.Brain.AutopilotLine>自動駕駛：{0}</Rimling.Brain.AutopilotLine>
+  <Rimling.Brain.AutopilotDidN>我做了 {0} 項變更。</Rimling.Brain.AutopilotDidN>
+  <Rimling.Brain.AutopilotCap>自動駕駛先休息一下：已用完這小時 {0} 的預算，稍後會自動繼續。</Rimling.Brain.AutopilotCap>
+  <Rimling.Brain.AutopilotCapBubble>自動駕駛先小歇一會兒。</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotNoBackend>自動駕駛無法啟動，因為還沒連接大腦。請在 Rimling 設定中設定一個吧。</Rimling.Brain.AutopilotNoBackend>
+  <Rimling.Brain.AutopilotThreat>危險：{0}！我暫停了遊戲好讓你接手。當你取消暫停時，自動駕駛會繼續進行。</Rimling.Brain.AutopilotThreat>
+  <Rimling.Brain.AutopilotThreatBubble>危險！我已經暫停遊戲了。</Rimling.Brain.AutopilotThreatBubble>
+  <Rimling.Brain.ThreatUnknown>某種威脅</Rimling.Brain.ThreatUnknown>
+  <Rimling.Brain.PlanAcceptedTrust>計畫已接受。接下來 {0} 分鐘內我會直接行動，不再事先過問你。</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>我的通行證過期了：從現在起，需要你同意的變更我會再次先詢問你。</Rimling.Brain.TrustEnded>
+  <Rimling.Brain.TempAutopilot.Started>我會接管遊戲 {0} 分鐘。你隨時都能拿回控制權。</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>我會接管遊戲 {0} 分鐘。我的目標：{1}。你隨時都能拿回控制權。</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>交給我吧！</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>打贏這場戰鬥並照料傷患</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>時間到！殖民地交還給你囉。</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>目標達成！殖民地完全交還給你囉。</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>目標達成：{0} 殖民地完全交還給你囉。</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>好的，我已經停止接管。殖民地完全交還給你囉。</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>換你接手囉！</Rimling.Brain.TempAutopilot.EndedBubble>
+  <Rimling.Brain.Offer.Trade>要我提議一筆交易嗎？</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>要我建議遠行隊該帶什麼嗎？</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>有新任務！要我幫你看一下嗎？</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>有敵人！要我來指揮戰鬥嗎？</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>要我幫忙這個嗎？</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>好，麻煩了</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>不用，謝謝</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>好：{0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>視窗已經關閉了，那我先不管囉。</Rimling.Brain.Offer.TooLate>
+  <Rimling.Brain.PrankReveal>嘿嘿，還記得這個嗎？{0} 那是我做的！</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>先前偷偷完成的：{0}</Rimling.Brain.PrankRevealAction>
+</LanguageData>

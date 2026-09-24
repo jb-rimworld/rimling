@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>Hacer clic en "{0}" en {1}</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>Hacer clic en el botón junto a "{0}" en {1}</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>Hacer clic en un botón sin etiqueta en {0}</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Hacer clic en un botón en una ventana abierta</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>Se hizo clic en "{0}" en {1}</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>Se hizo clic en el botón junto a "{0}" en {1}</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>Se hizo clic en un botón sin etiqueta en {0}</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Se hizo clic en un botón en una ventana abierta</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>los botones de comando de tu selección</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>las pestañas de información de tu selección</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>una ventana abierta</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>Rimling no pudo abrir su conexión local para programas de ayuda de IA, porque los puertos {0} a {1} están todos ocupados. Chatear a través de Claude Code, Codex o Antigravity no funcionará ahora mismo. Elige otro puerto en los ajustes de Rimling (Avanzado) o reinicia RimWorld.</Rimling.Mcp.StartFailed>
+</LanguageData>

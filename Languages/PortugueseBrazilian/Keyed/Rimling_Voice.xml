@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Voice.KeyCategoryLabel>Rimling</Rimling.Voice.KeyCategoryLabel>
+  <Rimling.Voice.KeyCategoryDesc>Teclas para o seu pequeno companheiro Rimling.</Rimling.Voice.KeyCategoryDesc>
+  <Rimling.Voice.PushToTalkLabel>falar com o Rimling (segure)</Rimling.Voice.PushToTalkLabel>
+  <Rimling.Voice.PushToTalkDesc>Segure esta tecla e fale. Solte para enviar o que você disse para o Rimling.</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>falar com o Rimling (segure) – indisponível no Mac</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>A entrada de voz não funciona no Mac porque o macOS não deixa o RimWorld usar o microfone. É só digitar no chat do Rimling.</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.Why.InputOff>A entrada de voz está desativada. Você pode ativá-la nas configurações do Rimling.</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>Não dá para falar comigo por voz no Mac porque o macOS não deixa o RimWorld usar o microfone. É só digitar para mim!</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.MacMic>O macOS não dá acesso ao microfone para o RimWorld – por favor, use o chat.</Rimling.Voice.Why.MacMic>
+  <Rimling.Voice.Why.MicBroken>Seu microfone só enviou silêncio da última vez. Veja se ele não está no mudo e teste de novo nas configurações do Rimling — ou simplesmente digite.</Rimling.Voice.Why.MicBroken>
+  <Rimling.Voice.Why.NoConsent>Por favor, autorize o uso do microfone nas configurações do Rimling primeiro.</Rimling.Voice.Why.NoConsent>
+  <Rimling.Voice.Why.NoDevice>Não encontrei nenhum microfone.</Rimling.Voice.Why.NoDevice>
+  <Rimling.Voice.Why.NoStt>O reconhecimento de voz ainda não foi configurado. Você vai precisar de uma chave do OpenRouter ou do seu próprio serviço de voz.</Rimling.Voice.Why.NoStt>
+  <Rimling.Voice.Why.SttOff>O reconhecimento de voz está desativado nas configurações do Rimling.</Rimling.Voice.Why.SttOff>
+  <Rimling.Voice.Why.Busy>Só um momento, ainda estou processando o que você disse.</Rimling.Voice.Why.Busy>
+  <Rimling.Voice.HeardNothing>Não ouvi nada.</Rimling.Voice.HeardNothing>
+  <Rimling.Voice.MicSilent>Seu microfone só enviou silêncio. Ele está no mudo? Você pode testá-lo nas configurações do Rimling — ou simplesmente digitar.</Rimling.Voice.MicSilent>
+  <Rimling.Voice.MicStartFailed>Não consegui ligar o microfone.</Rimling.Voice.MicStartFailed>
+  <Rimling.Voice.SttFailed>O reconhecimento de voz não funcionou: {0}</Rimling.Voice.SttFailed>
+  <Rimling.Voice.ProbeOk>Seu microfone está funcionando!</Rimling.Voice.ProbeOk>
+  <Rimling.Voice.ProbeQuiet>Seu microfone funciona, mas está muito baixo. Fale um pouco mais alto ou chegue mais perto.</Rimling.Voice.ProbeQuiet>
+  <Rimling.Voice.ProbeBusy>Já estou ouvindo — tente de novo em um instante.</Rimling.Voice.ProbeBusy>
+  <Rimling.Voice.ProbeCancelled>Teste de microfone cancelado.</Rimling.Voice.ProbeCancelled>
+  <Rimling.Voice.DefaultTestText>Oi! Eu sou o Rimling. Consegue me ouvir?</Rimling.Voice.DefaultTestText>
+  <Rimling.Voice.TestOk>Parece ótimo! Voz: {0}</Rimling.Voice.TestOk>
+  <Rimling.Voice.TestBabbleOk>Essa é a minha voz de balbucio. Para uma voz de verdade, altere a saída de voz nas configurações.</Rimling.Voice.TestBabbleOk>
+  <Rimling.Voice.TestNoEngine>Nenhuma voz disponível: {0}</Rimling.Voice.TestNoEngine>
+  <Rimling.Voice.TestFailed>O teste de voz não funcionou: {0}</Rimling.Voice.TestFailed>
+  <Rimling.Voice.LinkWord>link</Rimling.Voice.LinkWord>
+  <Rimling.Voice.Engine.OpenRouter>Voz do OpenRouter ({0})</Rimling.Voice.Engine.OpenRouter>
+  <Rimling.Voice.Engine.OpenRouterStt>Reconhecimento de voz do OpenRouter ({0})</Rimling.Voice.Engine.OpenRouterStt>
+  <Rimling.Voice.Engine.Custom>seu próprio serviço de voz</Rimling.Voice.Engine.Custom>
+  <Rimling.Voice.Engine.CustomStt>seu próprio serviço de reconhecimento de voz</Rimling.Voice.Engine.CustomStt>
+  <Rimling.Voice.Engine.System>voz integrada do seu computador (grátis)</Rimling.Voice.Engine.System>
+  <Rimling.Voice.Tts.Off>A saída de voz está desativada.</Rimling.Voice.Tts.Off>
+  <Rimling.Voice.Tts.NoKey>Ainda não há uma chave do OpenRouter.</Rimling.Voice.Tts.NoKey>
+  <Rimling.Voice.Tts.NoCustom>Seu próprio serviço de voz ainda não tem um endereço.</Rimling.Voice.Tts.NoCustom>
+  <Rimling.Voice.Tts.NoSystemVoice>Seu computador não tem nenhuma voz integrada que eu possa usar.</Rimling.Voice.Tts.NoSystemVoice>
+  <Rimling.Voice.Tts.NoSystemVoiceLinux>Seu computador não tem nenhuma voz integrada que eu possa usar. Se você instalar o programa gratuito "espeak-ng", eu ganho uma.</Rimling.Voice.Tts.NoSystemVoiceLinux>
+  <Rimling.Voice.Label.Off>Desativado</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>Sons de balbucio (grátis)</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>Seu próprio serviço de voz</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>Voz do computador (grátis)</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>Nenhuma voz configurada – balbuciando</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} – limite de gastos atingido, balbuciando por enquanto</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Indisponível no Mac – você digita</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>Desativado – você digita</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>Seu próprio reconhecimento de voz</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>Não configurado – precisa de uma chave do OpenRouter</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>O microfone só envia silêncio</Rimling.Voice.Label.HearMicSilent>
+  <Rimling.Voice.SpeechFailedBabble>Minha voz de IA não funcionou – {0}. Vou só balbuciar por enquanto.</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>Nenhuma voz disponível: {0} Vou balbuciar no lugar.</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>Seu limite de gastos para esta hora ou dia foi atingido, então vou balbuciar em vez de usar minha voz de IA.</Rimling.Voice.CapBabble>
+  <Rimling.Voice.Err.NotConfigured>ainda não está configurado</Rimling.Voice.Err.NotConfigured>
+  <Rimling.Voice.Err.Auth>a chave foi rejeitada – por favor, verifique nas configurações</Rimling.Voice.Err.Auth>
+  <Rimling.Voice.Err.Credits>seus créditos do OpenRouter acabaram</Rimling.Voice.Err.Credits>
+  <Rimling.Voice.Err.RateLimit>muitas requisições agora – tente de novo em um instante</Rimling.Voice.Err.RateLimit>
+  <Rimling.Voice.Err.Timeout>o serviço de voz demorou demais para responder</Rimling.Voice.Err.Timeout>
+  <Rimling.Voice.Err.Network>não consegui alcançar o serviço – você está online?</Rimling.Voice.Err.Network>
+  <Rimling.Voice.Err.BadVoice>essa voz não existe para o modelo escolhido</Rimling.Voice.Err.BadVoice>
+  <Rimling.Voice.Err.BadModel>o modelo escolhido não existe (mais)</Rimling.Voice.Err.BadModel>
+  <Rimling.Voice.Err.Privacy>nenhum provedor deste modelo mantém seus dados privados (o modo de privacidade está ativado)</Rimling.Voice.Err.Privacy>
+  <Rimling.Voice.Err.Unsupported>o serviço enviou áudio em um formato que não consigo reproduzir</Rimling.Voice.Err.Unsupported>
+  <Rimling.Voice.Err.NoAudio>o serviço não enviou nenhum som</Rimling.Voice.Err.NoAudio>
+  <Rimling.Voice.Err.Process>o programa de voz integrado teve um problema ({0})</Rimling.Voice.Err.Process>
+  <Rimling.Voice.Err.Cancelled>foi cancelado</Rimling.Voice.Err.Cancelled>
+  <Rimling.Voice.Err.Provider>o serviço relatou um problema ({0})</Rimling.Voice.Err.Provider>
+</LanguageData>

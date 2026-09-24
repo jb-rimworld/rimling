@@ -40,7 +40,9 @@ namespace Rimling.Brain
         static string SituationFor(GameSignal sig)
         {
             lock (gate) if (lastSituation.TryGetValue(sig.Kind, out var id) && !string.IsNullOrEmpty(id)) return id;
-            return sig.Kind + ":" + (sig.Text ?? "");
+            string prefix = sig.Kind == SignalKind.TradeOpened ? "trade" : sig.Kind == SignalKind.CaravanFormingOpened ? "caravan"
+                          : sig.Kind == SignalKind.QuestAvailable ? "quest" : sig.Kind == SignalKind.CombatStarted ? "combat" : sig.Kind.ToString();
+            return prefix + ":" + (sig.Text ?? "");
         }
 
         public void Reset()
@@ -91,18 +93,24 @@ namespace Rimling.Brain
         public void Offer(string situationId, string prompt)
         {
             if (string.IsNullOrEmpty(situationId) || string.IsNullOrEmpty(prompt)) return;
+            string skip = null;
             var creature = RimlingServices.Creature;
-            if (creature == null) return;
-            if (!brain.Store.InGame) return;
-            if (brain.Busy && brain.ActiveIsChat) return;          // never interrupt the player's own conversation
-            if (brain.HasOwnPlanPending || brain.CurrentPlan != null) return;
             float now = Now;
-            if (now - lastOfferAt < GlobalGapSeconds) return;
-            if (offeredAt.TryGetValue(situationId, out var at) && now - at < SameSituationSeconds) return;
-            if (!brain.HasBackend()) return;                        // no brain set up: an offer could not be kept
-            bool visible = true;
-            try { visible = creature.Visible; } catch { }
-            if (!visible) return;
+            if (creature == null) skip = "no creature";
+            else if (!brain.Store.InGame) skip = "not in a game";
+            else if (brain.Busy && brain.ActiveIsChat) skip = "player is chatting";   // never interrupt the player's own conversation
+            else if (brain.HasOwnPlanPending || brain.CurrentPlan != null) skip = "an approval card is open";
+            else if (now - lastOfferAt < GlobalGapSeconds) skip = "another offer was shown moments ago";
+            else if (offeredAt.TryGetValue(situationId, out var at) && now - at < SameSituationSeconds) skip = "already offered for this situation";
+            else if (!brain.HasBackend()) skip = "no brain set up";                    // an offer could not be kept
+            else
+            {
+                bool visible = true;
+                try { visible = creature.Visible; } catch { }
+                if (!visible) skip = "creature hidden";
+            }
+            if (skip != null) { BrainLog.Debug("help offer '" + situationId + "' skipped: " + skip); return; }
+            BrainLog.Debug("help offer '" + situationId + "' shown");
 
             string kind = KindOf(situationId);
             string question = Tr("Rimling.Brain.Offer." + kind);

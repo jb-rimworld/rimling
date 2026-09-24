@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Brain.Busy.Thinking>düşünüyor…</Rimling.Brain.Busy.Thinking>
+  <Rimling.Brain.Busy.Tools>{0} şeyi kontrol ediyor…</Rimling.Brain.Busy.Tools>
+  <Rimling.Brain.Busy.Working>üzerinde çalışıyor…</Rimling.Brain.Busy.Working>
+  <Rimling.Brain.Busy.Planning>plan hazırlıyor…</Rimling.Brain.Busy.Planning>
+  <Rimling.Brain.Busy.Applying>planı uyguluyor…</Rimling.Brain.Busy.Applying>
+  <Rimling.Brain.Busy.Observing>bir göz atıyor…</Rimling.Brain.Busy.Observing>
+  <Rimling.Brain.Busy.Autopilot>otopilot koloniyi kontrol ediyor…</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>oyunun yüklenmesini bekliyor…</Rimling.Brain.Busy.WaitingForGame>
+  <Rimling.Brain.ViaVoice>sesli</Rimling.Brain.ViaVoice>
+  <Rimling.Brain.Queued>Anladım! Hemen bunun ardından cevaplayacağım.</Rimling.Brain.Queued>
+  <Rimling.Brain.StillBusy>Hâlâ son mesajınla ilgileniyorum. Lütfen biraz bekle.</Rimling.Brain.StillBusy>
+  <Rimling.Brain.Cancelled>Tamam, durdum.</Rimling.Brain.Cancelled>
+  <Rimling.Brain.EmptyReply>Hımm, diyecek bir şey bulamadım. Başka bir şekilde söyleyebilir misin?</Rimling.Brain.EmptyReply>
+  <Rimling.Brain.EmptyAfterActions>Tamamdır!</Rimling.Brain.EmptyAfterActions>
+  <Rimling.Brain.FallbackTag>yedek model</Rimling.Brain.FallbackTag>
+  <Rimling.Brain.NoBackend>Henüz düşünemiyorum çünkü bağlı bir beyin yok. Ayarları aç (Seçenekler &gt; Mod ayarları &gt; Rimling veya bana sağ tıkla) ve nasıl düşünmem gerektiğini seç: bir OpenRouter anahtarıyla, hâlihazırda kullandığın bir yapay zekâ uygulamasıyla ya da kendi sağlayıcınla.</Rimling.Brain.NoBackend>
+  <Rimling.Brain.NoBackend.Bubble>Önce bir beyne ihtiyacım var! Bana sağ tıkla ve ayarları aç.</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>Henüz tam hazır değilim. Mesajıma bir göz at!</Rimling.Brain.NotReady.Bubble>
+  <Rimling.Brain.PlanSummary>{0} değişiklik yapmak istiyorum:</Rimling.Brain.PlanSummary>
+  <Rimling.Brain.PlanBubble>Bir planım var. Bir göz at!</Rimling.Brain.PlanBubble>
+  <Rimling.Brain.PlanAccepted>Plan kabul edildi. Hemen yapıyorum.</Rimling.Brain.PlanAccepted>
+  <Rimling.Brain.PlanDeclined>Plan reddedildi. Hiçbir şey değiştirilmedi.</Rimling.Brain.PlanDeclined>
+  <Rimling.Brain.PlanDropped>Önceki plandan vazgeçildi. Hiçbir şey değiştirilmedi.</Rimling.Brain.PlanDropped>
+  <Rimling.Brain.PlanCancelled>Plan iptal edildi. Hiçbir şey değiştirilmedi.</Rimling.Brain.PlanCancelled>
+  <Rimling.Brain.PlanDoneLater>Plan uygulandı.</Rimling.Brain.PlanDoneLater>
+  <Rimling.Brain.ForeignPlan>Bağlı bir yapay zekâ aracı {0} değişiklik yapmak istiyor:</Rimling.Brain.ForeignPlan>
+  <Rimling.Brain.ForeignPlanBubble>Başka bir yapay zekâ aracı oyununu değiştirmek istiyor. Lütfen planı kontrol et!</Rimling.Brain.ForeignPlanBubble>
+  <Rimling.Brain.Error.Generic>Hay aksi, düşünürken bir şeyler ters gitti. Lütfen tekrar dene.</Rimling.Brain.Error.Generic>
+  <Rimling.Brain.Error.Timeout>Bu çok uzun sürdü. Bağlantı şu an yavaş olabilir, lütfen tekrar dene.</Rimling.Brain.Error.Timeout>
+  <Rimling.Brain.Error.Auth>Erişimim (artık) çalışmıyor. Lütfen Rimling ayarlarındaki anahtarı veya girişi kontrol et.</Rimling.Brain.Error.Auth>
+  <Rimling.Brain.Error.Credits>Yapay zekâ kredin tükenmiş gibi görünüyor. Kredi yükle veya Rimling ayarlarından daha hesaplı bir model seç.</Rimling.Brain.Error.Credits>
+  <Rimling.Brain.Error.RateLimit>Yapay zekâ hizmeti şu an çok yoğun. Bana bir dakika ver ve tekrar dene.</Rimling.Brain.Error.RateLimit>
+  <Rimling.Brain.Error.Network>Yapay zekâ hizmetine ulaşamıyorum. İnternete bağlı mısın?</Rimling.Brain.Error.Network>
+  <Rimling.Brain.Error.Model>Seçilen yapay zekâ modeli şu anda kullanılamıyor. Lütfen Rimling ayarlarından başka bir model seç.</Rimling.Brain.Error.Model>
+  <Rimling.Brain.Error.Bubble>Ah, beynim tekledi.</Rimling.Brain.Error.Bubble>
+  <Rimling.Brain.Budget.Hour>Bu saat için belirlediğin harcama limitine ulaştım ({0}). Rimling ayarlarından limiti artırabilir veya biraz bekleyebilirsin.</Rimling.Brain.Budget.Hour>
+  <Rimling.Brain.Budget.Day>Bugün için belirlediğin harcama limitine ulaştım ({0}). Rimling ayarlarından limiti artırabilir veya yarın tekrar deneyebilirsin.</Rimling.Brain.Budget.Day>
+  <Rimling.Brain.Budget.Bubble>Şimdilik harçlığım bitti.</Rimling.Brain.Budget.Bubble>
+  <Rimling.Brain.UsdFormat>{0} $</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>,</Rimling.Brain.DecimalSeparator>
+  <Rimling.Brain.AutopilotLine>Otopilot: {0}</Rimling.Brain.AutopilotLine>
+  <Rimling.Brain.AutopilotDidN>{0} değişiklik yaptım.</Rimling.Brain.AutopilotDidN>
+  <Rimling.Brain.AutopilotCap>Otopilot ara veriyor: Bu saat için ayrılan {0} bütçesini tüketti. Daha sonra kendiliğinden devam edecek.</Rimling.Brain.AutopilotCap>
+  <Rimling.Brain.AutopilotCapBubble>Otopilot kısa bir ara veriyor.</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotNoBackend>Henüz bir beyin bağlı olmadığı için otopilot başlatılamıyor. Lütfen Rimling ayarlarından bir tane ayarla.</Rimling.Brain.AutopilotNoBackend>
+  <Rimling.Brain.AutopilotThreat>Tehlike: {0}! Kontrolü ele alabilmen için oyunu duraklattım. Duraklatmayı kaldırdığında otopilot devam edecek.</Rimling.Brain.AutopilotThreat>
+  <Rimling.Brain.AutopilotThreatBubble>Tehlike! Oyunu duraklattım.</Rimling.Brain.AutopilotThreatBubble>
+  <Rimling.Brain.ThreatUnknown>bir tehdit</Rimling.Brain.ThreatUnknown>
+  <Rimling.Brain.PlanAcceptedTrust>Plan kabul edildi. Önümüzdeki {0} dakika boyunca sana önceden sormadan hareket edeceğim.</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>Serbest geçiş süremin sonuna geldik: Artık onayını gerektiren değişikliklerden önce sana tekrar soracağım.</Rimling.Brain.TrustEnded>
+  <Rimling.Brain.TempAutopilot.Started>{0} dakikalık oyun süresi boyunca kontrolü devralıyorum. İstediğin zaman kontrolü geri alabilirsin.</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>{0} dakikalık oyun süresi boyunca kontrolü devralıyorum. Hedefim: {1}. İstediğin zaman kontrolü geri alabilirsin.</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>Bana bırak!</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>savaşı kazanmak ve yaralılarla ilgilenmek</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>Süre doldu! Koloniyi sana geri devrediyorum.</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>Hedefe ulaşıldı! Koloni artık tamamen yine senin.</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>Hedefe ulaşıldı: {0} Koloni artık tamamen yine senin.</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>Tamam, kontrolü devralmayı bıraktım. Koloni artık tamamen yine senin.</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>Sıra yine sende!</Rimling.Brain.TempAutopilot.EndedBubble>
+  <Rimling.Brain.Offer.Trade>Bir ticaret teklifinde bulunayım mı?</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>Kervan için ne hazırlaman gerektiğini önereyim mi?</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>Yeni bir görev! Senin için bir göz atayım mı?</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>Düşmanlar! Savaşın komutasını devralayım mı?</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>Bunda sana yardımcı olayım mı?</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>Evet, lütfen</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>Hayır, teşekkürler</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>Evet: {0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>Pencere çoktan kapandı, o yüzden şimdilik vazgeçiyorum.</Rimling.Brain.Offer.TooLate>
+  <Rimling.Brain.PrankReveal>Hehe, bunu hatırladın mı? {0} O bendim!</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>Daha önce gizlice yapıldı: {0}</Rimling.Brain.PrankRevealAction>
+</LanguageData>

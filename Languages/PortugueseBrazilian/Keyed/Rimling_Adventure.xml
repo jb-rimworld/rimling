@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Adventure.PreviewProblem>Não dá para fazer isso: {0}</Rimling.Adventure.PreviewProblem>
+  <Rimling.Adventure.PreviewProblemGeneric>Isso provavelmente não vai funcionar. O Rimling vai te explicar o porquê no chat.</Rimling.Adventure.PreviewProblemGeneric>
+  <Rimling.Adventure.ListMore>{0} e mais {1}</Rimling.Adventure.ListMore>
+  <Rimling.Adventure.CountOf>{0}× {1}</Rimling.Adventure.CountOf>
+  <Rimling.Adventure.On>ligado</Rimling.Adventure.On>
+  <Rimling.Adventure.Off>desligado</Rimling.Adventure.Off>
+  <Rimling.Adventure.PreviewTrade>Preencher a janela de negociação (você confirma por lá): {0}.</Rimling.Adventure.PreviewTrade>
+  <Rimling.Adventure.TradeBuy>comprar {0}</Rimling.Adventure.TradeBuy>
+  <Rimling.Adventure.TradeSell>vender {0}</Rimling.Adventure.TradeSell>
+  <Rimling.Adventure.TradeGift>presentear {0}</Rimling.Adventure.TradeGift>
+  <Rimling.Adventure.TradeNothing>sem alterações</Rimling.Adventure.TradeNothing>
+  <Rimling.Adventure.TradeYouPay>Você paga {0} de prata.</Rimling.Adventure.TradeYouPay>
+  <Rimling.Adventure.TradeYouGet>Você recebe {0} de prata.</Rimling.Adventure.TradeYouGet>
+  <Rimling.Adventure.TradeYouPayFavor>Você paga {0} de favor real.</Rimling.Adventure.TradeYouPayFavor>
+  <Rimling.Adventure.TradeYouGetFavor>Você recebe {0} de favor real.</Rimling.Adventure.TradeYouGetFavor>
+  <Rimling.Adventure.PreviewTradeReset>Redefinir todas as quantidades na janela de negociação para 0</Rimling.Adventure.PreviewTradeReset>
+  <Rimling.Adventure.ChangeTradeBuy>Janela de negociação: comprar {0}× {1}</Rimling.Adventure.ChangeTradeBuy>
+  <Rimling.Adventure.ChangeTradeSell>Janela de negociação: vender {0}× {1}</Rimling.Adventure.ChangeTradeSell>
+  <Rimling.Adventure.ChangeTradeGift>Janela de negociação: presentear {0}× {1}</Rimling.Adventure.ChangeTradeGift>
+  <Rimling.Adventure.ChangeTradeClear>Janela de negociação: {0} de volta para 0</Rimling.Adventure.ChangeTradeClear>
+  <Rimling.Adventure.ChangeTradeReset>Janela de negociação limpa ({0} linhas)</Rimling.Adventure.ChangeTradeReset>
+  <Rimling.Adventure.UndoTrade>Restaurar as quantidades anteriores na janela de negociação</Rimling.Adventure.UndoTrade>
+  <Rimling.Adventure.PreviewAcceptQuest>Aceitar a missão “{0}”</Rimling.Adventure.PreviewAcceptQuest>
+  <Rimling.Adventure.PreviewAcceptQuestReward>Aceitar a missão “{0}” com esta recompensa: {1}</Rimling.Adventure.PreviewAcceptQuestReward>
+  <Rimling.Adventure.PreviewAcceptQuestBy>(aceita por {0})</Rimling.Adventure.PreviewAcceptQuestBy>
+  <Rimling.Adventure.ChangeAcceptQuest>Missão aceita: {0}</Rimling.Adventure.ChangeAcceptQuest>
+  <Rimling.Adventure.PreviewDeclineQuest>Recusar a oferta de missão “{0}” (ela desaparece da lista)</Rimling.Adventure.PreviewDeclineQuest>
+  <Rimling.Adventure.ChangeDeclineQuest>Oferta de missão recusada: {0}</Rimling.Adventure.ChangeDeclineQuest>
+  <Rimling.Adventure.UndoDeclineQuest>Mostrar a oferta de missão novamente</Rimling.Adventure.UndoDeclineQuest>
+  <Rimling.Adventure.PreviewFormCaravan>Formar uma caravana com {0} e enviar para {1}</Rimling.Adventure.PreviewFormCaravan>
+  <Rimling.Adventure.PreviewFormCaravanNoDest>Formar uma caravana com {0} (ela espera no mapa-múndi perto da colônia)</Rimling.Adventure.PreviewFormCaravanNoDest>
+  <Rimling.Adventure.PreviewCaravanItems>Bagagem: {0}.</Rimling.Adventure.PreviewCaravanItems>
+  <Rimling.Adventure.ChangeFormCaravan>Caravana empacotando: {0}</Rimling.Adventure.ChangeFormCaravan>
+  <Rimling.Adventure.UndoFormCaravan>Cancelar o preparo da caravana</Rimling.Adventure.UndoFormCaravan>
+  <Rimling.Adventure.PreviewSendCaravan>Enviar {0} para {1}</Rimling.Adventure.PreviewSendCaravan>
+  <Rimling.Adventure.PreviewSendCaravanAction>{0}: {1}</Rimling.Adventure.PreviewSendCaravanAction>
+  <Rimling.Adventure.ChangeSendCaravan>{0} viaja para {1}</Rimling.Adventure.ChangeSendCaravan>
+  <Rimling.Adventure.UndoSendCaravan>Restaurar a rota anterior da caravana</Rimling.Adventure.UndoSendCaravan>
+  <Rimling.Adventure.PreviewAddOperation>Planejar uma operação para {0}: {1}</Rimling.Adventure.PreviewAddOperation>
+  <Rimling.Adventure.PreviewOperationRisk>Cuidado: essa é uma operação arriscada para {0}. Só aceite se você realmente quiser.</Rimling.Adventure.PreviewOperationRisk>
+  <Rimling.Adventure.ChangeAddOperation>{0}: operação planejada: {1}</Rimling.Adventure.ChangeAddOperation>
+  <Rimling.Adventure.UndoAddOperation>Remover a operação planejada</Rimling.Adventure.UndoAddOperation>
+  <Rimling.Adventure.PreviewRemoveOperation>Cancelar a operação planejada para {0}: {1}</Rimling.Adventure.PreviewRemoveOperation>
+  <Rimling.Adventure.ChangeRemoveOperation>{0}: operação cancelada: {1}</Rimling.Adventure.ChangeRemoveOperation>
+  <Rimling.Adventure.UndoRemoveOperation>Planejar a operação novamente</Rimling.Adventure.UndoRemoveOperation>
+  <Rimling.Adventure.PreviewDraftAll>Alistar: {0}</Rimling.Adventure.PreviewDraftAll>
+  <Rimling.Adventure.PreviewUndraftAll>Liberar do alistamento: {0}</Rimling.Adventure.PreviewUndraftAll>
+  <Rimling.Adventure.ChangeDrafted>{0} alistado</Rimling.Adventure.ChangeDrafted>
+  <Rimling.Adventure.ChangeUndrafted>{0} liberado do alistamento</Rimling.Adventure.ChangeUndrafted>
+  <Rimling.Adventure.UndoUndraft>Liberar do alistamento novamente</Rimling.Adventure.UndoUndraft>
+  <Rimling.Adventure.UndoDraft>Alistar novamente</Rimling.Adventure.UndoDraft>
+  <Rimling.Adventure.PreviewMoveTo>Enviar {0} para {1}</Rimling.Adventure.PreviewMoveTo>
+  <Rimling.Adventure.PreviewRetreat>{0}: recuar para {1}</Rimling.Adventure.PreviewRetreat>
+  <Rimling.Adventure.PreviewRetreatHome>{0}: recuar para a base</Rimling.Adventure.PreviewRetreatHome>
+  <Rimling.Adventure.PreviewMoveDraft>(Quem não estiver alistado será alistado primeiro.)</Rimling.Adventure.PreviewMoveDraft>
+  <Rimling.Adventure.ChangeMove>{0} → {1}</Rimling.Adventure.ChangeMove>
+  <Rimling.Adventure.PreviewAttack>{0}: atacar {1}</Rimling.Adventure.PreviewAttack>
+  <Rimling.Adventure.ChangeAttack>{0} ataca {1}</Rimling.Adventure.ChangeAttack>
+  <Rimling.Adventure.ChangeApproach>{0} avança para o alcance de tiro de {1}</Rimling.Adventure.ChangeApproach>
+  <Rimling.Adventure.PreviewTakeCover>{0}: buscar cobertura</Rimling.Adventure.PreviewTakeCover>
+  <Rimling.Adventure.ChangeCover>{0} busca cobertura em {1} ({2}% de cobertura)</Rimling.Adventure.ChangeCover>
+  <Rimling.Adventure.PreviewFireAtWill>Fogo livre para {0}: {1}</Rimling.Adventure.PreviewFireAtWill>
+  <Rimling.Adventure.ChangeFireAtWill>{0}: fogo livre {1}</Rimling.Adventure.ChangeFireAtWill>
+  <Rimling.Adventure.UndoFireAtWill>Deixar o fogo livre como estava</Rimling.Adventure.UndoFireAtWill>
+</LanguageData>

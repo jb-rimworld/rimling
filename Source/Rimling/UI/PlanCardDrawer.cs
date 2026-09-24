@@ -164,6 +164,16 @@ namespace Rimling.UI
             float listBottom = inner.yMax - buttonsAreaH - 4f;
             Text.Font = GameFont.Tiny;
             var summary = Summary(p);
+            int n = SafeCount(p);
+            if (!string.IsNullOrEmpty(summary))
+            {
+                float sh = Text.CalcHeight(summary, inner.width);
+                // The change lines matter more than the summary (which mostly repeats them): when both do not fit,
+                // leave the summary out instead of showing "...and N more steps" for a single change.
+                float linesH = 0f;
+                for (int i = 0; i < n && i < Math.Min(MaxLines, 2); i++) { var c = SafeGet(p, i); if (c != null) linesH += Text.CalcHeight(Line(c), inner.width) + 1f; }
+                if (y + sh + 2f + linesH > listBottom) summary = null;
+            }
             if (!string.IsNullOrEmpty(summary))
             {
                 float sh = Text.CalcHeight(summary, inner.width);
@@ -172,7 +182,6 @@ namespace Rimling.UI
                 GUI.color = Color.white;
                 y += sh + 2f;
             }
-            int n = SafeCount(p);
             int shown = 0;
             for (int i = 0; i < n && i < MaxLines; i++)
             {

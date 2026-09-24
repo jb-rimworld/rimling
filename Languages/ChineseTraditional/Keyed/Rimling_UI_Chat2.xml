@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.C2.BrainVia>透過 {0} · {1}</Rimling.UI.C2.BrainVia>
+  <Rimling.UI.C2.BrainViaNoModel>透過 {0}</Rimling.UI.C2.BrainViaNoModel>
+  <Rimling.UI.C2.BrainNone>未設定 AI 大腦（寵物模式）</Rimling.UI.C2.BrainNone>
+  <Rimling.UI.C2.BrainTipNone>Rimling 目前還沒有 AI 大腦，所以沒辦法聊天或幫忙。你可以用聊天框裡的按鈕或到模組設定中設定。</Rimling.UI.C2.BrainTipNone>
+  <Rimling.UI.C2.BrainTipOpenRouter>Rimling 透過 OpenRouter 搭配 {0} 思考。\n\n每次回覆都會消耗一點你的 OpenRouter 額度。聊天框底部會顯示具體費用。\n\n你可以在模組設定中更換大腦。</Rimling.UI.C2.BrainTipOpenRouter>
+  <Rimling.UI.C2.BrainTipCli>Rimling 搭配 {0}（{1}）思考。\n\n這會透過你自己的 {2} 訂閱運行：思考不會產生 OpenRouter 費用，但會計入你訂閱的使用額度。\n\n你可以在模組設定中更改程式與模型。</Rimling.UI.C2.BrainTipCli>
+  <Rimling.UI.C2.BrainTipCompat>Rimling 使用 Claude Code 程式連線到 {0}（{1}）來思考。\n\n這會計費到你在 {0} 的 API 金鑰，而不是 OpenRouter。\n\n你可以在模組設定中更改這項設定。</Rimling.UI.C2.BrainTipCompat>
+  <Rimling.UI.C2.BrainTipCustom>Rimling 在你自己的伺服器（{1}）上搭配 {0} 思考。\n\n費用由該伺服器的服務商收取，而不是 OpenRouter。\n\n你可以在模組設定中更改這項設定。</Rimling.UI.C2.BrainTipCustom>
+  <Rimling.UI.C2.DefaultModel>標準模型</Rimling.UI.C2.DefaultModel>
+  <Rimling.UI.C2.CustomApi>自有伺服器</Rimling.UI.C2.CustomApi>
+  <Rimling.UI.C2.CompatName>Claude Code + {0}</Rimling.UI.C2.CompatName>
+  <Rimling.UI.C2.CliName.QwenCode>Qwen Code</Rimling.UI.C2.CliName.QwenCode>
+  <Rimling.UI.C2.CliName.ClaudeCompatible>Claude Code（其他提供商）</Rimling.UI.C2.CliName.ClaudeCompatible>
+  <Rimling.UI.C2.SubQwen>Qwen</Rimling.UI.C2.SubQwen>
+  <Rimling.UI.C2.CostCompat>由 {0} 計費（你在該處的 API 金鑰）</Rimling.UI.C2.CostCompat>
+  <Rimling.UI.C2.Provider.minimax>MiniMax</Rimling.UI.C2.Provider.minimax>
+  <Rimling.UI.C2.Provider.zai>Z.ai (GLM)</Rimling.UI.C2.Provider.zai>
+  <Rimling.UI.C2.Provider.moonshot>Kimi (Moonshot)</Rimling.UI.C2.Provider.moonshot>
+  <Rimling.UI.C2.Provider.deepseek>DeepSeek</Rimling.UI.C2.Provider.deepseek>
+  <Rimling.UI.C2.Provider.custom>你自己的端點</Rimling.UI.C2.Provider.custom>
+  <Rimling.UI.C2.PlanDo>照做</Rimling.UI.C2.PlanDo>
+  <Rimling.UI.C2.PlanNotNow>先不要</Rimling.UI.C2.PlanNotNow>
+  <Rimling.UI.C2.PlanTrust>全部允許 {0} 分鐘</Rimling.UI.C2.PlanTrust>
+  <Rimling.UI.C2.PlanDoTip>Rimling 只會執行這些步驟，下次會再次詢問。</Rimling.UI.C2.PlanDoTip>
+  <Rimling.UI.C2.PlanNotNowTip>Rimling 不會做這件事。</Rimling.UI.C2.PlanNotNowTip>
+  <Rimling.UI.C2.PlanTrustTip>執行這個步驟，並讓 Rimling 在接下來的 {0} 分鐘內不必詢問即可自行行動。\n\n你隨時可以在聊天框頂部結束此狀態。Rimling 更改的所有內容都會列在「Rimling 做了什麼」中，並可以在那裡復原。</Rimling.UI.C2.PlanTrustTip>
+  <Rimling.UI.C2.TrustActive>Rimling 可不經詢問直接行動：還剩 {0}</Rimling.UI.C2.TrustActive>
+  <Rimling.UI.C2.TrustTip>你已允許 Rimling 暫時無須詢問直接行動。它更改的所有內容都會列在「Rimling 做了什麼」中，並可以在那裡復原。</Rimling.UI.C2.TrustTip>
+  <Rimling.UI.C2.TrustStop>立即結束</Rimling.UI.C2.TrustStop>
+  <Rimling.UI.C2.TrustStopTip>立即結束免詢問授權。之後會再次套用你的核准設定。</Rimling.UI.C2.TrustStopTip>
+  <Rimling.UI.C2.TrustStopped>完成：Rimling 已恢復依照你的核准設定行動。</Rimling.UI.C2.TrustStopped>
+  <Rimling.UI.C2.TempAuto>Rimling 接管中：還剩 {0}</Rimling.UI.C2.TempAuto>
+  <Rimling.UI.C2.TempAutoTip>你讓 Rimling 暫時接管。在時間結束前，它會自己照料殖民地。</Rimling.UI.C2.TempAutoTip>
+  <Rimling.UI.C2.TempAutoStop>收回控制</Rimling.UI.C2.TempAutoStop>
+  <Rimling.UI.C2.TempAutoStopTip>立刻收回 Rimling 的控制權。</Rimling.UI.C2.TempAutoStopTip>
+  <Rimling.UI.C2.TempAutoStopped>現在又由你掌控了。</Rimling.UI.C2.TempAutoStopped>
+</LanguageData>

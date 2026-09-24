@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>Kliknij „{0}” w {1}</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>Kliknij przycisk obok „{0}” w {1}</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>Kliknij przycisk bez etykiety w {0}</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Kliknij przycisk w otwartym oknie</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>Kliknięto „{0}” w {1}</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>Kliknięto przycisk obok „{0}” w {1}</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>Kliknięto przycisk bez etykiety w {0}</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Kliknięto przycisk w otwartym oknie</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>przyciskach poleceń twojego zaznaczenia</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>zakładkach informacyjnych twojego zaznaczenia</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>otwartym oknie</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>Rimling nie mógł otworzyć lokalnego połączenia dla programów pomocniczych AI, ponieważ porty od {0} do {1} są zajęte. Czatowanie przez Claude Code, Codex lub Antigravity teraz nie zadziała. Wybierz inny port w ustawieniach Rimling (Zaawansowane) lub zrestartuj RimWorld.</Rimling.Mcp.StartFailed>
+</LanguageData>

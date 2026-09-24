@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Brain.Busy.Thinking>думає…</Rimling.Brain.Busy.Thinking>
+  <Rimling.Brain.Busy.Tools>перевіряє {0} річ(-ей)…</Rimling.Brain.Busy.Tools>
+  <Rimling.Brain.Busy.Working>працює над цим…</Rimling.Brain.Busy.Working>
+  <Rimling.Brain.Busy.Planning>готує план…</Rimling.Brain.Busy.Planning>
+  <Rimling.Brain.Busy.Applying>втілює план…</Rimling.Brain.Busy.Applying>
+  <Rimling.Brain.Busy.Observing>оглядається…</Rimling.Brain.Busy.Observing>
+  <Rimling.Brain.Busy.Autopilot>автопілот оглядає колонію…</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>чекає, поки гра завантажиться…</Rimling.Brain.Busy.WaitingForGame>
+  <Rimling.Brain.ViaVoice>голосом</Rimling.Brain.ViaVoice>
+  <Rimling.Brain.Queued>Зрозуміло! Відповім на це одразу після цього.</Rimling.Brain.Queued>
+  <Rimling.Brain.StillBusy>Я все ще займаюся твоїм останнім повідомленням. Зачекай хвилинку, будь ласка.</Rimling.Brain.StillBusy>
+  <Rimling.Brain.Cancelled>Гаразд, я зупинився.</Rimling.Brain.Cancelled>
+  <Rimling.Brain.EmptyReply>Хм, бракує слів. Можеш сказати це інакше?</Rimling.Brain.EmptyReply>
+  <Rimling.Brain.EmptyAfterActions>Готово!</Rimling.Brain.EmptyAfterActions>
+  <Rimling.Brain.FallbackTag>резервна модель</Rimling.Brain.FallbackTag>
+  <Rimling.Brain.NoBackend>Я ще не можу думати, бо мізки не під'єднано. Відкрий налаштування (Опції &gt; Налаштування модів &gt; Rimling або правий клік по мені) та обери, як мені думати: з ключем OpenRouter, через ШІ-застосунок, яким уже користуєшся, чи з власним провайдером.</Rimling.Brain.NoBackend>
+  <Rimling.Brain.NoBackend.Bubble>Спочатку мені потрібні мізки! Клацни правою кнопкою по мені й відкрий налаштування.</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>Я ще не зовсім готовий. Поглянь на моє повідомлення!</Rimling.Brain.NotReady.Bubble>
+  <Rimling.Brain.PlanSummary>Я б хотів зробити {0} зміну(-и/-ен):</Rimling.Brain.PlanSummary>
+  <Rimling.Brain.PlanBubble>У мене є план. Поглянь!</Rimling.Brain.PlanBubble>
+  <Rimling.Brain.PlanAccepted>План прийнято. Вже роблю.</Rimling.Brain.PlanAccepted>
+  <Rimling.Brain.PlanDeclined>План відхилено. Нічого не змінено.</Rimling.Brain.PlanDeclined>
+  <Rimling.Brain.PlanDropped>Попередній план скасовано. Нічого не змінено.</Rimling.Brain.PlanDropped>
+  <Rimling.Brain.PlanCancelled>План скасовано. Нічого не змінено.</Rimling.Brain.PlanCancelled>
+  <Rimling.Brain.PlanDoneLater>План виконано.</Rimling.Brain.PlanDoneLater>
+  <Rimling.Brain.ForeignPlan>Під'єднаний ШІ-інструмент хоче зробити {0} зміну(-и/-ен):</Rimling.Brain.ForeignPlan>
+  <Rimling.Brain.ForeignPlanBubble>Інший ШІ-інструмент хоче змінити твою гру. Перевір план, будь ласка!</Rimling.Brain.ForeignPlanBubble>
+  <Rimling.Brain.Error.Generic>Ой, щось пішло не так, поки я думав. Спробуй ще раз, будь ласка.</Rimling.Brain.Error.Generic>
+  <Rimling.Brain.Error.Timeout>Це зайняло забагато часу. Можливо, з'єднання зараз повільне, спробуй ще раз, будь ласка.</Rimling.Brain.Error.Timeout>
+  <Rimling.Brain.Error.Auth>Мій доступ (більше) не працює. Перевір ключ або вхід у налаштуваннях Rimling, будь ласка.</Rimling.Brain.Error.Auth>
+  <Rimling.Brain.Error.Credits>Схоже, твій баланс ШІ вичерпано. Поповни його або обери дешевшу модель у налаштуваннях Rimling.</Rimling.Brain.Error.Credits>
+  <Rimling.Brain.Error.RateLimit>Сервіс ШІ зараз дуже зайнятий. Дай мені хвилинку і спробуй знову.</Rimling.Brain.Error.RateLimit>
+  <Rimling.Brain.Error.Network>Не можу зв'язатися з сервісом ШІ. Ти під'єднаний до інтернету?</Rimling.Brain.Error.Network>
+  <Rimling.Brain.Error.Model>Обрана модель ШІ зараз недоступна. Обери іншу в налаштуваннях Rimling, будь ласка.</Rimling.Brain.Error.Model>
+  <Rimling.Brain.Error.Bubble>Ой, мої мізки гикнули.</Rimling.Brain.Error.Bubble>
+  <Rimling.Brain.Budget.Hour>Я досяг твого ліміту витрат на цю годину ({0}). Можеш збільшити його в налаштуваннях Rimling або трохи зачекати.</Rimling.Brain.Budget.Hour>
+  <Rimling.Brain.Budget.Day>Я досяг твого ліміту витрат на сьогодні ({0}). Можеш збільшити його в налаштуваннях Rimling або спробувати завтра.</Rimling.Brain.Budget.Day>
+  <Rimling.Brain.Budget.Bubble>Мої кишенькові наразі вичерпано.</Rimling.Brain.Budget.Bubble>
+  <Rimling.Brain.UsdFormat>{0} $</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>,</Rimling.Brain.DecimalSeparator>
+  <Rimling.Brain.AutopilotLine>Автопілот: {0}</Rimling.Brain.AutopilotLine>
+  <Rimling.Brain.AutopilotDidN>Я зробив {0} змін(-у/-и).</Rimling.Brain.AutopilotDidN>
+  <Rimling.Brain.AutopilotCap>Автопілот іде на перерву: він вичерпав свій бюджет {0} на цю годину. Пізніше він продовжить сам.</Rimling.Brain.AutopilotCap>
+  <Rimling.Brain.AutopilotCapBubble>Автопілот робить коротку перерву.</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotNoBackend>Автопілот не може запуститися, бо мізки ще не під'єднано. Налаштуй їх у налаштуваннях Rimling, будь ласка.</Rimling.Brain.AutopilotNoBackend>
+  <Rimling.Brain.AutopilotThreat>Небезпека: {0}! Я поставив гру на паузу, щоб ти міг перехопити керування. Автопілот продовжить, щойно знімеш із паузи.</Rimling.Brain.AutopilotThreat>
+  <Rimling.Brain.AutopilotThreatBubble>Небезпека! Я поставив гру на паузу.</Rimling.Brain.AutopilotThreatBubble>
+  <Rimling.Brain.ThreatUnknown>загроза</Rimling.Brain.ThreatUnknown>
+  <Rimling.Brain.PlanAcceptedTrust>План прийнято. Протягом наступних {0} хвилин(-и) діятиму, не запитуючи тебе заздалегідь.</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>Мій карт-бланш закінчився: відтепер я знову запитуватиму тебе перед змінами, що потребують твого дозволу.</Rimling.Brain.TrustEnded>
+  <Rimling.Brain.TempAutopilot.Started>Я перехоплюю керування на {0} хвилин(-у/-и) гри. Ти можеш повернути контроль будь-коли.</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>Я перехоплюю керування на {0} хвилин(-у/-и) гри. Моя мета: {1}. Ти можеш повернути контроль будь-коли.</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>Залиш це мені!</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>виграти бій та подбати про поранених</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>Час вийшов! Повертаю колонію тобі.</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>Мету досягнуто! Колонія знову повністю твоя.</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>Мету досягнуто: {0} Колонія знову повністю твоя.</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>Гаразд, я припиняю керування. Колонія знову повністю твоя.</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>Знову твоя черга!</Rimling.Brain.TempAutopilot.EndedBubble>
+  <Rimling.Brain.Offer.Trade>Запропонувати торгівлю?</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>Підказати, що зібрати для каравану?</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>Новий квест! Поглянути на нього для тебе?</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>Вороги! Взяти командування в бою на себе?</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>Допомогти з цим?</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>Так, будь ласка</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>Ні, дякую</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>Так: {0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>Вікно вже закрите, тому поки що залишу це.</Rimling.Brain.Offer.TooLate>
+  <Rimling.Brain.PrankReveal>Хе-хе, пам'ятаєш це? {0} Це був я!</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>Нишком зроблено раніше: {0}</Rimling.Brain.PrankRevealAction>
+</LanguageData>

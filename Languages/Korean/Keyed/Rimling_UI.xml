@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Actions.ByAutopilot>오토파일럿</Rimling.UI.Actions.ByAutopilot>
+  <Rimling.UI.Actions.ByMcp>외부 AI 프로그램</Rimling.UI.Actions.ByMcp>
+  <Rimling.UI.Actions.ByRimling>Rimling</Rimling.UI.Actions.ByRimling>
+  <Rimling.UI.Actions.BySchedule>이전에 예약됨</Rimling.UI.Actions.BySchedule>
+  <Rimling.UI.Actions.ByYou>직접</Rimling.UI.Actions.ByYou>
+  <Rimling.UI.Actions.Empty>아직 아무것도 없어요. Rimling이 게임에서 무언가를 변경하면 여기에 표시되며, 대부분 실행 취소할 수 있어요.</Rimling.UI.Actions.Empty>
+  <Rimling.UI.Actions.More>...외 {0}개 더 있음</Rimling.UI.Actions.More>
+  <Rimling.UI.Actions.Undo>실행 취소</Rimling.UI.Actions.Undo>
+  <Rimling.UI.Actions.UndoFail>실행 취소 실패: {0}</Rimling.UI.Actions.UndoFail>
+  <Rimling.UI.Actions.UndoOk>실행 취소 완료: {0}</Rimling.UI.Actions.UndoOk>
+  <Rimling.UI.Actions.UndoTip>이 변경 사항 실행 취소</Rimling.UI.Actions.UndoTip>
+  <Rimling.UI.Actions.Undone>실행 취소됨</Rimling.UI.Actions.Undone>
+  <Rimling.UI.Adv.Copied>복사 완료!</Rimling.UI.Adv.Copied>
+  <Rimling.UI.Adv.DebugLog>로그에 상세 정보 기록</Rimling.UI.Adv.DebugLog>
+  <Rimling.UI.Adv.DebugLogTip>문제가 발생했을 때 유용해요. 키는 로그에 절대 기록되지 않아요.</Rimling.UI.Adv.DebugLogTip>
+  <Rimling.UI.Adv.DebugTitle>문제 해결</Rimling.UI.Adv.DebugTitle>
+  <Rimling.UI.Adv.HideTps>RimBridge 속도 표시기 숨기기</Rimling.UI.Adv.HideTps>
+  <Rimling.UI.Adv.HideTpsTip>RimBridgeServer는 작은 초당 틱(TPS) 카운터를 표시해요. Rimling이 이걸 숨겨줄 수 있어요.</Rimling.UI.Adv.HideTpsTip>
+  <Rimling.UI.Adv.McpClaudeNote>터미널에 명령어를 붙여넣으세요. 토큰은 게임을 시작할 때마다 바뀌어요.</Rimling.UI.Adv.McpClaudeNote>
+  <Rimling.UI.Adv.McpCopyClaude>Claude Code 설정 명령어 복사</Rimling.UI.Adv.McpCopyClaude>
+  <Rimling.UI.Adv.McpEnabled>MCP 서버 켜기</Rimling.UI.Adv.McpEnabled>
+  <Rimling.UI.Adv.McpEnabledTip>Rimling이 구독형 모델(CLI)로 생각할 때 필요해요. 해당 기능을 쓰지 않을 때만 꺼주세요.</Rimling.UI.Adv.McpEnabledTip>
+  <Rimling.UI.Adv.McpExplain>이 컴퓨터에서만 접속할 수 있는 Rimling 전용 AI 프로그램 연결이에요. Rimling이 구독형 모델(Claude Code, Codex, Antigravity)로 생각할 때 필요해요. 고급 사용자는 동일한 권한 및 승인 카드를 통해 자체 AI 에이전트를 Rimling의 도구에 연결할 수도 있어요.</Rimling.UI.Adv.McpExplain>
+  <Rimling.UI.Adv.McpMissing>Rimling의 MCP 모듈이 로드되지 않았어요.</Rimling.UI.Adv.McpMissing>
+  <Rimling.UI.Adv.McpPort>포트</Rimling.UI.Adv.McpPort>
+  <Rimling.UI.Adv.McpPortNote>0 = 사용 가능한 포트 자동 선택. 변경 사항은 "서버 재시작" 후에 적용돼요.</Rimling.UI.Adv.McpPortNote>
+  <Rimling.UI.Adv.McpRestart>서버 재시작</Rimling.UI.Adv.McpRestart>
+  <Rimling.UI.Adv.McpRunning>서버가 실행 중이에요.</Rimling.UI.Adv.McpRunning>
+  <Rimling.UI.Adv.McpStopped>서버가 꺼져 있어요.</Rimling.UI.Adv.McpStopped>
+  <Rimling.UI.Adv.McpTitle>AI 프로그램 연결 (MCP 서버)</Rimling.UI.Adv.McpTitle>
+  <Rimling.UI.Adv.McpToken>토큰</Rimling.UI.Adv.McpToken>
+  <Rimling.UI.Adv.McpUrl>주소</Rimling.UI.Adv.McpUrl>
+  <Rimling.UI.Adv.Reset>모든 설정 초기화</Rimling.UI.Adv.Reset>
+  <Rimling.UI.Adv.ResetConfirm>정말 모든 Rimling 설정을 초기화할까요? 저장된 키도 함께 삭제돼요.</Rimling.UI.Adv.ResetConfirm>
+  <Rimling.UI.Adv.ResetNote>키를 포함한 모든 Rimling 설정을 처음 상태로 되돌리고 설정 마법사를 열어요.</Rimling.UI.Adv.ResetNote>
+  <Rimling.UI.Adv.ResetTitle>전체 초기화</Rimling.UI.Adv.ResetTitle>
+  <Rimling.UI.Automatic>자동</Rimling.UI.Automatic>
+  <Rimling.UI.Behaviour.AutopilotCap>오토파일럿 시간당 최대 {0} 사용</Rimling.UI.Behaviour.AutopilotCap>
+  <Rimling.UI.Behaviour.AutopilotNote>오토파일럿은 게임이 일시 정지되지 않은 동안에만 동작하며, 허용된 권한 범위 내에서만 작동해요.</Rimling.UI.Behaviour.AutopilotNote>
+  <Rimling.UI.Behaviour.AutopilotPause>위험 발생 시 게임 일시 정지</Rimling.UI.Behaviour.AutopilotPause>
+  <Rimling.UI.Behaviour.AutopilotSeconds>{0}초마다 정착지 확인</Rimling.UI.Behaviour.AutopilotSeconds>
+  <Rimling.UI.Behaviour.AutopilotTitle>오토파일럿</Rimling.UI.Behaviour.AutopilotTitle>
+  <Rimling.UI.Behaviour.CuriousGap>한마디 사이 최소 {0}초</Rimling.UI.Behaviour.CuriousGap>
+  <Rimling.UI.Behaviour.CuriousSeverity>반응 대상: {0}</Rimling.UI.Behaviour.CuriousSeverity>
+  <Rimling.UI.Behaviour.CuriousTitle>호기심 모드</Rimling.UI.Behaviour.CuriousTitle>
+  <Rimling.UI.Behaviour.CuriousWakes>하루 최대 {0}번 말하기</Rimling.UI.Behaviour.CuriousWakes>
+  <Rimling.UI.Behaviour.History>최근 메시지 {0}개 기억</Rimling.UI.Behaviour.History>
+  <Rimling.UI.Behaviour.HistoryNote>기억하는 양이 많을수록 대화가 매끄러워지지만, 답변당 비용이 조금 더 들어요.</Rimling.UI.Behaviour.HistoryNote>
+  <Rimling.UI.Behaviour.MaxRounds>답변당 도구 사용 단계: {0}</Rimling.UI.Behaviour.MaxRounds>
+  <Rimling.UI.Behaviour.MaxRoundsNote>Rimling이 답변하기 전에 정보를 찾아보거나 행동할 수 있는 횟수예요. 횟수가 많을수록 큰 작업에서 똑똑해지지만 비용이 더 들어요.</Rimling.UI.Behaviour.MaxRoundsNote>
+  <Rimling.UI.Behaviour.ModeTitle>Rimling이 언제 말을 걸까요?</Rimling.UI.Behaviour.ModeTitle>
+  <Rimling.UI.Behaviour.PermTitle>Rimling에게 무엇을 허용할까요?</Rimling.UI.Behaviour.PermTitle>
+  <Rimling.UI.Behaviour.PersonaNote>선택 사항: Rimling의 말투를 묘사해 주세요(예: "툴툴대는 늙은 선원" 또는 "매우 짧은 답변"). 비워두면 본래 성격대로 이야기해요.</Rimling.UI.Behaviour.PersonaNote>
+  <Rimling.UI.Behaviour.PersonaTitle>성격</Rimling.UI.Behaviour.PersonaTitle>
+  <Rimling.UI.Behaviour.RandomMinutes>약 {0}분마다</Rimling.UI.Behaviour.RandomMinutes>
+  <Rimling.UI.Behaviour.RandomTitle>수다 모드</Rimling.UI.Behaviour.RandomTitle>
+  <Rimling.UI.Behaviour.TalkTitle>대화</Rimling.UI.Behaviour.TalkTitle>
+  <Rimling.UI.Cancel>취소</Rimling.UI.Cancel>
+  <Rimling.UI.Change>변경</Rimling.UI.Change>
+  <Rimling.UI.Chat.CopyText>텍스트 복사</Rimling.UI.Chat.CopyText>
+  <Rimling.UI.Chat.Cost>이번 세션: {0}  ·  오늘: {1}</Rimling.UI.Chat.Cost>
+  <Rimling.UI.Chat.CostCli>보유 중인 {0} 구독으로 실행돼요</Rimling.UI.Chat.CostCli>
+  <Rimling.UI.Chat.CostNone>반려 모드: AI 미사용, 비용 없음</Rimling.UI.Chat.CostNone>
+  <Rimling.UI.Chat.EmptyTranscript>안녕이라고 인사해 보세요! 정착지에 대해 무엇이든 물어보거나 도움을 요청해도 좋아요.</Rimling.UI.Chat.EmptyTranscript>
+  <Rimling.UI.Chat.Listening>듣고 있어요... 손을 떼면 전송돼요</Rimling.UI.Chat.Listening>
+  <Rimling.UI.Chat.Mic>말하기</Rimling.UI.Chat.Mic>
+  <Rimling.UI.Chat.MicEnableTip>클릭하면 마이크로 말하기 기능이 켜져요.</Rimling.UI.Chat.MicEnableTip>
+  <Rimling.UI.Chat.MicNoVoice>Rimling의 음성 모듈이 로드되지 않아 텍스트 입력만 가능해요.</Rimling.UI.Chat.MicNoVoice>
+  <Rimling.UI.Chat.MicRelease>손을 떼면 전송</Rimling.UI.Chat.MicRelease>
+  <Rimling.UI.Chat.MicTip>이 버튼을 누른 채로 말하고 손을 떼면 전송돼요.</Rimling.UI.Chat.MicTip>
+  <Rimling.UI.Chat.MicUnavailable>마이크를 사용할 수 없어요. 대신 텍스트로 입력해 주세요!</Rimling.UI.Chat.MicUnavailable>
+  <Rimling.UI.Chat.ModeTip>Rimling이 스스로 말을 거는 빈도예요. 클릭해서 변경하세요.</Rimling.UI.Chat.ModeTip>
+  <Rimling.UI.Chat.NewChat>새 대화</Rimling.UI.Chat.NewChat>
+  <Rimling.UI.Chat.NewChatConfirm>새로운 대화를 시작할까요? 현재 대화 내용은 지워져요.</Rimling.UI.Chat.NewChatConfirm>
+  <Rimling.UI.Chat.NoBrain>Rimling의 사고 모듈이 시작되지 않았어요.</Rimling.UI.Chat.NoBrain>
+  <Rimling.UI.Chat.NoBrainLong>Rimling의 사고 모듈이 시작되지 않아 지금 대화할 수 없어요. RimWorld 로그를 확인해 주세요.</Rimling.UI.Chat.NoBrainLong>
+  <Rimling.UI.Chat.NotSetUp>대화하고 싶지만 아직 생각하는 법을 몰라요! 먼저 설정해 볼까요? 1분이면 끝나요.</Rimling.UI.Chat.NotSetUp>
+  <Rimling.UI.Chat.PetMode>지금은 반려 모드라 말을 할 수 없어요. 대화하고 도움도 받고 싶다면 절 설정해 주세요!</Rimling.UI.Chat.PetMode>
+  <Rimling.UI.Chat.Placeholder>메시지를 입력하세요...</Rimling.UI.Chat.Placeholder>
+  <Rimling.UI.Chat.ReplyCost>이번 답변 비용은 {0}예요.</Rimling.UI.Chat.ReplyCost>
+  <Rimling.UI.Chat.Send>전송</Rimling.UI.Chat.Send>
+  <Rimling.UI.Chat.SendFailed>메시지를 보내지 못했어요.</Rimling.UI.Chat.SendFailed>
+  <Rimling.UI.Chat.SetMeUp>설정하기</Rimling.UI.Chat.SetMeUp>
+  <Rimling.UI.Chat.Speaker.Babble>소리: 옹알이</Rimling.UI.Chat.Speaker.Babble>
+  <Rimling.UI.Chat.Speaker.Off>소리: 끔</Rimling.UI.Chat.Speaker.Off>
+  <Rimling.UI.Chat.Speaker.Speech>소리: 음성</Rimling.UI.Chat.Speaker.Speech>
+  <Rimling.UI.Chat.SpeakerTip>클릭해서 전환: 무음, 귀여운 소리, 실제 음성.</Rimling.UI.Chat.SpeakerTip>
+  <Rimling.UI.Chat.StillThinking>Rimling이 아직 생각 중이에요. 잠시 기다리거나 취소를 눌러주세요.</Rimling.UI.Chat.StillThinking>
+  <Rimling.UI.Chat.TabActions>Rimling이 한 일</Rimling.UI.Chat.TabActions>
+  <Rimling.UI.Chat.TabChat>채팅</Rimling.UI.Chat.TabChat>
+  <Rimling.UI.Chat.Thinking>생각 중</Rimling.UI.Chat.Thinking>
+  <Rimling.UI.Clear>지우기</Rimling.UI.Clear>
+  <Rimling.UI.Cli.AdvancedTitle>고급 설정</Rimling.UI.Cli.AdvancedTitle>
+  <Rimling.UI.Cli.FoundUnknownLogin>발견됨 (로그인 확인 안 됨)</Rimling.UI.Cli.FoundUnknownLogin>
+  <Rimling.UI.Cli.Intro>Rimling이 컴퓨터에서 다음 프로그램들을 찾아요. 구독을 이용할 프로그램을 선택해 주세요:</Rimling.UI.Cli.Intro>
+  <Rimling.UI.Cli.LoggingIn>로그인 중...</Rimling.UI.Cli.LoggingIn>
+  <Rimling.UI.Cli.Login>로그인</Rimling.UI.Cli.Login>
+  <Rimling.UI.Cli.LoginBrowser>브라우저에 표시된 단계를 따라 진행해 주세요.</Rimling.UI.Cli.LoginBrowser>
+  <Rimling.UI.Cli.LoginFailed>로그인 실패: {0}</Rimling.UI.Cli.LoginFailed>
+  <Rimling.UI.Cli.LoginOk>로그인 완료!</Rimling.UI.Cli.LoginOk>
+  <Rimling.UI.Cli.LoginTip>프로그램 자체 로그인을 시작해요. 브라우저가 열리면 구독 계정으로 로그인해 주세요.</Rimling.UI.Cli.LoginTip>
+  <Rimling.UI.Cli.NeedsLogin>발견됨 (로그인 필요)</Rimling.UI.Cli.NeedsLogin>
+  <Rimling.UI.Cli.NoneFound>프로그램을 하나도 찾지 못했어요. 원하는 프로그램의 "설치 방법"을 클릭해 설치하고, 한 번 로그인한 뒤 "다시 검색"을 눌러주세요.</Rimling.UI.Cli.NoneFound>
+  <Rimling.UI.Cli.NotFound>이 컴퓨터에서 찾을 수 없음</Rimling.UI.Cli.NotFound>
+  <Rimling.UI.Cli.PathOverride>프로그램 경로</Rimling.UI.Cli.PathOverride>
+  <Rimling.UI.Cli.PathOverrideNote>비워두면 Rimling이 프로그램을 알아서 찾아요.</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.Ready>프로그램을 찾았고 로그인되어 있어요. 준비 완료!</Rimling.UI.Cli.Ready>
+  <Rimling.UI.Cli.Recheck>다시 검색</Rimling.UI.Cli.Recheck>
+  <Rimling.UI.Cli.Searching>검색 중...</Rimling.UI.Cli.Searching>
+  <Rimling.UI.Cli.SubChatGpt>ChatGPT</Rimling.UI.Cli.SubChatGpt>
+  <Rimling.UI.Cli.SubClaude>Claude</Rimling.UI.Cli.SubClaude>
+  <Rimling.UI.Cli.SubGoogle>Google AI</Rimling.UI.Cli.SubGoogle>
+  <Rimling.UI.Cli.Unavailable>AI 프로그램과 통신하는 Rimling 모듈이 로드되지 않았어요.</Rimling.UI.Cli.Unavailable>
+  <Rimling.UI.Cli.Unknown>아직 확인 안 됨</Rimling.UI.Cli.Unknown>
+  <Rimling.UI.Cli.VoiceNote>구독은 생각하는 기능에만 적용돼요. 음성의 경우 컴퓨터 기본 무료 음성을 사용하게 돼요. 더 듣기 좋은 음성과 마이크 기능을 원하시면 여기에 OpenRouter 키를 등록해 주세요:</Rimling.UI.Cli.VoiceNote>
+  <Rimling.UI.Cli.VoiceTitle>음성 (선택 사항)</Rimling.UI.Cli.VoiceTitle>
+  <Rimling.UI.Copy>복사</Rimling.UI.Copy>
+  <Rimling.UI.Cost.Cents>{0}센트</Rimling.UI.Cost.Cents>
+  <Rimling.UI.Cost.Dollars>${0}</Rimling.UI.Cost.Dollars>
+  <Rimling.UI.Cost.Free>무료</Rimling.UI.Cost.Free>
+  <Rimling.UI.Cost.Tiny>0.001센트 미만</Rimling.UI.Cost.Tiny>
+  <Rimling.UI.Cost.Zero>아직 없음</Rimling.UI.Cost.Zero>
+  <Rimling.UI.Creature.Flee>마우스가 빠르게 다가오면 도망치기</Rimling.UI.Creature.Flee>
+  <Rimling.UI.Creature.FleeTip>미니 게임: 마우스를 Rimling 쪽으로 빠르게 움직이면 샥 피해 다녀요.</Rimling.UI.Creature.FleeTip>
+  <Rimling.UI.Creature.ForgetHome>좋아하는 자리 잊기</Rimling.UI.Creature.ForgetHome>
+  <Rimling.UI.Creature.ForgetHomeTip>Rimling이 마지막으로 내려놓았던 자리를 잊어버려요.</Rimling.UI.Creature.ForgetHomeTip>
+  <Rimling.UI.Creature.HomeNote>팁: Rimling을 마우스로 끌어서 원하는 곳에 놓으면 그곳이 좋아하는 자리가 돼요.</Rimling.UI.Creature.HomeNote>
+  <Rimling.UI.Creature.MainMenu>메인 메뉴에서도 표시</Rimling.UI.Creature.MainMenu>
+  <Rimling.UI.Creature.MannersTitle>외형 및 행동</Rimling.UI.Creature.MannersTitle>
+  <Rimling.UI.Creature.React>이벤트에 반응하기</Rimling.UI.Creature.React>
+  <Rimling.UI.Creature.ReactTip>정착지에 무슨 일이 생기면 Rimling이 환호하거나, 겁을 먹거나, 슬퍼해요. 비용은 들지 않아요.</Rimling.UI.Creature.ReactTip>
+  <Rimling.UI.Creature.Size>크기: {0}</Rimling.UI.Creature.Size>
+  <Rimling.UI.Creature.SkinTitle>동반자 선택</Rimling.UI.Creature.SkinTitle>
+  <Rimling.UI.Creature.Sleep>심심하면 잠들기</Rimling.UI.Creature.Sleep>
+  <Rimling.UI.Creature.SleepTip>한동안 아무 일도 일어나지 않으면 Rimling이 낮잠을 자요.</Rimling.UI.Creature.SleepTip>
+  <Rimling.UI.Creature.Speed>이동 속도: {0}%</Rimling.UI.Creature.Speed>
+  <Rimling.UI.Creature.Visible>화면에 Rimling 표시</Rimling.UI.Creature.Visible>
+  <Rimling.UI.Creature.VisibleTip>동반자를 화면에서 숨겨요. 숨겨도 대화 단축키를 눌러 채팅창을 열 수 있어요.</Rimling.UI.Creature.VisibleTip>
+  <Rimling.UI.Custom.BaseUrl>주소 (기본 URL)</Rimling.UI.Custom.BaseUrl>
+  <Rimling.UI.Custom.Example>예시: {0}</Rimling.UI.Custom.Example>
+  <Rimling.UI.Custom.Examples>예시: OpenAI https://api.openai.com/v1  ·  LM Studio http://localhost:1234/v1  ·  Ollama http://localhost:11434/v1</Rimling.UI.Custom.Examples>
+  <Rimling.UI.Custom.Intro>OpenAI API 규격과 호환되는 서비스("OpenAI 호환")라면 무엇이든 입력할 수 있어요.</Rimling.UI.Custom.Intro>
+  <Rimling.UI.Custom.Key>API 키</Rimling.UI.Custom.Key>
+  <Rimling.UI.Custom.KeyNote>로컬 모델처럼 키가 필요 없는 서비스라면 비워두세요.</Rimling.UI.Custom.KeyNote>
+  <Rimling.UI.Custom.Model>모델</Rimling.UI.Custom.Model>
+  <Rimling.UI.Custom.OptionalNote>선택 사항. 필요 없으면 비워두세요.</Rimling.UI.Custom.OptionalNote>
+  <Rimling.UI.Custom.SttTitle>듣기 (마이크)</Rimling.UI.Custom.SttTitle>
+  <Rimling.UI.Custom.TextMissing>Rimling이 생각하려면 최소한 주소와 모델명이 필요해요.</Rimling.UI.Custom.TextMissing>
+  <Rimling.UI.Custom.TextModelHint>사용하는 서비스의 모델명(예: gpt-4.1-mini)</Rimling.UI.Custom.TextModelHint>
+  <Rimling.UI.Custom.TextTitle>생각 (필수)</Rimling.UI.Custom.TextTitle>
+  <Rimling.UI.Custom.TtsTitle>말하기 (음성)</Rimling.UI.Custom.TtsTitle>
+  <Rimling.UI.Custom.Voice>음성</Rimling.UI.Custom.Voice>
+  <Rimling.UI.DecimalSeparator>.</Rimling.UI.DecimalSeparator>
+  <Rimling.UI.HearingProvider.Auto>자동</Rimling.UI.HearingProvider.Auto>
+  <Rimling.UI.HearingProvider.Custom>직접 설정한 서비스</Rimling.UI.HearingProvider.Custom>
+  <Rimling.UI.HearingProvider.Off>끄기</Rimling.UI.HearingProvider.Off>
+  <Rimling.UI.HearingProvider.OpenRouter>OpenRouter</Rimling.UI.HearingProvider.OpenRouter>
+  <Rimling.UI.Hide>숨기기</Rimling.UI.Hide>
+  <Rimling.UI.Key.Category>Rimling (채팅)</Rimling.UI.Key.Category>
+  <Rimling.UI.Key.CategoryDesc>Rimling 채팅창 단축키예요.</Rimling.UI.Key.CategoryDesc>
+  <Rimling.UI.Key.ToggleChat>Rimling 채팅 열기/닫기</Rimling.UI.Key.ToggleChat>
+  <Rimling.UI.Key.ToggleChatDesc>Rimling과의 채팅창을 열거나, 이미 열려 있으면 닫아요.</Rimling.UI.Key.ToggleChatDesc>
+  <Rimling.UI.Kind.Stt>듣기</Rimling.UI.Kind.Stt>
+  <Rimling.UI.Kind.Text>생각하기</Rimling.UI.Kind.Text>
+  <Rimling.UI.Kind.Tts>말하기</Rimling.UI.Kind.Tts>
+  <Rimling.UI.Mic.Body>작동 방식은 이래요:\n- "말하기" 버튼을 누르고 있는 동안에만 Rimling이 녹음해요.\n- 버튼에서 손을 떼면 녹음 내용이 {0}(으)로 전송되어 텍스트로 바뀌어요.\n- 그런 다음 Rimling이 일반 채팅처럼 답변해요.</Rimling.UI.Mic.Body>
+  <Rimling.UI.Mic.MacNote>Mac에서는 보통 RimWorld의 마이크 접근이 허용되지 않아요. 작동하지 않으면 Rimling이 타이핑 모드로 전환해요.</Rimling.UI.Mic.MacNote>
+  <Rimling.UI.Mic.No>괜찮아요</Rimling.UI.Mic.No>
+  <Rimling.UI.Mic.Privacy>개인정보 및 비용: Rimling은 백그라운드에서 듣지 않고 녹음본을 보관하지도 않아요. 녹음본은 텍스트 변환을 위해 {0}(으)로 전송되며, 메시지마다 아주 적은 비용이 들 수 있어요. 버튼을 누르고 있는 동안에는 사적인 이야기를 하지 않도록 조심해 주세요.</Rimling.UI.Mic.Privacy>
+  <Rimling.UI.Mic.ServiceCustom>직접 입력한 듣기 서비스</Rimling.UI.Mic.ServiceCustom>
+  <Rimling.UI.Mic.ServiceOpenRouter>OpenRouter의 듣기 서비스</Rimling.UI.Mic.ServiceOpenRouter>
+  <Rimling.UI.Mic.Title>마이크로 Rimling과 대화할까요?</Rimling.UI.Mic.Title>
+  <Rimling.UI.Mic.Yes>네, 켤게요</Rimling.UI.Mic.Yes>
+  <Rimling.UI.Mode.Autopilot>오토파일럿</Rimling.UI.Mode.Autopilot>
+  <Rimling.UI.Mode.Autopilot.Desc>설정한 권한 안에서 스스로 게임을 플레이하며 여러 작업을 챙겨요. 비용이 가장 많이 들어요.</Rimling.UI.Mode.Autopilot.Desc>
+  <Rimling.UI.Mode.Curious>호기심 많은</Rimling.UI.Mode.Curious>
+  <Rimling.UI.Mode.Curious.Desc>습격이나 사망 같은 중요한 일이 생기면 스스로 먼저 말을 걸어요.</Rimling.UI.Mode.Curious.Desc>
+  <Rimling.UI.Mode.OnDemand>부를 때만</Rimling.UI.Mode.OnDemand>
+  <Rimling.UI.Mode.OnDemand.Desc>내가 말을 걸 때까지 Rimling이 조용히 기다려요.</Rimling.UI.Mode.OnDemand.Desc>
+  <Rimling.UI.Mode.Random>수다쟁이</Rimling.UI.Mode.Random>
+  <Rimling.UI.Mode.Random.Desc>가끔씩 이런저런 코멘트나 팁, 작은 아이디어를 건네요.</Rimling.UI.Mode.Random.Desc>
+  <Rimling.UI.None>없음</Rimling.UI.None>
+  <Rimling.UI.OR.AddCredit>OpenRouter 크레딧 충전하기</Rimling.UI.OR.AddCredit>
+  <Rimling.UI.OR.Applied>저장 완료! 이제 Rimling이 이 모델들을 사용해요.</Rimling.UI.OR.Applied>
+  <Rimling.UI.OR.AutomaticNote>"자동"은 Rimling이 알아서 좋은 모델을 고른다는 뜻이에요.</Rimling.UI.OR.AutomaticNote>
+  <Rimling.UI.OR.Backup>예비: {0}</Rimling.UI.OR.Backup>
+  <Rimling.UI.OR.BackupShort>예비</Rimling.UI.OR.BackupShort>
+  <Rimling.UI.OR.BalanceLeft>키가 잘 작동해요. 남은 크레딧: {0} (지금까지 사용액: {1}).</Rimling.UI.OR.BalanceLeft>
+  <Rimling.UI.OR.BalanceUsed>키가 잘 작동해요. 지금까지 사용액: {0}.</Rimling.UI.OR.BalanceUsed>
+  <Rimling.UI.OR.CapDay>하루 최대: {0}</Rimling.UI.OR.CapDay>
+  <Rimling.UI.OR.CapHour>시간당 최대: {0}</Rimling.UI.OR.CapHour>
+  <Rimling.UI.OR.CapsNote>한도에 도달하면 시간이 지날 때까지 Rimling이 생각을 멈추고 쉬어요. 덕분에 크레딧을 안전하게 아낄 수 있어요.</Rimling.UI.OR.CapsNote>
+  <Rimling.UI.OR.CapsTitle>지출 한도</Rimling.UI.OR.CapsTitle>
+  <Rimling.UI.OR.CheckCredit>크레딧 확인하기</Rimling.UI.OR.CheckCredit>
+  <Rimling.UI.OR.Checking>확인 중...</Rimling.UI.OR.Checking>
+  <Rimling.UI.OR.ChooseManually>직접 선택하기</Rimling.UI.OR.ChooseManually>
+  <Rimling.UI.OR.Connect>OpenRouter 연결하기</Rimling.UI.OR.Connect>
+  <Rimling.UI.OR.ConnectFailed>연결에 실패했어요: {0}</Rimling.UI.OR.ConnectFailed>
+  <Rimling.UI.OR.ConnectTip>브라우저가 열려요. OpenRouter에 로그인(또는 무료 가입)하고 승인하면 키가 여기로 자동 등록돼요.</Rimling.UI.OR.ConnectTip>
+  <Rimling.UI.OR.Connected>연결 완료! 키가 저장되었어요.</Rimling.UI.OR.Connected>
+  <Rimling.UI.OR.CostPerUse>약 {0} {1}</Rimling.UI.OR.CostPerUse>
+  <Rimling.UI.OR.CreditExplain>Rimling은 선불 크레딧 방식이에요. 한 번 충전해 두고(처음엔 5 USD면 충분해요) 쓴 만큼만 지불하면 돼요. 정기 구독이 아니에요.</Rimling.UI.OR.CreditExplain>
+  <Rimling.UI.OR.CurrentModels>사용 중인 모델</Rimling.UI.OR.CurrentModels>
+  <Rimling.UI.OR.FindDone>찾았어요! 추천하는 모델 목록이에요:</Rimling.UI.OR.FindDone>
+  <Rimling.UI.OR.FindFailed>모델 목록을 불러오지 못했어요. 키와 인터넷 연결을 확인해 주세요.</Rimling.UI.OR.FindFailed>
+  <Rimling.UI.OR.FindModels>추천 모델 찾아주기</Rimling.UI.OR.FindModels>
+  <Rimling.UI.OR.FindModelsTip>Rimling이 사용 가능한 모든 모델을 살펴보고 괜찮은 모델들을 가볍게 테스트한 뒤(1센트도 안 들어요) 메인 모델과 예비 모델을 추천해 줘요.</Rimling.UI.OR.FindModelsTip>
+  <Rimling.UI.OR.Finding>찾는 중...</Rimling.UI.OR.Finding>
+  <Rimling.UI.OR.FreeModels>무료 모델 허용</Rimling.UI.OR.FreeModels>
+  <Rimling.UI.OR.FreeModelsNote>무료 모델은 비용이 들지 않지만, 종종 느리고 일일 한도가 있으며 메시지가 모델 학습에 사용될 수 있어요.</Rimling.UI.OR.FreeModelsNote>
+  <Rimling.UI.OR.GetKeyPage>OpenRouter 키 페이지 열기</Rimling.UI.OR.GetKeyPage>
+  <Rimling.UI.OR.Key>키</Rimling.UI.OR.Key>
+  <Rimling.UI.OR.KeyBad>키가 작동하지 않아요: {0}</Rimling.UI.OR.KeyBad>
+  <Rimling.UI.OR.KeySaved>키 저장 완료</Rimling.UI.OR.KeySaved>
+  <Rimling.UI.OR.NeedKeyFirst>먼저 키를 등록해 주세요.</Rimling.UI.OR.NeedKeyFirst>
+  <Rimling.UI.OR.NoAuth>지금은 연결 버튼을 사용할 수 없어요. 대신 키를 직접 붙여넣어 주세요.</Rimling.UI.OR.NoAuth>
+  <Rimling.UI.OR.NoCatalog>지금은 모델 목록을 불러올 수 없어요.</Rimling.UI.OR.NoCatalog>
+  <Rimling.UI.OR.NoSuggestion>아직 {0}에 대한 추천이 없어요.</Rimling.UI.OR.NoSuggestion>
+  <Rimling.UI.OR.OrPaste>또는 이미 가지고 있는 키를 붙여넣으세요:</Rimling.UI.OR.OrPaste>
+  <Rimling.UI.OR.PrivacyTitle>개인정보 보호</Rimling.UI.OR.PrivacyTitle>
+  <Rimling.UI.OR.QualityTitle>Rimling이 얼마나 똑똑했으면 좋겠나요?</Rimling.UI.OR.QualityTitle>
+  <Rimling.UI.OR.Reconnect>다시 연결하기</Rimling.UI.OR.Reconnect>
+  <Rimling.UI.OR.SpentNow>지난 1시간 사용액: {0}  ·  오늘: {1}</Rimling.UI.OR.SpentNow>
+  <Rimling.UI.OR.UseThese>이 설정으로 사용하기</Rimling.UI.OR.UseThese>
+  <Rimling.UI.OR.VoiceName>음성</Rimling.UI.OR.VoiceName>
+  <Rimling.UI.OR.Waiting>브라우저에서 확인 대기 중... 브라우저에서 승인한 뒤 다시 돌아와 주세요.</Rimling.UI.OR.Waiting>
+  <Rimling.UI.OR.Zdr>데이터를 저장하지 않는 제공자만 사용</Rimling.UI.OR.Zdr>
+  <Rimling.UI.OR.ZdrNote>전송된 데이터를 보관하지 않겠다고 약속한 제공자만 사용해요. 더 안전하지만 선택할 수 있는 모델 수가 줄어들어요.</Rimling.UI.OR.ZdrNote>
+  <Rimling.UI.Paste>붙여넣기</Rimling.UI.Paste>
+  <Rimling.UI.Perm.Cheat>치트 권한</Rimling.UI.Perm.Cheat>
+  <Rimling.UI.Perm.Cheat.Desc>마법 같은 능력도 써요. 아이템 생성, 정착민 치료, 날씨 변경 등이 가능해요. 예: "은 500개 줘".</Rimling.UI.Perm.Cheat.Desc>
+  <Rimling.UI.Perm.CheatDestructive>치트 + 파괴적인 권한</Rimling.UI.Perm.CheatDestructive>
+  <Rimling.UI.Perm.CheatDestructive.Desc>플레이어에게 해가 되는 일도 할 수 있어요. 습격 발생, 정착민 살상 등 유쾌한 혼돈을 원할 때만 쓰세요.</Rimling.UI.Perm.CheatDestructive.Desc>
+  <Rimling.UI.Perm.DestructiveConfirm>이 설정을 켜면 Rimling이 요청을 받거나(또는 오토파일럿 모드에서) 습격을 일으키거나 폰을 다치게 하고 죽일 수도 있어요. 정말 괜찮으신가요?</Rimling.UI.Perm.DestructiveConfirm>
+  <Rimling.UI.Perm.Help>도움 (권장)</Rimling.UI.Perm.Help>
+  <Rimling.UI.Perm.Help.Desc>Rimling이 일반 플레이어 작업을 대신 처리해요. 작업 우선순위, 연구, 계획서, 구역, 소집 등이에요. 예: "모두 운반하게 해줘".</Rimling.UI.Perm.Help.Desc>
+  <Rimling.UI.Perm.Note>Rimling은 누가 부탁하든 항상 이 규칙을 지켜요. 변경한 모든 내용은 "Rimling의 활동 내역"에 기록되며 대부분 되돌릴 수 있어요.</Rimling.UI.Perm.Note>
+  <Rimling.UI.Perm.WatchOnly>관전 전용</Rimling.UI.Perm.WatchOnly>
+  <Rimling.UI.Perm.WatchOnly.Desc>Rimling이 정착지를 둘러보고 질문에 답해주지만, 아무것도 직접 변경하지는 않아요.</Rimling.UI.Perm.WatchOnly.Desc>
+  <Rimling.UI.Picker.ColCost>1회당 비용</Rimling.UI.Picker.ColCost>
+  <Rimling.UI.Picker.ColDate>출시일</Rimling.UI.Picker.ColDate>
+  <Rimling.UI.Picker.ColName>모델</Rimling.UI.Picker.ColName>
+  <Rimling.UI.Picker.ColTest>테스트</Rimling.UI.Picker.ColTest>
+  <Rimling.UI.Picker.Empty>목록이 비어 있어요. "목록 새로고침"을 눌러주세요 (OpenRouter 키 필요).</Rimling.UI.Picker.Empty>
+  <Rimling.UI.Picker.FreeModel>또는 OpenRouter 모델 ID를 직접 입력하세요 (예: fireworks/ember-1 같은 최신 모델):</Rimling.UI.Picker.FreeModel>
+  <Rimling.UI.Picker.FreeVoice>또는 음성 이름을 직접 입력하세요:</Rimling.UI.Picker.FreeVoice>
+  <Rimling.UI.Picker.NoMatch>일치하는 결과가 없어요.</Rimling.UI.Picker.NoMatch>
+  <Rimling.UI.Picker.NoVoices>이 모델에 등록된 음성이 없어요. 아래에 음성 이름을 직접 입력해 주세요.</Rimling.UI.Picker.NoVoices>
+  <Rimling.UI.Picker.ProbeFail>테스트 실패</Rimling.UI.Picker.ProbeFail>
+  <Rimling.UI.Picker.ProbeOk>정상 작동</Rimling.UI.Picker.ProbeOk>
+  <Rimling.UI.Picker.ProbeOkMs>정상 작동 ({0} ms)</Rimling.UI.Picker.ProbeOkMs>
+  <Rimling.UI.Picker.Refresh>목록 새로고침</Rimling.UI.Picker.Refresh>
+  <Rimling.UI.Picker.Search>검색</Rimling.UI.Picker.Search>
+  <Rimling.UI.Picker.Use>이 모델 사용</Rimling.UI.Picker.Use>
+  <Rimling.UI.Plan.More>...외 {0}개 작업 더 있음</Rimling.UI.Plan.More>
+  <Rimling.UI.Plan.Title>Rimling의 제안...</Rimling.UI.Plan.Title>
+  <Rimling.UI.Plan.Waiting>답변 기다리는 중 ({0}초 남음)</Rimling.UI.Plan.Waiting>
+  <Rimling.UI.Settings.AdvancedTitle>고급</Rimling.UI.Settings.AdvancedTitle>
+  <Rimling.UI.Settings.BehaviourTitle>행동</Rimling.UI.Settings.BehaviourTitle>
+  <Rimling.UI.Settings.CliNotActive>지금은 비활성 상태예요. 사용하려면 아래 프로그램을 클릭하세요.</Rimling.UI.Settings.CliNotActive>
+  <Rimling.UI.Settings.CliTitle>AI 구독 사용하기</Rimling.UI.Settings.CliTitle>
+  <Rimling.UI.Settings.CreatureTitle>동반자</Rimling.UI.Settings.CreatureTitle>
+  <Rimling.UI.Settings.CustomNotActive>지금은 비활성 상태예요.</Rimling.UI.Settings.CustomNotActive>
+  <Rimling.UI.Settings.CustomTitle>직접 설정한 제공자</Rimling.UI.Settings.CustomTitle>
+  <Rimling.UI.Settings.Hotkey>{0} 키를 눌러 채팅을 열거나 닫을 수 있어요. 게임 설정(단축키 설정)에서 바꿀 수 있어요.</Rimling.UI.Settings.Hotkey>
+  <Rimling.UI.Settings.HotkeyNone>설정된 채팅 단축키가 없어요. 게임 설정(단축키 설정)에서 지정할 수 있어요.</Rimling.UI.Settings.HotkeyNone>
+  <Rimling.UI.Settings.HotkeyTitle>채팅 단축키</Rimling.UI.Settings.HotkeyTitle>
+  <Rimling.UI.Settings.OrIntro>Rimling이 구독 모델로 생각할 때도 음성과 마이크 기능에 사용돼요.</Rimling.UI.Settings.OrIntro>
+  <Rimling.UI.Settings.OrTitle>OpenRouter</Rimling.UI.Settings.OrTitle>
+  <Rimling.UI.Settings.PathTitle>Rimling의 두뇌 설정</Rimling.UI.Settings.PathTitle>
+  <Rimling.UI.Settings.RunWizard>설정 도우미 실행</Rimling.UI.Settings.RunWizard>
+  <Rimling.UI.Settings.SeeCliTab>"구독 (CLI)" 탭에서 프로그램을 선택해 주세요.</Rimling.UI.Settings.SeeCliTab>
+  <Rimling.UI.Settings.SeeCustomTab>"사용자 지정" 탭에서 제공자를 입력해 주세요.</Rimling.UI.Settings.SeeCustomTab>
+  <Rimling.UI.Settings.StatusCli>Rimling이 {0} 구독으로 생각해요.</Rimling.UI.Settings.StatusCli>
+  <Rimling.UI.Settings.StatusCustom>Rimling이 직접 설정한 제공자로 생각해요.</Rimling.UI.Settings.StatusCustom>
+  <Rimling.UI.Settings.StatusNone>반려동물 모드: Rimling이 생각하거나 말하지 않아요.</Rimling.UI.Settings.StatusNone>
+  <Rimling.UI.Settings.StatusOr>Rimling이 OpenRouter로 생각해요.</Rimling.UI.Settings.StatusOr>
+  <Rimling.UI.Settings.StatusOrNoKey>OpenRouter가 선택되었지만, 아직 저장된 키가 없어요.</Rimling.UI.Settings.StatusOrNoKey>
+  <Rimling.UI.Settings.TabAdvanced>고급</Rimling.UI.Settings.TabAdvanced>
+  <Rimling.UI.Settings.TabBehaviour>행동</Rimling.UI.Settings.TabBehaviour>
+  <Rimling.UI.Settings.TabConnection>연결</Rimling.UI.Settings.TabConnection>
+  <Rimling.UI.Settings.TabCreature>동반자</Rimling.UI.Settings.TabCreature>
+  <Rimling.UI.Settings.TabCustom>사용자 지정</Rimling.UI.Settings.TabCustom>
+  <Rimling.UI.Settings.TabSubscription>구독 (CLI)</Rimling.UI.Settings.TabSubscription>
+  <Rimling.UI.Settings.TabVoice>음성</Rimling.UI.Settings.TabVoice>
+  <Rimling.UI.Settings.UseCustom>직접 설정한 제공자 사용</Rimling.UI.Settings.UseCustom>
+  <Rimling.UI.Settings.VoiceTitle>음성 및 마이크</Rimling.UI.Settings.VoiceTitle>
+  <Rimling.UI.Setup.Back>뒤로</Rimling.UI.Setup.Back>
+  <Rimling.UI.Setup.Finish>완료!</Rimling.UI.Setup.Finish>
+  <Rimling.UI.Setup.Greeting>와아! 저는 {0}이에요. 대화하고 싶을 땐 언제든 절 클릭해 주세요!</Rimling.UI.Setup.Greeting>
+  <Rimling.UI.Setup.GreetingPet>안녕하세요! 저는 {0}이에요. 곁에 있어 드릴게요!</Rimling.UI.Setup.GreetingPet>
+  <Rimling.UI.Setup.Hello>안녕하세요, Rimling이에요!</Rimling.UI.Setup.Hello>
+  <Rimling.UI.Setup.HintFindModels>팁: "추천 모델 찾아주기"를 누르면 Rimling이 좋은 모델을 골라줘요.</Rimling.UI.Setup.HintFindModels>
+  <Rimling.UI.Setup.Later>나중에</Rimling.UI.Setup.Later>
+  <Rimling.UI.Setup.LaterTip>일단 닫을게요. 다음에 게임을 시작할 때 다시 물어볼게요. 모드 설정에서도 언제든 설정을 다시 시작할 수 있어요.</Rimling.UI.Setup.LaterTip>
+  <Rimling.UI.Setup.Next>다음</Rimling.UI.Setup.Next>
+  <Rimling.UI.Setup.OrIntro>OpenRouter는 계정 하나로 다양한 AI 모델을 쓸 수 있는 서비스예요. Rimling이 사용하는 양은 아주 적어서, 일반적인 답변 하나에 1센트도 안 되는 비용이 들어요.</Rimling.UI.Setup.OrIntro>
+  <Rimling.UI.Setup.PathCli>기존 AI 구독 사용하기</Rimling.UI.Setup.PathCli>
+  <Rimling.UI.Setup.PathCli.Desc>이미 Claude, ChatGPT, Google AI를 구독 중이거나 MiniMax, Z.ai, Kimi, DeepSeek 코딩 플랜을 이용 중인가요? 그렇다면 Rimling이 이 컴퓨터에 있는 프로그램(Claude Code, Codex, Antigravity 또는 Qwen Code)을 활용할 수 있어요. 먼저 설치되어 있고 로그인되어 있어야 해요. 다음 단계에서 도와드릴게요. 요금제 한도가 그대로 적용돼요. 음성을 쓰려면 무료 컴퓨터 음성이나 OpenRouter 키가 따로 필요해요.</Rimling.UI.Setup.PathCli.Desc>
+  <Rimling.UI.Setup.PathCustom>직접 제공자 선택하기 (고급 사용자용)</Rimling.UI.Setup.PathCustom>
+  <Rimling.UI.Setup.PathCustom.Desc>내 컴퓨터의 로컬 모델이나 직접 발급받은 API 키처럼 OpenAI API와 호환되는 모든 서비스를 사용할 수 있어요.</Rimling.UI.Setup.PathCustom.Desc>
+  <Rimling.UI.Setup.PathIntro>Rimling이 생각하고 대화하려면 AI 서비스가 필요해요. 가장 편한 방식을 골라보세요:</Rimling.UI.Setup.PathIntro>
+  <Rimling.UI.Setup.PathNone>지금은 AI 없이 (반려동물 모드)</Rimling.UI.Setup.PathNone>
+  <Rimling.UI.Setup.PathNone.Desc>Rimling이 화면에서 머물며 상황에 반응하고 곁을 지켜줘요. 아직 말하거나 도와주진 않지만, 언제든 바꿀 수 있어요.</Rimling.UI.Setup.PathNone.Desc>
+  <Rimling.UI.Setup.PathOpenRouter>키 하나로 모두 해결 (추천)</Rimling.UI.Setup.PathOpenRouter>
+  <Rimling.UI.Setup.PathOpenRouter.Desc>OpenRouter에 크레딧을 충전하고(예: 5달러면 꽤 오래 써요) 사용한 만큼만 결제해요. 키 하나로 생각하기, 듣기, 말하기를 모두 지원해요.</Rimling.UI.Setup.PathOpenRouter.Desc>
+  <Rimling.UI.Setup.PetText>Rimling이 귀여운 반려동물이 되어줄 거예요. 여기선 따로 연결할 게 없어요.</Rimling.UI.Setup.PetText>
+  <Rimling.UI.Setup.StepBehaviour>Rimling의 행동 방식</Rimling.UI.Setup.StepBehaviour>
+  <Rimling.UI.Setup.StepConnect>OpenRouter 연결</Rimling.UI.Setup.StepConnect>
+  <Rimling.UI.Setup.StepConnectCli>AI 구독 서비스 사용</Rimling.UI.Setup.StepConnectCli>
+  <Rimling.UI.Setup.StepConnectCustom>직접 설정하는 서비스 (고급 사용자용)</Rimling.UI.Setup.StepConnectCustom>
+  <Rimling.UI.Setup.StepOf>{0} / {1}단계</Rimling.UI.Setup.StepOf>
+  <Rimling.UI.Setup.StepPath>Rimling이 어떻게 생각하면 좋을까요?</Rimling.UI.Setup.StepPath>
+  <Rimling.UI.Setup.StepVoice>목소리와 마이크</Rimling.UI.Setup.StepVoice>
+  <Rimling.UI.Setup.StepWelcome>환영해요!</Rimling.UI.Setup.StepWelcome>
+  <Rimling.UI.Setup.VoiceIntro>Rimling의 목소리를 어떻게 설정할까요? 마이크로 직접 이야기해 볼까요?</Rimling.UI.Setup.VoiceIntro>
+  <Rimling.UI.Setup.VoiceNeedsKey>마이크를 쓰려면 AI 구독 외에 추가 설정이 필요해요. Rimling이 내 말을 들을 수 있도록 OpenRouter 키를 여기에 입력해 주세요:</Rimling.UI.Setup.VoiceNeedsKey>
+  <Rimling.UI.Setup.WarnCliLogin>{0}이(가) 설치되어 있지만 로그인되지 않았어요. 먼저 "로그인"을 눌러주세요.</Rimling.UI.Setup.WarnCliLogin>
+  <Rimling.UI.Setup.WarnCliMissing>이 컴퓨터에서 {0}을(를) 찾을 수 없어요. 아직은 이걸로 Rimling이 생각할 수 없어요.</Rimling.UI.Setup.WarnCliMissing>
+  <Rimling.UI.Setup.WarnNoKey>아직 키가 없어요. 키를 입력하기 전엔 Rimling이 생각할 수 없지만, 나중에 설정에서 언제든 입력할 수 있어요.</Rimling.UI.Setup.WarnNoKey>
+  <Rimling.UI.Setup.WelcomeNote>약 2분 정도 걸려요. 모든 설정은 나중에 모드 설정에서 언제든 바꿀 수 있어요.</Rimling.UI.Setup.WelcomeNote>
+  <Rimling.UI.Setup.WelcomeText>화면에 살고 있는 꼬마 동반자예요. 함께 수다를 떨거나 정착지에 무슨 일이 일어나는지 설명해 줄 수 있고, 원하시면 도움의 손길도 건넬 수 있어요.\n\n저 자체는 완전 무료예요. 생각을 하기 위해 다음 단계에서 고를 AI 서비스를 활용할 뿐이에요.\n\nAI 없이 그냥 귀여운 반려동물처럼 곁에 두셔도 괜찮아요.</Rimling.UI.Setup.WelcomeText>
+  <Rimling.UI.Severity.1>눈여겨볼 만한 일</Rimling.UI.Severity.1>
+  <Rimling.UI.Severity.2>중요한 일</Rimling.UI.Severity.2>
+  <Rimling.UI.Severity.3>긴급 상황만</Rimling.UI.Severity.3>
+  <Rimling.UI.Show>표시</Rimling.UI.Show>
+  <Rimling.UI.SpeechProvider.Auto>자동</Rimling.UI.SpeechProvider.Auto>
+  <Rimling.UI.SpeechProvider.Custom>직접 설정한 서비스</Rimling.UI.SpeechProvider.Custom>
+  <Rimling.UI.SpeechProvider.Off>끄기</Rimling.UI.SpeechProvider.Off>
+  <Rimling.UI.SpeechProvider.OpenRouter>OpenRouter</Rimling.UI.SpeechProvider.OpenRouter>
+  <Rimling.UI.SpeechProvider.System>컴퓨터 기본 음성 (무료)</Rimling.UI.SpeechProvider.System>
+  <Rimling.UI.Tier.Balanced>균형형 (추천)</Rimling.UI.Tier.Balanced>
+  <Rimling.UI.Tier.Balanced.Desc>지능과 비용의 균형이 아주 좋아요.</Rimling.UI.Tier.Balanced.Desc>
+  <Rimling.UI.Tier.Best>최고 성능</Rimling.UI.Tier.Best>
+  <Rimling.UI.Tier.Best.Desc>가장 똑똑한 모델이에요. 더 훌륭한 계획을 세우지만, 답변당 비용이 더 들어요.</Rimling.UI.Tier.Best.Desc>
+  <Rimling.UI.Tier.Thrifty>절약형</Rimling.UI.Tier.Thrifty>
+  <Rimling.UI.Tier.Thrifty.Desc>실속 있고 가장 저렴한 모델이에요. 가벼운 대화나 간단한 도움에 딱 좋아요.</Rimling.UI.Tier.Thrifty.Desc>
+  <Rimling.UI.Time.HoursAgo>{0}시간 전</Rimling.UI.Time.HoursAgo>
+  <Rimling.UI.Time.JustNow>방금 전</Rimling.UI.Time.JustNow>
+  <Rimling.UI.Time.MinutesAgo>{0}분 전</Rimling.UI.Time.MinutesAgo>
+  <Rimling.UI.Unit.Stt>음성 8초당</Rimling.UI.Unit.Stt>
+  <Rimling.UI.Unit.Text>생각 단계당</Rimling.UI.Unit.Text>
+  <Rimling.UI.Unit.Tts>음성 300자당</Rimling.UI.Unit.Tts>
+  <Rimling.UI.Voice.Device>마이크</Rimling.UI.Voice.Device>
+  <Rimling.UI.Voice.DeviceDefault>기본 마이크</Rimling.UI.Voice.DeviceDefault>
+  <Rimling.UI.Voice.EngineCustom>"직접 설정"에 입력한 음성 서비스를 사용해요.</Rimling.UI.Voice.EngineCustom>
+  <Rimling.UI.Voice.EngineOff>음성 설정에서 말하기가 꺼져 있어요.</Rimling.UI.Voice.EngineOff>
+  <Rimling.UI.Voice.EngineOpenRouter>OpenRouter 음성을 사용해요. 음성 답변마다 아주 약간의 비용이 들어요.</Rimling.UI.Voice.EngineOpenRouter>
+  <Rimling.UI.Voice.EngineSystem>컴퓨터 내장 음성을 사용해요. 완전 무료예요.</Rimling.UI.Voice.EngineSystem>
+  <Rimling.UI.Voice.HearingProvider>음성 인식 서비스</Rimling.UI.Voice.HearingProvider>
+  <Rimling.UI.Voice.HowToTalk>채팅창의 "말하기" 버튼을 누른 채로 말하고, 손을 떼면 전송돼요.</Rimling.UI.Voice.HowToTalk>
+  <Rimling.UI.Voice.InTitle>마이크로 대화하기</Rimling.UI.Voice.InTitle>
+  <Rimling.UI.Voice.Language>언어</Rimling.UI.Voice.Language>
+  <Rimling.UI.Voice.LanguageNote>비워두면 게임 언어(현재: {0})를 따라가요.</Rimling.UI.Voice.LanguageNote>
+  <Rimling.UI.Voice.MicEnable>마이크 사용</Rimling.UI.Voice.MicEnable>
+  <Rimling.UI.Voice.MicFail>소리가 감지되지 않았어요({0}). Rimling이 텍스트 입력으로 전환해요.</Rimling.UI.Voice.MicFail>
+  <Rimling.UI.Voice.MicOk>마이크가 잘 작동해요!</Rimling.UI.Voice.MicOk>
+  <Rimling.UI.Voice.MicTest>마이크 테스트</Rimling.UI.Voice.MicTest>
+  <Rimling.UI.Voice.MicTestTip>약 1.5초 동안 녹음해서 소리가 들리는지 확인해요.</Rimling.UI.Voice.MicTestTip>
+  <Rimling.UI.Voice.MicTesting>듣고 있어요... 아무 말이나 해보세요!</Rimling.UI.Voice.MicTesting>
+  <Rimling.UI.Voice.MicUnavailable>지난번에 마이크가 작동하지 않아 Rimling이 텍스트 입력을 사용하고 있어요.</Rimling.UI.Voice.MicUnavailable>
+  <Rimling.UI.Voice.NoVoice>Rimling의 음성 모듈을 불러오지 못했어요.</Rimling.UI.Voice.NoVoice>
+  <Rimling.UI.Voice.OutTitle>Rimling의 목소리</Rimling.UI.Voice.OutTitle>
+  <Rimling.UI.Voice.ProviderNote>"자동"은 직접 설정한 서비스가 있으면 그걸 먼저 쓰고, 없으면 저장된 키가 있는 OpenRouter를 써요. 말하기의 경우 무료 컴퓨터 음성이 최후의 수단이에요.</Rimling.UI.Voice.ProviderNote>
+  <Rimling.UI.Voice.Sample>안녕하세요! 제 목소리 어때요? 만나서 반가워요!</Rimling.UI.Voice.Sample>
+  <Rimling.UI.Voice.SfxVolume>효과음: {0}%</Rimling.UI.Voice.SfxVolume>
+  <Rimling.UI.Voice.SpeechProvider>음성 출력 서비스</Rimling.UI.Voice.SpeechProvider>
+  <Rimling.UI.Voice.Test>음성 테스트</Rimling.UI.Voice.Test>
+  <Rimling.UI.Voice.TestFail>음성을 재생하지 못했어요: {0}</Rimling.UI.Voice.TestFail>
+  <Rimling.UI.Voice.TestOk>완료! Rimling의 목소리가 들렸나요?</Rimling.UI.Voice.TestOk>
+  <Rimling.UI.Voice.Testing>말하는 중...</Rimling.UI.Voice.Testing>
+  <Rimling.UI.Voice.TryAgain>마이크 다시 시도</Rimling.UI.Voice.TryAgain>
+  <Rimling.UI.Voice.Volume>음성 음량: {0}%</Rimling.UI.Voice.Volume>
+  <Rimling.UI.VoiceOut.Babble>귀여운 옹알이</Rimling.UI.VoiceOut.Babble>
+  <Rimling.UI.VoiceOut.Babble.Desc>글을 읽는 동안 Rimling이 고유의 외계어로 쫑알거려요. 완전 무료예요.</Rimling.UI.VoiceOut.Babble.Desc>
+  <Rimling.UI.VoiceOut.Off>음소거</Rimling.UI.VoiceOut.Off>
+  <Rimling.UI.VoiceOut.Off.Desc>소리 없이 글자로만 대화해요.</Rimling.UI.VoiceOut.Off.Desc>
+  <Rimling.UI.VoiceOut.Speech>실제 음성</Rimling.UI.VoiceOut.Speech>
+  <Rimling.UI.VoiceOut.Speech.Desc>Rimling이 답변을 직접 소리 내어 읽어줘요.</Rimling.UI.VoiceOut.Speech.Desc>
+  <Rimling.UI.Plan.TitleForeign>다른 AI 프로그램이 작업을 원해요...</Rimling.UI.Plan.TitleForeign>
+  <Rimling.UI.OR.StepsNote>보통 한 번의 답변에 1~수 회의 생각 단계가 필요해요. 작업이 크고 할 일이 많을수록 더 늘어나요('행동' 탭의 '답변당 도구 실행 횟수' 참고).</Rimling.UI.OR.StepsNote>
+  <Rimling.UI.Adv.McpFile>다른 AI 프로그램을 위해 연결 정보를 파일로 저장</Rimling.UI.Adv.McpFile>
+  <Rimling.UI.Adv.McpFileTip>주소와 토큰을 일일이 복사하지 않아도 이 컴퓨터의 AI 프로그램이 Rimling의 MCP 서버를 스스로 찾을 수 있게 해줘요.</Rimling.UI.Adv.McpFileTip>
+  <Rimling.UI.Adv.McpFileNote>직접 외부 AI 도구를 연결할 때만 필요하며, 일반 구독 방식을 쓸 때는 필요 없어요. 이 파일은 비밀 토큰을 담고 있으며 RimWorld 저장 폴더(Rimling/mcp-connection.json)에 생성돼요. RimWorld를 종료하거나 이 설정을 끄면 자동으로 삭제돼요.</Rimling.UI.Adv.McpFileNote>
+  <Rimling.UI.Cli.Install>설치 방법</Rimling.UI.Cli.Install>
+  <Rimling.UI.Cli.InstallTip>브라우저에서 공식 설치 페이지를 열어요.</Rimling.UI.Cli.InstallTip>
+  <Rimling.UI.Cli.InstallHint.ClaudeCode>Claude Code는 Claude 구독자를 위한 별도 프로그램이에요. 공식 페이지를 참고해 설치하고(예: 터미널에서 npm install -g @anthropic-ai/claude-code 실행), 로그인을 한 번 마친 뒤 "다시 찾기"를 눌러주세요.</Rimling.UI.Cli.InstallHint.ClaudeCode>
+  <Rimling.UI.Cli.InstallHint.Codex>Codex는 ChatGPT 요금제를 위한 별도 프로그램이에요. 공식 페이지를 참고해 설치하고(예: 터미널에서 npm install -g @openai/codex 실행), 로그인을 한 번 마친 뒤 "다시 찾기"를 눌러주세요.</Rimling.UI.Cli.InstallHint.Codex>
+  <Rimling.UI.Cli.InstallHint.Antigravity>Antigravity는 Google의 별도 프로그램이에요. 공식 페이지를 참고해 설치하고 Google 계정으로 로그인을 한 번 마친 뒤 "다시 찾기"를 눌러주세요.</Rimling.UI.Cli.InstallHint.Antigravity>
+  <Rimling.UI.Cli.PathInSettings>특별한 경로에 설치하셨나요? 나중에 모드 설정의 "구독 (CLI)" 탭, "전문가용" 항목에서 프로그램 경로를 직접 지정할 수 있어요.</Rimling.UI.Cli.PathInSettings>
+  <Rimling.UI.Cli.LoginTerminal>터미널 창이 열리면 안내에 따라 진행해 주세요.</Rimling.UI.Cli.LoginTerminal>
+  <Rimling.UI.Cli.LoginTipAgy>터미널 창에서 Antigravity를 열고 Google 계정으로 로그인해 주세요.</Rimling.UI.Cli.LoginTipAgy>
+  <Rimling.UI.Cli.AgyConsent>동의: Rimling이 Antigravity용 보조 폴더를 설정하도록 허용해요 (Google 로그인 정보와 연결돼요)</Rimling.UI.Cli.AgyConsent>
+  <Rimling.UI.Cli.AgyConsentTip>Antigravity는 실험적 기능이에요. 위 카드의 설명을 먼저 읽어주세요. 언제든 동의를 취소할 수 있으며, 취소 시 Rimling이 연결 정보를 바로 삭제해요.</Rimling.UI.Cli.AgyConsentTip>
+  <Rimling.UI.Cli.AgyConsentOn>동의 완료. 체크를 해제하면 동의가 취소되며 Google 로그인 연결이 삭제돼요.</Rimling.UI.Cli.AgyConsentOn>
+  <Rimling.UI.Cli.AgyConsentOff>여기에 체크해야 Rimling이 Antigravity를 사용할 수 있어요.</Rimling.UI.Cli.AgyConsentOff>
+  <Rimling.UI.Setup.WarnAgyConsent>Antigravity를 쓰려면 먼저 동의가 필요해요. 카드 아래의 체크박스를 선택해 주세요.</Rimling.UI.Setup.WarnAgyConsent>
+  <Rimling.UI.S2.Sum.Line>생각: {0}  ·  듣기: {1}  ·  말하기: {2}</Rimling.UI.S2.Sum.Line>
+  <Rimling.UI.S2.Sum.Title>설정 한눈에 보기</Rimling.UI.S2.Sum.Title>
+  <Rimling.UI.S2.Sum.Thinking>생각: {0}</Rimling.UI.S2.Sum.Thinking>
+  <Rimling.UI.S2.Sum.Listening>듣기: {0}</Rimling.UI.S2.Sum.Listening>
+  <Rimling.UI.S2.Sum.Speaking>말하기: {0}</Rimling.UI.S2.Sum.Speaking>
+  <Rimling.UI.S2.Sum.ThinkNone>사용 안 함 (반려동물 모드)</Rimling.UI.S2.Sum.ThinkNone>
+  <Rimling.UI.S2.Sum.ThinkOrNoKey>OpenRouter (키 미등록)</Rimling.UI.S2.Sum.ThinkOrNoKey>
+  <Rimling.UI.S2.Sum.ThinkOr>OpenRouter ({0})</Rimling.UI.S2.Sum.ThinkOr>
+  <Rimling.UI.S2.Sum.AutoModel>모델 자동 선택</Rimling.UI.S2.Sum.AutoModel>
+  <Rimling.UI.S2.Sum.ThinkCli>{0} ({1})</Rimling.UI.S2.Sum.ThinkCli>
+  <Rimling.UI.S2.Sum.CliDefaultModel>기본 모델</Rimling.UI.S2.Sum.CliDefaultModel>
+  <Rimling.UI.S2.Sum.CliEffort>{0}, 생각 수준: {1}</Rimling.UI.S2.Sum.CliEffort>
+  <Rimling.UI.S2.Sum.ThinkCompat>Claude Code ({0} 연동)</Rimling.UI.S2.Sum.ThinkCompat>
+  <Rimling.UI.S2.Sum.ThinkCustom>직접 설정한 서비스 ({0})</Rimling.UI.S2.Sum.ThinkCustom>
+  <Rimling.UI.S2.Sum.ThinkCustomMissing>직접 설정한 서비스 (아직 설정 안 됨)</Rimling.UI.S2.Sum.ThinkCustomMissing>
+  <Rimling.UI.S2.Sum.HearTyping>직접 입력</Rimling.UI.S2.Sum.HearTyping>
+  <Rimling.UI.S2.Sum.HearOr>OpenRouter</Rimling.UI.S2.Sum.HearOr>
+  <Rimling.UI.S2.Sum.HearCustom>직접 설정한 서비스</Rimling.UI.S2.Sum.HearCustom>
+  <Rimling.UI.S2.Sum.HearMissing>음성 인식 미설정 (OpenRouter 키 필요)</Rimling.UI.S2.Sum.HearMissing>
+  <Rimling.UI.S2.Sum.Off>꺼짐</Rimling.UI.S2.Sum.Off>
+  <Rimling.UI.S2.Sum.SpeakBabble>귀여운 옹알이 소리</Rimling.UI.S2.Sum.SpeakBabble>
+  <Rimling.UI.S2.Sum.SpeakOr>OpenRouter 음성</Rimling.UI.S2.Sum.SpeakOr>
+  <Rimling.UI.S2.Sum.SpeakSystem>컴퓨터 기본 음성 (무료)</Rimling.UI.S2.Sum.SpeakSystem>
+  <Rimling.UI.S2.Sum.SpeakCustom>직접 설정한 음성 서비스</Rimling.UI.S2.Sum.SpeakCustom>
+  <Rimling.UI.S2.Setup.SummaryNote>이 모든 설정은 나중에 모드 설정에서 언제든 바꿀 수 있어요.</Rimling.UI.S2.Setup.SummaryNote>
+  <Rimling.UI.S2.Setup.StepPersonality>성격과 외형</Rimling.UI.S2.Setup.StepPersonality>
+  <Rimling.UI.S2.Setup.StepLook>Rimling의 외형</Rimling.UI.S2.Setup.StepLook>
+  <Rimling.UI.S2.Setup.StepVoiceNoMic>Rimling의 목소리</Rimling.UI.S2.Setup.StepVoiceNoMic>
+  <Rimling.UI.S2.Setup.VoiceIntroNoMic>Rimling의 목소리를 어떻게 들려드릴까요?</Rimling.UI.S2.Setup.VoiceIntroNoMic>
+  <Rimling.UI.S2.Setup.WarnCompatKey>먼저 {0} 키를 붙여넣어 주세요 (나중에 설정에서 입력하셔도 돼요).</Rimling.UI.S2.Setup.WarnCompatKey>
+  <Rimling.UI.S2.StatusCliAccount>Rimling이 {0} 계정으로 생각해요.</Rimling.UI.S2.StatusCliAccount>
+  <Rimling.UI.S2.OwnProvider>직접 설정한 서비스</Rimling.UI.S2.OwnProvider>
+  <Rimling.UI.S2.OrThinkLocked>생각은 {0}을(를) 통해 실행돼요. 여기서는 OpenRouter를 음성과 듣기에만 쓰기 때문에 생각 모델 선택이 잠겨 있어요.</Rimling.UI.S2.OrThinkLocked>
+  <Rimling.UI.S2.OrThinkLockedNoMic>생각은 {0}을(를) 통해 실행돼요. 여기서는 OpenRouter를 음성에만 쓰기 때문에 생각 모델 선택이 잠겨 있어요.</Rimling.UI.S2.OrThinkLockedNoMic>
+  <Rimling.UI.S2.OrIntroNoMic>Rimling이 구독 서비스로 생각할 때 음성 출력에도 함께 사용돼요.</Rimling.UI.S2.OrIntroNoMic>
+  <Rimling.UI.S2.Voice.TitleNoMic>음성</Rimling.UI.S2.Voice.TitleNoMic>
+  <Rimling.UI.S2.Voice.ActiveNow>현재 사용 중인 음성: {0}</Rimling.UI.S2.Voice.ActiveNow>
+  <Rimling.UI.S2.Cli.Name.QwenCode>Qwen Code</Rimling.UI.S2.Cli.Name.QwenCode>
+  <Rimling.UI.S2.Cli.Name.ClaudeCompatible>다른 제공자와 함께 쓰는 Claude Code</Rimling.UI.S2.Cli.Name.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.SubQwen>Qwen</Rimling.UI.S2.Cli.SubQwen>
+  <Rimling.UI.S2.Cli.NeedsKey>프로그램을 찾았지만 아직 키가 입력되지 않았어요 (아래 확인)</Rimling.UI.S2.Cli.NeedsKey>
+  <Rimling.UI.S2.Cli.InstallHint.QwenCode>Qwen Code는 Qwen 팀(Alibaba)의 별도 프로그램이에요. 공식 페이지를 참고해 설치하고(예: 터미널에서 npm install -g @qwen-code/qwen-code 실행), 로그인을 한 번 마친 뒤 "다시 찾기"를 눌러주세요.</Rimling.UI.S2.Cli.InstallHint.QwenCode>
+  <Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>이 설정은 다른 제공자의 API 키로 Claude Code 프로그램을 사용하므로 Claude 구독이 필요 없어요. 공식 페이지를 참고해 Claude Code를 설치한 후(예: 터미널에서 npm install -g @anthropic-ai/claude-code 실행), "다시 찾기"를 눌러주세요.</Rimling.UI.S2.Cli.InstallHint.ClaudeCompatible>
+  <Rimling.UI.S2.Cli.ModelTitle>{0}의 모델 및 생각 수준</Rimling.UI.S2.Cli.ModelTitle>
+  <Rimling.UI.S2.Cli.Model>모델</Rimling.UI.S2.Cli.Model>
+  <Rimling.UI.S2.Cli.Effort>생각 수준</Rimling.UI.S2.Cli.Effort>
+  <Rimling.UI.S2.Cli.ModelTip>프로그램이 사용할 AI 모델이에요. "프로그램 기본값"을 선택해도 좋아요.</Rimling.UI.S2.Cli.ModelTip>
+  <Rimling.UI.S2.Cli.EffortTip>답변하기 전에 AI가 얼마나 깊이 생각할지 정해요. 높을수록 똑똑해지지만 느려지고 사용량 한도가 더 빨리 소진돼요.</Rimling.UI.S2.Cli.EffortTip>
+  <Rimling.UI.S2.Cli.TypeTip>또는 프로그램이 지원하는 모델명을 직접 입력하세요. 비워두면 프로그램 기본값을 사용해요.</Rimling.UI.S2.Cli.TypeTip>
+  <Rimling.UI.S2.Cli.Default>프로그램 기본값</Rimling.UI.S2.Cli.Default>
+  <Rimling.UI.S2.Cli.DefaultNamed>프로그램 기본값 ({0})</Rimling.UI.S2.Cli.DefaultNamed>
+  <Rimling.UI.S2.Cli.Refresh>목록 새로고침</Rimling.UI.S2.Cli.Refresh>
+  <Rimling.UI.S2.Cli.Loading>{0}에 확인 중...</Rimling.UI.S2.Cli.Loading>
+  <Rimling.UI.S2.Cli.ListLive>컴퓨터에 설치된 프로그램에서 가져온 목록이에요.</Rimling.UI.S2.Cli.ListLive>
+  <Rimling.UI.S2.Cli.ListBuiltIn>기본 내장 목록이에요. 최신 모델은 아직 없을 수도 있어요. 오른쪽 입력란에 원하는 이름을 직접 입력해도 돼요.</Rimling.UI.S2.Cli.ListBuiltIn>
+  <Rimling.UI.S2.Cli.NoEffort>이 프로그램은 생각 강도 설정이 없어요.</Rimling.UI.S2.Cli.NoEffort>
+  <Rimling.UI.S2.Cli.VoiceNoteNoMic>현재 구독은 생각 기능만 지원해요. 목소리의 경우 Rimling은 컴퓨터 기본 음성을 사용해요. 더 자연스러운 음성을 쓰고 싶다면 여기에 OpenRouter 키를 등록해 보세요:</Rimling.UI.S2.Cli.VoiceNoteNoMic>
+  <Rimling.UI.S2.Effort.minimal>최소 (가장 빠름)</Rimling.UI.S2.Effort.minimal>
+  <Rimling.UI.S2.Effort.low>낮음 (빠름)</Rimling.UI.S2.Effort.low>
+  <Rimling.UI.S2.Effort.medium>중간</Rimling.UI.S2.Effort.medium>
+  <Rimling.UI.S2.Effort.high>높음 (더 똑똑함, 느림)</Rimling.UI.S2.Effort.high>
+  <Rimling.UI.S2.Effort.xhigh>매우 높음</Rimling.UI.S2.Effort.xhigh>
+  <Rimling.UI.S2.Effort.max>최대 (가장 느림)</Rimling.UI.S2.Effort.max>
+  <Rimling.UI.S2.Compat.Title>Claude Code가 어떤 제공업체를 사용할까요?</Rimling.UI.S2.Compat.Title>
+  <Rimling.UI.S2.Compat.Intro>일부 AI 제공업체는 Claude 방식과 호환되는 주소를 제공해요. 그러면 Claude Code가 해당 모델로 생각할 수 있어요. 제공업체를 고르고 키를 붙여넣으면 끝나요.</Rimling.UI.S2.Compat.Intro>
+  <Rimling.UI.S2.Compat.Provider>제공업체</Rimling.UI.S2.Compat.Provider>
+  <Rimling.UI.S2.Compat.Preset.minimax>MiniMax</Rimling.UI.S2.Compat.Preset.minimax>
+  <Rimling.UI.S2.Compat.Preset.zai>Z.ai (GLM)</Rimling.UI.S2.Compat.Preset.zai>
+  <Rimling.UI.S2.Compat.Preset.moonshot>Moonshot (Kimi)</Rimling.UI.S2.Compat.Preset.moonshot>
+  <Rimling.UI.S2.Compat.Preset.deepseek>DeepSeek</Rimling.UI.S2.Compat.Preset.deepseek>
+  <Rimling.UI.S2.Compat.Preset.custom>기타 (주소 직접 입력)</Rimling.UI.S2.Compat.Preset.custom>
+  <Rimling.UI.S2.Compat.Address>주소</Rimling.UI.S2.Compat.Address>
+  <Rimling.UI.S2.Compat.AddressNote>제공업체의 Claude 호환("Anthropic") 주소예요. 예: https://api.example.com/anthropic</Rimling.UI.S2.Compat.AddressNote>
+  <Rimling.UI.S2.Compat.Key>키</Rimling.UI.S2.Compat.Key>
+  <Rimling.UI.S2.Compat.KeyNote>API 키는 설정에만 저장되고 Claude Code에 바로 전달돼요. 로그에는 절대 남지 않아요.</Rimling.UI.S2.Compat.KeyNote>
+  <Rimling.UI.S2.Compat.GetKey>{0}에서 키 발급받기</Rimling.UI.S2.Compat.GetKey>
+  <Rimling.UI.S2.Compat.NoKey>아직 키가 없어요. 키가 없으면 Rimling이 {0}(으)로 생각할 수 없어요.</Rimling.UI.S2.Compat.NoKey>
+  <Rimling.UI.S2.Compat.NoAddress>제공업체 주소를 먼저 입력해 주세요.</Rimling.UI.S2.Compat.NoAddress>
+  <Rimling.UI.S2.Mode.Intro>Rimling이 언제 스스로 행동을 시작할지만 정해요. 변경 전에 미리 물어볼지는 아래에서 설정할 수 있어요.</Rimling.UI.S2.Mode.Intro>
+  <Rimling.UI.S2.Mode.OnDemand.Example>예시: "냉동고 만들어 줘"라고 요청하면 Rimling이 작업을 시작해요. 평소에는 조용히 있어요.</Rimling.UI.S2.Mode.OnDemand.Example>
+  <Rimling.UI.S2.Mode.Curious.Example>예시: 해적이 습격하면 Rimling이 "습격이에요! 전원 소집할까요?"라고 말해요.</Rimling.UI.S2.Mode.Curious.Example>
+  <Rimling.UI.S2.Mode.Random.Example>예시: 몇 분마다 "요리사에게 아직 조리대가 없어요" 같은 조언을 건네줘요.</Rimling.UI.S2.Mode.Random.Example>
+  <Rimling.UI.S2.Mode.Autopilot.Example>예시: 지켜보는 동안 Rimling이 작업, 연구, 작업 계획을 스스로 알아서 처리해요.</Rimling.UI.S2.Mode.Autopilot.Example>
+  <Rimling.UI.S2.Approval.Title>Rimling이 뭔가를 변경하기 전에 물어볼까요?</Rimling.UI.S2.Approval.Title>
+  <Rimling.UI.S2.Approval.Intro>위의 모드와는 별개로, Rimling의 계획 카드를 먼저 받아볼지 여부를 정해요.</Rimling.UI.S2.Approval.Intro>
+  <Rimling.UI.S2.Approval.AlwaysAsk>항상 물어보기</Rimling.UI.S2.Approval.AlwaysAsk>
+  <Rimling.UI.S2.Approval.AlwaysAsk.Desc>모든 변경 전에 Rimling의 계획 카드를 보고 직접 결정해요. 가장 안전하지만 자주 물어봐요.</Rimling.UI.S2.Approval.AlwaysAsk.Desc>
+  <Rimling.UI.S2.Approval.Auto>Rimling이 결정 (권장)</Rimling.UI.S2.Approval.Auto>
+  <Rimling.UI.S2.Approval.Auto.Desc>직접 요청한 일은 바로 실행돼요. Rimling 스스로 떠올린 아이디어나 불확실하고 큰 작업은 먼저 물어봐요.</Rimling.UI.S2.Approval.Auto.Desc>
+  <Rimling.UI.S2.Approval.AlwaysAllow>항상 허용</Rimling.UI.S2.Approval.AlwaysAllow>
+  <Rimling.UI.S2.Approval.AlwaysAllow.Desc>스스로 떠올린 아이디어라도 Rimling이 즉시 실행해요. 대부분의 작업은 나중에 되돌릴 수 있어요.</Rimling.UI.S2.Approval.AlwaysAllow.Desc>
+  <Rimling.UI.S2.Approval.AutopilotNote>오토파일럿 상태에서는 Rimling이 스스로 행동하며, 확신이 없는 단계만 물어봐요.</Rimling.UI.S2.Approval.AutopilotNote>
+  <Rimling.UI.S2.Approval.Trust>"모두 허용" 후 신뢰 시간: {0}분</Rimling.UI.S2.Approval.Trust>
+  <Rimling.UI.S2.Approval.TrustNote>계획 카드에서 "모두 허용"을 클릭하면 이 시간 동안 Rimling이 다시 묻지 않아요. 이 신뢰 권한은 외부 AI 프로그램이 아닌 Rimling에게만 부여돼요.</Rimling.UI.S2.Approval.TrustNote>
+  <Rimling.UI.S2.Approval.TrustActive>지금 Rimling에게 모든 권한이 있어요: {0} 남음.</Rimling.UI.S2.Approval.TrustActive>
+  <Rimling.UI.S2.Approval.TrustEnd>지금 종료</Rimling.UI.S2.Approval.TrustEnd>
+  <Rimling.UI.S2.TimeMinutes>{0}분</Rimling.UI.S2.TimeMinutes>
+  <Rimling.UI.S2.TimeUnderMinute>1분 미만</Rimling.UI.S2.TimeUnderMinute>
+  <Rimling.UI.S2.Vision>화면 확인이 필요할 때 Rimling의 스크린샷 촬영 허용</Rimling.UI.S2.Vision>
+  <Rimling.UI.S2.Vision.Note>화면을 직접 확인해야 할 때만 찍으며, 백그라운드에서 자동으로 찍히지 않아요. 이미지는 채팅 메시지처럼 AI 서비스로 전송돼요.</Rimling.UI.S2.Vision.Note>
+  <Rimling.UI.S2.Personality.Intro>Rimling의 말투와 제안 성향을 바꿔요. 어떤 성격이든 허용된 권한은 항상 철저히 지켜요.</Rimling.UI.S2.Personality.Intro>
+  <Rimling.UI.S2.Personality.ExtraTitle>직접 입력 (선택 사항)</Rimling.UI.S2.Personality.ExtraTitle>
+  <Rimling.UI.S2.Personality.Sneaky>비밀 장난 허용: 나중에야 알아차릴 사소한 장난을 쳐요 (치트 권한 필요)</Rimling.UI.S2.Personality.Sneaky>
+  <Rimling.UI.S2.Personality.SneakyNote>체크하지 않으면 꺼져 있어요. 장난을 칠 때도 Rimling은 설정된 권한을 항상 지켜요.</Rimling.UI.S2.Personality.SneakyNote>
+  <Rimling.UI.S2.Personality.SneakyNeedsCheat>지금 Rimling에게 "{0}" 권한이 없어서 말로만 놀릴 수 있어요.</Rimling.UI.S2.Personality.SneakyNeedsCheat>
+  <Rimling.UI.S2.Offers.Title>도움 제안</Rimling.UI.S2.Offers.Title>
+  <Rimling.UI.S2.Offers.Intro>Rimling이 '예'와 '아니요'가 있는 작은 말풍선을 띄워요. '예'를 누르기 전까지는 아무 일도 일어나지 않아요. AI 연결이 필요해요.</Rimling.UI.S2.Offers.Intro>
+  <Rimling.UI.S2.Offers.Trade>거래할 때 ("거래를 제안해 볼까요?")</Rimling.UI.S2.Offers.Trade>
+  <Rimling.UI.S2.Offers.Combat>전투가 시작될 때</Rimling.UI.S2.Offers.Combat>
+  <Rimling.UI.S2.Offers.Quests>새로운 퀘스트가 등장할 때</Rimling.UI.S2.Offers.Quests>
+  <Rimling.UI.S2.TempAuto.Title>잠시 대신 맡기기</Rimling.UI.S2.TempAuto.Title>
+  <Rimling.UI.S2.TempAuto.Minutes>{0}분 동안 대신 맡기기</Rimling.UI.S2.TempAuto.Minutes>
+  <Rimling.UI.S2.TempAuto.Note>Rimling에게 "잠깐 대신해 줘"라고 말하거나 제안을 수락하면, 이 시간 동안 오토파일럿으로 플레이한 뒤 제어권을 돌려줘요. 그동안 AI 서비스를 사용해요.</Rimling.UI.S2.TempAuto.Note>
+  <Rimling.UI.S2.TempAuto.Active>지금은 Rimling이 진행 중이에요: {0} 남음.</Rimling.UI.S2.TempAuto.Active>
+  <Rimling.UI.S2.TempAuto.Stop>제어권 되찾기</Rimling.UI.S2.TempAuto.Stop>
+  <Rimling.UI.Personality.friendly>친근함</Rimling.UI.Personality.friendly>
+  <Rimling.UI.Personality.friendly.Desc>따뜻하고 쾌활하며 도움이 돼요. 우리가 잘 아는 친숙한 Rimling이에요.</Rimling.UI.Personality.friendly.Desc>
+  <Rimling.UI.Personality.good>선함</Rimling.UI.Personality.good>
+  <Rimling.UI.Personality.good.Desc>고결하고 정직해요. 공정함을 중요하게 여기며, 잔혹한 행동이 보이면 솔직하게 말해줘요.</Rimling.UI.Personality.good.Desc>
+  <Rimling.UI.Personality.evil>악함</Rimling.UI.Personality.evil>
+  <Rimling.UI.Personality.evil.Desc>작은 악당 스타일이에요. 블랙 코미디와 냉혹한 아이디어를 좋아하고 남의 불행을 즐겨요. 그래도 정해진 권한은 잘 따라요.</Rimling.UI.Personality.evil.Desc>
+  <Rimling.UI.Personality.sneaky>교활함</Rimling.UI.Personality.sneaky>
+  <Rimling.UI.Personality.sneaky.Desc>영악하고 비밀이 많아요. 영리한 속임수를 좋아하고 소소한 비밀을 간직해요. 허용해 주면 은밀한 장난을 칠 수도 있어요.</Rimling.UI.Personality.sneaky.Desc>
+  <Rimling.UI.Personality.chaotic>혼돈</Rimling.UI.Personality.chaotic>
+  <Rimling.UI.Personality.chaotic.Desc>종잡을 수 없고 변덕스러워요. 엉뚱한 아이디어와 깜짝 놀랄 제안으로 가득해요.</Rimling.UI.Personality.chaotic.Desc>
+  <Rimling.UI.Personality.caring>다정함</Rimling.UI.Personality.caring>
+  <Rimling.UI.Personality.caring.Desc>상냥하고 보호심이 강해요. 정착민들의 기분과 건강, 안전을 항상 꼼꼼히 살펴요.</Rimling.UI.Personality.caring.Desc>
+  <Rimling.UI.Personality.sarcastic>빈정거림</Rimling.UI.Personality.sarcastic>
+  <Rimling.UI.Personality.sarcastic.Desc>시니컬한 유머와 한숨이 특징이에요. 투덜거리며 한마디 거들면서도 결국엔 다 도와줘요.</Rimling.UI.Personality.sarcastic.Desc>
+  <Rimling.UI.Personality.royal>귀족적</Rimling.UI.Personality.royal>
+  <Rimling.UI.Personality.royal.Desc>귀족처럼 점잖게 말하고, 플레이어를 "폐하"라고 부르며 원대한 계획을 좋아해요.</Rimling.UI.Personality.royal.Desc>
+  <Rimling.UI.S2.Compat.Metered>사용량 기준 과금 (API 키) — 지출 한도에 포함</Rimling.UI.S2.Compat.Metered>
+  <Rimling.UI.S2.Compat.MeteredTip>켜기: 답변마다 제공업체 계정에서 비용이 발생하므로 Rimling이 (넉넉하게 잡은) 추정치를 일일/월간 한도에 반영합니다. 끄기: 키가 월 정액 코딩 요금제입니다.</Rimling.UI.S2.Compat.MeteredTip>
+</LanguageData>

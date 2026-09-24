@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>{1}에서 "{0}" 클릭</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>{1}에서 "{0}" 옆 버튼 클릭</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>{0}에서 라벨 없는 버튼 클릭</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>열린 창에서 버튼 클릭</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>{1}에서 "{0}" 클릭함</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>{1}에서 "{0}" 옆 버튼 클릭함</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>{0}에서 라벨 없는 버튼 클릭함</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>열린 창에서 버튼 클릭함</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>선택한 대상의 명령 버튼</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>선택한 대상의 정보 탭</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>열린 창</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>포트 {0}부터 {1}까지 모두 사용 중이라서 Rimling이 AI 도우미 프로그램용 로컬 연결을 열지 못했어요. 지금은 Claude Code, Codex 또는 Antigravity를 통한 채팅이 안 돼요. Rimling 설정(고급)에서 다른 포트를 선택하거나 RimWorld를 다시 시작해 보세요.</Rimling.Mcp.StartFailed>
+</LanguageData>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Voice.KeyCategoryLabel>Rimling</Rimling.Voice.KeyCategoryLabel>
+  <Rimling.Voice.KeyCategoryDesc>Küçük yoldaşın Rimling için tuşlar.</Rimling.Voice.KeyCategoryDesc>
+  <Rimling.Voice.PushToTalkLabel>Rimling ile konuş (basılı tut)</Rimling.Voice.PushToTalkLabel>
+  <Rimling.Voice.PushToTalkDesc>Bu tuşu basılı tutup konuş. Söylediklerini Rimling'e göndermek için tuşu bırak.</Rimling.Voice.PushToTalkDesc>
+  <Rimling.Voice.PushToTalkLabelMac>Rimling ile konuş (basılı tut) – Mac'te kullanılamaz</Rimling.Voice.PushToTalkLabelMac>
+  <Rimling.Voice.PushToTalkDescMac>macOS RimWorld'ün mikrofonu kullanmasına izin vermediği için sesli giriş Mac'te çalışmaz. Bunun yerine Rimling'in sohbetine yazabilirsin.</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.Why.InputOff>Sesli giriş kapalı. Rimling ayarlarından açabilirsin.</Rimling.Voice.Why.InputOff>
+  <Rimling.Voice.Why.MacNoMic>macOS RimWorld'ün mikrofonu kullanmasına izin vermediği için Mac'te benimle sesli konuşamazsın. Bana yazman yeterli!</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.MacMic>macOS RimWorld'e mikrofon erişimi vermiyor – lütfen yazmayı dene.</Rimling.Voice.Why.MacMic>
+  <Rimling.Voice.Why.MicBroken>Mikrofonun geçen sefer sadece sessizlik iletti. Sessize alınmadığından emin ol ve Rimling ayarlarından tekrar test et – ya da sadece yaz.</Rimling.Voice.Why.MicBroken>
+  <Rimling.Voice.Why.NoConsent>Lütfen önce Rimling ayarlarından mikrofon kullanımına izin ver.</Rimling.Voice.Why.NoConsent>
+  <Rimling.Voice.Why.NoDevice>Mikrofon bulamıyorum.</Rimling.Voice.Why.NoDevice>
+  <Rimling.Voice.Why.NoStt>Ses tanıma henüz ayarlanmadı. Bir OpenRouter anahtarı veya kendi ses hizmetin gerekiyor.</Rimling.Voice.Why.NoStt>
+  <Rimling.Voice.Why.SttOff>Ses tanıma Rimling ayarlarında kapalı.</Rimling.Voice.Why.SttOff>
+  <Rimling.Voice.Why.Busy>Bir saniye, ne dediğini anlamaya çalışıyorum.</Rimling.Voice.Why.Busy>
+  <Rimling.Voice.HeardNothing>Hiçbir şey duymadım.</Rimling.Voice.HeardNothing>
+  <Rimling.Voice.MicSilent>Mikrofonun sadece sessizlik iletti. Sessizde mi? Rimling ayarlarından test edebilirsin – ya da sadece yaz.</Rimling.Voice.MicSilent>
+  <Rimling.Voice.MicStartFailed>Mikrofonu açamadım.</Rimling.Voice.MicStartFailed>
+  <Rimling.Voice.SttFailed>Ses tanıma çalışmadı: {0}</Rimling.Voice.SttFailed>
+  <Rimling.Voice.ProbeOk>Mikrofonun çalışıyor!</Rimling.Voice.ProbeOk>
+  <Rimling.Voice.ProbeQuiet>Mikrofonun çalışıyor ama sesi çok az geliyor. Biraz daha yüksek sesle konuş veya mikrofona yaklaş.</Rimling.Voice.ProbeQuiet>
+  <Rimling.Voice.ProbeBusy>Zaten dinliyorum – birazdan tekrar dene.</Rimling.Voice.ProbeBusy>
+  <Rimling.Voice.ProbeCancelled>Mikrofon testi iptal edildi.</Rimling.Voice.ProbeCancelled>
+  <Rimling.Voice.DefaultTestText>Selam! Ben Rimling. Beni duyabiliyor musun?</Rimling.Voice.DefaultTestText>
+  <Rimling.Voice.TestOk>Kulağa harika geliyor! Ses: {0}</Rimling.Voice.TestOk>
+  <Rimling.Voice.TestBabbleOk>Bu benim mırıldanma sesim. Gerçek bir ses için ayarlardan ses çıkışını değiştir.</Rimling.Voice.TestBabbleOk>
+  <Rimling.Voice.TestNoEngine>Kullanılabilir ses yok: {0}</Rimling.Voice.TestNoEngine>
+  <Rimling.Voice.TestFailed>Ses testi çalışmadı: {0}</Rimling.Voice.TestFailed>
+  <Rimling.Voice.LinkWord>bağlantı</Rimling.Voice.LinkWord>
+  <Rimling.Voice.Engine.OpenRouter>OpenRouter sesi ({0})</Rimling.Voice.Engine.OpenRouter>
+  <Rimling.Voice.Engine.OpenRouterStt>OpenRouter ses tanıma ({0})</Rimling.Voice.Engine.OpenRouterStt>
+  <Rimling.Voice.Engine.Custom>kendi ses hizmetin</Rimling.Voice.Engine.Custom>
+  <Rimling.Voice.Engine.CustomStt>kendi ses tanıma hizmetin</Rimling.Voice.Engine.CustomStt>
+  <Rimling.Voice.Engine.System>bilgisayarının yerleşik sesi (ücretsiz)</Rimling.Voice.Engine.System>
+  <Rimling.Voice.Tts.Off>Ses çıkışı kapalı.</Rimling.Voice.Tts.Off>
+  <Rimling.Voice.Tts.NoKey>Henüz bir OpenRouter anahtarı yok.</Rimling.Voice.Tts.NoKey>
+  <Rimling.Voice.Tts.NoCustom>Kendi ses hizmetinin henüz bir adresi yok.</Rimling.Voice.Tts.NoCustom>
+  <Rimling.Voice.Tts.NoSystemVoice>Bilgisayarında kullanabileceğim yerleşik bir ses yok.</Rimling.Voice.Tts.NoSystemVoice>
+  <Rimling.Voice.Tts.NoSystemVoiceLinux>Bilgisayarında kullanabileceğim yerleşik bir ses yok. Ücretsiz "espeak-ng" programını yüklersen bir sesim olabilir.</Rimling.Voice.Tts.NoSystemVoiceLinux>
+  <Rimling.Voice.Label.Off>Kapalı</Rimling.Voice.Label.Off>
+  <Rimling.Voice.Label.Babble>Mırıldanma sesleri (ücretsiz)</Rimling.Voice.Label.Babble>
+  <Rimling.Voice.Label.OpenRouter>OpenRouter · {0}</Rimling.Voice.Label.OpenRouter>
+  <Rimling.Voice.Label.Custom>Kendi ses hizmetin</Rimling.Voice.Label.Custom>
+  <Rimling.Voice.Label.System>Bilgisayar sesi (ücretsiz)</Rimling.Voice.Label.System>
+  <Rimling.Voice.Label.NoVoice>Ses ayarlanmadı – mırıldanılıyor</Rimling.Voice.Label.NoVoice>
+  <Rimling.Voice.Label.CapBabble>{0} – harcama sınırına ulaşıldı, şimdilik mırıldanılıyor</Rimling.Voice.Label.CapBabble>
+  <Rimling.Voice.Label.HearMac>Mac'te kullanılamaz – sen yaz</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearOff>Kapalı – sen yaz</Rimling.Voice.Label.HearOff>
+  <Rimling.Voice.Label.HearCustom>Kendi ses tanıman</Rimling.Voice.Label.HearCustom>
+  <Rimling.Voice.Label.HearNotSetUp>Ayarlanmadı – OpenRouter anahtarı gerekiyor</Rimling.Voice.Label.HearNotSetUp>
+  <Rimling.Voice.Label.HearMicSilent>Mikrofon sadece sessizlik iletiyor</Rimling.Voice.Label.HearMicSilent>
+  <Rimling.Voice.SpeechFailedBabble>Yapay zekâ sesim çalışmadı – {0}. Şimdilik mırıldanacağım.</Rimling.Voice.SpeechFailedBabble>
+  <Rimling.Voice.NoVoiceBabble>Kullanılabilir ses yok: {0} Bunun yerine mırıldanacağım.</Rimling.Voice.NoVoiceBabble>
+  <Rimling.Voice.CapBabble>Bu saatlik veya günlük harcama sınırına ulaşıldı, bu yüzden yapay zekâ sesimi kullanmak yerine mırıldanıyorum.</Rimling.Voice.CapBabble>
+  <Rimling.Voice.Err.NotConfigured>henüz ayarlanmadı</Rimling.Voice.Err.NotConfigured>
+  <Rimling.Voice.Err.Auth>anahtar reddedildi – lütfen ayarlardan kontrol et</Rimling.Voice.Err.Auth>
+  <Rimling.Voice.Err.Credits>OpenRouter kredin tükendi</Rimling.Voice.Err.Credits>
+  <Rimling.Voice.Err.RateLimit>şu anda çok fazla istek var – birazdan tekrar dene</Rimling.Voice.Err.RateLimit>
+  <Rimling.Voice.Err.Timeout>ses hizmetinin yanıt vermesi çok uzun sürdü</Rimling.Voice.Err.Timeout>
+  <Rimling.Voice.Err.Network>hizmete ulaşamadım – çevrim içi misin?</Rimling.Voice.Err.Network>
+  <Rimling.Voice.Err.BadVoice>seçilen model için bu ses mevcut değil</Rimling.Voice.Err.BadVoice>
+  <Rimling.Voice.Err.BadModel>seçilen model (artık) mevcut değil</Rimling.Voice.Err.BadModel>
+  <Rimling.Voice.Err.Privacy>bu model için verilerini gizli tutan bir sağlayıcı yok (gizlilik modu açık)</Rimling.Voice.Err.Privacy>
+  <Rimling.Voice.Err.Unsupported>hizmet çalamayacağım bir formatta ses gönderdi</Rimling.Voice.Err.Unsupported>
+  <Rimling.Voice.Err.NoAudio>hizmet hiç ses göndermedi</Rimling.Voice.Err.NoAudio>
+  <Rimling.Voice.Err.Process>bilgisayarın yerleşik ses programında bir sorun oluştu ({0})</Rimling.Voice.Err.Process>
+  <Rimling.Voice.Err.Cancelled>iptal edildi</Rimling.Voice.Err.Cancelled>
+  <Rimling.Voice.Err.Provider>hizmet bir sorun bildirdi ({0})</Rimling.Voice.Err.Provider>
+</LanguageData>

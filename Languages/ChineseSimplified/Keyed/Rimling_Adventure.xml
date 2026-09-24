@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Adventure.PreviewProblem>这样行不通：{0}</Rimling.Adventure.PreviewProblem>
+  <Rimling.Adventure.PreviewProblemGeneric>这一步估计行不通。Rimling 会在聊天里告诉你原因。</Rimling.Adventure.PreviewProblemGeneric>
+  <Rimling.Adventure.ListMore>{0} 还有另外 {1} 个</Rimling.Adventure.ListMore>
+  <Rimling.Adventure.CountOf>{0}× {1}</Rimling.Adventure.CountOf>
+  <Rimling.Adventure.On>开</Rimling.Adventure.On>
+  <Rimling.Adventure.Off>关</Rimling.Adventure.Off>
+  <Rimling.Adventure.PreviewTrade>填入交易窗口（你还需要在那边确认）：{0}。</Rimling.Adventure.PreviewTrade>
+  <Rimling.Adventure.TradeBuy>购买 {0}</Rimling.Adventure.TradeBuy>
+  <Rimling.Adventure.TradeSell>出售 {0}</Rimling.Adventure.TradeSell>
+  <Rimling.Adventure.TradeGift>赠送 {0}</Rimling.Adventure.TradeGift>
+  <Rimling.Adventure.TradeNothing>无变动</Rimling.Adventure.TradeNothing>
+  <Rimling.Adventure.TradeYouPay>你支付 {0} 白银。</Rimling.Adventure.TradeYouPay>
+  <Rimling.Adventure.TradeYouGet>你获得 {0} 白银。</Rimling.Adventure.TradeYouGet>
+  <Rimling.Adventure.TradeYouPayFavor>你支付 {0} 皇家赞誉。</Rimling.Adventure.TradeYouPayFavor>
+  <Rimling.Adventure.TradeYouGetFavor>你获得 {0} 皇家赞誉。</Rimling.Adventure.TradeYouGetFavor>
+  <Rimling.Adventure.PreviewTradeReset>将交易窗口中的所有数量重置为 0</Rimling.Adventure.PreviewTradeReset>
+  <Rimling.Adventure.ChangeTradeBuy>交易窗口：买入 {0}× {1}</Rimling.Adventure.ChangeTradeBuy>
+  <Rimling.Adventure.ChangeTradeSell>交易窗口：卖出 {0}× {1}</Rimling.Adventure.ChangeTradeSell>
+  <Rimling.Adventure.ChangeTradeGift>交易窗口：赠送 {0}× {1}</Rimling.Adventure.ChangeTradeGift>
+  <Rimling.Adventure.ChangeTradeClear>交易窗口：{0} 重置为 0</Rimling.Adventure.ChangeTradeClear>
+  <Rimling.Adventure.ChangeTradeReset>交易窗口已清空（{0} 行）</Rimling.Adventure.ChangeTradeReset>
+  <Rimling.Adventure.UndoTrade>恢复交易窗口之前的数量</Rimling.Adventure.UndoTrade>
+  <Rimling.Adventure.PreviewAcceptQuest>接受任务“{0}”</Rimling.Adventure.PreviewAcceptQuest>
+  <Rimling.Adventure.PreviewAcceptQuestReward>接受任务“{0}”，奖励选择：{1}</Rimling.Adventure.PreviewAcceptQuestReward>
+  <Rimling.Adventure.PreviewAcceptQuestBy>（由 {0} 接受）</Rimling.Adventure.PreviewAcceptQuestBy>
+  <Rimling.Adventure.ChangeAcceptQuest>已接受任务：{0}</Rimling.Adventure.ChangeAcceptQuest>
+  <Rimling.Adventure.PreviewDeclineQuest>拒绝任务提议“{0}”（会从列表中消失）</Rimling.Adventure.PreviewDeclineQuest>
+  <Rimling.Adventure.ChangeDeclineQuest>已拒绝任务提议：{0}</Rimling.Adventure.ChangeDeclineQuest>
+  <Rimling.Adventure.UndoDeclineQuest>重新显示任务提议</Rimling.Adventure.UndoDeclineQuest>
+  <Rimling.Adventure.PreviewFormCaravan>由 {0} 组建远行队并派往 {1}</Rimling.Adventure.PreviewFormCaravan>
+  <Rimling.Adventure.PreviewFormCaravanNoDest>由 {0} 组建远行队（在殖民地旁的世界地图上待命）</Rimling.Adventure.PreviewFormCaravanNoDest>
+  <Rimling.Adventure.PreviewCaravanItems>正在打包：{0}。</Rimling.Adventure.PreviewCaravanItems>
+  <Rimling.Adventure.ChangeFormCaravan>远行队正在打包：{0}</Rimling.Adventure.ChangeFormCaravan>
+  <Rimling.Adventure.UndoFormCaravan>停止打包远行队</Rimling.Adventure.UndoFormCaravan>
+  <Rimling.Adventure.PreviewSendCaravan>将 {0} 派往 {1}</Rimling.Adventure.PreviewSendCaravan>
+  <Rimling.Adventure.PreviewSendCaravanAction>{0}：{1}</Rimling.Adventure.PreviewSendCaravanAction>
+  <Rimling.Adventure.ChangeSendCaravan>{0} 正在前往 {1}</Rimling.Adventure.ChangeSendCaravan>
+  <Rimling.Adventure.UndoSendCaravan>恢复远行队之前的路线</Rimling.Adventure.UndoSendCaravan>
+  <Rimling.Adventure.PreviewAddOperation>为 {0} 安排手术：{1}</Rimling.Adventure.PreviewAddOperation>
+  <Rimling.Adventure.PreviewOperationRisk>小心：这对 {0} 来说是个高风险手术。只有你确实想要时再接受。</Rimling.Adventure.PreviewOperationRisk>
+  <Rimling.Adventure.ChangeAddOperation>{0}：已安排手术：{1}</Rimling.Adventure.ChangeAddOperation>
+  <Rimling.Adventure.UndoAddOperation>移除已安排的手术</Rimling.Adventure.UndoAddOperation>
+  <Rimling.Adventure.PreviewRemoveOperation>取消为 {0} 安排的手术：{1}</Rimling.Adventure.PreviewRemoveOperation>
+  <Rimling.Adventure.ChangeRemoveOperation>{0}：手术已取消：{1}</Rimling.Adventure.ChangeRemoveOperation>
+  <Rimling.Adventure.UndoRemoveOperation>重新安排该手术</Rimling.Adventure.UndoRemoveOperation>
+  <Rimling.Adventure.PreviewDraftAll>征召：{0}</Rimling.Adventure.PreviewDraftAll>
+  <Rimling.Adventure.PreviewUndraftAll>取消征召：{0}</Rimling.Adventure.PreviewUndraftAll>
+  <Rimling.Adventure.ChangeDrafted>{0} 已征召</Rimling.Adventure.ChangeDrafted>
+  <Rimling.Adventure.ChangeUndrafted>{0} 已取消征召</Rimling.Adventure.ChangeUndrafted>
+  <Rimling.Adventure.UndoUndraft>再次取消征召</Rimling.Adventure.UndoUndraft>
+  <Rimling.Adventure.UndoDraft>再次征召</Rimling.Adventure.UndoDraft>
+  <Rimling.Adventure.PreviewMoveTo>派 {0} 前往 {1}</Rimling.Adventure.PreviewMoveTo>
+  <Rimling.Adventure.PreviewRetreat>{0}：撤退至 {1}</Rimling.Adventure.PreviewRetreat>
+  <Rimling.Adventure.PreviewRetreatHome>{0}：撤回基地</Rimling.Adventure.PreviewRetreatHome>
+  <Rimling.Adventure.PreviewMoveDraft>（未征召的人员将先被征召。）</Rimling.Adventure.PreviewMoveDraft>
+  <Rimling.Adventure.ChangeMove>{0} → {1}</Rimling.Adventure.ChangeMove>
+  <Rimling.Adventure.PreviewAttack>{0}：攻击 {1}</Rimling.Adventure.PreviewAttack>
+  <Rimling.Adventure.ChangeAttack>{0} 攻击 {1}</Rimling.Adventure.ChangeAttack>
+  <Rimling.Adventure.ChangeApproach>{0} 移动至 {1} 的射程内</Rimling.Adventure.ChangeApproach>
+  <Rimling.Adventure.PreviewTakeCover>{0}：寻找掩体</Rimling.Adventure.PreviewTakeCover>
+  <Rimling.Adventure.ChangeCover>{0} 在 {1} 处寻找掩护（{2}% 掩护）</Rimling.Adventure.ChangeCover>
+  <Rimling.Adventure.PreviewFireAtWill>{0} 的自由开火：{1}</Rimling.Adventure.PreviewFireAtWill>
+  <Rimling.Adventure.ChangeFireAtWill>{0}：自由开火 {1}</Rimling.Adventure.ChangeFireAtWill>
+  <Rimling.Adventure.UndoFireAtWill>恢复先前的自由开火设置</Rimling.Adventure.UndoFireAtWill>
+</LanguageData>

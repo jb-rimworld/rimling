@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Creature.Tooltip>클릭: 나와 대화하기\n우클릭: 메뉴\n드래그: 다른 곳으로 옮기기</Rimling.Creature.Tooltip>
+  <Rimling.Creature.ChatUnavailable>내 채팅창이 아직 준비되지 않았어요. 잠시 후에 다시 시도해 주세요!</Rimling.Creature.ChatUnavailable>
+  <Rimling.Creature.ListeningHint>듣고 있어요... 말이 끝나면 저를 클릭해 주세요.</Rimling.Creature.ListeningHint>
+  <Rimling.Creature.GiveUp>알았어요, 잡혔네요!</Rimling.Creature.GiveUp>
+  <Rimling.Creature.Annoyed1>앗! 간지러워요!</Rimling.Creature.Annoyed1>
+  <Rimling.Creature.Annoyed2>알았어요, 여기 있어요!</Rimling.Creature.Annoyed2>
+  <Rimling.Creature.Annoyed3>살살 다뤄줘요, 전 작단 말이에요!</Rimling.Creature.Annoyed3>
+  <Rimling.Creature.SkinHello>안녕하세요! {0}라고 해요.</Rimling.Creature.SkinHello>
+  <Rimling.Creature.HiddenMessage>Rimling이 지금은 숨어 있고, 다음번에 RimWorld를 시작할 때 다시 돌아올 거예요. 더 빨리 돌아오게 하고 싶나요? 모드 설정에서 "화면에 Rimling 표시"를 껐다가 다시 켜 보세요.</Rimling.Creature.HiddenMessage>
+  <Rimling.Creature.PlanAsk>이렇게 해도 될까요?</Rimling.Creature.PlanAsk>
+  <Rimling.Creature.PlanAskForeign>다른 AI 프로그램이 이 작업을 진행하려고 해요:</Rimling.Creature.PlanAskForeign>
+  <Rimling.Creature.PlanAskOffer>제 제안:</Rimling.Creature.PlanAskOffer>
+  <Rimling.Creature.PlanMore>...외 {0}개</Rimling.Creature.PlanMore>
+  <Rimling.Creature.PlanTextTip>여기를 클릭하면 채팅에서 전체 계획을 볼 수 있어요.</Rimling.Creature.PlanTextTip>
+  <Rimling.Creature.PlanYes>진행해 줘요</Rimling.Creature.PlanYes>
+  <Rimling.Creature.PlanNo>지금은 안 돼요</Rimling.Creature.PlanNo>
+  <Rimling.Creature.PlanTrust>{0}분 동안 모두 허용</Rimling.Creature.PlanTrust>
+  <Rimling.Creature.PlanTrustTip>이 작업을 수행하고, 앞으로 {0}분 동안은 먼저 묻지 않고 다른 모든 일을 직접 처리하게 해 줘요.
+
+언제든지 취소할 수 있어요. 저를 우클릭해 주세요.</Rimling.Creature.PlanTrustTip>
+  <Rimling.Creature.TrustGranted>고마워요! 앞으로 {0}분 동안은 알아서 척척 진행할게요.</Rimling.Creature.TrustGranted>
+  <Rimling.Creature.TrustRevoked>알겠어요! 이제부터는 다시 먼저 물어보고 진행할게요.</Rimling.Creature.TrustRevoked>
+  <Rimling.Creature.OfferYes>네, 좋아요</Rimling.Creature.OfferYes>
+  <Rimling.Creature.OfferNo>아니요, 괜찮아요</Rimling.Creature.OfferNo>
+  <Rimling.Creature.Stop>정지</Rimling.Creature.Stop>
+  <Rimling.Creature.StopTip>자동 조종을 중지해요. Rimling은 다시 요청받았을 때만 행동해요.</Rimling.Creature.StopTip>
+  <Rimling.Creature.StopTipTemp>지금 자동 조종을 중지해요 ({0}분 남음). Rimling은 다시 요청받았을 때만 행동해요.</Rimling.Creature.StopTipTemp>
+  <Rimling.Creature.AutopilotOff>자동 조종을 껐어요. 이제 요청할 때만 행동할게요.</Rimling.Creature.AutopilotOff>
+  <Rimling.Creature.AutopilotConfirm>자동 조종 모드에서는 Rimling이 스스로 정착지를 돌봐요. 작업, 연구, 계획서 등을 미리 묻지 않고 변경할 수 있어요. 또한 AI 서비스를 정기적으로 사용하므로 비용이 발생할 수 있어요.\n\n동반자 옆의 빨간색 정지 버튼으로 언제든지 멈출 수 있어요.\n\n자동 조종을 켤까요?</Rimling.Creature.AutopilotConfirm>
+  <Rimling.Creature.MenuShowPlan>내 계획 보기</Rimling.Creature.MenuShowPlan>
+  <Rimling.Creature.MenuChat>채팅</Rimling.Creature.MenuChat>
+  <Rimling.Creature.MenuTalk>말로 대화하기 (마이크)</Rimling.Creature.MenuTalk>
+  <Rimling.Creature.MenuStopListening>말하기 완료 – 전송</Rimling.Creature.MenuStopListening>
+  <Rimling.Creature.MenuMode>모드...</Rimling.Creature.MenuMode>
+  <Rimling.Creature.MenuModeTitle>얼마나 적극적으로 활동할까요?</Rimling.Creature.MenuModeTitle>
+  <Rimling.Creature.MenuStopAutopilot>자동 조종 중지</Rimling.Creature.MenuStopAutopilot>
+  <Rimling.Creature.MenuRevokeTrust>다시 먼저 물어보기 ({0}분 남음)</Rimling.Creature.MenuRevokeTrust>
+  <Rimling.Creature.MenuSleep>낮잠 자기</Rimling.Creature.MenuSleep>
+  <Rimling.Creature.MenuWake>깨우기</Rimling.Creature.MenuWake>
+  <Rimling.Creature.MenuSkin>동반자 변경...</Rimling.Creature.MenuSkin>
+  <Rimling.Creature.SkinCurrent>{0} (나예요)</Rimling.Creature.SkinCurrent>
+  <Rimling.Creature.MenuHide>다음 시작까지 숨기기</Rimling.Creature.MenuHide>
+  <Rimling.Creature.MenuSettings>설정</Rimling.Creature.MenuSettings>
+  <Rimling.Creature.ModeOnDemand>요청할 때만</Rimling.Creature.ModeOnDemand>
+  <Rimling.Creature.ModeOnDemandDesc>Rimling이 조용히 대기하며 말을 걸었을 때만 행동해요.</Rimling.Creature.ModeOnDemandDesc>
+  <Rimling.Creature.ModeCurious>호기심</Rimling.Creature.ModeCurious>
+  <Rimling.Creature.ModeCuriousDesc>중요한 일(습격, 사망, 정신 붕괴)이 생기면 Rimling이 먼저 말을 걸어요. 허락 없이 아무것도 변경하지 않아요.</Rimling.Creature.ModeCuriousDesc>
+  <Rimling.Creature.ModeRandom>수다쟁이</Rimling.Creature.ModeRandom>
+  <Rimling.Creature.ModeRandomDesc>Rimling이 때때로 팁이나 농담, 아이디어를 가지고 스스로 찾아와요.</Rimling.Creature.ModeRandomDesc>
+  <Rimling.Creature.ModeAutopilot>자동 조종</Rimling.Creature.ModeAutopilot>
+  <Rimling.Creature.ModeAutopilotDesc>Rimling이 대신 정착지를 운영하며 스스로 결정을 내려요. 빨간색 정지 버튼으로 언제든지 멈출 수 있어요.</Rimling.Creature.ModeAutopilotDesc>
+  <Rimling.Creature.ModeSetOnDemand>알겠어요! 요청하실 때만 행동할게요.</Rimling.Creature.ModeSetOnDemand>
+  <Rimling.Creature.ModeSetCurious>알겠어요! 중요한 일이 생기면 알려드릴게요.</Rimling.Creature.ModeSetCurious>
+  <Rimling.Creature.ModeSetRandom>알겠어요! 종종 유용한 팁이나 아이디어를 들고 찾아올게요.</Rimling.Creature.ModeSetRandom>
+  <Rimling.Creature.ModeSetAutopilot>자동 조종 시작! 정착지는 제게 맡겨줘요. 언제든 빨간색 정지 버튼을 눌러 멈출 수 있어요.</Rimling.Creature.ModeSetAutopilot>
+</LanguageData>

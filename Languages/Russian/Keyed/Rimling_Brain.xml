@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Brain.Busy.Thinking>думает…</Rimling.Brain.Busy.Thinking>
+  <Rimling.Brain.Busy.Tools>проверяет {0} пункт(ов)…</Rimling.Brain.Busy.Tools>
+  <Rimling.Brain.Busy.Working>работает над этим…</Rimling.Brain.Busy.Working>
+  <Rimling.Brain.Busy.Planning>готовит план…</Rimling.Brain.Busy.Planning>
+  <Rimling.Brain.Busy.Applying>выполняет план…</Rimling.Brain.Busy.Applying>
+  <Rimling.Brain.Busy.Observing>осматривается…</Rimling.Brain.Busy.Observing>
+  <Rimling.Brain.Busy.Autopilot>автопилот проверяет поселение…</Rimling.Brain.Busy.Autopilot>
+  <Rimling.Brain.Busy.WaitingForGame>ждёт окончания загрузки игры…</Rimling.Brain.Busy.WaitingForGame>
+  <Rimling.Brain.ViaVoice>голосом</Rimling.Brain.ViaVoice>
+  <Rimling.Brain.Queued>Понял! Отвечу сразу после этого.</Rimling.Brain.Queued>
+  <Rimling.Brain.StillBusy>Я ещё занят твоим прошлым сообщением. Подожди минутку.</Rimling.Brain.StillBusy>
+  <Rimling.Brain.Cancelled>Ладно, я остановился.</Rimling.Brain.Cancelled>
+  <Rimling.Brain.EmptyReply>Хм, мне нечего сказать. Можешь сформулировать иначе?</Rimling.Brain.EmptyReply>
+  <Rimling.Brain.EmptyAfterActions>Готово!</Rimling.Brain.EmptyAfterActions>
+  <Rimling.Brain.FallbackTag>резервная модель</Rimling.Brain.FallbackTag>
+  <Rimling.Brain.NoBackend>Я пока не могу думать, потому что мозг не подключён. Открой настройки («Параметры» &gt; «Настройки модов» &gt; Rimling или кликни по мне правой кнопкой мыши) и выбери, как мне думать: с ключом OpenRouter, через приложение с ИИ, которым ты уже пользуешься, или через собственного провайдера.</Rimling.Brain.NoBackend>
+  <Rimling.Brain.NoBackend.Bubble>Сначала мне нужен мозг! Кликни по мне правой кнопкой и открой настройки.</Rimling.Brain.NoBackend.Bubble>
+  <Rimling.Brain.NotReady.Bubble>Я ещё не совсем готов. Взгляни на моё сообщение!</Rimling.Brain.NotReady.Bubble>
+  <Rimling.Brain.PlanSummary>Хочу внести {0} изменение(й):</Rimling.Brain.PlanSummary>
+  <Rimling.Brain.PlanBubble>У меня есть план. Взгляни!</Rimling.Brain.PlanBubble>
+  <Rimling.Brain.PlanAccepted>План принят. Приступаю.</Rimling.Brain.PlanAccepted>
+  <Rimling.Brain.PlanDeclined>План отклонён. Ничего не изменено.</Rimling.Brain.PlanDeclined>
+  <Rimling.Brain.PlanDropped>Предыдущий план отменён. Ничего не изменено.</Rimling.Brain.PlanDropped>
+  <Rimling.Brain.PlanCancelled>План отменён. Ничего не изменено.</Rimling.Brain.PlanCancelled>
+  <Rimling.Brain.PlanDoneLater>План выполнен.</Rimling.Brain.PlanDoneLater>
+  <Rimling.Brain.ForeignPlan>Подключённый ИИ-инструмент хочет внести {0} изменение(й):</Rimling.Brain.ForeignPlan>
+  <Rimling.Brain.ForeignPlanBubble>Другой ИИ-инструмент хочет изменить твою игру. Пожалуйста, проверь план!</Rimling.Brain.ForeignPlanBubble>
+  <Rimling.Brain.Error.Generic>Ой, что-то пошло не так, пока я думал. Попробуй ещё раз.</Rimling.Brain.Error.Generic>
+  <Rimling.Brain.Error.Timeout>Это заняло слишком много времени. Возможно, сейчас медленное соединение, попробуй ещё раз.</Rimling.Brain.Error.Timeout>
+  <Rimling.Brain.Error.Auth>Мой доступ (больше) не работает. Проверь ключ или данные входа в настройках Rimling.</Rimling.Brain.Error.Auth>
+  <Rimling.Brain.Error.Credits>Похоже, баланс ИИ исчерпан. Пополни его или выбери модель подешевле в настройках Rimling.</Rimling.Brain.Error.Credits>
+  <Rimling.Brain.Error.RateLimit>ИИ-сервис сейчас перегружен. Дай мне минутку и попробуй снова.</Rimling.Brain.Error.RateLimit>
+  <Rimling.Brain.Error.Network>Не могу связаться с ИИ-сервисом. Ты подключён к интернету?</Rimling.Brain.Error.Network>
+  <Rimling.Brain.Error.Model>Выбранная модель ИИ сейчас недоступна. Пожалуйста, выбери другую в настройках Rimling.</Rimling.Brain.Error.Model>
+  <Rimling.Brain.Error.Bubble>Ой, у моего мозга случился сбой.</Rimling.Brain.Error.Bubble>
+  <Rimling.Brain.Budget.Hour>Достигнут твой лимит расходов на этот час ({0}). Ты можешь увеличить его в настройках Rimling или немного подождать.</Rimling.Brain.Budget.Hour>
+  <Rimling.Brain.Budget.Day>Достигнут твой лимит расходов на сегодня ({0}). Ты можешь увеличить его в настройках Rimling или попробовать снова завтра.</Rimling.Brain.Budget.Day>
+  <Rimling.Brain.Budget.Bubble>Мои карманные деньги пока закончились.</Rimling.Brain.Budget.Bubble>
+  <Rimling.Brain.UsdFormat>{0} $</Rimling.Brain.UsdFormat>
+  <Rimling.Brain.DecimalSeparator>,</Rimling.Brain.DecimalSeparator>
+  <Rimling.Brain.AutopilotLine>Автопилот: {0}</Rimling.Brain.AutopilotLine>
+  <Rimling.Brain.AutopilotDidN>Я внёс {0} изменение(й).</Rimling.Brain.AutopilotDidN>
+  <Rimling.Brain.AutopilotCap>Автопилот уходит на перерыв: он исчерпал свой часовой бюджет в размере {0}. Позже он продолжит сам.</Rimling.Brain.AutopilotCap>
+  <Rimling.Brain.AutopilotCapBubble>Автопилот делает небольшой перерыв.</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotNoBackend>Автопилот не может запуститься, так как мозг ещё не подключён. Пожалуйста, настрой его в настройках Rimling.</Rimling.Brain.AutopilotNoBackend>
+  <Rimling.Brain.AutopilotThreat>Опасность: {0}! Я поставил игру на паузу, чтобы ты мог взять управление на себя. Автопилот продолжит, когда ты снимешь паузу.</Rimling.Brain.AutopilotThreat>
+  <Rimling.Brain.AutopilotThreatBubble>Опасность! Я поставил игру на паузу.</Rimling.Brain.AutopilotThreatBubble>
+  <Rimling.Brain.ThreatUnknown>угроза</Rimling.Brain.ThreatUnknown>
+  <Rimling.Brain.PlanAcceptedTrust>План принят. В следующие {0} мин. я буду действовать, не спрашивая тебя.</Rimling.Brain.PlanAcceptedTrust>
+  <Rimling.Brain.TrustEnded>Мой кредит доверия закончился: теперь я снова буду спрашивать тебя перед изменениями, требующими твоего согласия.</Rimling.Brain.TrustEnded>
+  <Rimling.Brain.TempAutopilot.Started>Беру управление на {0} мин. игрового времени. Ты можешь вернуть контроль в любой момент.</Rimling.Brain.TempAutopilot.Started>
+  <Rimling.Brain.TempAutopilot.StartedGoal>Беру управление на {0} мин. игрового времени. Моя цель: {1}. Ты можешь вернуть контроль в любой момент.</Rimling.Brain.TempAutopilot.StartedGoal>
+  <Rimling.Brain.TempAutopilot.StartedBubble>Предоставь это мне!</Rimling.Brain.TempAutopilot.StartedBubble>
+  <Rimling.Brain.TempAutopilot.CombatGoal>победить в бою и позаботиться о раненых</Rimling.Brain.TempAutopilot.CombatGoal>
+  <Rimling.Brain.TempAutopilot.TimeUp>Время вышло! Возвращаю поселение тебе.</Rimling.Brain.TempAutopilot.TimeUp>
+  <Rimling.Brain.TempAutopilot.GoalReached>Цель достигнута! Поселение снова полностью твоё.</Rimling.Brain.TempAutopilot.GoalReached>
+  <Rimling.Brain.TempAutopilot.GoalReachedWhy>Цель достигнута: {0} Поселение снова полностью твоё.</Rimling.Brain.TempAutopilot.GoalReachedWhy>
+  <Rimling.Brain.TempAutopilot.Stopped>Ладно, передаю управление обратно. Поселение снова полностью твоё.</Rimling.Brain.TempAutopilot.Stopped>
+  <Rimling.Brain.TempAutopilot.EndedBubble>Твоя очередь!</Rimling.Brain.TempAutopilot.EndedBubble>
+  <Rimling.Brain.Offer.Trade>Предложить вариант торговли?</Rimling.Brain.Offer.Trade>
+  <Rimling.Brain.Offer.Caravan>Подсказать, что собрать для каравана?</Rimling.Brain.Offer.Caravan>
+  <Rimling.Brain.Offer.Quest>Новое задание! Взглянуть на него для тебя?</Rimling.Brain.Offer.Quest>
+  <Rimling.Brain.Offer.Combat>Враги! Взять командование в бою на себя?</Rimling.Brain.Offer.Combat>
+  <Rimling.Brain.Offer.Generic>Помочь с этим?</Rimling.Brain.Offer.Generic>
+  <Rimling.Brain.Offer.Yes>Да, пожалуйста</Rimling.Brain.Offer.Yes>
+  <Rimling.Brain.Offer.No>Нет, спасибо</Rimling.Brain.Offer.No>
+  <Rimling.Brain.Offer.Accepted>Да: {0}</Rimling.Brain.Offer.Accepted>
+  <Rimling.Brain.Offer.TooLate>Окно уже закрыто, так что пока отложим.</Rimling.Brain.Offer.TooLate>
+  <Rimling.Brain.PrankReveal>Хе-хе, помнишь это? {0} Это был я!</Rimling.Brain.PrankReveal>
+  <Rimling.Brain.PrankRevealAction>Втайне сделано ранее: {0}</Rimling.Brain.PrankRevealAction>
+</LanguageData>

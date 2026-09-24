@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Cli.Name.ClaudeCode>Claude Code</Rimling.Cli.Name.ClaudeCode>
+  <Rimling.Cli.Name.Codex>Codex (ChatGPT)</Rimling.Cli.Name.Codex>
+  <Rimling.Cli.Name.Antigravity>Antigravity (Google)</Rimling.Cli.Name.Antigravity>
+  <Rimling.Cli.Name.QwenCode>Qwen Code</Rimling.Cli.Name.QwenCode>
+  <Rimling.Cli.Name.ClaudeCompatible>Claude Code（其他提供商）</Rimling.Cli.Name.ClaudeCompatible>
+  <Rimling.Cli.Compat.Name.minimax>MiniMax</Rimling.Cli.Compat.Name.minimax>
+  <Rimling.Cli.Compat.Name.zai>Z.ai (GLM)</Rimling.Cli.Compat.Name.zai>
+  <Rimling.Cli.Compat.Name.moonshot>Moonshot (Kimi)</Rimling.Cli.Compat.Name.moonshot>
+  <Rimling.Cli.Compat.Name.deepseek>DeepSeek</Rimling.Cli.Compat.Name.deepseek>
+  <Rimling.Cli.Compat.Name.custom>其他（输入地址）</Rimling.Cli.Compat.Name.custom>
+  <Rimling.Cli.Compat.YourProvider>你的提供商</Rimling.Cli.Compat.YourProvider>
+  <Rimling.Cli.Status.Looking>正在这台电脑上寻找 {0}…</Rimling.Cli.Status.Looking>
+  <Rimling.Cli.Status.NotFound>这台电脑上没有安装 {0}，或者 Rimling 找不到它。请安装它，或在设置中填入它的位置。</Rimling.Cli.Status.NotFound>
+  <Rimling.Cli.Status.OverrideMissing>你为 {0} 输入的路径不存在。</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.NoAnswer>找到了 {0}，但它没有响应。请重试，或尝试重新安装。</Rimling.Cli.Status.NoAnswer>
+  <Rimling.Cli.Status.Ready>{0} {1} 已就绪并已登录。</Rimling.Cli.Status.Ready>
+  <Rimling.Cli.Status.ReadyPlan>{0} {1} 已就绪并已登录（{2}）。</Rimling.Cli.Status.ReadyPlan>
+  <Rimling.Cli.Status.NotSignedIn>{0} 已安装，但你还没有登录。点击“登录”。</Rimling.Cli.Status.NotSignedIn>
+  <Rimling.Cli.Status.SignInUnknown>找到了 {0} {1}。Rimling 无法确认你是否已登录——直接试试看吧。</Rimling.Cli.Status.SignInUnknown>
+  <Rimling.Cli.Status.AgyNeedsConsent>找到了 {0} {1}。这是一项实验性功能，需要先得到你的许可——请阅读下方的说明。</Rimling.Cli.Status.AgyNeedsConsent>
+  <Rimling.Cli.Status.QwenReady>找到了 {0} {1}，并且已在其中配置了提供商。</Rimling.Cli.Status.QwenReady>
+  <Rimling.Cli.Status.QwenNotSetUp>找到了 {0} {1}，但尚未在其中配置提供商。点击“登录”：会打开一个 Qwen Code 窗口，在里面输入 /auth 并选择你的提供商。</Rimling.Cli.Status.QwenNotSetUp>
+  <Rimling.Cli.Status.CompatReady>{0} {1} 已就绪，将与 {2} 通信。</Rimling.Cli.Status.CompatReady>
+  <Rimling.Cli.Status.CompatFound>找到了 {0} {1}。</Rimling.Cli.Status.CompatFound>
+  <Rimling.Cli.Login.Success>你已登录到 {0}。Rimling 现在可以使用它了。</Rimling.Cli.Login.Success>
+  <Rimling.Cli.Login.Failed>登录 {0} 失败。请重试，或者自行打开终端，输入 {1} 并按提示操作。</Rimling.Cli.Login.Failed>
+  <Rimling.Cli.Login.TimedOut>登录 {0} 超时。准备好后随时可以重试。</Rimling.Cli.Login.TimedOut>
+  <Rimling.Cli.Login.Terminal>已打开包含 {0} 的终端窗口。请在其中完成登录，随后关闭窗口，然后点击“重新搜索”。</Rimling.Cli.Login.Terminal>
+  <Rimling.Cli.Login.TerminalFailed>Rimling 无法为 {0} 打开终端窗口。请自行打开终端，输入 {1} 并登录。</Rimling.Cli.Login.TerminalFailed>
+  <Rimling.Cli.Login.Busy>已经在登录 {0} 了——快看看你的浏览器。</Rimling.Cli.Login.Busy>
+  <Rimling.Cli.Login.VisitUrl>如果没有打开浏览器窗口，请访问此地址：{0}</Rimling.Cli.Login.VisitUrl>
+  <Rimling.Cli.Login.QwenTerminal>已打开包含 {0} 的终端窗口。请在里面输入 /auth，选择你的提供商并按提示操作。随后关闭窗口，然后点击“重新搜索”。</Rimling.Cli.Login.QwenTerminal>
+  <Rimling.Cli.Login.CompatReady>已输入来自 {0} 的密钥。Rimling 现在可以使用它了。</Rimling.Cli.Login.CompatReady>
+  <Rimling.Cli.Login.CompatKeyPage>正在浏览器中打开获取 {0} 密钥的页面（{1}）。请在那里复制密钥，并粘贴到 Rimling 设置中的密钥栏。</Rimling.Cli.Login.CompatKeyPage>
+  <Rimling.Cli.Explain.ClaudeCode>Rimling 会使用你电脑上已安装并登录了 Claude 账户的 Claude Code 程序。它会在后台静默启动该程序，并且只允许它使用 Rimling 的游戏工具——它无法访问你的任何文件。\n\n费用：这会使用你的 Claude 订阅并计入其用量限额。包含的额度取决于你的套餐方案——你可以在自己的 Claude 账户中查看详情。</Rimling.Cli.Explain.ClaudeCode>
+  <Rimling.Cli.Explain.Codex>Rimling 会使用你电脑上已安装并登录了 ChatGPT 账户的 Codex 程序。它会在后台静默启动该程序，并且只允许它使用 Rimling 的游戏工具——不能执行命令，不能修改文件，也不能访问网络。\n\n费用：这会计入你的 ChatGPT 套餐每周的 Codex 额度限制。</Rimling.Cli.Explain.Codex>
+  <Rimling.Cli.Explain.Antigravity>实验性功能。Rimling 会使用已登录你的 Google 账户的 Google Antigravity 程序（agy）。\n\n费用：这会使用你的 Google AI 套餐。\n\n为了不影响你平时的 Antigravity 设置，Rimling 需要一个链接到你 Google 登录信息的专属辅助文件夹。Antigravity 会通过此链接保持登录状态刷新，因此偶尔会更新你的登录文件。只有在你同意后 Rimling 才会创建该文件夹；如果你撤回许可，Rimling 也会移除该链接。\n\n请注意：Antigravity 是一个功能完整的 AI 助手，自带专属工具。Rimling 会尽可能关闭所有功能（命令、文件修改、网页浏览、网络搜索）并阻止其访问你的个人文件夹。即便如此，Antigravity 仍有可能读取此电脑上的文件并将部分内容发送给 Google。仅在你完全接受这一点时才请同意。\n\n友情提醒：Antigravity 每个问题消耗的 Token 非常多（通常为 13,000–40,000），因此你的套餐限额可能会比使用其他程序时更快耗尽。</Rimling.Cli.Explain.Antigravity>
+  <Rimling.Cli.Explain.QwenCode>实验性功能——尚未在真实的 Qwen Code 安装环境下测试过。Rimling 会使用安装在你电脑上的 Qwen Code 程序（qwen）。它会在后台静默启动该程序，并且只允许它使用 Rimling 的游戏工具——不能执行命令，不能修改文件，也不能访问网络。\n\n配置方法：Qwen Code 已不再提供免费登录。请在终端中打开它一次，输入 /auth 并选择你的提供商（例如阿里云的 Coding Plan，或其他提供商的密钥）。随后 Rimling 就会完全按照你在那里配置的内容来运行。\n\n费用：你只需向在 Qwen Code 中选择的提供商付费——按月付套餐或按量计费，取决于你订购的服务。Rimling 本身不收取任何额外费用。</Rimling.Cli.Explain.QwenCode>
+  <Rimling.Cli.Explain.ClaudeCompatible>Rimling 会使用你电脑上的 Claude Code 程序，但不会与 Claude 通信，而是与 {0} 通信。它会专门为 Rimling 在后台静默启动 Claude Code，并且只允许它使用 Rimling 的游戏工具——它无法访问你的任何文件。你平时的 Claude Code 设置和 Claude 登录状态均保持原样。\n\n所需条件：此电脑上安装有 Claude Code（你不需要 Claude 账户）以及来自 {0} 的密钥。点击“登录”打开获取密钥的页面，然后将密钥粘贴到密钥栏中。\n\n费用：你通过自己的密钥向 {0} 付费——按其编码套餐或按量计费，取决于你在那里订购的服务。这不会使用你的 Claude 订阅。Rimling 无法获知每次回答的费用——请在 {0} 的网站上查看你的用量。\n\n尚未与所有提供商进行过实际联调测试。如果遇到问题，请检查密钥和地址。</Rimling.Cli.Explain.ClaudeCompatible>
+  <Rimling.Cli.Err.McpOff>Rimling 的 MCP 服务器已关闭。请在 Rimling 设置的“高级”标签页中勾选“开启 MCP 服务器”。</Rimling.Cli.Err.McpOff>
+  <Rimling.Cli.Err.NoMessage>没有可发送的内容。</Rimling.Cli.Err.NoMessage>
+  <Rimling.Cli.Err.StartFailed>无法启动 {0}（{1}）。</Rimling.Cli.Err.StartFailed>
+  <Rimling.Cli.Err.Crashed>{0} 意外停止。Rimling 将在你发送下一条消息时重新启动它。</Rimling.Cli.Err.Crashed>
+  <Rimling.Cli.Err.Backoff>{0} 反复停止运行。Rimling 将在 {1} 秒后重试。</Rimling.Cli.Err.Backoff>
+  <Rimling.Cli.Err.Timeout>{0} 响应超时（超过 {1} 秒）。</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Cancelled>已取消。</Rimling.Cli.Err.Cancelled>
+  <Rimling.Cli.Err.Busy>{0} 仍在处理上一条消息。</Rimling.Cli.Err.Busy>
+  <Rimling.Cli.Err.NotSignedIn>{0} 未登录。请打开 Rimling 设置并点击“登录”。</Rimling.Cli.Err.NotSignedIn>
+  <Rimling.Cli.Err.Limit>你套餐中 {0} 的额度目前已用尽。请稍后重试，或在设置中选择其他 AI。</Rimling.Cli.Err.Limit>
+  <Rimling.Cli.Err.Model>{0} 中没有 AI 模型“{1}”。请在 Rimling 设置中选择其他模型。</Rimling.Cli.Err.Model>
+  <Rimling.Cli.Err.ToolsNotConnected>{0} 无法连接到 Rimling 的 MCP 服务器。请重试，或在 Rimling 设置的“高级”标签页中点击“重启服务器”。</Rimling.Cli.Err.ToolsNotConnected>
+  <Rimling.Cli.Err.Failed>{0} 报告了一个问题：{1}</Rimling.Cli.Err.Failed>
+  <Rimling.Cli.Err.AgyConsent>Antigravity 是一项实验性功能，需要先得到你的许可：请在 Rimling 设置的“订阅 (CLI)”标签页中勾选 Antigravity 下方的复选框。</Rimling.Cli.Err.AgyConsent>
+  <Rimling.Cli.Err.AgyNotSignedIn>这台电脑上的 Antigravity 尚未登录。请打开一次 Antigravity 并使用你的 Google 账户登录。</Rimling.Cli.Err.AgyNotSignedIn>
+  <Rimling.Cli.Err.AgyLink>Rimling 无法为 {0} 建立专属辅助文件夹（{1}）。</Rimling.Cli.Err.AgyLink>
+  <Rimling.Cli.Err.AgyPrivate>Rimling 无法锁定 {0} 的专属辅助文件夹以确保仅你能打开。为了保护你的登录凭据安全，已阻止启动 {0}。请检查你的 RimWorld 存档文件夹是否位于这台电脑的常规磁盘驱动器上。</Rimling.Cli.Err.AgyPrivate>
+  <Rimling.Cli.Err.CodexForeignTools>{0} 可能仍开启了你自己的工具连接（MCP 服务器），而 Rimling 无法在自身的对话中关闭它们。为了确保你的电脑安全，Rimling 不会以这种方式使用 {0}。请在 {0} 自身的设置中关闭这些连接，或在 Rimling 设置中选择其他 AI。</Rimling.Cli.Err.CodexForeignTools>
+  <Rimling.Cli.Err.QwenNotSetUp>{0} 尚未配置提供商。请打开 Rimling 设置并点击“登录”，然后在弹出的窗口中输入 /auth。</Rimling.Cli.Err.QwenNotSetUp>
+  <Rimling.Cli.Err.CompatNoUrl>请在 Rimling 设置的“订阅 (CLI)”标签页中输入提供商的地址 (base URL)。</Rimling.Cli.Err.CompatNoUrl>
+  <Rimling.Cli.Err.CompatNoKey>请在 Rimling 设置的“订阅 (CLI)”标签页中输入来自 {0} 的密钥。</Rimling.Cli.Err.CompatNoKey>
+  <Rimling.Cli.Err.CompatKey>{0} 未接受你的密钥。请检查 Rimling 设置中的密钥和地址。</Rimling.Cli.Err.CompatKey>
+  <Rimling.Cli.Err.CompatLimit>你在 {0} 的额度目前已用尽。请稍后重试，或在设置中选择其他 AI。</Rimling.Cli.Err.CompatLimit>
+  <Rimling.Cli.Err.CompatModel>{0} 未提供模型“{1}”。请在 Rimling 设置中选择其他模型。</Rimling.Cli.Err.CompatModel>
+  <Rimling.Cli.Models.AgyLevels>思考级别（低 / 中 / 高）决定了 AI 思考的时间长短。并非所有模型都支持所有级别——此时 Rimling 会自动选择最接近的级别。</Rimling.Cli.Models.AgyLevels>
+  <Rimling.Cli.Models.QwenOwn>将模型留空即可使用你在 Qwen Code 中选择的模型。</Rimling.Cli.Models.QwenOwn>
+  <Rimling.Cli.Models.Compat>来自 {0} 的模型。你也可以输入 {0} 的其他模型名称。</Rimling.Cli.Models.Compat>
+  <Rimling.Cli.Models.CompatCustom>请输入你的提供商告知的模型名称。</Rimling.Cli.Models.CompatCustom>
+</LanguageData>

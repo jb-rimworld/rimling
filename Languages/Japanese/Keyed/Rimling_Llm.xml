@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Llm.Backend.OpenRouter>OpenRouter</Rimling.Llm.Backend.OpenRouter>
+  <Rimling.Llm.Backend.Custom>独自のAIプロバイダー</Rimling.Llm.Backend.Custom>
+  <Rimling.Llm.DecimalSeparator>.</Rimling.Llm.DecimalSeparator>
+  <Rimling.Llm.UsdFormat>${0}</Rimling.Llm.UsdFormat>
+  <Rimling.Llm.CentsFormat>{0}セント</Rimling.Llm.CentsFormat>
+  <Rimling.Llm.CentsTiny>1セント未満のごくわずか</Rimling.Llm.CentsTiny>
+  <Rimling.Llm.Ago.Never>一度もなし</Rimling.Llm.Ago.Never>
+  <Rimling.Llm.Ago.JustNow>たった今</Rimling.Llm.Ago.JustNow>
+  <Rimling.Llm.Ago.Minutes>{0}分前</Rimling.Llm.Ago.Minutes>
+  <Rimling.Llm.Ago.Hours>{0}時間前</Rimling.Llm.Ago.Hours>
+  <Rimling.Llm.Ago.Days>{0}日前</Rimling.Llm.Ago.Days>
+  <Rimling.Llm.Kind.Text>思考</Rimling.Llm.Kind.Text>
+  <Rimling.Llm.Kind.Tts>読み上げ</Rimling.Llm.Kind.Tts>
+  <Rimling.Llm.Kind.Stt>聞き取り</Rimling.Llm.Kind.Stt>
+  <Rimling.Llm.Unit.Text>思考1ステップあたり</Rimling.Llm.Unit.Text>
+  <Rimling.Llm.Unit.Tts>読み上げ回答1回（300文字）あたり</Rimling.Llm.Unit.Tts>
+  <Rimling.Llm.Unit.Stt>発話1文（8秒）あたり</Rimling.Llm.Unit.Stt>
+  <Rimling.Llm.Explain.Main>{0}は{2}約{1}かかるよ。</Rimling.Llm.Explain.Main>
+  <Rimling.Llm.Explain.Tested>簡単な動作テストに合格して、{0}秒で応答したよ。</Rimling.Llm.Explain.Tested>
+  <Rimling.Llm.Explain.Tier.Thrifty>主に価格の安さを重視して選ばれたよ。</Rimling.Llm.Explain.Tier.Thrifty>
+  <Rimling.Llm.Explain.Tier.Balanced>価格、速度、有名メーカーのバランスが良いので選ばれたよ。</Rimling.Llm.Explain.Tier.Balanced>
+  <Rimling.Llm.Explain.Tier.Best>品質最優先で選ばれたよ。有名メーカー製で、価格は二の次だよ。</Rimling.Llm.Explain.Tier.Best>
+  <Rimling.Llm.Explain.Fallback>失敗した場合は他社の{0}に切り替わるよ。コストは{2}約{1}だよ。</Rimling.Llm.Explain.Fallback>
+  <Rimling.Llm.Explain.NoFallback>他社の予備モデルはないよ。</Rimling.Llm.Explain.NoFallback>
+  <Rimling.Llm.Explain.Free>このモデルは無料だけど、無料モデルは遅かったり使えなかったりすることが多いよ。</Rimling.Llm.Explain.Free>
+  <Rimling.Llm.Explain.Widened>新しいモデルが少なかったから、過去12か月以内の旧モデルも含まれているよ。</Rimling.Llm.Explain.Widened>
+  <Rimling.Llm.Explain.None>適切なモデルが見つからなかったよ。リストを再読み込みするか、設定で無料モデルを許可してみてね。</Rimling.Llm.Explain.None>
+  <Rimling.Llm.Status.NotLoaded>モデルリストはまだ読み込まれていないよ。</Rimling.Llm.Status.NotLoaded>
+  <Rimling.Llm.Status.Loading>OpenRouterからモデルリストを読み込み中...</Rimling.Llm.Status.Loading>
+  <Rimling.Llm.Status.Testing>おすすめモデルを簡単なリクエストでテスト中（{0}/{1}）...</Rimling.Llm.Status.Testing>
+  <Rimling.Llm.Status.Loaded>思考{0}個、読み上げ{1}個、聞き取り{2}個のモデルが利用可能だよ（更新: {3}）。</Rimling.Llm.Status.Loaded>
+  <Rimling.Llm.Status.Failed>モデルリストを読み込めなかったよ: {0}</Rimling.Llm.Status.Failed>
+  <Rimling.Llm.Status.KeptOld>前回の更新に失敗したため（{0}）、保存済みのリストを使用しているよ。</Rimling.Llm.Status.KeptOld>
+  <Rimling.Llm.Status.Widened>{0}用の新しいモデルが少なかったから、過去12か月以内のモデルも含めているよ。</Rimling.Llm.Status.Widened>
+  <Rimling.Llm.Status.ProbeNoKey>動作テストをスキップしたよ。先にOpenRouterのキーを接続してね。</Rimling.Llm.Status.ProbeNoKey>
+  <Rimling.Llm.Status.ProbeCap>動作テストを中断したよ。利用上限額に達しているよ。</Rimling.Llm.Status.ProbeCap>
+  <Rimling.Llm.Status.ProbeDone>動作テスト完了: {1}個中{0}個のモデルが合格したよ（コスト: {2}）。</Rimling.Llm.Status.ProbeDone>
+  <Rimling.Llm.Err.NotSetUp>RimlingはまだAIに接続されていないよ。Rimlingの設定を開いて設定してね。</Rimling.Llm.Err.NotSetUp>
+  <Rimling.Llm.Err.CliMissing>現在{0}のサブスクリプションを利用できないよ（Rimlingの連携ヘルパーが起動しなかったよ）。</Rimling.Llm.Err.CliMissing>
+  <Rimling.Llm.Err.Unexpected>問題が発生したよ: {0}</Rimling.Llm.Err.Unexpected>
+  <Rimling.Llm.Err.MainThread>内部エラー: ゲームがフリーズする形でAIリクエストが開始されたよ。報告をお願いするね。</Rimling.Llm.Err.MainThread>
+  <Rimling.Llm.Err.NoKey>OpenRouterのキーがまだないよ。設定からRimlingをOpenRouterに接続してね。</Rimling.Llm.Err.NoKey>
+  <Rimling.Llm.Err.NoModel>AIモデルがまだ選ばれていないよ。Rimlingの設定で選んでね。</Rimling.Llm.Err.NoModel>
+  <Rimling.Llm.Err.NoModelLoading>AIモデルがまだ選ばれていないよ。モデルリストをまだ読み込み中だから、少し待ってからもう一度試してみてね。</Rimling.Llm.Err.NoModelLoading>
+  <Rimling.Llm.Err.CustomIncomplete>独自のAIプロバイダーを使うには、Rimlingの設定でアドレスとモデル名を指定する必要があるよ。</Rimling.Llm.Err.CustomIncomplete>
+  <Rimling.Llm.Err.Cancelled>キャンセルされたよ。</Rimling.Llm.Err.Cancelled>
+  <Rimling.Llm.Err.Timeout>タイムアウト: AIの応答に時間がかかりすぎたよ。</Rimling.Llm.Err.Timeout>
+  <Rimling.Llm.Err.Network>AIサービスに接続できないよ（{0}）。インターネット接続を確認してみてね。</Rimling.Llm.Err.Network>
+  <Rimling.Llm.Err.Unreadable>AIサービスからRimlingが読み取れない形式の応答が返ってきたよ。</Rimling.Llm.Err.Unreadable>
+  <Rimling.Llm.Err.Empty>AIから空の応答が返ってきたよ。</Rimling.Llm.Err.Empty>
+  <Rimling.Llm.Err.CutOff>応答が最後まで届かずに途中で切れてしまったよ。</Rimling.Llm.Err.CutOff>
+  <Rimling.Llm.Err.KeyRejected>OpenRouterのキーが拒否されたよ（401）。設定からもう一度RimlingをOpenRouterに接続し直してみてね。</Rimling.Llm.Err.KeyRejected>
+  <Rimling.Llm.Err.KeyRejectedCustom>AIプロバイダーにキーが拒否されたよ（401）。Rimlingの設定でキーを確認してみてね。</Rimling.Llm.Err.KeyRejectedCustom>
+  <Rimling.Llm.Err.NoCredits>クレジット残高がなくなったよ（402）。OpenRouterアカウントにチャージするか、もっと安価なモデルを選んでね。</Rimling.Llm.Err.NoCredits>
+  <Rimling.Llm.Err.NoCreditsCustom>AIプロバイダーのクレジット残高が不足しているみたいだよ（402）。</Rimling.Llm.Err.NoCreditsCustom>
+  <Rimling.Llm.Err.Forbidden>AIサービスにリクエストを拒否されたよ（403）: {0}</Rimling.Llm.Err.Forbidden>
+  <Rimling.Llm.Err.TooLong>会話が長すぎてこのモデルでは処理しきれないよ（413）。チャットをクリアするか、コンテキスト容量の大きいモデルを選んでね。</Rimling.Llm.Err.TooLong>
+  <Rimling.Llm.Err.RateLimited>現在リクエストが集中しているよ（429）。少し待ってみてね。</Rimling.Llm.Err.RateLimited>
+  <Rimling.Llm.Err.Privacy>このモデルにはプライバシー設定（データ非保持）を満たすプロバイダーがないよ。別のモデルを選ぶか、プライバシー設定をオフにしてね。</Rimling.Llm.Err.Privacy>
+  <Rimling.Llm.Err.NoToolSupport>このモデルはRimlingのツールを使用できないよ。別のモデルを選んでね。</Rimling.Llm.Err.NoToolSupport>
+  <Rimling.Llm.Err.ModelUnavailable>モデルを利用できないよ（{0}）。削除された可能性があるので、設定で別のモデルを選んでね。</Rimling.Llm.Err.ModelUnavailable>
+  <Rimling.Llm.Err.BadRequest>AIサービスにリクエストを不正と判断されたよ（400）: {0}</Rimling.Llm.Err.BadRequest>
+  <Rimling.Llm.Err.ServerError>AIサービス側で問題が発生しているよ（{0}）。後でもう一度試してみてね。</Rimling.Llm.Err.ServerError>
+  <Rimling.Llm.Err.Http>AIサービスからエラー{0}が返されたよ: {1}</Rimling.Llm.Err.Http>
+  <Rimling.Llm.Err.BackupAlsoFailed>{0} 予備モデルも動作しなかったよ。</Rimling.Llm.Err.BackupAlsoFailed>
+  <Rimling.Llm.Err.BudgetHour>Rimlingは直近1時間で{0}を消費して、上限の{1}に達したよ。後でまた思考できるようになるけど、設定で上限を引き上げることもできるよ。</Rimling.Llm.Err.BudgetHour>
+  <Rimling.Llm.Err.BudgetDay>Rimlingは本日{0}を消費して、1日の上限{1}に達したよ。明日になればまた思考できるようになるけど、設定で上限を引き上げることもできるよ。</Rimling.Llm.Err.BudgetDay>
+  <Rimling.Llm.Err.BudgetAutopilot>オートパイロットは直近1時間で{0}を消費して、上限の{1}に達したよ。今はひと休みするね。</Rimling.Llm.Err.BudgetAutopilot>
+  <Rimling.Llm.Auth.AlreadyRunning>OpenRouterへの接続が既に進行中だよ。ブラウザ側で完了させてね。</Rimling.Llm.Auth.AlreadyRunning>
+  <Rimling.Llm.Auth.NoPort>キーを受け取るためのローカルポート（{0}〜{1}）を開けなかったよ。これらのポートを使用しているプログラムを閉じるか、手動でキーを貼り付けてね。</Rimling.Llm.Auth.NoPort>
+  <Rimling.Llm.Auth.Timeout>5分以内にブラウザからの応答がなかったよ。もう一度試してみてね。</Rimling.Llm.Auth.Timeout>
+  <Rimling.Llm.Auth.Cancelled>接続がキャンセルされたよ。</Rimling.Llm.Auth.Cancelled>
+  <Rimling.Llm.Auth.Denied>OpenRouterでアクセスが許可されなかったよ（{0}）。</Rimling.Llm.Auth.Denied>
+  <Rimling.Llm.Auth.ExchangeFailed>OpenRouterからキーを取得できなかったよ: {0}</Rimling.Llm.Auth.ExchangeFailed>
+  <Rimling.Llm.Auth.Failed>OpenRouterへの接続に失敗したよ: {0}</Rimling.Llm.Auth.Failed>
+  <Rimling.Llm.Auth.PageOkTitle>接続完了！</Rimling.Llm.Auth.PageOkTitle>
+  <Rimling.Llm.Auth.PageOkBody>RimlingがOpenRouterに接続されたよ。このタブを閉じてRimWorldに戻って大丈夫だよ。</Rimling.Llm.Auth.PageOkBody>
+  <Rimling.Llm.Auth.PageFailTitle>うまくいかなかったよ</Rimling.Llm.Auth.PageFailTitle>
+  <Rimling.Llm.Auth.PageFailBody>Rimlingの接続を完了できなかったよ。RimWorldに戻ってもう一度試してみてね。</Rimling.Llm.Auth.PageFailBody>
+  <Rimling.Llm.Key.Empty>キーが入力されていないよ。</Rimling.Llm.Key.Empty>
+  <Rimling.Llm.Key.Ok>キーは有効だよ。これまでの使用額: {0}、利用可能残高: {1}。</Rimling.Llm.Key.Ok>
+  <Rimling.Llm.Key.OkNoLimit>キーは有効だよ。これまでの使用額: {0}。このキー自体には利用上限が設定されていないよ。</Rimling.Llm.Key.OkNoLimit>
+  <Rimling.Llm.Key.Failed>キーを確認できなかったよ: {0}</Rimling.Llm.Key.Failed>
+  <Rimling.Llm.Cli.ClaudeCompatible>Claude Code（他プロバイダー）</Rimling.Llm.Cli.ClaudeCompatible>
+</LanguageData>

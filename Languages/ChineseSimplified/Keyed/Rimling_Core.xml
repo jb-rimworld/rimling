@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.ActionLog.ManyChanges>{0} 项更改</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>这里已经没有可以撤销的操作了。</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>已撤销：{0}</Rimling.ActionLog.Undone>
+</LanguageData>

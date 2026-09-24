@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.ActionLog.ManyChanges>{0} zmian</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>Nie ma tu już nic do cofnięcia.</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>Cofnięto: {0}</Rimling.ActionLog.Undone>
+</LanguageData>

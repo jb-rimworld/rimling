@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Editors.UndoTooLate>Yeni oyun çoktan başladı, bu yüzden artık geri alınamaz.</Rimling.Editors.UndoTooLate>
+  <Rimling.Editors.UndoGone>O zamandan beri kurulum değiştiği için bu artık geri alınamaz.</Rimling.Editors.UndoGone>
+  <Rimling.Editors.Preview.Blocked>Şu anda muhtemelen mümkün değil. Rimling sohbetten nedenini açıklayacak.</Rimling.Editors.Preview.Blocked>
+  <Rimling.Editors.Preview.BlockedWhy>Şu anda mümkün değil: {0}</Rimling.Editors.Preview.BlockedWhy>
+  <Rimling.Editors.Preview.Problem>Sorun: {0}</Rimling.Editors.Preview.Problem>
+  <Rimling.Editors.Preview.ProblemGeneric>Bu adımda bir sorun var; Rimling bunu sohbetten açıklayacak.</Rimling.Editors.Preview.ProblemGeneric>
+  <Rimling.Editors.Preview.Generic>Rimling yeni oyun kurulumunda bir şeyleri değiştirmek istiyor.</Rimling.Editors.Preview.Generic>
+  <Rimling.Editors.Open.NewColony>Yeni koloni ekranını aç</Rimling.Editors.Open.NewColony>
+  <Rimling.Editors.Open.LoadGame>Kayıtlı oyunlar listesini aç</Rimling.Editors.Open.LoadGame>
+  <Rimling.Editors.Open.Options>Oyun ayarlarını aç</Rimling.Editors.Open.Options>
+  <Rimling.Editors.Open.Mods>Mod yöneticisini aç</Rimling.Editors.Open.Mods>
+  <Rimling.Editors.Scen.PreviewHeader>Senaryoyu değiştir:</Rimling.Editors.Scen.PreviewHeader>
+  <Rimling.Editors.Scen.PreviewGeneric>İstenen senaryo değişikliklerini uygula</Rimling.Editors.Scen.PreviewGeneric>
+  <Rimling.Editors.Scen.OpensEditor>Düzenlenebilir bir kopyayla senaryo düzenleyicisini açar</Rimling.Editors.Scen.OpensEditor>
+  <Rimling.Editors.Scen.UsesCopy>Yerleşik senaryonun düzenlenebilir bir kopyasını kullanır (orijinal aynı kalır)</Rimling.Editors.Scen.UsesCopy>
+  <Rimling.Editors.Scen.Added>Senaryoya eklendi: {0}</Rimling.Editors.Scen.Added>
+  <Rimling.Editors.Scen.Removed>Senaryodan kaldırıldı: {0}</Rimling.Editors.Scen.Removed>
+  <Rimling.Editors.Scen.Changed>Senaryoda değiştirildi: {0}</Rimling.Editors.Scen.Changed>
+  <Rimling.Editors.Scen.Item>Başlangıç eşyası: {0}</Rimling.Editors.Scen.Item>
+  <Rimling.Editors.Scen.Scatter>{1}: {0}</Rimling.Editors.Scen.Scatter>
+  <Rimling.Editors.Scen.Animal>Başlangıç hayvanları: {1}x {0}</Rimling.Editors.Scen.Animal>
+  <Rimling.Editors.Scen.RandomPet>rastgele evcil hayvan</Rimling.Editors.Scen.RandomPet>
+  <Rimling.Editors.Scen.Research>Başlangıç araştırması: {0}</Rimling.Editors.Scen.Research>
+  <Rimling.Editors.Scen.Trait>Zorunlu özellik: {0} ({1} şans)</Rimling.Editors.Scen.Trait>
+  <Rimling.Editors.Scen.Hediff>Zorunlu sağlık durumu: {0} ({1} şans)</Rimling.Editors.Scen.Hediff>
+  <Rimling.Editors.Scen.Stat>Nitelik çarpanı: {0} için {1}</Rimling.Editors.Scen.Stat>
+  <Rimling.Editors.Scen.IncidentOff>Devre dışı bırakılan olay: {0}</Rimling.Editors.Scen.IncidentOff>
+  <Rimling.Editors.Scen.IncidentOn>Planlanmış olay: {0}</Rimling.Editors.Scen.IncidentOn>
+  <Rimling.Editors.Scen.Name>Senaryo adı: {0}</Rimling.Editors.Scen.Name>
+  <Rimling.Editors.Scen.Summary>Senaryo özeti yeniden yazıldı</Rimling.Editors.Scen.Summary>
+  <Rimling.Editors.Scen.Description>Senaryo açıklaması yeniden yazıldı</Rimling.Editors.Scen.Description>
+  <Rimling.Editors.Scen.PawnCount>Başlangıç kolonistleri: {0} ({1} arasından seçilir)</Rimling.Editors.Scen.PawnCount>
+  <Rimling.Editors.Scen.Faction>Oyuncu fraksiyonu: {0}</Rimling.Editors.Scen.Faction>
+  <Rimling.Editors.Scen.Undo>Senaryo değişikliklerini geri al</Rimling.Editors.Scen.Undo>
+  <Rimling.Editors.Story.Teller>Hikaye anlatıcısı: {0}</Rimling.Editors.Story.Teller>
+  <Rimling.Editors.Story.Difficulty>Zorluk: {0}</Rimling.Editors.Story.Difficulty>
+  <Rimling.Editors.Story.Commitment>Kayıt modu: bağlılık (tek kayıt dosyası)</Rimling.Editors.Story.Commitment>
+  <Rimling.Editors.Story.Reload>Kayıt modu: istediğin zaman yükle</Rimling.Editors.Story.Reload>
+  <Rimling.Editors.Story.Undo>Hikaye anlatıcısı seçimini geri al</Rimling.Editors.Story.Undo>
+  <Rimling.Editors.Ideo.PreviewHeader>{0} ideolojisini değiştir:</Rimling.Editors.Ideo.PreviewHeader>
+  <Rimling.Editors.Ideo.Memes>Memler: {0}</Rimling.Editors.Ideo.Memes>
+  <Rimling.Editors.Ideo.PreceptsAdjusted>İlkeler memlere uyacak şekilde ayarlandı</Rimling.Editors.Ideo.PreceptsAdjusted>
+  <Rimling.Editors.Ideo.PreceptsRerolled>Tüm ilkeler yeniden belirlendi</Rimling.Editors.Ideo.PreceptsRerolled>
+  <Rimling.Editors.Ideo.FluidOn>İdeoloji artık akışkan (zamanla gelişebilir)</Rimling.Editors.Ideo.FluidOn>
+  <Rimling.Editors.Ideo.FluidOff>İdeoloji artık sabit</Rimling.Editors.Ideo.FluidOff>
+  <Rimling.Editors.Ideo.Culture>Kültür: {0}</Rimling.Editors.Ideo.Culture>
+  <Rimling.Editors.Ideo.Precept>İlke {0}: {1}</Rimling.Editors.Ideo.Precept>
+  <Rimling.Editors.Ideo.PreceptRemoved>İlke kaldırıldı: {0}</Rimling.Editors.Ideo.PreceptRemoved>
+  <Rimling.Editors.Ideo.Name>İdeoloji adı: {0}</Rimling.Editors.Ideo.Name>
+  <Rimling.Editors.Ideo.Adjective>Sıfat: {0}</Rimling.Editors.Ideo.Adjective>
+  <Rimling.Editors.Ideo.Member>Üyelerin adı: {0}</Rimling.Editors.Ideo.Member>
+  <Rimling.Editors.Ideo.Deities>Tanrılar yeniden adlandırıldı: {0}</Rimling.Editors.Ideo.Deities>
+  <Rimling.Editors.Ideo.DeitiesNew>Yeni tanrılar: {0}</Rimling.Editors.Ideo.DeitiesNew>
+  <Rimling.Editors.Ideo.DeitiesNone>İdeolojinin artık tanrısı yok</Rimling.Editors.Ideo.DeitiesNone>
+  <Rimling.Editors.Ideo.DeitiesWillChange>Tanrılar baştan oluşturulacak</Rimling.Editors.Ideo.DeitiesWillChange>
+  <Rimling.Editors.Ideo.GenPreview>Bu memlerden yeni bir ideoloji oluştur ve düzenleyicide aç: {0}</Rimling.Editors.Ideo.GenPreview>
+  <Rimling.Editors.Ideo.GenPreviewFluid>Bu memden yeni bir akışkan ideoloji oluştur ve düzenleyicide aç: {0}</Rimling.Editors.Ideo.GenPreviewFluid>
+  <Rimling.Editors.Ideo.Generated>Yeni {0} ideolojisi oluşturuldu (memler: {1})</Rimling.Editors.Ideo.Generated>
+  <Rimling.Editors.Ideo.Undo>İdeoloji değişikliklerini geri al</Rimling.Editors.Ideo.Undo>
+  <Rimling.Editors.Xeno.Preview>Özel ksenotip {0} kaydedilsin: {1} gen, karmaşıklık {2}, metabolizma {3}</Rimling.Editors.Xeno.Preview>
+  <Rimling.Editors.Xeno.PreviewOverwrite>Özel ksenotip {0} değiştirilsin: {1} gen, karmaşıklık {2}, metabolizma {3}</Rimling.Editors.Xeno.PreviewOverwrite>
+  <Rimling.Editors.Xeno.Created>Özel ksenotip kaydedildi: {0} ({1} gen)</Rimling.Editors.Xeno.Created>
+  <Rimling.Editors.Xeno.Overwritten>Özel ksenotip değiştirildi: {0} ({1} gen)</Rimling.Editors.Xeno.Overwritten>
+  <Rimling.Editors.Xeno.UndoCreate>Özel ksenotip {0} ögesini tekrar sil</Rimling.Editors.Xeno.UndoCreate>
+  <Rimling.Editors.Xeno.UndoOverwrite>Önceki ksenotip {0} geri getirilsin</Rimling.Editors.Xeno.UndoOverwrite>
+  <Rimling.Editors.Xeno.ApplyPreview>{0}, {1} oluyor (farklı biri olarak baştan oluşturulur)</Rimling.Editors.Xeno.ApplyPreview>
+  <Rimling.Editors.Xeno.Applied>{0}, {1} olarak baştan oluşturuldu: {2}</Rimling.Editors.Xeno.Applied>
+  <Rimling.Editors.Pawn.Name>İsim: {0}</Rimling.Editors.Pawn.Name>
+  <Rimling.Editors.Pawn.Age>{0}: yaş {1}</Rimling.Editors.Pawn.Age>
+  <Rimling.Editors.Pawn.Gender>Cinsiyet: {0}</Rimling.Editors.Pawn.Gender>
+  <Rimling.Editors.Pawn.Xenotype>Ksenotip: {0}</Rimling.Editors.Pawn.Xenotype>
+  <Rimling.Editors.Pawn.Childhood>{0}: çocukluk {1}</Rimling.Editors.Pawn.Childhood>
+  <Rimling.Editors.Pawn.Adulthood>{0}: yetişkinlik {1}</Rimling.Editors.Pawn.Adulthood>
+  <Rimling.Editors.Pawn.TraitAdded>{0}: yeni özellik {1}</Rimling.Editors.Pawn.TraitAdded>
+  <Rimling.Editors.Pawn.TraitRemoved>{0}: {1} özelliği kaldırıldı</Rimling.Editors.Pawn.TraitRemoved>
+  <Rimling.Editors.Pawn.Skill>{0}: {1} seviyesi {2} olarak ayarlandı</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}: yetenekler yeni geçmiş hikayesine uyarlandı: {1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}: vücut tipi artık yeni yetişkinlik hikayesine uyuyor</Rimling.Editors.Pawn.BodyFromBackstory>
+  <Rimling.Editors.Pawn.Passion>{0}: {1} için tutku artık "{2}"</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>yok</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>ilgili</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>tutkulu</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.RegenWarn>{0} bunun için baştan oluşturulacak (farklı biri)</Rimling.Editors.Pawn.RegenWarn>
+  <Rimling.Editors.Pawn.Regenerated>{0}, {1} ile değiştirildi</Rimling.Editors.Pawn.Regenerated>
+  <Rimling.Editors.Pawn.RerollPreview>{0} rastgele baştan oluşturulsun (farklı biri)</Rimling.Editors.Pawn.RerollPreview>
+  <Rimling.Editors.Pawn.Swapped>Yerler değiştirildi: {0} ve {1}</Rimling.Editors.Pawn.Swapped>
+  <Rimling.Editors.Pawn.Count>Başlangıçtaki kolonistler: {0}</Rimling.Editors.Pawn.Count>
+  <Rimling.Editors.Pawn.CountPreview>Başlangıç kolonist sayısını {0} olarak ayarla</Rimling.Editors.Pawn.CountPreview>
+  <Rimling.Editors.Pawn.Undo>{0} üzerindeki değişiklikleri geri al</Rimling.Editors.Pawn.Undo>
+  <Rimling.Editors.Pawn.UndoSwap>Takası geri al</Rimling.Editors.Pawn.UndoSwap>
+  <Rimling.Editors.Pawn.UndoCount>{0} başlangıç kolonistine geri dön</Rimling.Editors.Pawn.UndoCount>
+  <Rimling.Editors.Nav.Next>Sonraki sayfaya geç ('{0}' sayfasından)</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>Bir sayfa geri git ('{0}' sayfasından)</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>İyi ve rastgele bir iniş bölgesi seç</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>Bu biyomda bir iniş bölgesi seç: {0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>İniş bölgesi seçildi: {0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>Oyunu '{0}' olarak kaydet</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>Oyun '{0}' olarak kaydedildi</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>'{0}' kayıtlı oyununu yükle (kaydedilmemiş ilerleme kaybolur)</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>'{0}' kayıtlı oyununu yükle</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>Oyunu kendi '{0}' kaydına kaydet (Bağlılık modu)</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>Oyunu '{0}' olarak kaydet ve bu isimdeki mevcut kaydın üzerine yaz</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>Oyun '{0}' olarak kaydedildi (bu isimdeki eski kaydın üzerine yazıldı)</Rimling.Editors.Save.DoneOverwrite>
+</LanguageData>

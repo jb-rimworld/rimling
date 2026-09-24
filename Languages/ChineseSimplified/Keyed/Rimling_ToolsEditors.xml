@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Editors.UndoTooLate>新游戏已经开始了，所以无法再撤销了。</Rimling.Editors.UndoTooLate>
+  <Rimling.Editors.UndoGone>无法再撤销了，因为开局设置在那之后已经变了。</Rimling.Editors.UndoGone>
+  <Rimling.Editors.Preview.Blocked>现在可能不行。Rimling会在聊天里告诉你原因。</Rimling.Editors.Preview.Blocked>
+  <Rimling.Editors.Preview.BlockedWhy>现在无法执行：{0}</Rimling.Editors.Preview.BlockedWhy>
+  <Rimling.Editors.Preview.Problem>出问题了：{0}</Rimling.Editors.Preview.Problem>
+  <Rimling.Editors.Preview.ProblemGeneric>这一步出了点问题，Rimling会在聊天里跟你说明。</Rimling.Editors.Preview.ProblemGeneric>
+  <Rimling.Editors.Preview.Generic>Rimling想对你的新游戏设置做点改动。</Rimling.Editors.Preview.Generic>
+  <Rimling.Editors.Open.NewColony>打开“新殖民地”界面</Rimling.Editors.Open.NewColony>
+  <Rimling.Editors.Open.LoadGame>打开存档列表</Rimling.Editors.Open.LoadGame>
+  <Rimling.Editors.Open.Options>打开游戏选项</Rimling.Editors.Open.Options>
+  <Rimling.Editors.Open.Mods>打开模组管理器</Rimling.Editors.Open.Mods>
+  <Rimling.Editors.Scen.PreviewHeader>更改剧本：</Rimling.Editors.Scen.PreviewHeader>
+  <Rimling.Editors.Scen.PreviewGeneric>应用所请求的剧本改动</Rimling.Editors.Scen.PreviewGeneric>
+  <Rimling.Editors.Scen.OpensEditor>使用可编辑的副本打开剧本编辑器</Rimling.Editors.Scen.OpensEditor>
+  <Rimling.Editors.Scen.UsesCopy>使用内置剧本的可编辑副本（原剧本保持不变）</Rimling.Editors.Scen.UsesCopy>
+  <Rimling.Editors.Scen.Added>已添加到剧本：{0}</Rimling.Editors.Scen.Added>
+  <Rimling.Editors.Scen.Removed>已从剧本中移除：{0}</Rimling.Editors.Scen.Removed>
+  <Rimling.Editors.Scen.Changed>已在剧本中修改：{0}</Rimling.Editors.Scen.Changed>
+  <Rimling.Editors.Scen.Item>初始物品：{0}</Rimling.Editors.Scen.Item>
+  <Rimling.Editors.Scen.Scatter>{1}：{0}</Rimling.Editors.Scen.Scatter>
+  <Rimling.Editors.Scen.Animal>初始动物：{1}x {0}</Rimling.Editors.Scen.Animal>
+  <Rimling.Editors.Scen.RandomPet>随机宠物</Rimling.Editors.Scen.RandomPet>
+  <Rimling.Editors.Scen.Research>初始研究：{0}</Rimling.Editors.Scen.Research>
+  <Rimling.Editors.Scen.Trait>强制特性：{0}（{1} 概率）</Rimling.Editors.Scen.Trait>
+  <Rimling.Editors.Scen.Hediff>强制健康状况：{0}（{1} 概率）</Rimling.Editors.Scen.Hediff>
+  <Rimling.Editors.Scen.Stat>属性倍率：{0} 为 {1}</Rimling.Editors.Scen.Stat>
+  <Rimling.Editors.Scen.IncidentOff>已禁用事件：{0}</Rimling.Editors.Scen.IncidentOff>
+  <Rimling.Editors.Scen.IncidentOn>预设事件：{0}</Rimling.Editors.Scen.IncidentOn>
+  <Rimling.Editors.Scen.Name>剧本名称：{0}</Rimling.Editors.Scen.Name>
+  <Rimling.Editors.Scen.Summary>已重写剧本概述</Rimling.Editors.Scen.Summary>
+  <Rimling.Editors.Scen.Description>已重写剧本描述</Rimling.Editors.Scen.Description>
+  <Rimling.Editors.Scen.PawnCount>初始殖民者：{0}（选自 {1}）</Rimling.Editors.Scen.PawnCount>
+  <Rimling.Editors.Scen.Faction>玩家派系：{0}</Rimling.Editors.Scen.Faction>
+  <Rimling.Editors.Scen.Undo>撤销对剧本的改动</Rimling.Editors.Scen.Undo>
+  <Rimling.Editors.Story.Teller>故事叙述者：{0}</Rimling.Editors.Story.Teller>
+  <Rimling.Editors.Story.Difficulty>难度：{0}</Rimling.Editors.Story.Difficulty>
+  <Rimling.Editors.Story.Commitment>存档模式：铁人模式（仅单一存档）</Rimling.Editors.Story.Commitment>
+  <Rimling.Editors.Story.Reload>存档模式：随时重新加载</Rimling.Editors.Story.Reload>
+  <Rimling.Editors.Story.Undo>撤销叙述者选择</Rimling.Editors.Story.Undo>
+  <Rimling.Editors.Ideo.PreviewHeader>更改意识形态 {0}：</Rimling.Editors.Ideo.PreviewHeader>
+  <Rimling.Editors.Ideo.Memes>模因：{0}</Rimling.Editors.Ideo.Memes>
+  <Rimling.Editors.Ideo.PreceptsAdjusted>戒律已调整以契合模因</Rimling.Editors.Ideo.PreceptsAdjusted>
+  <Rimling.Editors.Ideo.PreceptsRerolled>所有戒律已重新随机生成</Rimling.Editors.Ideo.PreceptsRerolled>
+  <Rimling.Editors.Ideo.FluidOn>意识形态现在是流动的（会随时间发展）</Rimling.Editors.Ideo.FluidOn>
+  <Rimling.Editors.Ideo.FluidOff>意识形态现在是固定的</Rimling.Editors.Ideo.FluidOff>
+  <Rimling.Editors.Ideo.Culture>文化：{0}</Rimling.Editors.Ideo.Culture>
+  <Rimling.Editors.Ideo.Precept>戒律 {0}：{1}</Rimling.Editors.Ideo.Precept>
+  <Rimling.Editors.Ideo.PreceptRemoved>已移除戒律：{0}</Rimling.Editors.Ideo.PreceptRemoved>
+  <Rimling.Editors.Ideo.Name>意识形态名称：{0}</Rimling.Editors.Ideo.Name>
+  <Rimling.Editors.Ideo.Adjective>形容词：{0}</Rimling.Editors.Ideo.Adjective>
+  <Rimling.Editors.Ideo.Member>信徒称谓：{0}</Rimling.Editors.Ideo.Member>
+  <Rimling.Editors.Ideo.Deities>神明已重命名：{0}</Rimling.Editors.Ideo.Deities>
+  <Rimling.Editors.Ideo.DeitiesNew>新神明：{0}</Rimling.Editors.Ideo.DeitiesNew>
+  <Rimling.Editors.Ideo.DeitiesNone>该意识形态现在没有神明</Rimling.Editors.Ideo.DeitiesNone>
+  <Rimling.Editors.Ideo.DeitiesWillChange>神明将会重新生成</Rimling.Editors.Ideo.DeitiesWillChange>
+  <Rimling.Editors.Ideo.GenPreview>根据这些模因创建新的意识形态并在编辑器中打开：{0}</Rimling.Editors.Ideo.GenPreview>
+  <Rimling.Editors.Ideo.GenPreviewFluid>根据此模因创建新的流动意识形态并在编辑器中打开：{0}</Rimling.Editors.Ideo.GenPreviewFluid>
+  <Rimling.Editors.Ideo.Generated>已创建新意识形态 {0}（模因：{1}）</Rimling.Editors.Ideo.Generated>
+  <Rimling.Editors.Ideo.Undo>撤销对意识形态的改动</Rimling.Editors.Ideo.Undo>
+  <Rimling.Editors.Xeno.Preview>保存自定义异种型 {0}：{1} 个基因，复杂度 {2}，代谢 {3}</Rimling.Editors.Xeno.Preview>
+  <Rimling.Editors.Xeno.PreviewOverwrite>替换自定义异种型 {0}：{1} 个基因，复杂度 {2}，代谢 {3}</Rimling.Editors.Xeno.PreviewOverwrite>
+  <Rimling.Editors.Xeno.Created>自定义异种型已保存：{0}（{1} 个基因）</Rimling.Editors.Xeno.Created>
+  <Rimling.Editors.Xeno.Overwritten>自定义异种型已替换：{0}（{1} 个基因）</Rimling.Editors.Xeno.Overwritten>
+  <Rimling.Editors.Xeno.UndoCreate>重新删除自定义异种型 {0}</Rimling.Editors.Xeno.UndoCreate>
+  <Rimling.Editors.Xeno.UndoOverwrite>恢复之前的异种型 {0}</Rimling.Editors.Xeno.UndoOverwrite>
+  <Rimling.Editors.Xeno.ApplyPreview>{0} 将变为 {1}（重新生成为另一个人）</Rimling.Editors.Xeno.ApplyPreview>
+  <Rimling.Editors.Xeno.Applied>{0} 已作为 {1} 重新生成：{2}</Rimling.Editors.Xeno.Applied>
+  <Rimling.Editors.Pawn.Name>名字：{0}</Rimling.Editors.Pawn.Name>
+  <Rimling.Editors.Pawn.Age>{0}：年龄 {1}</Rimling.Editors.Pawn.Age>
+  <Rimling.Editors.Pawn.Gender>性别：{0}</Rimling.Editors.Pawn.Gender>
+  <Rimling.Editors.Pawn.Xenotype>异种型：{0}</Rimling.Editors.Pawn.Xenotype>
+  <Rimling.Editors.Pawn.Childhood>{0}：童年 {1}</Rimling.Editors.Pawn.Childhood>
+  <Rimling.Editors.Pawn.Adulthood>{0}：成年 {1}</Rimling.Editors.Pawn.Adulthood>
+  <Rimling.Editors.Pawn.TraitAdded>{0}：新特性 {1}</Rimling.Editors.Pawn.TraitAdded>
+  <Rimling.Editors.Pawn.TraitRemoved>{0}：特性 {1} 已移除</Rimling.Editors.Pawn.TraitRemoved>
+  <Rimling.Editors.Pawn.Skill>{0}：{1} 设为 {2}</Rimling.Editors.Pawn.Skill>
+  <Rimling.Editors.Pawn.SkillsFromBackstory>{0}：技能已根据新背景故事调整：{1}</Rimling.Editors.Pawn.SkillsFromBackstory>
+  <Rimling.Editors.Pawn.BodyFromBackstory>{0}：体型现已匹配新的成年背景</Rimling.Editors.Pawn.BodyFromBackstory>
+  <Rimling.Editors.Pawn.Passion>{0}：对 {1} 的兴趣现在是“{2}”</Rimling.Editors.Pawn.Passion>
+  <Rimling.Editors.Passion.None>无</Rimling.Editors.Passion.None>
+  <Rimling.Editors.Passion.Minor>感兴趣</Rimling.Editors.Passion.Minor>
+  <Rimling.Editors.Passion.Major>狂热</Rimling.Editors.Passion.Major>
+  <Rimling.Editors.Pawn.RegenWarn>{0} 为此会被重新生成（变成另一个人）</Rimling.Editors.Pawn.RegenWarn>
+  <Rimling.Editors.Pawn.Regenerated>{0} 已被替换为 {1}</Rimling.Editors.Pawn.Regenerated>
+  <Rimling.Editors.Pawn.RerollPreview>随机重新生成 {0}（变成另一个人）</Rimling.Editors.Pawn.RerollPreview>
+  <Rimling.Editors.Pawn.Swapped>互换位置：{0} 和 {1}</Rimling.Editors.Pawn.Swapped>
+  <Rimling.Editors.Pawn.Count>初始殖民者：{0}</Rimling.Editors.Pawn.Count>
+  <Rimling.Editors.Pawn.CountPreview>将初始殖民者人数设为 {0}</Rimling.Editors.Pawn.CountPreview>
+  <Rimling.Editors.Pawn.Undo>撤销对 {0} 的改动</Rimling.Editors.Pawn.Undo>
+  <Rimling.Editors.Pawn.UndoSwap>撤销互换</Rimling.Editors.Pawn.UndoSwap>
+  <Rimling.Editors.Pawn.UndoCount>恢复为 {0} 名初始殖民者</Rimling.Editors.Pawn.UndoCount>
+  <Rimling.Editors.Nav.Next>前往下一页（从“{0}”）</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>返回上一页（从“{0}”）</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>随机挑选一个不错的着陆点</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>在此生态群落中挑选着陆点：{0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>已选择着陆点：{0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>将游戏保存为“{0}”</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>游戏已保存为“{0}”</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>加载存档“{0}”（未保存的进度将会丢失）</Rimling.Editors.Load.Preview>
+  <Rimling.Editors.Load.PreviewNoGame>加载存档“{0}”</Rimling.Editors.Load.PreviewNoGame>
+  <Rimling.Editors.Save.PreviewCommitment>将游戏保存至其专属存档“{0}”（铁人模式）</Rimling.Editors.Save.PreviewCommitment>
+  <Rimling.Editors.Save.PreviewOverwrite>将游戏保存为“{0}”并替换同名的已有存档</Rimling.Editors.Save.PreviewOverwrite>
+  <Rimling.Editors.Save.DoneOverwrite>游戏已保存为“{0}”（同名的旧存档已被替换）</Rimling.Editors.Save.DoneOverwrite>
+</LanguageData>

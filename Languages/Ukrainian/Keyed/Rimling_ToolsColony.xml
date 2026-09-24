@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Colony.PreviewProblem>Так не вийде: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>Цей крок навряд чи спрацює. Rimling пояснить тобі в чаті, чому.</Rimling.Colony.PreviewProblemGeneric>
+  <Rimling.Colony.ListMore>{0} і ще {1}</Rimling.Colony.ListMore>
+  <Rimling.Colony.Off>вимкнено</Rimling.Colony.Off>
+  <Rimling.Colony.Nothing>нічого</Rimling.Colony.Nothing>
+  <Rimling.Colony.Unrestricted>без обмежень</Rimling.Colony.Unrestricted>
+  <Rimling.Colony.ThingsCount>{0} речей</Rimling.Colony.ThingsCount>
+  <Rimling.Colony.DirNorth>північ</Rimling.Colony.DirNorth>
+  <Rimling.Colony.DirEast>схід</Rimling.Colony.DirEast>
+  <Rimling.Colony.DirSouth>південь</Rimling.Colony.DirSouth>
+  <Rimling.Colony.DirWest>захід</Rimling.Colony.DirWest>
+  <Rimling.Colony.UndoRestore>Відновити попередній стан</Rimling.Colony.UndoRestore>
+  <Rimling.Colony.PreviewWork>Змінити пріоритети роботи: {0}</Rimling.Colony.PreviewWork>
+  <Rimling.Colony.PreviewManualOn>(Для цього буде ввімкнено ручні пріоритети.)</Rimling.Colony.PreviewManualOn>
+  <Rimling.Colony.ChangeWork>{0}: {1} {2} → {3}</Rimling.Colony.ChangeWork>
+  <Rimling.Colony.ChangeManualOn>Ручні пріоритети роботи ввімкнено</Rimling.Colony.ChangeManualOn>
+  <Rimling.Colony.PreviewSchedule>Змінити розклад {0}: {1}</Rimling.Colony.PreviewSchedule>
+  <Rimling.Colony.ChangeSchedule>{0}: розклад {1}</Rimling.Colony.ChangeSchedule>
+  <Rimling.Colony.PreviewResearch>Почати досліджувати {0}</Rimling.Colony.PreviewResearch>
+  <Rimling.Colony.ChangeResearch>Дослідження: {0} → {1}</Rimling.Colony.ChangeResearch>
+  <Rimling.Colony.UndoResearch>Повернутися до попереднього дослідження ({0})</Rimling.Colony.UndoResearch>
+  <Rimling.Colony.ModeForever>нескінченно</Rimling.Colony.ModeForever>
+  <Rimling.Colony.ModeCount>{0} разів</Rimling.Colony.ModeCount>
+  <Rimling.Colony.ModeTarget>доки не буде {0}</Rimling.Colony.ModeTarget>
+  <Rimling.Colony.PreviewAddBill>Додати завдання «{1}» ({2}) до {0}</Rimling.Colony.PreviewAddBill>
+  <Rimling.Colony.ChangeBillAdded>{0}: нове завдання «{1}» ({2})</Rimling.Colony.ChangeBillAdded>
+  <Rimling.Colony.PreviewModifyBill>Змінити завдання «{1}» на {0}: {2}</Rimling.Colony.PreviewModifyBill>
+  <Rimling.Colony.ChangeBillModified>{0}: завдання «{1}» змінено: {2}</Rimling.Colony.ChangeBillModified>
+  <Rimling.Colony.BillSuspended>призупинено</Rimling.Colony.BillSuspended>
+  <Rimling.Colony.BillResumed>відновлено</Rimling.Colony.BillResumed>
+  <Rimling.Colony.PreviewRemoveBill>Вилучити завдання «{1}» з {0}</Rimling.Colony.PreviewRemoveBill>
+  <Rimling.Colony.ChangeBillRemoved>{0}: завдання «{1}» вилучено</Rimling.Colony.ChangeBillRemoved>
+  <Rimling.Colony.UndoRemoveBill>Знову вилучити нове завдання</Rimling.Colony.UndoRemoveBill>
+  <Rimling.Colony.UndoRestoreBill>Повернути завдання назад</Rimling.Colony.UndoRestoreBill>
+  <Rimling.Colony.PreviewDraft>Мобілізувати {0}</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>Демобілізувати {0}</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0} мобілізовано</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0} демобілізовано</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>Мобілізувати знову</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>Демобілізувати знову</Rimling.Colony.UndoUndraft>
+  <Rimling.Colony.PreviewMove>Відправити {0} до {1}</Rimling.Colony.PreviewMove>
+  <Rimling.Colony.PreviewMoveDraft>(Спершу їх буде мобілізовано.)</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.ChangeMove>{0} йде до {1}</Rimling.Colony.ChangeMove>
+  <Rimling.Colony.PreviewArea>Дозволена зона для {0}: {1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}: дозволена зона {1} → {2}</Rimling.Colony.ChangeArea>
+  <Rimling.Colony.KindApparel>одяг</Rimling.Colony.KindApparel>
+  <Rimling.Colony.KindFood>їжа</Rimling.Colony.KindFood>
+  <Rimling.Colony.KindDrug>препарати</Rimling.Colony.KindDrug>
+  <Rimling.Colony.PreviewPolicy>Призначити {0} політику ({1}) «{2}»</Rimling.Colony.PreviewPolicy>
+  <Rimling.Colony.ChangePolicy>{0}: політика ({1}) {2} → {3}</Rimling.Colony.ChangePolicy>
+  <Rimling.Colony.SpeedPaused>пауза</Rimling.Colony.SpeedPaused>
+  <Rimling.Colony.SpeedNormal>звичайна</Rimling.Colony.SpeedNormal>
+  <Rimling.Colony.SpeedFast>швидка</Rimling.Colony.SpeedFast>
+  <Rimling.Colony.SpeedSuperfast>дуже швидка</Rimling.Colony.SpeedSuperfast>
+  <Rimling.Colony.PreviewSpeed>Встановити швидкість гри на {0}</Rimling.Colony.PreviewSpeed>
+  <Rimling.Colony.ChangeSpeed>Швидкість гри: {0} → {1}</Rimling.Colony.ChangeSpeed>
+  <Rimling.Colony.PreviewForbid>Заборонити {0}</Rimling.Colony.PreviewForbid>
+  <Rimling.Colony.PreviewAllow>Дозволити {0}</Rimling.Colony.PreviewAllow>
+  <Rimling.Colony.ChangeForbid>Заборонено: {0}</Rimling.Colony.ChangeForbid>
+  <Rimling.Colony.ChangeAllow>Дозволено: {0}</Rimling.Colony.ChangeAllow>
+  <Rimling.Colony.Act_harvest>зібрати врожай</Rimling.Colony.Act_harvest>
+  <Rimling.Colony.Act_cut>зрізати рослини</Rimling.Colony.Act_cut>
+  <Rimling.Colony.Act_chop_wood>рубати дерева</Rimling.Colony.Act_chop_wood>
+  <Rimling.Colony.Act_mine>видобувати</Rimling.Colony.Act_mine>
+  <Rimling.Colony.Act_deconstruct>розібрати</Rimling.Colony.Act_deconstruct>
+  <Rimling.Colony.Act_haul>перенести на склад</Rimling.Colony.Act_haul>
+  <Rimling.Colony.Act_hunt>полювати</Rimling.Colony.Act_hunt>
+  <Rimling.Colony.Act_tame>приручити</Rimling.Colony.Act_tame>
+  <Rimling.Colony.Act_cancel>скасувати накази</Rimling.Colony.Act_cancel>
+  <Rimling.Colony.PreviewDesignate>Наказ: {0} ({1} цілей)</Rimling.Colony.PreviewDesignate>
+  <Rimling.Colony.ChangeDesignate>Наказано: {0} ({1} цілей)</Rimling.Colony.ChangeDesignate>
+  <Rimling.Colony.WarnManhunter>Обережно: {0} може дати відсіч під час полювання (шанс: {1}).</Rimling.Colony.WarnManhunter>
+  <Rimling.Colony.UndoDesignate>Скасувати накази</Rimling.Colony.UndoDesignate>
+  <Rimling.Colony.PreviewBlueprints>Розмістити {0} креслень: {1}</Rimling.Colony.PreviewBlueprints>
+  <Rimling.Colony.PreviewReplaces>(замінює {0} наявних планів)</Rimling.Colony.PreviewReplaces>
+  <Rimling.Colony.Shortage>Ще недостатньо {0}: потрібно {1}, є {2}.</Rimling.Colony.Shortage>
+  <Rimling.Colony.ChangeBlueprint>Заплановано: {0} на {1}</Rimling.Colony.ChangeBlueprint>
+  <Rimling.Colony.ChangeBlueprints>Заплановано {0} креслень</Rimling.Colony.ChangeBlueprints>
+  <Rimling.Colony.UndoBlueprints>Прибрати ще не збудовані креслення</Rimling.Colony.UndoBlueprints>
+  <Rimling.Colony.PreviewRoom>Побудувати кімнату {0}x{1} на {2}: стіни з {3}, двері на {4}.</Rimling.Colony.PreviewRoom>
+  <Rimling.Colony.PreviewRoomFurniture>Меблі: {0}.</Rimling.Colony.PreviewRoomFurniture>
+  <Rimling.Colony.ChangeRoom>Заплановано кімнату {0}x{1} на {2} ({3} креслень)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>(Rimling обрав місце. Воно позначене на мапі.)</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>Побудувати {0} кімнат однією будівлею ({1}x{2} клітинок) на {3}: {4}. Стіни з {5}.</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>Побудувати кімнату ({0}x{1} клітинок) на {2}: {3}. Стіни з {4}.</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>{0} предметів меблів.</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>Заплановано {0} кімнат ({1}x{2}) на {3} ({4} креслень)</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>спальня</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>казарма</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>кухня</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>морозильник</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>їдальня</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>лікарня</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>склад</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>майстерня</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>лабораторія</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>в'язниця</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>кімната</Rimling.Colony.Role_other>
+  <Rimling.Colony.PreviewStockpile>Створити склад на {0} клітинок на {1}</Rimling.Colony.PreviewStockpile>
+  <Rimling.Colony.PreviewGrowing>Створити зону вирощування на {0} клітинок на {1} для {2}</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.ChangeZoneCreated>Створено {0} ({1} клітинок)</Rimling.Colony.ChangeZoneCreated>
+  <Rimling.Colony.UndoZone>Знову видалити нову зону</Rimling.Colony.UndoZone>
+  <Rimling.Colony.PreviewHomeAdd>Додати {0} клітинок до домашньої зони</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>Прибрати {0} клітинок із домашньої зони</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>Домашня зона: +{0} клітинок</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>Домашня зона: -{0} клітинок</Rimling.Colony.ChangeHomeRemove>
+</LanguageData>

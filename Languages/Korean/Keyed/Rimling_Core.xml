@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.ActionLog.ManyChanges>{0}개의 변경 사항</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>여기엔 더 이상 되돌릴 게 없어요.</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>되돌림: {0}</Rimling.ActionLog.Undone>
+</LanguageData>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.ActionLog.ManyChanges>{0} cambios</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>Aquí ya no queda nada que deshacer.</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>Deshecho: {0}</Rimling.ActionLog.Undone>
+</LanguageData>

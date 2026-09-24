@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Creature.Tooltip>Clic : discuter avec moi\nClic droit : menu\nGlisser : me déplacer ailleurs</Rimling.Creature.Tooltip>
+  <Rimling.Creature.ChatUnavailable>Ma fenêtre de discussion n'est pas encore prête. Réessaie dans un instant !</Rimling.Creature.ChatUnavailable>
+  <Rimling.Creature.ListeningHint>Je t'écoute... clique sur moi quand tu as fini de parler.</Rimling.Creature.ListeningHint>
+  <Rimling.Creature.GiveUp>D'accord, d'accord, tu m'as eu !</Rimling.Creature.GiveUp>
+  <Rimling.Creature.Annoyed1>Hé ! Ça chatouille !</Rimling.Creature.Annoyed1>
+  <Rimling.Creature.Annoyed2>C'est bon, c'est bon, je suis là !</Rimling.Creature.Annoyed2>
+  <Rimling.Creature.Annoyed3>Doucement, je suis tout petit !</Rimling.Creature.Annoyed3>
+  <Rimling.Creature.SkinHello>Salut ! Moi c'est {0}.</Rimling.Creature.SkinHello>
+  <Rimling.Creature.HiddenMessage>Rimling se cache pour l'instant et reviendra au prochain démarrage de RimWorld. Tu veux le revoir plus tôt ? Dans les paramètres du mod, désactive puis réactive "Afficher Rimling à l'écran".</Rimling.Creature.HiddenMessage>
+  <Rimling.Creature.PlanAsk>Je peux faire ça ?</Rimling.Creature.PlanAsk>
+  <Rimling.Creature.PlanAskForeign>Un autre programme d'IA veut faire ça :</Rimling.Creature.PlanAskForeign>
+  <Rimling.Creature.PlanAskOffer>Ma suggestion :</Rimling.Creature.PlanAskOffer>
+  <Rimling.Creature.PlanMore>... et {0} de plus</Rimling.Creature.PlanMore>
+  <Rimling.Creature.PlanTextTip>Clique ici pour voir tout le plan dans le chat.</Rimling.Creature.PlanTextTip>
+  <Rimling.Creature.PlanYes>Fais-le</Rimling.Creature.PlanYes>
+  <Rimling.Creature.PlanNo>Pas maintenant</Rimling.Creature.PlanNo>
+  <Rimling.Creature.PlanTrust>Tout autoriser ({0} min)</Rimling.Creature.PlanTrust>
+  <Rimling.Creature.PlanTrustTip>Fais ça, et pendant les {0} prochaines minutes laisse-moi faire tout le reste sans te demander avant.
+
+Tu peux annuler ça à tout moment : fais un clic droit sur moi.</Rimling.Creature.PlanTrustTip>
+  <Rimling.Creature.TrustGranted>Merci ! Pendant les {0} prochaines minutes, je m'en occupe tout seul.</Rimling.Creature.TrustGranted>
+  <Rimling.Creature.TrustRevoked>Compris ! À partir de maintenant, je te redemanderai d'abord.</Rimling.Creature.TrustRevoked>
+  <Rimling.Creature.OfferYes>Oui, s'il te plaît</Rimling.Creature.OfferYes>
+  <Rimling.Creature.OfferNo>Non, merci</Rimling.Creature.OfferNo>
+  <Rimling.Creature.Stop>STOP</Rimling.Creature.Stop>
+  <Rimling.Creature.StopTip>Arrêter l'autopilote. Rimling n'agira plus que si tu lui demandes.</Rimling.Creature.StopTip>
+  <Rimling.Creature.StopTipTemp>Arrêter l'autopilote maintenant (encore {0} min). Rimling n'agira plus que si tu lui demandes.</Rimling.Creature.StopTipTemp>
+  <Rimling.Creature.AutopilotOff>Autopilote désactivé. Je n'agirai plus que si tu me le demandes.</Rimling.Creature.AutopilotOff>
+  <Rimling.Creature.AutopilotConfirm>En autopilote, Rimling s'occupe de ta colonie tout seul : il peut modifier le travail, les recherches, les tâches et plus encore sans demander avant. Il utilise aussi régulièrement ton service d'IA, ce qui peut coûter de l'argent.\n\nTu peux l'arrêter à tout moment avec le bouton STOP rouge à côté de la créature.\n\nActiver l'autopilote ?</Rimling.Creature.AutopilotConfirm>
+  <Rimling.Creature.MenuShowPlan>Voir mon plan</Rimling.Creature.MenuShowPlan>
+  <Rimling.Creature.MenuChat>Discuter</Rimling.Creature.MenuChat>
+  <Rimling.Creature.MenuTalk>Me parler (micro)</Rimling.Creature.MenuTalk>
+  <Rimling.Creature.MenuStopListening>J'ai fini – envoyer</Rimling.Creature.MenuStopListening>
+  <Rimling.Creature.MenuMode>Mode...</Rimling.Creature.MenuMode>
+  <Rimling.Creature.MenuModeTitle>Quel niveau d'activité ?</Rimling.Creature.MenuModeTitle>
+  <Rimling.Creature.MenuStopAutopilot>Arrêter l'autopilote</Rimling.Creature.MenuStopAutopilot>
+  <Rimling.Creature.MenuRevokeTrust>Me redemander d'abord (encore {0} min)</Rimling.Creature.MenuRevokeTrust>
+  <Rimling.Creature.MenuSleep>Faire une sieste</Rimling.Creature.MenuSleep>
+  <Rimling.Creature.MenuWake>Réveiller</Rimling.Creature.MenuWake>
+  <Rimling.Creature.MenuSkin>Changer de créature...</Rimling.Creature.MenuSkin>
+  <Rimling.Creature.SkinCurrent>{0} (c'est moi)</Rimling.Creature.SkinCurrent>
+  <Rimling.Creature.MenuHide>Cacher jusqu'au prochain lancement</Rimling.Creature.MenuHide>
+  <Rimling.Creature.MenuSettings>Paramètres</Rimling.Creature.MenuSettings>
+  <Rimling.Creature.ModeOnDemand>Sur demande</Rimling.Creature.ModeOnDemand>
+  <Rimling.Creature.ModeOnDemandDesc>Rimling reste tranquille et n'agit que si tu lui parles.</Rimling.Creature.ModeOnDemandDesc>
+  <Rimling.Creature.ModeCurious>Curieux</Rimling.Creature.ModeCurious>
+  <Rimling.Creature.ModeCuriousDesc>Rimling intervient quand un événement important survient (raids, morts, crises de nerfs). Il ne modifie jamais rien sans demander.</Rimling.Creature.ModeCuriousDesc>
+  <Rimling.Creature.ModeRandom>Bavard</Rimling.Creature.ModeRandom>
+  <Rimling.Creature.ModeRandomDesc>De temps en temps, Rimling intervient tout seul avec une astuce, une blague ou une idée.</Rimling.Creature.ModeRandomDesc>
+  <Rimling.Creature.ModeAutopilot>Autopilote</Rimling.Creature.ModeAutopilot>
+  <Rimling.Creature.ModeAutopilotDesc>Rimling gère ta colonie pour toi et fait des modifications de lui-même. Tu peux l'arrêter à tout moment avec le bouton STOP rouge.</Rimling.Creature.ModeAutopilotDesc>
+  <Rimling.Creature.ModeSetOnDemand>Compris ! Je ne ferai des choses que si tu me le demandes.</Rimling.Creature.ModeSetOnDemand>
+  <Rimling.Creature.ModeSetCurious>Compris ! J'interviendrai quand un événement important se produira.</Rimling.Creature.ModeSetCurious>
+  <Rimling.Creature.ModeSetRandom>Compris ! De temps en temps, je passerai avec une astuce ou une idée.</Rimling.Creature.ModeSetRandom>
+  <Rimling.Creature.ModeSetAutopilot>Autopilote activé ! Je m'occupe de la colonie. Clique sur le bouton STOP rouge à tout moment.</Rimling.Creature.ModeSetAutopilot>
+</LanguageData>

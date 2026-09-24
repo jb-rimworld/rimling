@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Bridge.PreviewClick>Clique em "{0}" em {1}</Rimling.Bridge.PreviewClick>
+  <Rimling.Bridge.PreviewClickNear>Clique no botão ao lado de "{0}" em {1}</Rimling.Bridge.PreviewClickNear>
+  <Rimling.Bridge.PreviewClickUnlabelled>Clique em um botão sem rótulo em {0}</Rimling.Bridge.PreviewClickUnlabelled>
+  <Rimling.Bridge.PreviewClickUnknown>Clique em um botão em uma janela aberta</Rimling.Bridge.PreviewClickUnknown>
+  <Rimling.Bridge.ChangeClicked>Clicou em "{0}" em {1}</Rimling.Bridge.ChangeClicked>
+  <Rimling.Bridge.ChangeClickedNear>Clicou no botão ao lado de "{0}" em {1}</Rimling.Bridge.ChangeClickedNear>
+  <Rimling.Bridge.ChangeClickedUnlabelled>Clicou em um botão sem rótulo em {0}</Rimling.Bridge.ChangeClickedUnlabelled>
+  <Rimling.Bridge.ChangeClickedUnknown>Clicou em um botão em uma janela aberta</Rimling.Bridge.ChangeClickedUnknown>
+  <Rimling.Bridge.SurfaceGizmos>botões de comando da sua seleção</Rimling.Bridge.SurfaceGizmos>
+  <Rimling.Bridge.SurfaceInspectTabs>abas de informações da sua seleção</Rimling.Bridge.SurfaceInspectTabs>
+  <Rimling.Bridge.SurfaceWindow>uma janela aberta</Rimling.Bridge.SurfaceWindow>
+  <Rimling.Mcp.StartFailed>O Rimling não conseguiu abrir sua conexão local para programas auxiliares de IA, porque as portas {0} a {1} estão todas em uso. Conversar pelo Claude Code, Codex ou Antigravity não vai funcionar agora. Escolha outra porta nas configurações do Rimling (Avançado) ou reinicie o RimWorld.</Rimling.Mcp.StartFailed>
+</LanguageData>

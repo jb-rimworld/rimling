@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Colony.PreviewProblem>これはできないよ: {0}</Rimling.Colony.PreviewProblem>
+  <Rimling.Colony.PreviewProblemGeneric>たぶんうまくいかないと思うよ。理由はRimlingがチャットで説明するね。</Rimling.Colony.PreviewProblemGeneric>
+  <Rimling.Colony.ListMore>{0}と他{1}件</Rimling.Colony.ListMore>
+  <Rimling.Colony.Off>オフ</Rimling.Colony.Off>
+  <Rimling.Colony.Nothing>なし</Rimling.Colony.Nothing>
+  <Rimling.Colony.Unrestricted>無制限</Rimling.Colony.Unrestricted>
+  <Rimling.Colony.ThingsCount>{0}個のアイテム</Rimling.Colony.ThingsCount>
+  <Rimling.Colony.DirNorth>北</Rimling.Colony.DirNorth>
+  <Rimling.Colony.DirEast>東</Rimling.Colony.DirEast>
+  <Rimling.Colony.DirSouth>南</Rimling.Colony.DirSouth>
+  <Rimling.Colony.DirWest>西</Rimling.Colony.DirWest>
+  <Rimling.Colony.UndoRestore>前の状態に戻す</Rimling.Colony.UndoRestore>
+  <Rimling.Colony.PreviewWork>作業の優先順位を変更: {0}</Rimling.Colony.PreviewWork>
+  <Rimling.Colony.PreviewManualOn>（このために手動優先順位をオンにするね）</Rimling.Colony.PreviewManualOn>
+  <Rimling.Colony.ChangeWork>{0}: {1} {2} → {3}</Rimling.Colony.ChangeWork>
+  <Rimling.Colony.ChangeManualOn>手動優先順位をオンにしたよ</Rimling.Colony.ChangeManualOn>
+  <Rimling.Colony.PreviewSchedule>{0}のスケジュールを変更: {1}</Rimling.Colony.PreviewSchedule>
+  <Rimling.Colony.ChangeSchedule>{0}: スケジュール {1}</Rimling.Colony.ChangeSchedule>
+  <Rimling.Colony.PreviewResearch>{0}の研究を開始</Rimling.Colony.PreviewResearch>
+  <Rimling.Colony.ChangeResearch>研究: {0} → {1}</Rimling.Colony.ChangeResearch>
+  <Rimling.Colony.UndoResearch>前の研究に戻す ({0})</Rimling.Colony.UndoResearch>
+  <Rimling.Colony.ModeForever>無制限</Rimling.Colony.ModeForever>
+  <Rimling.Colony.ModeCount>{0}回</Rimling.Colony.ModeCount>
+  <Rimling.Colony.ModeTarget>{0}個になるまで</Rimling.Colony.ModeTarget>
+  <Rimling.Colony.PreviewAddBill>{0}にタスク「{1}」({2})を追加</Rimling.Colony.PreviewAddBill>
+  <Rimling.Colony.ChangeBillAdded>{0}: 新しいタスク「{1}」({2})</Rimling.Colony.ChangeBillAdded>
+  <Rimling.Colony.PreviewModifyBill>{0}のタスク「{1}」を変更: {2}</Rimling.Colony.PreviewModifyBill>
+  <Rimling.Colony.ChangeBillModified>{0}: タスク「{1}」を変更: {2}</Rimling.Colony.ChangeBillModified>
+  <Rimling.Colony.BillSuspended>一時停止</Rimling.Colony.BillSuspended>
+  <Rimling.Colony.BillResumed>再開</Rimling.Colony.BillResumed>
+  <Rimling.Colony.PreviewRemoveBill>{0}からタスク「{1}」を削除</Rimling.Colony.PreviewRemoveBill>
+  <Rimling.Colony.ChangeBillRemoved>{0}: タスク「{1}」を削除</Rimling.Colony.ChangeBillRemoved>
+  <Rimling.Colony.UndoRemoveBill>新しいタスクを削除する</Rimling.Colony.UndoRemoveBill>
+  <Rimling.Colony.UndoRestoreBill>タスクを元に戻す</Rimling.Colony.UndoRestoreBill>
+  <Rimling.Colony.PreviewDraft>{0}を徴兵</Rimling.Colony.PreviewDraft>
+  <Rimling.Colony.PreviewUndraft>{0}の徴兵を解除</Rimling.Colony.PreviewUndraft>
+  <Rimling.Colony.ChangeDrafted>{0}を徴兵したよ</Rimling.Colony.ChangeDrafted>
+  <Rimling.Colony.ChangeUndrafted>{0}の徴兵を解除したよ</Rimling.Colony.ChangeUndrafted>
+  <Rimling.Colony.UndoDraft>もう一度徴兵する</Rimling.Colony.UndoDraft>
+  <Rimling.Colony.UndoUndraft>徴兵を解除する</Rimling.Colony.UndoUndraft>
+  <Rimling.Colony.PreviewMove>{0}を{1}に向かわせる</Rimling.Colony.PreviewMove>
+  <Rimling.Colony.PreviewMoveDraft>（先に徴兵するね）</Rimling.Colony.PreviewMoveDraft>
+  <Rimling.Colony.ChangeMove>{0}が{1}へ移動中</Rimling.Colony.ChangeMove>
+  <Rimling.Colony.PreviewArea>{0}の制限エリア: {1}</Rimling.Colony.PreviewArea>
+  <Rimling.Colony.ChangeArea>{0}: 制限エリア {1} → {2}</Rimling.Colony.ChangeArea>
+  <Rimling.Colony.KindApparel>服装</Rimling.Colony.KindApparel>
+  <Rimling.Colony.KindFood>食事</Rimling.Colony.KindFood>
+  <Rimling.Colony.KindDrug>薬物</Rimling.Colony.KindDrug>
+  <Rimling.Colony.PreviewPolicy>{0}に{1}方針「{2}」を設定</Rimling.Colony.PreviewPolicy>
+  <Rimling.Colony.ChangePolicy>{0}: {1}方針 {2} → {3}</Rimling.Colony.ChangePolicy>
+  <Rimling.Colony.SpeedPaused>一時停止</Rimling.Colony.SpeedPaused>
+  <Rimling.Colony.SpeedNormal>標準</Rimling.Colony.SpeedNormal>
+  <Rimling.Colony.SpeedFast>高速</Rimling.Colony.SpeedFast>
+  <Rimling.Colony.SpeedSuperfast>超高速</Rimling.Colony.SpeedSuperfast>
+  <Rimling.Colony.PreviewSpeed>ゲーム速度を{0}に設定</Rimling.Colony.PreviewSpeed>
+  <Rimling.Colony.ChangeSpeed>ゲーム速度: {0} → {1}</Rimling.Colony.ChangeSpeed>
+  <Rimling.Colony.PreviewForbid>{0}を禁止</Rimling.Colony.PreviewForbid>
+  <Rimling.Colony.PreviewAllow>{0}を許可</Rimling.Colony.PreviewAllow>
+  <Rimling.Colony.ChangeForbid>禁止: {0}</Rimling.Colony.ChangeForbid>
+  <Rimling.Colony.ChangeAllow>許可: {0}</Rimling.Colony.ChangeAllow>
+  <Rimling.Colony.Act_harvest>収穫</Rimling.Colony.Act_harvest>
+  <Rimling.Colony.Act_cut>植物伐採</Rimling.Colony.Act_cut>
+  <Rimling.Colony.Act_chop_wood>木を伐採</Rimling.Colony.Act_chop_wood>
+  <Rimling.Colony.Act_mine>採掘</Rimling.Colony.Act_mine>
+  <Rimling.Colony.Act_deconstruct>解体</Rimling.Colony.Act_deconstruct>
+  <Rimling.Colony.Act_haul>運搬</Rimling.Colony.Act_haul>
+  <Rimling.Colony.Act_hunt>狩猟</Rimling.Colony.Act_hunt>
+  <Rimling.Colony.Act_tame>手懐け</Rimling.Colony.Act_tame>
+  <Rimling.Colony.Act_cancel>指示を取り消し</Rimling.Colony.Act_cancel>
+  <Rimling.Colony.PreviewDesignate>指示: {0} ({1}個の対象)</Rimling.Colony.PreviewDesignate>
+  <Rimling.Colony.ChangeDesignate>指示完了: {0} ({1}個の対象)</Rimling.Colony.ChangeDesignate>
+  <Rimling.Colony.WarnManhunter>気をつけて: {0}は狩猟時に反撃してくる可能性があるよ（確率 {1}）。</Rimling.Colony.WarnManhunter>
+  <Rimling.Colony.UndoDesignate>指示を取り消す</Rimling.Colony.UndoDesignate>
+  <Rimling.Colony.PreviewBlueprints>設計図を{0}個配置: {1}</Rimling.Colony.PreviewBlueprints>
+  <Rimling.Colony.PreviewReplaces>（既存の計画{0}個を置き換え）</Rimling.Colony.PreviewReplaces>
+  <Rimling.Colony.Shortage>{0}がまだ足りないよ: {1}個必要、在庫は{2}個。</Rimling.Colony.Shortage>
+  <Rimling.Colony.ChangeBlueprint>計画: {1}に{0}</Rimling.Colony.ChangeBlueprint>
+  <Rimling.Colony.ChangeBlueprints>設計図を{0}個配置したよ</Rimling.Colony.ChangeBlueprints>
+  <Rimling.Colony.UndoBlueprints>未建築の設計図を削除する</Rimling.Colony.UndoBlueprints>
+  <Rimling.Colony.PreviewRoom>{2}に{0}x{1}の部屋を建築: 壁は{3}製、ドアは{4}向き。</Rimling.Colony.PreviewRoom>
+  <Rimling.Colony.PreviewRoomFurniture>家具: {0}。</Rimling.Colony.PreviewRoomFurniture>
+  <Rimling.Colony.ChangeRoom>{2}に{0}x{1}の部屋を計画（設計図{3}個）</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewSpotShown>（Rimlingが場所を選んだよ。マップ上に枠線で表示されているよ。）</Rimling.Colony.PreviewSpotShown>
+  <Rimling.Colony.PreviewRoomBlock>{3}に1つの建物（{1}x{2}マス）として{0}部屋を建築: {4}。壁は{5}製。</Rimling.Colony.PreviewRoomBlock>
+  <Rimling.Colony.PreviewRoomBlockSingle>{2}に部屋（{0}x{1}マス）を建築: {3}。壁は{4}製。</Rimling.Colony.PreviewRoomBlockSingle>
+  <Rimling.Colony.PreviewRoomBlockFurniture>家具{0}点。</Rimling.Colony.PreviewRoomBlockFurniture>
+  <Rimling.Colony.ChangeRoomBlock>{3}に{0}部屋（{1}x{2}）を計画（設計図{4}個）</Rimling.Colony.ChangeRoomBlock>
+  <Rimling.Colony.RoleCount>{0}x {1}</Rimling.Colony.RoleCount>
+  <Rimling.Colony.Role_bedroom>個室</Rimling.Colony.Role_bedroom>
+  <Rimling.Colony.Role_barracks>大部屋</Rimling.Colony.Role_barracks>
+  <Rimling.Colony.Role_kitchen>調理室</Rimling.Colony.Role_kitchen>
+  <Rimling.Colony.Role_freezer>冷凍室</Rimling.Colony.Role_freezer>
+  <Rimling.Colony.Role_dining>食堂</Rimling.Colony.Role_dining>
+  <Rimling.Colony.Role_hospital>医務室</Rimling.Colony.Role_hospital>
+  <Rimling.Colony.Role_storage>備蓄室</Rimling.Colony.Role_storage>
+  <Rimling.Colony.Role_workshop>工作室</Rimling.Colony.Role_workshop>
+  <Rimling.Colony.Role_lab>研究室</Rimling.Colony.Role_lab>
+  <Rimling.Colony.Role_prison>囚人部屋</Rimling.Colony.Role_prison>
+  <Rimling.Colony.Role_other>部屋</Rimling.Colony.Role_other>
+  <Rimling.Colony.PreviewStockpile>{1}に{0}マスの備蓄ゾーンを作成</Rimling.Colony.PreviewStockpile>
+  <Rimling.Colony.PreviewGrowing>{1}に{2}用の{0}マスの農業ゾーンを作成</Rimling.Colony.PreviewGrowing>
+  <Rimling.Colony.ChangeZoneCreated>{0}を作成したよ（{1}マス）</Rimling.Colony.ChangeZoneCreated>
+  <Rimling.Colony.UndoZone>作成したゾーンを削除する</Rimling.Colony.UndoZone>
+  <Rimling.Colony.PreviewHomeAdd>ホームエリアに{0}マスを追加</Rimling.Colony.PreviewHomeAdd>
+  <Rimling.Colony.PreviewHomeRemove>ホームエリアから{0}マスを削除</Rimling.Colony.PreviewHomeRemove>
+  <Rimling.Colony.ChangeHomeAdd>ホームエリア: +{0}マス</Rimling.Colony.ChangeHomeAdd>
+  <Rimling.Colony.ChangeHomeRemove>ホームエリア: -{0}マス</Rimling.Colony.ChangeHomeRemove>
+</LanguageData>

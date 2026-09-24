@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.Adventure.PreviewProblem>이렇게는 안 돼요: {0}</Rimling.Adventure.PreviewProblem>
+  <Rimling.Adventure.PreviewProblemGeneric>이 단계는 잘 안 될 것 같아요. Rimling이 채팅으로 이유를 알려줄게요.</Rimling.Adventure.PreviewProblemGeneric>
+  <Rimling.Adventure.ListMore>{0} 외 {1}개 더</Rimling.Adventure.ListMore>
+  <Rimling.Adventure.CountOf>{0}× {1}</Rimling.Adventure.CountOf>
+  <Rimling.Adventure.On>켜짐</Rimling.Adventure.On>
+  <Rimling.Adventure.Off>꺼짐</Rimling.Adventure.Off>
+  <Rimling.Adventure.PreviewTrade>거래 창에 입력해 둘게요 (확인은 거기서 직접 해주세요): {0}.</Rimling.Adventure.PreviewTrade>
+  <Rimling.Adventure.TradeBuy>{0} 구매</Rimling.Adventure.TradeBuy>
+  <Rimling.Adventure.TradeSell>{0} 판매</Rimling.Adventure.TradeSell>
+  <Rimling.Adventure.TradeGift>{0} 선물</Rimling.Adventure.TradeGift>
+  <Rimling.Adventure.TradeNothing>변경 없음</Rimling.Adventure.TradeNothing>
+  <Rimling.Adventure.TradeYouPay>은 {0}개를 지불해요.</Rimling.Adventure.TradeYouPay>
+  <Rimling.Adventure.TradeYouGet>은 {0}개를 받아요.</Rimling.Adventure.TradeYouGet>
+  <Rimling.Adventure.TradeYouPayFavor>왕실 호의 {0}을 지불해요.</Rimling.Adventure.TradeYouPayFavor>
+  <Rimling.Adventure.TradeYouGetFavor>왕실 호의 {0}을 받아요.</Rimling.Adventure.TradeYouGetFavor>
+  <Rimling.Adventure.PreviewTradeReset>거래 창의 모든 수량을 0으로 초기화해요</Rimling.Adventure.PreviewTradeReset>
+  <Rimling.Adventure.ChangeTradeBuy>거래 창: {0}× {1} 구매</Rimling.Adventure.ChangeTradeBuy>
+  <Rimling.Adventure.ChangeTradeSell>거래 창: {0}× {1} 판매</Rimling.Adventure.ChangeTradeSell>
+  <Rimling.Adventure.ChangeTradeGift>거래 창: {0}× {1} 선물</Rimling.Adventure.ChangeTradeGift>
+  <Rimling.Adventure.ChangeTradeClear>거래 창: {0} 다시 0으로</Rimling.Adventure.ChangeTradeClear>
+  <Rimling.Adventure.ChangeTradeReset>거래 창 초기화 완료 ({0}개 항목)</Rimling.Adventure.ChangeTradeReset>
+  <Rimling.Adventure.UndoTrade>거래 창의 이전 수량으로 되돌리기</Rimling.Adventure.UndoTrade>
+  <Rimling.Adventure.PreviewAcceptQuest>“{0}” 퀘스트 수락하기</Rimling.Adventure.PreviewAcceptQuest>
+  <Rimling.Adventure.PreviewAcceptQuestReward>다음 보상으로 “{0}” 퀘스트 수락하기: {1}</Rimling.Adventure.PreviewAcceptQuestReward>
+  <Rimling.Adventure.PreviewAcceptQuestBy>({0}이(가) 수락)</Rimling.Adventure.PreviewAcceptQuestBy>
+  <Rimling.Adventure.ChangeAcceptQuest>퀘스트 수락됨: {0}</Rimling.Adventure.ChangeAcceptQuest>
+  <Rimling.Adventure.PreviewDeclineQuest>“{0}” 퀘스트 제안 거절하기 (목록에서 사라져요)</Rimling.Adventure.PreviewDeclineQuest>
+  <Rimling.Adventure.ChangeDeclineQuest>퀘스트 제안 거절됨: {0}</Rimling.Adventure.ChangeDeclineQuest>
+  <Rimling.Adventure.UndoDeclineQuest>퀘스트 제안 다시 표시하기</Rimling.Adventure.UndoDeclineQuest>
+  <Rimling.Adventure.PreviewFormCaravan>{0}(으)로 상단을 구성해 {1}(으)로 보내기</Rimling.Adventure.PreviewFormCaravan>
+  <Rimling.Adventure.PreviewFormCaravanNoDest>{0}(으)로 상단 구성하기 (정착지 옆 세계 지도에서 대기해요)</Rimling.Adventure.PreviewFormCaravanNoDest>
+  <Rimling.Adventure.PreviewCaravanItems>챙길 짐: {0}.</Rimling.Adventure.PreviewCaravanItems>
+  <Rimling.Adventure.ChangeFormCaravan>상단 짐 꾸리는 중: {0}</Rimling.Adventure.ChangeFormCaravan>
+  <Rimling.Adventure.UndoFormCaravan>상단 준비 취소하기</Rimling.Adventure.UndoFormCaravan>
+  <Rimling.Adventure.PreviewSendCaravan>{0}을(를) {1}(으)로 보내기</Rimling.Adventure.PreviewSendCaravan>
+  <Rimling.Adventure.PreviewSendCaravanAction>{0}: {1}</Rimling.Adventure.PreviewSendCaravanAction>
+  <Rimling.Adventure.ChangeSendCaravan>{0}이(가) {1}(으)로 이동 중</Rimling.Adventure.ChangeSendCaravan>
+  <Rimling.Adventure.UndoSendCaravan>상단의 이전 경로 복원하기</Rimling.Adventure.UndoSendCaravan>
+  <Rimling.Adventure.PreviewAddOperation>{0}의 수술 예약하기: {1}</Rimling.Adventure.PreviewAddOperation>
+  <Rimling.Adventure.PreviewOperationRisk>조심해요. {0}에게 위험한 수술이에요. 정말 원할 때만 수락해 주세요.</Rimling.Adventure.PreviewOperationRisk>
+  <Rimling.Adventure.ChangeAddOperation>{0}: 수술 예약됨: {1}</Rimling.Adventure.ChangeAddOperation>
+  <Rimling.Adventure.UndoAddOperation>예약된 수술 취소하기</Rimling.Adventure.UndoAddOperation>
+  <Rimling.Adventure.PreviewRemoveOperation>{0}의 예약된 수술 취소하기: {1}</Rimling.Adventure.PreviewRemoveOperation>
+  <Rimling.Adventure.ChangeRemoveOperation>{0}: 수술 취소됨: {1}</Rimling.Adventure.ChangeRemoveOperation>
+  <Rimling.Adventure.UndoRemoveOperation>수술 다시 예약하기</Rimling.Adventure.UndoRemoveOperation>
+  <Rimling.Adventure.PreviewDraftAll>소집: {0}</Rimling.Adventure.PreviewDraftAll>
+  <Rimling.Adventure.PreviewUndraftAll>소집 해제: {0}</Rimling.Adventure.PreviewUndraftAll>
+  <Rimling.Adventure.ChangeDrafted>{0} 소집됨</Rimling.Adventure.ChangeDrafted>
+  <Rimling.Adventure.ChangeUndrafted>{0} 소집 해제됨</Rimling.Adventure.ChangeUndrafted>
+  <Rimling.Adventure.UndoUndraft>다시 소집 해제하기</Rimling.Adventure.UndoUndraft>
+  <Rimling.Adventure.UndoDraft>다시 소집하기</Rimling.Adventure.UndoDraft>
+  <Rimling.Adventure.PreviewMoveTo>{0}을(를) {1}(으)로 이동시키기</Rimling.Adventure.PreviewMoveTo>
+  <Rimling.Adventure.PreviewRetreat>{0}: {1}(으)로 후퇴</Rimling.Adventure.PreviewRetreat>
+  <Rimling.Adventure.PreviewRetreatHome>{0}: 기지로 후퇴</Rimling.Adventure.PreviewRetreatHome>
+  <Rimling.Adventure.PreviewMoveDraft>(소집되지 않은 대상은 먼저 소집돼요.)</Rimling.Adventure.PreviewMoveDraft>
+  <Rimling.Adventure.ChangeMove>{0} → {1}</Rimling.Adventure.ChangeMove>
+  <Rimling.Adventure.PreviewAttack>{0}: {1} 공격</Rimling.Adventure.PreviewAttack>
+  <Rimling.Adventure.ChangeAttack>{0}이(가) {1} 공격 중</Rimling.Adventure.ChangeAttack>
+  <Rimling.Adventure.ChangeApproach>{0}이(가) {1}의 사거리로 접근 중</Rimling.Adventure.ChangeApproach>
+  <Rimling.Adventure.PreviewTakeCover>{0}: 엄폐하기</Rimling.Adventure.PreviewTakeCover>
+  <Rimling.Adventure.ChangeCover>{0}이(가) {1}에서 엄폐 중 (엄폐율 {2}%)</Rimling.Adventure.ChangeCover>
+  <Rimling.Adventure.PreviewFireAtWill>{0} 자유 사격: {1}</Rimling.Adventure.PreviewFireAtWill>
+  <Rimling.Adventure.ChangeFireAtWill>{0}: 자유 사격 {1}</Rimling.Adventure.ChangeFireAtWill>
+  <Rimling.Adventure.UndoFireAtWill>자유 사격 설정을 이전대로 되돌리기</Rimling.Adventure.UndoFireAtWill>
+</LanguageData>

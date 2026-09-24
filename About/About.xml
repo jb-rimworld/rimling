@@ -9,41 +9,41 @@
   </supportedVersions>
   <description>Somewhere in the wreckage of your drop pod, something small woke up.
 
-Rimling is a little companion creature that lives on your screen — from the main menu to the last spaceship launch. It wanders along the edges of your screen, naps when it gets bored, runs away from your mouse, squeaks when poked, and panics with you when the raiders come. And when you talk to it, it talks back.
+Rimling is a little companion creature that lives on your screen, from the main menu to the last ship launch. It wanders along the screen edges, naps when bored, dodges your mouse and panics with you when the raiders come. And when you talk to it, it talks back.
 
-Under the fluff (or the metal plating) sits a real AI that can see your colony the way the game sees it — not through screenshots, but directly. So it can actually help:
+Under the fluff (or the metal plating) sits a real AI that reads your colony directly from the game, so it can actually help.
 
 WHAT RIMLING CAN DO
-- Chat with you by text — or by voice, if your system allows a microphone. It can answer out loud or in cute babble.
-- Explain your colony: "Why is everyone starving when the freezer is full?" It checks doors, zones, food policies and work assignments, then points at the problem.
-- Do the busywork on request: work priorities, bills, research, zones, stockpiles, drafting, schedules, policies, blueprints — all at once, in one go.
-- Help you build a new game: describe the colony you dream of and it sets up the scenario, ideoligion, xenotype and starting colonists with you.
+- Chat by text, and on Windows also by push-to-talk. It answers in babble, with your computer's voice, or with a real AI voice.
+- Explain your colony: "Why is everyone starving when the freezer is full?"
+- Do the busywork you ask for: work priorities, bills, research, zones, stockpiles, compact buildings, drafting and policies.
+- Help with trade, caravans, quests, operations and fights. It offers help when the moment comes, and you confirm.
+- Set up a new game with you by chat: scenario, storyteller, world, landing site, ideoligion, xenotype and colonists.
+- Look at an in-game screenshot when it needs to. This is never automatic, and you can switch it off.
 - Remember your colony's story across the save.
-- If you allow it: character editing, gifts, events and other god powers. Destructive powers are locked unless you unlock them.
 
 YOU STAY IN CHARGE
-- On demand (default): it only acts when you ask.
-- Curious: it wakes up when something important happens and comments — nothing more.
-- Random: now and then it pops up with a tip, a joke or a slightly suspicious deal.
-- Autopilot: it plays your colony for you. Stop anytime.
-Every change is shown as a plan you can accept or decline first (or switch to "just do it"), and most changes can be undone with one click.
+- Permissions: Watch only, Help (default), Cheat powers, or Cheat plus dangerous powers (locked until you unlock them).
+- Approval: Always ask, Auto (only what you clearly asked for goes through) or Always allow. Approve, decline or allow everything for a few minutes, right at the creature.
+- Most changes can be undone with one click under "What Rimling did".
+- Modes: Only when asked (default), Curious, Chatty, Autopilot, or a temporary autopilot for a few minutes.
+- Personalities: Friendly, Good, Evil, Sneaky, Chaotic, Caring, Sarcastic, Royal.
 
 THREE WAYS TO POWER ITS BRAIN
-- One OpenRouter key for everything (thinking, listening, speaking). Rimling suggests cheap, fast models for you. Typical cost: a fraction of a cent per answer.
-- Your existing AI subscription: Claude Code, Codex (ChatGPT) or Google Antigravity installed on your computer.
-- Your own providers for text, listening and speech separately.
-Without any AI it's still a pet — it just can't think very hard.
+- OpenRouter: one prepaid key for thinking, listening and speaking. A normal answer usually costs a fraction of a cent, with hourly and daily caps.
+- Your existing subscription: Claude Code, Codex (ChatGPT), Google Antigravity or Qwen Code installed on your computer. Claude Code also works with Claude-compatible providers (GLM, MiniMax, DeepSeek, Kimi).
+- Your own OpenAI-compatible providers, including local models.
+Without any AI it is still a pet.
 
 CREATURES
-Pip the archotech fragment, Muffy the muffalo calf and Scuttle the scrap crab. Other mods can add more (CompanionSkinDef).
+Pip the archotech fragment, Muffy the muffalo calf, Scuttle the scrap crab, Boomy the boomalope calf, Blip the mechanoid drone and Thrumble the thrumbo calf. Other mods can add more (CompanionSkinDef).
 
 NOTES
-- Your colony data is sent to the AI service you choose. Keys are stored in RimWorld's config folder on your computer.
-- macOS does not give RimWorld microphone access; Rimling then simply uses typing.
-- Optional: RimBridgeServer lets Rimling operate modded windows it has no dedicated tools for.
-- Safe to add to existing saves.
-
-Requires Harmony.</description>
+- Your colony data only goes to the AI service you choose. There is no telemetry. Keys stay in RimWorld's config folder on your computer.
+- On macOS RimWorld cannot use the microphone, so you type.
+- Optional: RimBridgeServer lets Rimling operate modded windows it has no tool for.
+- Interface in English and German, plus machine translations: French, Spanish, Russian, Chinese (Simplified, Traditional), Japanese, Korean, Polish, Portuguese (Brazil), Italian, Turkish, Ukrainian.
+- Safe to add to existing saves. Requires Harmony.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

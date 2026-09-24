@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.ActionLog.ManyChanges>{0} değişiklik</Rimling.ActionLog.ManyChanges>
+  <Rimling.ActionLog.NothingToUndo>Burada geri alınacak bir şey kalmadı.</Rimling.ActionLog.NothingToUndo>
+  <Rimling.ActionLog.Undone>Geri alındı: {0}</Rimling.ActionLog.Undone>
+</LanguageData>
