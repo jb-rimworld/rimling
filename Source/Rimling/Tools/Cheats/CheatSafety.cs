@@ -127,6 +127,13 @@ namespace Rimling.Tools.Cheats
                     if (!IsHarmlessCondition(gc)) tier = ToolTier.Destructive;
                     break;
                 }
+                case "set_weather":
+                {
+                    string n = args.GetString("defName", null);
+                    var w = CheatCommon.DefOrLabel<WeatherDef>(n);
+                    if (w != null && !IsHarmlessWeather(w)) tier = ToolTier.Destructive;
+                    break;
+                }
                 case "spawn_pawns":
                     if (string.Equals((args.GetString("mode", "") ?? "").Trim(), "hostile", StringComparison.OrdinalIgnoreCase)) tier = ToolTier.Destructive;
                     break;
@@ -143,6 +150,18 @@ namespace Rimling.Tools.Cheats
                 }
             }
             return (int)tier > (int)def.Tier ? tier : def.Tier;
+        }
+
+        // Weather without lightning, fire or damage. WeatherDef.isBad is not enough (vanilla DryThunderstorm has
+        // isBad = false but starts fires), so anything with weather events (lightning) or a storm/flash name counts.
+        public static bool IsHarmlessWeather(WeatherDef w)
+        {
+            if (w == null) return false;
+            if (w.isBad) return false;
+            try { if (w.eventMakers != null && w.eventMakers.Count > 0) return false; } catch { return false; }
+            string n = (w.defName ?? "").ToLowerInvariant();
+            if (n.Contains("thunder") || n.Contains("flash") || n.Contains("storm") || n.Contains("lightning") || n.Contains("toxic") || n.Contains("acid")) return false;
+            return true;
         }
 
         public static string GameOverRefusal(string defName) =>

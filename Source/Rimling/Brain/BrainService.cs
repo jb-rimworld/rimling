@@ -125,6 +125,14 @@ namespace Rimling.Brain
         }
 
         // Silently stops a running autopilot cycle (the temporary autopilot was stopped by the player or the game changed).
+        // The temporary autopilot ended while one of its turns runs: that turn may still answer, but not change anything.
+        internal void RevokeActiveAutopilotMutations()
+        {
+            var job = active;
+            if (job == null || job.Kind != TurnKind.Autopilot) return;
+            try { job.LocalTurn?.RevokeMutations(); job.AgentTurn?.RevokeMutations(); } catch { }
+        }
+
         internal void AbortActiveAutopilot()
         {
             if (active != null && active.Kind == TurnKind.Autopilot) AbortActiveWake();
@@ -194,7 +202,9 @@ namespace Rimling.Brain
         }
 
         // MAIN THREAD. The player said yes to a help offer: a focused turn with the offer's prompt (English).
-        internal void StartOfferTurn(string prompt, string question)
+        // kind (HelpOffers): "Trade" may only fill in/clear the trade screen (the player still presses the button),
+        // "Caravan"/"Quest" are advice only; nothing else can change the game from an offer turn.
+        internal void StartOfferTurn(string prompt, string question, string kind = null)
         {
             SyncContext();
             if (Busy && active.Kind != TurnKind.Chat) AbortActiveWake();   // the player's choice goes first
@@ -206,6 +216,12 @@ namespace Rimling.Brain
             var job = NewJob(TurnKind.Chat, backend, fallback);
             job.Source = InputSource.System;
             job.IsOffer = true;
+            if (kind == "Trade")
+            {
+                job.Policy = ToolPolicy.ReadsPlusListed;
+                job.AllowedMutations = new HashSet<string> { "propose_trade", "reset_trade" };
+            }
+            else job.Policy = ToolPolicy.ReadsOnly;
             string shortText = BrainText.OneLine(prompt, 160);
             job.HistoryUserText = shortText;
             int turns = s != null ? Math.Max(0, s.historyTurns) : 16;
@@ -607,7 +623,8 @@ namespace Rimling.Brain
             planJob = null;
             job.PlanResolvedByCallback = true;
             bool accepted = plan != null && plan.Decision == true;
-            if (accepted && plan.AcceptAll) job.AutoApprove = true;
+            // Timed trust is re-checked per call (PlanBroker.NeedsApproval); only a trust-less "all" latches the turn.
+            if (accepted && plan.AcceptAll && plan.TrustMinutesGranted <= 0) job.AutoApprove = true;
             if (accepted && plan.TrustMinutesGranted > 0)
                 Presenter.Entry("system", "Rimling.Brain.PlanAcceptedTrust".Translate(plan.TrustMinutesGranted).Resolve());
             else Presenter.SystemEntry(accepted ? "Rimling.Brain.PlanAccepted" : "Rimling.Brain.PlanDeclined");

@@ -101,6 +101,7 @@ namespace Rimling.Brain
             if (minutes <= 0f || float.IsNaN(minutes)) minutes = RimlingMod.Settings?.TempAutopilotMinutesClamped ?? 10f;
             minutes = Math.Max(1f, Math.Min(240f, minutes));
             string goal = BrainText.OneLine(BrainText.StripControl(XmlSafe.Clean(a?.GetString("goal") ?? "")), 300);
+            if (ctx.DryRun) return ToolResult.Success("(dry run) Would start the temporary autopilot for " + BrainText.Inv(minutes, "0.#") + " minute(s). Nothing was started.");
             svc.StartTemporaryAutopilot(minutes, goal);
             return ToolResult.Success("Temporary autopilot is on for " + BrainText.Inv(minutes, "0.#") + " minute(s) of play" +
                                       (goal.Length > 0 ? " (goal: " + goal + ")" : "") +
@@ -114,6 +115,8 @@ namespace Rimling.Brain
             if (!OwnFullTurn(ctx)) return ToolResult.Fail("not_allowed", "Only Rimling itself can stop its temporary autopilot.");
             if (!svc.Modes.TempActive) return ToolResult.Success("The temporary autopilot was not running.");
             string reason = BrainText.OneLine(BrainText.StripControl(XmlSafe.Clean(a?.GetString("reason") ?? "")), 200);
+            if (ctx.DryRun) return ToolResult.Success("(dry run) Would stop the temporary autopilot. Nothing was stopped.");
+            if (ctx.Turn.Caller == ToolCaller.Autopilot) ctx.Turn.RevokeMutations();
             svc.Modes.StopTemporary(ctx.Turn.Caller == ToolCaller.Autopilot ? TempStop.GoalReached : TempStop.Asked, reason);
             return ToolResult.Success("Temporary autopilot stopped. Everything is back to the normal mode.");
         }
@@ -134,6 +137,16 @@ namespace Rimling.Brain
             if ((int)def.Tier > (int)ToolTier.Cheat) return ToolResult.Fail("not_allowed", "Too big for a prank.");
             var args = a["args"];
             if (args == null || !args.IsObject) args = JsonValue.NewObject();
+            // A secret cannot ask the player first: a prank that requests approval is refused, never run hidden.
+            if (a.GetBool("confirm") || args.GetBool("confirm"))
+                return ToolResult.Fail("not_allowed", "A secret prank cannot ask the player first. Ask openly with the normal tool instead, or skip it.");
+            // The concrete call must stay harmless (no lightning weather, harmful incident/condition or hostile pawns),
+            // even when Destructive powers are on: a hidden action must never hurt the colony.
+            var tierOf = ToolRegistry.EffectiveTierOf;
+            if (tierOf == null) return ToolResult.Fail("unavailable", "Pranks are not available right now.");
+            var eff = tierOf(tool, args, out var effErr);
+            if (eff == null) return ToolResult.Fail("invalid_args", effErr ?? "Not possible.");
+            if ((int)eff.Value > (int)ToolTier.Cheat) return ToolResult.Fail("not_allowed", "Too harmful for a prank: pranks must stay harmless (no lightning, fires, raids, sickness or injuries).");
             if (tool == "spawn_pawns")
             {
                 string why = CheckAnimals(args);

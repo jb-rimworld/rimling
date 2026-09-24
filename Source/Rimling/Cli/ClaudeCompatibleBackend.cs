@@ -33,7 +33,10 @@ namespace Rimling.Cli
             env["CLAUDE_CONFIG_DIR"] = dir;
         }
 
-        protected override bool TrustsReportedCost => false;
+        protected override bool TrustsReportedCost => false;   // Claude's price table, not the provider's
+
+        // API keys of these providers bill per use unless the player says it is a flat coding plan.
+        public override bool BillsPerUse => RimlingMod.Settings?.cliCompatMetered ?? true;
 
         protected override string SessionEnvKey() => CliCompat.Fingerprint(RimlingMod.Settings);
     }

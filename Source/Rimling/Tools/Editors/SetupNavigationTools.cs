@@ -96,6 +96,8 @@ namespace Rimling.Tools.Editors
             return ToolResult.Success(state + " (waited " + ((int)sw.Elapsed.TotalSeconds) + " s)");
         }
 
+        static PlanetTile lastChosenSite = PlanetTile.Invalid;
+
         static Page TopPage(out string error)
         {
             error = null;
@@ -131,6 +133,10 @@ namespace Rimling.Tools.Editors
                     if (CanDoNextM == null || DoNextM == null) return ToolResult.Fail("unavailable", "Page navigation is not available in this game version.");
                     // An edited scenario would ask "save it first?" in a dialog; the tool continues without saving a
                     // scenario file (the edited copy is still used for this game), like answering "No".
+                    // The world selector sometimes drops a programmatic selection (e.g. after a click elsewhere);
+                    // re-apply the site Rimling chose so Next does not fail with "Please select a site".
+                    if (p is Page_SelectStartingSite && lastChosenSite.Valid && Find.WorldInterface != null && !Find.WorldInterface.SelectedTile.Valid)
+                    { try { Find.WorldInterface.SelectedTile = lastChosenSite; } catch { } }
                     if (p is Page_ScenarioEditor && NeedsSave != null) { try { NeedsSave(p as Page_ScenarioEditor) = false; } catch { } }
                     // CanDoNext shows the page's own message when something is missing; collect it for the model.
                     bool ok = (bool)CanDoNextM.Invoke(p, null);
@@ -197,6 +203,7 @@ namespace Rimling.Tools.Editors
             if (!found.Valid) return ToolResult.Fail("not_found", biome == null ? "No valid landing site found." : "No valid landing site with biome '" + biome.label + "' found on this world. Try another biome or no biome.");
             var old = Find.WorldInterface.SelectedTile;
             Find.WorldInterface.SelectedTile = found;
+            lastChosenSite = found;
             try { Find.WorldCameraDriver?.JumpTo(found); } catch { }
             var tile = Find.WorldGrid[found];
             string desc = (tile.PrimaryBiome?.LabelCap.ToString() ?? "?");

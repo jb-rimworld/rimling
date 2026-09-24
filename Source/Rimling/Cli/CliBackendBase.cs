@@ -36,6 +36,8 @@ namespace Rimling.Cli
         public string Id => CliKinds.BackendId(Kind);
         public string DisplayName => CliKinds.DisplayName(Kind);
         public bool DrivesToolsItself => true;
+        // Subscription CLIs (Claude, Codex, agy) are flat; see ClaudeCompatibleBackend / QwenCodeBackend.
+        public virtual bool BillsPerUse => false;
         protected string Name => CliKinds.DisplayName(Kind);
 
         // ---------------- subclass hooks ----------------
@@ -273,6 +275,15 @@ namespace Rimling.Cli
             return r;
         }
 
+        // Pay-per-use providers without a reported price: a deliberately high estimate (1 $ per million input tokens,
+        // 0.10 $ cached, 4 $ output; above the listed prices of MiniMax, GLM, Kimi, DeepSeek and Qwen in 09/2026), so
+        // the spending caps stop too early rather than too late.
+        static double EstimateCost(CliTurnResult r)
+        {
+            double cached = Math.Max(0, r.CachedTokens), input = Math.Max(0, r.InputTokens - r.CachedTokens), output = Math.Max(0, r.OutputTokens);
+            return Math.Round((input * 1.0 + cached * 0.1 + output * 4.0) / 1000000.0, 6);
+        }
+
         LlmResponse ToResponse(CliTurnResult r, CliSessionSpec spec)
         {
             var resp = new LlmResponse
@@ -282,7 +293,7 @@ namespace Rimling.Cli
                 InputTokens = r.InputTokens,
                 OutputTokens = r.OutputTokens,
                 CachedTokens = r.CachedTokens,
-                CostUsd = r.CostKnown ? r.CostUsd : 0,
+                CostUsd = r.CostKnown ? r.CostUsd : (BillsPerUse ? EstimateCost(r) : 0),
                 CostIsEstimate = !r.CostKnown,
                 ModelUsed = r.Model ?? spec.Model,
                 SessionId = r.SessionId,

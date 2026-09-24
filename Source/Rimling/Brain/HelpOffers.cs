@@ -151,7 +151,7 @@ namespace Rimling.Brain
                 }
                 if (kind == "Trade" && !WindowOpen<Dialog_Trade>()) { brain.Presenter.SystemEntry("Rimling.Brain.Offer.TooLate"); return; }
                 if (kind == "Caravan" && !WindowOpen<Dialog_FormCaravan>()) { brain.Presenter.SystemEntry("Rimling.Brain.Offer.TooLate"); return; }
-                brain.StartOfferTurn(prompt, question);
+                brain.StartOfferTurn(prompt, question, kind);
             }
             catch (Exception e) { BrainLog.Exception("accept offer", e); }
         }

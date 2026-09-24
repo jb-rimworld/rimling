@@ -531,4 +531,6 @@
   <Rimling.UI.Personality.sarcastic.Desc>Trockener Witz und Augenrollen. Hilft trotzdem, mit Kommentar.</Rimling.UI.Personality.sarcastic.Desc>
   <Rimling.UI.Personality.royal>Königlich</Rimling.UI.Personality.royal>
   <Rimling.UI.Personality.royal.Desc>Redet wie ein Adliger, nennt dich "Eure Majestät" und liebt große Pläne.</Rimling.UI.Personality.royal.Desc>
+  <Rimling.UI.S2.Compat.Metered>Wird pro Nutzung abgerechnet (API-Schlüssel) — auf die Ausgabengrenzen anrechnen</Rimling.UI.S2.Compat.Metered>
+  <Rimling.UI.S2.Compat.MeteredTip>An: Jede Antwort kostet Geld auf deinem Anbieterkonto; Rimling rechnet eine (eher hohe) Schätzung auf deine Tages-/Monatsgrenze an. Aus: Dein Schlüssel ist ein pauschaler Coding-Plan.</Rimling.UI.S2.Compat.MeteredTip>
 </LanguageData>

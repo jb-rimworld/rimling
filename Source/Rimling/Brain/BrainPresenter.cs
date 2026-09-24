@@ -353,7 +353,7 @@ namespace Rimling.Brain
         // calls run on the player's subscription. Decided by the backend the turn is actually using,
         // NOT by settings.billingPath: a CLI turn that failed over to a paid fallback (CLI -> OpenRouter)
         // must hit the caps like any other paid turn.
-        public static bool CountsAsMoney(TurnJob job) => job == null || !job.IsCli;
+        public static bool CountsAsMoney(TurnJob job) => job == null || job.Backend == null || !job.IsCli || job.Backend.BillsPerUse;
 
         // job.CostUsd only holds money spent on paid backends, so CLI turns show no cost.
         static double EntryCost(TurnJob job) => job.CostUsd;

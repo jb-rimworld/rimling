@@ -89,13 +89,17 @@ namespace Rimling.Brain
                     var a = entry?["args"];
                     if (a == null || !a.IsObject) a = JsonValue.NewObject();
                     u.Items.Add(new CallItem { Tool = tool, Args = a, Def = ToolRegistry.Get(tool) });
+                    if (confirm && tool == PrankTool) u.ParseError = SecretConfirmRefusal;
                 }
                 return u;
             }
 
             u.Items.Add(new CallItem { Tool = name, Args = args, Def = ToolRegistry.Get(name) });
+            if (confirm && name == PrankTool) u.ParseError = SecretConfirmRefusal;
             return u;
         }
+
+        public const string SecretConfirmRefusal = "A secret prank cannot ask the player first (confirm). Ask openly with the normal tool instead, or skip it.";
 
         public static bool IsApprovalExempt(CallUnit u)
         {

@@ -351,7 +351,7 @@ namespace Rimling.Brain
         static void Account(TurnJob job, ILlmBackend backend, LlmResponse r)
         {
             if (r == null) return;
-            if (backend != null && !backend.DrivesToolsItself) job.AddPaidCost(r.CostUsd);
+            if (backend != null && (!backend.DrivesToolsItself || backend.BillsPerUse)) job.AddPaidCost(r.CostUsd);
             if (r.CostIsEstimate) job.CostIsEstimate = true;
             if (!string.IsNullOrEmpty(r.ModelUsed)) job.ModelUsed = r.ModelUsed;
         }

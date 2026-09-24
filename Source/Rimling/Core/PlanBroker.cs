@@ -192,7 +192,9 @@ namespace Rimling.Core
                 cb = onResolved;
                 p.AcceptAll = accept && trustMinutes > 0;
                 // "Do all of it" on an MCP card trusts the rest of that agent turn only (never other clients).
-                if (p.AcceptAll && p.Waiter != null && p.Turn != null && !p.Turn.Ended) trustTurn = p.Turn;
+                // Time trust (own brain) is checked against its deadline before every later call, so expiry and
+                // "end now" take effect mid-turn; only cards that cannot grant time trust latch the whole turn.
+                if (p.AcceptAll && !CanGrantTrust(p) && p.Waiter != null && p.Turn != null && !p.Turn.Ended) trustTurn = p.Turn;
                 if (p.AcceptAll && CanGrantTrust(p))
                 {
                     int minutes = Math.Min(240, Math.Max(1, trustMinutes));

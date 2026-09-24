@@ -43,6 +43,11 @@ namespace Rimling.Core
             return ToolScope.MainMenu;
         }
 
+        // The permission a concrete call really needs (Cheat tools can step up to Destructive for harmful arguments).
+        // Set by the Cheats module (CheatSafety.EffectiveTier); null = only the static ToolDef.Tier is known.
+        public delegate ToolTier? EffectiveTierFn(string tool, JsonValue args, out string error);
+        public static EffectiveTierFn EffectiveTierOf;
+
         public static bool TierAllowed(ToolTier tier, out string why)
         {
             var s = RimlingMod.Settings;

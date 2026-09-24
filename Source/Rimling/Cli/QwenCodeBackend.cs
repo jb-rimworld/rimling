@@ -26,6 +26,12 @@ namespace Rimling.Cli
     // environment variables). Rimling only reads whether that happened (QwenSetup) and never writes qwen's files.
     public sealed class QwenCodeBackend : CliBackendBase
     {
+        // Qwen OAuth is a free/flat login; any API-key setup (DashScope, OpenAI-compatible, OpenRouter …) bills per use.
+        public override bool BillsPerUse
+        {
+            get { try { QwenSetup.Configured(out var at); return at != "qwen-oauth"; } catch { return true; } }
+        }
+
         const string PromptFile = "system-prompt.md";
         const string InitId = "rimling-init";
 

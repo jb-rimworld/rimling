@@ -59,6 +59,11 @@ namespace Rimling.Core
         public bool OutOfActions => ActionsDone >= MaxActions;
         internal void MarkEnded() { ended = true; }
 
+        // Any thread. From now on the turn may only look and answer (e.g. its temporary autopilot ended mid-turn).
+        volatile bool mutationsRevoked;
+        public bool MutationsRevoked => mutationsRevoked;
+        public void RevokeMutations() { mutationsRevoked = true; }
+
         // Any thread. Would the turn's policy allow a real (non-dry-run) change with this tool at all? null = yes.
         // apply_actions itself is only a container: its items are checked one by one.
         public ToolResult PolicyBlock(ToolDef def)
@@ -67,6 +72,8 @@ namespace Rimling.Core
             if (def != null && def.Name == RememberTool && Policy != AgentTurnPolicy.Full)
                 return ToolResult.Fail("not_allowed", "Notes can only be saved while talking with the player, not in this moment.");
             if (def == null || !def.Mutates || def.Name == BatchTool) return null;
+            if (mutationsRevoked)
+                return ToolResult.Fail("not_allowed", "The temporary autopilot has ended: do not change anything more. Just tell the player briefly what you did.");
             switch (Policy)
             {
                 case AgentTurnPolicy.ReadsOnly:

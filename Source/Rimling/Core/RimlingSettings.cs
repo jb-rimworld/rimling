@@ -68,6 +68,7 @@ namespace Rimling.Core
         public string cliCompatPreset = "minimax";    // CliCompatPresets id: minimax | zai | moonshot | deepseek | custom
         public string cliCompatBaseUrl = "";          // only used with preset "custom" (CliCompatPresets.EffectiveBaseUrl)
         public string cliCompatKey = "";
+        public bool cliCompatMetered = true;          // the compatible provider bills per use (API key), not a flat coding plan
 
         // ---- custom providers (OpenAI-compatible) ----
         public string customTextBaseUrl = "", customTextKey = "", customTextModel = "";
@@ -257,6 +258,7 @@ namespace Rimling.Core
             Scribe_Values.Look(ref cliAgyEffort, "cliAgyEffort", "");
             Scribe_Values.Look(ref cliQwenModel, "cliQwenModel", "");
             Scribe_Values.Look(ref cliCompatModel, "cliCompatModel", "");
+            Scribe_Values.Look(ref cliCompatMetered, "cliCompatMetered", true);
             Scribe_Values.Look(ref cliCompatEffort, "cliCompatEffort", "");
             Scribe_Values.Look(ref cliCompatPreset, "cliCompatPreset", "minimax");
             Scribe_Values.Look(ref cliCompatBaseUrl, "cliCompatBaseUrl", "");

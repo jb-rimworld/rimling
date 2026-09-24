@@ -32,6 +32,7 @@ namespace Rimling.Llm
         public string Id => IsOpenRouter ? "openrouter" : "custom";
         public string DisplayName => LlmText.Get(IsOpenRouter ? "Rimling.Llm.Backend.OpenRouter" : "Rimling.Llm.Backend.Custom");
         public bool DrivesToolsItself => false;
+        public bool BillsPerUse => true;
 
         public void Reset() { lock (gate) { replay.Clear(); replayOrder.Clear(); } }
         public void Shutdown() => Reset();

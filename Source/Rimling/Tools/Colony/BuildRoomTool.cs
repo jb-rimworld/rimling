@@ -86,6 +86,13 @@ namespace Rimling.Tools.Colony
             return false;
         }
 
+        static bool PlannedDoor(IntVec3 c, Map map)
+        {
+            foreach (var t in c.GetThingList(map))
+                if ((t is Blueprint_Build || t is Frame) && t.def.entityDefToBuild is ThingDef td && td.IsDoor) return true;
+            return false;
+        }
+
         // ---------------- planning ----------------
         static ToolResult Plan(JsonValue a, out RoomPlan plan, bool forPreview)
         {
@@ -248,7 +255,8 @@ namespace Rimling.Tools.Colony
                 bool isDoor = c == plan.door;
                 var ed = c.GetEdifice(map);
                 if (ed != null && ed.def.IsDoor) { plan.reused++; continue; }            // any existing door on the outline stays
-                if (PlannedWallOrDoor(c, map)) { plan.reused++; continue; }
+                // The entrance keeps only a planned door; a planned wall there is replaced by the door (else no way in).
+                if (isDoor ? PlannedDoor(c, map) : PlannedWallOrDoor(c, map)) { plan.reused++; continue; }
                 if (!isDoor && WallLike(ed)) { plan.reused++; continue; }
                 var it = new BlueprintPlacer.Item { def = isDoor ? (BuildableDef)doorDef : wallDef, stuff = isDoor ? doorStuff : plan.wallStuff, cell = c, rot = Rot4.North };
                 var rep = BlueprintPlacer.Check(it, map);

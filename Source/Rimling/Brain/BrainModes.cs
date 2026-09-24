@@ -77,7 +77,11 @@ namespace Rimling.Brain
             tempGoal = null;
             autopilotAccum = 0f;
             if (why != TempStop.GameChanged) brain.Presenter.TempAutopilotEnded(why, reason);
-            if (why == TempStop.Player || why == TempStop.GameChanged) brain.AbortActiveAutopilot();
+            // The temporary cycle loses its authority for every reason. Player/game change/time up cancel the running
+            // turn (unless the permanent autopilot mode owns it); a model-initiated stop may only finish its reply.
+            bool permanent = S != null && S.mode == CompanionMode.Autopilot;
+            if (why == TempStop.Player || why == TempStop.GameChanged || (why == TempStop.TimeUp && !permanent)) brain.AbortActiveAutopilot();
+            else if (!permanent) brain.RevokeActiveAutopilotMutations();
             if (!brain.Busy) brain.Presenter.Rest();
         }
 

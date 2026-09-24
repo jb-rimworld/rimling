@@ -16,6 +16,7 @@ namespace Rimling.Tools.Cheats
     {
         public static void Register()
         {
+            ToolRegistry.EffectiveTierOf = CheatSafety.EffectiveTier;
             RegisterFireIncident();
             RegisterStartCondition();
             RegisterSetWeather();
@@ -124,6 +125,9 @@ namespace Rimling.Tools.Cheats
                     string name = a.GetString("defName", null);
                     var def = CheatCommon.DefOrLabel<WeatherDef>(name);
                     if (def == null) return ToolResult.Fail("not_found", CheatCommon.NotFound("WeatherDef", name, CheatCommon.Suggest<WeatherDef>(name), "weather"));
+                    // Lightning/fire weather (e.g. DryThunderstorm) can burn the colony: needs the Destructive permission.
+                    if (!CheatSafety.IsHarmlessWeather(def) && !ToolRegistry.TierAllowed(ToolTier.Destructive, out var dwhy))
+                        return ToolResult.Fail("not_allowed", def.label + " can start fires or hurt colonists. " + dwhy);
 
                     var old = map.weatherManager.curWeather;
                     if (old == def) return ToolResult.Success("Weather is already " + def.label + ".");

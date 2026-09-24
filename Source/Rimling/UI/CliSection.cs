@@ -305,6 +305,9 @@ namespace Rimling.UI
                     OpenUrl(preset.KeyPageUrl);
             }
             Note(l, T("Rimling.UI.S2.Compat.KeyNote"));
+            bool metered = s.cliCompatMetered;
+            l.CheckboxLabeled(T("Rimling.UI.S2.Compat.Metered"), ref metered, T("Rimling.UI.S2.Compat.MeteredTip"));
+            if (metered != s.cliCompatMetered) s.cliCompatMetered = metered;
             if (string.IsNullOrEmpty(CliCompatPresets.EffectiveBaseUrl(s))) Note(l, T("Rimling.UI.S2.Compat.NoAddress"), Warn);
             else if (string.IsNullOrWhiteSpace(s.cliCompatKey)) Note(l, T("Rimling.UI.S2.Compat.NoKey", CompatPresetLabel(s.cliCompatPreset)), Warn);
         }

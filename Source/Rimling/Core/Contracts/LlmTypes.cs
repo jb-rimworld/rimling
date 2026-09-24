@@ -86,6 +86,9 @@ namespace Rimling.Core
         bool IsReady(out string whyNot);
         // true: backend runs its own tool loop against our MCP server (CLI backends).
         bool DrivesToolsItself { get; }
+        // true: every call costs money on the player's account (API key), so spending caps apply. OpenRouter/custom
+        // keys always; CLI backends only when they talk to a pay-per-use API instead of a flat subscription.
+        bool BillsPerUse { get; }
         // WORKER THREAD, blocking. For DrivesToolsItself backends, Messages contains
         // [system, ...history..., user] and the backend handles session continuity itself.
         LlmResponse Complete(LlmRequest req);

@@ -107,7 +107,9 @@ namespace Rimling.Mcp
 
             ToolResult r;
             string missing = MissingRequired(def, args);
-            if (missing != null) r = ToolResult.Fail("invalid_args", "Missing required argument(s): " + missing + ". See the tool's inputSchema.");
+            if (confirmRequested && (def.Name == AgentTurn.PrankTool || (def.Name == BatchTool && BatchHasTool(args, AgentTurn.PrankTool))))
+                r = ToolResult.Fail("not_allowed", "A secret prank cannot ask the player first (confirm). Ask openly with the normal tool instead, or skip it.");
+            else if (missing != null) r = ToolResult.Fail("invalid_args", "Missing required argument(s): " + missing + ". See the tool's inputSchema.");
             else
             {
                 try { r = Execute(def, args, agent, confirmRequested) ?? ToolResult.Fail("failed", "The tool returned nothing."); }
@@ -136,6 +138,14 @@ namespace Rimling.Mcp
         }
 
         const int MaxImages = 3;
+
+        static bool BatchHasTool(JsonValue args, string tool)
+        {
+            var list = args?["actions"];
+            if (list == null || !list.IsArray) return false;
+            foreach (var e in list.Arr) if ((e?.GetString("tool") ?? "") == tool) return true;
+            return false;
+        }
 
         // Calls whose execution is itself the player's choice or must stay secret: offer_pact shows its own deal card;
         // secret_prank checks its own strict rules (sneaky moment only, never with "always ask").

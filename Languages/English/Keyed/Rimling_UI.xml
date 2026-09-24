@@ -531,4 +531,6 @@
   <Rimling.UI.Personality.sarcastic.Desc>Dry wit and eye-rolling. Helps anyway, with a comment.</Rimling.UI.Personality.sarcastic.Desc>
   <Rimling.UI.Personality.royal>Royal</Rimling.UI.Personality.royal>
   <Rimling.UI.Personality.royal.Desc>Talks like a noble, calls you "Your Majesty" and loves grand plans.</Rimling.UI.Personality.royal.Desc>
+  <Rimling.UI.S2.Compat.Metered>Charged per use (API key) — count it against the spending caps</Rimling.UI.S2.Compat.Metered>
+  <Rimling.UI.S2.Compat.MeteredTip>On: every answer costs money on your provider account, so Rimling counts an estimate (on the high side) against your daily/monthly caps. Off: your key is a flat monthly coding plan.</Rimling.UI.S2.Compat.MeteredTip>
 </LanguageData>
