@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "ykara.epoe",
+ "name": "Expanded Prosthetics and Organ Engineering",
+ "workshopId": "725956940",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-12-29",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "EPOE",
+  "Expanded Prosthetics and Organ Engineering"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds a long progression of craftable prosthetics, bionics and artificial organs, with two new workbenches and its own research tab. The last official version is 1.3, so it may not load on 1.6 without an update or fork.",
+ "guide": "Version warning: the brief lists versions 1.0 to 1.3 only. On RimWorld 1.6 the original may not work, and players usually use an updated fork such as EPOE-Forked. Check list_mods for load errors first.\n\nWhat it changes:\n- Many more body-part replacements, in tiers: simple wooden or peg parts, simple prosthetics, bionics, advanced bionics and synthetic organs.\n- Also AI chips, brain stimulators, special ribs (medical, drugged, adrenaline, painkiller), spines and exoskeleton suits.\n- Adds 138 recipes, including install and remove surgeries.\n\nResearch order (its own research tab):\n- Basic prosthetics (BasicProsthetics), then Simple prosthetics (Prosthetics), then tissue printer (SurrogateOrgans), then bionics (Bionics).\n- After bionics: brain surgery, rib replacements, bionic spine, synthetic organs, bionic warfare, and the advanced versions of these, plus exoskeleton suits.\n\nProduction:\n- The prosthetics table (TableProsthetics) makes the limbs and bionics. Early parts use wood and steel. Bionics need plasteel, components and advanced components.\n- The tissue printer (TableOrgans) makes artificial organs.\n- To use a part, add a surgery bill on the patient (for example install synthetic lung, InstallSyntheticLung). You need a doctor with good medicine skill and a hospital bed.\n\nInteractions:\n- Replaces or extends vanilla bionics. It overlaps with other prosthetic mods, so don't run it with a second prosthetics overhaul.\n- Traders can sell the parts.\n\nPitfalls:\n- Surgery can fail. Use good medicine and a skilled doctor, and a clean hospital room.\n- Crafting skill decides part quality and success.\n- Many parts are expensive. Plan your plasteel and component supply.",
+ "rimling": "- Use get_research/set_research to follow the path BasicProsthetics, Prosthetics, SurrogateOrgans, Bionics and then the advanced projects.\n- place_blueprints can build TableProsthetics and TableOrgans.\n- add_bill queues parts on those tables. Use get_bills to check them.\n- add_operation installs parts on injured pawns, for example InstallSyntheticLung or InstallSyntheticKidney. Pick the doctor with get_colonists and set_work_priorities.\n- Use get_pawn to find missing or damaged parts and plan which to replace.\n- Check list_mods first. On 1.6, confirm that the version the player loaded actually works.",
+ "keyDefs": [
+  "TableProsthetics",
+  "TableOrgans",
+  "BasicProsthetics",
+  "Prosthetics",
+  "SurrogateOrgans",
+  "Bionics",
+  "AdvancedBionics",
+  "BrainSurgery",
+  "RibReplacements",
+  "BionicSpine",
+  "AdvancedBionicSpine",
+  "SyntheticOrgans",
+  "AdvancedBrainSurgery",
+  "ExoskeletonSuits",
+  "BionicWarfare",
+  "InstallAIChip",
+  "InstallSyntheticLung",
+  "InstallSyntheticLiver",
+  "InstallSyntheticKidney",
+  "InstallBionicStomach"
+ ],
+ "tabs": [
+  "EPOE research tab"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

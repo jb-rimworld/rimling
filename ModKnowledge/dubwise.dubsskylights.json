@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "dubwise.dubsskylights",
+ "name": "Dubs Skylights",
+ "workshopId": "833899765",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-22",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Skylights",
+  "Dubs Skylights"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds glass skylights that can be built into constructed roofs to let natural sunlight pass through for indoor farming and lighting.",
+ "guide": "Produce glass panes by queueing SmeltGlass or SmeltGlass4x at an electric smelter or campfire. Enclose a farming area over soil with walls and a constructed roof, then install skylights from the skylights tab directly in the ceiling above the growing zones. This enables indoor year-round crop growth without power-heavy sun lamps. Keep in mind that skylights can transfer heat, so maintain proper indoor temperature regulation during extreme cold or heatwaves.",
+ "rimling": "Add bills to an electric smelter using add_bill with SmeltGlass or SmeltGlass4x to produce glass. Use place_blueprints to place skylights from the skylights tab over indoor farming zones. Monitor room temperatures with get_rooms to ensure crops do not freeze or overheat, and check sunlight heating behavior via get_mod_settings.",
+ "keyDefs": [
+  "SmeltGlass",
+  "SmeltGlass4x"
+ ],
+ "tabs": [
+  "skylights"
+ ],
+ "settings": "Allows toggling whether sunlight through skylights heats the room below and whether skylights appear in the architect menu.",
+ "compat": {
+  "status": "untested"
+ }
+}

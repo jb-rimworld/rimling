@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vpsycastse",
+ "name": "Vanilla Psycasts Expanded",
+ "workshopId": "2842502659",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VPE",
+  "Vanilla Psycasts Expanded",
+  "Psycasts Expanded"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Replaces the Royalty psycast system with an RPG-style level-up tree: psycasters earn XP, gain levels and spend points on 15+ psycaster paths with around 150 new abilities, plus eltex gear, psycaster raids and a new storyteller.",
+ "guide": "What it changes\nVanilla Psycasts Expanded (VPE) turns Royalty psylinks into a leveling system. A pawn with a psylink gets a psycaster level. Levels come from XP (earned while psyfocus is used/gained, e.g. meditating and casting). Each level gives points you spend in the pawn's Psycasts inspector tab: unlock paths, buy abilities inside a path (abilities have prerequisites in the tree), or raise general stats such as psyfocus, neural heat limit and recovery.\n\nHow to start\n- You still need a psylink first (Royalty: psylink neuroformer, bestowing ceremony from the Empire, or a quest reward). Pawns with psylink then show the Psycasts tab.\n- Give the psycaster a meditation spot/focus that matches their meditation type and a recreation-free schedule slot for meditating; meditation is the steady source of psyfocus and XP.\n- Pick one or two paths and go deep rather than wide; points are scarce early.\n\nPaths (by label): empath, skipmaster, conflagrator, protector, warlord, chronopath, archotechist, necropath, staticlord, archon, frostshaper, wildspeaker, harmonist, technomancer, nightstalker, and further ones such as animat and puppeteer. Some paths are locked behind requirements: archotechist needs an Imperial (fighter/royal) backstory. Examples of what paths do:\n- Conflagrator/frostshaper/staticlord: fire, ice and lightning combat casts (ice walls, ice crystals, ball lightning, chain bolt).\n- Protector/archon: shields, overshields, mass support.\n- Skipmaster: farskip, skipdoor network (VPE_Skipdoor buildings as a portal network between settlements).\n- Empath: Word of Trust/Productivity/Joy etc., mood and recruitment tools.\n- Wildspeaker/harmonist/chronopath: animals, plants, crop bursts, luck, time skips, aging.\n- Necropath/technomancer: corpse talk, summoned skeletons, steel/rock constructs, psyrings (VPE_Psyring stores one psycast for other casters), reverse engineering items for research.\n\nEltex and gear\n- Eltex (VPE_Eltex) is a psychic mineral that arrives via eltex meteorites (incident VPE_EltexMeteorite, ore VPE_EltexOre) or trade.\n- Research caster gear (VPE_CasterGear, medieval, after Noble apparel) and eltex gear (VPE_EltexGear, spacer, after complex clothing; needs multi-analyzer). Eltex robes/capes/masks/skullcaps/vests/shirts are made at tailoring benches, helmet and staff at smithies. They raise psychic sensitivity and dissipate neural heat.\n\nThreats and storyteller\n- Enemies can field psycasters with their own trees; the game warns you. Kill or down them first.\n- Storyteller Basilicus Bestower (VPE_Basilicus) makes psycasters appear in almost every raid.\n\nPitfalls\n- Neural heat still limits casting; overheating causes psychic breakdown. Stats upgrades and eltex gear help.\n- Requires Royalty and Vanilla Expanded Framework.\n- Some abilities are world-map/permanent (skipdoors, farskip) and some have serious side effects (reverse engineer comas the caster, mind break/berserk pulses hit allies if misaimed).",
+ "rimling": "Rimling can check who is a psycaster with get_colonists/get_pawn (psylink hediff VPE_PsycastAbilityImplant, levels, neural heat) and suggest a path build. It can schedule meditation with set_schedule, place meditation spots or focus objects via place_blueprints, and queue research VPE_CasterGear and VPE_EltexGear with set_research. It can add eltex apparel bills (VPE_Make_EltexRobe, VPE_Make_EltexCape, VPE_Make_EltexSkullcap at tailoring benches; VPE_Make_EltexStaff/VPE_Make_EltexHelmet at a smithy) with add_bill and find eltex/eltex ore with find_things. Psycasts appear as pawn gizmos: list_gizmos + use_gizmo can cast them or toggle sustained ones, but targeted casts may need a target the tool supports. Spending level points happens in the pawn's Psycasts inspector tab, a custom window: guide the player or use ui_layout/ui_click (RimBridgeServer). Watch get_letters/get_alerts for psycaster raids and prioritise them with attack. Settings (max level, XP rate, raid spawn chance) are readable via get_mod_settings.",
+ "keyDefs": [
+  "VPE_Eltex",
+  "VPE_EltexOre",
+  "VPE_EltexGear",
+  "VPE_CasterGear",
+  "VPE_Make_EltexRobe",
+  "VPE_Make_EltexCape",
+  "VPE_Make_EltexMask",
+  "VPE_Make_EltexSkullcap",
+  "VPE_Make_EltexStaff",
+  "VPE_Make_EltexHelmet",
+  "VPE_Make_EltexVest",
+  "VPE_Make_EltexShirt",
+  "VPE_Psyring",
+  "VPE_Skipdoor",
+  "VPE_EltexMeteorite",
+  "VPE_Basilicus",
+  "VPE_PsycastAbilityImplant",
+  "VPE_Conflagrator",
+  "VPE_Skipmaster",
+  "VPE_Empath"
+ ],
+ "tabs": [
+  "Psycasts (pawn inspector tab)"
+ ],
+ "settings": "Mod settings control max psycaster level, XP per percent of psyfocus, base spawn chance of enemy psycasters and extra abilities, focus gain changes, skipdoor muting and a compact UI mode.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Pawn_Kill_Prefix); Verse.Pawn::Kill (Prefix,Postfix)); no conflict seen so far."
+ }
+}

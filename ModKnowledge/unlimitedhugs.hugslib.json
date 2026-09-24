@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "unlimitedhugs.hugslib",
+ "name": "HugsLib",
+ "workshopId": "818773962",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "library",
+ "size": "small",
+ "summary": "A shared foundation library providing utility code, mod management tools, settings integration, and logging for other RimWorld mods.",
+ "rimling": "This is a shared library with no direct colony operations to manage; Rimling can inspect loaded mod status using list_mods and get_mod_info.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

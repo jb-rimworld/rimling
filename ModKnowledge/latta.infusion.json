@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "latta.infusion",
+ "name": "Infusion 2",
+ "workshopId": "2063008864",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-05-20",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Extra equipment randomization for weapons and apparels.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=latta.infusion shows its things; buildable ones work with place_blueprints.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn_HealthTracker::MakeDowned (Postfix)); no conflict seen so far. The mod does not list RimWorld 1.6 as supported."
+ }
+}

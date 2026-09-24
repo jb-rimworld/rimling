@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfesecurity",
+ "name": "Vanilla Furniture Expanded - Security",
+ "workshopId": "1845154007",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-13",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Security",
+  "VFES",
+  "Vanilla Furniture Expanded Security",
+  "VE Security"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Overhauls and expands defensive buildings for every tech level: medieval siege engines and traps, industrial turrets, trench warfare (trenches, dugouts, platforms, razor wire, gun complexes), artillery, concealed defenses and spacer charge turrets, railguns, tesla blasters, shockmines and repulsor shields.",
+ "guide": "What it changes:\nAdds about 30 defensive buildings to the Security architect tab and six research projects (on the Vanilla Expanded research tab). Most new turrets are refuelled/rearmed like vanilla turrets (barrel refurbishment with steel, wood, plasteel, chemfuel or reinforced barrels depending on turret).\n\nProgression (research, then buildings):\n- Complex furniture: bear trap (VFES_BearTrap), re-armable. Traps can be re-armed with the \"rearm traps\" order in the Orders tab instead of being rebuilt.\n- Siege equipment (VFES_SiegeEquipment, medieval, needs Smithing): catapult, ballista, cavalry spikes (wood; must be rebuilt after triggering, may be placed next to each other).\n- Gunsmithing: ammo box (VFES_AmmoCrate) - faster reload for everyone nearby, explodes when damaged.\n- Gun turrets: armored turret, searchlight (dazzles enemies); plus Gas operation: military turret, shotgun turret; plus Biofuel refining: flamer turret (chemfuel).\n- Trench warfare (VWE_TrenchWarfare, needs Mortars): trench, dugout (cover + explosive protection, range penalty), platform (range bonus, less cover), razor wire (slows and cuts), HMG complex.\n- Mortars: artillery (manned, two crew fire twice as fast, can support across the world map on revealed tiles); with Microelectronics: automated mortar (high-explosive only, uses reinforced barrels).\n- Concealed defenses (VFES_ConcealedDefenses, needs Gun turrets): concealed turret and concealed barrier that sink into the ground and cannot be targeted while submerged (need power).\n- Multibarrel weapons: minigun turret, minigun complex, anti-air turret; Heavy turrets: double autocannon turret.\n- Charged shot: charge turret, charge complex. Railgun research: charge railgun. Electromagnetic pulse research: tesla blaster. Shockmine and landmine traps are also added.\n- Repulsor technology (VFES_RepulsorTechnology, ultra, 6000): small and large repulsor that project a protective field through walls, active only during threats, and draw a lot of power.\n- DLC/mod extras: graser cannon complex (Biotech, UltraMechtech), heavy incinerator complex (Anomaly, bioferrite), non-lethal turret (with VWE Non-Lethal).\n\nKey mechanics:\n- \"Complex\" buildings are manned gun emplacements; place colonists in them via draft/right-click.\n- Trenches and dugouts modify cover and weapon range; build them in front of walls as a killbox approach.\n- Turret barrels wear out; keep the refuel material in reach (haul/stockpile nearby).\n\nPitfalls:\n- Ammo boxes, concealed turrets and some turrets explode when damaged; do not cluster them next to colonists.\n- Repulsors and concealed defenses need a strong power grid and batteries.\n- Traps cannot be placed adjacent to other traps (except cavalry spikes); animals can sense landmines when calm.\n- Automated mortar and artillery are inaccurate against small groups; good vs sieges and fortifications.",
+ "rimling": "Rimling can run most of this mod with its tools:\n- get_research + set_research for VFES_SiegeEquipment, VWE_TrenchWarfare, VFES_ConcealedDefenses, VFES_Railgun, VFES_EMPCannon, VFES_RepulsorTechnology (VE research tab).\n- place_blueprints with VFES_Trench, VFES_Dugout, VFES_Platform, VFES_BarbedWire for killbox lines, and turrets like VFES_Turret_MilitaryTurret, VFES_Turret_Flame, VFES_Complex_Hmg; check power with get_overview before repulsors or concealed defenses.\n- Stockpile steel/chemfuel/plasteel near turrets (create_zone) for barrel refuel.\n- list_gizmos + use_gizmo on concealed turrets/barriers, artillery and repulsors for toggles and targeting; the world-map fire support of VFES_Turret_Artillery needs the player to pick the target.\n- The \"rearm traps\" order (Orders tab) has no designate mode; use ui_layout/ui_click or ask the player.\n- draft/move_to to man complexes and artillery.",
+ "keyDefs": [
+  "VFES_SiegeEquipment",
+  "VWE_TrenchWarfare",
+  "VFES_ConcealedDefenses",
+  "VFES_Railgun",
+  "VFES_EMPCannon",
+  "VFES_RepulsorTechnology",
+  "VFES_Trench",
+  "VFES_Dugout",
+  "VFES_Platform",
+  "VFES_BarbedWire",
+  "VFES_AmmoCrate",
+  "VFES_BearTrap",
+  "VFES_Turret_Ballista",
+  "VFES_Turret_MilitaryTurret",
+  "VFES_Turret_Flame",
+  "VFES_Complex_Hmg",
+  "VFES_Turret_Concealed",
+  "VFES_Turret_Artillery",
+  "VFES_Turret_ChargeRailgun",
+  "VFES_LargeRepulsor"
+ ],
+ "tabs": [
+  "Architect > Security (new turrets, traps, trenches)",
+  "Architect > Orders: \"rearm traps\"",
+  "Research: Vanilla Expanded tab"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

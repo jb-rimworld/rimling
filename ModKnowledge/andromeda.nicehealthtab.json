@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "andromeda.nicehealthtab",
+ "name": "Nice Health Tab",
+ "workshopId": "3328729902",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-02",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "NHT"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Replaces the standard health tab display with hand-drawn doll illustrations indicating the condition of pawn body parts, organs, and prosthetics.",
+ "rimling": "This is a purely visual UI modification with nothing to operate. Colonist and prisoner health conditions can still be checked directly using get_pawn or add_operation.",
+ "settings": "Visual display preferences can be configured via get_mod_settings for NiceHediffTabSettings.",
+ "compat": {
+  "status": "untested"
+ }
+}

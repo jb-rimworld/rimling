@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "vipok.ed.cheatreactor",
+ "name": "Cheat Reactor",
+ "workshopId": "3578463495",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds two cheat-tier power generators that provide massive electrical power without fuel, maintenance, or grid wiring requirements.",
+ "rimling": "Use place_blueprints to construct cheat reactors directly near power-hungry installations like turrets or workshops to instantly resolve electricity deficits.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

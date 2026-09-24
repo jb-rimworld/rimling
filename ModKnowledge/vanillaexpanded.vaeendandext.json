@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vaeendandext",
+ "name": "Vanilla Animals Expanded — Endangered",
+ "workshopId": "2366589898",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-26",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VAE Endangered"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds rare and extinct animal species that arrive via special wander-in events, which colonies can tame, breed, and release into the wild for faction goodwill.",
+ "guide": "When the endangered animals wander in incident occurs, prioritize taming the creatures before they exit the map. Keep them protected in safe pens with adequate food so they can reproduce. Once breeding pairs produce offspring, use the release option on grown animals to boost diplomatic relations with neighboring factions.",
+ "rimling": "Detect the arrival of AEXP_ExtintAnimalsPasses via get_letters and locate the animals using find_things. Confine them safely using set_allowed_area, and trigger release interactions using list_gizmos and use_gizmo on the animals.",
+ "keyDefs": [
+  "AEXP_BlackFootedFerret",
+  "AEXP_BlackRhino",
+  "AEXP_Bonobo",
+  "AEXP_Moa",
+  "AEXP_Quagga",
+  "AEXP_RockhopperPenguin",
+  "AEXP_TasmanianDevil",
+  "AEXP_Thylacine",
+  "AEXP_AfricanWildDog",
+  "AEXP_Pangolin",
+  "AEXP_ExtintAnimalsPasses"
+ ],
+ "settings": "Provides a setting to enable the banish/release interaction for all animals in the game.",
+ "compat": {
+  "status": "untested"
+ }
+}

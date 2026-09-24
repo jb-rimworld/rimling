@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "showhair.kv.rw",
+ "name": "[KV] Show Hair With Hats or Hide All Hats",
+ "workshopId": "1180826364",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-02-18",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "Show Hair With Hats"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Ensures colonist hair remains visible when wearing hats and headgear, with settings to hide specific hats entirely.",
+ "rimling": "This is a passive visual mod with no colony entities to operate; Rimling can inspect or modify its configuration via get_mod_settings.",
+ "settings": "Mod settings allow toggling hair display under all hats, hiding hats completely, or customizing visibility rules on a per-headgear basis.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

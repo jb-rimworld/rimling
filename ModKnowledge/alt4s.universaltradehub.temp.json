@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "alt4s.universaltradehub.temp",
+ "name": "Universal Trade Hub 1.6 Temp",
+ "workshopId": "3527300742",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Universal Trade Hub",
+  "UTH"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds the Universal Trade Console building, enabling colonists to order any item directly to the colony with configurable delivery times and fees.",
+ "guide": "Construct the Universal Trade Console to gain access to a global trading interface where any item in the game can be ordered. Maintain ample silver reserves to cover purchase costs, taxes, and express delivery or insurance fees. Ensure a secure outdoor or stockpile drop area is cleared for delivery pods to land without damaging structures.",
+ "rimling": "Use place_blueprints to construct alt4s_UniversalTradeConsole and inspect console actions using list_gizmos and use_gizmo, or fallback to ui_layout and ui_click for custom catalog orders. Use get_mod_settings to inspect delivery pricing, tax rates, and delivery times.",
+ "keyDefs": [
+  "alt4s_UniversalTradeConsole"
+ ],
+ "settings": "Settings control express delivery costs, tax rates, cargo insurance fees, delivery time scaling, and attack chances.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

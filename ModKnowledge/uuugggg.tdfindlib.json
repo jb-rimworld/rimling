@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "uuugggg.tdfindlib",
+ "name": "TD Find Lib",
+ "workshopId": "2895299310",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-08-08",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "A code library for user-customizable deep-filter searching of all things on the map.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

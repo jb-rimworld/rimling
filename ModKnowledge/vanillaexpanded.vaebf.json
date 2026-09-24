@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vaebf",
+ "name": "Vanilla Animals Expanded — Boreal Forest",
+ "workshopId": "1895364938",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-07-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "VAE Boreal Forest",
+  "VAE Boreal"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds native wildlife to the boreal forest biome, including American black bears, arctic coyotes, and otters.",
+ "rimling": "Use find_things to locate wild boreal animals across the map, designate them for hunting or taming, and monitor tamed animals with get_pawn.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfeart",
+ "name": "Vanilla Furniture Expanded - Art",
+ "workshopId": "1968134023",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Art"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands the art system with new craftable artworks across tech eras, including neolithic pottery, rugs, decorative plinths, wallpaper, and spacer holograms.",
+ "guide": "Start with VFE_Res_Pottery to give low-skill artists an early trade good and beauty source using basic materials. As technology advances, research VFE_Res_Wallpapers and VFE_Res_Rugs to furnish dirty floors and bare walls, culminating in spacer HologramBase installations for luxurious impressiveness boosts.",
+ "rimling": "Queue art technologies such as VFE_Res_Pottery and VFE_Res_Statues with set_research, and place decorations or VFE_Wallpaper using place_blueprints and build_room. Add crafting bills for rugs and statues on art benches with add_bill, checking room beauty scores via get_rooms.",
+ "keyDefs": [
+  "VFE_Wallpaper",
+  "HologramBase",
+  "VFE_HologramOn",
+  "VFE_Res_Pottery",
+  "VFE_Res_Statues",
+  "VFE_Res_Monuments",
+  "VFE_Res_Rugs",
+  "VFE_Res_Wallpapers",
+  "VFE_Res_ArtfulDisplay",
+  "VFE_Res_Obelisk",
+  "VFE_Res_WallCarvings"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "automatic.gunplay",
+ "name": "Gunplay",
+ "workshopId": "2034896549",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-16",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Gunplay"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds cinematic visual and sound effects to ranged combat, including visible projectile trails, weapon firing animations, and configurable bullet speeds.",
+ "rimling": "Combat visual mod with no buildings or jobs to operate; standard combat commands like draft, attack, and take_cover work unchanged. Gunplay visual effects and projectile speeds can be inspected with get_mod_settings.",
+ "settings": "GunplaySettings allows toggling projectile trails, sounds, weapon animations, visual effects, and adjusting projectileSpeed.",
+ "compat": {
+  "status": "untested"
+ }
+}

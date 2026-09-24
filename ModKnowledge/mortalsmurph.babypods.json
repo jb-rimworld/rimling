@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "mortalsmurph.babypods",
+ "name": "BabyPods",
+ "workshopId": "3684271903",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Enables baby transport pods to arrive via transport pod crash incidents.",
+ "rimling": "Check get_letters and get_alerts when a pod crash incident occurs, then draft colonists or issue rescue orders to retrieve and care for the baby.",
+ "compat": {
+  "status": "untested"
+ }
+}

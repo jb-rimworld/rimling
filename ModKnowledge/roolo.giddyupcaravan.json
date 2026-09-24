@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "roolo.giddyupcaravan",
+ "name": "Giddy-up! Caravan",
+ "workshopId": "1253251478",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-31",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Giddy-up Caravan"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables caravan members to ride suitable pack and mount animals, significantly accelerating travel speed across the world map.",
+ "rimling": "Use caravans to assemble travel expeditions with rideable pack animals like muffalos or elephants, drastically increasing travel speed across the world map. Check animal availability and colonist readiness beforehand using find_things and get_colonists.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

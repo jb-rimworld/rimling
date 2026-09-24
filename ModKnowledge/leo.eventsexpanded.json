@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "leo.eventsexpanded",
+ "name": "Leo - Events",
+ "workshopId": "3730168769",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Events Expanded"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces over 60 unpredictable incidents, world outposts, entity encounters, and over 30 environmental condition events.",
+ "guide": "Prepare for over 60 random events and dozens of environmental conditions such as unnatural weather patterns. Maintain indoor reserves and stable power grids to withstand persistent adverse conditions. Watch for hazardous entity spawns like mimics (LE_Mimic) or awakened trees (LE_AwakenedTree), and prepare strike teams or mortars when hostile outposts like fire support bases (LE_FireSupportBase) appear.",
+ "rimling": "Track incoming events and weather alerts with get_letters and get_alerts. Restrict colonist zones to safe shelters during harsh environmental conditions using set_allowed_area. Direct pawn combat against threats like LE_Mimic using draft, move_to, and attack.",
+ "keyDefs": [
+  "LE_MineEntrance",
+  "LE_FireSupportBase",
+  "LE_ForwardOperatingBase",
+  "LE_InterdictionPoint",
+  "LE_AwakenedTree",
+  "LE_Mimic",
+  "LE_ForceWeather_Clear",
+  "LE_ForceWeather_Fog",
+  "LE_ForceWeather_Rain",
+  "LE_ForceWeather_SnowGentle",
+  "LE_ForceWeather_Windy",
+  "LE_ForceWeather_DryThunderstorm"
+ ],
+ "settings": "Allows scaling events by tech level through checkPlayerTechLevel and setting minimum tech requirements per incident.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "toxicyui.mmb",
+ "name": "Mood and Mental Breaks — Realistic Overhaul",
+ "workshopId": "3559098676",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "MMB"
+ ],
+ "category": "overhaul",
+ "size": "medium",
+ "summary": "Adds a persistent mental health system where sustained low mood wears down mental stability and can cause chronic mental disorders or collapses, while high mood slowly restores it.",
+ "guide": "Keep colonist mood above 80% to foster recovery and prevent prolonged dips below 50% that erode long-term mental health. Watch out for movement and work speed penalties from worsening mental health bands, and prioritize recreation schedules and comfort before a pawn suffers a full collapse.",
+ "rimling": "Track pawn mood trends and conditions via get_pawn and get_colonists to catch deteriorating mental health before collapses happen. Adjust recreation, sleep, and work shifts using set_schedule and set_work_priorities, and use get_mod_settings to inspect decay rates and collapse reset modes.",
+ "settings": "Settings allow toggling mental health, adjusting decay and recovery thresholds, setting drafted movement exceptions, and choosing collapse modes like spiral resets.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

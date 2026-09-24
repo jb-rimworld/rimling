@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "ferny.progressionstorytellers",
+ "name": "Progression: Storytellers",
+ "workshopId": "3361425712",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "storyteller",
+ "size": "small",
+ "summary": "Integrates multiple modded storytellers into RimWorld's progression framework.",
+ "rimling": "This is a passive integration mod affecting storyteller selection and pacing; Rimling has no specific tools or buildings to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

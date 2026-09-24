@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "og.recruit.guest",
+ "name": "[Og] Recruit Guest",
+ "workshopId": "3719628649",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables recruiting non-hostile visiting guests into the colony based on costs calculated from their traits, skills, and market value.",
+ "rimling": "Find visiting pawns using find_things and inspect their stats with get_pawn. Use list_gizmos and use_gizmo to trigger recruitment, or interact with recruitment dialogs via ui_click and ui_layout.",
+ "settings": "OgAskToJoinSettings allows adjusting cost factor multipliers for guest recruitment based on total cost, position, skills, traits, and market value.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "regrowth.botr.core",
+ "name": "ReGrowth 2",
+ "workshopId": "2260097569",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-29",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "ReGrowth Core",
+  "ReGrowth"
+ ],
+ "category": "framework",
+ "size": "medium",
+ "summary": "Overhauls vanilla biomes with high-definition vegetation, dynamic weather events, wild animal species, and new flora cultivation research while acting as the core framework for all ReGrowth modules.",
+ "guide": "ReGrowth: Core enriches vanilla biomes with atmospheric weather types, HD plant retextures, ambient ancient structures, and distinct wildlife without straying from vanilla balance. It also acts as the prerequisite framework for all thematic ReGrowth biome expansions.\n\nHow to start and progress:\n- Research agricultural expansions: Early on, research RG_MushroomCultivation and RG_BerryCultivation to domesticate wild crops into renewable food sources.\n- Scout local biome fauna: Tame or hunt native animal species such as RG_Rabbit, RG_KiwiBird, or woolly megafauna like RG_WoollyStegosaurus for food, leather, and specialized products.\n- Utilize ancient ruins: Deconstruct or navigate around world generation features like RG_AncientRustedHog and RG_AncientPowerPole scattered across maps.\n\nKey mechanics and wildlife:\n- Specialized resource animals: Tame unique creatures like RG_Neutrolope and RG_Hemolope to diversify colony farm output with specialized animal products.\n- Weather hazards: Watch for atmospheric phenomena such as RG_DevilDusts and heavy localized weather shifts that affect ranged accuracy, pawn comfort, and outdoor movement.\n- Bathing and water zones: Colonists gain leisure from natural water bodies, manageable through custom zone visibility toggles.\n\nInteractions and pitfalls:\n- Expansion compatibility: Serves as the base framework for modular biome modules; ensure ReGrowth Core loads before individual biome sub-mods.\n- Farm management: Exotic wild animals like the aggressive RG_Rimclaw pose early-game hunting dangers, while large herbivores consume extensive grazing land.\n- Performance: Weather visuals are optimized, but custom particle toggles are available if playing on large maps or low-end systems.",
+ "rimling": "Rimling can use set_research to queue RG_MushroomCultivation and RG_BerryCultivation, locate exotic fauna like RG_Neutrolope or RG_Hemolope using find_things, and toggle bathing zone visibility with list_gizmos and use_gizmo. Mod settings can be inspected and tweaked via get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "RG_AncientRustedHog",
+  "RG_AncientPowerPole",
+  "RG_MushroomCultivation",
+  "RG_BerryCultivation",
+  "RG_KiwiBird",
+  "RG_Neutrolope",
+  "RG_Rimclaw",
+  "RG_WoollyStegosaurus",
+  "RG_Rabbit",
+  "RG_Hemolope",
+  "RG_DevilDusts"
+ ],
+ "settings": "Configured via ModSettingsFrameworkSettings to toggle performance-intensive visual effects, ambient weather conditions, and biome animal spawns.",
+ "compat": {
+  "status": "untested"
+ }
+}

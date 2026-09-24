@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "mingtuwuxiang.gothicdecorative",
+ "name": "[MUS]哥特式吸血鬼家具 Gothicstyle Vampire Furniture",
+ "workshopId": "3102678787",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-23",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "用奢靡腐烂风格的家具和结构布置你的城堡，包含50多项吸血鬼城堡结构以及家具 Decorate your castle with luxurious and decaying furniture and structures, including over 50 vampire castle structures and furniture",
+ "rimling": "Automatic entry from the mod files: list_defs mod=mingtuwuxiang.gothicdecorative shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

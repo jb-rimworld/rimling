@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "mastertea.randomplus",
+ "name": "RandomPlus",
+ "workshopId": "1434137894",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-20",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds filter criteria and automatic rerolling to the character generation screen, letting players target specific traits, skills, and health conditions before starting a game.",
+ "rimling": "Operates entirely during the pre-game pawn generation screen, so there are no in-game colony tools, defs, or settings for Rimling to manipulate.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

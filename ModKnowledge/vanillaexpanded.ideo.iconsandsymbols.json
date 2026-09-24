@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.ideo.iconsandsymbols",
+ "name": "Vanilla Ideology Expanded - Icons and Symbols",
+ "workshopId": "2552609458",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-02",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VIE Icons and Symbols"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Cosmetic Ideology add-on that adds about 220 new ideoligion icons, tagged by theme so generated ideologions get fitting symbols.",
+ "guide": "What it changes:\n- Adds about 220 new icons you can pick for an ideoligion (needs the Ideology DLC).\n- Icons are tagged by theme and meme, so NPC factions and random ideoligions get symbols that fit their beliefs.\n- It's cosmetic only. There is no new gameplay, research or building.\n\nHow to use it:\n- When you create a new ideoligion or edit its style, open the icon picker and you'll see the extra icons next to the vanilla ones.\n- Existing ideoligions keep their icon until you change it.\n\nPitfalls:\n- None known. It is safe to add or remove mid-game, although if you remove it, ideoligions that use its icons fall back to a default symbol.",
+ "rimling": "There is nothing to automate here. Rimling can tell the player that the extra icons appear in the ideoligion icon picker (Ideo tab, then edit or create an ideoligion) and suggest a theme that fits the colony's memes. Picking an icon is done in the ideoligion editor. The player does that, or Rimling can use the ui_layout/ui_click fallback if RimBridgeServer is installed.",
+ "compat": {
+  "status": "untested"
+ }
+}

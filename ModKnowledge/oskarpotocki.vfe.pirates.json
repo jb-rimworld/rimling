@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vfe.pirates",
+ "name": "Vanilla Factions Expanded - Pirates",
+ "workshopId": "2723801948",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Pirates",
+  "VFEP",
+  "Pirates Expanded",
+  "Warcaskets"
+ ],
+ "category": "faction",
+ "size": "large",
+ "summary": "Expands pirates with curses, crashed pirate ships and new factions (Junkers in warcaskets, hireable Mercenaries), and lets you build warcaskets: permanent industrial power-armor frames welded onto pawns.",
+ "guide": "What it changes\nPirate factions become more dangerous and varied: pirate raids can come with curses (special modifiers), crashed pirate ship chunks with loot and hazards appear, and two new factions arrive: Junkers (warcasket-clad raiders) and Mercenaries (spacer faction you can befriend and hire via the comms console). New turrets (field gun, cannon), wardrone and spidermine mechs, and the Casper Cursed storyteller. With Ideology there is a Pirate meme; there is also a pirate player faction start.\n\nHow to start\n- Research Warcaskets (VFEP_Warcaskets, needs Machining), then Advanced, Specialised and Spacer warcaskets for more designs; Warcasket weaponry (needs Multibarrel weapons) and Spacer warcasket weaponry for their heavy guns.\n- Build the Warcasket foundry (VFEP_WarcasketFoundry, Production tab, 120 steel + 12 components, 50 W power).\n- Select the foundry and choose armor, shoulders and helmet for a pawn in its custom window, then the pawn enters and a crafter welds it on over a long time. The locked-in pawn cannot eat, rest or treat itself: feed and guard it.\n- Warcasket removal (VFEP_WarcasketRemoval) unlocks the surgery VFEP_RemoveWarcasket (risky, 0.5 success factor).\n\nKey mechanics\n- Warcaskets are permanent: armor, shoulder and helmet parts (Warcasket, Marine, Recon, Cataphract, Aerial, Barrage, Hazard, Shock, Siegebreaker, Guardian, Controller, Sarcophagus, Brute...) mix and match; same series gives set bonuses. Pawns feel no pain but move slowly; some sets grant abilities (grappling hook, siege mode, power jump, blast off, firing frenzy).\n- Warcasket weapons are special heavy guns only warcasket wearers can use.\n- Curses: raids may carry a curse (e.g. darkness, pestilence, greed, boomalopes, instakill) announced in the letter.\n- Crashed ships: loot crates (medical, nutrient paste), batteries, reactors, cryptosleep caskets; some parts explode or have a gauntlet turret.\n- Hiring: Mercenaries and pirates can be hired from the comms console for silver for a limited time.\n- Sweat fermentation (VFEP_SweatFermentation) unlocks rum.\n\nPitfalls\n- A pawn in the foundry is helpless for a long time; don't start before a raid.\n- Warcasketed pawns cannot wear normal armor and removal can kill them.\n- Ship chunk gauntlet turrets and volatile engines hit hard; approach carefully. The gauntlet can be disabled in settings.\n- Junker raids are very tanky; use EMP, high-penetration weapons or turrets.",
+ "rimling": "Rimling can set_research VFEP_Warcaskets through VFEP_SpacerWarcaskets, VFEP_WarcasketWeaponry and VFEP_WarcasketRemoval, place_blueprints VFEP_WarcasketFoundry, VFEP_Turret_FieldGun or VFEP_Turret_Cannon, and check power/components with find_things. Designing a warcasket happens in the foundry's custom window: try list_gizmos/use_gizmo on the foundry, otherwise ui_layout/ui_click or let the player pick parts. While a pawn is being welded, Rimling should watch get_pawn needs and make sure a crafter has the work priority (set_work_priorities). Removal via add_operation VFEP_RemoveWarcasket. Warcasket abilities (grappling hook, siege mode, power jump) are pawn gizmos usable via use_gizmo while drafted. Use get_letters to read which curse a raid has, and find_things to locate crashed ship chunks before hauling or deconstructing. Hiring mercenaries uses the comms console dialog (ui_* fallback).",
+ "keyDefs": [
+  "VFEP_Warcaskets",
+  "VFEP_AdvancedWarcaskets",
+  "VFEP_SpecialisedWarcaskets",
+  "VFEP_SpacerWarcaskets",
+  "VFEP_WarcasketRemoval",
+  "VFEP_WarcasketWeaponry",
+  "VFEP_SpacerWarcasketWeaponry",
+  "VFEP_SweatFermentation",
+  "VFEP_WarcasketFoundry",
+  "VFEP_RemoveWarcasket",
+  "VFEP_Turret_FieldGun",
+  "VFEP_Turret_Cannon",
+  "VFEP_Rum",
+  "VFEP_Warcasket_Marine",
+  "VFEP_Warcasket_Cataphract",
+  "VFEP_Warcasket_Siegebreaker",
+  "VFEP_GrapplingHook",
+  "VFEP_SiegeMode",
+  "VFEP_PowerJump",
+  "VFEP_ShipChunkReactor"
+ ],
+ "settings": "One notable setting: disableGauntlet turns off the gauntlet charge cannon on crashed pirate ship chunks.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix)); no conflict seen so far."
+ }
+}

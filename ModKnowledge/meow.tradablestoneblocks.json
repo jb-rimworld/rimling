@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "meow.tradablestoneblocks",
+ "name": "Tradable Stone Blocks",
+ "workshopId": "1522257424",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows orbital bulk goods trade ships to buy stone blocks from the colony.",
+ "rimling": "Use trade tools such as get_trade and propose_trade during orbital bulk trader interactions to sell off stockpiled stone blocks for silver.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

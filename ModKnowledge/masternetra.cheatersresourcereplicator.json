@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "masternetra.cheatersresourcereplicator",
+ "name": "Cheaters Resource Replicator",
+ "workshopId": "3536463789",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Cheaters Resource Replicator"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds replicator machines capable of fabricating raw resources, components, food, and medicine from nearly any input items.",
+ "guide": "Unlock replicators through the ResourceReplicator project under the Rustic's Mods research tab. Construct the replicator workbenches and set up bills to convert excess raw items into high-demand goods like steel, wood, and components. Establish bill threshold limits to ensure pawns consistently maintain buffer supplies of critical resources.",
+ "rimling": "Queue research for ResourceReplicator using set_research. Rimling can manage production on replicator benches using add_bill, modify_bill, and get_bills with recipes such as RF_RRSteel, RF_RRWood, RF_RRComponent, and RF_RRAdvancedComponent, while tracking stockpiles via find_things.",
+ "keyDefs": [
+  "ResourceReplicator",
+  "RF_RRSteel",
+  "MN_Obsidian",
+  "RF_RRWood",
+  "RF_RRComponent",
+  "RF_RRAdvancedComponent"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

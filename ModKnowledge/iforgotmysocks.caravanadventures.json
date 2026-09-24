@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "iforgotmysocks.caravanadventures",
+ "name": "Caravan Adventures",
+ "workshopId": "2558957509",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-30",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Version 1.8.3 Caravan Adventures aims to transform traveling around the world into a fun adventure by providing new features to replace the annoying micromanagement, make traveling more fun and give you a sense of purpose doing so. Quick heads-up, about 25% of this mod's content is the Storyline, which requires Royalty.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=iforgotmysocks.caravanadventures shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "compat": {
+  "status": "untested"
+ }
+}

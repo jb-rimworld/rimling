@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "ow.ru.social",
+ "name": "Vanilla Social Interactions Expanded Russian Language Pack",
+ "workshopId": "2442101893",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-12",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Перевод на русский язык мода Vanilla Social Interactions Expanded. Подробности ищите на странице в мастерской..",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

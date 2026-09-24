@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "nals.facialanimation",
+ "name": "[NL] Facial Animation - WIP",
+ "workshopId": "1635901197",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-18",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Facial Animation"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds expressive animated facial features to pawns, depicting blinking, eating, sleeping, combat readiness, and emotional reactions.",
+ "rimling": "This is a visual animation mod with no operational tasks for Rimling, though pawn appearance can be inspected via get_colonists and get_pawn or managed in the NLFaceSelectTab tab. Facial rendering options can be checked or adjusted using get_mod_settings and set_mod_setting.",
+ "tabs": [
+  "NLFaceSelectTab"
+ ],
+ "settings": "Mod settings allow toggling portrait animations, rendering eyebrow, eye, ear, and gene parts, and configuring dark skin shader thresholds.",
+ "compat": {
+  "status": "untested"
+ }
+}

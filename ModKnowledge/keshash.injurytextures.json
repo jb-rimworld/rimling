@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "keshash.injurytextures",
+ "name": "Injury Texture Variety",
+ "workshopId": "3561610873",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds visual texture variations for human injuries and wounds.",
+ "rimling": "This is a visual texture modification; there is nothing for Rimling to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

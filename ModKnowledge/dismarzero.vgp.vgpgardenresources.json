@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "dismarzero.vgp.vgpgardenresources",
+ "name": "VGP Garden Resources",
+ "workshopId": "2007063451",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-21",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Garden Resources (Does not require Vegetable Garden) Research Resource Plants: -Steel Shrooms -Plasteel Bulb Chunks -Gold Fern Leaves -Silver Flower Petals -Uranium Root Bulbs -Adds new recipes added to the Electric Smelter to smelt plants. Grow Resources: - Grow plants, which soak up minerals from the ground.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=dismarzero.vgp.vgpgardenresources shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

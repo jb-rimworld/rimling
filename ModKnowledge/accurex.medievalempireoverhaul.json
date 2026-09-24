@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "accurex.medievalempireoverhaul",
+ "name": "Medieval Overhaul: Royalty",
+ "workshopId": "2646321064",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-12",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "This is just a patch for the Empire faction in the game and some mechanics related to them. It does not contain any graphics and works only in combination with Medieval Overhaul",
+ "rimling": "Automatic entry from the mod files: list_defs mod=accurex.medievalempireoverhaul shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

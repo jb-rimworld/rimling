@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger.majestas",
+ "name": "Majestas — The AI Storyteller",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Majestas"
+ ],
+ "category": "storyteller",
+ "size": "large",
+ "summary": "Introduces an LLM-powered storyteller that analyzes colony conditions, initiates narrative incidents and divine interventions, and interacts with the player through a chat tab.",
+ "guide": "Select Majestas as the storyteller when starting or loading a game, then configure an LLM provider and API key in mod options. Use the Majestas main tab to converse, petition, or plead during crises. Build flexible colony defenses and stockpile surplus resources, as events and interventions are evaluated contextually from current colony status rather than rigid raid point formulas.",
+ "rimling": "Track incoming narrator events and letters using get_alerts and get_letters, inspect narrator options via get_mod_settings, and interact with the Majestas chat window using ui_layout and ui_click.",
+ "keyDefs": [
+  "Majestas"
+ ],
+ "tabs": [
+  "Majestas"
+ ],
+ "settings": "Configures the AI provider, API key, model choices, token limits, incident frequency ranges, and permitted intervention types.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "keno.secondfloor",
+ "name": "Second Floor",
+ "workshopId": "3366432078",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds virtual upper floors and basements accessible via staircases to expand colony space vertically with specialized room upgrades.",
+ "guide": "Research Upstairs (SF_Upstairs) or Downstairs (SF_Downstairs) to unlock staircases and virtual expansion floors. Construct staircases to add upper or lower levels to existing structures, then install capacity expansions like extra room upgrade (SF_UpgradeBuilding_ExtraBeds) or barracks upgrade (SF_UpgradeBuilding_Barracks). Continue researching Soundproofing (SF_Soundproofing), Heaters (SF_Heaters), and Air Conditioners (SF_AirConditioners) to manage temperature and mood in compact vertical living areas.",
+ "rimling": "Queue research projects like SF_Upstairs and SF_Downstairs via set_research. Place staircases and room modules like SF_UpgradeBuilding_ExtraBeds with place_blueprints. Toggle upgrade functions using list_gizmos and use_gizmo, or fallback to ui_layout and ui_click for staircase menus. Check tilesPerExpansion using get_mod_settings.",
+ "keyDefs": [
+  "SF_Upstairs",
+  "SF_Downstairs",
+  "SF_MountainUpfloor",
+  "SF_Soundproofing",
+  "SF_Heaters",
+  "SF_AirConditioners",
+  "SF_BasementExpansionRock",
+  "SF_UpgradeBuilding_ExtraBeds",
+  "SF_UpgradeBuilding_ExtraBedsII",
+  "SF_UpgradeBuilding_Barracks",
+  "SF_UpgradeBuilding_Soundproofing",
+  "SF_UpgradeBuilding_ComfortableUpgrade"
+ ],
+ "settings": "Allows customizing tilesPerExpansion for the floor area added by staircase installations.",
+ "compat": {
+  "status": "untested"
+ }
+}

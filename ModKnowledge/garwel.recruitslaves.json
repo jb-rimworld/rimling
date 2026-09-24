@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "garwel.recruitslaves",
+ "name": "Recruit Slaves",
+ "workshopId": "2887124861",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows wardens to recruit slaves directly into full colonists over time without having to arrest and imprison them first.",
+ "rimling": "Rimling can inspect slave mood and the SlaveRecruitmentDifficulty stat with get_pawn, and assign recruiters using set_work_priorities. If setting the recruit interaction requires UI interaction, use ui_layout and ui_click, and check get_mod_settings for threshold options.",
+ "keyDefs": [
+  "SlaveRecruitmentDifficulty"
+ ],
+ "settings": "Settings allow adjusting the suppression threshold required before recruitment attempts and toggling storyteller intent effects.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

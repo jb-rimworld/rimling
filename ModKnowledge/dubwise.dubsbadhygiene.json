@@ -1,0 +1,56 @@
+{
+ "schema": 1,
+ "packageId": "dubwise.dubsbadhygiene",
+ "name": "Dubs Bad Hygiene",
+ "workshopId": "836308268",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-21",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "DBH",
+  "Dubs Bad Hygiene",
+  "Bad Hygiene"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Adds hygiene and bladder needs (optionally thirst), plus a full plumbing system: water sources, pipes, toilets, showers, sewage disposal, central heating, air conditioning, irrigation and more. A Lite mode strips it down to just the needs with simple fixtures.",
+ "guide": "Dubs Bad Hygiene (DBH) gives colonists two new needs, Bladder and Hygiene, and optionally Thirst (DBHThirst, off by default in most setups). Low bladder leads to soiling themselves or open defecation, low hygiene gives mood penalties and a higher disease risk. Dirty water can cause illnesses such as Dysentery, Cholera and Diarrhea. All buildings are under the new Hygiene architect tab.\n\nHow to start (tribal/early game):\n- Build a latrine (PitLatrine) and a water tub (WashBucket) or water butt (WaterButt) right away. They need no plumbing. Latrines fill up and pawns empty them. Tubs and butts collect rain or get refilled by hand.\n- Research Plumbing (medieval, no prerequisites). It unlocks plumbing pipes (sewagePipeStuff), the water well (WaterWellInlet), the wind pump (WindPump), the water tower (WaterTowerS), the toilet (ToiletStuff), the basin (BasinStuff) and the bathtub/simple shower (ShowerSimple).\n- Plumbing chain: a water source (well on groundwater, or a pump) -> pipes -> a water tower for storage -> fixtures. Toilets and drains also need a sewage destination on the same pipe network: a sewage outlet (SewageOutlet) dumps sewage onto the ground or into water and causes pollution, or a septic tank (SewageSepticTank, research SepticTanks) that pawns empty.\n- Heating: research LogBoilers for the log boiler, then CentralHeating (needs Electricity too) for hot water tanks (HotWaterTank) and radiators. Hot water makes showers and baths better.\n\nMid/late game research:\n- ModernFixtures -> ElectricPumps (electric pump, then LargeWaterPumps, DeepWells, WashingMachines, WaterFiltration).\n- WaterFiltration unlocks water treatment (WaterTreatment), which stops contamination from dirty water.\n- SewageTreatment (SepticTanks + Electricity) processes sewage without pollution. SewageSludgeComposting gives a biosolids composter (BiosolidsComposter), which turns sludge into fertilizer. Chemfuel can be made from fecal sludge (Make_ChemfuelFromFecalSludge).\n- Irrigation (IrrigationSprinkler) raises fertility. FireSuppression unlocks fire sprinklers (FireSprinkler).\n- Comfort and recreation: HotTubs, Saunas (DBHSaunaHeaterLog/DBHSaunaHeaterElec, DBHSaunaSeating), SwimmingPools (DBHSwimmingPool), AdvancedShowers (ShowerAdvStuff), AdvancedToilets (ToiletAdv).\n- MultiSplitAirCon (needs vanilla AirConditioning) adds air-con outdoor units (AirConOutdoorUnit) with airPipe to indoor units.\n- HygieneBionics adds the bionic bladder and hygiene enhancer surgeries.\n\nKey mechanics:\n- Water wells need groundwater underneath: turn on the grid overlay when placing them. Wells near sewage or septic spill get contaminated. Put wells away from outlets, or use water treatment.\n- Pipe capacity limits how many fixtures a pump can serve. Water towers cover demand peaks.\n- Rooms get new roles: private bathroom, public bathroom, sauna. Privacy thoughts (ToiletPrivacy/WashPrivacy) punish shared, open toilets. Toilet stall doors (ToiletStallDoor) help.\n- The kitchen sink (KitchenSink) and basins let cooks and doctors wash their hands.\n- Prisoners and guests have needs too. Give prison cells a toilet and basin. Wardens refill and empty fixtures there.\n\nPitfalls:\n- A toilet with no sewage outlet or septic tank on its network backs up. Every plumbing network needs both water and a sewage destination.\n- Outlets pollute and can contaminate nearby wells. Keep them downstream and far away.\n- Unpowered pumps or frozen/empty towers mean no water. Check the water tower level.\n- Lite mode (in the mod settings) removes plumbing and gives simple fixtures. Check which mode the save uses before suggesting pipe setups.",
+ "rimling": "Use list_defs mod=dubwise.dubsbadhygiene type=building to see which fixtures are available, and get_research to plan the tree: Plumbing -> SepticTanks, LogBoilers -> CentralHeating, ModernFixtures -> ElectricPumps -> WaterFiltration/SewageTreatment. Queue research with set_research. place_blueprints can place PitLatrine, WashBucket, ToiletStuff, BasinStuff, ShowerSimple, WaterWellInlet, WaterTowerS, SewageSepticTank and sewagePipeStuff lines. Check get_alerts for DBH alerts (low water, full septic, blocked toilets). get_colonists/get_pawn show the Bladder and Hygiene needs. Add Make_ChemfuelFromFecalSludge bills with add_bill. Use list_gizmos/use_gizmo on water towers and septic tanks (for example the drain level gizmo) and on fixtures. Groundwater placement needs the in-game water grid overlay: ask the player to confirm where the groundwater is, or take_screenshot. Mod settings (Lite mode, thirst, need exemptions) are available through get_mod_settings/set_mod_setting. The need-exemption dialog is a custom window and needs ui_layout/ui_click.",
+ "keyDefs": [
+  "PitLatrine",
+  "WashBucket",
+  "WaterButt",
+  "ToiletStuff",
+  "BasinStuff",
+  "ShowerSimple",
+  "sewagePipeStuff",
+  "WaterWellInlet",
+  "WindPump",
+  "WaterTowerS",
+  "SewageOutlet",
+  "SewageSepticTank",
+  "LogBoiler",
+  "HotWaterTank",
+  "KitchenSink",
+  "WaterTreatment",
+  "SewageTreatment",
+  "IrrigationSprinkler",
+  "Plumbing",
+  "CentralHeating"
+ ],
+ "tabs": [
+  "Hygiene (architect category)"
+ ],
+ "settings": "Extensive settings: Lite mode, thirst on/off, which races or pawns (animals, guests, prisoners) get bladder/hygiene needs, fertilizer visibility and passive water coolers. Changing needs mid-save is possible but affects mood balance.",
+ "compat": {
+  "status": "untested"
+ }
+}

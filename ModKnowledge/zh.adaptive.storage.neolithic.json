@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "zh.adaptive.storage.neolithic",
+ "name": "Adaptive Storage_zh",
+ "workshopId": "3050506223",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Adaptive Storage系列 简繁汉化。",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "eclair155.comfortablevehicles",
+ "name": "Comfortable Vehicles",
+ "workshopId": "3677424409",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Grants comfort and positive mood thoughts to colonists while they travel inside vehicles.",
+ "rimling": "Passive mood enhancement requiring no active tool commands, though colonist mood and thoughts during vehicle travel can be monitored using get_pawn and caravan journeys planned via caravans.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

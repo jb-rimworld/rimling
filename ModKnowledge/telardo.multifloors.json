@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "telardo.multifloors",
+ "name": "MultiFloors",
+ "workshopId": "3384660931",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-27",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "MultiFloors",
+  "Multi Floors",
+  "Multi-Floors",
+  "MF"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Lets you build the colony vertically: stairs, ladders and elevators generate linked upper-level and basement maps of the same size, with cross-level pathing, hauling, work scanning, power and temperature sync.",
+ "guide": "What it changes\nMultiFloors stacks extra maps on top of and below your home map and links them. Each level is a separate map with the same dimensions. Pawns walk between levels via stairs, ladders or elevators, and most jobs, needs and hauling work across levels. Everything is in the new MultiFloors architect category and the new Floors main tab.\n\nHow to start\n- Build a roof over an indoor spot first. Up-stairs and ladders can only be built indoors under a roof (and not underground).\n- Place any \"up\" stair or ladder (e.g. small ladder up, handrail stairs up, brick stairs up). The first one generates the level above and puts a matching exit at the same cell there. Ladders and stairs are functionally identical; pick by look and size.\n- On the new upper level, pawns can only walk on foundation. Build foundation (wooden or stony roofed foundation, or transparent foundation) on cells that sit above a roof on the level below, then build walls, floors and furniture as normal.\n- For a basement, place a \"down\" stair or ladder. Basements are fully under thick roof, stay around 21 C, and by default may contain caves, hives and ore, so expect some mining and possibly insects.\n- Elevators: wooden elevator (wood + 4 components) needs no power; modern elevator (steel + 4 components, needs Electricity research) is faster but powered. Build one per level on the same vertical cell using the \"Build on upper/lower level\" gizmo, then press \"Link Elevators\". Pawns prefer elevators on long routes.\n\nKey mechanics\n- Switch camera: N (down) / M (up), the \"View Connected Level\" gizmo on a stair, or clicking a colonist in the colonist bar.\n- Floors tab: assign per pawn a living level, diet level, joy level and meditation level; pawns travel there to satisfy needs. The \"Lock\" checkbox keeps a pawn on its current level. Per-level work settings can disable work types on a level (also helps performance).\n- Work scanning: simple jobs (mining, cutting, construction delivery, repairs) work across levels. Billed jobs (cooking, crafting) need their ingredients on the same level as the workbench. Put stockpiles next to the benches that use them.\n- Hauling: by default items are auto-marked to move to a higher-priority stockpile on another level. Manual control via a stair's Transfer tab and Policy tab (max counts, negative value = keep a reserve here), the \"Enter\" gizmo, or the \"Haul To\" gizmo on an item.\n- Stairs exchange temperature and gas between the connected rooms and transmit power between levels (connect them to your grids; put a battery on levels with heaters/coolers to avoid flicker).\n- Right-click a stair/elevator with colonists selected to send them to a level. Drafted pawns can capture, arrest or rescue to another level. \"Gather Pawns\" gizmo assembles colonists quickly.\n\nRaids and pitfalls\n- Raiders arrive on the ground level but can use stairs; defend stair exits. Drop pods break upper roofs until they reach the ground, and things on upper levels can fall and take damage.\n- Each level is a full map: more levels cost performance.\n- Deleting a level only works in dev mode via the \"Delete connected level\" gizmo; it is irreversible and removes all floors above too. Save and reload afterwards.\n- Odyssey gravships: use the gravship stairs for an upper deck; to launch with upper decks, build a grav engine amplifier (MF_SubGravEngine) on the engine's cell.\n- Compatibility: Dub's Bad Hygiene plumbing is shared across levels; pipe connectors exist for VE/VEF pipe networks and Rimefeller; Hospitality gets a guest-level column.",
+ "rimling": "Use get_rooms/get_overview per level: each level is its own map, so check which map a tool call targets and switch view if needed. place_blueprints can place MF_LadderSUpA, MF_HandrailStairsSUpA, MF_BrickStairsMUpA (and the Down variants) indoors under a roof, plus foundations like MF_SurfaceWoodenRoofedFoundation or MF_TransparentFoundation on upper levels above existing roofs. For elevators place MF_WoodenElevatorA or MF_ModernElevatorA, then use list_gizmos/use_gizmo for \"Build on upper/lower level\" and \"Link Elevators\"; stair gizmos include \"View Connected Level\", \"Enter\" and \"Gather Pawns\". When a bill stalls, check that its ingredients are stockpiled on the bench's level and create a stockpile zone there. Set research Electricity for the modern elevator. The Floors main tab (living/diet/joy levels, Lock) and the stair Transfer/Policy tabs are custom windows: ask the player or use ui_layout/ui_click. Mod settings (scanning mode, auto cross-level hauling) via get_mod_settings/set_mod_setting.",
+ "keyDefs": [
+  "MF_LadderSUpA",
+  "MF_LadderSDownA",
+  "MF_LadderLUpA",
+  "MF_LadderLDownA",
+  "MF_HandrailStairsSUpA",
+  "MF_HandrailStairsSDownA",
+  "MF_HandrailStairsMUpA",
+  "MF_HandrailStairsMDownA",
+  "MF_BrickStairsMUpA",
+  "MF_BrickStairsMDownA",
+  "MF_WoodenElevatorA",
+  "MF_ModernElevatorA",
+  "MF_SurfaceWoodenRoofedFoundation",
+  "MF_TransparentFoundation",
+  "MF_GravshipStairsA",
+  "MF_SubGravEngine",
+  "MF_VEFPipeConnector",
+  "MF_RFFuelPipeConnector",
+  "MF_FloorSettingButton"
+ ],
+ "tabs": [
+  "Floors (main tab)",
+  "MultiFloors (architect category)"
+ ],
+ "settings": "Settings cover rendering (upper-level renderer, blurring lower levels, roof texture), cross-level work scanning mode and priority threshold, automatic cross-level hauling, basement generation without caves, rocks on upper levels, and heat exchange efficiency through stairs.",
+ "compat": {
+  "status": "untested"
+ }
+}

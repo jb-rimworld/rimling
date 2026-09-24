@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "ancot.miliraracefacialanimation",
+ "name": "Milira Race Facial Animation",
+ "workshopId": "3260848700",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-08",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Provide facial animation for Milira.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

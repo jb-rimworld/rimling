@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "com.prostheticnomissingbodyparts.rimworld.mod",
+ "name": "Prosthetic No Missing Body Parts",
+ "workshopId": "2103563425",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-06-07",
+ "gameVersions": [
+  "1.1"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "This mod allow your pawns with bionic arms and legs continue wearing any gear for feet and hands. Works with vanilla, EPOE, VAE, Jewelry, AVP (gauntlets), etc.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

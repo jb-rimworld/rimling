@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "packageId": "mersid.wce2updated.core",
+ "name": "War Crimes Expanded 2 Core (Updated)",
+ "workshopId": "3032870787",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-23",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "War Crimes Expanded 2",
+  "WCE2"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds an extensive set of surgical operations, implants, and torture options to modify, mutilate, and harvest neutroamine from prisoners.",
+ "guide": "Research medical projects such as WCE2_MedicalTorture and WCE2_NeutroamineIncubation to unlock surgical operations. Set up dedicated prisoner medical beds in a secure facility with sufficient medicine. Perform WCE2_InstallNeutroamineIncubator on prisoners and schedule WCE2_HarvestNeutroamineGrowth once developed to farm neutroamine sustainably. Watch colonist moods and ideoligion precepts closely, as non-sadistic pawns suffer severe debuffs from torture.",
+ "rimling": "Rimling can select tech projects using set_research (such as WCE2_CrudeTorture or WCE2_NeutroamineIncubation). Schedule operations on captives using add_operation with recipes like WCE2_InstallNeutroamineIncubator, WCE2_InstallGrowthStimulator, and WCE2_HarvestNeutroamineGrowth, while monitoring pawn health and thoughts with get_pawn.",
+ "keyDefs": [
+  "WCE2_CrudeTorture",
+  "WCE2_MedicalTorture",
+  "WCE2_OrganDestabilization",
+  "WCE2_QuestionableFoodProduction",
+  "WCE2_AdvancedTorture",
+  "WCE2_NeutroamineIncubation",
+  "WCE_RemoveVivisection",
+  "WCE_RemoveBrand",
+  "WCE2_InstallNeutroamineIncubator",
+  "WCE2_InstallGrowthStimulator",
+  "WCE2_HarvestNeutroamineGrowth"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

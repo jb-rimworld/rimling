@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "petetimessix.compacthediffs",
+ "name": "Compact Hediffs",
+ "workshopId": "2031734067",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-18",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Overhauls the pawn Health tab display into a compact, customizable layout with body part health bars and wound condition icons.",
+ "rimling": "Purely visual UI enhancement with nothing for Rimling to operate directly. Pawn medical status and injuries can still be inspected via get_pawn and operations queued through add_operation.",
+ "settings": "Provides options for body part health bar placements, bleeding and tending icon displays, sorting priority, and severity bars.",
+ "compat": {
+  "status": "untested"
+ }
+}

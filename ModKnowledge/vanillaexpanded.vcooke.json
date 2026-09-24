@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vcooke",
+ "name": "Vanilla Cooking Expanded",
+ "workshopId": "2134308519",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-16",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VCE",
+  "VCookE",
+  "Vanilla Cooking Expanded",
+  "VCE Cooking"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds many meal types to cooking: desserts, bakes, grills, soups, gourmet meals, cheese, canned and deep-fried food, and condiments. It also adds 6 production buildings, 6 research projects on its own research tab, and new crops.",
+ "guide": "Vanilla Cooking Expanded keeps vanilla stoves at the center and adds meal types with small bonuses. Research is on its own tab, \"Cooking Expanded\" (VCE_Cooking).\n\nAvailable right away at the vanilla FueledStove or ElectricStove:\n- Desserts (VCE_CookDessertSimple and the Fine, Lavish and Gourmet versions, plus bulk versions) are made from fruit or berries and give a mood buff.\n- Bakes (VCE_CookBakeSimple x2, VCE_CookBakeSimpleBulk x8, Fine, Lavish and Gourmet) need flour (VCE_Flour). Flour comes from the new wheat crop (VCE_Wheat, 15 grow days).\n- New crops: sugarcane (VCE_Sugarcane gives VCE_RawSugar), allspice (VCE_Allspice gives VCE_RawSpices) and wheat.\n\nResearch and buildings, roughly in this order:\n- Food condiments (VCE_CondimentsResearch, Neolithic) unlocks the condiment prep table (VCE_CondimentPrepTable). There you make salt (VCE_MakeSalt, VCE_MakeSaltfromBlocks), mayo, agave nectar, insect jelly preserves, smokeleaf butter and chocolate syrup. The gourmet recipes need this research.\n- Grilling (VCE_Grilling, Medieval, needs Smithing) unlocks the wood-fueled grill (VCE_Grill). Grilled meals keep pawns full for a long time, but freezing ruins them: they turn into VCE_RuinedSimpleGrill etc. Do not store grills in a freezer.\n- Cheese making (VCE_CheeseMaking, Medieval) unlocks the cheese press (VCE_CheesePress). Load milk into it (VCE_MilkIntoCheese, or VCE_JellyIntoCheese for insect jelly) and take out VCE_Cheese. The longer it ages, the better the quality and value: at least 10 days, legendary at about 75 days.\n- Soup cooking (VCE_SoupCooking, needs Electricity) unlocks the electric pot (VCE_ElectricPot). Prepare uncooked soup at a stove (VCE_CookSoupSimple etc.), then load it into the pot. It cooks for about 2 days and makes large batches. Soup in an unpowered pot spoils very fast, which matters during solar flares.\n- Deep frying (VCE_DeepFrying, needs Electricity) unlocks the chemfuel-fueled deep fryer (VCE_DeepFrier). VCE_DeepFryMeats and VCE_DeepFryVegetables make long-lasting fried food.\n- Canning (VCE_Canning, needs Electricity) unlocks the canning machine (VCE_CanningMachine). VCE_CanMeats, VCE_CanProduce, VCE_CanFruit and VCE_CanEggs use steel and make batches (for example 20 cans of meat) that basically never rot.\n\nGourmet meal (VCE_CookMealGourmet): meat or animal product, plus vegetables, plus 1 condiment. Needs Cooking 10. Condiments give a 12-hour effect to whoever eats the meal. Pawns also have a \"food condiment chance\" and a \"food improvement chance\" (a meal can come out one quality tier higher).\n\nInteractions:\n- It uses fish from Vanilla Fishing Expanded (canned and deep-fried fish).\n- It uses plants from Vanilla Plants Expanded and milk from Alpha Animals, Vanilla Genetics Expanded and Alpha Bees.\n- It has patches for Vanilla Factions Expanded - Medieval (wine and cheese), Vanilla Skills and Vanilla Achievements.\n\nPitfalls:\n- The cheese press and electric pot are process buildings with no bills. They are filled like a fermenting barrel.\n- Leftover condiments can be mixed into animal kibble (VCE_ChopCondiments).",
+ "rimling": "- Use set_research on the \"Cooking Expanded\" projects: VCE_CondimentsResearch, VCE_Grilling, VCE_CheeseMaking, VCE_SoupCooking, VCE_DeepFrying, VCE_Canning.\n- Use place_blueprints for VCE_Grill, VCE_DeepFrier, VCE_CanningMachine, VCE_CondimentPrepTable, VCE_CheesePress and VCE_ElectricPot. Power up the electric buildings.\n- Use add_bill at stoves for VCE_CookDessertSimple, VCE_CookBakeSimpleBulk and VCE_CookMealGourmet. Use add_bill at VCE_Grill, VCE_CanningMachine and VCE_DeepFrier for grills, cans and fried food. Stock-limit bills (for example \"until 20\") are a good idea.\n- Use designate and create_zone to set up growing zones for VCE_Wheat, VCE_Sugarcane and VCE_Allspice.\n- Use get_bills and find_things (VCE_Cheese, VCE_CannedMeat, VCE_Flour) to check food stocks.\n- The cheese press and electric pot use a process system instead of bills. Use list_gizmos and use_gizmo on them to see progress or take out finished items. If there is no gizmo, the player has to handle it by hand.\n- Warn the player not to store grills (VCE_SimpleGrill etc.) in a freezer.",
+ "keyDefs": [
+  "VCE_CondimentsResearch",
+  "VCE_Grilling",
+  "VCE_CheeseMaking",
+  "VCE_SoupCooking",
+  "VCE_DeepFrying",
+  "VCE_Canning",
+  "VCE_CondimentPrepTable",
+  "VCE_Grill",
+  "VCE_CheesePress",
+  "VCE_ElectricPot",
+  "VCE_DeepFrier",
+  "VCE_CanningMachine",
+  "VCE_CookMealGourmet",
+  "VCE_CookDessertSimple",
+  "VCE_CookBakeSimpleBulk",
+  "VCE_CookGrillSimple",
+  "VCE_CanMeats",
+  "VCE_MakeSalt",
+  "VCE_Wheat",
+  "VCE_Cheese"
+ ],
+ "tabs": [
+  "Research tab: Cooking Expanded",
+  "Architect > Production (6 new buildings)"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

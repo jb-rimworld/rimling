@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "arandomkiwi.rimsaves",
+ "name": "RimSaves",
+ "workshopId": "1713367505",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-20",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RimSaves"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Overhauls the save management system by organizing save files into folders, adding save previews, search functionality, and preventing autosave cross-colony overwrites.",
+ "rimling": "This is a menu and save interface overhaul with nothing to operate during active colony gameplay.",
+ "settings": "Save interface preferences and folder behaviors can be viewed through get_mod_settings for ARS.Settings.",
+ "compat": {
+  "status": "untested"
+ }
+}

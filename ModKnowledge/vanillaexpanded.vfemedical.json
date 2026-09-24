@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfemedical",
+ "name": "Vanilla Furniture Expanded - Medical Module",
+ "workshopId": "1718191613",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Medical",
+  "VFE - Medical"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds specialized hospital furniture and medical linkables, including operating tables, IV drips, vitals centres, cryptosleep suspenders, and sterile walls.",
+ "rimling": "Place Bed_OperatingTable in hospitals linked with Facility_IVDrip and Facility_VitalsCentre using place_blueprints to boost surgery success and patient tending. Construct sterile hospital rooms with VFEM_Wall_Sterile via place_blueprints or build_room, and schedule surgeries with add_operation.",
+ "keyDefs": [
+  "Bed_OperatingTable",
+  "Bed_CryptoBed",
+  "Facility_VitalsCentre",
+  "Facility_IVDrip",
+  "Facility_ResearchCounter",
+  "VFEM_Wall_Sterile"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

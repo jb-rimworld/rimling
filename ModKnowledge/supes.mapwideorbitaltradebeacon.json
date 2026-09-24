@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "supes.mapwideorbitaltradebeacon",
+ "name": "Map Wide Orbital Trade Beacon",
+ "workshopId": "1839069104",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Removes the need to place trade beacons across indoor stockpiles, making goods across the entire map available to orbital trade ships as long as one outdoor beacon exists for drop-pod delivery.",
+ "rimling": "Simplifies trading via trade tools such as get_trade and propose_trade because stockpiles anywhere on the map are accessible to orbital traders. Use get_mod_settings and set_mod_setting to check or toggle whole-map coverage and consumption scaling.",
+ "settings": "Settings allow toggling whole-map coverage (AllMap) and logarithmic power consumption scaling (LogritmicConsumtion).",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

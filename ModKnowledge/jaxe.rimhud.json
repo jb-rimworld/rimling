@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "jaxe.rimhud",
+ "name": "RimHUD",
+ "workshopId": "1508850027",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-15",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Replaces the standard inspection card with a detailed, configurable HUD displaying pawn health, needs, skills, and status warnings at a glance.",
+ "rimling": "Visual interface mod that displays pawn stats on-screen; Rimling has no UI buttons to trigger and can inspect pawn stats directly via get_colonists and get_pawn instead.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

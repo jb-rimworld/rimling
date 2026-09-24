@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "sk.cheatmenu",
+ "name": "Cheat Menu",
+ "workshopId": "3671242214",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds a dedicated, searchable in-game cheat tab and framework providing quick access to common debug tools and mod-registered cheats.",
+ "rimling": "Adds the Cheat Menu main tab (CheatMenu_MainButton) to the game interface. Rimling cannot trigger individual cheat actions through standard tools without ui_layout and ui_click, but settings can be inspected via get_mod_settings.",
+ "keyDefs": [
+  "CheatMenu_MainButton"
+ ],
+ "tabs": [
+  "Cheat Menu"
+ ],
+ "settings": "Configures cheat tab options, category groupings, and tool accessibility.",
+ "compat": {
+  "status": "untested"
+ }
+}

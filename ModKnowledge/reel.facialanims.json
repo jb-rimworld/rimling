@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "reel.facialanims",
+ "name": "Reel's Facial Animation Textures",
+ "workshopId": "3118315633",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-06",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "My own Vanilla-Style textures for [NL] Facial Animations, built to work alongside Vanilla Expanded's retexture as well as EyeGenes2 to add custom eye coloring. Adds 6 custom eye mouth textures that are based on Roblox faces.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

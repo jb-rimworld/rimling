@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "visibleraidpoints.1trickpwnyta",
+ "name": "Visible Raid Points",
+ "workshopId": "2562730174",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-11",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Displays the exact threat point total and calculation breakdown in incoming raid and incident notification letters.",
+ "rimling": "Operates passively to enhance incident notifications; Rimling can inspect threat point values via get_letters and adjust breakdown display preferences with get_mod_settings and set_mod_setting.",
+ "settings": "Notable settings configure how raid point totals and detailed calculation breakdowns appear in incident letters.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

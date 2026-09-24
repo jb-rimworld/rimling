@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "dubwise.dubsbreakmod",
+ "name": "Dubs Break Mod",
+ "workshopId": "1722398508",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-03",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "DBM",
+  "Dubs Break Mod"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Reworks mental breaks so that pawns must have at least one individual thought equal to or worse than the break threshold to suffer a minor, major, or extreme mental break.",
+ "rimling": "Passive mood system tweak that requires no operational commands. Use get_pawn and get_colonists to monitor individual negative thoughts, and call get_mod_settings or set_mod_setting to check or adjust the break limits.",
+ "settings": "Configures the minimum thought penalty limits required to trigger minor, major, and extreme mental breaks, with a toggle to restrict rules to colonists only.",
+ "compat": {
+  "status": "untested"
+ }
+}

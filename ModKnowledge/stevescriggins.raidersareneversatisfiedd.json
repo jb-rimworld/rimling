@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "stevescriggins.raidersareneversatisfiedd",
+ "name": "Raiders Will Never Be Satisfied",
+ "workshopId": "3731248287",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Alters raiding AI so raiders loiter for 10 to 15 hours waiting for downed colonists to bleed out or starve, steal multiple items at once, kidnap survivors, and haul away dead bodies.",
+ "rimling": "Passive raider AI modification with no colony tools to operate directly. Monitor lingering hostile activity with get_alerts and get_letters, and enforce colony safety by restricting pawns indoors with set_allowed_area until the scavenging raiders depart.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

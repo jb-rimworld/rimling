@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "ceteam.combatextendedarmory",
+ "name": "Combat Extended Armory",
+ "workshopId": "2911110083",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-09",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "CE Armory",
+  "CEA",
+  "Combat Extended Armory"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Content add-on for Combat Extended that adds about 60 real-world and sci-fi guns, medieval melee weapons, shields and armor, manned machine-gun and cannon emplacements, mortars, satchel charges, smoke bombs and reinforced walls/doors. Everything uses CE ammo, recoil and armor mechanics.",
+ "guide": "What it changes\nCombat Extended Armory (CEA) needs Combat Extended (CETeam.CombatExtended) and only adds equipment. It does not change CE's rules. Everything it adds uses CE ammo sets, magazines, bulk/mass and armor penetration, so you have to craft and stock the right ammo at CE's ammo bench.\n\nWhat you get\n- Guns (craftable at the machining table, mostly with Crafting 5+): WW1/WW2 weapons (M1 Garand, M1903 Springfield, M1917 Enfield, Mosin-Nagant, Lewis gun, BAR, DP-27, Madsen, Winchester 1886), modern rifles and SMGs (AK-12, AKS-74U, AK-74 + GP-25, Tavor 7, SR-25, P90, Uzi, Micro Uzi), marksman and anti-materiel rifles (Tac-50, SRS, Boys anti-tank rifle), heavy weapons (AT4, Carl Gustaf, hand mortar, Kord), odd shotguns and pistols (KS-23, sawed-off, Taurus Judge, Desert Eagle, Five-seveN), and a laser carbine (LAS-40C) with its own ammo set.\n- Melee: machete, saber, quarterstaff, pollaxe, bec de corbin (smithy).\n- Apparel: composite armor, heavy composite helmet, gorka combat bodysuit, and shields (wicker shield, buckler, pavise, assault shield).\n- Grenades: satchel charges and smoke bombs (bills \"make satchel charges x5\" and \"make smoke bombs x10\").\n- Defenses (Architect > Security): manned emplacements (M2 Browning, M1919, PKM, Vickers, Gatling gun, organ gun, 12-pounder cannon, Mk 19 grenade launcher), artillery (60mm portable mortar, 12-pounder bombard, SPG-9 recoilless gun), a shotgun auto-turret, a manual autoloader for high-calibre guns, and reinforced walls, doors, autodoors and embrasures.\n\nResearch order (vanilla and CE projects)\n- Smithing / LongBlades: melee weapons and shields.\n- CE_Gunpowder: black-powder guns (organ gun, cannons, bombard).\n- Gunsmithing then BlowbackOperation: pistols, SMGs, bolt/lever rifles.\n- GasOperation: battle rifles and machine guns (M1 Garand, BAR, emplacements).\n- PrecisionRifling: modern assault and marksman rifles.\n- CE_Launchers / Mortars / CE_TurretHeavyWeapons: launchers, mortars, heavy emplacements.\n- Machining / FlakArmor: reinforced structures and composite armor.\n\nKey mechanics\n- Manned emplacements are much stronger than rifles but need a colonist on them and CE ammo in the stockpile. Put the autoloader next to heavy guns to cut reload time.\n- Ammo matters more than the gun. Check each weapon's ammo set and keep a stockpile of FMJ/AP (or shells) near the defensive line.\n- Shields block shots from the front but add bulk. Pavise and assault shield work best on pawns who use one-handed weapons.\n- Satchel charges are strong thrown explosives against walls and groups. Smoke bombs block line of sight, which reduces incoming fire.\n\nPitfalls\n- Without Combat Extended loaded this mod errors out.\n- A new gun whose ammo you have never crafted is useless. Add the ammo bill first.\n- Heavy emplacements and the bombard use a lot of steel and shells. Artillery can hit your own pawns.\n- Bulk and mass limits mean heavy machine guns and shields slow pawns down.",
+ "rimling": "- Research: use get_research and set_research to queue Gunsmithing -> BlowbackOperation -> GasOperation -> PrecisionRifling, or CE_Gunpowder for early cannons.\n- Crafting: add_bill at the machining table for guns like CE_Gun_M1Garand, CE_Gun_AKTwelve or CE_Gun_TacFifty. Add MakeSatchelCharge and MakeSmokeBomb bills, and always add the matching CE ammo bill at CE's ammo bench (find it with list_defs mod=CETeam.CombatExtended type=recipe).\n- Defense: place_blueprints for CE_Turret_M2HB, CE_Turret_PKM, CE_Turret_PortableMortar, CE_AutoloaderManualHiCal and CE_ReinforcedWall / CE_ReinforcedEmbrasure. set_work_priorities so someone mans emplacements, and draft pawns onto them in raids.\n- Gear: set_policy (apparel/weapons) to hand out shields and composite armor.\n- Use get_pawn to check bulk/mass load. Use list_gizmos/use_gizmo for fire modes and aim modes (CE gizmos) and for reloading.\n- Loadouts in CE's Assign tab are a custom window, so use the ui_* fallback or ask the player.",
+ "keyDefs": [
+  "CE_Gun_M1Garand",
+  "CE_Gun_AKTwelve",
+  "CE_Gun_SRTweintyFive",
+  "CE_Gun_TacFifty",
+  "CE_Gun_BAR",
+  "CE_Gun_CarlGustaf",
+  "CE_ATFour",
+  "CE_Gun_LaserCarbine",
+  "CE_Apparel_CompositeArmor",
+  "CE_Apparel_HeavyCompositeHelmet",
+  "CE_Apparel_AssaultShield",
+  "CE_Apparel_Pavise",
+  "MakeSatchelCharge",
+  "MakeSmokeBomb",
+  "CE_Turret_M2HB",
+  "CE_Turret_PKM",
+  "CE_Turret_PortableMortar",
+  "CE_Turret_12PounderBombard",
+  "CE_ReinforcedWall"
+ ],
+ "tabs": [
+  "Architect > Security (emplacements, mortars, autoloader, reinforced structures)"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

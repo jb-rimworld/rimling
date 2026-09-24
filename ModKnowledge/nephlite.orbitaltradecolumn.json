@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "packageId": "nephlite.orbitaltradecolumn",
+ "name": "Utility Columns",
+ "workshopId": "2013476665",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-20",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds multifunctional roof-supporting columns and wall devices that provide lighting, heating, cooling, orbital trading, and defense in a compact footprint.",
+ "guide": "Unlock utility structures by researching OrbitalTradeColumnRes, compact wall fixtures with UtilityPanelsRes, and defensive cluster columns with DetColumnRes. Replace bulky vanilla fixtures with space-efficient buildings like OrbitalTradeColumnMod or Wall_TradeDevice, and manage room climates using IceColumnMod and Wall_HeatDevice. Ensure roof stability before moving or deconstructing any column to prevent accidental roof collapse.",
+ "rimling": "Rimling can select tech with set_research and construct structures via place_blueprints using defs like OrbitalTradeColumnMod, Wall_SunDevice, or LightColumnMod. Check room climates using get_rooms and toggle column capabilities via list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "OrbitalTradeColumnRes",
+  "DetColumnRes",
+  "UtilityPanelsRes",
+  "OrbitalTradeColumnMod",
+  "Wall_TradeDevice",
+  "LightColumnMod",
+  "DarkColumnMod",
+  "SunColumnMod",
+  "Wall_SunDevice",
+  "IceColumnMod",
+  "Wall_CoolDevice",
+  "DetColumnMod"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

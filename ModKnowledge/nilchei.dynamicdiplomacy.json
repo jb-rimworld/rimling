@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "nilchei.dynamicdiplomacy",
+ "name": "Dynamic Diplomacy",
+ "workshopId": "1875168898",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-10-23",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "This mod allows several NPC faction related events which are processed automatically without any player input. - NPC faction can become hostile or neutral to another NPC faction (permanently hostile factions excluded).",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

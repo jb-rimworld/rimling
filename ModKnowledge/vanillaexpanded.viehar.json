@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.viehar",
+ "name": "Vanilla Ideology Expanded - Hats and Rags",
+ "workshopId": "2567387768",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VIE Hats and Rags"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds fourteen new ideological apparel and headgear items to expand role clothing and precept options.",
+ "rimling": "Query available clothing using list_defs with mod='vanillaexpanded.viehar' and type='apparel', queue tailoring using add_bill at workbenches, and assign them to pawns via set_policy.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "unlimitedhugs.allowtool",
+ "name": "Allow Tool",
+ "workshopId": "761421485",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Provides expanded order designators to mass forbid, unforbid, select similar items, finish off downed enemies, and designate urgent hauling.",
+ "guide": "Enable the HaulingUrgent work type at high priority for hauling pawns so critical items get stored immediately without interrupting general hauling routines. Use bulk unforbid and urgent haul orders across fresh raid drop zones or harvest fields to quickly secure loot and prevent decay.",
+ "rimling": "Configure the HaulingUrgent and FinishingOff work types with set_work_priorities to ensure pawns swiftly collect flagged loot or dispatch threats. Use designate and forbid to manage item accessibility and trigger bulk gathering after battles.",
+ "keyDefs": [
+  "HaulingUrgent",
+  "FinishingOff"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Postfix)); no conflict seen so far."
+ }
+}

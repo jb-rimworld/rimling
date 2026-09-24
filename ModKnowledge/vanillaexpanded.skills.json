@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.skills",
+ "name": "Vanilla Skills Expanded",
+ "workshopId": "2854967442",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-02",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "VSE",
+  "Vanilla Skills Expanded"
+ ],
+ "category": "overhaul",
+ "size": "medium",
+ "summary": "Overhauls colonist skill progression by introducing permanent skill expertises at high levels and three new passion types.",
+ "guide": "Vanilla Skills Expanded enriches pawn specialization by introducing skill expertise and expanding passion types. Pawns can achieve deep mastery in narrow sub-disciplines rather than remaining generic generalists.\n\n- Expertise System: Once a pawn reaches level 15 in a skill with a passion, they can select a permanent expertise. By default, pawns can only pick one expertise in their lifetime, greatly increasing specific stats such as repair speed, construction quality, tailoring speed, or armor penetration.\n- New Passions: In addition to minor and major passions, pawns may have critical passion (massively accelerated learning with mood sensitivity), natural passion (slower decay or innate competence), or apathy (inability to gain passion or joy from the skill).\n- Progression & Workflow: Early on, assign pawns to repetitive jobs to reach level 15. Once unlocked, choose the expertise carefully based on the pawn's traits and colony needs. Specialized pawns should be prioritized for their specific craft or role to maximize quality and output bonuses.\n- Interactions & Common Pitfalls: Expertise selection is permanent by default and cannot be undone without altering mod settings. Selecting an expertise for a low-impact subtask (like roofing over construction quality) permanently locks out other expertises unless settings allow multiple selections.",
+ "rimling": "Rimling can use get_colonists and get_pawn to evaluate colonist skill levels, passion types, and expertise suitability. Once an expertise is chosen, set_work_priorities should be configured to dedicate that pawn to their specialized role, and get_alerts monitors ready expertise choices. Use get_mod_settings to review MaxExpertise and passion distribution settings.",
+ "keyDefs": [
+  "VSE_ArmorPenetrationFactor",
+  "VSE_MeleeCooldownFactor",
+  "VSE_AttackOnFailChanceFactor",
+  "VSE_ArtQuality",
+  "VSE_ArtSpeed",
+  "VSE_RoofSpeed",
+  "VSE_FloorSpeed",
+  "VSE_RepairSpeed",
+  "VSE_ConstructQuality",
+  "VSE_TailoringSpeed"
+ ],
+ "settings": "Notable settings include MaxExpertise to adjust the limit of expertises per pawn, AllowExpertiseOverlap, AllowMultipleCritical, and toggles for skill degradation and notifications.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

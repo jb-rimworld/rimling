@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.sanguophage",
+ "name": "Vanilla Races Expanded - Sanguophage",
+ "workshopId": "2963116383",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-22",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Sanguophage",
+  "VRE - Sanguophage"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Expands Biotech sanguophages with three new vampire xenotypes, new hemogen abilities and genes, a hemogen pipe network with deathrest buildings, the blood moon event and the hemohunter mental state.",
+ "guide": "What it changes:\n- Three new xenotypes: strigoi (VRE_Strigoi), ekkimian (VRE_Ekkimian) and bruxa (VRE_Bruxa), each with its own genes and abilities.\n- New hemogen abilities: animalfeed, corpsefeed, sanguofeed, ecstasy, heart crush, filter infection, hemosmosis, resurrect.\n- Blood types that change how feeding works for a sanguophage.\n- Blood moon (VRE_BloodMoon): a game condition that makes sanguophages stronger.\n- Hemohunter mental state: a starving sanguophage hunts people for blood.\n\nHemogen infrastructure (Biotech plus this mod):\n- A pipe network: hemogen pipe (VRE_HemogenPipe, or hidden VRE_UndergroundHemogenPipe), valve, hemogen vat for storage, hemogen tap and hemogen drain.\n- The draincasket (VRE_Draincasket) holds a prisoner or a downed pawn and drains hemogen into the network. A hemogen solidifier turns network hemogen into packs.\n- Deathrest additions: small hemogen amplifier, small hemopump, hemodynamic accelerator, invocation matrix and psychofluid well. Like the vanilla deathrest buildings, each one must be connected to a deathrest casket and uses deathrest capacity.\n\nHow to start:\n- Research the Biotech deathrest and hemogen projects. Build a deathrest room first, then a draincasket linked by pipes to a vat and a solidifier.\n- Keep a stock of hemogen packs. Feeding on prisoners (bloodfeeding) is the cheap early option.\n\nInteractions:\n- Needs Biotech, Harmony and Vanilla Expanded Framework. Works with vanilla sanguophage genes and ideologies that accept bloodfeeding.\n- Other mods' draincasket-style buildings may overlap in what they do.\n\nPitfalls:\n- Pawns in a draincasket lose blood, get unhappy and can die. Check their health.\n- Low hemogen causes hemohunter breaks. Keep packs in stock and put them in food policies where needed.\n- Deathrest buildings do nothing until they are connected to a casket and the pawn has enough deathrest capacity.\n- Sanguophages usually burn in sunlight, so plan indoor work and night schedules.",
+ "rimling": "- Use get_colonists/get_pawn to check hemogen, deathrest and xenotype (strigoi/ekkimian/bruxa).\n- place_blueprints can build a VRE_Draincasket, VRE_HemogenPipe, VRE_HemogenVat and VRE_HemogenSolidifier chain, plus deathrest additions (VRE_SmallHemogenAmplifier, VRE_SmallHemopump, VRE_HemodynamicAccelerator) placed next to caskets.\n- list_gizmos/use_gizmo can fire single-use abilities and building toggles.\n- Use set_schedule to give sanguophages night shifts and set_allowed_area to keep them indoors.\n- Watch get_alerts for the blood moon and for hemohunter breaks. Draft or arrest the pawn if it becomes dangerous.\n- The player has to decide the ethics of choosing a prisoner for the draincasket.",
+ "keyDefs": [
+  "VRE_Strigoi",
+  "VRE_Ekkimian",
+  "VRE_Bruxa",
+  "VRE_Draincasket",
+  "VRE_HemogenPipe",
+  "VRE_UndergroundHemogenPipe",
+  "VRE_HemogenValve",
+  "VRE_HemogenVat",
+  "VRE_HemogenTap",
+  "VRE_HemogenDrain",
+  "VRE_HemogenSolidifier",
+  "VRE_InvocationMatrix",
+  "VRE_HemodynamicAccelerator",
+  "VRE_SmallHemogenAmplifier",
+  "VRE_SmallHemopump",
+  "VRE_PsychofluidWell",
+  "VRE_BloodMoon",
+  "VRE_SanguoFeed",
+  "VRE_CorpseFeed",
+  "VRE_Resurrect"
+ ],
+ "settings": "Has a mod settings page (VanillaRacesExpandedSanguophage_Settings) for tuning the mod's features. Read it with get_mod_settings.",
+ "compat": {
+  "status": "untested"
+ }
+}

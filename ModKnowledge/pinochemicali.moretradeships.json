@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "pinochemicali.moretradeships",
+ "name": "More Trade Ships",
+ "workshopId": "725465444",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-08-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2"
+ ],
+ "category": "storyteller",
+ "size": "small",
+ "summary": "Increases the arrival frequency of orbital trade ships across standard storytellers.",
+ "rimling": "Operates passively through storyteller incident rates; Rimling can check get_letters or get_alerts when trade ships arrive, and handle commerce with get_trade and propose_trade.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

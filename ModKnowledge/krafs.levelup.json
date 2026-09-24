@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "krafs.levelup",
+ "name": "Level Up!",
+ "workshopId": "1701592470",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-05",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Level Up"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Provides customizable audio and visual fleck notifications whenever a colonist gains a skill level.",
+ "rimling": "Purely informational UI and audio notifications with nothing to operate directly, though preferences can be checked using get_mod_settings.",
+ "settings": "Notable settings allow configuring sound effects, animation flecks, and skill level thresholds that trigger alerts.",
+ "compat": {
+  "status": "untested"
+ }
+}

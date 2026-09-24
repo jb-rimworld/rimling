@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.genie",
+ "name": "Vanilla Races Expanded - Genie",
+ "workshopId": "2901424072",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Genie",
+  "VRE - Genie"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Expands the Genie xenotype with unique skill-curiosity genes, delicate physical traits, and specialized engineering and research capabilities.",
+ "guide": "Assign Genie colonists primarily to intellectual and crafting work where their natural aptitude excels, while strictly keeping them away from direct combat due to their delicate bones and hemophiliac (VRE_Hemophiliac) vulnerability. Satisfy their specific skill curiosities—such as crafting curiosity (VRE_Curiosity_Crafting) or construction curiosity (VRE_Curiosity_Construction)—through regular assignments to maintain their mood. Be prepared for social friction and rapid incapacitation from pain during emergencies.",
+ "rimling": "Inspect Genie pawns with get_pawn and get_colonists to monitor their curious genes, and use set_work_priorities to focus them on crafting, construction, or research tasks matching their curiosity. Keep Genies safe during raids with set_allowed_area or retreat_to, and treat bleedout rapidly with add_operation or doctoring priorities if hemophiliac pawns take damage.",
+ "keyDefs": [
+  "VRE_Hemophiliac",
+  "VRE_Curiosity_Crafting",
+  "VRE_Curiosity_Construction",
+  "VRE_Curiosity_Mining",
+  "VRE_Curiosity_Cooking",
+  "VRE_Curiosity_Plants",
+  "VRE_Curiosity_Animals",
+  "VRE_Curiosity_Shooting",
+  "VRE_Curiosity_Melee",
+  "VRE_Curiosity_Artistic"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

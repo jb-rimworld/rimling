@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "aoba.fortress.industrial.nucleardawn",
+ "name": "Fortification Industrial -Nuclear Dawn",
+ "workshopId": "2733185331",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-14",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "A company called Interstellar Industries Complex of Nara which has quietly came, peddling mysterious and dangerous technology to peoples of the rimworld.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=aoba.fortress.industrial.nucleardawn shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

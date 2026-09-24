@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.ideo.dryads",
+ "name": "Vanilla Ideology Expanded - Dryads",
+ "workshopId": "2720631512",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VIE - Dryads",
+  "VIE Dryads"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands the Ideology Gauranlen dryad system with new specialized castes, dryad nests, and awakened upgrade stages for existing dryad types.",
+ "guide": "Connect pawns to Gauranlen trees to breed specialized dryad castes such as stone diggers, acid spitters, or gaubric and nectar producers. Construct dryad nests to provide dedicated resting locations for your dryads. Mature dryads can later be evolved into awakened combat or utility variants to dramatically amplify their colony contributions at the expense of connector pruning time.",
+ "rimling": "Rimling can place dryad nests using place_blueprints with VDE_DryadNest, track active dryads via find_things, manage pruning labor using set_work_priorities, and view or adjust tree caste modes using list_gizmos and use_gizmo on Gauranlen trees.",
+ "keyDefs": [
+  "VDE_DryadNest",
+  "VDE_Dryad_Stonedigger",
+  "VDE_Dryad_Spitter",
+  "VDE_Dryad_Gaubricmaker",
+  "VDE_Dryad_Nectarmaker",
+  "VDE_AwakenedDryad_Carrier",
+  "VDE_AwakenedDryad_Clawer",
+  "VDE_AwakenedDryad_Barkskin",
+  "VDE_AwakenedDryad_Woodmaker",
+  "VDE_AwakenedDryad_Medicinemaker",
+  "VDE_AwakenedDryad_Berrymaker"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

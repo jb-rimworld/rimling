@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "vr.missilegirl",
+ "name": "Missile Girl - Performance Mod",
+ "workshopId": "3712928623",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-03",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "MissileGirl"
+ ],
+ "category": "performance",
+ "size": "small",
+ "summary": "Optimizes game tick processing, pawn pathing updates, and alert caching to significantly enhance performance and TPS.",
+ "rimling": "Operates passively in the engine; Rimling can access its interface window via the RocketWindow main tab using ui_layout and ui_click if manual adjustments are required.",
+ "tabs": [
+  "RocketWindow"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

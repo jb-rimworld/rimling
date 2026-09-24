@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vbookse",
+ "name": "Vanilla Books Expanded",
+ "workshopId": "2193152410",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-20",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VBE",
+  "Vanilla Books"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Enables colonists to author books and print newspapers that transfer skills to other pawns when read during recreation.",
+ "guide": "Research writing (VBE_Writing) and build a writers table (VBE_WritersTable) to begin authoring books. Assign colonists with high passion and skill to the writing work type so they produce higher-quality, more valuable texts. Research printing (VBE_Printing) and build a typewriter table (VBE_TypewritersTable) to increase writing efficiency and publish newspapers.",
+ "rimling": "Use set_research to unlock VBE_Writing and VBE_Printing, and place_blueprints for VBE_WritersTable and VBE_TypewritersTable. Manage book authoring by adding crafting bills such as VBE_RecipeShooting, VBE_RecipeMelee, VBE_RecipeConstruction, VBE_RecipeMining, or VBE_RecipeCooking using add_bill. Adjust the VBE_Writing work priority with set_work_priorities.",
+ "keyDefs": [
+  "VBE_Writing",
+  "VBE_Printing",
+  "VBE_WritersTable",
+  "VBE_TypewritersTable",
+  "VBE_RecipeShooting",
+  "VBE_RecipeMelee",
+  "VBE_RecipeConstruction",
+  "VBE_RecipeMining",
+  "VBE_RecipeCooking"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

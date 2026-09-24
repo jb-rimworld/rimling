@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "carnysenpai.enableoversizedweapons",
+ "name": "Enable Oversized Weapons",
+ "workshopId": "2543371889",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-13",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "EOW"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "Enables the game engine to respect custom drawSize and rendering offsets for carried weapons and equipment. Serves as a required rendering framework for mods featuring large or specially positioned weapons.",
+ "rimling": "This is a passive rendering framework with no interactive elements or commands for Rimling to operate. Mod settings can be inspected via get_mod_settings to verify north-facing offset handling.",
+ "settings": "Settings allow toggling whether north draw offsets are removed from equipped weapons.",
+ "compat": {
+  "status": "untested"
+ }
+}

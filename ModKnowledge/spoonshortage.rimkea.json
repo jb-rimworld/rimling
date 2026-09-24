@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "spoonshortage.rimkea",
+ "name": "RIMkea",
+ "workshopId": "769201959",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-03-15",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "RIMkea Furnish your colony with style. Includes: MILLENIUM LINE, RUSTIKA LINE, RIMkea Cozy Rugs Collection and Flea Market Furniture",
+ "rimling": "Automatic entry from the mod files: list_defs mod=spoonshortage.rimkea shows its things; buildable ones work with place_blueprints.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

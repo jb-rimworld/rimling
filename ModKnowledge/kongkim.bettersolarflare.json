@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "kongkim.bettersolarflare",
+ "name": "Better Solar Flare",
+ "workshopId": "3522295495",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Alters solar flares so they only disable power generators, leaving batteries and connected electronics operational.",
+ "rimling": "Passive event modifier with no direct entities to operate. Rimling can view configuration options using get_mod_settings and monitor battery levels with get_overview during flares.",
+ "settings": "Allows configuring solar flare duration ranges, debug logging, and whitelisting specific generator defs to keep running during flares.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

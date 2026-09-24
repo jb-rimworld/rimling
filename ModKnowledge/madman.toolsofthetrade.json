@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "madman.toolsofthetrade",
+ "name": "Medieval Madness: Tools of the Trade",
+ "workshopId": "1851407975",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-02",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "(v1.2.02/08/25) Medieval Madness: Tools of the Trade is a part of planned Medieval Madness modpack that provides access to 50+ melee and ranged weapons of medieval era for both combat and trade. Without upcoming factions mod, only melee pirates and outlanders will have access to new weapons, as tribes are not technologically developed enough to use advanced forging techniques.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=madman.toolsofthetrade shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

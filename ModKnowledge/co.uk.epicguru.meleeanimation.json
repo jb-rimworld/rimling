@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "co.uk.epicguru.meleeanimation",
+ "name": "Melee Animation",
+ "workshopId": "2944488802",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-30",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Melee Animation"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds detailed melee combat animations, dueling recreation spots, enemy execution moves, craftable lassos, and unique combat skills.",
+ "guide": "Melee Animation brings visual flair and mechanical depth to close-quarters combat by adding weapon clash animations, dynamic executions, unique skills, and grappling mechanics.\n\nKey additions and progression:\n- Duel Spot (AM_DuelSpot): Found under the Misc architect tab. Colonists use this building as recreation to spar in friendly duels, training their melee skills and boosting mood without fatal harm.\n- Lassos: Tailored at crafting benches and equipped into an apparel slot. Allows pawns to pull distant gunners into melee range based on stats like Max Lasso Distance (AM_GrappleRadius) and Lasso Reel Speed (AM_GrappleSpeed).\n- Executions: When enemies are downed or vulnerable, drafted melee pawns can trigger instant executions subject to Execution Cooldown (AM_ExecutionCooldown).\n- Unique Skills: Powerful combat abilities trigger when specific melee stat thresholds (such as AM_Lethality and AM_DuelAbility) and battle conditions are met.\n\nInteractions and pitfalls:\n- Enemy capabilities: By default or via mod settings, enemies may also be capable of using lassos and executions against your colonists, making enemy brawlers significantly more hazardous.\n- Weight and stat checks: Grappling success depends on target body size, mass, and pawn manipulation; attempting to lasso heavy or massive enemies will fail.\n- Positioning during duels: Ensure the AM_DuelSpot has clear clearance around it to avoid pathing jams or accidental friendly fire if placed in busy walkways.",
+ "rimling": "Rimling can construct the AM_DuelSpot under the Misc tab using place_blueprints to provide colonists with combat recreation. In battle, Rimling commands fighters with draft, attack, and move_to, and can activate abilities via list_gizmos and use_gizmo. Use get_mod_settings and set_mod_setting to inspect or configure combat behavior like auto-grapple and executions.",
+ "keyDefs": [
+  "AM_DuelSpot",
+  "AM_GrappleRadius",
+  "AM_Lethality",
+  "AM_DuelAbility",
+  "AM_GrappleCooldown",
+  "AM_ExecutionCooldown",
+  "AM_GrappleSpeed"
+ ],
+ "tabs": [
+  "Misc"
+ ],
+ "settings": "Settings allow configuring animation speeds as well as enabling or adjusting AutoGrapple, AutoExecute, and whether enemies can grapple or execute.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "rabiosus.vfautoparking",
+ "name": "Automatic Parking",
+ "workshopId": "3365473553",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-15",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Add automatic parking feature to the vehicle. Click on the gizmo to save the current position and orientation.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=rabiosus.vfautoparking shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "cain.mineshaft",
+ "name": "Mines 2.0",
+ "workshopId": "2503894706",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-19",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "This version of Mines mod makes it possible to mine modded resources from other mods. The Mines, a place for your pawns to excavate the treasures of the earth.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=cain.mineshaft shows its things; buildable ones work with place_blueprints; set_research for its research; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

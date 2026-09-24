@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "neronix17.retexture.charactereditor",
+ "name": "Character Editor Retextured",
+ "workshopId": "2855844396",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Retextures the user interface elements of the Character Editor mod.",
+ "rimling": "Passive visual reskin of Character Editor interface elements with no functional mechanics or tools for Rimling to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

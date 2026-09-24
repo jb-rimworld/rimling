@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "brrainz.rangefinder",
+ "name": "Range Finder",
+ "workshopId": "1332119637",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-21",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows players to quickly display and toggle weapon and turret ranges by holding or double-tapping a configurable hotkey. Helps visualize firing arcs and overlapping fields of fire when coordinating defenses.",
+ "rimling": "This is a hotkey-driven visual range overlay for the player with no active functions for Rimling to operate. Key bindings, maximum ranges, and custom color-coding options can be checked via get_mod_settings.",
+ "settings": "Settings configure hotkeys for showing weapon range or range at mouse, color coding, maximum range limits, and custom range colors.",
+ "compat": {
+  "status": "untested"
+ }
+}

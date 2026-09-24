@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "cat2002.showhair",
+ "name": "[CAT] Show Hair With Hats or Hide All Hats",
+ "workshopId": "2879080074",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-10",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Show Hair"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Prevents pawns from appearing bald under headwear by rendering hair beneath hats or selectively hiding hats entirely. Allows full customization over which headgear hides or displays hair.",
+ "rimling": "This is a passive rendering patch with nothing for Rimling to operate directly. Hat visibility rules and hair-hiding configurations can be verified in mod settings via get_mod_settings.",
+ "settings": "Settings allow hiding all hats globally or configuring specific headwear to hide or reveal hair.",
+ "compat": {
+  "status": "untested"
+ }
+}

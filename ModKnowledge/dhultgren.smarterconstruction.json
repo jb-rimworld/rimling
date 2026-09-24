@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "dhultgren.smarterconstruction",
+ "name": "Smarter Construction",
+ "workshopId": "2202185773",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-07",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Smarter Construction"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Improves pawn construction pathfinding to prevent builders from trapping themselves behind walls or blocking unfinished structures.",
+ "rimling": "Passive AI improvement requiring no direct operation. Rimling can lay down dense structural plans with place_blueprints or build_room without needing manual micromanagement to avoid trapped builders.",
+ "compat": {
+  "status": "untested"
+ }
+}

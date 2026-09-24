@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "uuugggg.smartmedicine",
+ "name": "Smart Medicine",
+ "workshopId": "1309994319",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-18",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables doctors to prioritize and administer medicine directly from their own inventory, patients, nearby pawns, or pack animals without hauling from distant storage.",
+ "guide": "Smart Medicine streamlines medical treatments by eliminating long hauling trips to distant hospital medicine cabinets during life-threatening emergencies.\n\n- What Changes:\nDoctors automatically retrieve medicine directly from their own personal inventory, the patient's inventory, or nearby allies and pack animals when performing tending.\nMultiple doctors can draw from the same medicine stack simultaneously without reservation conflicts blocking treatment.\nDoctors intelligently assess injury severity, using cheaper herbal medicine or lower-tier remedies on minor scratches to conserve glitterworld medicine for fatal wounds.\n\n- How to Play:\nNo research or new medical buildings are required; the mod functions automatically upon installation.\nConfigure colonist gear settings to set medicine stock-up thresholds so doctors and dedicated field medics always carry medicine in their pockets.\nField tending allows treating injuries immediately on the battlefield when no medical beds are nearby or when blood loss is critical.\n\n- Pitfalls and Interactions:\nWhen medicine is pulled from a pawn's inventory, it drops momentarily to the floor before application; ensure haulers do not haul it away mid-treatment.\nCheck that doctors restock their inventories following heavy battles so they are not left without supplies during subsequent ambushes.",
+ "rimling": "Operates passively through patched doctor AI without requiring direct commands, though Rimling can track pawn health via get_pawn and assign medical care levels with set_policy. Medicine sourcing rules and field care thresholds can be tuned with get_mod_settings and set_mod_setting.",
+ "settings": "Mod settings control whether doctors draw medicine from doctor, patient, colonist, or animal inventories, enforce field tending, set minimal medicine for non-urgent wounds, and define inventory stock-up thresholds.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

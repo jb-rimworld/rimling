@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "arquebus.moregenecomplexity",
+ "name": "More Gene Complexity",
+ "workshopId": "2876012466",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "More Gene Complexity"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Increases the maximum gene complexity and lowers the minimum metabolic efficiency limit for Biotech xenogerm assembly.",
+ "rimling": "Operates passively on Biotech gene creation limits with nothing to operate directly during play. Inspect get_mod_settings to verify active complexity and metabolic thresholds.",
+ "settings": "Adjusts bonus gene complexity allowance and minimum metabolic efficiency limits via MoreGeneComplexitySettings.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

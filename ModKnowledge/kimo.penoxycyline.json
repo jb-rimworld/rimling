@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "kimo.penoxycyline",
+ "name": "Penoxycyline sucks less",
+ "workshopId": "3416175164",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Improves Penoxycyline by extending its protection duration by two days and adding protection against the flu.",
+ "rimling": "Rimling can use set_policy to adjust colonist penoxycyline scheduling to account for the extended duration, or add_bill to produce it at drug labs.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

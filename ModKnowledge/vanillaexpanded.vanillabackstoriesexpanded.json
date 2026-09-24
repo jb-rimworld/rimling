@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vanillabackstoriesexpanded",
+ "name": "Vanilla Backstories Expanded",
+ "workshopId": "2861806869",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Vanilla Backstories"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds over 150 balanced, community-crafted backstories for pawns that appear during generation.",
+ "rimling": "Passive backstory mod with nothing directly to operate or trigger. Use get_pawn or get_colonists to view pawn traits, childhood, and adulthood backgrounds.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "hol.stonebutcher",
+ "name": "Make Butcher Tables from Stone",
+ "workshopId": "1947487170",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables constructing butcher tables out of stone materials in addition to wood and metal.",
+ "rimling": "Rimling can use place_blueprints to construct butcher tables using available stone materials on maps where wood or metal is scarce.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

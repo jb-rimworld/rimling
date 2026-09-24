@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "longwater.smartstockpilecreation",
+ "name": "Quick Stockpile Creation",
+ "workshopId": "1742151109",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-13",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Quality of Life mod that allows you to quickly create a stockpile, shelf, or bookcase directly from an item, for just that item type, with a few other features. This works fine with modded items and item categories, and is safe to add to - and be removed from - existing games.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "vis.staticquality",
+ "name": "Static Quality",
+ "workshopId": "2801204005",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Reduces randomness when crafting and constructing items, making resulting item quality more directly dependent on pawn skill levels.",
+ "rimling": "Operates passively in the background without direct in-game actions; Rimling can inspect and tune the quality calculation parameters using get_mod_settings and set_mod_setting.",
+ "settings": "Notable settings allow configuring how pawn skill levels translate to item quality outcomes.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

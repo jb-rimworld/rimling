@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.backgrounds",
+ "name": "Vanilla Backgrounds Expanded",
+ "workshopId": "2775017012",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VBE"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds customizable main menu and loading screen artwork inspired by the Vanilla Expanded mod series.",
+ "rimling": "Purely an out-of-game aesthetic modification with nothing for Rimling to operate during colony management. Background display preferences can be reviewed with get_mod_settings.",
+ "settings": "Provides extensive controls to cycle backgrounds, adjust cycle intervals, randomize images, and enable or disable animated backgrounds.",
+ "compat": {
+  "status": "untested"
+ }
+}

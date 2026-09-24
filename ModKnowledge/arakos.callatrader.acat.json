@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "arakos.callatrader.acat",
+ "name": "Call A Trader",
+ "workshopId": "2784149999",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Call A Trader"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Enables colonies to request orbital trade ships on demand from the comms console for silver, alongside occasional visiting trader offer incidents.",
+ "rimling": "Check get_letters for trader visit notifications and acat_OrbitalTraderVisitingOffer events, inspect trade inventories using get_trade, and trade via propose_trade. Check get_mod_settings to view or tune call costs, cooldown ranges, and trader selection options.",
+ "keyDefs": [
+  "acat_OrbitalTraderVisitingOffer"
+ ],
+ "settings": "Settings allow tuning silver call costs, trader cooldowns, arrival delays, timeout durations, and whether players can select trader types.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

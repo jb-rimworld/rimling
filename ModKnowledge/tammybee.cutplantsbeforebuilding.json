@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "tammybee.cutplantsbeforebuilding",
+ "name": "Cut plants before building",
+ "workshopId": "1539025677",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-09",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "If there is the plant that need to be cut on planned construction site or planned installation site, The MOD will designate to cut the plant. You can toggle auto felling designation mode by new play settings icon button or shortcut key(Default:Backslash).",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

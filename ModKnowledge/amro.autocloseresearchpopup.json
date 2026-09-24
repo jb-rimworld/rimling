@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "amro.autocloseresearchpopup",
+ "name": "Auto Close Research Popup",
+ "workshopId": "3532289991",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Automatically suppresses the modal popup shown when research finishes and replaces it with a standard notification letter.",
+ "rimling": "Passive quality-of-life modification with nothing for Rimling to operate directly; monitor get_letters to read the resulting research completion notifications.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); RimWorld.ResearchManager::FinishProject (Transpiler)); no conflict seen so far."
+ }
+}

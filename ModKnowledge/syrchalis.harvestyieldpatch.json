@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "syrchalis.harvestyieldpatch",
+ "name": "[SYR] Harvest Yield",
+ "workshopId": "1461790308",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-21",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "You think you know what the stat \"Plant Harvest Yield\" does? Well, let me surprise you - it does NOT increase the amount you get when you harvest plants, like \"Mining Yield\" does for ores.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

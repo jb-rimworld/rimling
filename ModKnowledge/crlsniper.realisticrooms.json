@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "crlsniper.realisticrooms",
+ "name": "Realistic Rooms",
+ "workshopId": "848972794",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-08-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2"
+ ],
+ "aliases": [
+  "Realistic Rooms"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Reduces the required room floor area thresholds for impressiveness and spaciousness to match realistic house proportions.",
+ "rimling": "Rimling can design smaller, more compact living quarters and utility rooms using build_room and plan_rooms without pawns getting cramped interior thoughts. Use get_rooms to verify room impressiveness and role ratings.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vplantsemore",
+ "name": "Vanilla Plants Expanded - More Plants",
+ "workshopId": "2748889667",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-22",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VPE More Plants",
+  "More Plants",
+  "VPE:MP"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Add-on for Vanilla Plants Expanded that adds dozens of crops, fruit trees and flowers, plus three new growing zone types (sandy, aquatic, flower garden) and optional vegetable milk.",
+ "guide": "What it changes\nThis is an add-on to Vanilla Plants Expanded (required, together with Vanilla Expanded Framework and Harmony). It adds many new food crops, fruit trees and flowers, and three new zone designators in the Zone architect tab: sandy growing zone, aquatic growing zone and flower garden zone.\n\nNew crops by where they grow\n- Normal soil (and most also hydroponics): lettuce, brussels sprouts, cassava, radish (very fast, about 1.5 days), buckwheat, peanuts, sunflower, okra, garlic, carrots, green beans, chickpeas, bell peppers. Celery, pineapple and sweet potato are soil only (not hydroponics).\n- Fruit trees (normal soil, long growth, repeat harvests): avocado, olive (prefers rocky ground), almond (wants water nearby), mango. The coconut palm is special: it grows only in a sandy zone and checks for the sea.\n- Sandy zone only (on sand terrain): melons, cucumbers, butternut squash, aloe vera (yields herbal medicine), coconut palm.\n- Aquatic zone only (on shallow water, moving shallow water, marsh, chest-deep moving water): taro, watercress, lotus, water chestnut.\n- Flower garden zone: lavender, fragrantbloom rose, hyacinth, jasmine, lily, orchid, plumeria, tulip, vanilla, violet, ylang-ylang. These are harvested as flowers.\n- Canola grows on normal soil; its canola flowers become chemfuel at a biofuel refinery (35 canola to 35 chemfuel).\n\nKey mechanics\n- Sandy and aquatic crops ignore fertility, but have high sow and harvest work. They trade colonist labour for using terrain that is otherwise useless (beaches, sand dunes, rivers, marshes).\n- The new zones have their own sow/harvest work types that fall under Growing, so growers handle them automatically.\n- Vegetable milk (only when Vanilla Cooking Expanded is active): research vegetable milk (needs Electricity), build a vegetable milk extractor (75 steel, 1 component, 50 W power), then add bills to turn rice, almonds, coconuts or oats (and soybeans with VCE Sushi) into milk. It is inefficient and meant for recipes that strictly need milk; it does not make fine meals vegan.\n- With Ideology: extra cave plants (cave moss, tinctshroom for dye, healshroom for herbal medicine); cave moss can become kibble.\n\nHow to start\n1. Plant radishes or lettuce for fast early food; peanuts and garlic tolerate poor soil better.\n2. If the map has beaches or rivers, create sandy or aquatic zones to use that space.\n3. Plant fruit trees early; they take long but keep producing.\n4. Put canola next to a biofuel refinery chain for renewable chemfuel.\n\nPitfalls\n- Sandy and aquatic zones can only be placed on the listed terrains; normal growing zones cannot grow those crops.\n- Low-yield high-work crops can starve other jobs; watch grower workload.\n- Most crops are vegetarian raw food; they do not replace meat for fine meals.",
+ "rimling": "Rimling can check terrain with get_overview/get_rooms and suggest where sand or water could host sandy/aquatic zones. The three new zone types are special designators in the Zone architect tab; if create_zone cannot make them directly, the player must draw them (or use ui_click). Rimling can then set the plant for a zone and set_work_priorities so enough colonists do Growing. With list_defs mod=vanillaexpanded.vplantsemore type=item/research it lists crops. add_bill works for VCE_Make_ChemfuelFromCanola at the biofuel refinery, and (with VCE) for VCE_MilkFromRice/VCE_MilkFromAlmonds/VCE_MilkFromCoconuts/VCE_MilkFromOats on VCE_VegMilkExtractor after set_research VCE_VegMilkExtraction and place_blueprints for the extractor. designate harvest works on fruit trees and crops.",
+ "keyDefs": [
+  "VCE_VegMilkExtractor",
+  "VCE_VegMilkExtraction",
+  "VCE_MilkFromRice",
+  "VCE_MilkFromAlmonds",
+  "VCE_MilkFromCoconuts",
+  "VCE_MilkFromOats",
+  "VCE_Make_ChemfuelFromCanola",
+  "VCE_Canola",
+  "VCE_Radish",
+  "VCE_Peanut",
+  "VCE_Garlic",
+  "VCE_CoconutPalm",
+  "VCE_TreeAlmond",
+  "VCE_TreeOlive",
+  "VCE_AloeVera",
+  "VCE_Melon",
+  "VCE_Taro",
+  "VCE_Lotus",
+  "VCE_Lavender",
+  "VCE_Flowers"
+ ],
+ "tabs": [
+  "Zone: sandy growing zone",
+  "Zone: aquatic growing zone",
+  "Zone: flower garden zone"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

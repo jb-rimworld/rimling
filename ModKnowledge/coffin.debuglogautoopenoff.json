@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "coffin.debuglogautoopenoff",
+ "name": "Debug Log Auto-Open Off",
+ "workshopId": "3683393133",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Disables the automatic popup of the developer debug log window upon encountering log messages and errors.",
+ "rimling": "Completely passive UI preference with no tools or in-game operations for Rimling to interact with.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

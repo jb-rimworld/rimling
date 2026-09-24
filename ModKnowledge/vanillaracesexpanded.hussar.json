@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.hussar",
+ "name": "Vanilla Races Expanded - Hussar",
+ "workshopId": "2893586390",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Hussar",
+  "VRE - Hussar"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Expands Hussars with randomized weapon aptitudes and introduces the Uhlan xenotype, a resilient, luciferium-fueled shock-trooper breed.",
+ "guide": "Manage Uhlan (VREH_Uhlan) pawns as frontline shock troops utilizing their heavy combat resilience and aggression. Maintain a reliable stockpile of luciferium via trade (get_trade, propose_trade) or caravans, as luciferium dependency is lethal if left unsupplied. Check randomized weapon aptitudes (VREHT_WeaponAptitude_Randomizer) on each soldier to equip them with their specialized weapon types rather than blacklisted equipment.",
+ "rimling": "Use get_pawn to inspect Uhlan (VREH_Uhlan) traits, addiction needs, and weapon aptitude genes (VREHT_WeaponAptitude_Randomizer) before assigning loadouts. Use draft, move_to, and attack to direct them into frontline combat, and track luciferium stockpiles with find_things while securing more through trade tools. Notable weapon restrictions can be adjusted via get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "VREH_Uhlan",
+  "VREHT_WeaponAptitude_Randomizer"
+ ],
+ "settings": "Allows restricting Uhlan weapon aptitudes to vanilla weapons only and toggling the allowance of non-biocodable weapons.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix)); no conflict seen so far."
+ }
+}

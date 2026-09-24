@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "sgtfireball.pleasecomeprepared",
+ "name": "Please Come Prepared",
+ "workshopId": "3589310575",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "PCP"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Fixes pawn spawning logic in extreme vacuum environments to ensure that arriving pawns spawn equipped with necessary environmental protection.",
+ "rimling": "Passive spawn patch with nothing to directly operate or construct in the colony. Inspect or adjust protection settings for players, enemies, or all pawns using get_mod_settings and set_mod_setting.",
+ "settings": "Configures whether vacuum environment protection is granted to player pawns, enemies, or all spawned pawns.",
+ "compat": {
+  "status": "untested"
+ }
+}

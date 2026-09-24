@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vpe.hemosage",
+ "name": "Vanilla Psycasts Expanded - Hemosage",
+ "workshopId": "2990596478",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-16",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VPE Hemosage",
+  "VPE - Hemosage"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces the Hemosage psycaster path, enabling hemogenic casters to spend hemogen to trigger powerful blood magic and offensive psycasts without generating heat.",
+ "guide": "Unlock the Hemosage psycaster path on Sanguophages or hemogenic pawns to access blood-powered abilities that consume hemogen instead of building neural heat. Stockpile hemogen packs to keep casters fueled during protracted engagements. Use VPEH_BloodShard and VPEH_SanguineSpear for offensive damage, crowd-control clusters of hostiles with VPEH_BloodSpew to trigger mass vomiting, and patch up bleeding allies with VPEH_CloseWounds. Construct a deathrest meditation focus to accelerate psycaster experience gain during sleep.",
+ "rimling": "Inspect psycaster stats, abilities, and hemogen levels using get_pawn and get_colonists. Trigger hemosage psycasts like VPEH_BloodSpew, VPEH_BloodShard, or VPEH_SanguineSpear during drafted combat using list_gizmos and use_gizmo, and track hemogen reserves with find_things.",
+ "keyDefs": [
+  "VPEH_Bloodfocus",
+  "VPEH_BloodShard",
+  "VPEH_BloodSpew",
+  "VPEH_CloseWounds",
+  "VPEH_Hemodrain",
+  "VPEH_CorpseExplosion",
+  "VPEH_WordofOffering",
+  "VPEH_SanguineSpear"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

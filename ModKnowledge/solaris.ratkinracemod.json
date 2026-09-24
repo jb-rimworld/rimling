@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "packageId": "solaris.ratkinracemod",
+ "name": "NewRatkinPlus",
+ "workshopId": "1578693166",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-20",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "NewRatkinPlus",
+  "Ratkin",
+  "New Ratkin"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds the Ratkin, a small, nimble rat-eared humanoid race with its own factions, research tree, weapons, apparel, buildings and a mild storyteller.",
+ "guide": "NewRatkinPlus adds the Ratkin race (via Humanoid Alien Races): small, nimble, cute pawns with poor eyesight, fragile pain threshold and good gardening. They can be a starting faction ('New Beginning') or join through events.\n\nFactions and events:\n- Ratkin Kingdom (friendly-leaning, merciful), pilgrims and ratkin caravans that trade.\n- Events: wandering trader, vagabond and priest joiners, pilgrim quests, and hostile tunnel guerrillas that dig up inside your base, followed by follow-up troops.\n- Storyteller Rotty Milden: more small incidents, fewer big ones.\n\nResearch (own Ratkin tree, roughly in order): carpentry, agriculture, smithing, tailoring, food preservation, metallurgy, sword and shield, functional/advanced/noble apparel, fortification, Ratkin engineering, gear mechanics, observation and surveying, then late projects like dragon flame, orbital equipment, the angry rat project and crusader armor.\n\nBuildings and chains:\n- Hand tailor bench then electric tailor bench for Ratkin apparel; fueled smithy then electric smithy for Ratkin weapons and shields.\n- Hamster wheel generator: a pawn runs it to make power (dedicated 'generate power' work type).\n- Defenses: ballista and Ratkin cannon (needs cannon shells, craft them), EMP bomb, pulpit for prayer services.\n- Food: hardtack (long-lasting travel food) and strawberry beer.\n- Hamstrox mount/animal.\n\nEquipment: three tiers; tier 2+ gives profession effects. Weapons have high armor penetration but lower damage and short range. Shields add block chance and deflect angle stats.\n\nPitfalls:\n- Ratkin are fragile; keep them behind cover and use shields.\n- Poor eyesight hurts ranged accuracy; favor melee/shield builds or turrets.\n- Tunnel guerrilla raids spawn inside walls: keep armed pawns near storage.\n- Human apparel generally fits; check body-type restrictions for Ratkin gear.",
+ "rimling": "Rimling can queue Ratkin research with set_research (e.g. RK_Research_Smithing, RK_Research_Tailoring, RK_Research_GearMechanics), place RK_HandTailoringBench, RK_FueledSmithy, RK_HamsterWheelGenerator, RK_Building_Ballista via place_blueprints, and add bills like RK_Recipe_HardtackBulk, Make_RK_StrawberryBeer or Make_RK_Ammo_CannonBall. Enable RK_WorkType_GeneratePower for a low-skill pawn with set_work_priorities so the hamster wheel runs. Use list_gizmos/use_gizmo for abilities like prayer service (RK_PrayerService) or lance charge. On tunnel guerrilla alerts (get_alerts), draft_all and move defenders to storage/interior.",
+ "keyDefs": [
+  "RK_XenoType_Ratkin",
+  "RK_PlayerFaction",
+  "Rakinia",
+  "RK_Storyteller_RottyMilden",
+  "RK_HandTailoringBench",
+  "RK_ElectricTailoringBench",
+  "RK_FueledSmithy",
+  "RK_ElectricSmithy",
+  "RK_HamsterWheelGenerator",
+  "RK_Building_Ballista",
+  "RK_Building_Cannon",
+  "RK_Pulpit",
+  "RK_WorkType_GeneratePower",
+  "RK_Research_Smithing",
+  "RK_Research_Tailoring",
+  "RK_Research_GearMechanics",
+  "Make_RK_Ammo_CannonBall",
+  "RK_Recipe_HardtackBulk",
+  "RatkinTunnel_Guerrilla",
+  "RK_KingHamster"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

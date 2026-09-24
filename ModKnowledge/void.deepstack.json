@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "void.deepstack",
+ "name": "Deep Stack",
+ "workshopId": "1874659640",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Greatly increases item stack limits for normal items, small items, and stone chunks to reduce warehouse footprint.",
+ "rimling": "Operates passively to expand stack sizes; Rimling can utilize the higher storage capacity when configuring stockpiles with create_zone or checking item quantities with find_things.",
+ "settings": "Notable settings allow adjusting maximum stack limits for small items, large items, and stone chunks.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

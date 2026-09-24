@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "haplo.miscellaneous.training",
+ "name": "Misc. Training",
+ "workshopId": "717575199",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-05",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Misc. Training",
+  "Miscellaneous Training"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds archery targets, shooting ranges, and martial arts dummies that allow colonists to train their shooting and melee skills through work tasks or recreation.",
+ "guide": "Build ShootingRangeTarget and MartialArtsTarget structures in enclosed or courtyard areas protected from hostiles and bad weather. Ensure shooting lanes have clear lines of fire and solid backdrops so stray shots do not hit bystanders or critical machinery. Assign combat-deficient colonists to the MiscTraining_CombatTraining work type using set_work_priorities during downtime to steadily build combat capabilities.",
+ "rimling": "Build training equipment using place_blueprints with defNames ShootingRangeTarget, MartialArtsTarget, or ArcheryTarget, and manage colonist training using set_work_priorities on MiscTraining_CombatTraining and set_schedule. Inspect or configure facility training rates and joy gains with get_mod_settings.",
+ "keyDefs": [
+  "ShootingRangeTarget",
+  "MartialArtsTarget",
+  "ArcheryTarget"
+ ],
+ "settings": "Allows adjusting combat experience gain rates, joy satisfaction amounts, and target durability.",
+ "compat": {
+  "status": "untested"
+ }
+}

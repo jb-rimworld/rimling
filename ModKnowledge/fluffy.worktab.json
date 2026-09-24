@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.worktab",
+ "name": "Work Tab",
+ "workshopId": "725219116",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-25",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Work Tab"
+ ],
+ "category": "ui",
+ "size": "medium",
+ "summary": "Overhauls the work tab with expandable sub-tasks for each work type, time-of-day scheduled priorities, and an expanded priority range up to 9.",
+ "guide": "Expand work types with Ctrl-click to assign individual tasks to specialists, such as restricting specific doctors to surgery or having dedicated cooks butcher meat. Use scheduled shifts to assign designated cleaning or hauling hours right before or after sleep. Be cautious when using priority numbers beyond vanilla 1-4, as excessive granularity can cause pawns to ignore critical secondary tasks.",
+ "rimling": "Rimling can assign colonist priorities and schedules using set_work_priorities and set_schedule, though setting individual sub-tasks or time-slot priorities requires ui_layout and ui_click. Check and adjust the maximum priority levels via get_mod_settings and set_mod_setting.",
+ "settings": "Allows configuring the maximum work priority range up to 9 and customizing priority display options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "syrchalis.processor.framework",
+ "name": "[SYR] Processor Framework",
+ "workshopId": "3210544395",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-24",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Processor Framework"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "Framework that powers autonomous item processing over time, improving fermenting barrels with material selection, ingredient tabs, and visual item progress.",
+ "rimling": "Place fermenting barrels with place_blueprints using BarrelProcessor, monitor production status with find_things, and inspect or toggle processor controls with list_gizmos and use_gizmo. Mod configuration can be read with get_mod_settings.",
+ "keyDefs": [
+  "BarrelProcessor"
+ ],
+ "settings": "Provides framework options including a toggle button to replace vanilla fermenting barrels with framework processors.",
+ "compat": {
+  "status": "untested"
+ }
+}

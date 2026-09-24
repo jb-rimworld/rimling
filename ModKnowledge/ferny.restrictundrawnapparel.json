@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "ferny.restrictundrawnapparel",
+ "name": "Restrict Undrawn Apparel",
+ "workshopId": "3629753146",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Prevents colonists from equipping apparel that does not have textures for their specific body type.",
+ "rimling": "There is nothing to operate as this mod runs passively in the background without user controls.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

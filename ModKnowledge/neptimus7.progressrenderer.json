@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "neptimus7.progressrenderer",
+ "name": "Progress Renderer",
+ "workshopId": "2010777010",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-12-07",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Progress Renderer Original Mod: https://steamcommunity.com/sharedfiles/filedetails/?id=1438693028 Automatically create scheduled renderings of the full map or only a chosen part of it. There are many options to configure the mod in the settings.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

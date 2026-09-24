@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "bp.showbuildablematerialcount",
+ "name": "Show Buildable Material Count",
+ "workshopId": "3245101540",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Display on-hand materials for buildables in the popup menu",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

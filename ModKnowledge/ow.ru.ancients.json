@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "ow.ru.ancients",
+ "name": "Vanilla Quests Expanded - Ancients Russian Language Pack",
+ "workshopId": "3626232280",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-08",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Перевод на русский язык мода Vanilla Quests Expanded - Ancients. Подробности ищите на странице в мастерской.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

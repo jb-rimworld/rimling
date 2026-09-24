@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vaet",
+ "name": "Vanilla Animals Expanded — Tundra",
+ "workshopId": "1895364585",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-07-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "VAE Tundra"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds four tundra-dwelling animal species: musk oxen, moose, porcupines, and predatory megawolverines.",
+ "rimling": "Use find_things to locate wild fauna on the map for hunting or taming. Designate hunting on moose or musk oxen for meat, leather, and milk, but monitor health via get_pawn when dealing with hostile megawolverines.",
+ "keyDefs": [
+  "AEXP_Muskox",
+  "AEXP_Moose",
+  "AEXP_MegaWolverine",
+  "AEXP_Porcupine"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

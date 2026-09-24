@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "a3i.mods.vrpq",
+ "name": "Vanilla Research Panel - Queue",
+ "workshopId": "3194207768",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRPQ"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds queue functionality to the vanilla research screen, allowing players to shift-click technologies to queue them in sequence.",
+ "rimling": "Rimling can monitor research progress with get_research and queue projects using set_research, while players interact directly with the research tab queue in the UI.",
+ "tabs": [
+  "research"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

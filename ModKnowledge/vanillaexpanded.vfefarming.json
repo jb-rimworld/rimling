@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfefarming",
+ "name": "Vanilla Furniture Expanded - Farming",
+ "workshopId": "1957158779",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-11-13",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Farming",
+  "VFE - Farming"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds agricultural furniture and structures including draggable planter boxes, sprinklers to boost crop growth rates, scarecrows to deter animals, and late-game artificial ecosystems.",
+ "guide": "Research farming techniques (VFE_Res_FarmingTechniques) and sprinklers (VFE_Res_Sprinkler) early to boost outdoor crop fields and set up scarecrows (VFE_Scarecrow) to prevent wild animal grazing. Transition to planter boxes (VFE_PlanterBox) for indoor greenhouse farming without fertile soil. In late game, research artificial ecosystems (VFE_Res_AdvancedHydroponics) for high-efficiency self-lit indoor food production.",
+ "rimling": "Queue research projects with set_research using VFE_Res_FarmingTechniques, VFE_Res_Sprinkler, or VFE_Res_AdvancedHydroponics. Use place_blueprints to install VFE_Sprinkler near crops, place VFE_Scarecrow around unroofed fields, or construct indoor beds with VFE_PlanterBox and VFE_Ecosystem. Monitor colony food stores using find_things and designate harvest or sowing areas.",
+ "keyDefs": [
+  "VFE_Scarecrow",
+  "VFE_Sprinkler",
+  "VFE_PlanterBox",
+  "VFE_Ecosystem",
+  "VFE_Res_AdvancedHydroponics",
+  "VFE_Res_Sprinkler",
+  "VFE_Res_FarmingTechniques"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "neronix17.archotech.genetics",
+ "name": "Archotech Genetics",
+ "workshopId": "2995858859",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds intentionally overpowered archotech genes and the Archinite xenotype, granting extreme physical augments, environmental immunity, and innate psycasting.",
+ "guide": "Watch for the glowing pod crash (ArchoGenes_BioUnitPodCrash) incident to acquire archotech xenotype pawns or genetics. Extract or implant powerful genes like ArchoGenes_ArchotechSkin, ArchoGenes_ArchotechMuscles, and ArchoGenes_ArchotechPsycaster into your colonists to build elite pawns with extreme durability, psycasting potential, and environmental immunities. If the bonuses make combat trivial, use the mod settings to apply balanced stat reduction.",
+ "rimling": "Inspect colonists carrying archotech traits or the ArchoGenes_Archinite xenotype using get_colonists and get_pawn. Monitor for the ArchoGenes_BioUnitPodCrash incident via get_letters, and adjust game balance via get_mod_settings.",
+ "keyDefs": [
+  "ArchoGenes_Archinite",
+  "ArchoGenes_BioUnitPodCrash",
+  "ArchoGenes_ArchotechSkin",
+  "ArchoGenes_ArchotechMuscles",
+  "ArchoGenes_ArchotechMemory",
+  "ArchoGenes_ArchotechPresence",
+  "ArchoGenes_ArchotechLegs",
+  "ArchoGenes_ArchotechToxImmunity",
+  "ArchoGenes_ArchotechPain",
+  "ArchoGenes_ArchotechTemperature",
+  "ArchoGenes_ArchotechPsycaster",
+  "ArchoGenes_ArchotechSight"
+ ],
+ "settings": "ArchoGenesSettings allows toggling the archotech bio unit incident, reducing overpowered gene stat bonuses with lessOPStats, and enabling verbose logging.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

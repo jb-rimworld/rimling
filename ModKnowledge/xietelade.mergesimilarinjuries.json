@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "xietelade.mergesimilarinjuries",
+ "name": "Merge Similar Injuries",
+ "workshopId": "3731853739",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Consolidates identical and similar injuries in pawn health tabs into single grouped entries to reduce list clutter.",
+ "rimling": "Passive UI mod with nothing for Rimling to operate. Health overview and pawn condition details can still be inspected normally via get_pawn and get_overview.",
+ "compat": {
+  "status": "untested"
+ }
+}

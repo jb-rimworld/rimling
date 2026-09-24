@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "farmerjoe.tpifix",
+ "name": "Trade Price Fix",
+ "workshopId": "2937957652",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "TPI Fix"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Fixes a trading bug where pawns with high Trade Price Improvement cause trade prices to drop to a flat $0.50 floor.",
+ "rimling": "This is a passive economic fix that functions automatically during trading via trade or get_trade. Use get_mod_settings to review configured discount and sell price thresholds.",
+ "settings": "Settings allow configuring the minimum discount and maximum sell price thresholds for high Trade Price Improvement pawns.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.medicaltab",
+ "name": "Medical Tab",
+ "workshopId": "715565817",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Medical Tab"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds a comprehensive medical overview tab showing colonist, animal, prisoner, visitor, and hostile health statistics, operations, and care designations at a glance.",
+ "rimling": "Rimling inspects colonist and animal health directly using get_overview, get_colonists, and get_pawn, and schedules surgeries using add_operation. The medical tab window itself can be viewed and clicked via ui_layout and ui_click, and its hostile display options can be checked with get_mod_settings.",
+ "tabs": [
+  "medical"
+ ],
+ "settings": "Allows toggling whether to show all hostiles in the medical overview or restrict the display to downed hostiles.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

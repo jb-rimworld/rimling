@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "vse.empressevil",
+ "name": "Vanilla Storytellers Expanded - Empress Evil",
+ "workshopId": "2149702528",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-23",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Empress Evil",
+  "VSE - Empress Evil"
+ ],
+ "category": "storyteller",
+ "size": "small",
+ "summary": "Introduces Empress Evil, a ruthless storyteller who completely removes positive events and steadily ramps up the frequency and lethality of hostile incidents.",
+ "rimling": "There are no direct buildings or items to operate. Rimling should frequently check get_alerts and get_letters for imminent threats, and coordinate fast defensive responses with draft_all, take_cover, and medical tending via add_operation.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

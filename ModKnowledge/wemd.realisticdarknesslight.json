@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "wemd.realisticdarknesslight",
+ "name": "Realistic Darkness (Light)",
+ "workshopId": "1555355332",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-24",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "A lighter version of \"Realistic Darkness\" mod. Darkens nights, dusks, eclipses and some weather to make the game more naturally and realistically looking.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.waster",
+ "name": "Vanilla Races Expanded - Waster",
+ "workshopId": "2983471725",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-22",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Waster",
+  "VRE - Waster"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Enhances Wasters with an innovative mutation system, new pollution-benefiting genes, and a burn barrel structure to spread pollution intentionally.",
+ "guide": "Construct burn barrels (VRE_BurnBarrel) using place_blueprints around base perimeters or designated areas to generate pollution. Station Waster colonists in polluted zones to activate beneficial genes like pollution stimulus (VREW_PollutionRush), pollution regeneration (VREW_PollutionRegeneration), and pollution productivity (VREW_PollutionProductivity). Isolate polluted zones from baseliners and keep waster pawns supplied with psychite to manage dependencies.",
+ "rimling": "Use place_blueprints with VRE_BurnBarrel to construct burn barrels, and set_allowed_area to confine Wasters to polluted zones where genes like VREW_PollutionRush and VREW_PollutionRegeneration trigger. Use get_pawn to track Waster mutations and pollution needs, while keeping non-immune colonists out of polluted areas.",
+ "keyDefs": [
+  "VRE_BurnBarrel",
+  "VREW_Mutation_Randomizer",
+  "VREW_PollutionRush",
+  "VREW_PollutionRegeneration",
+  "VREW_PollutionProductivity",
+  "VREW_PollutionCognition",
+  "VREW_PollutionHappiness",
+  "VREW_PollutionRage",
+  "VREW_PollutionSustenance",
+  "VREW_PollutionNumbness",
+  "VREW_PollutionPsySensitivity"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

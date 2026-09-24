@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "mlie.showmeyourhands",
+ "name": "Show Me Your Hands",
+ "workshopId": "2475965842",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-15",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Displays visible hands on drafted colonists holding weapons, dynamically positioning them according to weapon graphics.",
+ "rimling": "This is a cosmetic visual mod with no gameplay elements or controls for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

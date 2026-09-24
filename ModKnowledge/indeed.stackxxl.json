@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "indeed.stackxxl",
+ "name": "Stack XXL",
+ "workshopId": "826366050",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-03",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Stack XXL"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Significantly increases item stack limits across configurable resource categories, drastically reducing the physical footprint required for storage.",
+ "rimling": "Passive storage overhaul with no direct tools to operate, though you can use create_zone to designate smaller stockpiles and check item storage using find_things and get_rooms.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "mehni.numbers",
+ "name": "Numbers",
+ "workshopId": "1414302321",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-28",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Numbers"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds a customizable general overview tab that allows players to inspect and compare any stat across colonists, prisoners, animals, and wildlife.",
+ "guide": "Numbers provides a comprehensive, customizable overview tab that aggregates stats and gear for colonists, prisoners, animals, and wildlife into unified data sheets.\n\n- Custom overview tabs: Adds the Numbers main tab, featuring separate configurable views for colonists, animals, and wildlife.\n- Configurable stat columns: Players can add, remove, and reorder dozens of pawn data points, including medical conditions, combat capabilities, skill proficiencies, gear durability, mood, and needs.\n- Sorting and benchmarking: Every column can be sorted ascending or descending with a single click, making it trivial to find the colony's best shooter, identify pawns with progressing diseases, or inspect weapon quality across the entire squad.\n- Preset management: Players can create and store custom pawn table configurations for different colony management tasks, such as medical triaging or combat preparation.\n- Performance considerations: Rendering extensive tables with dozens of complex stat calculations for large populations of animals or pawns can cause brief interface stuttering.\n\nPitfalls:\nStat tables can become overwhelming if overloaded with too many columns. Keep specific presets focused on distinct operational roles like medical, combat, or work assignments.",
+ "rimling": "Rimling does not directly interact with this UI mod since it already queries colonist and animal stats through get_colonists and get_pawn. If viewing or modifying custom tables on the screen, use ui_layout and ui_click with RimBridgeServer as a fallback.",
+ "tabs": [
+  "Numbers"
+ ],
+ "settings": "Allows storing custom pawn table definitions and column configurations.",
+ "compat": {
+  "status": "untested"
+ }
+}

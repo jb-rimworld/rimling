@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "mjcg.savewithoutrestart",
+ "name": "[DR] Save Without Restart",
+ "workshopId": "3599419929",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Save Without Restart"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds a button in the mod manager to save mod list configurations without forcing an immediate game restart.",
+ "rimling": "Operates entirely within the main-menu mod list interface, leaving nothing for Rimling to operate during active colony gameplay.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

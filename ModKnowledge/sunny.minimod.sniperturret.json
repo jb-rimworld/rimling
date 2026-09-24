@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "sunny.minimod.sniperturret",
+ "name": "Sniper Turret",
+ "workshopId": "836962620",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7",
+  "1.8",
+  "1.9"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds a single-tile sniper turret featuring long range and high accuracy at the cost of a slow reload rate and 350 W power draw.",
+ "rimling": "Use set_research to unlock the sniper turret technology, place_blueprints to install turrets along defensive perimeters, and list_gizmos with use_gizmo to toggle power or hold fire.",
+ "compat": {
+  "status": "untested"
+ }
+}

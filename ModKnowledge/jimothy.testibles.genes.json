@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "packageId": "jimothy.testibles.genes",
+ "name": "Jimothy's Genes!",
+ "workshopId": "3371751009",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands the Biotech gene pool with over 160 genes covering melee hit rates, aiming delays, childhood learning, aging, and metabolism.",
+ "guide": "Combine growth point and learning rate genes when creating custom xenotypes to maximize child developmental tiers quickly. Balance high metabolism costs by taking negative combat or metabolic genes. Monitor pawns as they grow to leverage enhanced combat speed or aiming modifiers during colony defense.",
+ "rimling": "Query available genes using list_defs with mod=\"jimothy.testibles.genes\" and type=\"gene\", and inspect pawn traits and combat stats using get_pawn or get_colonists.",
+ "keyDefs": [
+  "JIMJAM_SlowHit_4",
+  "JIMJAM_SlowHit_3",
+  "JIMJAM_SlowHit_2",
+  "JIMJAM_SlowHit_1",
+  "JIMJAM_FastHit_1",
+  "JIMJAM_FastHit_2",
+  "JIMJAM_FastHit_3",
+  "JIMJAM_FastHit_4",
+  "JIMJAM_SlowAim_4",
+  "JIMJAM_SlowAim_3"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

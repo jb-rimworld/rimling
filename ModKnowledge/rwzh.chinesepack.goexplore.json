@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "rwzh.chinesepack.goexplore",
+ "name": "Go Explore! zh-pack",
+ "workshopId": "1814831300",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-11",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7",
+  "1.8",
+  "1.9"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "原模组：Go Explore! 中文名：去探索！ 翻译者：leafzxg，Biscuit 边缘汉化组出品，禁止转载和用于AI训练。 简介： 添加一系列大地图事件，主题是探索。 漏译反馈： 请直接在该汉化包的工坊发布界面留言。 玩家交流：（官方已入驻） QQ群： 1056474771；1067096831；571344860；451594623 QQ频道： 边缘世界 RimWorld（搜索频道号：4b65yw31cx） 百度贴吧： rimworld",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

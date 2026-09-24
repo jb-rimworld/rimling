@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "dsw.plant24handsetableschedule",
+ "name": "Plant 24H And Setable Schedule",
+ "workshopId": "2879761467",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables continuous 24-hour plant growth or lets players set a customizable daily growth schedule instead of forcing crops to rest overnight.",
+ "rimling": "Passive agricultural tweak requiring no direct tool controls, though harvesting cycles managed with designate (harvest/cut) or create_zone will yield crops significantly faster. Schedule options can be checked using get_mod_settings.",
+ "settings": "Allows configuring custom start and end growth hours or toggling 24-hour plant growth on by default.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

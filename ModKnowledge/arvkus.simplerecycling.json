@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "arvkus.simplerecycling",
+ "name": "Simple Apparel Recycling",
+ "workshopId": "3239309389",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Simple Apparel Recycling"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Enables breaking down non-smeltable clothing into 25% of their raw material value at crafting spots and tailoring benches.",
+ "rimling": "Rimling can queue ApparelRecycling with set_research, and add recycling jobs to workbenches using add_bill with recipe NeolithicRecycleApparel at crafting spots or SimpleRecycleApparel at tailoring benches. Use get_mod_settings to review any configurable recycling options.",
+ "keyDefs": [
+  "ApparelRecycling",
+  "SimpleRecycleApparel",
+  "NeolithicRecycleApparel"
+ ],
+ "settings": "Allows configuring recycling parameters and behaviors via AVSR.Settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

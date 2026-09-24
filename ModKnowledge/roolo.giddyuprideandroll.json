@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "roolo.giddyuprideandroll",
+ "name": "Giddy-up! Ride and Roll",
+ "workshopId": "1331961995",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-31",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Giddy-up Ride and Roll",
+  "Ride and Roll"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Allows colonists to automatically mount nearby animals to travel faster to work destinations across the map.",
+ "guide": "Keep mount-trained animals in pastures near major base thoroughfares so colonists can mount up without lengthy detours. Ensure animal zones cover common gathering and hauling routes while keeping mounts safe from predators and combat zones. Colonists will automatically mount to reach remote job sites and either dismount or remain mounted depending on the task.",
+ "rimling": "Use set_allowed_area to station mounts near central colony hubs. Monitor colonist job locations and travel with get_colonists and get_pawn to ensure remote mining and hauling tasks are serviced efficiently.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn_HealthTracker::MakeDowned (Postfix)); no conflict seen so far. The mod does not list RimWorld 1.6 as supported."
+ }
+}

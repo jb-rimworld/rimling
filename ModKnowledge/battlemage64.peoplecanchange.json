@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "battlemage64.peoplecanchange",
+ "name": "People Can Change",
+ "workshopId": "1257561308",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-25",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Occasionally, colonists will change their minds about things. They can gain a trait, lose a trait, or have the trait's degree change.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

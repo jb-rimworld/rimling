@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "vanillastorytellersexpanded.winstonwave",
+ "name": "Vanilla Storytellers Expanded - Winston Waves",
+ "workshopId": "3215569151",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Winston Waves",
+  "Winston",
+  "VSE Winston",
+  "Wave Survival"
+ ],
+ "category": "storyteller",
+ "size": "medium",
+ "summary": "Adds the Winston Waves storyteller, a wave-survival mode. Raids arrive on a fixed timer, grow every wave and can carry random modifiers. After each wave you defeat, you pick a reward.",
+ "guide": "What it changes\nPick the storyteller Winston Waves (VSE_WinstonWave) when you start a game. It replaces normal threat pacing with Wave Survival. A countdown on screen shows when the next wave arrives. Each wave is a raid whose points grow with the number of waves you have survived. You have a limited time to defeat each wave. Normal events, trade, research and building still happen between waves.\n\nCore loop\n- Before the first wave you get some prep time (configurable). Use it for walls, a killbox, weapons and food.\n- A wave arrives. Kill or rout all enemies within the time limit.\n- After a victory you choose one of several rewards. Rewards are tiered poor, normal, good, excellent and legendary. They include resource drops, gear drops, colonists or mercenaries joining, skill boosts, mass heal, archotech body parts, thrumbos and cash. Better waves give better tiers.\n- Rewards drop at the reward drop spot (Architect > Misc) if you built one. Otherwise they land near the colony.\n\nWave modifiers\nLater waves roll modifiers that change the fight, for example:\n- Enemy buffs: Double trouble, Bullet sponges, Sprinters, Adrenaline rush, Veterans, Regenerators, Bulletproof, Ninjas, Big Bosses, No Pain No Gain.\n- Loadouts: Snipers/Shotguns/Charge weapons for everyone, Melee only!, Toxic squad, Body modders, Combat animals.\n- Map events: Orbital bombardment, Flashstorm, Toxic fallout, Meteor storm, Reinforcements.\n- Special: Boom! (explosive enemies), Acidifiers for everyone! (gear dissolves on death), No retreat!, Glass cannons, Strategic approach, Mystery (hidden).\nThe on-screen wave window shows the upcoming modifiers and enemy counts, so check it before each wave.\n\nTips\n- Build defenses in depth early. Waves come every day by default and keep scaling without limit unless the max-points setting is on.\n- \"Acidifiers for everyone!\" means you can't loot enemy gear from that wave. Plan around the rewards instead.\n- \"Boom!\" and \"Melee only!\" punish tight melee blobs. Use ranged fire and spread your pawns.\n- Map-wide events (toxic fallout, flashstorm, meteors) need roofs, shelter and firefighting ready.\n- Pick rewards that fill gaps (colonists early, gear/skills later).\n\nPitfalls\n- Each wave has a time limit (timeToDefeatWave). If you miss it, you can lose that wave's reward, and the next wave can overlap the survivors.\n- The Alpha Genes patch and other VE mods add more rewards.\n- Space raids can be switched off in settings.",
+ "rimling": "- Before each wave: use get_alerts and get_screen to read the wave countdown and modifiers. Then draft_all, move_to defensive spots, take_cover, and after the fight retreat_to to heal.\n- Build prep: plan_rooms/place_blueprints for walls, turrets and a killbox. Place VESWW_RewardDropSpot near the storage zone so reward drops land safely.\n- After a wave: designate haul for drops, set_work_priorities so doctors treat the wounded, add_bill for medicine and ammo.\n- Settings: get_mod_settings/set_mod_setting (timeBetweenWaves, timeBeforeFirstWave, timeToDefeatWave, enableMaxPoint/maxPoints, pointMultiplierBefore/After, allowSpaceRaids, randomRewardMod) to make it easier or harder, but only when the player asks.\n- The reward choice appears in a custom window. Use ui_layout/ui_click, or tell the player the options and let them pick.",
+ "keyDefs": [
+  "VSE_WinstonWave",
+  "VESWW_RewardDropSpot",
+  "VESWW_InstallDeathSuperAcidifier",
+  "VESWW_DeathSuperAcidifier",
+  "VSEWW_Boom",
+  "VSEWW_AcidifiersForEveryone",
+  "VSEWW_OnlyMelee",
+  "VSEWW_OrbitalBombardment",
+  "VSEWW_Reinforcements",
+  "VSEWW_Mystery",
+  "VESWW_OrbitalBombardement",
+  "VESWW_ToxicFallout",
+  "VESWW_MeteorStorm",
+  "VESWW_FullMapFlashstorm",
+  "VSEWW_MercenaryJoins",
+  "VSEWW_LegendaryGearDrop"
+ ],
+ "tabs": [
+  "Architect > Misc (reward drop spot)",
+  "Wave counter/modifier overlay (draggable window)"
+ ],
+ "settings": "Many knobs: time before the first wave, time between waves, time limit per wave, point multipliers, optional max points, stat increase, enabled modifiers, excluded factions and strategies, random/mystery rewards, space raids and the pawn list overlay.",
+ "compat": {
+  "status": "minor",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "With a large mod list its Pawn_HealthScale postfix threw a NullReferenceException while generating starting pawns (ideoligion page of a new game). Not caused by Rimling; if the new-game setup stalls there, tell the player."
+ }
+}

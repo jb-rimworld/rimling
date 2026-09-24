@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vfe.deserters",
+ "name": "Vanilla Factions Expanded - Deserters",
+ "workshopId": "3025493377",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-07",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Deserters",
+  "Vanilla Factions Expanded - Deserters"
+ ],
+ "category": "faction",
+ "size": "large",
+ "summary": "Anti-Empire campaign for Royalty: work with deserter cells, gather intel and raid imperial sites while an Empire visibility meter drives the response.",
+ "guide": "VFE Deserters (requires Royalty and VFE Empire) lets you fight the Empire covertly alongside the deserter faction New Safehaven (VFED_NewSafehaven).\n\nCore loop:\n- Intel is the currency. Gain it from quests, imperial sites, hacking/extraction and scrapers (burnout intel scraper VFED_BurnoutIntelScraper), then spend it with deserters on services (shuttle pickup, distractions, contraband) and to unlock missions.\n- Visibility: a meter tracking how much the Empire knows about you. Higher levels mean larger imperial raids, patrols (VFED_ImperialPatrol), propaganda drops, faster reinforcements at imperial compounds and even stealth absolver raids (VFED_Raid_Absolver). Visibility decays per day; surveillance pillars raise it.\n- Missions target imperial compounds with defenses such as the Zeus cannon, mega high-shields, surveillance consoles and aerodrones; plots escalate toward a flagship-level finale.\n\nContent: research VFED_ImperialDefenses, VFED_ImperialWarSolutions, VFED_RemoteDemolition; striker turret (VFED_Turret_StrikerTurret), bomb packs, techprinter (VFED_Techprinter), imperial underfarm, deserter shuttle (VFED_DeserterShuttle). Storyteller Damocles Deserter (VFED_Damocles) is built around this campaign.\n\nHow to start: stay hostile to (or leave) the Empire, befriend deserters via the chased-deserter quest (VFED_GiveQuest_ChasedDeserter), keep visibility low while building up, then take missions.\n\nPitfalls:\n- Pawns carrying bomb packs explode on death - keep them away from allies.\n- Absolver raids can arrive quietly; keep defenses manned.\n- Accepting Empire honors conflicts with the deserter path.",
+ "rimling": "Rimling can watch visibility-related letters and incidents with get_letters/get_alerts, raise defenses and draft colonists (draft_all, take_cover) on imperial patrols or absolver raids, and use set_research for VFED_ImperialDefenses and VFED_ImperialWarSolutions. It can place VFED_Turret_StrikerTurret with place_blueprints and use gizmos on deserter buildings (list_gizmos/use_gizmo). Mod settings (ResponseTimeMultiplier, VisibilityChangePerDay, IntelFromExtraction, VisibilityFromPillar) via get_mod_settings/set_mod_setting, only with player consent. Intel/deserter service windows are custom: ui_layout/ui_click or the player.",
+ "keyDefs": [
+  "VFED_NewSafehaven",
+  "VFED_Damocles",
+  "VFED_ImperialDefenses",
+  "VFED_ImperialWarSolutions",
+  "VFED_RemoteDemolition",
+  "VFED_Turret_StrikerTurret",
+  "VFED_BurnoutIntelScraper",
+  "VFED_Techprinter",
+  "VFED_DeserterShuttle",
+  "VFED_SurveillancePillar",
+  "VFED_ZeusCannon",
+  "VFED_ImperialMegaHighShield",
+  "VFED_Aerodrone",
+  "VFED_ImperialUnderfarm",
+  "VFED_ImperialPatrol",
+  "VFED_Raid_Absolver",
+  "VFED_PropagandaDrop",
+  "VFED_GiveQuest_ChasedDeserter",
+  "VFED_BombPack_Deployed"
+ ],
+ "tabs": [
+  "Deserters / Intel window"
+ ],
+ "settings": "DesertersSettings: IntelFromExtraction, ResponseTimeMultiplier, VisibilityChangePerDay, VisibilityFromPillar.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (ExplodePackOnDeath)); no conflict seen so far."
+ }
+}

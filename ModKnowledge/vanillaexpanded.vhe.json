@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vhe",
+ "name": "Vanilla Hair Expanded",
+ "workshopId": "1888705256",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-29",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VHE",
+  "Vanilla Hair Expanded"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds about 100 new hairstyles and 15 beards that fit the vanilla style, plus a barber's table that lets you change a colonist's hairstyle, beard and hair colour at any time.",
+ "guide": "Vanilla Hair Expanded is a cosmetic content mod. New pawns (colonists, raiders, tribals, spacers) spawn with a much wider range of hairstyles, and male pawns can get beards (roughly a 20% chance). It has no research, no production chain and no gameplay stats.\n\nHow to start:\n- Build a barber's table (VHE_TableBarber) from the Misc architect category. It needs no research, costs about 75 of any metallic or woody stuff plus 20 steel, and is available from day one.\n- Right-click the table with a colonist selected and choose 'Change hairstyle'. The colonist walks to the table, and a window opens where you pick hairstyle, beard and colour (presets or colour sliders; hair and beard colour can be tied together).\n- Cutting hair leaves hair filth on the floor that cleaners must remove.\n\nInteraction with vanilla and other mods:\n- With Ideology, the vanilla styling station also exists and ideoligion style preferences still apply; VHE hairstyles are tagged by style category (e.g. a medieval/viking set) so they show up for fitting cultures.\n- Works alongside other hair mods and Vanilla Expanded mods; many VE mods list it as optional.\n- Beards can be switched off entirely in mod settings.\n\nTips:\n- Restyling is quick and free apart from the colonist's time, so it is handy for giving look-alike colonists distinct appearances or matching a faction theme.\n- Existing saves work: the new styles appear on newly generated pawns, and old colonists can be restyled at the table.\n\nPitfalls:\n- Purely cosmetic: it does not change mood unless your ideoligion cares about styles.\n- Place the table in a room that gets cleaned to avoid a dirty-room debuff from hair filth.",
+ "rimling": "Rimling can place a barber's table with place_blueprints (def VHE_TableBarber, needs any metal or wood plus steel) and check existing ones with find_things. It can read a pawn's current hairstyle with get_pawn. The actual restyle is started by right-clicking the table with a colonist ('Change hairstyle', job VHE_ChangeHairstyle) and choosing styles in a custom window; Rimling cannot pick styles directly, so the player should do this, or Rimling can try ui_layout/ui_click via RimBridgeServer. list_gizmos on the table may show nothing useful. Beard rendering can be toggled with get_mod_settings/set_mod_setting. Remind the player that hair filth (VHE_Filth_Hair) needs cleaning.",
+ "keyDefs": [
+  "VHE_TableBarber",
+  "VHE_ChangeHairstyle",
+  "VHE_Filth_Hair"
+ ],
+ "settings": "A toggle to disable beards on all pawns.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "fed1splay.pawntargetfix",
+ "name": "Pawn Target Fix",
+ "workshopId": "2014789938",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-11",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Improves automated pawn target selection during combat with configurable weighting between accuracy and proximity, target stickiness, and downed enemy handling.",
+ "rimling": "Operates passively during automated combat targeting; Rimling can inspect and adjust targeting behavior using get_mod_settings and set_mod_setting. Use attack or draft to manually order pawns when specific targets must be prioritized.",
+ "settings": "Configures targeting logic including PreferAccuracyOverProximity, AccuracyWeight, NearRangeNudgeEnabled, Downed handling, and target stickiness thresholds.",
+ "compat": {
+  "status": "untested"
+ }
+}

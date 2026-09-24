@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "aoba.deadmanswitch.synthetic",
+ "name": "The Dead Man's Switch - Synthetic",
+ "workshopId": "3374615241",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-24",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Biological evolution is an optimization process driven by survival. It may not be the best, but it must be the most adaptable to the current environment.\\n\\n We may not yet understand the tacit understanding between biological structures that has lasted billions of years, but some superficial imitation is enough to bring a lot of benefits in the field of robotics.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=aoba.deadmanswitch.synthetic shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "compat": {
+  "status": "untested"
+ }
+}

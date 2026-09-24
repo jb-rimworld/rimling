@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "sbz.neatstorage",
+ "name": "[sbz] Neat Storage",
+ "workshopId": "3416243474",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-14",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Neat Storage"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds 27 aesthetic furniture and storage pieces powered by Adaptive Storage Framework to organize colony items neatly.",
+ "rimling": "Rimling can place any of the neat storage containers using place_blueprints, discover available storage types via list_defs with packageId sbz.neatstorage, and locate filled or empty containers using find_things.",
+ "compat": {
+  "status": "untested"
+ }
+}

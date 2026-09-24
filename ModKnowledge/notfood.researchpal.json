@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "notfood.researchpal",
+ "name": "ResearchPal",
+ "workshopId": "946390822",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-08-14",
+ "gameVersions": [
+  "1.1",
+  "1.2"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Replaces the research menu with a organized tech tree featuring project queuing, search functionality, and unlock tooltips.",
+ "rimling": "Rimling interacts directly with research projects using set_research and get_research rather than using the visual tree interface. Mod configurations can be reviewed via get_mod_settings.",
+ "tabs": [
+  "Research"
+ ],
+ "settings": "Mod settings configure tree layout generation, search options, and display preferences.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Prefix)); no conflict seen so far. The mod does not list RimWorld 1.6 as supported."
+ }
+}

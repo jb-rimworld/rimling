@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "frozensnowfox.bettercamploot",
+ "name": "[FSF] Better Camp Loot",
+ "workshopId": "3172074919",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Modifies the loot tables for camps to provide better and more worthwhile rewards.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

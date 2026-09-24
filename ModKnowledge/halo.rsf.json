@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "halo.rsf",
+ "name": "Rimworld: Spartan Foundry",
+ "workshopId": "1695609511",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-11-27",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Rimworld: Spartan Foundry is a vanilla power armor expansion adding 9 new sets of advanced, end-game power armor. A set of Powered Assault Armor is craftable in very late game, requiring Ship Computer Core technology and an AI Persona Core.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=halo.rsf shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

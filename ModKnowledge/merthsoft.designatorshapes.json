@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "merthsoft.designatorshapes",
+ "name": "Designator Shapes",
+ "workshopId": "1235181370",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-20",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds a shape selection menu to building, mining, and zoning designators to draw shapes such as circles, polygons, and filled regions.",
+ "rimling": "Player-facing designator interface enhancement. Rimling coordinates constructions directly using place_blueprints, build_room, designate, and create_zone without needing the shapes menu. Mod settings can be inspected or modified with get_mod_settings and set_mod_setting.",
+ "settings": "Configures UI visibility, flood-fill cell limits, panel positioning, hotkeys, and rotation controls.",
+ "compat": {
+  "status": "untested"
+ }
+}

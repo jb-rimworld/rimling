@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "oark.ratkinfaction.oberoniaaurea",
+ "name": "[OA]Ratkin Faction: Oberonia aurea",
+ "workshopId": "3159926804",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "large",
+ "summary": "“我曾经做过一个梦。” “在那场梦里，我去了一个盛开着金色的鸢尾兰的地方。那里的人们温柔而友善，社区的氛围和谐而繁荣。没有战乱，没有纷争。我不知道那个地方叫什么名字，也许，它叫乌托邦。” \"I once had a dream. In that dream, I went to a place where golden irises bloomed.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=oark.ratkinfaction.oberoniaaurea shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

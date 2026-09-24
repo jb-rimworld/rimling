@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vmemese",
+ "name": "Vanilla Ideology Expanded - Memes and Structures",
+ "workshopId": "2636329500",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VIE Memes and Structures",
+  "VIE Memes"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Vanilla Ideology Expanded - Memes and Structures adds 36 new memes plus many precepts, rituals, specialist roles, abilities and themed structures to the Ideology DLC.",
+ "guide": "What it changes: expands ideoligion creation (Ideology DLC required) with new memes such as serketism, esotericism, hedonism, eldritch cult, eschatologism, authoritarian, cult of personality and pantheism, plus many precepts, thoughts, rituals and role abilities. It also adds decorative ancient junk buildings (cars, trucks, crates, appliances, dropship wreck) and fleshcrafted body parts.\n\nHow to start:\n- Choose or reform an ideoligion in the Ideoligion tab; new memes appear in the meme picker. Memes are locked in at creation or changed through reform (development points in fluid ideos).\n- Build the altars/structures your memes require; the ideo tab lists required buildings. Missing ones cause mood penalties.\n- Assign specialist roles; their abilities (e.g. medical emergency, enforce compliance, tame insectoid, call trade caravan, strengthen flame) are used from the pawn's ability buttons.\n\nKey mechanics:\n- Precepts generate strong mood thoughts; check them before recruiting pawns of other ideos.\n- Some memes bring incidents such as a junk chunk drop (scrap raining down) or special rituals.\n- Fleshcrafted parts are installed via surgery on a pawn's health tab.\n\nInteractions: works with vanilla Ideology rituals and other Vanilla Expanded mods; many precepts reference Vanilla Expanded content. Requires Vanilla Expanded Framework.\n\nPitfalls:\n- Strict precepts (diet, clothing, violence) can tank mood quickly; read them before accepting.\n- Required structures must be built and kept; destroyed ones produce ongoing penalties.\n- Role abilities have cooldowns and need the role filled.",
+ "rimling": "- Read the ideo via get_overview/get_pawn thoughts to spot precept mood issues; get_alerts shows missing required buildings.\n- place_blueprints can place meme structures and decorative ancient items (e.g. VME_AncientRustedCar, VME_AncientLargeCrate) by defName.\n- add_operation for fleshcrafted surgeries (VME_InstallFleshcraftedArm, VME_InstallFleshcraftedHeart ...).\n- list_gizmos/use_gizmo on a role holder to fire abilities like VME_CallTradeCaravan or VME_MedicalEmergency.\n- Ideoligion creation/reform and ritual setup windows need the player or ui_* fallback.",
+ "keyDefs": [
+  "VME_Structure_Serketist",
+  "VME_Structure_Esotericism",
+  "VME_Structure_Bacchanalianism",
+  "VME_Structure_ChthonianCult",
+  "VME_Structure_Eschatologism",
+  "VME_Structure_Authoritarianism",
+  "VME_Structure_CultOfPersonality",
+  "VME_Structure_Pantheism",
+  "VME_JunkChunkDrop",
+  "VME_MedicalEmergency",
+  "VME_EnforceCompliance",
+  "VME_TameInsectoid",
+  "VME_CallTradeCaravan",
+  "VME_LeaderConversionRitual",
+  "VME_InstallFleshcraftedArm",
+  "VME_InstallFleshcraftedHeart",
+  "VME_AncientRustedCar",
+  "VME_AncientLargeCrate"
+ ],
+ "tabs": [
+  "Ideoligion"
+ ],
+ "settings": "Has mod settings (VanillaMemesExpanded_Settings) for tuning meme-related options.",
+ "compat": {
+  "status": "untested"
+ }
+}

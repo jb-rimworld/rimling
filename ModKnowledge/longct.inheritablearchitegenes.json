@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "longct.inheritablearchitegenes",
+ "name": "Inheritable Archite Genes",
+ "workshopId": "3546368480",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows archite genes embedded in endogenes to be naturally inherited by offspring while retaining their capsule requirements.",
+ "rimling": "Passive genetic patch with nothing directly to operate. Rimling can inspect inherited traits and pawn genetics using get_pawn.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

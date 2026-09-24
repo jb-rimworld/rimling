@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "tikubonn.dontblockdoor",
+ "name": "Don't Block Door",
+ "workshopId": "1691076769",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-12-08",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Dont Block Door"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Prevents items from being placed or dropped directly on door tiles, stopping doors from getting stuck open.",
+ "rimling": "Passive behavior modification that requires no direct tool interaction; ensure that designate and create_zone do not position stockpiles on door cells.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

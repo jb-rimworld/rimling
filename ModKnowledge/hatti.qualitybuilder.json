@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "hatti.qualitybuilder",
+ "name": "QualityBuilder Unofficial 1.6",
+ "workshopId": "3512466087",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-04",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "QualityBuilder",
+  "Quality Builder"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Restricts quality-bearing construction to your best builders and automatically reconstructs items until they reach a designated minimum quality level.",
+ "rimling": "Rimling can construct furniture using place_blueprints or build_room, then use list_gizmos and use_gizmo on the placed building to set target quality requirements or toggle auto-rebuild. There are no mod settings to configure.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

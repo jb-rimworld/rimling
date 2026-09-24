@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "woolstrand.realruins",
+ "name": "Real Ruins",
+ "workshopId": "1552146295",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-20",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Real Ruins"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Generates abandoned structures and bases uploaded by other RimWorld players across newly created maps and world quest locations. Creates competitive salvage expeditions featuring valuable loot, defensive hazards, and rival scavenger factions.",
+ "guide": "Real Ruins injects user-built structures from an online database of actual player colonies into newly generated local maps and world encounter events. Maps can contain anything from small scavenged shelters to ruined megabases filled with abandoned loot, defensive structures, and hostile scavengers.\n\nHow It Works & Exploration:\n- Starting map generation may scatter abandoned ruined rooms across your home tile, offering early walls, floor tiles, and scrap materials to salvage.\n- World events periodically spawn ruin sites on the world map, including small ruins found (SmallRuinsFound) and competitive pristine ruins quests (Quest_PristineRuins).\n- Pristine ruins represent high-value salvage targets where multiple NPC factions, pirates, and mechanoids arrive simultaneously to scavenge or fight over the remaining loot.\n\nStrategy & Salvage:\n- Form well-armed expedition caravans with ample pack animals and high carrying capacity before traveling to pristine ruin sites.\n- Upon arrival, rapidly locate and claim high-tier items like glitterworld medicine, advanced components, or rare tech before competing raiders haul them away.\n- Prioritize high-value items and withdraw promptly, as secondary waves of raiders and scavengers frequently enter the map over time.\n\nPitfalls:\n- Exploring unrevealed ruin interiors can trigger dormant mechanoids, hostile traps, or roof collapses on unsuspecting pawns.\n- Hauling immense wealth back to your home colony will sharply increase colony wealth and trigger significantly harder enemy raids prematurely.",
+ "rimling": "Monitor get_letters and quests for Quest_PristineRuins and SmallRuinsFound notifications to dispatch well-armed caravans. Once on site, use designate to deconstruct structures or haul valuable tech, forbid to manage items, and draft, move_to, and attack to defend scavengers against competing factions and mechanoids.",
+ "keyDefs": [
+  "Quest_PristineRuins",
+  "SmallRuinsFound"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

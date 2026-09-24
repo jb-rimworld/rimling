@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "pickupandhaul.zh",
+ "name": "pick up and haul zh 中文补丁",
+ "workshopId": "2891446654",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-11-22",
+ "gameVersions": [
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "pick up and haul mod菜单汉化，请在原mod之后加载。 翻译：简体中文 ——————————————————————————",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

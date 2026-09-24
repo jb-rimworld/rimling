@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vaecd",
+ "name": "Vanilla Animals Expanded — Cats and Dogs",
+ "workshopId": "1823540489",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-07-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "VAE Cats and Dogs"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Introduces 21 domestic cat and dog breeds that serve as companions, haulers, and guard animals.",
+ "rimling": "Use find_things to locate pet breeds or trader stock, and manage domestic pets with set_allowed_area to keep smaller breeds safe from predators. Larger working breeds like AEXP_GermanShepherd and AEXP_Rottweiler can be trained to protect the base and haul.",
+ "keyDefs": [
+  "AEXP_Beagle",
+  "AEXP_Chihuahua",
+  "AEXP_Corgi",
+  "AEXP_FrenchBulldog",
+  "AEXP_GermanShepherd",
+  "AEXP_GreatDane",
+  "AEXP_Poodle",
+  "AEXP_Pug",
+  "AEXP_Rottweiler",
+  "AEXP_Shih-Tzu"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

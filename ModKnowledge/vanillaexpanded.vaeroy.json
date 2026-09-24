@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vaeroy",
+ "name": "Vanilla Animals Expanded — Royal Animals",
+ "workshopId": "2858079457",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VAE Royal Animals",
+  "Royal Animals"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds nine prestigious and exotic animal species designed to accompany noble colonists in the Royalty DLC, each featuring unique utility and luxury resources.",
+ "guide": "Vanilla Animals Expanded — Royal Animals introduces nine distinctive royal and luxury animal species tailored to complement the nobility mechanics of the Royalty DLC.\n\n- Royal Beasts and Birds: The mod adds high-status creatures including Orangutans, Cranes, Angora Rabbits, Pheasants, Royal Tigers, Megachickens, Peacocks, Swans, and Quails. Many of these animals produce luxury resources, ornate feathers, gourmet eggs, or high-end fur suitable for royal clothing.\n- Getting Started: Royal animals can appear via exotic goods traders, Royal tribute collectors, quests, or rare map events. High-handling pawns are essential, particularly when attempting to tame apex predators like the Royal Tiger.\n- Key Mechanics: In addition to standard animal farming, specific species feature unique behaviors. Swans can utilize swan nests (VAERoy_SwanNest) for roosting and breeding, while majestic birds and tigers provide high prestige and combat power to royal courts.\n- Vanilla and DLC Interactions: These animals synergize directly with Royalty title requirements, throne room aesthetics, noble apparel production, and regal diets.\n- Pitfalls: Apex predators like the Royal Tiger are extremely dangerous if taming fails or when wild predators hunt nearby colonists. Furthermore, royal animals generally require significant food upkeep, luxury pen spaces, or specialized diets that can strain early-game colonies.",
+ "rimling": "Rimling can locate royal creatures using find_things, evaluate taming targets with get_pawn, and issue taming or hunting orders with designate. It can place blueprints for swan nests (VAERoy_SwanNest) via place_blueprints and manage pasture boundaries using create_zone or set_allowed_area.",
+ "keyDefs": [
+  "VAERoy_SwanNest",
+  "VAERoy_Orangutan",
+  "VAERoy_Crane",
+  "VAERoy_AngoraRabbit",
+  "VAERoy_Pheasant",
+  "VAERoy_RoyalTiger",
+  "VAERoy_Megachicken",
+  "VAERoy_Peacock",
+  "VAERoy_Swan",
+  "VAERoy_Quail"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

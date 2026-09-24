@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfearchitect",
+ "name": "Vanilla Furniture Expanded - Architect",
+ "workshopId": "2608762624",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Architect",
+  "Architect Expanded",
+  "Vanilla Furniture Expanded - Architect"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds vanilla-style walls, fences, floors, carpets, stone/metal bridges and sand foundations, plus four wood colors from the same wood resource.",
+ "guide": "What it changes:\n- New walls: fine wall, log wall, hedge wall, cell wall and armored wall.\n- Fences: chain link, picket, brick, low and invisible fence (animal pens and decoration).\n- About 37 new terrains: floors and carpets in vanilla-fitting colors, stone and metal bridges (build over deep water/marsh), and foundations that make sand buildable for heavy structures.\n- Wood objects can be tinted in 4 colors while still costing normal wood.\n- Items are grouped into dropdowns in the Architect menu (Structure, Floors), so new options do not flood the menu.\n\nHow to start:\n- No dedicated research chain; most items follow vanilla research (e.g. stonecutting, smithing, complex furniture). Just open Architect > Structure / Floors.\n- Use foundations on sand before building walls in deserts; use bridges to expand over water.\n\nKey mechanics:\n- Armored wall is a sturdy defensive wall (high HP) for killboxes; fine wall is a beauty option.\n- Fences block animals but not people; the invisible fence is useful for pens without visual clutter.\n- Floors add beauty and cleanliness like vanilla floors.\n\nInteractions and pitfalls:\n- Bridges and foundations cost resources and cannot hold everything; check affordance on placement.\n- Fully compatible with vanilla; commonly used with other Vanilla Expanded furniture mods.",
+ "rimling": "- place_blueprints with VFEArch_ArmoredWall for defensive lines, VFEArch_FineWall/VFEArch_LogWall for bedrooms, VFEArch_ChainlinkFence or VFEArch_InvisibleFence for animal pens.\n- build_room/plan_rooms can use these walls as the wall def; list_defs mod=vanillaexpanded.vfearchitect type=TerrainDef to find exact floor/bridge/foundation names before designating floors.\n- In deserts, place a sand foundation first, then walls.\n- Wood color choice is part of the build dropdown; if a tool cannot pick it, ask the player or use ui_click.",
+ "keyDefs": [
+  "VFEArch_FineWall",
+  "VFEArch_LogWall",
+  "VFEArch_ChainlinkFence",
+  "VFEArch_PicketFence",
+  "VFEArch_BrickFence",
+  "VFEArch_InvisibleFence",
+  "VFEArch_LowFence",
+  "VFEArch_HedgeWall",
+  "VFEArch_CellWall",
+  "VFEArch_ArmoredWall"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

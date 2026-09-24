@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vpeflowers",
+ "name": "Vanilla Plants Expanded - Flowers",
+ "workshopId": "3748351639",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-24",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Vanilla Plants Expanded - Flowers adds a variety of new, decorative flora to your colony, enriching your gardens with a dynamic, season-based blooming system. Here is what you can expect: - Flowers follow specific blooming schedules throughout the year.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.vpeflowers shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

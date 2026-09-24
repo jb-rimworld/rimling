@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "amunra.lc",
+ "name": "Luciferium craftable",
+ "workshopId": "1541795146",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds a research project and recipe to craft luciferium from neutroamine, wake-up, go-juice, and advanced components.",
+ "rimling": "Use set_research to unlock Luciferium production under drug production, then use add_bill or modify_bill to craft luciferium using neutroamine, wake-up, go-juice, and advanced components.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

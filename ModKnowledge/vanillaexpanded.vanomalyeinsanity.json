@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vanomalyeinsanity",
+ "name": "Vanilla Anomaly Expanded - Insanity",
+ "workshopId": "3342412435",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-13",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Vanilla Anomaly Expanded - Sanity introduces a new gameplay mechanic centered around a \"Sanity\" system, in many ways similar to Sanity present in other video games, representing your characters' mental and emotional connection to human concerns. You’ll need to manage the sanity levels of your colonists, as low sanity leads to detachment from human priorities, and may eventually lead to inhumanizat",
+ "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.vanomalyeinsanity shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Postfix)); no conflict seen so far."
+ }
+}

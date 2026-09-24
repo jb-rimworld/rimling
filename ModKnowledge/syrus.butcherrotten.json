@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "syrus.butcherrotten",
+ "name": "Butcher Rotten",
+ "workshopId": "2882290089",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds a butchering recipe that allows colonists to process rotten corpses at butcher tables to salvage leather and optionally meat.",
+ "rimling": "Use add_bill, modify_bill, or remove_bill on butcher tables with RecipeDef ButcherCorpseRotten to salvage leather from rotted carcasses before they decay completely.",
+ "keyDefs": [
+  "ButcherCorpseRotten"
+ ],
+ "settings": "Mod settings allow configuring whether butchering rotten corpses yields meat in addition to leather.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

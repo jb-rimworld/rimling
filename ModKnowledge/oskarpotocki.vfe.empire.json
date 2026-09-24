@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vfe.empire",
+ "name": "Vanilla Factions Expanded - Empire",
+ "workshopId": "2938820380",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Empire",
+  "VFEE",
+  "Empire Expanded",
+  "Vanilla Factions Expanded Empire"
+ ],
+ "category": "faction",
+ "size": "large",
+ "summary": "Overhauls the Royalty DLC Empire: more noble titles up to High Stellarch, a Royalty main tab with Great Hierarchy, vassalage, honors and extra permits, plus noble rituals, decorations, gear, deserters and an endgame throne quest.",
+ "guide": "What it changes\nRequires Royalty and Vanilla Expanded Framework. The Empire gets a deeper hierarchy: new titles above Count (archcount, marquess, archduke, magister, despot, high stellarch), many more royal permits (resource drops, troop platoons, armored shuttle, orbital slicing beam, evac shuttle), a Royalty main tab, honors that nobles earn, and a vassalage/tithe system with Empire settlements. New factions: Deserters (hostile imperial renegades) and a player faction option.\n\nHow to start\n- Befriend the Empire and earn honor via quests as in vanilla; get a pawn titled.\n- Research Noble decorations (VFEE_NobleDecorations, needs Complex furniture) early: royal rugs, grand table/chair, candelabra, royal mirror, imperial banner, imperial slab. These help meet throne room and bedroom expectations of higher titles.\n- Research Stellic throne (VFEE_StellicThrone) for the gold stellic throne for high nobles.\n- Research Pipe organs (VFEE_PipeOrgans, needs Piano); the pipe organ is crafted at a smithy (huge work, wood/steel/gold) and serves as a noble instrument.\n- Later research Janissary gear (VFEE_JanissaryGear, needs Recon armor, hi-tech bench) for janissary cuirass and helmet.\n\nKey mechanics\n- Royalty tab: view the Great Hierarchy (all imperial nobles, you can climb it), your permits, honors, and vassal settlements. Vassalage: settlements pay a tithe (steel, wood, gold, silver, farm goods, honor or slaves) on a schedule.\n- Honors: titles like 'the Great' or professional honors give bonuses; bestowed through a ceremony.\n- Rituals and gatherings: royal address, bestowing titles/honors, grand ball, art exhibition and parade are started from gizmos on nobles; each has outcome quality and gives honor/mood.\n- Nobles can bestow lower titles (Freeholder to Count) on colonists via abilities.\n- Quests: deserter hunts, terror threats (bombs, assassination, poisoning), and the endgame 'stellarch ascent'.\n- Higher titles have much stricter throne room/bedroom expectations and apparel needs; royal sculptures, rugs and the stellic throne are the easiest way to hit beauty and impressiveness.\n\nInteractions\n- Works with vanilla Royalty psycasts and permits; with Ideology rituals as a separate system. Deserters may join or attack; hostility with the Empire removes most content.\n- Storyteller Ariadne Archduchess is Empire focused.\n\nPitfalls\n- Title requirements scale fast; a new title can make a noble unhappy until rooms and apparel are upgraded.\n- Terror incidents: check bombs placed near the colony and deal with them fast.\n- Poor ritual rooms give bad outcomes.",
+ "rimling": "Rimling can check nobles with get_colonists/get_pawn (titles, needs) and room quality with get_rooms to see which throne room or bedroom expectations fail. It can set_research VFEE_NobleDecorations, VFEE_StellicThrone, VFEE_PipeOrgans or VFEE_JanissaryGear, and place_blueprints for VFEE_StellicThrone, VFEE_GrandRoyalRug, VFEE_LargeRoyalRug, VFEE_Candelabra, VFEE_ImperialBanner, VFEE_RoyalMirror, VFEE_GrandTable, VFEE_GrandChair or VFEE_ImperialSlab. add_bill at a smithy for the pipe organ, or a crafting bench for janissary gear. Royal ceremonies (grand ball, art exhibit, parade, royal address, bestow abilities) are gizmos on nobles: list_gizmos then use_gizmo. Permits are used via gizmos too. The Royalty tab (Great Hierarchy, vassals, tithes, honors) has no dedicated tool: use ui_layout/ui_click or ask the player. get_letters/get_alerts to spot terror threats and deserter quests.",
+ "keyDefs": [
+  "VFEE_NobleDecorations",
+  "VFEE_StellicThrone",
+  "VFEE_PipeOrgans",
+  "VFEE_JanissaryGear",
+  "VFEE_PipeOrgan",
+  "VFEE_GrandRoyalRug",
+  "VFEE_LargeRoyalRug",
+  "VFEE_Candelabra",
+  "VFEE_ImperialBanner",
+  "VFEE_RoyalMirror",
+  "VFEE_GrandTable",
+  "VFEE_GrandChair",
+  "VFEE_ImperialSlab",
+  "VFEE_RoyalSculptureGrand",
+  "VFEE_Turret_StrikerTurret",
+  "VFEE_Apparel_JanissaryCuirass",
+  "VFEE_Apparel_JanissaryHelmet",
+  "VFEE_RoyalAddress",
+  "VFEE_BestowKnight",
+  "VFEE_Bomb"
+ ],
+ "tabs": [
+  "Royalty"
+ ],
+ "settings": "Settings let you scale the chance of deserter events (deserterChanceMult) and how many imperial nobles exist per title (noblesPerTitle).",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.Pawn_GuestTracker::SetGuestStatus (SetGuesStatus_Postfix)); no conflict seen so far."
+ }
+}

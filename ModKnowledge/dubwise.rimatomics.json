@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "packageId": "dubwise.rimatomics",
+ "name": "Dubs Rimatomics",
+ "workshopId": "1127530465",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rimatomics",
+  "Dubs Rimatomics"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Nuclear power plants, energy weapons, shields and nuclear missiles with its own research main tab and NuclearWork work type.",
+ "guide": "Rimatomics adds a modular nuclear reactor, energy/railgun turrets, energy shields and the Liberator nuclear missile silo. It has its own research system in the Rimatomics main tab: projects there are advanced by building specific research buildings/equipment and doing experiments, not only at a research bench. Vanilla research Rimatomics (RimatomicsActivate) unlocks the mod.\n\nHow to start:\n- Research RimatomicsActivate, then open the Rimatomics main tab to see projects.\n- Build research equipment from the Rimatomics architect tab; colonists with the NuclearWork work type run experiments and handle the reactor.\n- Power: reactor core plus fuel rods, pipes to heat exchangers/turbines and cooling towers, then transformers to your grid. Fuel rods are made with MakeFuelRods; spent fuel can be reprocessed (MOX via MakeMoxFuelRods) or stored.\n\nKey mechanics:\n- Reactor needs cooling; overheating and poor control cause meltdown and radiation. Pawns get radiation sickness (radiation sensitivity stat).\n- Radiation shielding: Reinforced DU Wall (RadiationShielding), DU Blast door (DU_Blastdoor).\n- Weapons: energy turrets (lasers, railguns, particle beam) with upgrades via building gizmos; they draw big power bursts, so batteries/capacitors matter.\n- Liberator (MissileSilo): builds warheads, set yield with a gizmo, fire at world targets. Dismantle warhead recipe exists.\n\nPitfalls:\n- Transformer Explosion incident; keep transformers not overloaded.\n- Setting MannedReactor requires a pawn at the console.\n- Turbine blades wear; SmeltBlades recycles them.\n- Very high power draws from weapons can brown out the grid.",
+ "rimling": "Queue RimatomicsActivate with set_research; the mod's own research projects live in the Rimatomics main tab (no direct tool: get_screen / ui_layout + ui_click fallback, or ask the player). Enable NuclearWork for skilled intellectual/crafting pawns via set_work_priorities. place_blueprints for reactor parts, RadiationShielding walls and DU_Blastdoor around the reactor. add_bill MakeFuelRods / MakeMoxFuelRods. Turret upgrades, warhead yield, camo mode, shields are gizmos: list_gizmos + use_gizmo. Watch get_alerts for overheating/radiation. Mod setting MannedReactor via get_mod_settings/set_mod_setting.",
+ "keyDefs": [
+  "RimatomicsActivate",
+  "RadiationShielding",
+  "DU_Blastdoor",
+  "MissileSilo",
+  "MakeFuelRods",
+  "MakeMoxFuelRods",
+  "SmeltBlades",
+  "DismantleWarhead",
+  "NuclearWork",
+  "Rimatomics",
+  "TransformerExplosion"
+ ],
+ "tabs": [
+  "Rimatomics (main tab)",
+  "Rimatomics (architect)"
+ ],
+ "settings": "Settings: MannedReactor (reactor needs an operator), EnableGiblets, ShowVetPatches.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Postfix)); no conflict seen so far."
+ }
+}

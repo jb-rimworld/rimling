@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "gwinnbleidd.mothballedanddeadpawns",
+ "name": "Better GC: Mothballed and World Pawns",
+ "workshopId": "2982026860",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-15",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "The mod is meant to improve game performance by (1) better pawn mothballing and (2) reducing the number of world pawns that the game keeps forever. It makes no impact on new games (since the world's not bloated yet), but rather on the games that ran for a while.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

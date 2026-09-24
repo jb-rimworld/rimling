@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfespacer",
+ "name": "Vanilla Furniture Expanded - Spacer Module",
+ "workshopId": "2028381079",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-12-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Spacer",
+  "VFE - Spacer"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces ultratech spacer furniture, recreational electronics, air purifiers, and mechanite repair shelves to upgrade end-game colony comfort and utility.",
+ "guide": "Unlock advanced furnishings by researching SpacerFurniture and SpacerElectronics once high-tech research benches are established. Place UltrascreenTV or VFES_WallMountedTelevision with VFES_TelevisionSpeaker in recreation rooms to satisfy high recreation expectations. Deploy VFES_AirPurifier to clean indoor air in hospital and living quarters, and install Shelf_RepairRack to automatically repair stored equipment with mechanites.",
+ "rimling": "Queue spacer tech using set_research with SpacerFurniture and SpacerElectronics. Construct high-tech furniture and equipment like UltrascreenTV, VFES_AirPurifier, and Shelf_RepairRack with place_blueprints. Check room impressiveness and colonist thoughts via get_rooms, get_colonists, and get_pawn, and interact with electronic toggles via list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "Shelf_RepairRack",
+  "Spacer_OutdoorLamp",
+  "VFES_AirPurifier",
+  "Seat_AdvChair",
+  "Table_interactive_1x1c",
+  "Table_interactive_2x2c",
+  "UltrascreenTV",
+  "VFES_WallMountedTelevision",
+  "VFES_TelevisionSpeaker",
+  "Table_IlluminatedEndTable",
+  "SpacerFurniture",
+  "SpacerElectronics"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

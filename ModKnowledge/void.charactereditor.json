@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "void.charactereditor",
+ "name": "Character Editor",
+ "workshopId": "1874644848",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-21",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Provides an in-game editor interface to customize colonist and NPC attributes, appearances, equipment, health, skills, and genes on the map or during scenario setup.",
+ "guide": "Open the editor to inspect or modify pawns when adjusting starting scenarios or correcting pawn states during a game. Use it to adjust traits, health conditions, equipment, or xenotypes without needing developer mode commands. Pause the game before editing complex stats or inventories to prevent race conditions or unexpected state desyncs.",
+ "rimling": "Rimling cannot directly operate the editor UI through standard colony management tools, but custom editor windows can be controlled via ui_layout and ui_click, while modified colonist stats are viewable using get_colonists and get_pawn.",
+ "settings": "Notable settings include toggling ARGB/HDR pawn rendering and enabling pawns to spawn with race-specific apparel.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

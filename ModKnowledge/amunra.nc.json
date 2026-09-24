@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "amunra.nc",
+ "name": "Neutroamine craftable",
+ "workshopId": "1541795281",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Allows synthesizing neutroamine at a drug lab using herbal medicine, psychoid leaves, and chemfuel after completing the required research project.",
+ "rimling": "Queue the Neutroamine Synthesis project using set_research, then configure drug lab bills via add_bill to craft neutroamine from herbal medicine, psychoid leaves, and chemfuel.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "v1024.ebframework",
+ "name": "Elite Bionics Framework",
+ "workshopId": "1665403571",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "A common framework to change body part max HP. Mod version now provided via RimWorld's About.xml.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "arkymn.moretraitslots",
+ "name": "More Trait Slots",
+ "workshopId": "3639215530",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "More Trait Slots"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Increases the number of traits pawns can possess by allowing custom minimum and maximum trait slot limits.",
+ "rimling": "Runs passively during pawn generation with nothing to direct in real time. Rimling can inspect pawn traits using get_pawn or get_colonists, and review trait limits using get_mod_settings.",
+ "settings": "Configures minTraits, maxTraits, and excludedTraits in MoreTraitSlotsSettings.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

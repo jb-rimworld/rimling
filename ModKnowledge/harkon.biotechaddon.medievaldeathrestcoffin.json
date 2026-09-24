@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "harkon.biotechaddon.medievaldeathrestcoffin",
+ "name": "[HRK] Medieval deathrest coffin",
+ "workshopId": "2881104575",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-12",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "[HRK] Medieval deathrest coffin",
+ "rimling": "Automatic entry from the mod files: list_defs mod=harkon.biotechaddon.medievaldeathrestcoffin shows its things; buildable ones work with place_blueprints.",
+ "compat": {
+  "status": "untested"
+ }
+}

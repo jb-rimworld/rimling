@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "ceteam.combatextended",
+ "name": "Combat Extended",
+ "workshopId": "2890901044",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-28",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "CE",
+  "Combat Extended"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Combat Extended replaces RimWorld's combat with ballistic simulation: real ammunition calibers, penetration-based armor, cover height, suppression, recoil and an inventory system based on weight and bulk. Every gun needs the right ammo, which the colony has to buy, loot or craft.",
+ "guide": "What it changes\n- Projectiles fly in 3D: cover height, target size and stance matter. Crouching behind sandbags or an embrasure is far safer than in vanilla.\n- Armor works by penetration: a round either beats the armor (sharp/blunt) or is stopped. Good armor makes pawns nearly immune to weak calibers; armor-piercing ammo fixes that.\n- Guns use ammo of a specific caliber (e.g. 5.56x45mm NATO, 7.62x39mm Soviet, 12 gauge) and have magazines that must be reloaded. Bows and similar need arrows.\n- Pawns have carry weight and bulk. Heavy gear slows them down; backpacks and tactical vests add capacity.\n- Suppression: pawns under fire duck, flee or break. Explosives throw fragments.\n- Medical: injuries are more lethal; bleeding and shock matter.\n\nHow to start\n- Build a loading bench (AmmoBench) early. It crafts ammo for all calibers you have researched. Bows and arrows (Ammo_Arrow_Stone, Ammo_Arrow_Steel) are the tribal start.\n- Research gunpowder (CE_Gunpowder) to make bullet ammo; then simple launchers (CE_Launchers), advanced ammunition (CE_AdvancedAmmo, AP/HP/incendiary variants), advanced launchers, basic/advanced optoelectronics (CE_SimpleNV, CE_AdvancedNV, night vision), heavy weapons, heavy and charge blaster turrets.\n- Set up Loadouts: CE adds a loadout column to the Assign tab and a loadout manager. A loadout says what each pawn carries (weapon plus e.g. 200 rounds of the right ammo, meals, medicine). Pawns then fetch it themselves.\n- Give fighters backpacks (CE_Apparel_Backpack, CE_Apparel_TribalBackpack) and tactical vests (CE_Apparel_TacVest) for bulk capacity.\n\nKey mechanics and chains\n- Ammo recipes (MakeAmmo_...) at the loading bench use steel, FSX (explosive chemical, made at drug lab/refinery via Make_FSXDrugLab / Make_FSXRefinery) and sometimes Prometheum or components for special rounds.\n- Grenades: MakeFragGrenade, MakeMolotovCocktail, MakeSmokeGrenade, MakeEMPGrenade, MakeFlashbangGrenade etc.\n- Defenses: barbed wire (CE_BarbedWire) slows attackers, embrasure (CE_Embrasure) is a wall you can shoot through, 90mm flak turret (Turret_Flak) against aerial threats. Turrets need ammo too and must be reloaded by pawns.\n- Mechanoid ammo can be reclaimed/recycled (ReclaimMechAmmo, RecycleMechAmmo).\n\nInteraction with vanilla and mods\n- Huge compatibility layer: vanilla and DLC weapons, apparel and many popular mods are patched. Unpatched weapon mods may be broken or overpowered. Check the mod's list of supported third-party mods before adding weapon/race mods.\n- Traders sell ammo; raiders drop theirs. Scavenge after every fight.\n\nPitfalls\n- A pawn with a gun but no matching ammo cannot shoot. Always keep a stockpile of every caliber you use and a bill 'do until you have X'.\n- Don't mix too many calibers; standardize weapons.\n- Overloaded pawns (weight/bulk) move slowly and can't pick up loot.\n- Adding or removing CE mid-save is not safe; start a new colony.\n- Turrets without ammo are useless; watch the ammo gizmo.",
+ "rimling": "- find_things / get_pawn: check which calibers the colony has and what each fighter carries (weight/bulk, ammo count). Flag guns without matching ammo.\n- add_bill on AmmoBench with MakeAmmo_* recipes (e.g. MakeAmmo_556x45mmNATO_FMJ, MakeAmmo_12Gauge_Buck, MakeAmmo_Arrow_Stone) as 'until you have X'; add Make_FSXDrugLab for FSX; grenade recipes like MakeFragGrenade.\n- set_research: CE_Gunpowder, CE_AdvancedAmmo, CE_SimpleNV, CE_HeavyTurret.\n- place_blueprints: AmmoBench, CE_Embrasure, CE_BarbedWire, Turret_Flak for kill zones.\n- list_gizmos/use_gizmo: reload weapons and turrets (Reload), set loadout, switch ammo type, artillery targeting.\n- Combat: draft, take_cover behind embrasures/sandbags, retreat when suppressed.\n- Loadout manager and the Assign-tab loadout column are custom windows: use ui_layout/ui_click or ask the player. Mod settings via get_mod_settings/set_mod_setting.",
+ "keyDefs": [
+  "AmmoBench",
+  "CE_Gunpowder",
+  "CE_AdvancedAmmo",
+  "CE_Launchers",
+  "CE_SimpleNV",
+  "CE_HeavyTurret",
+  "CE_Embrasure",
+  "CE_BarbedWire",
+  "Turret_Flak",
+  "FSX",
+  "Make_FSXDrugLab",
+  "MakeAmmo_556x45mmNATO_FMJ",
+  "MakeAmmo_762x39mmSoviet_FMJ",
+  "MakeAmmo_9x19mmPara_FMJ",
+  "MakeAmmo_12Gauge_Buck",
+  "MakeAmmo_Arrow_Stone",
+  "MakeFragGrenade",
+  "CE_Apparel_Backpack",
+  "CE_Apparel_TacVest",
+  "Ammo_556x45mmNATO_FMJ"
+ ],
+ "tabs": [
+  "Loadout column in Assign tab / loadout manager window",
+  "Ammo categories in stockpile filters"
+ ],
+ "settings": "Settings cover tutorial popups, armor damage patching and vehicle-related options; many more gameplay toggles (ammo system, suppression, etc.) live in CE's settings window.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

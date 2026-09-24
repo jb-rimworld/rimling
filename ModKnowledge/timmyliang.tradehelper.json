@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "timmyliang.tradehelper",
+ "name": "TradeHelper",
+ "workshopId": "2113372560",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-11",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Trade Helper"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Enhances trading and caravan dialogs with a configurable wish list and side panels displaying items selected to be bought or sold.",
+ "rimling": "UI enhancement for the trading and caravan dialogs that requires no direct tool operation, as Rimling conducts trades directly via get_trade and propose_trade. The player's configured wish list can be inspected via get_mod_settings.",
+ "settings": "Allows configuring the wishList string to automatically highlight desired goods in trade screens.",
+ "compat": {
+  "status": "untested"
+ }
+}

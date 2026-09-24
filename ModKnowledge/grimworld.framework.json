@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "grimworld.framework",
+ "name": "GrimWorld 40,000 - Framework",
+ "workshopId": "3119805903",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-15",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "This is the framework for the Grimworld 40,000 mod series. This currently adds: Core functionality leveraged by other mods in the series.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=grimworld.framework shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

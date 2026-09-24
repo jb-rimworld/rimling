@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "vse.perrypersistent",
+ "name": "Vanilla Storytellers Expanded - Perry Persistent",
+ "workshopId": "2149702069",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Perry Persistent",
+  "VSE - Perry Persistent"
+ ],
+ "category": "storyteller",
+ "size": "small",
+ "summary": "Introduces Perry Persistent, an investigation-themed storyteller who generates events nearly every day while allowing a slightly higher colonist population limit.",
+ "rimling": "There are no modded structures or gizmos to manage. Rimling should closely track incoming events via get_letters and get_alerts, and swiftly adjust assignments and zones using set_work_priorities and set_allowed_area.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger00.beelsewhere",
+ "name": "Be elsewhere",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds an elsewhere door that sends assigned colonists into a private, off-map pocket bedroom immune to raids and drop pods.",
+ "guide": "Build a BE_ElsewherePortal on your colony map and assign a colonist to sleep there. Select the door and click View room to enter the pocket dimension, where you can construct walls, floors, and normal furniture to boost bedroom impressiveness. The pocket space starts at 3x3 and expands up to 20x20 in stages. Colonists vanish inside when sleeping and reappear instantly when drafted or in danger.",
+ "rimling": "Rimling can build the door using place_blueprints with defName BE_ElsewherePortal. It can inspect door buildings with find_things, activate the View room action using list_gizmos and use_gizmo, and design the pocket bedroom interior using place_blueprints or build_room.",
+ "keyDefs": [
+  "BE_ElsewherePortal"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vtexe.sos2",
+ "name": "Vanilla Textures Expanded - Save Our Ship 2",
+ "workshopId": "2805433179",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-06-25",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Vanilla Textures Expanded - Save Our Ship 2 is a full-scale overhaul of Save Our Ship 2 textures, with its main aim being not only to fix less aesthetically pleasing textures, but also to bring the overall aesthetic in-line with that of Vanilla Expanded mod series. This texture pack includes over 150 textures remade in vector-based software (same method used for Vanilla Expanded mods), exported in",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "smashphil.vehicleframework",
+ "name": "Vehicle Framework",
+ "workshopId": "3014915404",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-21",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Vehicle Framework",
+  "VF",
+  "Vehicles Expanded base"
+ ],
+ "category": "framework",
+ "size": "large",
+ "summary": "Framework that adds drivable vehicles (land, sea, air) to RimWorld; the actual vehicles come from content mods such as Vanilla Vehicles Expanded.",
+ "guide": "Vehicle Framework adds no playable vehicles by itself. It supplies the systems that vehicle mods (e.g. Vanilla Vehicles Expanded, Rim-Effect or Star Wars vehicle packs) build on.\n\nWhat it enables:\n- A new architect tab 'Vehicles' where vehicle content mods place vehicle blueprints; vehicles are constructed like buildings, then become pawn-like objects.\n- Vehicles need crew roles (driver/pilot, gunner, passenger). Pawns must be assigned via the vehicle's gizmos or boarding menu before it can move.\n- Fuel (chemfuel or power), component-based health (engine, wheels, turrets) and repair by constructors. Damaged components reduce speed or disable the vehicle.\n- Turrets on vehicles with cooldowns and ammo, controlled through gizmos while drafted.\n- Upgrade trees per vehicle (armor, speed, cargo, turrets) that consume materials and construction work.\n- World-map travel: vehicles form caravans that move much faster, carry cargo, and aircraft can launch/land at targets; boats need water tiles.\n- Paint patterns and colors, and an 'Airdrop' drop-pod style object for air deliveries.\n\nHow to use in play:\n- Research whatever the vehicle content mod requires, build the vehicle from the Vehicles tab, fuel it, board crew, then draft and move it like a pawn.\n- Load cargo via the transfer/load gizmo; unload at destination.\n\nPitfalls:\n- Vehicles without a driver cannot move; missing fuel strands caravans.\n- Pathing: large vehicles need open terrain and avoid tight doors; keep a vehicle bay with wide doors.\n- Raiders with vehicles (from content mods) can appear; anti-armor weapons help.\n- Mod settings contain many per-vehicle toggles; changing them mid-game can affect existing vehicles.",
+ "rimling": "Rimling can inspect vehicles with find_things and get_pawn, list the VF_Vehicles architect tab contents with list_defs (mod=smashphil.vehicleframework and the content mod), and place vehicle blueprints with place_blueprints. Use list_gizmos + use_gizmo on a vehicle to board/unboard crew, load cargo (transfer order), fire turrets or trigger cooldown actions. Draft/move_to/attack work on drafted vehicles. Ensure constructors have Construction priority for repairs via set_work_priorities. Upgrade trees, paint windows and world-map aircraft launch targeting are custom windows: ask the player or use ui_layout/ui_click. Read and adjust options with get_mod_settings/set_mod_setting (e.g. promptVehicleCollision).",
+ "keyDefs": [
+  "VF_Vehicles",
+  "Airdrop",
+  "ShuttleCrashed"
+ ],
+ "tabs": [
+  "Vehicles"
+ ],
+ "settings": "Extensive settings (main, per-vehicle, upgrades, colors, debug, showAllCargoItems, promptVehicleCollision) tune vehicle stats and behavior globally or per vehicle.",
+ "compat": {
+  "status": "untested"
+ }
+}

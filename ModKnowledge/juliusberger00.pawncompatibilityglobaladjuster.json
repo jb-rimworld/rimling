@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger00.pawncompatibilityglobaladjuster",
+ "name": "Pawn Compatibility Editor - Global Slider",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds a global adjustment slider to the Pawn Compatibility Editor dialog to shift social compatibility for all faction pawns at once.",
+ "rimling": "There are no in-game map objects or pawns to operate directly. Rimling can inspect current global adjustment settings with get_mod_settings or interact with the editor dialog via ui_layout and ui_click.",
+ "settings": "Sets the global compatibility adjustment mode, adjustment value, and automatic target compatibility options.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

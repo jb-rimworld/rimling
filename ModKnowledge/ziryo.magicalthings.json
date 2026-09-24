@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "ziryo.magicalthings",
+ "name": "Magical Things",
+ "workshopId": "3528458934",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds magical temperature and lighting fixtures that maintain fixed target temperatures without requiring electricity or exhaust ventilation.",
+ "guide": "Place the Magical Cooler in bedrooms or general living quarters to lock ambient temperature at 18C without needing exterior exhaust venting. Construct the Magical Freezer or AlmostMagical Freezer inside walk-in pantries to maintain a permanent -10C storage environment without electricity. Deploy the Magical Campfire for steady 21C room heating, or position the Magical HELLFIRE inside enclosed defensive rooms to rapidly heat raiders up to 500C. Keep in mind that these fixed-temperature objects cannot be regulated via colonist thermostats.",
+ "rimling": "Use place_blueprints to build magical coolers, freezers, and heaters, and inspect room temperatures using get_rooms to ensure optimal food preservation and pawn comfort.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

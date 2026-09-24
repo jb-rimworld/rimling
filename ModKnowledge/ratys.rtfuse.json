@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "ratys.rtfuse",
+ "name": "RT Fuse",
+ "workshopId": "728314182",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RT Fuse"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds researchable fuses and circuit breakers that discharge battery power safely to prevent electrical short-circuit explosions.",
+ "rimling": "Use set_research under the RT Mods research tab to unlock basic fuses and circuit breakers. Place fuse blueprints near battery banks with place_blueprints, and monitor electrical grid safety with get_overview.",
+ "tabs": [
+  "RT Mods"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

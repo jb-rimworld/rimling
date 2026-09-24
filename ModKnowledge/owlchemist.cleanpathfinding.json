@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.cleanpathfinding",
+ "name": "Clean Pathfinding 2",
+ "workshopId": "2603765747",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-03-31",
+ "gameVersions": [
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Clean Pathfinding"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Optimizes colonist pathfinding so pawns prefer clean paved surfaces and well-lit corridors while avoiding terrain that generates filth.",
+ "rimling": "Operates passively during pawn navigation with nothing directly to control. Pawn movement rules, road attraction, and filth avoidance behaviors can be reviewed or tuned via get_mod_settings.",
+ "settings": "Configures filth avoidance weight, road and door attraction bonuses, daylight attraction, and pathing calculation ranges.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

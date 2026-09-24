@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "packageId": "dubwise.rimefeller",
+ "name": "Rimefeller",
+ "workshopId": "1321849735",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-24",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rimefeller"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Oil drilling and refining into chemfuel, synthylene plastics, synthamide, napalm, plus artificial plasteel/hyperweave production.",
+ "guide": "Rimefeller adds an oil industry: drill oil wells, pipe crude through pipelines to storage and refineries, then turn it into chemfuel, plastics (synthylene), fibers and composites.\n\nHow to start:\n- Research drill for oil (OilDrilling), then chemfuel refining (ChemfuelRefining). Deep wells (DeepOilWells) reach deeper deposits.\n- Build from the Rimefeller architect tab: oil well on an oil deposit (find it with the deep scanner or visible oil), pipes, crude tanks, refinery; power it.\n- A crude cracker (CrudeCracker) produces chemfuel and other feedstocks; chemfuel powerplant (FuelPowerplant) / large chemfuel powerplant (LargeFuelPowerplant) burn piped chemfuel.\n\nProduction chains:\n- Synthylene (SynthyleneProduction) -> synthylene components (Make_ComponentIndustrialPlastic, x5 variant) and advanced components (Make_ComponentSpacerSynthylene).\n- Synthread, Synthamide and composite (Make_SynthamideComposite) for textiles/armor.\n- Plasteel (Make_PlasteelComposite) and Hyperweave research give renewable spacer materials.\n- Napalm (Make_Napalm) for incendiary weapons; neutroamine for drugs/medicine.\n- Autoclave (Autoclave) is used for composites. Artificial floors research adds plastic floors.\n- Work type RimefellerCrafting runs the refining workbenches.\n\nPitfalls:\n- Oil spill incident and oil slick filth; napalm trails burn. Keep firefighters and no-roof ignition sources away.\n- Drilling can cause tremors (DrillQuake).\n- Pipe networks must be connected; separate networks need valves.\n- Chemfuel powerplants eat lots of fuel; watch tank levels.",
+ "rimling": "Queue OilDrilling, ChemfuelRefining, SynthyleneProduction etc. via set_research. place_blueprints for CrudeCracker, Autoclave, FuelPowerplant and pipes/wells (look up exact defs with list_defs mod=dubwise.rimefeller). Enable RimefellerCrafting for a crafter with set_work_priorities. add_bill Make_ComponentIndustrialPlastic(X5), Make_PlasteelComposite, Make_SynthamideComposite, Make_Napalm on the right benches. Refinery modes and valves are gizmos: list_gizmos + use_gizmo. Network info tabs may need get_screen or ui_* fallback. Clean oil slicks by designating cleaning areas.",
+ "keyDefs": [
+  "OilDrilling",
+  "DeepOilWells",
+  "ChemfuelRefining",
+  "SynthyleneProduction",
+  "SynthyleneComponents",
+  "SynthamideProduction",
+  "PlasteelProduction",
+  "HyperweaveProduction",
+  "Napalm",
+  "CrudeCracker",
+  "Autoclave",
+  "FuelPowerplant",
+  "LargeFuelPowerplant",
+  "Make_ComponentIndustrialPlastic",
+  "Make_ComponentIndustrialPlasticX5",
+  "Make_PlasteelComposite",
+  "Make_SynthamideComposite",
+  "Make_Napalm",
+  "RimefellerCrafting",
+  "OilSpill"
+ ],
+ "tabs": [
+  "Rimefeller"
+ ],
+ "settings": "Settings include GenerateFloors (map generation of oil terrain).",
+ "compat": {
+  "status": "untested"
+ }
+}

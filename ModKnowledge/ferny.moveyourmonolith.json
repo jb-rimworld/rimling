@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "ferny.moveyourmonolith",
+ "name": "Move Your Monolith",
+ "workshopId": "3221480525",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-07",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Claim and move monoliths.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

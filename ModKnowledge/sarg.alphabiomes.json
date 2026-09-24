@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "packageId": "sarg.alphabiomes",
+ "name": "Alpha Biomes",
+ "workshopId": "1841354677",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-11",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Alpha Biomes",
+  "AB"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Alpha Biomes adds 12 exotic biomes (mycotic jungle, propane lakes, tar pits, pyroclastic conflagration and more) with their own terrain, stones, plants, diseases, weather and special buildings such as a propane network.",
+ "guide": "Alpha Biomes adds twelve unusual biomes chosen at world generation, each with new terrain, flora, stone types, weather, diseases and landmarks. It is designed alongside Alpha Animals (not required).\n\nBiomes at a glance:\n- Idyllic Meadows: very easy, lots of resources, few predators; good starter.\n- Mycotic Jungle: giant mushrooms, humid; spore allergy disease.\n- Feralisk Infested Jungle: deadly spider population.\n- Gelatinous Superorganism: no rocks, lots of food; stone must be traded or made from slime (AB_SlimeCompressor, hardened slime chunks).\n- Propane Lakes: extremely cold; propane can be piped and burned.\n- Tar Pits: slow terrain, tar pumps, bumbledrone hives (AB_BumbledroneHive) that are dangerous.\n- Pyroclastic Conflagration: lava and fire hazards.\n- Forsaken Crags: permanent darkness, light is key for mood and work.\n- Ocular Forest, Mechanoid Intrusion, Gallatross Graveyard, and others with special ruins.\n\nPropane chain (Propane Lakes and similar maps):\n- Place a propane pump (AB_PropanePump) or tap (AB_PropaneTap) on a source, connect with propane pipes (AB_PropanePipe, underground AB_PropanePipe_Underground), valves (AB_Propane_Valve) and storage tanks (AB_PropaneStorage).\n- Consumers: propane stove (AB_PropaneStove), propane smithy (AB_PropaneFueledSmithy), propane smelter (AB_PropaneSmelter), propane machining table (AB_PropaneTableMachining).\n- Extract chemfuel from propane (AB_PropaneToChemfuel).\n\nOther buildings: alcyonite solar generators (AB_AlcyoniteSolar, AB_AlcyoniteSolar_Advanced), core sample drill (AB_CoreSampleDrill), tar pump (AB_TarPump), IED tar trap (AB_TrapIED_Tar), exotic walls/columns. New stone blocks: cragstone, onyxglass, rose quartz, mudstone. Frost leaf can be dried into hay (AB_FrostleafToHay).\n\nHazards: acid rain (AB_AcidRain) damages pawns outside; diseases such as bacterial gangrene, viral abasia, intestinal parasites need medicine and beds early.\n\nPitfalls: check temperature, growing season and stone availability before settling; tar and mud slow movement badly, keep work areas compact.",
+ "rimling": "- get_overview to read the biome and adapt plans (heating on Propane Lakes, light in Forsaken Crags, roofing against AB_AcidRain).\n- place_blueprints for AB_PropanePump, AB_PropanePipe, AB_PropaneStorage and propane workbenches; add_bill AB_PropaneToChemfuel, AB_FrostleafToHay, stone block recipes.\n- manage_area/set_allowed_area to keep pawns off tar and lava and away from AB_BumbledroneHive.\n- list_gizmos/use_gizmo for buildings with a stone-type selector (AB_CoreSampleDrill uses a set-stone-type button).\n- set_schedule to keep pawns indoors during acid rain if the player agrees.\n- Biome choice is a world-generation decision the player makes.",
+ "keyDefs": [
+  "AB_PropanePump",
+  "AB_PropaneTap",
+  "AB_PropanePipe",
+  "AB_PropanePipe_Underground",
+  "AB_Propane_Valve",
+  "AB_PropaneStorage",
+  "AB_PropaneStove",
+  "AB_PropaneFueledSmithy",
+  "AB_PropaneSmelter",
+  "AB_PropaneTableMachining",
+  "AB_PropaneToChemfuel",
+  "AB_CoreSampleDrill",
+  "AB_SlimeCompressor",
+  "AB_AlcyoniteSolar",
+  "AB_AlcyoniteSolar_Advanced",
+  "AB_TarPump",
+  "AB_TrapIED_Tar",
+  "AB_BumbledroneHive",
+  "AB_AcidRain",
+  "AB_FrostleafToHay"
+ ],
+ "settings": "Mod options include per-biome/tile mutator commonalities for world generation.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "balensiad.fasterrandomplus",
+ "name": "FasterRandomPlus",
+ "workshopId": "3510981573",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Improves the roll speed and performance of RandomPlus during pawn generation.",
+ "rimling": "Active only during character generation on the scenario setup screen; Rimling has nothing to operate during active gameplay.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

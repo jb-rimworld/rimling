@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "porquenolosdos.colorcodedmoodbar",
+ "name": "Color Coded Mood Bar",
+ "workshopId": "1136819681",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-08-28",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "CCMB"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Color-codes colonist portraits on the top interface bar based on their mood and mental break thresholds.",
+ "rimling": "Passive user interface mod with nothing for Rimling to operate; check colonist moods directly using get_colonists and get_pawn instead of relying on the UI bar.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

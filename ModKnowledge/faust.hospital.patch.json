@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "faust.hospital.patch",
+ "name": "Hospital: Disease Patch",
+ "workshopId": "3683169493",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Patches the Hospital mod to prevent specific diseases from appearing on admitted patients.",
+ "rimling": "This is a passive patch mod with no active mechanics, workbenches, or tools for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "sierra.rt.vanillatraitcolors",
+ "name": "RimTraits - Vanilla Trait Colors",
+ "workshopId": "2244594116",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-12",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Mod Version: v1.12 This mod changes Vanilla and Modded trait colors according to their commonality using the RimTraits coloring scheme. Features: Vanilla trait coloring Modded trait coloring (4 mods) Supported Mods: RimTraits - General Traits Vanilla Traits Expanded Vanilla Fishing Expanded Medieval Overhaul Additional Traits (Heroes + Gods Optional) Recommended Mods: [url=https://steamcommunity.c",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

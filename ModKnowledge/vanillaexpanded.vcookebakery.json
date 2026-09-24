@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vcookebakery",
+ "name": "Vanilla Cooking Expanded - Bakery",
+ "workshopId": "3590516685",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-20",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Vanilla Cooking Expanded – Decorative Baking Module introduces the world of creative baking to RimWorld, expanding your colony’s culinary artistry beyond savory meals and into the realm of sweet, hand-crafted confections. At the heart of this module lies the new Bakery Oven, where colonists can bake cookies, cupcakes, and donuts—each confection a small masterpiece of color and craftsmanship.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.vcookebakery shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

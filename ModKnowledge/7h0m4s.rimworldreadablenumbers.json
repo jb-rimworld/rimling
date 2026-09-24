@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "7h0m4s.rimworldreadablenumbers",
+ "name": "Readable Numbers",
+ "workshopId": "3762441264",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Readable Numbers"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds digit separators to numbers shown in RimWorld's UI (1000000 becomes 1,000,000). Purely cosmetic, no gameplay changes.",
+ "guide": "What it changes\n- Numbers in vanilla and most modded UI text get digit grouping, e.g. silver, market value, wealth.\n- No defs, no research, no buildings. It only reformats displayed text.\n\nOptions (Mod Settings)\n- Separator and decimal characters: comma/period (default), period/comma, space, apostrophe, or any custom pair.\n- Grouping style: three digits (default), three-then-two (Indian style), four digits, or none.\n- Minimum number of digits before formatting applies.\n- Blacklist of text fragments that should never be touched.\n- Formatting can be switched off mid-game.\n\nPitfalls\n- Years (2026 shown as 2,026): raise the minimum digit count in settings.\n- Names with numbers (e.g. a weapon called M1911) may get mangled: add that text to the blacklist.\n- A very long blacklist can cost performance; otherwise the mod caches text and is cheap.\n- Values Rimling reads through tools are raw numbers; only the on-screen text is formatted, so a screenshot may show '1.000' where the player means one thousand (depends on separator choice).",
+ "rimling": "No gameplay help needed. Rimling can explain the display: when reading screenshots (take_screenshot/get_screen) keep in mind that separators may be periods or spaces, so '1.500' can mean 1500. If the player complains about wrongly formatted years or names, use get_mod_settings to inspect and set_mod_setting to raise the minimum digit count or add blacklist entries (if exposed), otherwise guide the player to Options > Mod Settings > Readable Numbers.",
+ "settings": "Separator/decimal characters, digit grouping style, minimum digit count, on/off toggle and a text blacklist.",
+ "compat": {
+  "status": "untested"
+ }
+}

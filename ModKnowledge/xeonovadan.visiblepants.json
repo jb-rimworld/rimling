@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "xeonovadan.visiblepants",
+ "name": "[XND] Visible Pants",
+ "workshopId": "2264108215",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-17",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "A mod that allows you to see everybody's trousers, for that complete feel!",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

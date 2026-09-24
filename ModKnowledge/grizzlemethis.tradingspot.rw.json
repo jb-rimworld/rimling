@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "grizzlemethis.tradingspot.rw",
+ "name": "[GMT] Trading Spot",
+ "workshopId": "2874517333",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-03-18",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Trading Spot"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds a designated trading spot marker where visiting trade caravans and their pack animals gather and wait.",
+ "rimling": "Place the trading spot marker in a safe, central location near your storage rooms using place_blueprints with defName TradingSpot. When traders arrive at the spot, interact with them using get_trade and propose_trade.",
+ "keyDefs": [
+  "TradingSpot"
+ ],
+ "settings": "Provides options to adjust trading spot placement behavior and visitor gathering rules.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

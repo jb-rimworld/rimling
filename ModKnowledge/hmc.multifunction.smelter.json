@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "hmc.multifunction.smelter",
+ "name": "[HMC]Multifunction Smelter",
+ "workshopId": "3527333164",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds a multifunction smelter building capable of handling smelting and metal processing jobs.",
+ "rimling": "Rimling can place the multifunction smelter blueprint using place_blueprints and manage smelting work orders via add_bill, modify_bill, and remove_bill.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

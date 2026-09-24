@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "freemapa.freewill",
+ "name": "Free Will",
+ "workshopId": "2580837227",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Adds an Ideology precept that gives colonists autonomy to choose their own work priorities based on their passions, skills, and current needs.",
+ "guide": "Colonists will automatically manage their work priorities according to their passions and traits, reducing the need for manual work tab adjustments. Ensure pawns have appropriate weapons and tools so their autonomous choices align with colony goals like hunting. Keep an eye on urgent situations like food shortages or blighted crops, as pawns might still prefer following personal inclinations unless drafted.",
+ "rimling": "Rimling can monitor colonist status and current jobs using get_colonists and get_work_table, or temporarily override free will by issuing direct commands like draft or designate during crises. Use get_mod_settings and set_mod_setting to inspect or modify work consideration factors in FreeWill_ModSettings.",
+ "settings": "FreeWill_ModSettings allows adjusting consideration weights for passions, brawlers, movement speed, food shortages, blighted plants, and weapon ranges.",
+ "compat": {
+  "status": "untested"
+ }
+}

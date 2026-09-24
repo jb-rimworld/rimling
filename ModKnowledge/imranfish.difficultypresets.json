@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "imranfish.difficultypresets",
+ "name": "Difficulty Presets",
+ "workshopId": "2583387608",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Allows players to create and store up to two custom difficulty presets in the mod settings menu.",
+ "rimling": "Rimling can check or adjust mod settings via get_mod_settings and set_mod_setting, or interact with difficulty menus using ui_layout and ui_click.",
+ "settings": "Provides an interface under More Mod Settings to configure, save, and load up to two custom difficulty presets.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

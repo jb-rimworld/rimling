@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "fuu.bloodanimations",
+ "name": "Blood Animations",
+ "workshopId": "3228047321",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-06",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Blood Animations"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds visual combat animations including directional blood sprays, animated pawn bleeding, ricochets off armor, impact debris, and ejected bullet casings.",
+ "rimling": "This is a passive visual mod with no buildings, bills, or actions for Rimling to operate. Note that it harmony-patches Verse.Pawn::Kill, which shares a prefix patch with Rimling.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Prefix)); no conflict seen so far."
+ }
+}

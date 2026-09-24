@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "xubisca.privacyplease",
+ "name": "Privacy Please!",
+ "workshopId": "3605890619",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Prevents pawns from entering bedrooms that do not belong to them unless an emergency occurs.",
+ "rimling": "Works passively through pathfinding and requires no direct intervention. Rimling can check or modify bedroom visitation rules using get_mod_settings and set_mod_setting.",
+ "settings": "Includes an AllowNotAsleep toggle setting to permit pawns to enter unowned bedrooms when the occupant is awake.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

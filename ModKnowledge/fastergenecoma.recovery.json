@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "fastergenecoma.recovery",
+ "name": "Faster Gene Coma Recovery",
+ "workshopId": "3018955558",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Makes gene comas tendable so that medical care accelerates recovery time down to two days with high tend quality.",
+ "rimling": "Assign high-skill doctors to high Doctor priority via set_work_priorities to deliver quality tending to pawns in gene comas; inspect settings using get_mod_settings.",
+ "settings": "Provides XML Extensions menu settings to adjust gene coma recovery rate and tending multipliers.",
+ "compat": {
+  "status": "untested"
+ }
+}

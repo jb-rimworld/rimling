@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "jecrell.doorsexpanded",
+ "name": "Doors Expanded",
+ "workshopId": "1316188771",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-20",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Doors Expanded"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds multi-tile standard doors, tribal curtains, reinforced blast doors, prison doors, and motorized remote doors operated by switches.",
+ "guide": "Begin by researching ProjectHeron_Curtains for high-traffic interior transit or ProjectHeron_Gates and ProjectHeron_PrisonDoors for early containment. Transition into ProjectHeron_RemoteDoors and ProjectHeron_BlastDoors to secure perimeter defenses and vehicle or storage bays. Wire remote doors to PH_DoorButton or PH_DoorLever for rapid lockdown control, keeping in mind blast doors open very slowly by hand.",
+ "rimling": "Queue door technologies with set_research and construct multi-tile doors or remote switches like PH_DoorButton and PH_DoorLever using place_blueprints. Remote door toggles and buttons can be operated via list_gizmos and use_gizmo, and logging can be inspected with get_mod_settings.",
+ "keyDefs": [
+  "PH_DoorButton",
+  "PH_DoorLever",
+  "HeronInvisibleDoor",
+  "ProjectHeron_Curtains",
+  "ProjectHeron_PrisonDoors",
+  "ProjectHeron_RemoteDoors",
+  "ProjectHeron_Gates",
+  "ProjectHeron_BlastDoors"
+ ],
+ "settings": "Notable settings allow configuring the diagnostic logging level for door state behaviors and automation.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

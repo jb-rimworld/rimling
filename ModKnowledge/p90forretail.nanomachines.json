@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "p90forretail.nanomachines",
+ "name": "Luciferium Mood Boost",
+ "workshopId": "2810755290",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Grants pawns consuming Luciferium a configurable mood boost thought titled 'Nanomachines, son'.",
+ "rimling": "Inspect pawn thoughts with get_pawn, check configuration with get_mod_settings, and manage Luciferium intake policies using set_policy.",
+ "settings": "Allows configuring the mood boost intensity and duration through the XML Extensions settings menu.",
+ "compat": {
+  "status": "untested"
+ }
+}

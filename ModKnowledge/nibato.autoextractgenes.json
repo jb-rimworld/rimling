@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "nibato.autoextractgenes",
+ "name": "AutoExtractGenes",
+ "workshopId": "2882834449",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds a toggle to gene extractors that automatically queues pawns for gene extraction as soon as their genes have regrown.",
+ "rimling": "Use list_gizmos and use_gizmo to check or toggle the auto-extraction setting on gene extractor buildings. Mod defaults and pawn skipping conditions can be read or modified with get_mod_settings and set_mod_setting.",
+ "settings": "AutoExtractGenesSettings allows configuring whether auto-extraction is enabled by default and whether pawns that need tending are skipped.",
+ "compat": {
+  "status": "untested"
+ }
+}

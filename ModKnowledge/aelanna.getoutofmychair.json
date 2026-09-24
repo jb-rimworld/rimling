@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "aelanna.getoutofmychair",
+ "name": "Get Out Of My Chair!",
+ "workshopId": "3119651616",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-14",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Stops colonists from using chairs that don't belong to them! Allows you to assign chairs to colonists, colony slaves, specific colonists, or disallow them from being used entirely!",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

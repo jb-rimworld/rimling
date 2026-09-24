@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vpersonaweaponse",
+ "name": "Vanilla Persona Weapons Expanded",
+ "workshopId": "2826922787",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-20",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VPWE",
+  "Vanilla Persona Weapons"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Provides tens of thousands of procedural visual combinations for persona weapons and guarantees a customizable persona weapon choice when achieving the Baron or Baroness title.",
+ "rimling": "This mod functions passively and visually with no special work tables or buildings to operate. Rimling can inspect equipped persona weapons and view colonist royal titles using get_pawn and get_colonists.",
+ "compat": {
+  "status": "untested"
+ }
+}

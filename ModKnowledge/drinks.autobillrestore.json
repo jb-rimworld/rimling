@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "drinks.autobillrestore",
+ "name": "Auto Bill Restore",
+ "workshopId": "3542342928",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "ABR"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Remembers bill configurations for each workbench type and restores them automatically whenever a destroyed workbench in the home zone is rebuilt.",
+ "rimling": "Operates passively in the background without requiring Rimling commands, ensuring workbench bills configured via add_bill or modify_bill persist after bench destruction and automatic rebuilding.",
+ "settings": "Provides a setting to toggle verbose logging.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

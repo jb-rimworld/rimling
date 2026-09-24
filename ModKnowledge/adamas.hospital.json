@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "adamas.hospital",
+ "name": "Hospital",
+ "workshopId": "2992224079",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-01",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Allows the colony to function as a public hospital where external patients arrive seeking medical treatment or surgery in exchange for silver and goodwill.",
+ "guide": "Construct dedicated hospital rooms with clean flooring and ample medical beds, then place PatientLandingSpot to receive arriving patients. Keep doctors assigned with high medical work priorities and maintain consistent stocks of medicine. Track admitted patients through the patients tab and stay prepared for MassCasualtyEvent emergencies that can overwhelm medical supplies.",
+ "rimling": "Use place_blueprints to build PatientLandingSpot, inspect hospital rooms with get_rooms, and track patient health using get_pawn and the patients tab. Assign doctoring with set_work_priorities and queue medical treatments with add_operation. Check get_mod_settings to adjust silver payouts, patient arrival conditions, or disease severities.",
+ "keyDefs": [
+  "PatientLandingSpot",
+  "PatientArrives",
+  "MassCasualtyEvent"
+ ],
+ "tabs": [
+  "patients"
+ ],
+ "settings": "Settings allow configuring arrival conditions like PreventIncapacitatedArrivals, silver and goodwill reward multipliers, and wound or disease severity.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Prefix); Verse.Pawn::SetFaction (Postfix)); no conflict seen so far."
+ }
+}

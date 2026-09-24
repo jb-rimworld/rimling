@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "jaeger972.royaltyroominfo",
+ "name": "Royalty Room Info (Satisfied Title and Upgrade Requirements)",
+ "workshopId": "3600393808",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Shows the highest royal title a room satisfies and what requirements are missing on the room info card, adding gizmos to beds and thrones to place missing items directly.",
+ "rimling": "Rimling can evaluate rooms with get_rooms, inspect throne or bed buildings with find_things, and use list_gizmos with use_gizmo to activate the mod's dynamic furniture placement buttons or place them directly with place_blueprints.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

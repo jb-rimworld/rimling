@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "jaeger972.questgenerationtweaks",
+ "name": "Quest Generation Tweaks",
+ "workshopId": "3625994394",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Tweaks quest generation logic, random chooser efficiency, zero-point normalization, and ancient complex fallback handling.",
+ "rimling": "Runs passively in the background during quest generation, though configuration options can be inspected and adjusted using get_mod_settings and set_mod_setting.",
+ "settings": "Notable settings include useFastNaturalRandomChooser, maxCanRunChecksPerSelection, normalizeZeroPointsForGeneration, useAncientComplexFallback, and verboseLogging.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

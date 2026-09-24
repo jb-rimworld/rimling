@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "tradingcontrol.tad.rimworld.core",
+ "name": "Trading Control",
+ "workshopId": "2007107588",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-21",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows designating specific locations for caravan trade spots, marketplace stalls, and orbital supply drops, as well as dismissing unwanted visitors and traders.",
+ "rimling": "Place blueprints for TradingSpot, DropSpotTradeShip, or Marketplace using place_blueprints to control where visiting traders gather and where orbital pods land. Use get_mod_settings to check options such as roof punch-through and trade spot visitor behavior.",
+ "keyDefs": [
+  "TradingSpot",
+  "Marketplace",
+  "DropSpotTradeShip"
+ ],
+ "settings": "Settings allow toggling trade spots, controlling whether visitors or traders use them, and enabling orbital drops to punch through roofs.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

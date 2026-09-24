@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "rimsenal.evp",
+ "name": "Rimsenal - Augmented Vanilla Pack",
+ "workshopId": "849231601",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rimsenal EVP",
+  "Rimsenal Augmented"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands the vanilla weapon arsenal with specialized firearms, auxiliary underbarrel launcher attachments, breach munitions, and directed energy armaments.",
+ "guide": "Rimsenal - Augmented Vanilla Pack expands RimWorld's mid-to-late game combat sandbox by bridging tactical gaps in the vanilla weapon roster. It integrates modular weapon variants, secondary launcher attachments, breach munitions, and directed energy armaments.\n\nHow to start and progress:\n- Progress through specialized tech nodes: Once standard machining is established, unlock tactical weapon trees starting with UnderbarrelWeapons, concussionbreachcharge, DumbfireAmmunition, and DirectedEMP.\n- Upgrade colony armaments: Produce enhanced infantry firearms equipped with secondary firing capabilities alongside dedicated assault gear at standard machining tables.\n- Equip defensive squads: Distribute tactical weapons to pawns based on incoming raid archetypes, ensuring coverage against both mechanized units and swarming biological factions.\n\nKey mechanics and tactical abilities:\n- Underbarrel versatility: Equipped pawns gain active secondary abilities such as FragcatLauncher to loft fragmentation explosives into clustered enemies without switching weapons.\n- Crowd control and breaching: Use ThumpercatLauncher via concussionbreachcharge to stun raiders, shatter cover, and breach fortified walls during compound assaults.\n- Anti-mechanoid suppression: Deploy DirectedEMP technology and ThundercatLauncher discharges to shut down high-threat mechanoid shields and turrets.\n- Disposable firepower: Produce dumbfire rocket ammunition to furnish colonists with cost-effective, heavy burst fire for emergency raid defense.\n\nInteractions and pitfalls:\n- Friendly fire: Auxiliary launchers like FragcatLauncher deal significant collateral damage; avoid firing into melee scuffles.\n- Resource consumption: Crafting advanced munitions and complex weapon attachments strains colony component, plasteel, and chemfuel reserves.\n- Pawn micromanagement: Maximum combat effectiveness requires manually triggering auxiliary weapon abilities rather than relying solely on automated fire.",
+ "rimling": "Rimling can use set_research to prioritize projects like UnderbarrelWeapons, DirectedEMP, concussionbreachcharge, and DumbfireAmmunition. At machining tables, use add_bill and modify_bill to maintain weapon stockpiles, and during combat trigger auxiliary weapon fire using draft, attack, and abilities like FragcatLauncher, ThumpercatLauncher, or ThundercatLauncher.",
+ "keyDefs": [
+  "DirectedEMP",
+  "concussionbreachcharge",
+  "DumbfireAmmunition",
+  "UnderbarrelWeapons",
+  "FragcatLauncher",
+  "ThumpercatLauncher",
+  "ThundercatLauncher"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

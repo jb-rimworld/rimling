@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "rh2.bcds.first.aid",
+ "name": "[RH2] BCD: First Aid",
+ "workshopId": "2563152474",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-19",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Save precious time during the golden hour of survival with this first aid mod! \"BCDs\" also known as the Battlefield Casualty Drills are a series of emergency medical procedures for the basic soldier.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

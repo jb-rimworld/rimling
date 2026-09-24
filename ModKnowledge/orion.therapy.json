@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "orion.therapy",
+ "name": "Therapy",
+ "workshopId": "1076950211",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-09-28",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "This mod allows you to let colonists do a \"therapist\" job. Build a therapy couch and a chair to create a therapy room.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=orion.therapy shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

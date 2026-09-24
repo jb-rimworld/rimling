@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.varme",
+ "name": "Vanilla Armour Expanded",
+ "workshopId": "1814988282",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-20",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands protective gear across all tech levels, adding neolithic leathers, medieval chainmail, modern hazard suits, and advanced power armor variants.",
+ "guide": "Begin with VAE_LeatherTanning in the early game for cheap protective layers before progressing toward modern ballistic gear and camouflage. Later, research VAE_TrooperArmor and VAE_SiegebreakerArmor at the fabrication bench to equip front-line combatants with high-tier defensive suits and heavy shields.",
+ "rimling": "Direct tech progression by scheduling projects like VAE_LeatherTanning or VAE_SiegebreakerArmor with set_research. Manage armor crafting bills via add_bill and outfit your combat squad by updating equipment policies through set_policy.",
+ "keyDefs": [
+  "VAE_LeatherTanning",
+  "VAE_HazardProtection",
+  "VAE_MlitaryCamouflage",
+  "VAE_SiegebreakerArmor",
+  "VAE_TrooperArmor"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

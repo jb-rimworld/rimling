@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "nuanki.unlimitedreborn",
+ "name": "Un-Limited Reborn",
+ "workshopId": "3295368629",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-09",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Un-Limited Reborn: Because Flesh is So Last Season Still stuck with those pathetic flesh limitations? Welcome to Un-Limited Reborn—the mod that laughs in the face of your colonists’ biological constraints!",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

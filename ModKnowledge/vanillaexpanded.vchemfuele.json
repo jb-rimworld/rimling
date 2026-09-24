@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vchemfuele",
+ "name": "Vanilla Chemfuel Expanded",
+ "workshopId": "2792917473",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-29",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VChemfuelE",
+  "VCE - Chemfuel"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds a piped liquid infrastructure to extract deepchem from underground pockets, refine it into chemfuel, store fuels in tanks, and automatically refuel chemfuel-powered equipment.",
+ "guide": "Locate underground deepchem pockets and construct a VCHE_DeepchemPumpjack over them. Connect the pumpjack with VCHE_DeepchemPipe to a PS_DeepchemTank for storage or directly to a PS_DeepchemRefinery to convert the crude liquid into chemfuel via VCHE_Make_ChemfuelFromDeepchem. Route the resulting chemfuel through VCHE_ChemfuelPipe into PS_ChemfuelTank or directly to generators and fueled machines to automate refueling. Protect pipe networks from raiders and fire, or install underground pipes to keep lines secure.",
+ "rimling": "Use place_blueprints to construct pumpjacks, tanks, refineries, and pipe networks found in the VCHE_PipeNetworks architect tab. Queue refining tasks at the PS_DeepchemRefinery using add_bill with VCHE_Make_ChemfuelFromDeepchem, and toggle fuel line valves using use_gizmo.",
+ "keyDefs": [
+  "VCHE_DeepchemPumpjack",
+  "VCHE_DeepchemPipe",
+  "VCHE_UndergroundDeepchemPipe",
+  "PS_DeepchemTank",
+  "PS_DeepchemRefinery",
+  "VCHE_ChemfuelPipe",
+  "VCHE_UndergroundChemfuelPipe",
+  "PS_ChemfuelTank",
+  "VCHE_ChemfuelTap",
+  "VCHE_ChemfuelDrain",
+  "VCHE_ChemfuelValve",
+  "VCHE_Make_ChemfuelFromDeepchem"
+ ],
+ "tabs": [
+  "VCHE_PipeNetworks"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

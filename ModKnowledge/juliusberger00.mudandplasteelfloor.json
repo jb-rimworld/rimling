@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger00.mudandplasteelfloor",
+ "name": "Mud and Plasteel Floor",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds a cheap hay-based mud floor that slows enemies in killboxes and an expensive plasteel stone tile with high beauty, cleanliness, and movement speed.",
+ "rimling": "Rimling can identify the added terrain types using list_defs and lay down flooring using place_blueprints or build_room. It can also inspect current movement speed modifiers, cleanliness, and beauty values with get_mod_settings.",
+ "settings": "Adjusts movement speed modifiers for mud and plasteel, toggles whether mud affects friendly colonists, and sets plasteel cleanliness and beauty values.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

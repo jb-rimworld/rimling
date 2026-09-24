@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "arkymn.bettergrowthmoments",
+ "name": "Better Growth Moments",
+ "workshopId": "3642805464",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows configuring the number of trait and passion choices and gains awarded to children during Biotech growth moments.",
+ "rimling": "Nothing to operate directly during gameplay as growth moments occur via letter prompts, though Rimling can track child development using get_pawn and get_colonists. Use get_mod_settings and set_mod_setting to inspect or configure growth tier passion and trait allocations.",
+ "settings": "Configures arrays for passionChoices, passionGains, traitChoices, and traitGains across growth tiers in BetterGrowthMomentsSettings.",
+ "compat": {
+  "status": "untested"
+ }
+}

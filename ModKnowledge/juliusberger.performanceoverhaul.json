@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger.performanceoverhaul",
+ "name": "Performance Overhaul",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "performance",
+ "size": "small",
+ "summary": "Bundles modular, conflict-aware performance optimizations including idle pawn tick rate throttling and turret optimizations to boost framerate.",
+ "rimling": "Runs passively in the background with no in-game defs to operate; use get_mod_settings and set_mod_setting to check or adjust module states and pawn tick throttles.",
+ "settings": "Provides toggles for individual optimization modules and sets tick throttle multipliers for animals, colonists, and non-colonist humanlikes.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

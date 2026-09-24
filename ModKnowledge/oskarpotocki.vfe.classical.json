@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vfe.classical",
+ "name": "Vanilla Factions Expanded - Classical",
+ "workshopId": "2787850474",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-27",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Classical",
+  "Vanilla Factions Expanded - Classical",
+  "Republic"
+ ],
+ "category": "faction",
+ "size": "large",
+ "summary": "Adds the Roman-inspired Republic split into three subfactions whose senators you win over through quests, unlocking classical tech, buildings and tributes.",
+ "guide": "VFE Classical adds the Republic (central VFEC_CentralRepublic, western VFEC_WesternRepublic, eastern VFEC_EasternRepublic) and the hostile New Empire (VFEC_NewEmpire), sitting between neolithic and medieval tech.\n\nCore loop:\n- Each Republic subfaction has senators. A senate window (from the faction/world interface) lists them; completing senator quests wins their favor.\n- Each supporting senator gives perks: research unlocks, regular tribute (silver/goods) and help when attacked. Winning a majority unlocks bigger rewards and can end in joining that Republic's cause against the New Empire.\n- Senators may visit or ask for protection; they are weak fighters, so guard them.\n\nNew content (research roughly in order):\n- VFEC_BronzeWorking with bill VFEC_Make_Bronze (bronze for weapons/armor).\n- VFEC_CraftingBench (crafting bench VFEC_CraftingBench), VFEC_HeavyShieldMaking, VFEC_LegionaryArmaments, VFEC_LegionnaireArmor, VFEC_CenturionArmor, VFEC_Togas.\n- Defense: VFEC_Scorpion turret (VFEC_Turret_Scorpion).\n- Utility: VFEC_MeatDrying (meat drying rack, no-power food preservation), VFEC_TemperatureControl (large passive cooler VFEC_LargePassiveCooler, heat stones VFEC_HeatStones), VFEC_WoodfiredCrematorium, VFEC_CementMaking (cement press VFEC_ConcretePress), VFEC_RoadBuilding (road floors), VFEC_Mosaics.\n- Recreation/mood: VFEC_Thermaebath, VFEC_DramaAndComedy (theatre stage).\n- VFEC_TyrianProduction: tyrian farm makes tyrian dye for togas.\n- Beacons (VFEC_Beacon) and tents (VFEC_Tent) for camps.\n\nStoryteller Neron Neolithic (VFEC_NeronNeolithic) fits low-tech runs.\n\nPitfalls:\n- Many rewards are gated behind senator favor, not only research.\n- Losing a senator under your protection costs favor.\n- New Empire raids use legion-style infantry with shields; use ranged fire and chokepoints.",
+ "rimling": "Rimling can check factions and quests (get_letters, quests) to accept senator missions, and use set_research for VFEC_BronzeWorking, VFEC_MeatDrying, VFEC_TemperatureControl early in low-tech colonies. It can place VFEC_MeatDryingRack, VFEC_LargePassiveCooler, VFEC_HeatStones, VFEC_Thermaebath and VFEC_Turret_Scorpion via place_blueprints and add VFEC_Make_Bronze bills. During a senator visit, keep the senator in a safe allowed area with set_allowed_area. The senate/senator window is a custom window: use ui_layout/ui_click or ask the player.",
+ "keyDefs": [
+  "VFEC_CentralRepublic",
+  "VFEC_WesternRepublic",
+  "VFEC_EasternRepublic",
+  "VFEC_NewEmpire",
+  "VFEC_CraftingBench",
+  "VFEC_MeatDryingRack",
+  "VFEC_LargePassiveCooler",
+  "VFEC_HeatStones",
+  "VFEC_Thermaebath",
+  "VFEC_TheatreStage",
+  "VFEC_Turret_Scorpion",
+  "VFEC_ConcretePress",
+  "VFEC_TyrianFarm",
+  "VFEC_WoodFiredCrematorium",
+  "VFEC_Make_Bronze",
+  "VFEC_BronzeWorking",
+  "VFEC_RoadBuilding",
+  "VFEC_Tent",
+  "VFEC_Beacon",
+  "VFEC_NeronNeolithic"
+ ],
+ "tabs": [
+  "Senate (faction window)"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

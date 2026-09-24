@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "assssssqwww.hospitaltweak",
+ "name": "Hospital Fix And Tweak",
+ "workshopId": "3664733024",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Fixes bugs and rebalances surgery fees, payment caps, and patient departure conditions for Adamas Hospital.",
+ "rimling": "Passive tweak mod with nothing for Rimling to directly operate, though mod settings can be inspected or adjusted with get_mod_settings and set_mod_setting.",
+ "settings": "Options configure patient wander and eating behavior, maximum payment caps, and surgery fee multipliers.",
+ "compat": {
+  "status": "untested"
+ }
+}

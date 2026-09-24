@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.simplefx.splashes",
+ "name": "Simple FX: Splashes",
+ "workshopId": "3261109179",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-19",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "A graphical mod that helps sell the illusion of rain interacting with the world by adding splashes to hard surfaces.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

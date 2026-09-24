@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vaeed",
+ "name": "Vanilla Animals Expanded — Extreme Desert",
+ "workshopId": "1849184079",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-07-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "VAE Extreme Desert"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds extreme desert wildlife consisting of pack camels, rattlesnakes, and giant megascorpions.",
+ "rimling": "Find AEXP_Camel using find_things to tame as pack animals for caravans, and restrict colonist zones using set_allowed_area away from hostile AEXP_Megascorpion and AEXP_Rattlesnake.",
+ "keyDefs": [
+  "AEXP_Camel",
+  "AEXP_Rattlesnake",
+  "AEXP_Megascorpion"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

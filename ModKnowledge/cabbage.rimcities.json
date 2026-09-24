@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "cabbage.rimcities",
+ "name": "RimCities",
+ "workshopId": "1775170117",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-27",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RimCities"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces sprawling procedurally generated city settlements across the world map along with urban quests and scenarios.",
+ "guide": "RimCities adds dense, multi-building urban settlements to the world map, featuring friendly, hostile, or abandoned cities. It integrates smoothly into existing saves and introduces city-specific questlines.\n\nWhat changes and how to explore:\n- Urban map generation: Cities spawn with distinct districts, defensive walls, residential homes, storage hubs, and power infrastructure filled with valuable loot.\n- City quests: Players receive specialized urban missions including Quest_City_Sabotage, Quest_City_Assault, Quest_City_Assassinate, Quest_City_Defend, and Quest_City_PrisonBreak.\n- Scenarios: Adds custom scenario parts allowing starts inside friendly or abandoned cities.\n\nMechanics and gameplay:\n- Exploration and scavenging: Abandoned cities can be visited to scavenge pre-built power networks, furniture, high-tier components, and weapons, but often harbor hidden traps, mechanoids, or hostile scavengers.\n- Urban combat: Navigating streets and breaching buildings heavily favors close-quarters tactics, door chokepoints, and indoor firefights over open-field battles.\n- Friendly city interactions: Friendly cities allow extensive trading opportunities through urban merchants.\n\nInteractions and pitfalls:\n- Performance impact: Entering a city map generates hundreds of structures, items, and pawns simultaneously, causing substantial frame drops on lower-end systems.\n- Theft mechanics: Looting items in active friendly cities will trigger hostile responses from city defenders and faction relations penalties unless the city is already abandoned or designated an enemy.",
+ "rimling": "Rimling can monitor and accept city missions using quests, coordinate expeditions with caravans, and manage tactical urban combat via draft, attack, take_cover, and retreat_to. When salvaging on city maps, find_things and designate (haul/mine/cut) locate and extract high-value loot. Mod options can be inspected via get_mod_settings.",
+ "keyDefs": [
+  "Quest_City_Sabotage",
+  "Quest_City_Assault",
+  "Quest_City_Assassinate",
+  "Quest_City_Defend",
+  "Quest_City_PrisonBreak"
+ ],
+ "settings": "Offers configuration settings through Cities.ModSettings_Cities for adjusting city generation and performance options.",
+ "compat": {
+  "status": "untested"
+ }
+}

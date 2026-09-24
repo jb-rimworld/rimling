@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "brrainz.achtung",
+ "name": "Achtung!",
+ "workshopId": "730936602",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Achtung"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enhances colonist command and drafting control with line formations, synchronized movement, and forced uninterrupted priority work.",
+ "guide": "Achtung! overhauls pawn command and positioning mechanics without adding new items or research. Players can drag lines to position drafted colonists evenly, maintain formation while moving, issue group orders, and force urgent tasks.\n\nKey features:\n- Line positioning: Right-click and drag across terrain with multiple drafted pawns to space them out evenly along a line or doorway defense.\n- Formation movement and rotation: Move a drafted squad while maintaining their relative positions and orientation.\n- Forced priority jobs: The mod adds a Force option to prioritize menus, making pawns complete an entire set of tasks (like harvesting a field, constructing a defense line, or tending patients) without stopping for recreation or food.\n- Area and restriction bypass: Forced jobs allow pawns to haul or repair outside their assigned allowed areas.\n\nInteractions and pitfalls:\n- Pawns assigned to forced jobs will ignore normal needs until finished or until mental break thresholds are reached, which can lead to extreme exhaustion, starvation, or mental breaks if large jobs are queued.\n- Fully compatible with most mods since it only patches command drafting and job driver logic.\n- Ensure break level thresholds are configured so colonists do not collapse while building or cleaning under forced orders.",
+ "rimling": "Rimling relies on direct action tools like draft, draft_all, move_to, and designate rather than Achtung's drag-and-drop line UI. For emergency tasks, Rimling can enforce work using set_work_priorities and designate. Notable parameters can be viewed or tuned with get_mod_settings and set_mod_setting.",
+ "settings": "Key settings include breakLevel and healthLevel thresholds for forced work, ignoreRestrictions, ignoreForbidden, and positioningEnabled toggles.",
+ "compat": {
+  "status": "untested"
+ }
+}

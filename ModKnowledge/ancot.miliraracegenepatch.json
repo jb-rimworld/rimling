@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "ancot.miliraracegenepatch",
+ "name": "Milira Race Gene Patch",
+ "workshopId": "3257000248",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-11",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "The gene patch for milira race.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

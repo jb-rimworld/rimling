@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vweft",
+ "name": "Vanilla Weapons Expanded - Frontier",
+ "workshopId": "2454918139",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-02",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VWE Frontier",
+  "VWE - Frontier"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces an arsenal of Western-style frontier firearms featuring a High Roller mechanic that grants a 10% chance to deal double damage on hit.",
+ "guide": "Research frontier weapons (VWEFT_FrontierWeapons) at a research bench to unlock western-style guns like revolvers, lever-action rifles, and shotguns. Craft these weapons at the machining table or smithy to equip pawns with reliable industrial-era firepower. Take advantage of the 10% High Roller double damage proc during firefights, but account for varying effective ranges compared to standard assault rifles.",
+ "rimling": "Use set_research to research frontier weapons (VWEFT_FrontierWeapons), and add_bill at machining tables or smithies to produce frontier firearms. Equip drafted colonists using draft and attack to exploit the High Roller double-damage chance during combat.",
+ "keyDefs": [
+  "VWEFT_FrontierWeapons"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

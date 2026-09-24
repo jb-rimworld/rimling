@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "jimothy.testibles.architegenes",
+ "name": "Jimothy's Archite Genes!",
+ "workshopId": "3372618413",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds archite-tier Biotech genes that significantly increase childhood growth points, learning rates, and colonist lifespan.",
+ "rimling": "Use list_defs with mod=\"jimothy.testibles.architegenes\" and type=\"gene\" to inspect available archite genes, and get_pawn to review pawn xenogenes and childhood progression.",
+ "keyDefs": [
+  "JIMJAM_Unaging",
+  "JIMTraitGene_PerfectBody",
+  "JIMJAM_MinorArchiteImmunity",
+  "JIMJAM_ArchiteImmunity",
+  "JIMJAM_MajorArchiteImmunity",
+  "JIMJAM_MinorArchiteLearnPoint",
+  "JIMJAM_ArchiteLearnPoint",
+  "JIMJAM_MajorArchiteLearnPoint",
+  "JIMJAM_MinorArchiteGrowthPoint",
+  "JIMJAM_ArchiteGrowthPoint"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

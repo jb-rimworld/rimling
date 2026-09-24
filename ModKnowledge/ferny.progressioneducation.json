@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "ferny.progressioneducation",
+ "name": "Progression: Education",
+ "workshopId": "3590863552",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-14",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds an education system featuring tech-tiered teaching facilities, bells, practice stations, and pawn proficiencies.",
+ "guide": "Begin by researching Ferny_NeolithicEducation to unlock early teaching stations such as PE_TribalBell and PE_LessonStone. Advance through Ferny_BasicEducation and Ferny_SchoolBell to construct classroom essentials like PE_LargeBlackboard, PE_Whiteboard, and school bells. Set up dedicated classrooms combining bells, teaching surfaces, and training apparatus like PE_StrikingBoard or PE_ShootingTarget to steadily raise colonist proficiencies. Check the education tab regularly to monitor classroom progress and colonist skill tiers.",
+ "rimling": "Use set_research to progress through Ferny_NeolithicEducation and Ferny_SchoolBell, and place_blueprints to install classroom equipment from the Ferny_Education architect tab. Check student schedules and education status via the PE_Education main tab and set_schedule. Notable options can be verified with get_mod_settings.",
+ "keyDefs": [
+  "PE_TribalBell",
+  "PE_SchoolBell",
+  "PE_ElectricSchoolBell",
+  "PE_LessonStone",
+  "PE_LargeBlackboard",
+  "PE_Whiteboard",
+  "PE_LargeWhiteboard",
+  "PE_HoloEducatorScreen",
+  "PE_StrikingBoard",
+  "PE_ShootingTarget",
+  "Ferny_NeolithicEducation",
+  "Ferny_SchoolBell"
+ ],
+ "tabs": [
+  "PE_Education",
+  "Ferny_Education"
+ ],
+ "settings": "Settings configure learning speed modifiers for daycare and skills, and toggle proficiency systems for weapons, vehicles, and speech.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); Verse.Pawn::Kill (Postfix)); no conflict seen so far."
+ }
+}

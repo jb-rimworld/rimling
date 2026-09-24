@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "ctrlaltfunk.vpeselfcastpluspatch",
+ "name": "VPE Self-Cast This! Plus Temp 1.6",
+ "workshopId": "3519928832",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Patches select Vanilla Psycasts Expanded abilities so that psycasters can cast them on themselves.",
+ "rimling": "Allows psycasters to target themselves with select abilities; use list_gizmos and use_gizmo during combat or buff routines to trigger self-cast psycasts.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

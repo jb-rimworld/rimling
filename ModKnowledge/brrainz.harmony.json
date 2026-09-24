@@ -1,23 +1,24 @@
 {
-  "schema": 1,
-  "packageId": "brrainz.harmony",
-  "name": "Harmony",
-  "workshopId": "2009463077",
-  "aliases": ["HarmonyRimWorld", "0Harmony", "Harmony library"],
-  "knowledgeDate": "2026-09-24",
-  "modUpdated": "2025-09-03",
-  "gameVersions": ["1.2", "1.3", "1.4", "1.5", "1.6"],
-  "category": "library",
-  "size": "small",
-  "summary": "Shared code library by Andreas Pardeike (brrainz) that lets other mods change the game's C# code at runtime (prefix, postfix and transpiler patches). It adds no content, buildings, tabs or settings of its own.",
-  "guide": "Nothing to do in game: Harmony only has to be active and load first, above Core. Many mods list it as a dependency; without it they fail to load. Keep one copy only (the Steam Workshop version); older copies bundled inside other mods are ignored.",
-  "rimling": "Never suggest disabling Harmony while other mods are active. If the player sees red errors mentioning Harmony or 'HarmonyLib', the cause is almost always another mod's patch, not Harmony itself: use get_mod_info section=code on the suspected mods (patched game methods) instead of blaming Harmony.",
-  "keyDefs": [],
-  "tabs": [],
-  "settings": "None.",
-  "compat": {
-    "status": "ok",
-    "tested": "1.6",
-    "notes": "Must be at the very top of the load order. Rimling itself depends on it."
-  }
+ "schema": 1,
+ "packageId": "brrainz.harmony",
+ "name": "Harmony",
+ "workshopId": "2009463077",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-03",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "library",
+ "size": "small",
+ "summary": "Core C# runtime patching library required by many RimWorld mods to modify game code without conflicts.",
+ "rimling": "Code library with no gameplay elements or buildings for Rimling to operate.",
+ "settings": "Provides internal debug and configuration options for Harmony patching.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
 }

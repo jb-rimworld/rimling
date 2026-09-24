@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vweq",
+ "name": "Vanilla Weapons Expanded - Quickdraw",
+ "workshopId": "1906780517",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-19",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VWE - Quickdraw",
+  "VWEQ"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds four quickdraw firearms crafted from plasteel alloys that eliminate aiming time for instant weapon handling.",
+ "guide": "Unlock the weapon schematics by selecting the quickdraw project at the research bench. Craft the quickdraw firearms at a machining table using plasteel and components via add_bill. Equip them on colonists responding to sudden close-quarters ambushes, such as drop-pod raids and infestations, to exploit zero aiming time. Avoid relying on them for open-field firefights where standard assault rifles and sniper rifles easily out-range them.",
+ "rimling": "Use set_research to queue the quickdraw project, add_bill on machining tables to manufacture weapons, and inspect colonist equipment using get_pawn.",
+ "compat": {
+  "status": "untested"
+ }
+}

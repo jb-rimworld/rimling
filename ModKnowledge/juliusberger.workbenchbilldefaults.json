@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger.workbenchbilldefaults",
+ "name": "Set my Defaults (and more)",
+ "workshopId": "3737034968",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Workbench Defaults"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Automatically applies saved default crafting bills when placing workbenches and default schedules, work priorities, or policies when new colonists join.",
+ "rimling": "Rimling can check get_mod_settings to see whether pawn and workbench defaults are auto-applied. When Rimling places workbenches using place_blueprints, configured bill defaults will automatically appear without needing manual add_bill calls.",
+ "settings": "Configures automatic application toggles for placed workbenches and new pawns, individual pawn policy toggles, and bill cap adjustments.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::SetFaction (Postfix)); no conflict seen so far."
+ }
+}

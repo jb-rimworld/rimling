@@ -1,0 +1,50 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.android",
+ "name": "Vanilla Races Expanded - Android",
+ "workshopId": "2975771801",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-28",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Android",
+  "VRE - Androids"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Vanilla Races Expanded - Android lets you build customizable android colonists with fixed hardware genes and programmable subroutines, powered by neutroamine.",
+ "guide": "What it changes: adds androids (Biotech required). Hardware genes are fixed (synthetic body, neutroamine circulation, no joy/beauty/comfort needs, no mental breaks); subroutines are programmable skills/traits that cost power efficiency. Androids do not eat, sleep or need recreation, but need neutroamine and repairs.\n\nHow to start:\n- Research androidtech (VREA_AndroidTech), then neutroamine logistics (VREA_NeutroamineLogistics) for piping.\n- Build the android part workbench to craft parts, then the android creation station to assemble an android from a template (subroutine choices).\n- Add a neutro casket to repair/refuel damaged androids, and android stands for them to rest/store.\n- Optional: neutro pipes, tanks, taps and valves (Pipe networks architect tab) to distribute neutroamine.\n- Android behaviorist station reprograms subroutines later; subcore polyanalyzer handles subcores.\n\nKey mechanics:\n- Power efficiency budget: negative subroutines free points, positive ones cost; overspending drains the reactor faster.\n- Awakened androids gain emotions/needs; basic androids are pure workers.\n- Parts replaced via surgery; shredding android corpses recovers materials.\n- Vulnerable to EMP and possibly solar flares/rain depending on subroutines.\n\nInteractions: New Utopia android faction; works with vanilla surgery and Biotech xenotypes. Neutroamine is also a vanilla medicine ingredient, so plan supply.\n\nPitfalls:\n- Running out of neutroamine or reactor power disables androids.\n- Doctors cannot heal androids normally; use caskets and part surgeries.\n- Patches mental state start like Rimling, so android mental breaks behave differently.",
+ "rimling": "- Research: set_research VREA_AndroidTech then VREA_NeutroamineLogistics.\n- place_blueprints VREA_AndroidPartWorkbench, VREA_AndroidCreationStation, VREA_NeutroCasket, VREA_AndroidStand, neutro pipes/tanks.\n- add_bill on VREA_AndroidPartWorkbench for parts; add_operation for part installs (VREA_InstallReactor, VREA_InstallOpticalUnit).\n- get_pawn to watch neutroamine/reactor; find_things for neutroamine stock.\n- Android design (creation station and behaviorist station windows) is a custom UI: ask the player or use ui_* fallback; list_gizmos may expose station buttons.",
+ "keyDefs": [
+  "VREA_AndroidTech",
+  "VREA_NeutroamineLogistics",
+  "VREA_AndroidPartWorkbench",
+  "VREA_AndroidCreationStation",
+  "VREA_AndroidBehavioristStation",
+  "VREA_SubcorePolyanalyzer",
+  "VREA_NeutroCasket",
+  "VREA_AndroidStand",
+  "VREA_AndroidStandSpot",
+  "VREA_NeutroPipe",
+  "VREA_NeutroTank",
+  "VREA_NeutroTap",
+  "VREA_NeutroValve",
+  "VREA_AndroidAwakened",
+  "VREA_AndroidBasic",
+  "VREA_InstallReactor",
+  "VREA_RemoveArtificialPart",
+  "VREA_ButcherCorpseAndroid",
+  "VREA_AndroidAwakenedUtopia"
+ ],
+ "tabs": [
+  "Pipe networks"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix)); no conflict seen so far."
+ }
+}

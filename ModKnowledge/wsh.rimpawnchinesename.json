@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "wsh.rimpawnchinesename",
+ "name": "中文人物名字",
+ "workshopId": "2883401175",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "给所有小人一个中文名字。 名字取自网络，从6000女性名字与5900男性名字中随机。 190个姓氏，依照百家姓顺序，越靠前的姓随机到的概率越高。",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

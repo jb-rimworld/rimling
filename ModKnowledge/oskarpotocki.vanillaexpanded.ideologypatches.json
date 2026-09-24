@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vanillaexpanded.ideologypatches",
+ "name": "Vanilla Expanded - Ideology Patches",
+ "workshopId": "2566669771",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-04-05",
+ "gameVersions": [
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "VE Ideology Patches"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Patches Vanilla Expanded series content to integrate seamlessly with Ideology DLC memes, precepts, and rituals.",
+ "rimling": "Passive patch mod with nothing for Rimling to operate directly. Added precepts and meme interactions will naturally apply to colony ideoligion setup and role management.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

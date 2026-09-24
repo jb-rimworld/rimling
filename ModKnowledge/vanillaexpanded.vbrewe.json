@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vbrewe",
+ "name": "Vanilla Brewing Expanded",
+ "workshopId": "2186560858",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-16",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VBE",
+  "Vanilla Brewing Expanded"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds seven new alcohols, each with its own brewing building and chain, plus tea, coffee, soda, juice, energy drinks, cigarettes and cigars, all with their own buffs, downsides and addictions.",
+ "guide": "What it changes:\n- Seven new alcohols. Each one has its own production chain, mood effects, buffs and side effects.\n- Non-alcoholic drinks: tea (helps immunity), hot and iced coffee (help against sleepiness, cold and heat), soda, fruit juice and energy drinks.\n- Cigarettes and cigars: very addictive, but a strong help when a colonist is stressed.\n- A bar building for social drinking.\n- It needs Vanilla Cooking Expanded (Core) and the VE Framework.\n\nHow to start:\n- Tea, coffee, juice and simple drinks can be made early at a cooking workbench (check with get_bills which bench offers the recipe in your setup).\n- Research mixology (VBE_MixologyResearch) for the soda fountain and bar drinks.\n- Research liquor brewing (VBE_LiquorBrewing) for the spirit buildings: whiskey cask, tequila barrel, vodka drum, gin still and ambrandy distillery.\n\nProduction chains:\n- First make the mash or must at a stove or brewing bench: whiskey mash, vodka mash, gin mush, tequila must from agave, ambrosia mush.\n- A colonist loads it into the matching aging building (cask, drum, barrel, still or distillery). These use the VE Framework process system: the building ferments for several days, then a colonist empties it.\n- Soda syrup goes into the soda fountain.\n- Cigarettes and cigars are made from smokeleaf-type plant material.\n\nInteractions:\n- Drug policies (Assign tab) control who may drink or smoke what, and how often. Add the new drinks to your policies or colonists will binge or ignore them.\n- It works with Vanilla Plants and Vanilla Cooking Expanded crops. Many ingredients come from those mods or from vanilla crops.\n\nPitfalls:\n- Alcohol and nicotine addiction and withdrawal. Keep daily use limits in drug policies.\n- Aging buildings take up space and need a temperature they tolerate. Place them indoors.\n- The mash stays in the building until someone empties it. Make sure there is enough cooking or hauling labor.",
+ "rimling": "Rimling can use set_research for VBE_MixologyResearch and VBE_LiquorBrewing. It can place the aging buildings with place_blueprints (VBE_WhiskeyCask, VBE_VodkaDrum, VBE_TequilaBarrel, VBE_GinStill, VBE_AmbrandyDistillery, VBE_SodaFountain, VBE_Bar) indoors, and use add_bill with recipes like VBE_MakeWhiskeyMash, VBE_MakeTea, VBE_MakeCoffee, VBE_MakeCigarettes (set a 'do until X' count). Rimling can use set_policy on drug policies to limit alcohol and nicotine, and give tea or coffee to colonists who are sick or need to stay awake. list_gizmos/use_gizmo on the aging buildings show the process state and let Rimling empty them. Rimling uses get_mod_settings/set_mod_setting for the mod's options. Rimling checks get_alerts for addiction and withdrawal.",
+ "keyDefs": [
+  "VBE_MixologyResearch",
+  "VBE_LiquorBrewing",
+  "VBE_SodaFountain",
+  "VBE_AmbrandyDistillery",
+  "VBE_WhiskeyCask",
+  "VBE_TequilaBarrel",
+  "VBE_VodkaDrum",
+  "VBE_GinStill",
+  "VBE_Bar",
+  "VBE_MakeTea",
+  "VBE_MakeCoffee",
+  "VBE_MakeSodaSyrup",
+  "VBE_AmbrosiaMush",
+  "VBE_MakeTequilaMust",
+  "VBE_MakeWhiskeyMash",
+  "VBE_MakeVodkaMash",
+  "VBE_MakeGinMush",
+  "VBE_MixJuice",
+  "VBE_MakeCigarettes",
+  "VBE_MakeCigars"
+ ],
+ "tabs": [
+  "Research: Vanilla Brewing Expanded tab"
+ ],
+ "settings": "There is a settings page (VanillaBrewingExpanded_Settings) for the mod's options. Read it with get_mod_settings.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "cj.rimtalk",
+ "name": "RimTalk",
+ "workshopId": "3551203752",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-20",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Ever wonder what your colonists are actually talking about when they chat around the campfire or pass each other in the hallway? RimTalk replaces repetitive preset interactions with real conversations.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=cj.rimtalk shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Postfix)); no conflict seen so far."
+ }
+}

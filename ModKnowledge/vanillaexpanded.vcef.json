@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vcef",
+ "name": "Vanilla Fishing Expanded",
+ "workshopId": "1914064942",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-20",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Fishing",
+  "Vanilla Fishing Expanded",
+  "VCE Fishing",
+  "VFishE"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds fishing: colonists catch 30 fish species (VCEF_Raw*) from rivers, lakes and ocean, and eat them as raw meat or cook them. On RimWorld 1.6 it behaves differently depending on whether the Odyssey DLC is active.",
+ "guide": "Vanilla Fishing Expanded turns water tiles into a food source. Fish count as meat, so they go into any vanilla meal recipe, can be eaten raw (Ate raw food debuff, like other meat) and need no butchering. Settling next to a river, lake or coast becomes worth more.\n\nTwo modes on 1.6 (the mod picks one through its load folders):\n- Odyssey active: Odyssey already has its own fishing (fishing zone, Fishing work type). VCEF only adds its extra species to the biome fish lists, such as VCEF_RawTrout, VCEF_RawHerring, VCEF_RawLobster, VCEF_RawSwordfish and VCEF_RawPufferfish, plus the Fisherman trait and fishing stats. You play it the vanilla Odyssey way.\n- No Odyssey: the mod brings its own system. That is a Fishing Zone in the Zone architect menu, a new work type VCEF_Fishing (\"Fish\", uses the Animals skill), and the job VCEF_FishJob.\n\nHow to start without Odyssey (no research needed):\n- Place a Fishing Zone on fishable water (fresh or ocean terrain). By default it needs at least 25 tiles. The zone inspector shows which fish live there and whether it counts as ocean.\n- Use the \"Choose catch\" gizmo on the zone to pick Small, Medium or Large fish. Small fish are quick but give little nutrition. Large fish take about three times as long and give more. \"Allow Fishing\" turns a zone on or off.\n- Turn on the Fish work type for pawns with a decent Animals skill.\n\nKey mechanics:\n- Which fish you can catch depends on water type (fresh or salt) and biome climate (VCEF_BiomeCold, VCEF_BiomeWarm, VCEF_BiomeHot).\n- Very cold maps (below about 0 C) or very hot ones (above about 50 C) give much lower yields.\n- Each catch has about a 1% chance to be a special item instead of a fish, such as VCEF_SpecialGold or VCEF_SpecialJade. The pawn also gets a mood boost (VCEF_FishingThought).\n- New stats: fishing speed (VCEF_FishingSpeedFactor), fishing yield (VCEF_FishingYieldFactor) and fishing luck (VCEF_FishingLuckOffset). The trait VCEF_Fisherman makes a pawn a better, happier fisher.\n- Eating raw pufferfish is dangerous (VCE_AteRawPufferfish), so cook it.\n- Mechanoids can fish too, if a mod enables it (there are mech fishing animations).\n\nInteractions:\n- Vanilla Cooking Expanded uses fish for canned fish (VCE_CannedFish) and deep-fried fish (VCE_DeepFriedFish).\n- The mod has patches for Alpha Biomes, Advanced Biomes, Realistic Planets, Nature's Pretty Sweet, Vanilla Animals Expanded, Combat Extended and Vanilla Skills Expanded.\n\nPitfalls:\n- A zone that is too small, or a modded biome without fish support, catches nothing. The zone inspector tells you why.\n- Fish rot like meat, so use a freezer. You can turn off gill rot in the settings.\n- Fishing without Odyssey is under Animals-related work, not Hunting, so remember to give pawns that work.",
+ "rimling": "- Use list_mods to see whether Odyssey is active. That decides which fishing system applies.\n- Without Odyssey: use set_work_priorities to turn on work type VCEF_Fishing for the best Animals pawns (get_colonists shows skills). With Odyssey, the work type is the vanilla Fishing one instead.\n- Try create_zone for a fishing zone on water. If the tool does not support the modded zone type, ask the player to place one from Architect > Zone > Fishing Zone. The ui_click fallback can also do it.\n- On a fishing zone, use list_gizmos and use_gizmo to press \"Choose catch\" (Small/Medium/Large, command class Command_SetFishList) and \"Allow Fishing\".\n- Use find_things to count VCEF_Raw* fish and to find special catches.\n- Use add_bill for fish meals at stoves, and set_policy so colonists don't eat raw fish.\n- Use get_mod_settings and set_mod_setting for VCEF_DisableGillRot and VCEF_UseWorktype.",
+ "keyDefs": [
+  "VCEF_Fishing",
+  "VCEF_FishJob",
+  "VCEF_Fisherman",
+  "VCEF_FishingSpeedFactor",
+  "VCEF_FishingYieldFactor",
+  "VCEF_FishingLuckOffset",
+  "VCEF_RawFishCategory",
+  "VCEF_RawTrout",
+  "VCEF_RawSalmon",
+  "VCEF_RawTuna",
+  "VCEF_RawCod",
+  "VCEF_RawLobster",
+  "VCEF_RawSwordfish",
+  "VCEF_RawPufferfish",
+  "VCE_AteRawPufferfish",
+  "VCEF_SpecialGold",
+  "VCEF_SpecialJade",
+  "VCEF_FishingThought"
+ ],
+ "tabs": [
+  "Zone architect: Fishing Zone (without Odyssey)",
+  "Work tab: Fish column (without Odyssey)"
+ ],
+ "settings": "Options include disabling gill rot (VCEF_DisableGillRot), the fishing work type/priority behaviour (VCEF_UseWorktype), minimum zone size (default 25), base fishing duration (default 4500 ticks), the special-catch chance (default 1%), the days between rare catches with Odyssey (default 5), and the temperatures where yield drops (default 0 C and 50 C).",
+ "compat": {
+  "status": "untested"
+ }
+}

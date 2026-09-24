@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfepropsanddecor",
+ "name": "Vanilla Furniture Expanded - Props and Decor",
+ "workshopId": "2102143149",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-22",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Props",
+  "Props and Decor",
+  "VFE - Props and Decor",
+  "VFEPD"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds around 350 purely decorative, vanilla-style props (furniture look-alikes, ancient ruins, vehicles, spaceships, plants, decals, placeable filth and more) that are bought instantly with stockpiled silver instead of being constructed. Props have no function beyond a small beauty bonus.",
+ "guide": "What it changes:\nProps and Decor is a decoration mod. It adds a large catalogue of props sorted into about 40 categories (floors, walls, structures, borders, decals, big decals, medieval, farm, furniture, office, industrial, kitchen, power, spacer, vehicles, spaceships, parks, filth, ancient, vaults, hospital, prison, military, temple, recreation, plants, mechanoid, insectoid, effects, misc and others). None of them work like the real thing: a prop sink does not give hygiene, a prop shelf stores nothing, a prop fridge does not cool. They exist to make rooms look lived-in and give a small beauty boost.\n\nHow to start:\n- No research tree of its own. Open the Architect, go to the Furniture category and press the \"build props\" button. This opens a separate prop browser window with category tabs.\n- Pick a prop and place it. Most props are paid in silver: the silver is taken from your stockpiles and the prop appears without construction work. If you do not have enough silver, placement is refused (\"Not enough silver in stockpiles\").\n- A few props (for example short walls, fake pipes, some structures) need normal construction materials instead and must be built by colonists like any other building. Some props show a research requirement and cannot be placed until that vanilla/DLC project is done.\n- Selecting a placed prop gives a \"Make copy\" button to place another one of the same prop (again paid in silver).\n\nKey mechanics:\n- Silver cost scales with prop size, hit points and cover. Destroying/deconstructing a prop refunds silver (100% by default).\n- Floor decals and placeable filth (blood, vomit, ash, dirt, bones and more) are standable, zero-work decals; they are not real filth and will not be cleaned or hurt room cleanliness like real filth.\n- Many props are paintable (Ideology/1.6 painting) and some blocking props provide cover, so they can matter slightly in fights.\n- Fake doors, fake columns and fake furniture look real but have no function; do not rely on a fake door as an entrance or a prop bed/table for needs (some tables in the mod can act as gather/eat surfaces, check the prop description).\n- Many optional sub-folders add props themed around other DLCs and Vanilla Expanded / Alpha mods when those are loaded.\n\nInteraction with other systems:\n- Room beauty and impressiveness go up a little per prop; this is cheap decoration if you have silver to spare.\n- Props count as buildings: they block movement if impassable, take space in rooms and can be burned or destroyed in raids (refunding silver).\n- Requires Vanilla Expanded Framework (VFE Core) and Harmony.\n\nPitfalls:\n- Spending silver on props early can leave you without trade money; watch your silver before decorating.\n- Players sometimes place prop fridges/stoves/sinks expecting them to work. They do not.\n- Placeable filth looks like real filth to the player; it is only decoration.\n- The silver cost can be scaled or disabled in mod settings (0 = free).",
+ "rimling": "Rimling can help plan and place decoration but the main prop browser is a custom window.\n- Use list_defs mod=vanillaexpanded.vfepropsanddecor type=building to find prop ThingDefs (e.g. VFEPD_AncientRustedCar, VFEPD_BinBag, VFEPD_FakeDoor, VFEPD_Desk) and suggest fitting props per room using get_rooms beauty/impressiveness.\n- place_blueprints can be tried with a prop ThingDef; material-based props (VFEP_ShortWalls, VCHE_FakePipes) build like normal buildings. Silver-bought props are normally placed via the \"build props\" window; if place_blueprints does not work for them, use ui_layout/ui_click on the Architect > Furniture \"build props\" button or ask the player.\n- Check silver with find_things/get_overview before recommending purchases; remind the player props are cosmetic.\n- On a selected prop, list_gizmos + use_gizmo can press \"Make copy\".\n- get_mod_settings/set_mod_setting for the silver cost and refund multipliers.",
+ "keyDefs": [
+  "VFEPD_BinBag",
+  "VCHE_FakePipes",
+  "VFEP_ShortWalls",
+  "VFEPD_CageBrazier",
+  "VFEPD_BrazierEmpty",
+  "VFEPD_FakeDoor",
+  "VFEPD_FakeColumn",
+  "VFEPD_Desk",
+  "VFEPD_CoffeeTable",
+  "VFEPD_SteelBookshelf",
+  "VFEPD_WoodenCupboard",
+  "VFEPD_AncientRustedCar",
+  "VFEPD_AncientRustedTruck",
+  "VFEPD_AncientVendingMachine",
+  "VFEPD_AncientLargeCrate",
+  "VFEPD_ShipChunk",
+  "VFEPD_FilthBlood",
+  "VFEPD_FilthDirt"
+ ],
+ "tabs": [
+  "Architect > Furniture: \"build props\" button (opens prop browser window with ~40 "
+ ],
+ "settings": "Mod settings have a prop silver cost multiplier (0 makes all silver-bought props free) and a silver return multiplier for refunds when props are destroyed.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "ebsg.archite",
+ "name": "Expanded Archite Genes",
+ "workshopId": "3039936922",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "EAG"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands Biotech by adding over two hundred archite-tier genes covering cell stability, fertility, and temperature tolerances across wider statistical ranges.",
+ "guide": "Acquire archite capsules and modded genepacks through trade caravans or quest rewards to assemble custom xenogerms at the gene assembler. Prioritize archite cell stability genes to counteract heavy negative metabolic efficiency when engineering combat or specialist pawns. Extreme cold and heat tolerance genes let colonists operate in hostile biomes without protective temperature gear. Schedule xenogerm implantation on target pawns using medical operations.",
+ "rimling": "Inspect colonist traits and genes with get_pawn, check incoming trade offers for archite genepacks with get_trade, and queue xenogerm implantation bills using add_operation. Available gene definitions can be queried with list_defs (mod='ebsg.archite').",
+ "keyDefs": [
+  "EBSG_MinorArchiteCellStability",
+  "EBSG_ArchiteCellStability",
+  "EBSG_MajorArchiteCellStability",
+  "EBSG_MinorArchiteHeatTolerance",
+  "EBSG_ArchiteHeatTolerance",
+  "EBSG_MajorArchiteHeatTolerance",
+  "EBSG_MinorArchiteColdTolerance",
+  "EBSG_ArchiteColdTolerance",
+  "EBSG_MajorArchiteColdTolerance",
+  "EBSG_ArchiteFertility"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

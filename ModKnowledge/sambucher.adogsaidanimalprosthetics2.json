@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "sambucher.adogsaidanimalprosthetics2",
+ "name": "A Dog Said... Animal Prosthetics 2",
+ "workshopId": "3238353862",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-15",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "A Dog Said",
+  "ADS"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds craftable animal prosthetics, bionics, and surgical operations to treat, heal, and enhance injured colony animals.",
+ "guide": "Begin by researching SimpleAnimalProsthetics to craft basic replacement parts like wooden paws and peg legs for injured pets. Progress to AnimalBionics and ToxFiltrationAnimal to craft high-tier prosthetics, bionic limbs, and combat implants at workbenches. Queue surgeries on injured animals with a designated doctor pawn and adequate medicine to restore mobility and health.",
+ "rimling": "Rimling can advance animal medicine research using set_research with SimpleAnimalProsthetics or AnimalBionics, queue crafting bills for animal prosthetics using add_bill on workbenches, inspect injured animals via get_pawn, and order surgical operations like InstallPegLegAnimal or InstallPowerClawAnimal using add_operation.",
+ "keyDefs": [
+  "SimpleAnimalProsthetics",
+  "AnimalBionics",
+  "ToxFiltrationAnimal",
+  "InstallPowerClawAnimal",
+  "InstallVenomFangsAnimal",
+  "InstallDentureAnimal",
+  "InstallPegLegAnimal",
+  "InstallWoodenPawAnimal"
+ ],
+ "settings": "Mod settings allow configuring available animal surgeries and prosthetic balance options.",
+ "compat": {
+  "status": "untested"
+ }
+}

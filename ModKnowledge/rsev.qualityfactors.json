@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "rsev.qualityfactors",
+ "name": "Quality Factors",
+ "workshopId": "3441680716",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Allows players to customize the multipliers by which item quality scales stats, including comfort, flammability, mass, and melee and ranged cooldowns.",
+ "rimling": "This is a passive stat scaling mod with no interactive buildings, bills, or pawns to command. Check or modify custom quality multipliers for comfort, flammability, mass, and combat cooldowns using get_mod_settings and set_mod_setting.",
+ "settings": "Allows customizing stat multipliers for each quality tier across vanilla and modded stats via get_mod_settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

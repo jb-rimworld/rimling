@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "mingtuwuxiang.spacebasedecorative",
+ "name": "[MUS]太空基地家具Space Base Furniture",
+ "workshopId": "3523916780",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-02",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "一款太空科幻风格的家具组合，包含50+的家具和墙体模块等。 A collection of furniture in a space sci-fi style, consisting of over 50 pieces of furniture and wall modules, etc.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=mingtuwuxiang.spacebasedecorative shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

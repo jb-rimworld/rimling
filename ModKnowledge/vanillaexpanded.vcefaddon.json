@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vcefaddon",
+ "name": "Vanilla Fishing Expanded - Fishing Treasures AddOn",
+ "workshopId": "2468543398",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-20",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Fishing Treasures"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Expands Vanilla Fishing Expanded by adding rare modded items and special treasures to the catch table when colonists fish.",
+ "rimling": "Operates passively through fishing work bills defined on Vanilla Fishing Expanded zones. Use find_things or get_overview to check newly retrieved treasure catches in colony storage zones.",
+ "compat": {
+  "status": "untested"
+ }
+}

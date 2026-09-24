@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vanillafactionsexpanded.core",
+ "name": "Vanilla Expanded Framework",
+ "workshopId": "2023507013",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-24",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VEF",
+  "Vanilla Expanded Framework",
+  "VFE Core",
+  "VE Framework"
+ ],
+ "category": "framework",
+ "size": "large",
+ "summary": "Shared code library that every Vanilla Expanded mod (VFE, VRE, VCE, VWE, VPE and many others) depends on. It adds almost no content by itself but supplies the mechanics those mods use, plus Orion's Faction Discovery.",
+ "guide": "This is a framework: it has little direct gameplay of its own. It must be loaded high in the mod list (right after Harmony and the DLCs) because almost all Vanilla Expanded mods require it. If it is missing or out of date, VE mods throw errors or lose features.\n\nWhat it enables for other mods:\n- Custom base and settlement generation, customisable sieges and the reinforcements incident (VSE_Reinforcements) used by faction mods.\n- Faction-coloured apparel and faction-specific pack animal textures.\n- Item processors (buildings that take inputs and output products over time, e.g. in Vanilla Brewing/Cooking style mods), secondary fuel, buildings that let you pick the output item or stone type via buttons.\n- Personal energy shields, multi-verb weapons (MVCF: pawns with several attacks, toggleable verbs), hediff and ability systems, including controlled blinking, controlled detonation and controlled invisibility abilities.\n- New stats that items and genes can modify: ranged cooldown factor (VEF_RangedCooldownFactor), melee weapon range (VEF_MeleeWeaponRange), weapon range factor (VEF_VerbRangeFactor), shield radius and energy stats, melee/ranged damage factors, body food capacity multiplier (VEF_FoodCapacityMultiplier).\n- Outposts support via the outpost delivery spot (VEF_OutpostDeliverySpot), where outposts from Vanilla Outposts Expanded drop their deliveries.\n\nWhat players notice directly:\n- Faction Discovery: when you add a faction mod to an existing save, on load you get a dialog asking whether to spawn that faction's settlements, how many and how far away.\n- A Mod Settings entry for the framework (and MVCF) with toggles for shared features.\n- Extra buttons on some modded buildings and apparel (cooldown actions, shield status, choose item to spawn, choose stone type).\n\nPitfalls:\n- Keep it updated together with all VE mods; version mismatches are the most common cause of red errors.\n- It patches many vanilla methods (hundreds of Harmony patches), so conflicts reported for VE mods often originate here; check the log before blaming the content mod.\n- Removing it from a running save that uses VE mods will break that save.",
+ "rimling": "Rimling cannot do much with the framework itself; it mainly explains it. Useful actions:\n- list_mods / get_mod_info to confirm the framework is loaded before VE content mods and to explain load-order errors.\n- get_mod_settings / set_mod_setting to read or change the framework and MVCF settings when the player asks.\n- list_gizmos + use_gizmo to press framework-provided buttons on modded buildings and pawns: choose items to spawn, set stone type, set secondary fuel level, toggle weapon verbs, activate apparel abilities with cooldown.\n- place_blueprints with VEF_OutpostDeliverySpot if Vanilla Outposts is used.\n- The Faction Discovery dialog on save load is a custom window: the player answers it, or Rimling uses ui_layout/ui_click if RimBridgeServer is present.",
+ "keyDefs": [
+  "VEF_OutpostDeliverySpot",
+  "VSE_Reinforcements",
+  "VEF_ControlledBlinking",
+  "VEF_ControlledDetonation",
+  "VEF_ControlledInvisibility",
+  "VEF_RangedCooldownFactor",
+  "VEF_MeleeWeaponRange",
+  "VEF_VerbRangeFactor",
+  "VEF_EnergyShieldRadiusApparel",
+  "VEF_FoodCapacityMultiplier"
+ ],
+ "settings": "Has a Mod Settings page for the framework plus a separate one for MVCF (multi-verb combat); VE content mods may add their own sections to the framework settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); Verse.GameComponentUtility::LoadedGame (Postfix); Verse.GameComponentUtility::StartedNewGame (Postfix)); no conflict seen so far."
+ }
+}

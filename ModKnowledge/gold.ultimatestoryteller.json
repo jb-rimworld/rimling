@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "gold.ultimatestoryteller",
+ "name": "Ultimate Storyteller [1.4-1.6]",
+ "workshopId": "2887952810",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "storyteller",
+ "size": "small",
+ "summary": "Adds the Ultimate Storyteller as a custom storyteller choice for colony events and scenario progression.",
+ "rimling": "This is a passive storyteller definition chosen at game generation or changed in storyteller settings; Rimling has no direct tools to interact with it during normal play.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vaeau",
+ "name": "Vanilla Animals Expanded — Australia",
+ "workshopId": "1963681588",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-07-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "VAE Australia"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds native Australian wildlife including boombats, kangaroos, koalas, and platypuses to suitable biomes.",
+ "rimling": "Use find_things to find animals to hunt or tame across the map. Beware of volatile AEXP_Boombat creatures dying near colonists; use draft and attack to eliminate them safely at range.",
+ "keyDefs": [
+  "AEXP_Boombat",
+  "AEXP_Kangaroo",
+  "AEXP_Koala",
+  "AEXP_Platypus"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

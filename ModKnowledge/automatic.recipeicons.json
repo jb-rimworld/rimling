@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "automatic.recipeicons",
+ "name": "Recipe icons",
+ "workshopId": "1616643195",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-08-08",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds graphic icons to the Add Bill menu and the growing zone crop selection interface. Makes identifying craftable recipes and farm crops quicker and more visual.",
+ "rimling": "This is a visual UI enhancement with nothing for Rimling to operate directly. Mod settings can be inspected or adjusted via get_mod_settings and set_mod_setting to toggle tooltips or source mod names.",
+ "settings": "Settings allow toggling recipe tooltips, disabling icons on small menus, and displaying the source mod name on items.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

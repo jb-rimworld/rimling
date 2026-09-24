@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "ferny.replacelib",
+ "name": "ReplaceLib",
+ "workshopId": "3417393194",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-02",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "library",
+ "size": "small",
+ "summary": "A shared technical library used by other mods to manage def and item replacements.",
+ "rimling": "This is a shared backend library with no in-game items, bills, or mechanics for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

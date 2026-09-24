@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "haplo.miscellaneous.robots",
+ "name": "Misc. Robots",
+ "workshopId": "724602224",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-29",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Misc Robots"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds autonomous hauling and cleaning bots that can be purchased from traders to handle routine base chores.",
+ "guide": "Robots cannot be crafted, so buy AIRobot_Hauler or AIRobot_Cleaner from visiting exotic or combat traders when available. Once deployed, assign them to designated animal zones so they do not wander into hostile territory. Always recall bots to their recharging stations before combat to avoid costly drone losses.",
+ "rimling": "Rimling can locate robots and charging bases with find_things searching for AIRobot_Hauler and AIRobot_Cleaner, track them via the AIRobots tab, and restrict their movement with set_allowed_area. Use list_gizmos and use_gizmo to activate or recall robots from their stations.",
+ "keyDefs": [
+  "AIRobot_Hauler",
+  "AIRobot_Cleaner"
+ ],
+ "tabs": [
+  "AIRobots"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

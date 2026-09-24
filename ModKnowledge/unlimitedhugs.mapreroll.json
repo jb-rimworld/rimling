@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "unlimitedhugs.mapreroll",
+ "name": "Map Reroll",
+ "workshopId": "761315214",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-10-10",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "Map Reroll"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows players to randomize starting maps and geyser locations via preview menus, optionally consuming unmined map resources as a reroll cost.",
+ "rimling": "Map and geyser rerolls are handled through an on-screen dialog accessed via the top-right dice icon; Rimling can inspect geyser placement with find_things or interact with the reroll window using ui_layout and ui_click.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

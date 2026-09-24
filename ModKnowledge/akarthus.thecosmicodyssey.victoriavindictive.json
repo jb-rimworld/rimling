@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "akarthus.thecosmicodyssey.victoriavindictive",
+ "name": "The Cosmic Odyssey Storytellers - Victoria Vindictive",
+ "workshopId": "3321960631",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "storyteller",
+ "size": "small",
+ "summary": "Adds Victoria Vindictive, an aggressive storyteller who sends near-constant hostile threats with rare positive events, along with a custom difficulty setting.",
+ "rimling": "No direct colony objects to operate, but monitor get_alerts and get_letters closely to prepare defenses against Victoria's relentless and brutal raids.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

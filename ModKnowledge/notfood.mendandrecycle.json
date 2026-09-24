@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "packageId": "notfood.mendandrecycle",
+ "name": "MendAndRecycle",
+ "workshopId": "735241897",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-02",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces a mending workbench to repair the hit points of damaged apparel and weapons or recycle clothing back into raw materials.",
+ "guide": "Research Mending to unlock the mending workbench (TableMending). Construct the workbench, produce or stock mending kits, and configure recurring bills such as MendComplexApparel or RecycleApparel. Filter mending bills to high-quality or severely damaged equipment to conserve mending kits.",
+ "rimling": "Rimling can queue research with set_research (Mending), place the workbench with place_blueprints (TableMending), and manage repair or breakdown orders with add_bill using recipes like MendComplexApparel and RecycleApparel. Locate damaged apparel and mending kits across the map using find_things.",
+ "keyDefs": [
+  "Mending",
+  "TableMending",
+  "MendSimpleApparel",
+  "MendComplexApparel",
+  "MendSimpleWeapon",
+  "MendComplexWeapon",
+  "RecycleApparel"
+ ],
+ "settings": "Mod settings configure repair failure chances, mending kit resource costs, and recycling material yields.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "packageId": "antisocialian.xenogenecheats",
+ "name": "Cheat Genes",
+ "workshopId": "3080912316",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds an assortment of powerful cheat genes to Biotech that grant extreme stat multipliers, superspeed, and invulnerability.",
+ "guide": "Obtain cheat genes to assemble custom xenogerms with extreme stat boosts and combat perks. Implantation grants dramatic bonuses such as invulnerability or extreme manipulation and movement speeds, minimizing standard colony survival challenges. Balance metabolic efficiency carefully when combining genes in the gene assembler.",
+ "rimling": "Check colonist genes via get_pawn, list available cheat genes with list_defs, and queue xenogerm implantation procedures using add_operation. Draft enhanced pawns with draft and command combat actions via attack or move_to.",
+ "keyDefs": [
+  "CHT99",
+  "CHT99_2",
+  "CHT999",
+  "CHT25",
+  "CHT25v2",
+  "CHT50",
+  "CHT50v2",
+  "CHT_Speedster",
+  "CHT_Strongman",
+  "CHT_Invulnerable"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

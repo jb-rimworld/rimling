@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "won2.hair",
+ "name": "Won hair_women",
+ "workshopId": "1886150617",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-16",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Won hair"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds 40 female hairstyles to pawn generation and styling options. It broadens visual variety for female pawns without affecting gameplay mechanics.",
+ "rimling": "There is nothing for Rimling to operate as this is a passive cosmetic mod that only adds hairstyles.",
+ "compat": {
+  "status": "untested"
+ }
+}

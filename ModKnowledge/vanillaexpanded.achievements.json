@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.achievements",
+ "name": "Vanilla Achievements Expanded",
+ "workshopId": "2288125657",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-16",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VAE"
+ ],
+ "category": "framework",
+ "size": "medium",
+ "summary": "Adds an achievement tracking framework with over 170 milestones that award points redeemable for triggering incidents, raids, and reward deliveries.",
+ "guide": "Vanilla Achievements Expanded introduces a comprehensive milestone and achievement framework that rewards long-term colony progression with spendable reward points.\n\n- What Changes:\nTracks over 170 unique achievements covering combat feats, colony wealth thresholds, exotic animal taming, base building, and colonist recruitment.\nCompleting achievements awards points that can be spent on storyteller rewards, including supply drops, random quest items, or intentional enemy raids to test defenses.\nActs as a standardized framework for other mods to inject their own custom achievement categories and tracking logic via XML.\n\n- How to Use:\nAccess the achievement interface by selecting the achievements main tab at the bottom of the screen.\nBrowse achievement categories to view unlocked milestones, track ongoing progress, and review available reward events.\nWhen your colony is in danger or needs critical resources, spend accrued achievement points in the rewards menu to trigger helpful incidents.\n\n- Pitfalls:\nPurchasing raid or incident rewards can easily overwhelm an unprepared colony if triggered without adequate defensive preparation.\nWhen playing with many modded achievement packs, use mod settings to collate tabs into a unified window to prevent UI clutter.",
+ "rimling": "Rimling can monitor colony wealth and population with get_overview and get_colonists, but browsing achievements and spending reward points requires navigating the achievements main tab using ui_layout and ui_click. Point tracking and window tab collation can be reviewed with get_mod_settings.",
+ "tabs": [
+  "achievements"
+ ],
+ "settings": "Mod settings allow enabling or disabling the achievement points system and collating mod tabs into a single unified window.",
+ "compat": {
+  "status": "untested"
+ }
+}

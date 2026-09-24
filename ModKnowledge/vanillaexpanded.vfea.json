@@ -1,0 +1,50 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfea",
+ "name": "Vanilla Factions Expanded - Ancients",
+ "workshopId": "2654846754",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-05-27",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "VFE Ancients",
+  "VFEA",
+  "Vanilla Factions Expanded - Ancients"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Adds sealed and looted ancient vaults, ancient super-soldier factions and a gene-tailoring pod that grants super-powers (with a risk of brain damage), plus ancient power/utility buildings and item mending.",
+ "guide": "What it changes:\n- Hidden ancient vaults appear on the world map; some are revealed by intercepting ancient burst signals (quests/letters). Looted vaults are mostly safe; sealed vaults may be guarded by ancient super-soldiers (faction VFEA_AncientSoldiers).\n- New ancient structures, clutter and loot: ancient generators, batteries, heaters, coolers, hydroponic farms, security turrets.\n- Super-soldier powers via the gene-tailoring pod (VFEA_GeneTailoringPod): a pawn is injected and receives a power (e.g. super jump, telepathic berserk/calm, invisibility, overshield, summon lightning) but each injection carries a fail chance (stat VFEA_FailChance) that can cause severe brain damage / weaknesses.\n- Optional scenario: start as super-soldiers guarding a vault (New Vault faction), and the Alfred Ancient storyteller.\n\nHow to start:\n- Research mending (VFEA_Mending), then build an electric or fueled mending station (VFEA_ElectricMendingStation / VFEA_FueledMendingStation) to repair weapons, apparel and armor (VFEA_MendWeapon, VFEA_MendApparel, VFEA_MendArmor).\n- Explore vaults with a well-armed caravan; loot ancient tech and the gene-tailoring pod components.\n- Place the gene-tailoring pod at home; choose powers carefully and accept the risk.\n\nKey mechanics:\n- Ancient supply slingshot (VFEA_AncientSupplySlingshot) plus drop-off spot sends/receives supply drops (incident VFEA_SupplyDrop).\n- Ancient power buildings (solar, chemfuel, geothermal, bio-battery) are strong but usually looted, not researched.\n- Requires Ideology and VFE Core; isolationist meme (VFEA_Isolationist).\n\nPitfalls:\n- Sealed vaults can hold multiple super-soldiers; do not send weak pawns.\n- Injection failures are permanent; do not gamble your only doctor or crafter.\n- Large locked doors must be broken open, which takes time under fire.",
+ "rimling": "- get_letters/quests to spot vault signals and plan caravans; get_overview to judge readiness before raiding a sealed vault.\n- set_research VFEA_Mending, then place_blueprints VFEA_ElectricMendingStation and add_bill VFEA_MendWeapon/VFEA_MendApparel/VFEA_MendArmor for worn gear.\n- find_things for VFEA_GeneTailoringPod and ancient buildings; list_gizmos/use_gizmo on the pod to start an injection only after explaining the fail chance and getting the player's consent.\n- draft_all/take_cover when ancient super-soldiers attack; get_pawn to check new abilities.\n- Power selection windows may need the player or ui_layout/ui_click.",
+ "keyDefs": [
+  "VFEA_GeneTailoringPod",
+  "VFEA_ElectricMendingStation",
+  "VFEA_FueledMendingStation",
+  "VFEA_Mending",
+  "VFEA_MendWeapon",
+  "VFEA_MendApparel",
+  "VFEA_MendArmor",
+  "VFEA_AncientSupplySlingshot",
+  "VFEA_SlingshotDropOffSpot",
+  "VFEA_AncientCryptosleepSarcophagus",
+  "VFEA_AncientSolarGenerator",
+  "VFEA_AncientGeothermalPlant",
+  "VFEA_AncientBattery",
+  "VFEA_Turret_AncientSecurityTurret",
+  "VFEA_LargeLockedDoor",
+  "VFEA_AncientSoldiers",
+  "VFEA_NewVault",
+  "VFEA_SupplyDrop",
+  "VFEA_FailChance",
+  "VFEA_AlfredAncient"
+ ],
+ "settings": "Only one setting: enableGloryKillMusic (toggle music on glory kills).",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

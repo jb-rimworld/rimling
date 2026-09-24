@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "better.plants",
+ "name": "[CF] Better Looking Plants",
+ "workshopId": "3167083455",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-12",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "This is just a texture mod. I was tired of having my nice looking plants from Vanilla Textures Expanded and the ugly textures of other plants they didnt redo.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "packageId": "spdskatr.projectrimfactory",
+ "name": "Project RimFactory Revived",
+ "workshopId": "2033979700",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-01",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "PRF",
+  "Project RimFactory",
+  "RimFactory",
+  "PRF Revived"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Project RimFactory Revived adds factory automation to RimWorld: conveyor belts, item pullers, automatic assemblers (S.A.L), auto-cookers, drills, drone cultivators, animal stations, digital storage and big batteries, all in a new Industrial architect tab with its own research tab.",
+ "guide": "What it changes\nProject RimFactory (PRF) lets machines do colony work without pawns. Items move on belts, machines craft vanilla recipes by themselves, drills produce ore and stone, drones farm, and digital storage holds huge stacks. Almost everything is in the new Industrial architect tab and a separate PRF research tab.\n\nHow to start (typical order)\n- Research clockwork principle (PRF_CoreTierO), then build the robotic machining table (TableRoboticMachining). It makes the components: robotic arm (PRF_RoboticArm), audio tape reel (PRF_DataDisk), AI chips (PRF_ElectronicChip_I/II/III), machine frames (PRF_MachineFrame_I/II/III) and UAV modules (PRF_DroneModule).\n- Euler's identity (PRF_CoreTierI) unlocks the small machine frame and the industrial automatic mason (PRF_StoneWorks), which cuts stone chunks into blocks in bulk. It also unlocks the industrial furnace. The blast furnace (PRF_FurnaceI) turns slag into steel.\n- basic conveyor networks (PRF_BeltsI) unlocks the conveyor belt (PRF_Conveyor_Simple_I), item chute (PRF_ItemSlide), pullers and the fueling dispenser. Pullers (PRF_SimplePuller_I/II) take items out of storage or machines and drop them on belts.\n- S.A.L autonomous crafting I (PRF_SALResearchI) unlocks the S.A.L assembler Mk.I (PRF_AutoCrafterSimple). An S.A.L sits next to a vanilla workbench, gets its bills from that bench and works them like a pawn would. It uses input items placed next to it (by belts or hauling).\n- Later: assemblers with their own bill list (PRF_TypeOneAssembler_I, PRF_TypeTwoAssembler_I), auto-cookers (PRF_SelfCookerI), drills (PRF_DeepQuarry_mkI, PRF_BillTypeMiner_I), drone cultivators (PRF_DroneCultivator_I), animal stations (PRF_Milker, PRF_Shearer), digital storage (PRF_DigitalStorageUnit_I with PRF_IOPort_I) and batteries (PRF_4k_Battery up to PRF_256k_Battery).\n\nKey mechanics\n- Machines have an input side and an output cell. Most need power, and some need the right machine frame and chips to build.\n- The universal assembler learns recipes: record them in the portable recipe database (PRF_RecipeDatabase) and it can only craft what it has learned. Adaptive and quantum assemblers get better skill and speed.\n- Drills either extract the stone under them or work bills (the plasma drill has mine bills such as PRF_Excavate_Granite).\n- Drone stations and cultivators use drones (PRFDrone) that do real work (sowing, harvesting, cleaning, firefighting) in their range. Drones do not need food.\n- Digital storage and I/O ports connect storage to belts and to pawns.\n\nInteractions\n- Machines use vanilla recipes and bills, so modded workbench recipes usually work with the S.A.L.\n- The brief says it conflicts with Mend and Recycle (on assemblers) and with Technology Blueprints & Reverse Engineering (plasma drill bill option).\n\nPitfalls\n- Items piling up on a blocked output cell make the machine stop. Keep outputs clear or use a belt or puller.\n- Machines draw a lot of power, so plan batteries and generators first.\n- Belt direction and puller rotation matter. Check them before blaming the recipe.\n- The component research chain is long. The tier researches (PRF_CoreTierI to IV) gate the frames and chips.",
+ "rimling": "- Research: set_research can queue the PRF chain in order: PRF_CoreTierO, PRF_CoreTierI, PRF_BeltsI, PRF_SALResearchI, PRF_MachineLearning, PRF_UniversalAutocrafting. Check progress with get_research.\n- Components: add_bill on TableRoboticMachining for MakePRF_RoboticArm, MakePRF_ElectronicChip_I, MakeSmallFrame, MakeDataDisk.\n- Building: place_blueprints can place any PRF building, e.g. PRF_AutoCrafterSimple next to a bench, PRF_Conveyor_Simple_I lines, PRF_SimplePuller_I or PRF_DigitalStorageUnit_I. Use list_defs mod=spdskatr.projectrimfactory type=building to find others.\n- Bills: machines that have their own bills (furnaces, assemblers, plasma drill) take add_bill/modify_bill. S.A.L assemblers copy the bills of the bench next to them, so set bills on that bench.\n- Buttons: list_gizmos/use_gizmo for machine toggles, puller filters and the recipe database learn/forget buttons.\n- Needs the player or ui_layout/ui_click: custom machine ITabs such as range, output direction and storage settings.\n- Diagnosis: find_things and get_alerts to spot blocked outputs and unpowered machines.",
+ "keyDefs": [
+  "TableRoboticMachining",
+  "PRF_RoboticArm",
+  "PRF_MachineFrame_I",
+  "PRF_ElectronicChip_I",
+  "PRF_AutoCrafterSimple",
+  "PRF_AutoCrafter",
+  "PRF_TypeOneAssembler_I",
+  "PRF_RecipeDatabase",
+  "PRF_Conveyor_Simple_I",
+  "PRF_SimplePuller_I",
+  "PRF_StoneWorks",
+  "PRF_FurnaceI",
+  "PRF_SelfCookerI",
+  "PRF_DeepQuarry_mkI",
+  "PRF_BillTypeMiner_I",
+  "PRF_DroneCultivator_I",
+  "PRF_DigitalStorageUnit_I",
+  "PRF_IOPort_I",
+  "PRF_4k_Battery",
+  "PRF_CoreTierO"
+ ],
+ "tabs": [
+  "Industrial (architect category)",
+  "Project RimFactory research tab"
+ ],
+ "settings": "Has its own mod settings (ProjectRimFactory_ModSettings) for display and behaviour options. Check them with get_mod_settings before changing anything.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

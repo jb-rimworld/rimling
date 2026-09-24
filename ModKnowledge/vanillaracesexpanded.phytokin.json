@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.phytokin",
+ "name": "Vanilla Races Expanded - Phytokin",
+ "workshopId": "2927323805",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Phytokin",
+  "Phytokin"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Adds plant-human hybrid xenotypes including Poluxkin, Animakin, and Gauranlenkin, who subsist on sunlight via photosynthesis, reproduce by planting saplingchildren, and possess specialized tree affinities.",
+ "guide": "Vanilla Races Expanded - Phytokin introduces plant-based human xenotypes tied closely to RimWorld's flora and Biotech mechanics. Without DLCs, only the pollution-adapted Poluxkin appears, while Royalty enables Animakin and Ideology enables Gauranlenkin.\n\nKey mechanics and xenotype variants:\n- Photosynthesis (VRE_Photosynthesis): Phytokins sustain their nutrition through direct exposure to sunlight, dramatically cutting food consumption during daytime hours while requiring outdoor work or skylights.\n- Reproduction via Saplingbirth (VRE_SaplingBirth): Phytokins are an all-female race (VRE_Female) that does not reproduce conventionally. Instead, they plant a saplingchild tree (VRE_SaplingchildTree) which grows into a child pawn over time, sharing and refining their progenitor's traits.\n- Specialized variants: Poluxkin thrive in polluted terrain, utilizing wastepacks and planting polux bushes (VRE_PlantPoluxTree). Animakin excel in psionics and can sing the anima song (VRE_AnimaSong) to boost anima tree growth. Gauranlenkin can summon companion dryads (VRE_SummonCompanionDryads) and cultivate Gauranlen connections without traditional pruning penalties.\n\nStrategy and pitfalls:\n- Light dependency: Prolonged toxic fallout, volcanic winters, or underground living starves phytokins of natural sunlight, requiring supplementary feeding or sunlamps.\n- Fire vulnerability: Phytokins feature sap blood (VRE_SapBlood) and plant traits that make them sensitive to fire and burn damage. Keep firefoam poppers and firefighting pawns nearby.\n- Sapling protection: Treat the VRE_SaplingchildTree like a vulnerable crop; raiders, wild fires, and cold snaps can destroy the unborn child if left unprotected in open fields.",
+ "rimling": "Rimling can monitor phytokin sun exposure and nutrition needs via get_pawn, adjusting outdoor schedules using set_schedule and set_allowed_area. When saplingbirth occurs, protect the VRE_SaplingchildTree by zoning it into a safe zone or enclosing it with build_room and place_blueprints. Wastepack usage for Poluxkin can be managed by inspecting GeneGizmo_Resource_Wastepacks using list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "VRE_SaplingchildTree",
+  "VRE_Poluxkin",
+  "VRE_Animakin",
+  "VRE_Gauranlenkin",
+  "VRE_CompanionDryad",
+  "VRE_PlantPoluxTree",
+  "VRE_AnimaSong",
+  "VRE_SummonCompanionDryads",
+  "VRE_Photosynthesis",
+  "VRE_SaplingBirth",
+  "VRE_PoluxAffinity",
+  "VRE_GreenThumb"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger.rimward",
+ "name": "RimWard - Anesthesia Not Included",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "RimWard"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Overhauls medical gameplay into a commercial hospital operation where outside patients arrive for triage, operations, and recovery in exchange for silver and goodwill.",
+ "guide": "Place a RimWard_PatientLandingSpot to designate patient drop zones and construct a dedicated clinic with ample hospital beds and medicine. Monitor the RimWard_Patients tab to triage arriving patients by silver payout, treatment difficulty, and mortality risk before admission. Keep high-skill doctors assigned to medical work to handle operations swiftly and avoid malpractice penalties from botched treatments.",
+ "rimling": "Place patient drop zones using place_blueprints with RimWard_PatientLandingSpot, manage patient surgeries with add_operation and get_pawn, monitor triage letters via get_letters, and navigate the RimWard_Patients tab using ui_layout and ui_click.",
+ "keyDefs": [
+  "RimWard_PatientLandingSpot"
+ ],
+ "tabs": [
+  "RimWard_Patients"
+ ],
+ "settings": "Controls triage intake mode, decision timers, payment presets, surgery retry limits, death penalties, and room quality compensation multipliers.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Prefix)); no conflict seen so far."
+ }
+}

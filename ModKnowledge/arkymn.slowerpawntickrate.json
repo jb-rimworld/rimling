@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "arkymn.slowerpawntickrate",
+ "name": "Performance - Slower Pawn Tick Rate",
+ "workshopId": "3524116050",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-03",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Slower Pawn Tick Rate"
+ ],
+ "category": "performance",
+ "size": "small",
+ "summary": "Improves game performance by reducing the tick frequency for pawns, animals, slaves, things, and world objects.",
+ "rimling": "Runs passively in the engine with nothing for Rimling to operate. Rimling can inspect and calibrate tick slowdown factors using get_mod_settings and set_mod_setting.",
+ "settings": "Configures slowdown multipliers and feature toggles for pawns, slaves, animals, things, and world objects in SlowerPawnTickRateSettings.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

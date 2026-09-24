@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "acruid.repairbench",
+ "name": "Repair Workbench",
+ "workshopId": "733997423",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-24",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Adds the Repair Workbench to the game so you can repair the durability of items.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=acruid.repairbench shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

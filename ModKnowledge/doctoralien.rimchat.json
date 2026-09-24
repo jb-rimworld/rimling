@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "doctoralien.rimchat",
+ "name": "RimChat",
+ "workshopId": "3623376155",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "RimChat"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Enhances social interactions between colonists with voiced dialogue and large language model responses.",
+ "rimling": "Operates passively during pawn social encounters without colony tasks to manage. Rimling can monitor colonist social logs and states via get_colonists and get_pawn, and inspect configuration with get_mod_settings.",
+ "settings": "RimChat.Settings provides configuration for language model connectivity, prompts, and voice playback options.",
+ "compat": {
+  "status": "untested"
+ }
+}

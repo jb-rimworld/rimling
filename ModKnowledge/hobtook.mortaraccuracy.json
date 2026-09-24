@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "hobtook.mortaraccuracy",
+ "name": "Mortar Accuracy",
+ "workshopId": "1729446857",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-15",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Mortar Accuracy"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adjusts mortar accuracy based on colonist Shooting and Intellectual skills, weather, and time of day, while leading moving targets and removing cover penalties.",
+ "rimling": "Inspect colonist Shooting and Intellectual skills using get_pawn or get_colonists to man mortars with your most capable pawns. Use get_mod_settings to verify how accuracy calculations and targeting preview options are configured.",
+ "settings": "Notable settings allow adjusting how Intellectual and Shooting skills affect accuracy, weather penalties, target leading, and trajectory previews.",
+ "compat": {
+  "status": "untested"
+ }
+}

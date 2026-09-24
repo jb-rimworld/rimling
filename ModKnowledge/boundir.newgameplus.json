@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "boundir.newgameplus",
+ "name": "New Game Plus",
+ "workshopId": "2909126210",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "NGP"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Cuts down initial colony setup time by automatically applying preset work priorities, medical care policies, and game settings upon starting a map.",
+ "rimling": "Applies starting configurations automatically; Rimling can still adjust ongoing schedules and priorities using set_work_priorities and set_policy, or check options via get_mod_settings.",
+ "settings": "Allows configuring default work priorities, hostile threat responses, medical care tiers by pawn status, and auto-rebuild preferences for new colonies.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

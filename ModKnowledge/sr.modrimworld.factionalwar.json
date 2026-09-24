@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "sr.modrimworld.factionalwar",
+ "name": "[SR]Factional War",
+ "workshopId": "2534328163",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-22",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Factional War"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Triggers dynamic skirmishes, assaults, and bombardment sites where hostile AI factions wage war against each other independently of the player.",
+ "guide": "Faction war incidents generate large-scale clashes between AI factions on the map or at world sites. Let opposing forces battle and weaken each other before intervening to avoid taking unnecessary casualties. Once combat ends, move in to scavenge dropped equipment, capture wounded hostiles, or rescue allied faction members.",
+ "rimling": "Detect faction clash notices with get_letters and get_alerts, and track pawn skirmishes with find_things. Protect colonists from crossfire using set_allowed_area, and deploy rescue or scavenging squads with draft, move_to, and caravans.",
+ "keyDefs": [
+  "SrFactionWar",
+  "SrFactionWarShellingSiteGenerate",
+  "SrFactionWarContentionSiteGenerate",
+  "SrFactionWarTempCampSiteGenerate"
+ ],
+ "settings": "Allows adjusting threatPointFactor to scale incident difficulty and toggling needOptimization for performance.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

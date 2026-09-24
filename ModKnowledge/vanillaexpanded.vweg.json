@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vweg",
+ "name": "Vanilla Weapons Expanded - Grenades",
+ "workshopId": "2194472657",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-19",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VWE Grenades"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds craftable grenade belts that pawns wear in the utility slot, allowing them to carry and throw grenades alongside their primary weapons.",
+ "rimling": "Find grenade belts using list_defs with mod='vanillaexpanded.vweg', queue their production with add_bill on machining tables, and use list_gizmos with use_gizmo to order drafted pawns to throw grenades in combat.",
+ "compat": {
+  "status": "untested"
+ }
+}

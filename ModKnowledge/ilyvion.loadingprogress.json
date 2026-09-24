@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "ilyvion.loadingprogress",
+ "name": "Loading Progress",
+ "workshopId": "3535481557",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-22",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Loading Progress is a RimWorld mod that adds a detailed loading progress window to the game. It visually tracks each stage of RimWorld's startup process, showing which step is currently running.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.WindowStack::WindowStackOnGUI (Prefix)); no conflict seen so far."
+ }
+}

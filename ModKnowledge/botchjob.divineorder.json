@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "botchjob.divineorder",
+ "name": "Divine Order",
+ "workshopId": "3017163907",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Adds a new medieval/fantasy faction to the game, along with a bunch of associated weapons, apparel, items, styles and more.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=botchjob.divineorder shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

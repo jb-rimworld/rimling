@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "uuugggg.replacestuff",
+ "name": "Replace Stuff",
+ "workshopId": "1372003680",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-12-31",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Replace Stuff",
+  "RS"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Lets colonists replace a building's material in place (e.g. wood wall to stone) without deconstructing it, plus blueprints over rock/fog, auto-bridges and over-wall coolers/vents. This original version is only updated up to 1.5; on 1.6 use Replace Stuff - Continued.",
+ "guide": "Replace Stuff changes how construction works on top of existing buildings. Instead of deconstructing and rebuilding, colonists swap a building's material in place. The building stays standing the whole time, so a replaced wall never opens the room, a freezer stays cold, a workbench keeps its bills and a bed keeps its owner.\n\nWhat it adds:\n- A \"Replace\" designator in the Architect > Structure menu. Select any building, pick a new material (e.g. wood wall to granite blocks), and builders haul the new stuff and swap it.\n- Build-over-copy: placing a normal blueprint of the same building (or an interchangeable one, e.g. a smoothed stone wall replaced by a built wall, or one dresser/end table variant by another) on top of an existing one turns into a replacement instead of being blocked.\n- Blueprints over rock and fog: you can plan walls and rooms inside mountains or unexplored areas. Builders mine the rock first, then build. A toggle button \"Place blueprints over mountain rock\" appears with build designators. Builders also mine out valuable ore under blueprints (the \"Builders will try to mine valuables\" hint).\n- Automatic bridges: blueprints on water or other unbuildable terrain get a bridge blueprint placed under them. In settings you can drag the preferred bridge order (bridges you have resources for come first).\n- Over-wall coolers and vents: coolers (1-wide and 2-wide) and a vent that sit inside a wall tile, so they do not need a hole in the wall. They use the same research as vanilla coolers (Air conditioning for coolers).\n- Rebuild helpers: destroyed buildings leave a blueprint in the same material, and corner tiles can be built/mined from inside (optional setting).\n\nHow to start:\n- No research or new production chain. Just open Architect > Structure > Replace, or place a stronger-material blueprint over an existing wall.\n- Upgrade the base in stages: replace wooden walls with stone blocks once you have a stonecutter, replace doors, then coolers with over-wall coolers.\n\nInteraction with vanilla and other mods:\n- Works with any building that is made from stuff, including modded ones; the mod ships compatibility lists (interchangeable items) for many popular mods such as Vanilla Expanded, Dubs Bad Hygiene, Combat Extended, Save Our Ship 2, Deep Storage and Biotech/Ideology/Royalty/Odyssey.\n- Replace jobs are Construction work; they need construction skill and the material in a stockpile.\n\nPitfalls:\n- Replacement needs the full amount of new material hauled in; queue a few buildings at a time so builders are not tied up during raids.\n- Blueprints over rock mean long mining jobs; check that Mining work is enabled for builders.\n- Corner-buildable setting can cause odd pathing; turn it off if pawns get stuck.\n- Keep only one Replace Stuff version active (the original and the Continued version conflict).\n- This is the original release (up to 1.5). For RimWorld 1.6 use \"Replace Stuff - Continued\" (memegoddess.replacestuff), which works the same way and has more mod-compat lists.",
+ "rimling": "- Upgrade walls/furniture: use place_blueprints with the same def (e.g. Wall) and a new stuff over the existing building; the mod turns it into an in-place replacement. Check progress with find_things or get_overview.\n- Make sure builders can do it: set_work_priorities for Construction and Mining (blueprints over rock need mining first).\n- Plan rooms into mountains: build_room/plan_rooms can target rock tiles; builders dig first.\n- Suggest over-wall coolers (Cooler_Over, Cooler_Over2W) and vents (Vent_Over) for freezers; place them on a wall tile with place_blueprints. Check research with get_research (Air conditioning).\n- Settings (hideOverwallCoolers, hideNormalCoolers) can be read/changed with get_mod_settings/set_mod_setting. The bridge-order list is a drag-and-drop settings UI that needs the player or ui_layout/ui_click.\n- The Replace designator itself (Architect > Structure) is a player tool; if place_blueprints over-copy does not apply, ask the player to use it.",
+ "keyDefs": [
+  "Cooler_Over",
+  "Cooler_Over2W",
+  "Vent_Over",
+  "BuildersTryMine"
+ ],
+ "tabs": [
+  "Architect > Structure: Replace",
+  "Architect > Temperature: over-wall cooler / over-wall vent"
+ ],
+ "settings": "Options to hide over-wall or normal coolers/vents from the build menu, make corner tiles buildable/mineable from inside, and a drag-and-drop preferred bridge order.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

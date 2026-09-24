@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "m00nl1ght.unofficialupdates.hugslogpublisher",
+ "name": "Log Publisher from HugsLib",
+ "workshopId": "2873415404",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-22",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "HugsLogPublisher"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Provides a standalone Ctrl+F12 log publisher extracted from HugsLib for sharing debug logs.",
+ "rimling": "Passive diagnostic utility for exporting logs with no in-game colony systems or tools for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

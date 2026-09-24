@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "danzinagri.dynamicseedicons",
+ "name": "Progression: Agriculture - Dynamic Seed Icons",
+ "workshopId": "3759931550",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Replaces generic seed bundle icons in Progression: Agriculture with unique graphical textures for each seed type.",
+ "rimling": "Passive visual mod with no buildings or tasks to operate. Use get_mod_settings and set_mod_setting if seed icon preferences need inspection or changes.",
+ "settings": "PA_DynamicSeedIcons.SeedIconSettings allows configuring seed icon display preferences.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "ferny.progressionverticality",
+ "name": "Progression: Verticality",
+ "workshopId": "3416136317",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Integrates verticality mod features and structures into the vanilla research progression tree behind dedicated research projects.",
+ "rimling": "Use set_research to unlock verticality options on the research tree, then use place_blueprints and designate to build the newly unlocked structures.",
+ "compat": {
+  "status": "untested"
+ }
+}

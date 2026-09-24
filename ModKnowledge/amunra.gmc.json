@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "amunra.gmc",
+ "name": "Glitterworld medicine craftable",
+ "workshopId": "1541794953",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Unlocks a research project and workbench recipe to craft glitterworld medicine using regular medicine and luciferium.",
+ "rimling": "Use set_research to research Glitterworld medicine crafting, then manage drug lab bills with add_bill or modify_bill to manufacture it from regular medicine and luciferium.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

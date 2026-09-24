@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vanillafactionsexpanded.settlersmodule",
+ "name": "Vanilla Factions Expanded - Settlers",
+ "workshopId": "2052918119",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-02",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Settlers",
+  "VFE - Settlers",
+  "VFES"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Adds a Western frontier settler faction, outlaw settlements, chemfuel-powered equipment, bounties, and the reverse-scaling storyteller Diego Dire.",
+ "guide": "Vanilla Factions Expanded - Settlers brings an American frontier theme to the rim, featuring settler and bandit factions, western clothing and firearms, chemfuel-powered utilities, and frontier recreation.\n\n- Early establishment: Build TableFiveFingerFilet and TableFaro to fulfill colony recreation needs early on, and set up Chemlamp or ChemlampPost structures for frontier lighting.\n- Chemfuel industry: Ferment chemfuel into chemshine using Building_ChemshineBarrel. Chemshine acts as a potent alcoholic beverage, though its high volatility makes storage fires dangerous.\n- Utility and defense: Heat rooms with the ChemBoiler and secure perimeter choke points using Turret_GatlingGun, an effective rapid-fire turret for suppressing charging raiders.\n- Faction dynamics: World generation introduces civil settlers (SettlerCivil), rough settlers (SettlerRough), and hostile bandits (SettlerSavage). Factions may issue protection fee demands (ProtectionFee), forcing colonies to pay silver or endure punitive raids.\n- Quests and storyteller: Take on bounty hunting quests and raid rival settlements. If playing with storyteller Diego Dire (VFES_DD), anticipate reverse-scaling difficulty that starts mercilessly tough, gradually eases, and abruptly resets.\n\nPitfalls:\nChemshine is highly explosive; store barrels in fireproof rooms isolated from high-traffic workshop areas. Gatling turrets consume ammunition or power rapidly and require steady maintenance.",
+ "rimling": "Rimling can place defensive and utility structures using place_blueprints for Turret_GatlingGun, ChemBoiler, ChemlampPost, Chemlamp, and recreation tables like TableFiveFingerFilet and TableFaro. Manage chemshine brewing at Building_ChemshineBarrel using add_bill and modify_bill, respond to hostile settler raids with draft_all, and monitor extortion demands with get_letters.",
+ "keyDefs": [
+  "ChemlampPost",
+  "TableFiveFingerFilet",
+  "Post",
+  "Building_ChemshineBarrel",
+  "Windmill",
+  "ChemBoiler",
+  "TableFaro",
+  "Turret_GatlingGun",
+  "Chemlamp"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "erdelf.humanoidalienraces",
+ "name": "Humanoid Alien Races",
+ "workshopId": "839005762",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-07",
+ "gameVersions": [
+  "0.19",
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "HAR",
+  "Humanoid Alien Races",
+  "Alien Races",
+  "AlienRace"
+ ],
+ "category": "framework",
+ "size": "medium",
+ "summary": "Humanoid Alien Races (HAR) is the framework almost every custom humanoid race mod builds on. It has almost no gameplay of its own. Race mods use it to define new races with their own graphics, stats, thoughts, relations and race-only items, research, buildings and plants.",
+ "guide": "Humanoid Alien Races is a framework. It adds almost nothing you can play with directly. What you notice depends on the race mods that use it (for example Rimsenal, Kurin, Dragonian, Moyo and many others).\n\nWhat it enables for race mods:\n- Custom bodies and graphics: skin and hair colours, heads, tails and other body addons, draw sizes and graphics that change with life stage.\n- Starting pawns, wanderers, refugees and slaves can be alien races. Races can have their own gender ratios, or no gender at all.\n- Race backstories, forced traits and optional immunity to age-related illnesses.\n- Race-specific thoughts. For example, a race may not mind eating or butchering humanlikes, or may care differently about apparel or corpses.\n- Custom relation chances, for example how likely lovers are across races.\n- Restrictions: clothing, weapons, research projects, buildings, recipes (bills) and plants can be limited to certain races. Other races cannot wear, use, research or build them.\n\nWhat HAR itself adds:\n- Ideology integration: two memes, Xenophilia and Xenophobia. They come with precepts and thoughts about living alongside other races.\n- A few thoughts, precepts, history events and issues that react to interactions between races.\n- A scenario part used by race mods to set the starting race.\n\nHow to play with it:\n- Install it with Harmony. Load it after Core, the DLCs and Harmony, and before any race mods.\n- Pick your start race in the race mod's scenario. Or look at the race dropdown when you create a character, if the race mod adds one.\n- Check what each race can and cannot do. Some races can only wear their own apparel, need special food, or do not get certain moods. Hover over the race in the pawn's info card (the 'i' button) to see details.\n\nPitfalls:\n- 'This pawn cannot wear X' or a research project that does nothing usually means a HAR race restriction. It is not a bug.\n- Pawns showing as naked humans or pink squares mean a race mod is missing or loads in the wrong order. HAR has to load before its race mods.\n- Mixing many race mods can crowd raids and quests with aliens. Some race mods add their own factions for that.\n- Ideology: a xenophobic ideoligion gives mood penalties when pawns of other races live in the colony. Check the colony's memes before recruiting aliens.\n- The mod setting 'randomize starting pawns on reroll' changes how rerolls pick races on the character-creation screen. 'Texture logs' is for debugging only.",
+ "rimling": "HAR is a framework, so Rimling mostly helps through the race mods that depend on it. Useful steps:\n- Use get_colonists/get_pawn to show each pawn's race. Explain race-specific traits, needs or restrictions before you assign apparel or weapons.\n- If a bill or research project seems unusable, use list_defs with mod=<race mod packageId> to find race-only buildings, items and research. Explain that HAR restricts them to that race.\n- Before you recommend recruiting aliens, check the ideoligion for the memes HAR_Xenophobia or HAR_Xenophilia. Warn the player about mood effects.\n- get_mod_settings and set_mod_setting can read or toggle HAR's two settings (textureLogs, randomizeStartingPawnsOnReroll).\n- Choosing the race at character creation is done by the player on the start screen. Rimling cannot do it during a running game.",
+ "keyDefs": [
+  "HAR_Xenophilia",
+  "HAR_Xenophobia"
+ ],
+ "settings": "Two small settings: 'texture logs' (debug output for race texture problems) and 'randomize starting pawns on reroll' (affects race choice when rerolling starting pawns).",
+ "compat": {
+  "status": "untested"
+ }
+}

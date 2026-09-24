@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "rwmt.multiplayer",
+ "name": "Multiplayer",
+ "workshopId": "2606448745",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-08",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Multiplayer"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Enables co-op multiplayer support, allowing multiple players to connect over LAN or the internet to manage the same colony simultaneously.",
+ "rimling": "Multiplayer is an engine synchronization mod with no modded buildings or bills to operate, but any actions Rimling performs in the colony will synchronize across all connected players.",
+ "compat": {
+  "status": "untested"
+ }
+}

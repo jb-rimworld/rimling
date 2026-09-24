@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.followme",
+ "name": "Follow Me",
+ "workshopId": "715759739",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-11-02",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Follow Me"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Enables smooth camera tracking on selected colonists, enemies, animals, or items using a hotkey or middle-clicking the colonist bar.",
+ "rimling": "Passive camera tracking functionality with nothing for Rimling to operate; Rimling monitors colonist and entity locations directly via get_pawn, get_colonists, or find_things.",
+ "settings": "Configures follow hotkeys, screen edge detection, and camera panning behavior in FollowMe.Settings.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.gravship2",
+ "name": "Vanilla Gravship Expanded - Chapter 2",
+ "workshopId": "3799737423",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-20",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "large",
+ "summary": "The aim of Vanilla Gravships Expanded - Chapter 2, titled ‘The Battle’, is to take your precious gravship and plunge it into the unforgiving theater of orbital combat. Instead of being undefeated in the late game, your gravship must now contend with an expanded selection of threats, turning your home into a heavily armed fortress.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.gravship2 shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

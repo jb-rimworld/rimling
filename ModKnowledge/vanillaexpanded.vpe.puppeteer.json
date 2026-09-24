@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vpe.puppeteer",
+ "name": "Vanilla Psycasts Expanded - Puppeteer",
+ "workshopId": "3033779606",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-16",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VPE Puppeteer",
+  "Puppeteer"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Vanilla Psycasts Expanded - Puppeteer adds a dark psycaster path focused on brainwashing prisoners into mindless, obedient puppets and transferring the puppeteer's consciousness to achieve functional immortality.",
+ "guide": "This mod introduces the Puppeteer psycaster path to Vanilla Psycasts Expanded. It enables a psycaster to capture prisoners, subdue them with psychic leeches, and convert them into thralls who do not require joy or comfort.\n\nHow to start and key mechanics:\n- Unlocking the path: The Puppeteer path is restricted to pawns with specific Imperial backstories, or any colonist who consumes a puppeteer neurotrainer.\n- Creating puppets: Capture a prisoner and cast Brain Leech (VPEP_BrainLeech) to implant psychic corruption. Once primed, cast Puppet (VPEP_Puppet) or Subjugation (VPEP_Subjugation) to transform the prisoner into a puppet under the caster's bandwidth control.\n- Puppet management: Puppets ignore recreation and comfort needs, sharing earned experience with the master. They can be summoned to the caster's location with Summon Puppet (VPEP_SummonPuppet) or deployed in numbers using Puppet Swarm (VPEP_PuppetSwarm).\n- Psycaster ascension and immortality: If the puppeteer is close to death, they can jump into a puppet's body, preserving their mind. Unwanted or weakened puppets can be degraded or ascended to feed psychic power back into the overlord.\n\nInteractions and pitfalls:\n- Bandwidth limit: A puppeteer has a finite bandwidth tracked via a custom gizmo. Exceeding capacity causes puppet management penalties.\n- Combat and utility: Puppets make expendable frontline meatshields and tireless base laborers, but losing high-tier puppets wastes invested psychic energy.\n- Harmony interactions: Patches pawn death and mental state handlers, so handle puppet casualties carefully to avoid unexpected death triggers.",
+ "rimling": "Rimling can monitor puppet bandwidth with list_gizmos and use_gizmo on the psycaster. Rimling can identify prisoners using get_pawn and coordinate abilities like VPEP_BrainLeech and VPEP_Puppet via draft and attack or custom ability gizmos. Since puppets act as standard colonists without recreation needs, assign their duties with set_work_priorities, set_schedule, and set_allowed_area.",
+ "keyDefs": [
+  "VPEP_BrainCut",
+  "VPEP_BrainLeech",
+  "VPEP_Subjugation",
+  "VPEP_Degrade",
+  "VPEP_Puppet",
+  "VPEP_SummonPuppet",
+  "VPEP_MindSplit",
+  "VPEP_PuppetSwarm"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix,Postfix); Verse.Pawn::Kill (Prefix)); no conflict seen so far."
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "kongmd.qee",
+ "name": "Questionable Ethics Enhanced",
+ "workshopId": "1787359789",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-04-08",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Contains organ growing, organ extraction, animal/humanoid cloning, brain reprogramming... and all manner of ethically questionable stuff!",
+ "rimling": "Automatic entry from the mod files: list_defs mod=kongmd.qee shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

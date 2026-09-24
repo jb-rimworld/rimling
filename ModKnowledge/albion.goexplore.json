@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "albion.goexplore",
+ "name": "Go Explore!",
+ "workshopId": "1814100216",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Go Explore"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds diverse exploration world events and quests, including lost city ruins, ambrosia-addicted animals, activating ship reactors, prisoner rescue camps, and research requests.",
+ "guide": "Watch for incident letters signaling opportunities like LostCityLGE or ShipCoreStartupLGE, and assemble a well-armed caravan before investigating high-threat sites. Fulfill peaceful opportunities like QuestResearchRequestSW by sending your best researcher for relations and knowledge, or raid PrisonCampLGE to rescue friendly prisoners. Be prepared for combat around ancient storage containers which may hold valuable loot.",
+ "rimling": "Track incoming events through get_letters and get_alerts, then organize expeditions using caravans and quests to travel to sites like LostCityLGE or PrisonCampLGE. Combat encounters at event sites can be handled with draft, attack, and take_cover. Use get_mod_settings to see which incident types are enabled.",
+ "keyDefs": [
+  "AncientStorageUnitLGE",
+  "BrokenStorageUnitLGE",
+  "LostCityLGE",
+  "AmbrosiaAnimalsLGE",
+  "ShipCoreStartupLGE",
+  "PrisonCampLGE",
+  "NewSettlementLGE",
+  "QuestResearchRequestSW",
+  "InterceptedMessageLGE"
+ ],
+ "settings": "GoExploreSettings lets players toggle individual incidents including lostCity, ambrosiaAnimals, shipCoreStartup, prisonCamp, newSettlement, researchRequest, and interceptedMessage.",
+ "compat": {
+  "status": "untested"
+ }
+}

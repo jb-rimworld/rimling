@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "andromeda.niceinventorytab",
+ "name": "Nice Inventory Tab",
+ "workshopId": "3609897594",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-03",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "NIT"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Redesigns the pawn gear and inventory tab with an enhanced visual layout and apparel slot filtering.",
+ "rimling": "Passive UI replacement with nothing for Rimling to operate directly; colonist equipment and inventory can still be queried via get_pawn. Check get_mod_settings to review interface settings.",
+ "settings": "Settings allow choosing the default selected quality category for the apparel inventory display.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

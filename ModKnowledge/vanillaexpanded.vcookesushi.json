@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vcookesushi",
+ "name": "Vanilla Cooking Expanded - Sushi",
+ "workshopId": "2158539170",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VCE - Sushi",
+  "VCE Sushi"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds a sushi cuisine system featuring fish and rice meals across all tiers, wasabi condiments, and fermentable soy sauce.",
+ "guide": "Vanilla Cooking Expanded - Sushi expands culinary options by introducing a full sushi production line that combines fish, rice, and specialized condiments.\n\nHow to start:\n- Farm rice and catch fish using fishing spots from Vanilla Fishing Expanded.\n- Cultivate wasabi and soybeans in growing zones.\n- Research soybean fermentation (VCE_SoyFermentation) to unlock soy processing.\n- Construct the sushi prep table (VCE_SushiPrepTable) for rolling sushi, and build the soy sauce fermenter (VCE_SoyFermenter) to process raw soybeans into soy sauce.\n\nProduction chain and tiers:\n- Process harvested wasabi roots at the prep table using make wasabi paste (VCE_WasabiPaste).\n- Load soybeans into the fermenter; soy sauce improves in quality over time, making aged soy sauce an excellent trade good.\n- Simple tier: Prepare chirashizushi bowls (VCE_CookChirashizushiSimple, VCE_CookChirashizushiSimpleBulk) or norimaki rolls (VCE_CookNorimakiSimple).\n- Fine tier: Prepare uramaki rolls (VCE_CookUramakiFine, VCE_CookUramakiFineBulk) or nigiri (VCE_CookNigiriFine).\n- Lavish tier: Roll temaki cones (VCE_CookTemakiLavish, VCE_CookTemakiLavishBulk) and futomaki (VCE_CookFutomakiLavish) for maximum mood buffs.\n\nInteractions and pitfalls:\n- Requires Vanilla Cooking Expanded and Vanilla Fishing Expanded to provide underlying cooking frameworks and raw fish.\n- Sushi meals require consistent supplies of raw fish; seasonal freezes or toxic fallouts that halt fishing can paralyze production.\n- Keep the soy fermenter in a temperature-controlled room so fermentation cycles are not interrupted or ruined.",
+ "rimling": "Queue research with set_research for VCE_SoyFermentation, place blueprints for VCE_SushiPrepTable and VCE_SoyFermenter with place_blueprints, and automate meal preparation bills using add_bill on the prep table. Inspect fermentation barrels and ingredient stock levels with find_things and get_overview.",
+ "keyDefs": [
+  "VCE_SushiPrepTable",
+  "VCE_SoyFermenter",
+  "VCE_SoyFermentation",
+  "VCE_WasabiPaste",
+  "VCE_CookChirashizushiSimple",
+  "VCE_CookChirashizushiSimpleBulk",
+  "VCE_CookNorimakiSimple",
+  "VCE_CookUramakiFine",
+  "VCE_CookNigiriFine",
+  "VCE_CookTemakiLavish",
+  "VCE_CookFutomakiLavish"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

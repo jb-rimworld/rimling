@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "lowli.genebankplus",
+ "name": "Gene Bank Plus",
+ "workshopId": "2889919154",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Doubles base gene bank capacity to eight genepacks and adds smaller and larger capacity gene bank variants.",
+ "rimling": "Rimling can use place_blueprints to construct small, standard, or large gene banks in biotech laboratories and locate stored genepacks using find_things.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

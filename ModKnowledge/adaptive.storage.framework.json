@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "adaptive.storage.framework",
+ "name": "Adaptive Storage Framework",
+ "workshopId": "3033901359",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-14",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "ASF"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "Provides a framework for storage mods to display dynamic container graphics, contents text labels, and customized storage capacity or temperature controls. It adds a contents tab and a group tab to supported storage buildings.",
+ "rimling": "There is nothing directly to operate as this is a framework, though Rimling can inspect enhanced storage buildings or use list_gizmos on them. Framework settings can be checked via get_mod_settings.",
+ "settings": "Configurable via AdaptiveStorageFrameworkSettings for storage behavior and graphical preferences.",
+ "compat": {
+  "status": "untested"
+ }
+}

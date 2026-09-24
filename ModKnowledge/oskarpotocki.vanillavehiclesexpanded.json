@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vanillavehiclesexpanded",
+ "name": "Vanilla Vehicles Expanded",
+ "workshopId": "3014906877",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-24",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VVE",
+  "Vanilla Vehicles Expanded"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds cars, trucks, tanks, boats and aircraft built on Smash Phil's Vehicle Framework, with tiered research, a garage production chain, fuel and paint jobs.",
+ "guide": "Vanilla Vehicles Expanded adds drivable vehicles in tiers: early carts and basic cars, then trucks and utility vehicles, aircraft and finally armed combat vehicles. Vehicles are built like buildings (blueprints of vehicle build defs), need fuel (chemfuel for most engines) and must be crewed by pawns (driver plus optional passengers or gunners).\n\nHow to start:\n- Research basic vehicles (VVE_BasicVehicles), then complex vehicles (VVE_ComplexVehicles), aerial vehicles (VVE_AerialVehicles) and combat vehicles (VVE_CombatVehicles).\n- Build a garage bench (VVE_GarageBench) to craft vehicle components and parts, and a garage cabinet (VVE_GarageCabinet) to extend it.\n- Build a refueling pump (VVE_RefuelingPump) so vehicles can be refueled automatically; keep a chemfuel supply (refinery, or deep drilling for chemfuel sources).\n\nKey mechanics:\n- Vehicles have component health (engine, tires, armor); damaged components reduce speed or disable the vehicle and are repaired by constructors.\n- Vehicles form caravans and travel much faster on the world map; boats need water tiles, aircraft need fuel for range and can land anywhere.\n- Combat vehicles have turrets that need ammo; reloading uses the vehicle's gizmos.\n- Tank traps (VVE_TankTrap) block enemy vehicles.\n- Paint jobs (patterns) can be applied from the vehicle's gizmos.\n- Ideology memes (VVE_Roadragers, VVE_Skyseekers, VVE_Nauticals, VVE_Travelers) and precepts add vehicle-related opinions.\n\nInteractions: requires Vehicle Framework and VFE Core. Traders sell vehicle parts. Works with most VE mods; raiders from some factions may arrive with vehicles.\n\nPitfalls:\n- Vehicles need a crew assigned before they move; unassigned vehicles just sit.\n- Fuel runs out on long world trips - carry chemfuel in cargo.\n- Vehicles are big targets; park them away from raid entry points or inside a garage.\n- Pathing: vehicles cannot use narrow doors; leave wide exits.",
+ "rimling": "Rimling can set research order with set_research (VVE_BasicVehicles first), place a VVE_GarageBench, VVE_GarageCabinet and VVE_RefuelingPump with place_blueprints, and queue component/part bills on the garage bench with add_bill after checking get_bills and list_defs mod=oskarpotocki.vanillavehiclesexpanded type=VehicleBuildDef. Keep chemfuel stocked (refinery bills). Vehicle buttons (reload, paint, crew, load cargo) are exposed through list_gizmos + use_gizmo; place VVE_TankTrap lines at raid approaches. Assigning crew/cargo in the Vehicle Framework windows may need the player or ui_layout/ui_click. Constructors (work priority Construction) repair vehicle components.",
+ "keyDefs": [
+  "VVE_GarageBench",
+  "VVE_GarageCabinet",
+  "VVE_RefuelingPump",
+  "VVE_TankTrap",
+  "VVE_BasicVehicles",
+  "VVE_ComplexVehicles",
+  "VVE_AerialVehicles",
+  "VVE_CombatVehicles",
+  "VVE_Roadragers",
+  "VVE_Skyseekers",
+  "VVE_Nauticals",
+  "VVE_Travelers"
+ ],
+ "tabs": [
+  "Vehicles (Vehicle Framework)"
+ ],
+ "settings": "Has its own mod settings (VanillaVehiclesExpandedSettings); most vehicle tuning lives in Vehicle Framework settings.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "s1.bwbmlocalcomplete",
+ "name": "Better Workbench Management Complete",
+ "workshopId": "3510315161",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Better Workbench Management",
+  "BWM"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Greatly expands workbench bill functionality with strict quality, material, and hit point filters on 'Do until you have X' bills, bill copying and linking across benches, and specific pawn assignments.",
+ "rimling": "Inspect and manage workshop recipes using get_work_table and get_bills, then configure production limits using add_bill or modify_bill. Pawns will automatically respect pawn restrictions, quality criteria, and material limits configured on the benches. Check mod configurations using get_mod_settings.",
+ "settings": "Mod settings configure automated bills tab opening, bill linking preferences, and UI navigation behavior.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

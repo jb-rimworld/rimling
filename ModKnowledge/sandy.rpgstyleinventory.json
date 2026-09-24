@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "sandy.rpgstyleinventory",
+ "name": "RPG Style Inventory",
+ "workshopId": "1561221991",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-11",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RPG Style Inventory",
+  "RPG Inventory"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Replaces the standard text-based colonist gear tab with an RPG-style graphical inventory display organized by body slots.",
+ "rimling": "This is a passive UI mod with nothing for Rimling to operate; colonist equipment and inventory can be monitored as usual through get_pawn.",
+ "compat": {
+  "status": "untested"
+ }
+}

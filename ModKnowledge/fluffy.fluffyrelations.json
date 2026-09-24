@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.fluffyrelations",
+ "name": "Relations Tab",
+ "workshopId": "709317151",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-03-16",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Relations Tab"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Replaces the vanilla faction tab with a dynamic visual network graph displaying social relationships between colonists and external factions.",
+ "rimling": "Visual overhaul for the Factions tab; Rimling reads social and diplomatic statuses directly through get_colonists, get_pawn, and quests, but can view the graph interface with ui_layout and ui_click. Use get_mod_settings to inspect display configurations.",
+ "tabs": [
+  "relations",
+  "Factions"
+ ],
+ "settings": "Allows tweaking dynamic graph layout parameters or switching to static circle view to avoid layout exploding in Fluffy_Relations.Settings.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

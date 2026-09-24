@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "shashlichnik.deepanddeeper",
+ "name": "Deep And Deeper",
+ "workshopId": "3509420021",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-13",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Out of steel? Neighbours not selling components?",
+ "rimling": "Automatic entry from the mod files: list_defs mod=shashlichnik.deepanddeeper shows its things; buildable ones work with place_blueprints.",
+ "compat": {
+  "status": "untested"
+ }
+}

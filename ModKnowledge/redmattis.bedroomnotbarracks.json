@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "redmattis.bedroomnotbarracks",
+ "name": "Bedrooms are always better than Barracks",
+ "workshopId": "3533595687",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Rebalances bedroom and barracks thoughts so that any private bedroom rated dull or higher provides a better mood bonus than any barracks.",
+ "rimling": "Use plan_rooms and build_room to prioritize individual bedrooms over shared barracks, and verify colonist room thoughts using get_pawn and get_rooms.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "packageId": "sarg.alphaanimals",
+ "name": "Alpha Animals",
+ "workshopId": "1541721856",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-06",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Alpha Animals",
+  "AA"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Alpha Animals adds 100+ vanilla-friendly creatures with unique mechanics (resource producers, living tanks, night stalkers) plus the hostile Black Hive insect faction and several animal events.",
+ "guide": "Alpha Animals adds over 100 new animals to biomes and traders. Almost every creature has a special mechanic: some produce resources (gels, crystals, fuel), some are armored walking tanks, some are ambush predators, stalkers or plant-like monsters. It also adds the Black Hive, a hostile insectoid faction with its own hives and raids, plus events like clutch mothers, stalking arctic lions, colossal Aerofleets, summit crabs and strange drop pods.\n\nHow to play with it:\n- Inspect every new wild animal before hunting or taming: read its description and combat stats (many are far more dangerous than they look, e.g. 'lisk spiders, thermadon, mantrap, decay drake).\n- Tame useful producers early. Many animals drop special materials that feed small production chains.\n- Blue gel chain: blue gel can be compressed to hexagel (AA_BlueGel_To_Hexagel), then made into hexagel cores (AA_Make_HexagelCore); these power the blue gel battery (AA_BlueGelBattery), hexagel battery (AA_HexaGelBattery) and hexagel core reactor (AA_HexagelCoreReactor).\n- Uranium crystals from certain creatures can be processed (AA_ExtractUranium).\n- Some creatures give mutant parts or special eyes that can be installed as surgeries (AA_InstallMutantArm, AA_InstallMutantLeg, AA_InstallMutantEye, AA_InstallOmniscientEye and others).\n\nThreats:\n- Black Hive (AA_BlackHive) raids and hives (AA_HiveEntrance, AA_BlackHiveMound, AA_BlackCocoon) behave like tougher infestations; clear cocoons and hive entrances early with a strong squad and fire.\n- Clutch mothers ('lisks) web pawns (AA_Web, AA_FrostWeb, AA_FireWeb) and spawn many spiders; fight from range at a chokepoint.\n- Stalking arctic lions hunt lone pawns at night; keep pawns within a work area.\n- Mantraps and similar plant-like creatures are nearly unkillable; avoid them.\n\nInteractions: requires Vanilla Factions Expanded Core. Pairs with Alpha Biomes. With Vanilla Animals Expanded, fewer Alpha animals spawn.\n\nPitfalls: taming dangerous animals causes manhunter revenge; predators eat your livestock; wealth grows with exotic animals.",
+ "rimling": "- find_things / get_alerts to spot dangerous Alpha animals and incidents; warn the player and use draft_all, take_cover, retreat_to for clutch mothers or Black Hive raids.\n- manage_area + set_allowed_area to keep pawns inside a safe zone at night (stalking lions) and away from mantraps.\n- designate (hunt/tame) with care; check get_pawn stats first.\n- add_bill for AA_BlueGel_To_Hexagel, AA_Make_HexagelCore, AA_ExtractUranium; place_blueprints AA_HexaGelBattery or AA_HexagelCoreReactor.\n- add_operation for mutant parts (AA_InstallMutantArm etc.).\n- get_mod_settings/set_mod_setting: flagBlackHiveRaids and other event flags or alphaAnimalSpawnMultiplier only with the player's consent.",
+ "keyDefs": [
+  "AA_BlackHive",
+  "AA_BlueGelBattery",
+  "AA_HexaGelBattery",
+  "AA_HexagelCoreReactor",
+  "AA_BlueGel_To_Hexagel",
+  "AA_Make_HexagelCore",
+  "AA_ExtractUranium",
+  "AA_HiveEntrance",
+  "AA_BlackHiveMound",
+  "AA_BlackCocoon",
+  "AA_InstallMutantArm",
+  "AA_InstallMutantLeg",
+  "AA_InstallOmniscientEye",
+  "AA_Thermadon",
+  "AA_Mantrap",
+  "AA_Groundrunner",
+  "AA_ChameleonYak",
+  "AA_IncidentFeraliskClutchMother",
+  "AA_IncidentStalkingArcticLion",
+  "AA_Web"
+ ],
+ "settings": "Mod options toggle each animal's spawning, Black Hive raids and individual events (clutch mothers, stalking lions, Aerofleets, etc.) and set an overall spawn multiplier.",
+ "compat": {
+  "status": "untested"
+ }
+}

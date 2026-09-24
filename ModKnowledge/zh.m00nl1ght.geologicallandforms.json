@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "zh.m00nl1ght.geologicallandforms",
+ "name": "Geological Landforms_zh",
+ "workshopId": "2774968010",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-19",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Geological Landforms 简繁汉化。\\n\\n向游戏中添加了多达36种各具特色的新地图元素。若想生成这些地图元素，你需要在Mod选项中启用此mod的地图元素生成器。",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

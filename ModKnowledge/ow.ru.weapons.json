@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "ow.ru.weapons",
+ "name": "Vanilla Weapons Expanded Russian Language Pack",
+ "workshopId": "2126925929",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-12",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Перевод на русский язык мода Vanilla Weapons Expanded и всех его модулей. Подробности ищите на странице в мастерской.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

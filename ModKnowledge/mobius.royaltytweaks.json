@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "mobius.royaltytweaks",
+ "name": "Royalty Tweaks",
+ "workshopId": "2018384424",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-23",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "-=[ Royalty Tweaks 1.38 ]=- * Bug fixes - Bestowing ceremony quests now respect the throne room tweak: promoting a pawn who is NOT your highest-ranking royal no longer demands a throne room for them, for both accepting the quest and starting the ceremony. (Reported with Vanilla Factions Expanded - Empire, but the gap was in the vanilla quest path, so this fixes it everywhere.)",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

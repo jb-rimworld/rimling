@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vaetr",
+ "name": "Vanilla Animals Expanded — Tropical Rainforest",
+ "workshopId": "1907283872",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-07-14",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "VAE Tropical Rainforest"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Expands tropical rainforest biomes with six new animal species including gorillas, jaguars, mandrills, tapirs, and tigers.",
+ "rimling": "Track predators like tigers (AEXP_Tiger) and jaguars (AEXP_Jaguar) using find_things or get_overview to protect colonists and livestock. Designate taming or hunting, and inspect tamed animals with get_pawn.",
+ "keyDefs": [
+  "AEXP_Gorilla",
+  "AEXP_Jaguar",
+  "AEXP_Lemur",
+  "AEXP_Mandrill",
+  "AEXP_Tapir",
+  "AEXP_Tiger"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

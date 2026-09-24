@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "stoneman.freewill",
+ "name": "Free-ish Will",
+ "workshopId": "3635076848",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Free Will"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds an Ideology precept that gives colonists autonomy to choose their own work priorities based on their personal traits, passions, and current colony needs.",
+ "guide": "Adopt or reform an ideoligion to incorporate the Free Will precept to grant colonists autonomy over their task prioritization. Because colonists choose work based on internal motivations rather than direct player priority orders, balance mood and individual passions to encourage productive labor. Watch out for vital chores like hauling or firefighting being neglected if pawns strongly prefer other tasks.",
+ "rimling": "Monitors and tracks colonist tasks dynamically using get_colonists and get_pawn, since pawns autonomously alter their own priorities. If vital tasks are neglected, intervene by drafting pawns or restricting allowed zones with set_allowed_area. Tune underlying autonomy weights using get_mod_settings and set_mod_setting.",
+ "settings": "Allows fine-tuning autonomy calculation weights such as passions, movement speed, food poisoning, low colony food, and hunting preferences.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -19,7 +19,7 @@ namespace Rimling.Tools.Cheats
         static readonly string[] Categories =
         {
             "incident", "quest", "item", "weapon", "apparel", "pawn_kind", "xenotype", "gene", "weather",
-            "game_condition", "disease", "mental_state", "inspiration", "trait", "skill", "factor", "faction", "research"
+            "game_condition", "disease", "mental_state", "inspiration", "trait", "skill", "factor", "faction", "research", "building", "recipe", "any"
         };
 
         public static void Register()
@@ -32,7 +32,8 @@ namespace Rimling.Tools.Cheats
                 Scope = ToolScope.Any,
                 Mutates = false,
                 Description = "List concrete, currently-loaded game content in one category (includes modded content), so you know exact defNames before calling a cheat tool. " +
-                              "Supports paging via offset+limit for large categories. Optional mod = only content added by that mod (packageId or name, see list_mods). " +
+                              "Supports paging via offset+limit for large categories. Optional mod = only content added by that mod (packageId or name, see list_mods); " +
+                              "with mod the category may be left out (= any: every def the mod adds, with its type). building = things you can place with place_blueprints, recipe = bills for add_bill. " +
                               "Categories: " + string.Join(", ", Categories) + ".",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{" +
                     "\"category\":{\"type\":\"string\",\"enum\":[" + string.Join(",", Categories.Select(c => "\"" + c + "\"")) + "]}," +
@@ -40,10 +41,12 @@ namespace Rimling.Tools.Cheats
                     "\"mod\":{\"type\":\"string\",\"description\":\"only defs added by this mod: packageId (preferred) or name, see list_mods\"}," +
                     "\"limit\":{\"type\":\"integer\",\"description\":\"default 40, max 80\"}," +
                     "\"offset\":{\"type\":\"integer\",\"description\":\"default 0, for paging past a previous 'more' note\"}" +
-                    "},\"required\":[\"category\"]}",
+                    "},\"required\":[]}",
                 Execute = (ctx, a) =>
                 {
                     string category = a.GetString("category", "");
+                    if (string.IsNullOrEmpty(category)) category = a.GetString("type", "");   // common alias
+                    if (string.IsNullOrEmpty(category) && a.Has("mod")) category = "any";
                     if (string.IsNullOrEmpty(category) || Array.IndexOf(Categories, category) < 0)
                         return ToolResult.Fail("invalid_args", "Unknown category '" + category + "'. Valid: " + string.Join(", ", Categories) + ".");
 
@@ -92,6 +95,23 @@ namespace Rimling.Tools.Cheats
 
             switch (category)
             {
+                case "building":
+                    foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.category == ThingCategory.Building && t.designationCategory != null && !t.IsFrame && !t.IsBlueprint))
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ") [" + d.designationCategory.defName + "]");
+                    break;
+                case "recipe":
+                    foreach (var d in DefDatabase<RecipeDef>.AllDefsListForReading)
+                        if (M(d) && (F(d.defName) || F(d.label)))
+                        {
+                            var users = d.AllRecipeUsers?.Take(3).Select(u => u.defName).ToList();
+                            res.Add(d.defName + " (" + d.label + ")" + (users != null && users.Count > 0 ? " at " + string.Join("/", users) : ""));
+                        }
+                    break;
+                case "any":
+                    if (pack == null) throw new ArgumentException("category 'any' needs mod=<packageId>");
+                    foreach (var d in pack.AllDefs)
+                        if (d != null && !(d.defName ?? "").StartsWith("Blueprint_") && !(d.defName ?? "").StartsWith("Frame_") && (F(d.defName) || F(d.label))) res.Add(d.defName + (string.IsNullOrEmpty(d.label) ? "" : " (" + d.label + ")") + " [" + d.GetType().Name + "]");
+                    break;
                 case "incident":
                     foreach (var d in DefDatabase<IncidentDef>.AllDefsListForReading)
                         if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ") [cat=" + d.category?.defName + "]" + SafetyTag(CheatSafety.IsGameOverIncident(d), CheatSafety.IsHarmlessIncident(d)));

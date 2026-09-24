@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vfe.vikings",
+ "name": "Vanilla Factions Expanded - Vikings",
+ "workshopId": "2231295285",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-12-21",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "VFE Vikings",
+  "VFEV"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Adds two viking tribal factions, pillage and slaver raids, beekeeping and mead, viking furniture/weapons/armor, cryptotech gear, legendary beast hunts and the Freya Fierce storyteller.",
+ "guide": "What it changes\n- Factions: rough clan and savage clan (slavers), plus a player viking clan start.\n- Raids: pillagers steal valuables and throw torches then leave; slavers with wolfhounds try to kidnap colonists.\n- Quests: hunt legendary beasts (fenrir, lothurr, njorun), raid viking tombs, fight an ancient mech (odin).\n- Production: research VFEV_Beekeeping, build the apiary near flowering crops for honey; mead fermenting barrel; sweetrolls recipe. Wooly cows as livestock.\n- Furniture: hearth, rune stone, runed column, hnefatafl table (recreation), training dummy (melee training), funeral pyre.\n- Freya Fierce storyteller: raid restlessness debuff grows unless you do world missions; allows more pawns.\n\nHow to start\n- Research VFEV_Beekeeping, place apiaries near fields/flowers, set up mead barrels.\n- Build training dummies to train melee in tribal starts.\n\nPitfalls\n- Pillage raids set fires: keep firefoam/fire fighting ready, store valuables deep inside.\n- Slaver raids target colonists: draft and keep pawns in a walled area.\n- Legendary beasts are very strong.",
+ "rimling": "- set_research VFEV_Beekeeping; place_blueprints VFEV_Apiary near crops and VFEV_MeadFermentingBarrel; add_bill VFEV_Make_Sweetroll.\n- place_blueprints VFEV_TrainingDummy for melee training, VFEV_Hnefatafl for recreation, VFEV_Hearth for heat.\n- On VFEV_PillageRaid: draft_all, fight fires, protect stockpiles; on VFEV_SlaverRaid: restrict non-fighters with set_allowed_area inside walls.\n- quests to accept/decline legendary hunts after checking strength with get_colonists.\n- get_mod_settings/set_mod_setting for quest multipliers only with player consent.",
+ "keyDefs": [
+  "VFEV_Beekeeping",
+  "VFEV_Apiary",
+  "VFEV_MeadFermentingBarrel",
+  "VFEV_Make_Sweetroll",
+  "VFEV_TrainingDummy",
+  "VFEV_Hearth",
+  "VFEV_Hnefatafl",
+  "VFEV_RuneStone",
+  "VFEV_FuneralPyre",
+  "VFEV_RunedColumn",
+  "VFEV_VikingsClan",
+  "VFEV_VikingsSlaver",
+  "VFEV_PlayerClan",
+  "VFEV-Freya",
+  "VFEV_PillageRaid",
+  "VFEV_SlaverRaid",
+  "VFEV_WoolyCow",
+  "VFEV_Fenrir",
+  "VFEV_Mech_Odin"
+ ],
+ "settings": "Quest frequency multipliers for legendary hunts and structure quests (VFEV_HuntQuestMultiplier, VFEV_StructureQuestMultiplier).",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

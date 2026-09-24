@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vtexe",
+ "name": "Vanilla Textures Expanded",
+ "workshopId": "2016436324",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-20",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VTE",
+  "Vanilla Textures"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Replaces over 450 low-resolution vanilla textures with high-definition vector-drawn sprites aligned with Vanilla Expanded aesthetics.",
+ "rimling": "Passive visual overhaul with no gameplay mechanics, buildings, or actions for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "adamas.hospitalityspa",
+ "name": "Hospitality: Spa",
+ "workshopId": "2971831654",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-09",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Make guests pay for a good time in your pool, hot tub or sauna. Requires either DubsBadHygiene or DubsBadHygiene.Lite to do something!",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

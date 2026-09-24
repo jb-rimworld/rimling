@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vcookestews",
+ "name": "Vanilla Cooking Expanded - Stews",
+ "workshopId": "2134312965",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-02",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VCE - Stews",
+  "VCookE Stews"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds a wood-fired stew pot that cooks nutritious medieval stews over time, nullifying mood penalties from eating insect meat and human flesh.",
+ "rimling": "Research VCE_StewCooking using set_research, build the VCE_StewPot with place_blueprints, and add cooking bills like VCE_CookStewSimple, VCE_CookStewFine, or VCE_CookStewLavish using add_bill.",
+ "keyDefs": [
+  "VCE_StewCooking",
+  "VCE_StewPot",
+  "VCE_CookStewSimple",
+  "VCE_CookStewFine",
+  "VCE_CookStewLavish"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "aruclya.dismissallletters",
+ "name": "Dismiss All Letters",
+ "workshopId": "3679891756",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Dismiss All Letters"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds a button and hotkey to clear all stacked notification letters from the screen simultaneously.",
+ "rimling": "Purely a player UI convenience with nothing for Rimling to operate; Rimling can still read and track active letters programmatically using get_letters.",
+ "compat": {
+  "status": "untested"
+ }
+}

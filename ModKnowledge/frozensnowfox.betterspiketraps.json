@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "frozensnowfox.betterspiketraps",
+ "name": "[FSF] Better Spike Traps",
+ "workshopId": "1459119465",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Better Spike Traps"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Rebalances spike traps to make them more effective and viable defensive structures.",
+ "rimling": "Use place_blueprints to lay out spike traps in perimeter killzones and hallways, and designate to manage construction materials and rebuilding.",
+ "compat": {
+  "status": "untested"
+ }
+}

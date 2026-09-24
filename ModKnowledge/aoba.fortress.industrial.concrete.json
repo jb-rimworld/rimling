@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "aoba.fortress.industrial.concrete",
+ "name": "Industrial concrete",
+ "workshopId": "2888037450",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-14",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "a standalone version of Fortification Industrial Concrete with a new concrete mixer. can still load with Fortification Industrial if you want a power-free concrete production.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=aoba.fortress.industrial.concrete shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

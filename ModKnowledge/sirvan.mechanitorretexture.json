@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "sirvan.mechanitorretexture",
+ "name": "Van's Retexture : Mechanitor",
+ "workshopId": "2943977908",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-10-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Want more vanilla textures for the base game mechanitor gear ? Well you are at the right place!",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

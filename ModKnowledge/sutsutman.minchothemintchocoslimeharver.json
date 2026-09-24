@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "sutsutman.minchothemintchocoslimeharver",
+ "name": "Mincho, The Mint Choco Slime ~ HAR ver.",
+ "workshopId": "2477501851",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-21",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "large",
+ "summary": "========== Info ========== Mod Version : [9.1.0 - 260921] This mod add a mincho race. Mincho is a slime-like race whose whole body is made of mintchoco ice cream.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=sutsutman.minchothemintchocoslimeharver shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

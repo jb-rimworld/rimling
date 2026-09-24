@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "derekbickley.ltocolonygroupsfinal",
+ "name": "[LTO] Colony Groups",
+ "workshopId": "2345493945",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-18",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Colony Groups",
+  "LTO Colony Groups"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Allows organizing the colonist bar into custom hierarchical groups and squads with bulk management options and customizable pawn portraits.",
+ "rimling": "This is a player-facing interface enhancement for the top colonist bar. Rimling can inspect and command pawns directly through get_colonists, draft, draft_all, and set_schedule without interacting with the custom groups.",
+ "compat": {
+  "status": "untested"
+ }
+}

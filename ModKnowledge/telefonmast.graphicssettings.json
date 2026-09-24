@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "telefonmast.graphicssettings",
+ "name": "Graphics Settings+",
+ "workshopId": "1678847247",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-26",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Graphics Settings+",
+  "Graphic Setter"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds custom graphics and rendering settings to configure texture filtering, resolution, and quality for modded textures.",
+ "rimling": "Passive texture and graphics configuration mod with nothing for Rimling to operate in-game; settings can be inspected via get_mod_settings.",
+ "settings": "Configures graphic rendering settings and texture quality enhancements for modded assets.",
+ "compat": {
+  "status": "untested"
+ }
+}

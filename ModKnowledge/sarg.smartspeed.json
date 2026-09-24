@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "sarg.smartspeed",
+ "name": "Smart Speed",
+ "workshopId": "1504723424",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-28",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables ultra-fast 4x game speed without developer mode and lets players customize or disable forced speed slowdowns during events.",
+ "rimling": "Modifies game speed UI and event speed locks passively, with no workbench or map-level defs for Rimling to operate. Use get_mod_settings to inspect configured event speed multipliers.",
+ "settings": "Controls game speed multipliers and whether major events force the game into slower speeds.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "th3fr3d.extendedinjuries",
+ "name": "More Injuries (Continued)",
+ "workshopId": "3348840185",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "More Injuries"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Deepens RimWorld's medical system with realistic injuries, trauma conditions, detailed body part damage, and advanced treatment options including new pharmaceuticals and surgical procedures.",
+ "guide": "Start by unlocking BasicAnatomy and BasicFirstAid at the research bench to access essential medical treatments and stabilization supplies. Set up bills at drug labs and workbenches for Make_SplintBulk, Make_HemostatFive, and Make_SalineBag to keep doctors prepared for complex trauma. Prioritize stabilizing hemorrhaging pawns immediately after battles using CPR and hemostatic agents before moving to long-term procedures like Neurosurgery.",
+ "rimling": "Queue medical research projects using set_research with defs like BasicFirstAid and EmergencyMedicine, and maintain trauma stock by adding craft bills with add_bill for Make_SplintBulk and Make_HemostatFive. Monitor critical trauma conditions with get_pawn and schedule emergency stabilization operations using add_operation.",
+ "keyDefs": [
+  "BasicAnatomy",
+  "BasicFirstAid",
+  "Cpr",
+  "AdvancedFirstAid",
+  "MorphineSynthesis",
+  "EmergencyMedicine",
+  "Neurosurgery",
+  "Make_SalineBag",
+  "Make_SalineBagFive",
+  "Make_SplintBulk",
+  "Make_HemostatFive",
+  "Make_Thoracoscope"
+ ],
+ "settings": "Mod settings allow players to extensively customize injury generation rates, severity thresholds, and specific medical simulation mechanics.",
+ "compat": {
+  "status": "untested"
+ }
+}

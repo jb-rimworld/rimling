@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "frozensnowfox.filthvanisheswithrainandtime",
+ "name": "[FSF] Filth Vanishes With Rain And Time",
+ "workshopId": "1508341791",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-04",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Filth Vanishes With Rain And Time"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Causes all types of filth to wash away in rain or snow and naturally vanish after 14 to 15 days.",
+ "rimling": "Passive hygiene tweak requiring no direct actions; colonists will spend less time cleaning outdoor spaces, allowing reprioritization via set_work_priorities.",
+ "compat": {
+  "status": "untested"
+ }
+}

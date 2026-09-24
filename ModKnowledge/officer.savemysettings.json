@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "officer.savemysettings",
+ "name": "Save My Settings",
+ "workshopId": "3648714184",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows saving and loading storage filter and priority presets across shelves, stockpiles, and different game saves.",
+ "rimling": "Operated primarily through UI window controls on storage buildings, which Rimling can interact with using ui_layout and ui_click. Storage zones and shelves can otherwise still be inspected and configured normally using create_zone and find_things.",
+ "settings": "SMSSettings stores UI window positions and coordinates for schedule, work, policy, and health dialogs.",
+ "compat": {
+  "status": "untested"
+ }
+}

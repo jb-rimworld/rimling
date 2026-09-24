@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vanillavehiclesexpandedtier3",
+ "name": "Vanilla Vehicles Expanded - Tier 3",
+ "workshopId": "3047892432",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-24",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VVE Tier 3",
+  "VVE T3"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds 11 specialized and rare advanced vehicles—ranging from battle tanks and mobile artillery to classic cars, supercars, and helicopters—found as salvageable wrecks on world maps.",
+ "guide": "Vanilla Vehicles Expanded - Tier 3 expands vehicle capabilities by introducing 11 specialized high-tier vehicles, including heavy tanks, rocket artillery, supply trucks, and helicopters. Unlike lower-tier vehicles that are manufactured directly from raw materials, Tier 3 machines cannot be built immediately from blueprints.\n\nHow to start and progress:\n- Locate wrecks on the world map: Tier 3 vehicles spawn as wrecked hulls across encounter maps and world tiles, appearing at higher frequencies along road networks.\n- Recover and restore: Dispatch caravans to locate wrecked buildings such as VVE_BattleTankWreck, VVE_ArtilleryWreck, or VVE_HelicopterWreck, then secure or haul them back to your base to begin reconstruction.\n- Unlock dedicated research: Complete corresponding projects like VVE_BattleTanks, VVE_LightArmoredVehicles, VVE_SelfpropelledArtillery, or VVE_RocketArtillery before or alongside restoring the recovered chassis.\n\nKey mechanics and production:\n- Heavy fire support: Mobile artillery and rocket platforms provide long-range bombardment against mech clusters and enemy siege camps.\n- Armor and reconnaissance: Battle tanks absorb heavy punishment with coaxial weapons, while IFVs and supercars provide fast squad transport.\n- Logistics: Refrigerated trucks preserve perishables on trade routes, and cargo helicopters bypass rough terrain entirely.\n\nPitfalls:\n- Roads matter: Supercars and road vehicles require road connections on the world map to achieve their high travel speeds.\n- Resource demands: Restoring and maintaining these vehicles consumes vast amounts of fuel, steel, and components.\n- Fragility during recovery: Caravanning to haul heavy wrecks leaves transport teams vulnerable to ambushes.",
+ "rimling": "Rimling can use find_things to identify vehicle wrecks like VVE_BattleTankWreck or VVE_ArtilleryWreck on newly generated maps. Use set_research to queue projects like VVE_BattleTanks or VVE_SelfpropelledArtillery, manage restoration orders with add_bill, and direct active combat vehicles during defense using draft, move_to, and attack.",
+ "keyDefs": [
+  "VVE_BattleTankWreck",
+  "VVE_LightArmoredVehicleWreck",
+  "VVE_ArtilleryWreck",
+  "VVE_RocketArtilleryWreck",
+  "VVE_HelicopterWreck",
+  "VVE_CargoHelicopterWreck",
+  "VVE_BattleTanks",
+  "VVE_SelfpropelledArtillery",
+  "VVE_RocketArtillery",
+  "VVE_LightArmoredVehicles",
+  "VVE_SuperCars",
+  "VVE_ClassicCars"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

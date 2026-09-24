@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.starjack",
+ "name": "Vanilla Races Expanded - Starjack",
+ "workshopId": "3531912428",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-20",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Vanilla Races Expanded is a brand new series of mods to enhance Biotech features, add to the storytelling and the world-building of RimWorld, and to introduce new, cool types of xenohumans, complete with their own unique genes, behaviors, mechanics and items. In Vanilla Races Expanded – Starjack, we're expanding the Starjack xenotype into a fully space-adapted species.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

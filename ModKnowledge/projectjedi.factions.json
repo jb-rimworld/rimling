@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "projectjedi.factions",
+ "name": "Star Wars - Factions",
+ "workshopId": "918227266",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-08",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "1.5.0.0 (04-08-2024) C# Programming by Jecrell. C# updates, Art Assets, and XML by Xen.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=projectjedi.factions shows its things; buildable ones work with place_blueprints.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

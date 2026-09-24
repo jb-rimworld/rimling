@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "kingsman.betterluciferium",
+ "name": "Better Luciferium",
+ "workshopId": "3546942212",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7",
+  "1.8",
+  "1.9",
+  "2.0"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Rebalances Luciferium's hediff effects and need parameters to make it more effective.",
+ "rimling": "Rimling can monitor colonist health and addiction needs using get_pawn and manage dosage schedules using set_policy.",
+ "compat": {
+  "status": "untested"
+ }
+}

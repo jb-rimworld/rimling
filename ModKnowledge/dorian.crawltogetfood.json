@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "dorian.crawltogetfood",
+ "name": "Crawl To Get Food",
+ "workshopId": "3678829364",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Crawl To Get Food"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows starving or dehydrated downed colonists to crawl toward reachable food or water sources.",
+ "rimling": "Operates passively through modified pawn think trees and job drivers. Rimling can monitor incapacitated colonists with get_colonists or get_pawn, and unban or relocate food items using forbid and designate.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

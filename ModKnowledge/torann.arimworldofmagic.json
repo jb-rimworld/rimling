@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "packageId": "torann.arimworldofmagic",
+ "name": "A RimWorld of Magic",
+ "workshopId": "1201382956",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-12-28",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RWoM",
+  "A RimWorld of Magic",
+  "Rimworld of Magic"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Large overhaul adding mage and fighter classes (as traits) with leveled abilities, mana, arcane research, enchanting, golems, magical buildings and magic events.",
+ "guide": "A RimWorld of Magic gives some pawns a class trait: mages (fire, ice, lightning, arcanist, paladin, summoner, necromancer, druid, priest, bard, etc.) or fighters (gladiator, sniper, bladedancer, ranger, psionic, death knight, monk...). Classless pawns can later gain one through class tomes or magicyte-based items. Classes gain XP by using abilities and spend points in the class tab on the pawn inspector.\n\nKey mechanics:\n- Mana (mages) and stamina (fighters) power abilities; mana regen depends on level and gear. Casting also trains a skill via the 'magic' work type (TM_Magic) for autocast utility spells.\n- Magicyte: crystal resource found from events/mining; refined and used in crafting and research.\n- Events: mana drain/surge, mana storm, mana sickness, elemental rifts and assaults, wandering lich, demon attacks.\n\nResearch order (typical): arcane fundamentals -> cultivation -> arcane facilities -> magicyte refining -> scribing (advanced, master) -> arcane crafting and magical equipment -> enchanting tiers -> magic circle, mana storage, portals -> arcane forge and forge replication -> golem theory.\n\nBuildings and chains:\n- Gemcrafting table (cut enchantment gems), scribing table (spell/skill scrolls and class tomes), arcane forge (special weapons, manaweave, arcalleum), magic circle and magic focal point (group rituals), Arcane Capacitor and Dimensional Mana Pocket (mana storage), Portal (map-to-map travel), defense pylons, arcane barrier, lightning totem.\n- Golems: build a dormant golem workstation, upgrade it; manage through the Golems main tab.\n\nPitfalls:\n- Undead from necromancers need upkeep; summons/elementals are their own factions.\n- Magic events can be harsh; settings allow tuning challenge.\n- Heavy Harmony patching: conflicts with other combat/death mods possible (it patches pawn death and mental state start).\n- AI casting for colonists can waste mana; toggle per ability via gizmos.",
+ "rimling": "Rimling can identify gifted pawns via get_colonists/get_pawn (class traits), queue research with set_research (TM_ArcaneFundamentals, TM_MagicScribing, TM_Enchanting, TM_GolemCraftRD), place TableMagicPrinter, TableGemcutting, TableArcaneForge, TableMagicCircle, TM_ArcaneCapacitor or DefensePylon with place_blueprints, and add bills like TM_MakeManaweave, TM_MakeArcalleum, CutMinorMPGem. Enable TM_Magic work with set_work_priorities for mages. Cast or toggle autocast abilities using list_gizmos/use_gizmo on drafted pawns. Class point spending (pawn inspector class tab) and the Golems tab need the player or ui_layout/ui_click. Tune xpMultiplier, AICasting, challenge values via get_mod_settings/set_mod_setting. Note: it also patches Pawn.Kill and TryStartMentalState, like Rimling.",
+ "keyDefs": [
+  "TM_Magic",
+  "TM_ArcaneFundamentals",
+  "TM_MagicScribing",
+  "TM_Enchanting",
+  "TM_ArcaneForging",
+  "TM_GolemCraftRD",
+  "TM_Portals",
+  "TableMagicPrinter",
+  "TableGemcutting",
+  "TableArcaneForge",
+  "TableMagicCircle",
+  "TableSmallMagicCircle",
+  "TM_ArcaneCapacitor",
+  "TM_DimensionalManaPocket",
+  "TM_Portal",
+  "DefensePylon",
+  "TM_MakeManaweave",
+  "TM_MakeArcalleum",
+  "CutMinorMPGem",
+  "TM_GolemButton"
+ ],
+ "tabs": [
+  "golems"
+ ],
+ "settings": "Settings control XP and need multipliers, class spawn chances, AI casting behaviour, event challenge levels (rift, demon, lich), undead upkeep and auto-created areas.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix); Verse.Pawn::Kill (Prefix)); no conflict seen so far."
+ }
+}

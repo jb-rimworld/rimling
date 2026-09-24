@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "zetrith.prepatcher",
+ "name": "Prepatcher",
+ "workshopId": "2934420800",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "library",
+ "size": "small",
+ "summary": "A core modding library and mod manager framework providing advanced early assembly patching and PrepatcherAPI support.",
+ "rimling": "A backend library with nothing to operate in-game. Rimling can verify its presence using list_mods.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

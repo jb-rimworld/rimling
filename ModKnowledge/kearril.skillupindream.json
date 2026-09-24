@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "kearril.skillupindream",
+ "name": "Skill up In dream",
+ "workshopId": "3608567129",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows colonists to gain skill experience passively while sleeping.",
+ "rimling": "Passive mod with nothing directly to operate. Rimling can adjust pawn sleep schedules using set_schedule to optimize dream training and rest time.",
+ "compat": {
+  "status": "untested"
+ }
+}

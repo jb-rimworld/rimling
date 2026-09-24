@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "tammybee.predatorhuntalert",
+ "name": "Predator Hunt Alert",
+ "workshopId": "1537786185",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-09",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Alert when the colonists or pets are targeted by carnivorous beasts. This MOD is powered by Harmony Patch Library.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

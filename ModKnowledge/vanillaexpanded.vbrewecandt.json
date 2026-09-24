@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vbrewecandt",
+ "name": "Vanilla Brewing Expanded - Coffees and Teas",
+ "workshopId": "2275449762",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-03",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VBE - Coffees and Teas",
+  "VBE Coffees and Teas"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces 17 types of coffee and tea with unique hediff buffs, warming effects, and dedicated brewing equipment.",
+ "guide": "Vanilla Brewing Expanded - Coffees and Teas adds a dedicated beverage production chain focused on hot and cold caffeinated drinks, each providing specific hediffs, mood enhancements, and temperature comfort.\n\nHow to start:\n- Research espresso machine (VBE_EspressoMachine) at a research bench to unlock modern brewing equipment and recipes.\n- Construct an espresso machine (VBE_EspressoMachineBuilding) in a dining room, kitchen, or recreation area connected to power.\n- Grow tea plants and coffee bushes to harvest tea leaves and coffee beans.\n\nProduction and recipes:\n- Brew quick morning drinks like fast tea (VBE_MakeTeaFast) and espresso coffee (VBE_MakeCoffeeFast) for fast work and recreation boosts.\n- Produce specialty beverages like breakfast tea (VBE_MakeBlackTea), latte coffee (VBE_BrewLatteCoffee), mocha coffee (VBE_BrewMochaCoffee), and yuenyeung (VBE_MakeYuenYeung) for stronger positive thoughts.\n- Advanced and niche recipes include warming irish coffee (VBE_BrewIrishCoffee), refreshing kombucha (VBE_MakeKombucha), and cannibal coffee (VBE_BrewCannibalCoffee) for cannibal colonies.\n- Cross-mod integration allows brewing lemonade (VBE_MixLemonade) with Vanilla Plants Expanded lemons, as well as mint-infused beverages with Vanilla Cooking Expanded.\n\nInteractions and pitfalls:\n- Drinks provide valuable hypothermia resistance and temperature insulation, making them vital in cold climates.\n- Excessive caffeine consumption can build tolerance or dependency if drug policies are not configured properly.\n- Ensure coffee beans and tea leaves are properly stored indoors to prevent deterioration before brewing.",
+ "rimling": "Use set_research to prioritize VBE_EspressoMachine, place_blueprints to build the VBE_EspressoMachineBuilding, and add_bill or modify_bill to automate coffee and tea production. Manage pawn consumption schedules and dependencies using set_policy.",
+ "keyDefs": [
+  "VBE_EspressoMachineBuilding",
+  "VBE_EspressoMachine",
+  "VBE_MakeTeaFast",
+  "VBE_MakeBlackTea",
+  "VBE_MakeCoffeeFast",
+  "VBE_BrewLatteCoffee",
+  "VBE_BrewMochaCoffee",
+  "VBE_BrewIrishCoffee",
+  "VBE_BrewCannibalCoffee",
+  "VBE_MakeKombucha",
+  "VBE_MakeYuenYeung",
+  "VBE_MixLemonade"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

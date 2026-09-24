@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "andromeda.stackgap",
+ "name": "Stack gap",
+ "workshopId": "3071298014",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-21",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "designed to carefully set up your storages",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

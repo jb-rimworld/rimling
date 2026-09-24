@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "wenders.moreinjuries.organbridge",
+ "name": "More Injuries: Organ Failure",
+ "workshopId": "3733035523",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Bridges organ-failure conditions into realistic medical pathology, introducing critical life support kits and surgical procedures to sustain dying pawns.",
+ "guide": "Craft essential medical supplies like airway kits, dialysis kits, and ECMO circuits before medical emergencies occur. When colonists suffer organ failure, immediately schedule operations such as mechanical ventilation to stabilize their condition. Maintain skilled medical staff and clean hospital rooms, as failing life-support surgeries can result in rapid patient death.",
+ "rimling": "Rimling can schedule craft bills at medical workbenches using add_bill for MIFB_MakeAirwayKit, MIFB_MakeDialysisKit, MIFB_MakeLiverSupportKit, or MIFB_MakeECMOKit, and apply emergency operations with add_operation using MIFB_EstablishMechanicalVentilation.",
+ "keyDefs": [
+  "MIFB_MakeAirwayKit",
+  "MIFB_MakeDialysisKit",
+  "MIFB_MakeLiverSupportKit",
+  "MIFB_MakeECMOKit",
+  "MIFB_EstablishMechanicalVentilation"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

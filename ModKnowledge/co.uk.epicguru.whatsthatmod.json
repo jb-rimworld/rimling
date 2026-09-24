@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "co.uk.epicguru.whatsthatmod",
+ "name": "What's That Mod",
+ "workshopId": "2258431182",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-22",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "WTM"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Appends the name of the originating mod to tooltips and inspection cards for items, buildings, animals, and recipes. Helps players identify which mod introduced specific content into their game.",
+ "rimling": "This is an informational interface mod with no actionable components for Rimling to operate. Label styling, formatting, and mod exclusions can be inspected or altered using get_mod_settings.",
+ "settings": "Settings provide extensive options for label formatting, font styling, colors, blank lines, patch detection, Combat Extended compatibility, and mod or def type exclusions.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "sandy.rpgstyleinventory.avilmask.revamped",
+ "name": "RPG Style Inventory Revamped",
+ "workshopId": "2478833213",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-17",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RPG Style Inventory Revamped",
+  "RPG Inventory"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Redesigns the colonist gear tab into an RPG-style paperdoll layout with dedicated equipment slots for apparel and weapons.",
+ "rimling": "This is a visual interface replacement for the colonist gear tab with no items or buildings to operate; Rimling can inspect colonist apparel, weapons, and inventory normally using get_pawn.",
+ "compat": {
+  "status": "untested"
+ }
+}

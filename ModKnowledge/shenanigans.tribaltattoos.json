@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "shenanigans.tribaltattoos",
+ "name": "Tribal Tattoos",
+ "workshopId": "2782262247",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-16",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "This mod adds tattoos with a tribal theme.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

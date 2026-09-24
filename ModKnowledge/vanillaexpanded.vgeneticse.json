@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vgeneticse",
+ "name": "Vanilla Genetics Expanded",
+ "workshopId": "2801160906",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-01",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VGE",
+  "Vanilla Genetics Expanded",
+  "Genetic Rim"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Genetic engineering overhaul (successor of Genetic Rim): extract animal genomes, incubate quality-rated hybrid animals in electrowombs, craft animal-derived human implants, and pursue an Archocentipede ending.",
+ "guide": "What it changes:\n- New Genetics architect tab, a Genetics work type (GR_Genetics) and six research projects.\n- Over 200 hybrid animals (e.g. bearodile, boomsnake, muffalokomodo, wolfsnake) with a hybrid quality system; failed experiments create fleshlings or spreading flesh growth.\n- Abandoned lab quests provide rare equipment; a roaming monstrosities faction/incident can raid you.\n\nHow to start (research order):\n- GR_GeneticAlteration, then GR_GeneticEngineering, GR_GeneticDuplication, GR_HybridImplantology, GR_GeneticCompatibility, GR_GeneticMechahybridization.\n- Build tissue grinder (GR_TissueGrinder) to get genetic material from corpses, genome extractor table (GR_GeneticExtractionTable) to make genomes, genetics tinkering table (GR_GeneticsTinkeringTable) for genoframes/boosters.\n- Genomorpher (GR_GenePod) combines two genomes plus a genoframe into a growth cell; electrowomb (GR_ElectroWomb, large: GR_LargeElectroWomb) incubates it into a hybrid.\n- Nutrient vat (GR_NutrientVat) and DNA storage bank (GR_DNAStorageBank) support production; implant augmentator (GR_TissueGrowingVat) makes human implants such as bear claws (GR_CraftBearClaws).\n\nKey chains:\n- Corpses -> tissue grinder -> genomes -> genomorpher (+genoframe, optional booster) -> electrowomb -> hybrid.\n- Late game: mechahybridizer/mechafuse and antenna for mechanoid hybrids; archowomb and archocentipede former for the ending.\n\nPitfalls:\n- Failure rate is real; keep incubators away from bedrooms because flesh growth spreads.\n- Hybrids are often not trainable/fertile unless settings allow it; they eat a lot.\n- Womb/growth-cell alerts need power; outages kill embryos.",
+ "rimling": "- set_research through the GR_ chain; place_blueprints GR_TissueGrinder, GR_GeneticExtractionTable, GR_GeneticsTinkeringTable, GR_GenePod, GR_ElectroWomb in a powered lab room.\n- set_work_priorities for the GR_Genetics work type on a skilled researcher/crafter.\n- add_bill on the tables for genomes, genoframes and implants (e.g. GR_CraftBearClaws); add_operation to install implants.\n- Genomorpher/womb selections use gizmos (Command_SetGenomeList, Command_SetAnimalList, Command_SetParagonList): list_gizmos/use_gizmo; fallback ui_click.\n- get_alerts for womb/growth cell warnings; draft_all against flesh growth or monstrosities.",
+ "keyDefs": [
+  "GR_GeneticAlteration",
+  "GR_GeneticEngineering",
+  "GR_GeneticDuplication",
+  "GR_HybridImplantology",
+  "GR_GeneticCompatibility",
+  "GR_GeneticMechahybridization",
+  "GR_TissueGrinder",
+  "GR_GeneticExtractionTable",
+  "GR_GeneticsTinkeringTable",
+  "GR_GenePod",
+  "GR_ElectroWomb",
+  "GR_LargeElectroWomb",
+  "GR_NutrientVat",
+  "GR_TissueGrowingVat",
+  "GR_DNAStorageBank",
+  "GR_Mechahybridizer",
+  "GR_ArchoWomb",
+  "GR_ArchocentipedeFormer",
+  "GR_Genetics",
+  "GR_FleshGrowth_Building"
+ ],
+ "tabs": [
+  "Genetics"
+ ],
+ "settings": "Settings adjust genomorpher/womb speed, failure rate, quest and raid rates, hybrid fertility/controllability, and disable alerts or hybrid raids.",
+ "compat": {
+  "status": "untested"
+ }
+}

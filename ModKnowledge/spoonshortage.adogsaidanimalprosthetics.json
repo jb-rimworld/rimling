@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "spoonshortage.adogsaidanimalprosthetics",
+ "name": "A Dog Said... Animal Prosthetics",
+ "workshopId": "746425621",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-24",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "ADS",
+  "A Dog Said"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds craftable prosthetics, bionic implants, and surgical operations for animals to replace missing limbs and heal chronic wounds.",
+ "guide": "Research SimpleAnimalProsthetics after electricity to construct the TableAnimalProsthetics workbench. Add bills at the workbench to craft animal prosthetics, or buy them from traders. Use medical bills on injured animals to install replacement limbs, and research AnimalHeal to cure chronic scars with high medical skill and normal medicine.",
+ "rimling": "Queue research projects using set_research for SimpleAnimalProsthetics, AnimalBionics, or AnimalHeal. Place the workbench with place_blueprints for TableAnimalProsthetics, manage crafting with add_bill, and install prosthetics onto animals using add_operation.",
+ "keyDefs": [
+  "TableAnimalProsthetics",
+  "SimpleAnimalProsthetics",
+  "AnimalBionics",
+  "AnimalHeal",
+  "InstallSimpleProstheticTailAnimal",
+  "InstallPowerClawAnimal",
+  "InstallPegLegAnimal",
+  "InstallSimpleProstheticLegAnimal",
+  "InstallBionicLegAnimal"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

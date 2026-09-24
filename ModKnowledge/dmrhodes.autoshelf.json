@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "dmrhodes.autoshelf",
+ "name": "Autoshelf",
+ "workshopId": "3665367665",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Autoshelf",
+  "Auto Selling Shelf"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds an automated refrigerated shelf that converts stored items into silver by automatically launching transport pod shipments once value thresholds are met.",
+ "rimling": "Rimling can place the unit with place_blueprints using defName autoshelf and monitor stored goods with find_things. Hauling jobs to keep the shelf supplied can be prioritized using set_work_priorities, and mod parameters can be checked with get_mod_settings.",
+ "keyDefs": [],
+ "settings": "AutoshelfSettings allows configuring minimum shipment value thresholds, launch fees, and operational parameters.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

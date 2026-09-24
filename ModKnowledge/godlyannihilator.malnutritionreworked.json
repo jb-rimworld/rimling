@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "godlyannihilator.malnutritionreworked",
+ "name": "Malnutrition Reworked",
+ "workshopId": "2898001855",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Reworks the malnutrition hediff to progress three times slower toward death while imposing progressively harsher physical debuffs.",
+ "rimling": "Rimling can monitor pawn malnutrition progression using get_colonists, get_pawn, or get_alerts to ensure starving colonists and prisoners receive food before severe debuffs take hold.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

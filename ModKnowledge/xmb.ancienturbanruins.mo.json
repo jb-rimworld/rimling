@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "xmb.ancienturbanruins.mo",
+ "name": "Ancient urban ruins",
+ "workshopId": "3316062206",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-20",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "large",
+ "summary": "This mod offers a variety of urban exploration experiences and maps, featuring an extensive collection of architectural and debris art assets, and includes a system for importing floor plans and generating quest maps.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=xmb.ancienturbanruins.mo shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

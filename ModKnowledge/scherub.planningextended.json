@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "scherub.planningextended",
+ "name": "Planning Extended",
+ "workshopId": "2877392159",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "This mod adds a more advanced planning menu. Features - Draw colored designations, such as walls, doors, objects and floors - Use different shapes, e.g.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

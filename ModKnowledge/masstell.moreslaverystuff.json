@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "masstell.moreslaverystuff",
+ "name": "More Slavery Stuff",
+ "workshopId": "3530586159",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "More Slavery Stuff"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Expands slavery ideoligion mechanics with new precepts and thoughts, and allows free colonists to share beds with slaves.",
+ "rimling": "No special tools needed to operate this mod. Rimling can inspect colonist and slave thoughts using get_pawn and check room bed assignments with get_rooms.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

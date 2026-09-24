@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "matvey24.fpsstabilizer",
+ "name": "FPS Stabilizer",
+ "workshopId": "3318922522",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-13",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "RimWorld mod that overrides \"worst allowed fps\" from 22 fps to 60. This softly reduces amount of ticks per frame to stabilize FPS in cost of slightly lower TPS The value \"60\" is editable in settings.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger00.modsettingsoverrides",
+ "name": "Mod Settings Overrides",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enforces preconfigured settings and quality presets for external mods like Trade Price Fix and Quality Factors automatically on launch.",
+ "rimling": "This mod works passively on startup and introduces no buildings or pawns to control. Rimling can read get_mod_settings to see enforced trade price bounds and active quality presets.",
+ "settings": "Configures trade price floor and ceiling enforcement, Quality Factors presets ranging from Minimal to Cheat, and custom xenotype isolation options.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

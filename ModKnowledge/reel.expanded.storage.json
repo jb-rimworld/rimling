@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "reel.expanded.storage",
+ "name": "Reel's Expanded Storage",
+ "workshopId": "3237638097",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-23",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "!!! Requires Adaptive Storage Framework !!!",
+ "rimling": "Automatic entry from the mod files: list_defs mod=reel.expanded.storage shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

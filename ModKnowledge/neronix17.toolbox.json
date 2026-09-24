@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "neronix17.toolbox",
+ "name": "Tabula Rasa",
+ "workshopId": "1660622094",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-24",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Tabula Rasa",
+  "O21 Toolbox",
+  "Toolbox"
+ ],
+ "category": "library",
+ "size": "small",
+ "summary": "Tabula Rasa (formerly [O21] Toolbox) is a code library used mostly by Neronix17's Outpost 21 mods and a few others. On its own it adds almost no gameplay.",
+ "guide": "What it is\nTabula Rasa is a library. It gives other mods reusable code: building and item comps, extra apparel layers, shield status gizmos, float-menu gizmo buttons, hediff helpers, placement rules and small UI windows. Most of its effects only appear when a mod that depends on it is also active, for example the Outpost 21 mods and several race and faction mods.\n\nWhat players notice\n- An update-news popup that shows changelogs of mods using the library. It can be turned off in settings.\n- Extra apparel layers and shield bars that come from dependent mods.\n- A setting that controls how often modded races replace human pawns in spawns (onlyReplaceHumans, per-race on/off and weights).\n- Options such as a xenotype editor menu button, making gizmo rows smaller, and keeping the Empire from turning hostile for selected factions.\n- An occasional special-occasion greeting, which can be turned off.\n\nHow to use it\nKeep it loaded above the mods that need it. It has no research, buildings or production chains.\n\nPitfalls\n- Do not remove it mid-save while dependent mods are active.\n- If race spawns look odd (too many or too few alien pawns), check the race spawning settings here first.\n- If the Empire behaves differently than expected, the Empire hostility options here may be the cause.",
+ "rimling": "Tabula Rasa has nothing to build or research, so Rimling mostly helps with settings and diagnosis:\n- get_mod_settings on neronix17.toolbox to read race spawning weights, update news, special occasions, gizmo row height and the Empire hostility options.\n- set_mod_setting to switch off update news (modUpdates) or special occasions (specialOccasions), or to change onlyReplaceHumans, if the player asks.\n- list_mods to find which active mods depend on it, then look up those mods' knowledge for real gameplay.\n- Shield bars and float-action buttons from dependent mods appear as gizmos. Use list_gizmos/use_gizmo on the pawn or building.\n- The per-race spawning tables in the settings window are easier to edit by hand or through ui_layout/ui_click.",
+ "settings": "Settings cover race spawn replacement (only replace humans, per-race toggles and weights), mod update news, special occasions, the xenotype editor menu, gizmo row height, smaller orders, and preventing Empire hostility for chosen factions.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

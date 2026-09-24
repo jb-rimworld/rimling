@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "ferny.progressionagriculture",
+ "name": "Progression: Agriculture",
+ "workshopId": "3418017359",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Integrates agriculture mods into the standard tech progression, adding seed packing spots, workbenches, and agricultural research projects.",
+ "guide": "Place a SeedPackingCraftingSpot early on to bundle seeds before formal research. Research Ferny_SeedPackingBench to build a proper SeedPackingBench for more efficient work, and unlock Ferny_Millstone for milling crops. Maintain a continuous bill queue at the seed packing bench to ensure crop supplies are ready for planting seasons.",
+ "rimling": "Use set_research to queue Ferny_SeedPackingBench and Ferny_Millstone, place_blueprints for SeedPackingCraftingSpot or SeedPackingBench, and add_bill or modify_bill to automate seed packing work. Mod settings can be inspected with get_mod_settings.",
+ "keyDefs": [
+  "SeedPackingBench",
+  "SeedPackingCraftingSpot",
+  "Ferny_SeedPackingBench",
+  "Ferny_Millstone"
+ ],
+ "settings": "Settings provide configuration for dynamic seed icons and progression rules.",
+ "compat": {
+  "status": "untested"
+ }
+}

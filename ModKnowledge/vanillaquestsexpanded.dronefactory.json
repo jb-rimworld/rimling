@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "vanillaquestsexpanded.dronefactory",
+ "name": "Vanilla Quests Expanded - Drone Factory",
+ "workshopId": "3733951755",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-02",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "large",
+ "summary": "In the Drone Factory mod, players are thrust into a rust-choked industrial conflict as the planet’s dormant war machines mysteriously blink back to life. The escalating crisis begins with expeditions into derelict drone scrapyards - valuable but perilous dens of discarded military hardware.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=vanillaquestsexpanded.dronefactory shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

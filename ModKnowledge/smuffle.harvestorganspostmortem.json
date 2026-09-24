@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "packageId": "smuffle.harvestorganspostmortem",
+ "name": "Harvest Organs Post Mortem Continued",
+ "workshopId": "1204502413",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "HOPM"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Allows colonists to harvest organs and bionics from freshly dead humanoid and animal corpses at a dedicated autopsy table.",
+ "guide": "Research BasicAutopsy first to construct the TableAutopsy and unlock basic organ butchering, then advance to AdvancedAutopsy, GlitterworldAutopsy, or AnimalAutopsy for higher extraction success and bionic recovery. Keep corpses frozen or refrigerated to prevent rotting before processing. Ensure a steady supply of medicine for higher-tier autopsies, and monitor colonist mood if organ-harvesting thought penalties apply.",
+ "rimling": "Use place_blueprints with TableAutopsy to build the autopsy station, set_research to queue BasicAutopsy through GlitterworldAutopsy, and add_bill or modify_bill on TableAutopsy with recipes like AutopsyBasic, AutopsyAdvanced, AutopsyGlitterworld, or AutopsyAnimal to automate corpse harvesting. Check get_mod_settings to verify harvest success rates and penalties.",
+ "keyDefs": [
+  "TableAutopsy",
+  "BasicAutopsy",
+  "AdvancedAutopsy",
+  "GlitterworldAutopsy",
+  "AnimalAutopsy",
+  "AutopsyBasic",
+  "AutopsyAdvanced",
+  "AutopsyGlitterworld",
+  "AutopsyAnimal",
+  "BurnBodyParts"
+ ],
+ "settings": "Configures organ harvest success rates, medicine consumption, and mood penalties for performing autopsies.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

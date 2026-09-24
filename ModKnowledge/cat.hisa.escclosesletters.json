@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "cat.hisa.escclosesletters",
+ "name": "Esc Closes Letters",
+ "workshopId": "3690191745",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Allows letter popups to be closed using the Cancel (Esc) and Accept keys or by clicking outside the letter window.",
+ "rimling": "Purely a player interface convenience with no in-game mechanics for Rimling to operate; letters can still be inspected normally via get_letters.",
+ "settings": "Controls whether Cancel, Accept, clicking outside, or specific action options dismiss or postpone letters.",
+ "compat": {
+  "status": "untested"
+ }
+}

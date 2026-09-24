@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "meltup.beautifuloutdoors",
+ "name": "Beautiful Outdoors",
+ "workshopId": "2011794898",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-18",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Increases the beauty values of outdoor terrain, grass, bushes, and trees so pawns gain positive mood from observing natural scenery.",
+ "rimling": "Operates passively through XML beauty patches on nature and terrain; Rimling can use get_rooms and get_colonists to monitor pawns' beauty needs and outdoor mood impressions.",
+ "compat": {
+  "status": "untested"
+ }
+}

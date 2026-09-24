@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "ebsg.framework",
+ "name": "EBSG Framework",
+ "workshopId": "3112549163",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-15",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "EBSG Framework",
+  "EBSG"
+ ],
+ "category": "framework",
+ "size": "medium",
+ "summary": "Provides core C# functionality, custom pawn stats, and gene mechanics supporting the Expanded Biotech Style Genes series and modded abilities.",
+ "guide": "Serves as the core code foundation for the Expanded Biotech Style Genes series, enabling custom pawn stat multipliers and gene-locked equipment. Construct the EBSG_FlightPod when pawn flight capabilities are enabled to allow rapid transit across maps. Monitor pawn stat shifts and custom need rates when configuring xenotype designs.",
+ "rimling": "Monitor custom needs and pawn stat factors using get_pawn, construct framework structures like EBSG_FlightPod using place_blueprints, and trigger flight or ability actions using list_gizmos and use_gizmo. Framework toggles can be inspected using get_mod_settings.",
+ "keyDefs": [
+  "EBSG_FlightPod",
+  "EBSG_HungerRateFactor",
+  "EBSG_ComfortRiseRate",
+  "EBSG_ComfortFallRate",
+  "EBSG_BeautyRiseRate",
+  "EBSG_BeautyFallRate",
+  "EBSG_MoodRiseRate",
+  "EBSG_MoodFallRate",
+  "EBSG_JoyRiseRate",
+  "EBSG_IndoorsRiseRate",
+  "EBSG_IndoorsFallRate"
+ ],
+ "settings": "Provides framework-level configuration toggles for gene systems and features.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

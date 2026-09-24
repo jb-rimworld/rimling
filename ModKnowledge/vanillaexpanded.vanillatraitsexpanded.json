@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vanillatraitsexpanded",
+ "name": "Vanilla Traits Expanded",
+ "workshopId": "2296404655",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-12",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VTE",
+  "Vanilla Traits Expanded"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds about 55 new character traits (stat boosts, quirks and new behaviours) with custom thoughts and mental states, and an option to disable any trait from spawning.",
+ "guide": "What it changes\nVanilla Traits Expanded (VTE) adds traits that pawns can roll at generation like vanilla ones. There is nothing to build or research; the mod changes how you should assign work, rooms and equipment per pawn. Many traits have unique mechanics via their own thoughts, mental states and jobs.\n\nUseful traits (put them to work)\n- Prodigy, eccentric, academian: better research (academian also medicine/tending).\n- Groundbreaker: faster, more efficient construction and mining.\n- Gastronomist: beautiful, tasty meals that rarely cause food poisoning; make them cook.\n- Perfectionist: higher quality crafts but slower; can get upset when failing to meet standards (low quality or unfinished items).\n- Ecologist, menagerist: better at plants/animals, menagerist likes many animals and tames/trains well.\n- Tycoon: better trade prices; make them the negotiator.\n- Martial artist (disarming special move), drunken master (melee bonus while drunk), brave (pain tolerance, slower to break).\n- Neat (enjoys cleaning, no mess), iron stomach, thick skinned (slower bleeding), heat/cold inclined, wanderlust (fast caravan travel, foraging).\n\nProblem traits (manage them)\n- Technophobe: refuses research, may tantrum at machines, enjoys killing mechanoids. Keep off research.\n- Kleptomaniac: steals, even from guests; watch it around traders.\n- Rebel works slower when forced; submissive works normally only when ordered (drafted/prioritised) and is slower otherwise.\n- Absent-minded drops tasks randomly; clumsy gets small injuries; big-boned breaks chairs; slob makes a mess; thin skinned bleeds heavily.\n- Coward flees or hides in danger; heavy sleeper won't wake for defence; insomniac sleeps rarely and moves slowly.\n- Lush/stoner need alcohol/smokeleaf; set a drug policy that allows it.\n- Mad surgeon wants organ harvesting regularly, otherwise unrest; squeamish vomits near blood/corpses; anxious avoids gatherings; schizoid bottles up and breaks suddenly; world weary is hard to befriend; vengeful is happier when rivals die.\n- Animal lover refuses butchering and suffers when animals die; animal hater the opposite; cat/dog person prefer one pet type.\n- Snob loves art and royalty; refined palate only enjoys fine or lavish meals; couch potato wants television; fun-loving keeps party joy longer; ocean/mountain lover want coast/mountain maps.\n\nInteractions\n- Works with vanilla ideology/drug policies and any mod that uses traits. Other mods' traits can also be disabled via the settings.\n- Requires Vanilla Expanded Framework and Harmony.\n\nPitfalls\n- Disabling a trait in settings only stops it from appearing; existing pawns keep it.\n- Several traits add new mental breaks (e.g. technophobe tantrum, panic freezing), so watch mood more closely.",
+ "rimling": "Rimling can read traits with get_colonists/get_pawn and turn them into work assignments with set_work_priorities: VTE_Gastronomist on cooking, VTE_Groundbreaker on construction/mining, VTE_Prodigy/VTE_Eccentric/VTE_Academian on research (VTE_Academian also doctor), VTE_Ecologist on plants, VTE_Menagerist on handling, VTE_Tycoon as trade negotiator (trade tool). It should keep VTE_Technophobe off research, VTE_AnimalLover off butchering, VTE_Squeamish away from surgery/butchering, and VTE_Perfectionist on high-value crafting only. It can adjust drug policies with set_policy for VTE_Lush/VTE_Stoner, watch VTE_Kleptomaniac around visitors, and schedule VTE_Insomniac/VTE_HeavySleeper differently with set_schedule. Use get_alerts/get_letters to catch trait mental breaks. Disabling traits is in the Vanilla Expanded Framework settings (check get_mod_settings); a custom checklist window may need the player or ui_* fallback.",
+ "keyDefs": [
+  "VTE_Prodigy",
+  "VTE_Academian",
+  "VTE_Eccentric",
+  "VTE_Groundbreaker",
+  "VTE_Gastronomist",
+  "VTE_Perfectionist",
+  "VTE_Tycoon",
+  "VTE_Ecologist",
+  "VTE_Menagerist",
+  "VTE_MartialArtist",
+  "VTE_DrunkenMaster",
+  "VTE_Brave",
+  "VTE_Neat",
+  "VTE_Technophobe",
+  "VTE_Kleptomaniac",
+  "VTE_Coward",
+  "VTE_MadSurgeon",
+  "VTE_Lush",
+  "VTE_Stoner",
+  "VTE_Schizoid"
+ ],
+ "settings": "A mod options menu lets you disable any trait (from this mod, vanilla or other mods) so it no longer spawns; existing pawns keep theirs.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix)); no conflict seen so far."
+ }
+}

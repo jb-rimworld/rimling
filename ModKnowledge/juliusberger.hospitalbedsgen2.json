@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger.hospitalbedsgen2",
+ "name": "Hospital Beds Gen 2 - Fast Regen in new",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "HBG2"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds single, double, and royal tiers of medical beds featuring guaranteed code-level regeneration, infection treatment, and surgery bonuses.",
+ "guide": "Start with herbal beds unlocked through Complex Furniture, upgrading to robotic beds at Microelectronics and cybernetic beds with Fabrication. Use double and royal medical variants to allow couples and nobility to receive accelerated medical treatment without losing comfort. Enable cheat beds in mod settings if instant access to archotech miracle beds is desired without research.",
+ "rimling": "Queue construction of miracle beds using place_blueprints with HBG2_CheatBed or HBG2_CheatBedDouble, track patient recovery with get_pawn and get_colonists, and review healing multipliers using get_mod_settings.",
+ "keyDefs": [
+  "HBG2_CheatBed",
+  "HBG2_CheatBedDouble"
+ ],
+ "settings": "Adjusts healing multipliers for wounds, infections, immunity, and surgeries, and toggles cheat bed availability, permanent injury cures, and vanilla bed replacement.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

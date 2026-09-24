@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "packageId": "ebsg.aio",
+ "name": "Expanded Biotech Style Genes - All in One",
+ "workshopId": "3020821838",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "EBSG",
+  "EBSG AIO",
+  "Expanded Biotech Style Genes"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds more than 600 stat-tuning genes in Biotech style, including sleep and eating speed, carry capacity, hemogen gain, acid/frostbite resistance, pain, work productivity and social genes. Contains no buildings, items or research.",
+ "guide": "Expanded Biotech Style Genes All in One (EBSG AIO) combines alite's single EBSG gene mods into one package. It only adds genes (GeneDefs), their hediffs and thoughts, plus patches that fit them into gene categories. It adds no buildings, items, research or main tabs. Everything goes through the normal Biotech gene system.\n\nWhat it adds\n- Stat ranges vanilla lacks, usually in tiers from super/hyper low to super/hyper high. Examples: carry capacity, sleep recovery speed (fast/slow sleeper), eating speed, hemogen gain or loss, lifespan, food, capacities, mental fortitude (stubborn/nervous), constant pain, and extra damage types (acid and frostbite: weakness, vulnerable, resistance, immune).\n- Productivity genes for construction, herding, hunting, caring, foraging, hacking, piloting, burrowing and curiosity, plus shooting/brawler violence genes and social genes (convincing, suave, terrifying).\n- Some \"incapable\" genes (for example construction incapable) disable a work type.\n- Innate psychic genes (amplifier, harmonizer, insulation, reader) and psychite reliance.\n\nHow to play with it\n- Follow the vanilla Biotech path: research Xenogermination, build a gene extractor, gene bank and gene assembler, and collect genepacks from traders, quests and extraction.\n- Genes also show up on randomly generated xenotype pawns and in the xenotype editor at game start, so you can design custom starting xenotypes.\n- Positive tiers cost more complexity and metabolism; negative tiers give metabolism back. Mixing them is the main tuning lever.\n\nInteractions\n- Built-in compatibility folders for Anomaly, Alpha Genes, Vanilla Factions/Expanded, Superhero Genes and Cryo Weapons patch those mods' xenotypes and damage types.\n- Do not run the single EBSG gene mods next to this pack; the author says it can cause issues. Replace them with this one.\n- Carry capacity genes change caravan and hauling capacity; sleep and eating speed genes change how long pawns stay off work.\n\nPitfalls\n- Constant pain genes permanently add pain hediffs; stack them with pain-blocking genes or painkillers.\n- Incapable genes quietly remove work types. Check work tabs after implanting.\n- With this many genes, genepacks become very diverse. Filter the gene assembler by category.",
+ "rimling": "- get_pawn shows a colonist's EBSG genes (for example EBSG_ConstructionIncapable, EBSG_AcidImmune, EBSG_HyperFastSleeper) and resulting stats. Use it to explain why a pawn works, sleeps or eats faster or slower.\n- After implanting, check for incapable genes and fix set_work_priorities; adjust set_schedule for fast/slow sleepers.\n- Pawns with acid or frostbite weakness: plan apparel (set_policy) and avoid cold biomes or acid attackers.\n- list_defs mod=ebsg.aio type=gene to search genes by name when the player plans a xenotype.\n- find_things for genepacks and their contents in gene banks.\n- Designing a xenogerm in the gene assembler and the xenotype editor are vanilla windows: the player or ui_layout/ui_click must do it.",
+ "keyDefs": [
+  "EBSG_AcidImmune",
+  "EBSG_AcidResistance",
+  "EBSG_AcidWeakness",
+  "EBSG_FrostbiteImmune",
+  "EBSG_FrostbiteResistance",
+  "EBSG_HighCarryCapacity",
+  "EBSG_SuperHighCarryCapacity",
+  "EBSG_FastSleeper",
+  "EBSG_HyperFastSleeper",
+  "EBSG_EatingSpeed",
+  "EBSG_HemogenGain",
+  "EBSG_HemogenGainLoss",
+  "EBSG_ConstructionMajor",
+  "EBSG_ConstructionIncapable",
+  "EBSG_Stubborn",
+  "EBSG_Nervous",
+  "EBSG_ConstantPain",
+  "EBSG_InnatePsychicAmplifier",
+  "EBSG_InnatePsychicInsulation",
+  "EBSG_PsychiteReliance"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

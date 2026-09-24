@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "cocoapebbles.gratefulrefugees",
+ "name": "GratefulRefugees",
+ "workshopId": "3662641911",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Grants a configurable positive mood buff to accepted temporary refugees for the duration of their hospitality stay.",
+ "rimling": "Functions passively; Rimling can monitor refugee moods and thoughts via get_colonists and get_pawn, manage their accommodations and schedules with set_schedule and set_policy, and tune the bonus with get_mod_settings.",
+ "settings": "Configures the refugee mood bonus amount, effect duration in days, initial optimism toggle, and mood decay rates.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

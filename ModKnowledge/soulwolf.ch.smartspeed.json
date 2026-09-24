@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "soulwolf.ch.smartspeed",
+ "name": "Smart Speed_zh",
+ "workshopId": "3231575678",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7",
+  "1.8"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "——繁简汉化，未经允许，禁止搬运！ Smart Speed的汉化 模组简单介绍： 增加了四倍速，当遇到特殊事件遭到限速时，右键倍速按钮可以调节限速的限制 ------------------------------------------------------ 汉化不易，动动小手给个免费的赞吧！",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

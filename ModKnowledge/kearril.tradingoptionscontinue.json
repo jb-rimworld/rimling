@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "kearril.tradingoptionscontinue",
+ "name": "Trading Options Continue",
+ "workshopId": "3524414310",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Trading Options"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Lets players customize trade caravan parameters such as arrival frequencies, restock intervals, and trader wealth or stock levels.",
+ "rimling": "Inspect or adjust trading configuration with get_mod_settings and set_mod_setting. Execute trades with visiting caravans using get_trade and propose_trade.",
+ "settings": "Offers extensive settings to adjust trader arrival frequency, restock speed, caravan sizes, and trade silver.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

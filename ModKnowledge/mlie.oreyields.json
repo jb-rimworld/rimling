@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "mlie.oreyields",
+ "name": "Ore Yields (Continued)",
+ "workshopId": "2374350066",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Modifies the drop yields when mining minable resources such as silver, gold, steel, plasteel, uranium, jade, and components.",
+ "rimling": "Operates passively when pawns mine deposits designated with designate. No direct Rimling interactions are required during gameplay.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "adaptive.storage.neolithic",
+ "name": "Adaptive Storage Neolithic Module",
+ "workshopId": "3033901895",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-05-23",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Adaptive Storage - Neolithic is a mod that brings fancy new ways for players to expand their idea of item storages! This module covers the neolithic tech level and includes a good selection of storage containers to choose from to fulfill your needs.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=adaptive.storage.neolithic shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

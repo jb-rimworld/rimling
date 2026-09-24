@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "lucifer.realisticrooms",
+ "name": "Realistic Rooms Rewritten",
+ "workshopId": "2558042766",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-28",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Realistic Rooms"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Lowers room size requirements for pawn spaciousness thoughts and reduces filth generation rates.",
+ "rimling": "Passive room calculation changes. Rimling can design more space-efficient bedrooms and workstations using build_room and plan_rooms without causing cramped interior mood debuffs. Mod settings can be checked via get_mod_settings.",
+ "settings": "Allows adjusting minimum space thresholds for each room spaciousness tier and toggling filth generation adjustments.",
+ "compat": {
+  "status": "untested"
+ }
+}

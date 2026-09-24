@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "gt.sam.tilledsoil",
+ "name": "Tilled Soil",
+ "workshopId": "725747149",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-19",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Tilled Soil"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds constructable tilled soil terrain that provides high fertility for growing crops anywhere.",
+ "rimling": "Use set_research to unlock tilled soil technology, then use place_blueprints to lay down tilled soil over farm plots before creating growing zones with create_zone.",
+ "compat": {
+  "status": "untested"
+ }
+}

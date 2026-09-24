@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "vipok.overpoweredtoys",
+ "name": "Overpowered Toys",
+ "workshopId": "3578460018",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Cheat Beds"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds intentionally overpowered furniture, beds, and shelving with extreme stats for near-instant resting, massive immunity gains, and ultra-compact storage.",
+ "rimling": "Rimling can place blueprints using place_blueprints for buildings such as CheatBed_Single, CheatBed_Double, CheatShelf10k, and CheatEndTable to quickly optimize colonist health, rest, and storage footprint.",
+ "keyDefs": [
+  "CheatBed_Single",
+  "CheatBed_Double",
+  "CheatBed_Animal",
+  "CheatBed_AnimalBox",
+  "CheatBed_AnimalLounger",
+  "CheatEndTable",
+  "CheatShelf10k"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

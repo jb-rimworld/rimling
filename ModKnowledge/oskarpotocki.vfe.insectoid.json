@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vfe.insectoid",
+ "name": "Vanilla Factions Expanded - Insectoids",
+ "workshopId": "2149755445",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-02-02",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "VFE Insectoids",
+  "VFEI"
+ ],
+ "category": "faction",
+ "size": "large",
+ "summary": "Turns insectoids into a permanently hostile world faction with hives, raids and giant infestations, and adds insect bio-engineering, genome implants, riot gear and the Empress Evil storyteller.",
+ "guide": "What it changes\n- Adds the hostile insect hive faction with surface bases (overrun outposts, burrows, large hives) that you can attack for loot. Insects raid like mechanoids, never trade or give quests. Melee only, they swarm.\n- New events: infested ship chunks/parts/modules crash, large infestations, insect raids.\n- Bio-engineering: grow tamed insectoids in the bio-engineering incubator (VFEI_BioengineeringIncubator) from genomes bought from traders or earned from quests. The incubator's three gizmos pick the genome combination; the result depends on the combination (some fail).\n- Genomes and insect parts can be surgically installed in colonists/prisoners (insectoid arms, legs, compound eye, mandibles, venom gland etc.), with pros and cons.\n- Sonic infestation repeller prevents infestations nearby.\n- Riot gear apparel and quest-only plasma weapons; Mercenaries start scenario; Empress Evil storyteller.\n\nHow to start\n- Research the mod's projects in the research tab, build a sonic infestation repeller early if you have overhead mountain.\n- Buy genomes from traders, build the incubator, feed and power it.\n- Clear infested crash sites fast with a fire/ranged kill zone; insects are melee.\n\nPitfalls\n- Overhead mountain + heat invite infestations; large infestations can be deadly.\n- Implanted parts give mood/social downsides.\n- Attacking hives means lots of melee bugs: bring ranged pawns and chokepoints.\n- Crashed infested parts keep spawning bugs until destroyed.",
+ "rimling": "- get_alerts/get_letters to spot infested crashes and raids; draft_all, take_cover and retreat_to a chokepoint; attack the crashed part (VFEI_InfestedShipPartDrop etc.) with ranged pawns.\n- place_blueprints VFEI_SonicInfestationRepeller in mountain bases; designate a Raid/defense area and set_allowed_area to keep non-fighters inside.\n- place_blueprints VFEI_BioengineeringIncubator, then list_gizmos/use_gizmo to set the three genome slots.\n- add_operation with VFEI_InstallInsectoidArm, VFEI_InstallCompoundEye, VFEI_InstallVenomGland etc. (ask the player first, they change pawns permanently).\n- trade to buy genomes. Choose storyteller at game start only (player).",
+ "keyDefs": [
+  "VFEI_SonicInfestationRepeller",
+  "VFEI_BioengineeringIncubator",
+  "VFEI_LargeHive",
+  "VFEI_InfestedShipPartDrop",
+  "VFEI_InfestedShipModuleDrop",
+  "VFEI_GiantInfestation",
+  "VFEI_Insect",
+  "VFEI_Empress",
+  "VFEI_InstallDroneGenome",
+  "VFEI_InstallWarriorGenome",
+  "VFEI_InstallInsectoidArm",
+  "VFEI_InstallInsectoidLeg",
+  "VFEI_InstallCompoundEye",
+  "VFEI_InstallVenomGland",
+  "VFEI_InstallAdrenalSecretor",
+  "VFEI_VatGrownPrincess",
+  "VFE_PlayerOutpost"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

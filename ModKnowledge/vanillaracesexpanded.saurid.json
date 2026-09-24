@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.saurid",
+ "name": "Vanilla Races Expanded - Saurid",
+ "workshopId": "2880990495",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-21",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Saurid",
+  "Saurid",
+  "Saurids"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Adds the Saurid xenotype, a cold-blooded reptilian race with low metabolic requirements, natural claw weaponry, egg-laying reproduction, and an accompanying Outlander faction.",
+ "guide": "Vanilla Races Expanded - Saurid introduces lizard-like xenohumans adapted to hot, arid biomes, along with the Rough Saurid Union (VRESaurids_OutlanderRoughSaurid) faction.\n\nKey traits and physiology:\n- Cold-blooded (VRESaurids_ColdBlooded): Saurids suffer severe consciousness and movement penalties in cold temperatures, functioning best in warm climates. Keep indoor habitats and work areas well heated.\n- Reduced metabolism and diet: Saurids consume substantially fewer calories than baseliners, making them economical workers in resource-scarce desert or badland colonies.\n- Natural armor and melee: Scaleskin (VRESaurids_ScaleSkin) provides innate sharp and blunt armor, while Saurid Claws (VRESaurids_SauridClaws) deliver deadly unarmed attacks.\n- Oviparous reproduction (VRESaurids_Oviparous): Rather than live births, Saurid females lay fertilised eggs that must be kept at a steady, warm temperature in a designated storage area until they hatch into infants.\n- Social dynamics: Their lizard voice (VRESaurids_LizardVoice) gives social penalties when speaking with non-saurids, but pheromones (VRESaurids_Pheromones) assist intra-species mood and bonding.\n\nPitfalls and colony management:\n- Hypothermia risk: During cold snaps or winter, unheated rooms quickly incapacitate cold-blooded colonists. Ensure emergency heaters and warm clothing are prepared.\n- Egg temperature management: Saurid eggs ruin if subjected to freezing temperatures or excessive heat; store them inside temperature-controlled nursery rooms.",
+ "rimling": "Rimling can monitor colonist body temperatures and room climates using get_pawn and get_rooms, prioritizing heaters via place_blueprints when cold snaps threaten cold-blooded colonists. Egg clutches from VRESaurids_Oviparous pawns should be protected by creating a dedicated temperature-controlled stockpile using create_zone and set_allowed_area. Check mod settings with get_mod_settings to see if cold-blooded UI warnings are enabled.",
+ "keyDefs": [
+  "VRESaurids_Saurid",
+  "VRESaurids_OutlanderRoughSaurid",
+  "VRESaurids_ScaleSkin",
+  "VRESaurids_FrilledEars",
+  "VRESaurids_CenterFrill",
+  "VRESaurids_GeckoTail",
+  "VRESaurids_LizardVoice",
+  "VRESaurids_SauridClaws",
+  "VRESaurids_Oviparous",
+  "VRESaurids_ColdBlooded",
+  "VRESaurids_Pheromones"
+ ],
+ "settings": "Notable settings include displayColdBloodedWarnings, which toggles on-screen warning alerts when cold-blooded Saurids enter dangerously low ambient temperatures.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vee",
+ "name": "Vanilla Events Expanded",
+ "workshopId": "1938420742",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-16",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VEE",
+  "Vanilla Events Expanded",
+  "VEE2"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds and reworks random events: new incidents such as droughts, earthquakes, orbital ship crashes, shuttle crashes and cargo pods, plus 'purple' long-running event chains (whiteout, scorch, long night, psychic bloom/rain) that behave like extended game conditions.",
+ "guide": "Vanilla Events Expanded (VEE 2) adds no research tree or production chain. It changes what the storyteller throws at you: more variety in small events and a set of long, map-wide 'purple' conditions. Nothing needs to be built to use it; you react to events as they come.\n\nNew and reworked incidents (by label):\n- Orbital ship crash: human ship chunks fall on the map, some volatile, some carrying cargo or drop pods with survivors. Salvage them for steel and components, keep colonists away from volatile chunks.\n- Shuttle crash: a crashed shuttle lands; can include combat variants with hostiles. Deconstruct the wreck for materials.\n- Meteorite shower: several meteorites over a short time; mine them for ore, but they can damage roofs and buildings.\n- Cargo pods (weapons / apparel), animal pod crash, caravan or battle animals wander in, wild men wander in: free resources, animals or potential recruits.\n- Hunting party, visitor group, manhunter single animal, crashlanded survivors, wanderer joins (can turn out to be a traitor).\n- Drought: crops grow poorly and plants die off; switch to hydroponics or store food.\n- Earthquake: can damage structures and collapse mountain roofs; keep colonists out of unsupported overhead mountain areas.\n- Crop sprout: a patch of crops appears.\n- Psychic stimulation, psychic overdrive, psychic hum: mood and psychic effects on colonists.\n\nPurple events (event chains with a rough duration):\n- Whiteout: extreme snowstorm, heavy snow and cold; raids (enemy raid whiteout), refugees (desperate refugees), manhunters or infestations can be tied to it.\n- Scorch / swelter / inferno: extreme heat and a sun sickness hediff that builds up outdoors; keep pawns under roofs, cool rooms, avoid outdoor work at midday.\n- Long night: the sun stays down; crops need sun lamps, solar power stops.\n- Psychic bloom and psychic rain: psychic plants (psychic lotus, pink grass, vysp strands, phorax/xyril/myrlox trees) spread across the map; they affect psychic sensitivity and mood.\n- Deep snow: heavy snow accumulation slows movement.\n\nHow it interacts:\n- Works with any storyteller; it only adds incidents. Most other mods are compatible. Requires Vanilla Expanded Framework (Harmony too).\n- Heat and cold events stack with vanilla heat wave / cold snap; the mod patches genes (Biotech) so heat/cold resistant xenotypes are affected differently.\n- Solar-dependent colonies suffer badly in long night; keep batteries, wood-fired or geothermal power, and a food buffer.\n\nPitfalls:\n- Purple events last a long time; plan food and power for weeks, not days.\n- Traitor wanderers can join and later betray you; watch newly joined colonists.\n- Sun sickness during scorch hurts outdoor workers; limit outdoor time with schedules/areas.\n- The mod settings let you end running conditions early and set days between purple events if the frequency is too harsh.",
+ "rimling": "Rimling can use get_alerts and get_letters to identify an active VEE event (e.g. drought, whiteout, scorch, long night, orbital ship crash) and explain what to expect. Useful reactions:\n- Scorch/swelter: set_schedule to keep pawns indoors around midday, set_allowed_area to a roofed 'Home' area, place_blueprints for coolers.\n- Long night / drought: check food with get_overview, add_bill for meals/preserved food, create_zone for hydroponics, place sun lamps.\n- Earthquake: get_rooms to spot overhead mountain areas.\n- Ship/shuttle crash, meteorites: find_things for VEE_ShipChunkHuman or VEE_Shuttle, then designate haul or mine; draft_all if the combat variant brings hostiles.\n- Psychic bloom: find_things for VEE_Plant_PsychicLotus and designate cut if unwanted.\nSettings (days between purple events, stopping a condition, hiding haze) via get_mod_settings/set_mod_setting; stopping a running condition is a button in the mod settings window, which may need the player or ui_click.",
+ "keyDefs": [
+  "VEE_Drought",
+  "VEE_SpaceBattle",
+  "VEE_MeteoriteShower",
+  "VEE_ShuttleCrash",
+  "VEE_Earthquake",
+  "VEE_Whiteout",
+  "VEE_Scorch",
+  "VEE_LongNight",
+  "VEE_PsychicBloom",
+  "VEE_PsychicRain",
+  "VEE_WandererJoinsTraitor",
+  "VEE_Crashlanded",
+  "VEE_Cargopodsweapons",
+  "VEE_Cargopodsapparel",
+  "VEE_SunSickness",
+  "VEE_ShipChunkHuman",
+  "VEE_Shuttle",
+  "VEE_Plant_PsychicLotus",
+  "RaidEnemyPurple",
+  "VEE_WhiteoutRefugees"
+ ],
+ "settings": "Mod settings set the number of days between purple events, can stop active world/map conditions (in-game only) and hide the scorch haze effect.",
+ "compat": {
+  "status": "untested"
+ }
+}

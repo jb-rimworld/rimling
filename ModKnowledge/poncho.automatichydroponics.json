@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "poncho.automatichydroponics",
+ "name": "Automatic Hydroponics",
+ "workshopId": "3528490718",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-20",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Adds a new high tech hydroponics bay that tends to itself.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=poncho.automatichydroponics shows its things; buildable ones work with place_blueprints.",
+ "compat": {
+  "status": "untested"
+ }
+}

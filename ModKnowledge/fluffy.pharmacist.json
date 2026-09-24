@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.pharmacist",
+ "name": "Pharmacist",
+ "workshopId": "1365242717",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-02-28",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "Pharmacist"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Automatically determines the maximum medicine tier doctors should use based on injury severity across minor wounds, major wounds, life-threatening conditions, and operations.",
+ "rimling": "Rimling manages individual pawn medicine limits via set_policy, while the mod's global care threshold advice in the pharmacist tab can be inspected and adjusted using ui_layout and ui_click.",
+ "tabs": [
+  "pharmacist"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

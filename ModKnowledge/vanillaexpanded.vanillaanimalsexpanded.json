@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vanillaanimalsexpanded",
+ "name": "Vanilla Animals Expanded",
+ "workshopId": "2871933948",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-20",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VAE",
+  "Vanilla Animals Expanded"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Merges numerous animal packs into a comprehensive wildlife expansion adding dozens of domestic and biome-specific animals across the rim.",
+ "guide": "Vanilla Animals Expanded merges previous biome-specific animal modules into a unified ecological overhaul, introducing dozens of wild and domestic species across RimWorld.\n\n- Diverse Wildlife: From domestic companion breeds like Beagles, Chihuahuas, Corgis, French Bulldogs, Great Danes, Poodles, Pugs, and Rottweilers to diverse wild creatures across varied biomes, the mod drastically broadens the local fauna.\n- Environmental Features: Beyond new creatures, the mod introduces environmental and animal-crafted structures such as the beaver dam (AEXP_BeaverDam), creating more dynamic river and wilderness ecosystems.\n- Production and Utility: Animals fulfill varied colony roles: small dogs offer mood boosts and simple hauling with low food intake, larger canines excel at rescue, guard duty, and defense, while herd animals provide meat, leather, and pack capabilities.\n- Colony Integration: Early game colonies can tame docile domestic breeds for companionship or hunt new wildlife for sustenance. Manage pen pens and grazing zones appropriately to prevent overgrazing.\n- Pitfalls: Biome diversity can dramatically increase predator density. Large predators will actively hunt unsuspecting colonists, livestock, or haulers. Managing predator populations through active hunting designations or secure wall perimeters is critical to colonist safety.",
+ "rimling": "Rimling can track wildlife and domestic animals across the map using find_things and designate them for taming, culling, or hunting with designate. For domestic dogs and livestock, Rimling can assign grazing or safe zones with create_zone and set_allowed_area, and coordinate defensive drafts if predators threaten colonists.",
+ "keyDefs": [
+  "AEXP_BeaverDam",
+  "AEXP_Beagle",
+  "AEXP_Chihuahua",
+  "AEXP_Corgi",
+  "AEXP_FrenchBulldog",
+  "AEXP_GermanShepherd",
+  "AEXP_GreatDane",
+  "AEXP_Poodle",
+  "AEXP_Pug",
+  "AEXP_Rottweiler",
+  "AEXP_Shih-Tzu"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

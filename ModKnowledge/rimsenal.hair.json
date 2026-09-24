@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "rimsenal.hair",
+ "name": "Rimsenal - Hair pack",
+ "workshopId": "725949967",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-21",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rimsenal Hair"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds 41 lore-friendly and sci-fi hairstyles for colonist customization.",
+ "rimling": "Purely cosmetic hair additions with no buildings, bills, or game mechanics for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

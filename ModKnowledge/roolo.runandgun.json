@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "roolo.runandgun",
+ "name": "RunAndGun",
+ "workshopId": "1204108550",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-05-27",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Run and Gun"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables drafted colonists equipped with ranged weapons to fire while moving at the cost of movement speed and weapon accuracy penalties.",
+ "rimling": "During combat engagements, select drafted colonists and use list_gizmos followed by use_gizmo to toggle the Run and Gun mode. Coordinate pawn movement and fire using move_to and attack while keeping pawns mobile to kite melee threats.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Postfix)); no conflict seen so far. The mod does not list RimWorld 1.6 as supported."
+ }
+}

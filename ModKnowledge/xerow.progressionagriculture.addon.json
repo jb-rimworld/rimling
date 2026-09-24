@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "xerow.progressionagriculture.addon",
+ "name": "Progression: Agriculture - Addon",
+ "workshopId": "3775076593",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces realistic seed consumption requiring colonists to fetch and consume seed bundles to sow crops, with mature crops yielding replacement seeds upon harvest.",
+ "guide": "Stockpile seed bundles in secure, indoor storage before laying out crop fields so growers can access them quickly. Use the packing bench to produce extra seed bundles from harvests to guard against blight or winter shortages. Monitor seed inventory levels carefully to prevent planters from idling when assigned to sow.",
+ "rimling": "Rimling can manage field zones using create_zone and designate, verify seed quantities in storage with find_things, and inspect or modify seed rotting behavior using get_mod_settings and set_mod_setting.",
+ "settings": "Notable settings allow toggling whether seed bundles spoil and rot over time.",
+ "compat": {
+  "status": "untested"
+ }
+}

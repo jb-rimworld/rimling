@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "mlie.iclearlyhaveenough",
+ "name": "I Clearly Have Enough! (Continued)",
+ "workshopId": "2023661266",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-05",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "https://img.litet.net/logos/Info.png Update of ChippedChaps mod https://steamcommunity.com/sharedfiles/filedetails/?id=1544107509 - Added japanese translation, thanks Ɖjur! https://img.litet.net/logos/Notice.png [url=https://discord.gg/h5TY6DA] https://img.litet.net/logos/Discord.png [url=https://github.com/emipa606/IClearlyHaveEnough] https://img.litet.net/logos/Github.png https://img.litet.net/l",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

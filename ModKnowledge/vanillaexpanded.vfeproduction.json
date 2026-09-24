@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfeproduction",
+ "name": "Vanilla Furniture Expanded - Production",
+ "workshopId": "1880253632",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Production",
+  "VFE - Production"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds powered variants of early crafting stations, dedicated profession-specific linkable tool cabinets, and double-capacity large workbenches for mass production.",
+ "guide": "Upgrade basic workshops with electric workstations like VFE_TableStonecutterElectric, VFE_TableButcherElectric, and VFE_TableDrugLabElectric for faster processing speeds. Place specialized linkables like VFE_MachiningCabinet, VFE_SmithyCabinet, and VFE_DrugCabinet adjacent to corresponding benches to boost work speed. Once VFE_Manufacturing is researched, replace standard benches with large multi-worker tables such as VFE_TableMachiningLarge and VFE_TableStoveLarge, and craft components early at the VFE_ComponentFabricationBench.",
+ "rimling": "Research VFE_Manufacturing with set_research and blueprint workstations like VFE_TableMachiningLarge or VFE_ComponentFabricationBench using place_blueprints. Inspect available recipes and manage bills on any modded bench using get_work_table, get_bills, add_bill, modify_bill, and remove_bill. Adjust crafting assignments with set_work_priorities.",
+ "keyDefs": [
+  "VFE_TableMachiningLarge",
+  "VFE_TableSmithyLarge",
+  "VFE_TableStoveLarge",
+  "VFE_TableTailorLarge",
+  "VFE_ComponentFabricationBench",
+  "VFE_TableButcherElectric",
+  "VFE_TableDrugLabElectric",
+  "VFE_TableStonecutterElectric",
+  "VFE_MachiningCabinet",
+  "VFE_SmithyCabinet",
+  "VFE_DrugCabinet",
+  "VFE_Manufacturing"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "voult.betterpawncontrol",
+ "name": "Better Pawn Control",
+ "workshopId": "1541460369",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-26",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "BPC",
+  "Better Pawn Control"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables bulk management of colonist and animal assignments through customizable policy presets for work, schedule, outfits, food, and drugs, alongside a one-click emergency toggle.",
+ "rimling": "Rimling can adjust colonist assignments, schedules, and policies directly using set_work_priorities, set_schedule, set_policy, and set_allowed_area. Interacting with BPC's emergency toggle or policy preset buttons on UI tabs requires ui_layout and ui_click. Notable mod options such as automatic pawn interruption can be managed with get_mod_settings and set_mod_setting.",
+ "settings": "Controls whether pawns are automatically interrupted upon policy changes, allows disabling BPC on the Work tab, and toggles inventory stock saving.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.Pawn_GuestTracker::SetGuestStatus (Postfix); Verse.UIRoot::UIRootOnGUI (Postfix)); no conflict seen so far."
+ }
+}

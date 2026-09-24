@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "dandman.grothingthings",
+ "name": "GroThing",
+ "workshopId": "2976584286",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds resource-growing plants that can be cultivated in farming zones to produce various raw materials and manufactured items.",
+ "guide": "Research the GroThing Plants project (grothingthings) at a research bench to unlock crop varieties. Designate growing zones with create_zone in fertile soil or hydroponics basins, assign growers with set_work_priorities, and harvest the crops once mature for an alternative to mining and trading.",
+ "rimling": "Rimling can assign colonists to research grothingthings via set_research, check plant defs using list_defs (filter mod=\"dandman.grothingthings\"), set up crop fields with create_zone, and order harvesting using designate.",
+ "keyDefs": [
+  "grothingthings"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

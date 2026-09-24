@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "taveron.increasedstack",
+ "name": "Increased Stack",
+ "workshopId": "798158924",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-12",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Increases item stack sizes tenfold for most resources while keeping meat and drug stack limits untouched.",
+ "rimling": "Works passively on stack limits; Rimling can design more compact stockpiles with create_zone and order hauling with designate.",
+ "compat": {
+  "status": "untested"
+ }
+}

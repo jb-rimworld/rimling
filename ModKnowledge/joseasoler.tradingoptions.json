@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "joseasoler.tradingoptions",
+ "name": "Trading Options",
+ "workshopId": "2876541977",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-03-17",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Customize your RimWorld trading experience! You can easily change: • How frequently caravans, orbital traders or visitors will arrive at the colony.",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

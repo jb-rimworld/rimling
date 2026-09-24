@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "meltup.advancedpowerplus",
+ "name": "Advanced Power Plus",
+ "workshopId": "2032409628",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-18",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Advanced Power Plus",
+  "APP"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds high-output mid- and late-game power generators including upgraded renewables, radioisotope stirling engines, and nuclear generators.",
+ "guide": "Start by researching fueled_ASRG or large_fueled_ASRG during the industrial era for reliable base-load power using uranium fuel. Advance into spacer tech to unlock high-yield options like advanced_nuclear_generator and advanced_nofuel_geothermal_generator. Ensure advanced component production is established early, as all advanced generators require them to build.",
+ "rimling": "Rimling can direct tech progression with set_research on projects like fueled_ASRG, advanced_fueled_nuclear_generator, or advanced_nofuel_geothermal_generator. Place generator blueprints using place_blueprints with defs like ASRG, large_ASRG, advanced_nuclear_generator, or sd_adv_powergen_adv_geothermal_generator, and check power grid health via get_overview.",
+ "keyDefs": [
+  "ASRG",
+  "large_ASRG",
+  "advanced_nuclear_generator",
+  "sd_adv_powergen_adv_geothermal_generator",
+  "sd_adv_powergen_adv_solar_generator",
+  "sd_adv_powergen_adv_wind_turbine",
+  "sd_adv_powergen_WatermillGenerator",
+  "fueled_ASRG",
+  "large_fueled_ASRG",
+  "advanced_nofuel_geothermal_generator",
+  "advanced_fueled_nuclear_generator",
+  "advanced_naturalfuel_solar_panels"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

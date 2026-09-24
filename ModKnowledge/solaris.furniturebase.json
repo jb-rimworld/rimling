@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "packageId": "solaris.furniturebase",
+ "name": "GloomyFurniture",
+ "workshopId": "1558635181",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-19",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "GloomyFurniture"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds antique-style furniture, rustic lighting, a musical jukebox, and 4x bulk meal cooking recipes.",
+ "guide": "Furnish bedrooms and communal areas using rustic furniture and lamps found under the OldStyleFurniture and OldStyleDeco architect tabs. Place RGK_Fireplace or RGK_FireplaceE for early heat and light before electricity is wired, then transition to electric options like RGK_lamp and GL_lamp_White. Set up bulk cooking bills at cooking stations to prepare meals four at a time, and buy the musical JukeBox from visiting exotic merchant ships.",
+ "rimling": "Rimling can place rustic furniture and lighting like RGK_Fireplace, RGK_lamp, and RGK_Street_Lamp_L using place_blueprints under architect tabs OldStyleFurniture and OldStyleDeco. Rimling can also add bulk meal production bills like CookMealSimpleD, CookMealFineD, or CookMealLavishD to cooking stations using add_bill.",
+ "keyDefs": [
+  "RGK_Fireplace",
+  "RGK_FireplaceE",
+  "RGK_lamp",
+  "RGK_LampM",
+  "RGK_lampE",
+  "GL_lamp_White",
+  "RGK_Street_Lamp_L",
+  "CookMealSimpleD",
+  "CookMealFineD",
+  "CookMealLavishD",
+  "CookMealSurvivalD",
+  "CookMealPasteD"
+ ],
+ "tabs": [
+  "OldStyleFurniture",
+  "OldStyleDeco"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

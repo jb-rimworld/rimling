@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "sumghai.medpod",
+ "name": "MedPod",
+ "workshopId": "2153065191",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-25",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Adds advanced regenerative medical beds capable of treating virtually every injury and disease.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=sumghai.medpod shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

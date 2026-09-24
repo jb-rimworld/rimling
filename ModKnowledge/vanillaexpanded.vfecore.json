@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfecore",
+ "name": "Vanilla Furniture Expanded",
+ "workshopId": "1718190143",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE",
+  "Vanilla Furniture Expanded",
+  "VFurnE"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds about 50 vanilla-style furniture pieces with their own research progression: primitive beds and campfire, royal furniture, modern furniture, joy objects, waste bins, lamps and utility buildings like filing cabinets and weapon racks.",
+ "guide": "Vanilla Furniture Expanded extends the furniture tree beyond Complex Furniture. Most items appear in the vanilla Furniture, Joy and Misc architect tabs; the research sits in a new Vanilla Expanded research tab. Requires the Vanilla Expanded Framework.\n\nResearch order:\n- Basic furniture (MF_BasicFurniture, neolithic, 300): simple beds (Bed_Simple, VFE_Bed_SimpleDouble, stone slab beds), benches (Seat_Bench), basic tables. Good first research for tribal starts.\n- Vanilla Complex Furniture unlocks school chair (Seat_SquareChair), weapon rack (Shelf_WeaponRack), darts board (Joy_DartsBoard) and punching bag (Joy_PunchingBag).\n- Artisan furniture (MF_RoyalFurniture, medieval, 800, after Complex Furniture): royal poster bed (Bed_Kingsize), royal chairs and armchairs, royal tables, end table, dresser, wardrobe and lamp. High beauty, great for noble bedrooms (Royalty).\n- Modern furniture (MF_ModernFurniture, industrial, 800, after Complex Furniture): ergonomic beds, ergonomic chair (Seat_ModernChair), wardrobe (Table_Wardrobe), filing cabinet, long plant pot, piano, roulette table, lounger.\n- Waste disposal (MF_WasteDisposal, 1200, after modern furniture): small bin (Bin_Small, 10-cell radius) and large bin (Bin_Large, 15-cell radius) that slowly remove filth nearby.\n- Electronics joy use vanilla research: tube television unlocks industrial radio, arcade and industrial computer; flatscreen television unlocks spacer radio, modern computer and floor lamp; the outdoor streetlamp needs colored lights.\n\nKey mechanics:\n- Filing cabinet (Misc_FileCabinet) is a research bench facility: place up to two next to a simple or hi-tech research bench for faster research.\n- End tables, dressers and wardrobes link to beds as bedroom facilities like vanilla ones.\n- Weapon rack stores weapons without deterioration and without ugly-item beauty penalty, even outside.\n- Darts board trains Shooting, punching bag trains Melee, piano trains Artistic; radios give passive music recreation to anyone who hears them.\n- Stone campfire (Stone_Campfire) cooks and heats but burns wood.\n- Animal sarcophagus (VFE_AnimalSarcophagus) for burying bonded animals.\n- Modular couch and coffee table are linkable pieces.\n- With Ideology, the mod adds styled variants (e.g. per-style 1x1 tables).\n\nPitfalls: bins need to be placed near high-traffic areas like kitchens and hospitals; the lounger is comfortable but poor for sleeping; streetlamps must be unroofed.",
+ "rimling": "- set_research with MF_BasicFurniture (tribal), MF_ModernFurniture or MF_RoyalFurniture, then MF_WasteDisposal; get_research shows the Vanilla Expanded tab.\n- place_blueprints: Misc_FileCabinet adjacent to research benches (max two per bench), Bin_Small/Bin_Large near kitchens, hospitals and freezers, Shelf_WeaponRack in the armory, Joy_DartsBoard/Joy_PunchingBag in rec rooms to train Shooting/Melee, Bed_Kingsize with Table_RoyalEndTable and Table_RoyalDresser for nobles.\n- get_rooms to spot low-impression bedrooms/rec rooms, then suggest royal or modern pieces.\n- find_things to locate filth and decide bin placement.\n- list_gizmos/use_gizmo for the bin cleanup gizmo.\n- set_schedule recreation time so pawns use the new joy objects.\n- No custom windows; everything is reachable with normal tools.",
+ "keyDefs": [
+  "MF_BasicFurniture",
+  "MF_ModernFurniture",
+  "MF_RoyalFurniture",
+  "MF_WasteDisposal",
+  "Misc_FileCabinet",
+  "Bin_Small",
+  "Bin_Large",
+  "Shelf_WeaponRack",
+  "Bed_Kingsize",
+  "Bed_Ergonomic",
+  "Bed_DoubleErgonomic",
+  "Table_Wardrobe",
+  "Table_RoyalDresser",
+  "Table_RoyalEndTable",
+  "Joy_DartsBoard",
+  "Joy_PunchingBag",
+  "Joy_Piano",
+  "Radio_Industrial",
+  "Stone_Campfire",
+  "VFE_AnimalSarcophagus"
+ ],
+ "tabs": [
+  "Vanilla Expanded (research tab)"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

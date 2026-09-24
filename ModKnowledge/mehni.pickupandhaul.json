@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "mehni.pickupandhaul",
+ "name": "Pick Up And Haul",
+ "workshopId": "1279012058",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-28",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "PUAH",
+  "Pick Up And Haul"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Improves colonist hauling intelligence by letting pawns gather multiple items into their inventory before traveling to a stockpile.",
+ "rimling": "Functions passively during hauling tasks without requiring direct building or bill commands. Rimling benefits automatically when issuing hauling tasks via designate or configuring stockpile zones.",
+ "settings": "Allows tweaking pawn inventory capacity limits and hauling behavioral settings via get_mod_settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

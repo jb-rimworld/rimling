@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "brrainz.cameraplus",
+ "name": "Camera+",
+ "workshopId": "867467808",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-28",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Camera Plus"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Extends the game camera with smooth exponential zooming, closer zoom-in, wider zoom-out, and off-screen pawn tracking indicators.",
+ "rimling": "Visual and camera mod for the player with no in-game colony mechanics or buildings for Rimling to operate.",
+ "settings": "Extensive options control zoom-in and zoom-out limits, panning speed, edge markers, dot styles, and label display thresholds.",
+ "compat": {
+  "status": "untested"
+ }
+}

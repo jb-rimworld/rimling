@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "roolo.giddyupbattlemounts",
+ "name": "Giddy-up! Battle Mounts",
+ "workshopId": "1217001091",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-31",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Giddy-up Battle Mounts",
+  "Battle Mounts"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Allows drafted colonists to mount large animals and fight from mountback in combat.",
+ "guide": "Tame and train large animals in obedience and release so they are eligible for combat riding. Draft pawns and trigger mount commands before engaging hostiles to gain superior mobility and repositioning advantages. Be careful in heavy crossfire, as downed mounts will forcefully dismount colonists and leave them vulnerable in dangerous positions.",
+ "rimling": "Draft combat pawns with draft, then use list_gizmos and use_gizmo to order them to mount or dismount animals. Coordinate mounted charges or kiting maneuvers using move_to and attack.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

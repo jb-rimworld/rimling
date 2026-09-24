@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "nals.realisticbody",
+ "name": "[NL] Realistic Body",
+ "workshopId": "2820615654",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-06",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Realistic Body"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Replaces vanilla female and thin body types with realistic, high-resolution textures.",
+ "rimling": "This is a purely visual texture replacer for female and thin bodies, so there are no in-game defs or actions for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

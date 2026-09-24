@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vappe",
+ "name": "Vanilla Apparel Expanded",
+ "workshopId": "1814987817",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VAE"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds a broad assortment of everyday, professional, and military clothing that provides targeted stat bonuses like work speed, surgery success, or toxic protection.",
+ "guide": "Prioritize researching VAE_WorkAttire and VAE_SterileAttire early to craft aprons, jumpsuits, and scrubs that boost crafting, cooking, and medical operations. Set up tailoring bills to outfit specialists in role-specific garments, keeping gas masks on hand for toxic fallout and pollution hazards.",
+ "rimling": "Use set_research to queue projects like VAE_WorkAttire or VAE_SterileAttire, and add_bill or modify_bill on tailoring benches to produce clothing sets. Configure apparel assignment rules using set_policy and check colonist gear with get_colonists and get_pawn.",
+ "keyDefs": [
+  "VAE_CasualWear",
+  "VAE_FormalWear",
+  "VAE_WorkAttire",
+  "VAE_SterileAttire",
+  "VAE_MilitaryClothing"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

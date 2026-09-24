@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "legodude17.qualcolor",
+ "name": "Quality Colors",
+ "workshopId": "2420141361",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-02-12",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Colors item labels in trade and inventory screens based on their quality tier.",
+ "rimling": "Passive UI modification that does not affect gameplay mechanics. Trading tools like get_trade and propose_trade operate normally, and settings can be viewed with get_mod_settings.",
+ "settings": "Configures custom colors for each quality tier and toggles whether the full item label is colored.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

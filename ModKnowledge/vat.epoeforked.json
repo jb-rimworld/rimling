@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "packageId": "vat.epoeforked",
+ "name": "Expanded Prosthetics and Organ Engineering - Forked",
+ "workshopId": "1949064302",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "EPOE",
+  "EPOE Forked"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Overhauls medical and cybernetic progression by adding craftable prostheses, bionics, and synthetic organs across multiple tech tiers. Allows repairing chronic ailments, upgrading existing artificial parts, and harvesting expanded biological organs.",
+ "guide": "Expanded Prosthetics and Organ Engineering - Forked expands medical progression by allowing colonies to manufacture artificial body parts, bionic enhancements, synthetic organs, and neurological implants across multiple tech tiers.\n\nGetting Started:\n- Research surrogate organs (SurrogateOrgans) and basic prosthetics before progressing to synthetic organs (SyntheticOrgans), advanced bionics (AdvancedBionics), and brain surgery (BrainSurgery).\n- Construct the bionics workbench (TableBionics) for cybernetic limbs and sensory parts, and the synthetic nano printer (TableOrgans) for organic replacements like synthetic hearts.\n- Place both benches adjacent to each other and vanilla fabrication benches to benefit from linking speed bonuses.\n\nKey Mechanics:\n- Crafting higher-tier bionics follows a progressive chain requiring raw components, plasteel, hyperweave, and lower-tier prosthetics.\n- Colonists can harvest expanded biological parts including eyes, ears, noses, jaws, and stomachs, which can be transplanted or minced into human meat.\n- Advanced neurological treatments and brain surgery allow colonies to treat chronic conditions, brain injuries, and permanent scars that vanilla medicine cannot cure.\n- Body purist pawns can utilize specialized organic and instinct optimizers without suffering mood penalties associated with artificial prosthetics.\n\nPitfalls:\n- Late-game bionics require massive stockpiles of advanced components and plasteel; unmetered bills can quickly drain critical colony manufacturing supplies.\n- Installing and upgrading implants carries surgical failure risks; ensure sterile operating rooms and skilled doctors before scheduling high-tier operations.",
+ "rimling": "Use place_blueprints to position the TableBionics and TableOrgans workbenches, and manage production with add_bill and modify_bill. Schedule surgical installations, part harvesting, and chronic scar treatments on pawns using add_operation. Use set_research to advance through medical tiers, and inspect get_mod_settings to see whether direct crafting or workbench-removal modes are enabled.",
+ "keyDefs": [
+  "TableBionics",
+  "TableOrgans",
+  "SurrogateOrgans",
+  "SyntheticOrgans",
+  "AdvancedBionics",
+  "BrainSurgery",
+  "CreateBionicEye",
+  "CreateBionicArm",
+  "CreateBionicLeg",
+  "CreateSyntheticHeart",
+  "EPOE_Glitterworld_Implants",
+  "EPIA_Harden_ProtectiveExoskeleton"
+ ],
+ "settings": "Mod settings allow toggling legacy mode, direct crafting, or disabling dedicated workbenches to craft recipes directly on vanilla fabrication tables.",
+ "compat": {
+  "status": "untested"
+ }
+}

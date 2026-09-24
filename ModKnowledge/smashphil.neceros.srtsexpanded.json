@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "smashphil.neceros.srtsexpanded",
+ "name": "SRTS Expanded",
+ "workshopId": "1845423808",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-08-16",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "SRTS",
+  "SRTS Expanded"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds reusable, refuelable transport shuttles that act as both caravans and drop pods for long-distance trading, raiding, bombing, and rapid global travel.",
+ "guide": "SRTS Expanded introduces reusable sub-orbital transport shuttles to replace one-way drop pods and slow overland caravans. Shuttles allow your colony to traverse the world map in minutes, land directly at target locations, and return home with colonists and haulable loot.\n\n- Getting Started:\nBegin by researching shuttle projects at the high-tech research bench. Early shuttles like The Superpod (Research_SRTSSuperpod) and The Skip (Research_SRTSSkip) provide fast low-capacity transport, while advanced late-game craft like The Albatross (Research_SRTSMk2), The Pelican (Research_SRTSMk3p), and The Genesis (Research_SRTSMk4) require massive component investments, advanced alloys, and Archotech Ship Components (Research_SRTSArchoComps).\n\n- Key Mechanics:\nConstruct shuttles outdoors on solid ground with adequate clearance.\nEvery shuttle requires chemfuel to operate and must be refueled before departure.\nPawns, pack animals, and trade goods are loaded into the ship using the loading interface like standard drop pods.\nPassengers heal wounds, rest, and eat inventory meals automatically while in transit.\nDedicated gunships can perform tactical bombing runs against hostile bases and points of interest when loaded with artillery shells.\n\n- Common Pitfalls:\nLoad SRTS Expanded early in your mod order, directly after Core and before HugsLib, to prevent vanishing ship errors.\nAlways bring sufficient chemfuel in cargo for return flights to avoid stranding caravans on the world map.\nMultiplayer mods have known conflicts that prevent loading cargo or passengers into shuttles.",
+ "rimling": "Rimling can queue shuttle technologies using set_research with defs like Research_SRTSSuperpod, designate ship construction with place_blueprints, and inspect fuel status using list_gizmos and use_gizmo. Outgoing flights and trading missions are directed via caravans and trade. Crafting multipliers and passenger restrictions can be checked using get_mod_settings.",
+ "keyDefs": [
+  "Research_SRTSSuperpod",
+  "Research_SRTSSkip",
+  "Research_SRTF",
+  "Research_SRAFTek",
+  "Research_SRTSMk2",
+  "Research_SRTSMk3",
+  "Research_SRTSMk3p",
+  "Research_SRTSMk4",
+  "Research_SRTSArchoComps"
+ ],
+ "settings": "Mod settings configure build cost multipliers, passenger limits, bomb point expansion, bombing permissions, and whether downed or unsecured pawns can board.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

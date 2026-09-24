@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vfepower",
+ "name": "Vanilla Furniture Expanded - Power",
+ "workshopId": "2062943477",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Power",
+  "VFE - Power"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Expands energy generation and storage across all tech levels with portable and industrial fueled generators, tidal turbines, advanced batteries, and nuclear reactors.",
+ "guide": "Start by deploying portable or industrial generators such as VFE_IndustrialWoodFiredGenerator or VFE_IndustrialChemfuelPoweredGenerator for base power needs before researching VFE_AdvancedBatteries to store excess grid capacity safely. On coastal rivers or oceans, research VFE_TidalPower to install steady VFE_TidalGenerator units. For end-game power, research VFE_NuclearPower to construct the VFE_NuclearGenerator, ensuring adequate maintenance and uranium supplies to prevent reactor meltdowns.",
+ "rimling": "Direct energy progression using set_research with projects like VFE_IndustrialGenerators, VFE_AdvancedBatteries, or VFE_NuclearPower. Construct generators and storage using place_blueprints with defs like VFE_IndustrialChemfuelPoweredGenerator, VFE_AdvancedBattery, or VPE_NuclearGenerator. Monitor grid output and toggle devices using find_things, list_gizmos, and use_gizmo, and inspect settings with get_mod_settings.",
+ "keyDefs": [
+  "VPE_NuclearGenerator",
+  "VFE_IndustrialChemfuelPoweredGenerator",
+  "VFE_IndustrialWoodFiredGenerator",
+  "VFE_TidalGenerator",
+  "VFE_AdvancedBattery",
+  "VFE_LargeBattery",
+  "VFE_PortableChemfuelPoweredGenerator",
+  "VFE_NuclearPower",
+  "VFE_AdvancedBatteries",
+  "VFE_IndustrialGenerators",
+  "VFE_TidalPower",
+  "VFE_AdvancedPowerSources"
+ ],
+ "settings": "Provides mod settings to configure power output scaling, gas mechanics, and incident hazards via VanillaPowerExpanded.VanillaPowerExpanded_Settings.",
+ "compat": {
+  "status": "untested"
+ }
+}

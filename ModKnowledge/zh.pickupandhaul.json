@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "zh.pickupandhaul",
+ "name": "Pick Up And Haul_zh",
+ "workshopId": "3249303108",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-22",
+ "gameVersions": [
+  "1.5",
+  "1.6",
+  "1.7"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Pick Up And Haul 拾取和搬运 的中文简体汉化。 殖民者会收集库存中的物品，然后将它们全部拖到一个仓库中。这个搬运Mod将大大提高搬运效率，因为小兵现在可以携带不止一把枪或一件 T 恤。那些聪明睿智的殖民者可以利用他们的库存！ Mod自带简中翻译但缺失设置页翻译，已进行补充。自带的繁体中文的汉化是完全的，所以不用订阅。",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

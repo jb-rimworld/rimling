@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "mlie.cutplantsbeforebuilding",
+ "name": "Cut plants before building (Continued)",
+ "workshopId": "3286376165",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-02",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "https://img.litet.net/logos/Info.png Update of 民火s mod https://steamcommunity.com/sharedfiles/filedetails/?id=1539025677 Special trees should no longer be marked for cutting Anima tree Gauranlen tree Harbringer tree Added mod-settings The default on-state Dig up if possible Only allow cutting by pawns with plant cutting enabled https://img.litet.net/logos/Notice.png [url=https://discord.gg/h5TY6DA",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

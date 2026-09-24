@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "rimthunder.core",
+ "name": "RimThunder - Core",
+ "workshopId": "3070495204",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "the framework and resource library for vehicle mods.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=rimthunder.core shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

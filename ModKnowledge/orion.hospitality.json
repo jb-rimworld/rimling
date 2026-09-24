@@ -1,0 +1,56 @@
+{
+ "schema": 1,
+ "packageId": "orion.hospitality",
+ "name": "Hospitality",
+ "workshopId": "753498552",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-29",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Hospitality",
+  "Hospitality mod",
+  "guests mod"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Turns visiting faction groups into hotel guests who stay for days, rent guest beds, shop and eat at your colony, and can be befriended to raise faction goodwill or recruited to join you.",
+ "guide": "What it changes\nVanilla visitors walk in, trade and leave. With Hospitality, visitor groups (incidents VisitorGroup, VisitorGroupMax, VisitorGroupSpacerCruise, VisitorGroupSpacerLuxury) arrive and stay for several days as guests. They sleep in guest beds, eat, relax, buy items and form opinions of your colony. A good stay raises goodwill with their faction. If a guest likes your colonists enough you can recruit them, and a very happy guest may ask to join on their own (HappyGuestJoins). There is no research and no new production chain. Everything uses existing buildings plus a new work type, a new main tab and some gizmos.\n\nHow to start\n- Build a guest room or barracks and place ordinary beds in it. Select a bed and use the guest bed toggle gizmo to turn it into a guest bed. You can set a rental price with the price gizmo, and 0 means free. A room with guest beds counts as a guest room (GuestRoom).\n- Open the Guests tab. For each guest group you choose the area of accommodation, which limits where guests may go, and the shopping area, where guests may pick items to buy. Keep valuables and your armory out of both areas.\n- Enable the new Diplomat work type (labelled Entertain) for colonists with high Social skill. Diplomats entertain guests and make friends with them, and they also do recruiting.\n- Make sure guests have food. They buy meals from reachable storage in their area, or you can offer food through a Nutrient Paste Dispenser run as a vending machine.\n\nKey mechanics\n- Guest mood and their opinion of the stay decide whether faction goodwill goes up or down when they leave. Beds, room impressiveness, food, recreation and how colonists treat them all count.\n- Guests pay silver for guest beds and for items they buy. Items must sit in the shopping area and must not be forbidden.\n- Recruiting: in the Guests tab you mark guests for recruitment (the Friends for recruiting column). Diplomats then chat with them to build friendships. Recruiting a guest damages relations with their faction. A forced recruitment does much more damage (stats RecruitRelationshipDamage and ForcedRecruitRelationshipDamage). The stat RecruitEffectivity scales how well a colonist recruits.\n- Vending machines: a Nutrient Paste Dispenser (and a Replimat terminal if that mod is loaded) gets vending machine gizmos. You can set a price and switch it on. Haulers empty the earnings through the work giver Hospitality_WithdrawVendingMachineEarnings.\n- Guests may scrounge or swipe food if they have none.\n\nInteractions\n- Works with Royalty. It adds a peaceful group so Empire visitors can come. Masochists no longer get sleeping or eating debuffs from Hospitality's thoughts.\n- Load Hospitality as late as possible. It has many Harmony patches, and errors usually come from clashes with other mods.\n\nPitfalls\n- Guests who have no beds, sleep outside or cannot afford the bed price get angry. The visit then goes badly and goodwill drops.\n- Anything inside the shopping area can be sold, including gear you wanted to keep. Use a small dedicated shop zone.\n- If recruiting fails too often or relations fall, stop recruiting that group.\n- Wounded guests can be rescued (TakeWoundedGuest), and helping them is good for goodwill.",
+ "rimling": "Rimling can see guests with get_colonists or get_pawn and read arrival and departure letters with get_letters. It can use set_work_priorities to give the Diplomat work type to high-Social colonists and put Hauling on someone so vending machines get emptied. With create_zone and set_allowed_area it can build a compact guest area and a small shopping area, then keep valuables forbidden with forbid. build_room or place_blueprints can add a guest room with ordinary beds. On a selected bed, list_gizmos and use_gizmo can switch it to a guest bed and change its rental price. On a NutrientPasteDispenser the same tools can switch the vending machine on and set its price. The Guests main tab holds per-group settings: area of accommodation, shopping area, and marking guests for recruitment. Rimling has no dedicated tool for this tab, so it needs ui_layout/ui_click (RimBridgeServer) or the player. Mod options can be read and changed with get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "Diplomat",
+  "Recruiter",
+  "Hospitality_WithdrawVendingMachineEarnings",
+  "GuestRoom",
+  "Guests",
+  "AccommodationArea",
+  "ShoppingArea",
+  "FriendsForRecruiting",
+  "VisitorGroup",
+  "VisitorGroupMax",
+  "VisitorGroupSpacerCruise",
+  "VisitorGroupSpacerLuxury",
+  "HappyGuestJoins",
+  "RecruitEffectivity",
+  "RecruitRelationshipDamage",
+  "ForcedRecruitRelationshipDamage",
+  "TakeWoundedGuest",
+  "ClaimGuestBed"
+ ],
+ "tabs": [
+  "Guests (main tab)",
+  "Guest tab on guest pawns"
+ ],
+ "settings": "The mod settings cover visitor frequency, how recruiting works (including forced recruitment) and other behaviour. Use get_mod_settings to see the current values.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.Pawn_GuestTracker::SetGuestStatus (Prefix); Verse.AI.MentalStateHandler::TryStartMentalState (Prefix); Verse.Pawn::SetFaction (Prefix)); no conflict seen so far."
+ }
+}

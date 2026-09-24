@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vwenl",
+ "name": "Vanilla Weapons Expanded - Non-Lethal",
+ "workshopId": "2454918354",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-20",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VWE Non-Lethal",
+  "VWE - Non-Lethal",
+  "VWE Non Lethal"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds non-lethal weapons including tasers, dart guns, and tear gas to safely subdue prisoners, berserk colonists, and wanted raiders without causing fatal harm.",
+ "guide": "Research non-lethal weapons (VWE_NonLethal) to unlock incapacitating equipment like tasers, dart guns, and tear gas. Craft them using add_bill at machining tables and assign them to wardens or suppressive colonists. Use these weapons during prison breaks or pawn mental breaks to neutralize targets without fatal injuries, while monitoring tranquilizer buildup and target recovery.",
+ "rimling": "Use set_research to prioritize non-lethal weapons (VWE_NonLethal) and add_bill at machining tables to manufacture tasers and dart guns. During prison breaks or colonist mental breaks, draft wardens with draft, move_to, and attack to incapacitate targets safely without lethal damage. Use get_mod_settings to review non-lethal weapon configuration.",
+ "keyDefs": [
+  "VWE_NonLethal"
+ ],
+ "settings": "Configures non-lethal weapon parameters and behavior through its dedicated settings menu.",
+ "compat": {
+  "status": "untested"
+ }
+}

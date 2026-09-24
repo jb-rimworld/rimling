@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "mlie.morefactioninteraction",
+ "name": "More Faction Interaction (Continued)",
+ "workshopId": "2379076640",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-04",
+ "gameVersions": [
+  "1.0",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "MFI"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Expands faction dynamics and world interactions with diplomatic events, peace talks, annual expos, spreading pirate camps, and goodwill-scaled trade caravans.",
+ "guide": "Monitor incoming world letters and quests for peace talks, bumper crop requests, and diplomatic marriages. Dispatch caravans with capable negotiators to the annual expo or peace conferences, and deal with spreading pirate camps promptly before they expand. Maintaining high faction goodwill also steadily increases the frequency of visiting trade caravans.",
+ "rimling": "Rimling can monitor and track new faction events using get_letters and quests, organize expeditions using caravans, and handle visiting traders with trade. Interaction pace and caravan scaling can be inspected or adjusted via get_mod_settings.",
+ "keyDefs": [
+  "MFI_HerdMigration_Ambush",
+  "MFI_QuestSpreadingPirateCamp",
+  "MFI_BumperCropRequest",
+  "MFI_Quest_PeaceTalks",
+  "MFI_AnnualExpo",
+  "MFI_RoadWorks",
+  "MFI_DiplomaticMarriage",
+  "MFI_MysticalShaman"
+ ],
+ "settings": "Mod settings allow adjusting faction interaction frequency, disabling the Annual Expo, and excluding trade caravans from goodwill rate scaling.",
+ "compat": {
+  "status": "untested"
+ }
+}

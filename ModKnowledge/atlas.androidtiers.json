@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "packageId": "atlas.androidtiers",
+ "name": "Android tiers",
+ "workshopId": "1386412863",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-08-06",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "Android Tiers",
+  "ATPP",
+  "MOARANDROIDS"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds four tiers of buildable androids (T1-T4), robotic animals, SkyMind networking with remotely controlled surrogates, mind digitization and two android factions.",
+ "guide": "Android Tiers adds androids as a Humanoid Alien Races race that you build instead of recruit. They do not eat or sleep like humans; they recharge from power and are repaired rather than healed.\n\nHow to start:\n- Research Basic robotics (BasicRobotics), then build the Robotics production casket (AndroidProductionVat) and the Android parts workbench (AndroidPartsTable) from the Android Tiers architect tab.\n- Bills Create T1 Android (CreateT1Android) up to Create T4 Android (CreateT4Android) run in the casket; they need steel, plasteel, components and power. T1 are cheap laborers, T3/T4 are strong combatants/specialists.\n- Research Charging station (ATPP_ResearchCharchingStation) early so androids can recharge.\n- Robotic animals: K9 (CreateCyberDog), Phytomining unit (CreateCyberSheep), N.Solution unit (CreateCyberCow), Chemical processing unit (CreateCyberChick), M.U.F.F (CreateCyberMuff).\n\nKey mechanics:\n- Nanokits (ATPP_ResearchCraftBasicNanoKit, Intermediate, Advanced) heal/repair androids; normal medicine and doctors work poorly. Android surgery uses its own success stat.\n- Android upgrade station (AndroidOperationBed) and Android Implants workbench (AndroidOtherStuffTable) install upgrades.\n- SkyMind: SkyMind Antenna V1 (ATPP_ResearchSkyMindLAN), V2 (ATPP_SkyMindWAN), servers I100/I300/I500 and SkyCloud Core let you store minds and remotely control surrogates (SX series, ATPP_ResearchSurrogateHost; SM7 battle surrogates).\n- Neural chips VX0-VX3 unlock mind/personality operations.\n\nPitfalls:\n- Network incidents: Device virus, Surrogate virus, Ransomware hit SkyMind-connected devices; keep security servers and do not connect everything.\n- Androids overheat and die without power/charging; keep batteries and backup power.\n- Strange crash can bring a hostile Fractal Mutant. Hostile Android Insurrection faction may raid.\n- Requires Harmony, HAR and Enable Oversized Weapons.",
+ "rimling": "Use get_research/set_research to queue BasicRobotics then ATPP_ResearchCharchingStation and nanokit research. place_blueprints for AndroidProductionVat, AndroidPartsTable, AndroidOperationBed; add_bill CreateT1Android..CreateT4Android on the casket after checking materials with find_things. Add nanokit bills and keep a stock. Assign androids to heavy labor via set_work_priorities; they do not need a sleep-heavy schedule. SkyMind actions (connect, control surrogate, mind transfer) are gizmos: use list_gizmos + use_gizmo on the android or antenna/server. Alerts for low charge/viruses come via get_alerts. Mod settings via get_mod_settings (MOARANDROIDS.Settings). Upgrade surgery: add_operation.",
+ "keyDefs": [
+  "BasicRobotics",
+  "AndroidProductionVat",
+  "AndroidPartsTable",
+  "AndroidOtherStuffTable",
+  "AndroidOperationBed",
+  "AndroidOperationKit",
+  "ATPP_SkyMindWAN",
+  "CreateT1Android",
+  "CreateT2Android",
+  "CreateT3Android",
+  "CreateT4Android",
+  "CreateCyberDog",
+  "CreateCyberSheep",
+  "ATPP_ResearchCharchingStation",
+  "ATPP_ResearchCraftBasicNanoKit",
+  "ATPP_ResearchSkyMindLAN",
+  "ATPP_ResearchSurrogateHost",
+  "ATPP_ResearchServerI100Serie",
+  "ATPP_DisassembleAndroid",
+  "ATPP_DesignationAndroidTiers"
+ ],
+ "tabs": [
+  "Android Tiers"
+ ],
+ "settings": "Extensive settings (MOARANDROIDS.Settings) for android needs, incidents, surrogates and balance.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Postfix); Verse.Pawn::Kill (Prefix); Verse.Pawn_HealthTracker::MakeDowned (Postfix)); no conflict seen so far. The mod does not list RimWorld 1.6 as supported."
+ }
+}

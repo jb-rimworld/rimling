@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "mei.freemilitaryaid",
+ "name": "FreeMilitaryAid",
+ "workshopId": "3531539709",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Free Military Aid"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows calling military assistance from allied factions through the communications console for free without spending goodwill, up to 8,000 points.",
+ "rimling": "Passive mechanic modifying comms console military aid calls with no special controls. Rimling can monitor faction goodwill and incoming raid threats using get_overview and get_alerts.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

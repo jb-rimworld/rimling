@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "dubwise.dubsperformanceanalyzer.steam",
+ "name": "Dubs Performance Analyzer",
+ "workshopId": "2038874626",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-22",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "DPA",
+  "Performance Analyzer"
+ ],
+ "category": "performance",
+ "size": "small",
+ "summary": "Provides CPU profiling and diagnostic utilities to monitor performance bottlenecks and tick execution times across game systems and mods.",
+ "rimling": "Diagnostic profiling tool with no in-game colony mechanics to manage. Interface windows opened under the DubsOptimizer main tab can be inspected or navigated with ui_layout and ui_click.",
+ "tabs": [
+  "DubsOptimizer"
+ ],
+ "settings": "Includes profiling configuration and logging options for diagnostic tools.",
+ "compat": {
+  "status": "untested"
+ }
+}

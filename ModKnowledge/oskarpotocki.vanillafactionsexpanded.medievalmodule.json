@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vanillafactionsexpanded.medievalmodule",
+ "name": "Vanilla Factions Expanded - Medieval",
+ "workshopId": "2023513450",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-02-12",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "VFE Medieval",
+  "VFEM",
+  "Vanilla Factions Expanded - Medieval"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Adds medieval kingdom factions with massive castles, plus wine-making, meat smoking, candles, medieval armor/weapons and a medieval storyteller.",
+ "guide": "What it changes: adds medieval kingdoms (civil, rough, savage) between tribals and outlanders, with fortress bases to siege, medieval traders (armorers, weaponsmiths, mercenaries, art patron), pursuit-party raids (VFEM_PursuitParty) and a black plague event. Adds a playable kingdom faction and the storyteller Maynard Medieval. Requires Harmony and VFE Core.\n\nHow to start / production:\n- Wine: grow grapes, make grape must (VFEM_Make_Must) at a stove/brewery-type bench, age it in a wine barrel (VFEM_WineBarrel). Wine gains value the longer it ages - a strong trade good.\n- Meat smoking: research VFEM_MeatSmoking, build the meat smoker (VFEM_MeatSmoker) to turn raw meat into long-lasting smoked meat without a freezer.\n- Candles (VFEM_Make_Candle) and candle / wall torch lamps (VFEM_Candle, VFEM_WallTorchLamp) for light without electricity.\n- Archery target (VFEM_ArcheryTarget) trains Shooting.\n- Defense: cobblestone wall (VFEM_CobblestoneWall), low rock wall (VFEM_LowRockWall) for cover.\n- Research heavy crossbow (VFEM_HeavyCrossbow), noble apparel (VFEM_NobleMedievalApparel), plague mask (VFEM_PlagueMask), healroot tree (VFEM_TreeHealroot).\n\nInteractions: works with Royalty (noble apparel), other VFE modules, medieval-start scenarios. Castles are tough: bring artillery or siege gear, expect many armored melee fighters.\n\nPitfalls:\n- Wine barrels must stay undisturbed to age; don't haul wine out too early.\n- Black plague spreads - plague masks and good medicine help.\n- Kingdom armies are large; don't attack castles early.",
+ "rimling": "Rimling can: set_research VFEM_MeatSmoking, VFEM_HeavyCrossbow, VFEM_PlagueMask; place_blueprints VFEM_WineBarrel, VFEM_MeatSmoker, VFEM_ArcheryTarget, VFEM_CobblestoneWall as cover lines; add_bill VFEM_Make_Must and VFEM_Make_Candle; use list_gizmos/use_gizmo on wine barrels/smokers for fill/extract toggles. Watch get_letters for VFEM_PursuitParty raids and VFEM_Disease_BlackPlague, then quarantine and draft. Trade aged wine with medieval traders via trade. Faction relations checks via get_overview.",
+ "keyDefs": [
+  "VFEM_WineBarrel",
+  "VFEM_MeatSmoker",
+  "VFEM_ArcheryTarget",
+  "VFEM_Candle",
+  "VFEM_WallTorchLamp",
+  "VFEM_CobblestoneWall",
+  "VFEM_LowRockWall",
+  "VFEM_HeavyCrossbow",
+  "VFEM_NobleMedievalApparel",
+  "VFEM_PlagueMask",
+  "VFEM_TreeHealroot",
+  "VFEM_MeatSmoking",
+  "VFEM_Make_Must",
+  "VFEM_Make_Candle",
+  "VFEM_KingdomCivil",
+  "VFEM_KingdomRough",
+  "VFEM_KingdomSavage",
+  "VFEM_PlayerKingdom",
+  "VFEM_PursuitParty",
+  "VFEM_Disease_BlackPlague"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

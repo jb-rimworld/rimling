@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "codeoptimist.jobsofopportunity",
+ "name": "While You're Up (with add-on for PUAH)",
+ "workshopId": "2034960453",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-05-30",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "While You're Up",
+  "WYU"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enhances pawn hauling AI by allowing colonists to pick up and deliver items along their path to another task, especially when paired with Pick Up And Haul.",
+ "guide": "While You're Up enhances colonist hauling intelligence by enabling opportunistic hauling along travel routes instead of requiring strict proximity to the starting location.\n\n- Opportunistic hauling: Colonists traveling across the colony spot haulable items along their walking route and deliver them to storage locations that also lie near their destination path.\n- Pick Up And Haul synergy: When paired with Pick Up And Haul, pawns utilize inventory space to carry multiple items, batching unloads at each storage zone in the closest order to minimize backtracking.\n- Construction and crafting supply: Pawns grabbing materials for jobs haul extra supplies or ingredients if delivering them to storage moves them closer to the eventual job site.\n- Safety priorities: Pawns automatically bypass opportunistic hauling jobs when bleeding, wounded, or actively forming a caravan to prevent life-threatening delays.\n- Storage filters: Settings allow configuring specific storage buildings to permit or deny opportunistic drop-offs, avoiding conflicts with modded containers.\n\nPitfalls:\nPawns may slightly detour to grab items on their way to urgent non-medical tasks. Ensure critical crafting or building assignments are not delayed by opportunistic hauling detours.",
+ "rimling": "This mod operates passively through job AI patches, so Rimling has no direct buildings or actions to operate. Colonist productivity can be observed through get_colonists and get_overview, and storage compatibility options can be checked with get_mod_settings.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

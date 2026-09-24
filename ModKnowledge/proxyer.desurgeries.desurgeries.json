@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "proxyer.desurgeries.desurgeries",
+ "name": "DE Surgeries",
+ "workshopId": "1541722340",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-30",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Adds new surgeries to Rimworld. - 2 cosmetic surgeries: Ear and Nose.",
+ "rimling": "Automatic entry from the mod files: its recipes work with add_bill.",
+ "compat": {
+  "status": "untested"
+ }
+}

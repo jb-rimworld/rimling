@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "ghxx.techadvancing",
+ "name": "Tech Advancing",
+ "workshopId": "735268789",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-11",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Tech Advancing"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Automatically advances the colony's tech level when enough technologies from a given era are researched, reducing research penalties for tribal starts.",
+ "rimling": "Rimling can check tech tree progress with get_research and queue projects using set_research to advance the colony's tech level. Configuration parameters and era advancement thresholds can be viewed with get_mod_settings.",
+ "settings": "Configures tech level advancement rules, required tech thresholds per era, and research cost multiplier behaviors.",
+ "compat": {
+  "status": "untested"
+ }
+}

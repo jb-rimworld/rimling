@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "issaczhuang.muzzleflash",
+ "name": "Muzzle Flash",
+ "workshopId": "2917732219",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Muzzle Flash"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Adds visual muzzle flash animations and effects to firearms when fired in combat.",
+ "rimling": "Purely visual weapon effect with nothing for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

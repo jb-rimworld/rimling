@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "goat.temperature.adjustment",
+ "name": "Temperature Adjustment",
+ "workshopId": "3705384281",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Adds a toggleable game condition that applies a user-defined temperature offset to the map for testing or difficulty challenges.",
+ "rimling": "Rimling can track overall environmental conditions with get_overview and monitor indoor climate using get_rooms. Mod settings can be inspected or adjusted using get_mod_settings and set_mod_setting.",
+ "settings": "Mod settings under GoatTemp_Settings allow enabling the condition and setting the specific temperature offset value.",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "packageId": "alaestor.miscrobots.plusplus",
+ "name": "Misc. Robots++",
+ "workshopId": "3253308913",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Misc. Robots++",
+  "Misc Robots++",
+  "Robots++",
+  "R++",
+  "RPP"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Add-on to Misc. Robots that adds kitchen, crafter, builder, ER and omni robots in five tiers (work skill 4/8/13/16/20), built at a new robotics workbench from robotic components and matrices.",
+ "guide": "What it changes\nRequires Misc. Robots (Haplo) and Harmony, load after it. Adds a Robotics research tab, a robotics workbench and tiered worker robots: Cleaner, Hauler, Kitchen (cooking, plant work), Crafter (smithing, tailoring, crafting), Builder (construction, deconstruction), ER (doctor, firefighting) and Omni (all jobs, expensive). Robots have a fixed work skill by tier: I=4, II=8, III=13, IV=16, V=20. They need no food, recreation or beds.\n\nHow to start (research in order)\n- Robotics: Fundamentals (needs Electricity). Unlocks the robotics workbench (Production tab; steel, plasteel, 10 components; uses 100 W power) and the robotic component recipe.\n- Robotics: Simple Logic (also needs Machining) then Basic Logic, Intermediate Logic (needs Microelectronics), Advanced Logic and Anti-Logic (needs Fabrication). Advanced and Anti-Logic need a multi-analyzer.\n- Each robot type has its own research (Cleaner, Hauler, Builder, Crafter, ER, Kitchen). Omni-robotics needs all six plus a multi-analyzer.\n\nProduction chain (all at the robotics workbench, Crafting skill)\n- Robotic component: 5 silver, 20 steel, 2 components.\n- Matrix Simple: 2 robotic components + 2 components. Basic: 5 + 3 components. Intermediate: 10 robotic components, 2 advanced components, 1 gold. Advanced: 20, 4 advanced components, 5 gold. Anti-Logic: 40, 8 advanced components, 20 silver, 10 gold.\n- Robot: tier I = 20 steel + Simple matrix, II = 75 steel + Basic, III = 25 plasteel + Intermediate, IV = 40 plasteel + Advanced, V = 75 plasteel + Anti-Logic. The crafter needs Crafting 4/8/13/16/20 for the tier.\n- The recipe produces a robot base station (a minified item, e.g. \"Hauler(I) Base Station\"). Install it where you want the robot to live and connect it to power; the robot comes out of the station, works, and returns to it to recharge. Damaged robots are repaired at the station, which consumes repair materials (for higher tiers a lower-tier matrix).\n- Unwanted matrices can be recycled at the electric smelter.\n\nInteraction and pitfalls\n- Robots are colony members with fixed work types; set priorities with the normal work tab where applicable. Higher-tier stations recharge faster.\n- High-tier bots are very resource heavy (advanced components, gold, plasteel); tier III+ needs a skilled crafter.\n- Keep stations powered; an unpowered station cannot recharge its robot.\n- Compat patches for Allow Tool (urgent hauling), Pick Up And Haul, Quarry, RimAtomics and Vanilla Fishing Expanded.",
+ "rimling": "Use set_research in order: RPP_Research_Fundamentals, RPP_Research_Matrix_I, then the role research (e.g. RPP_Research_Hauler_All or RPP_Research_Kitchen_All). place_blueprints Table_RPP_RoboticsBench near power, then add_bill on it: RPP_Production_Component, RPP_Production_Matrix_I, and a bot recipe like RPP_Production_Hauler_I or RPP_Production_Kitchen_I. Check get_colonists for a crafter with enough Crafting for the tier and that silver/steel/components are stockpiled (find_things). The finished item is a base station (e.g. AIRobot_RechargeStation_Hauler, RPP_RechargeStation_Kitchen_I); it has to be installed (minified) and powered; if placing it fails, ask the player to install it. Use list_gizmos/use_gizmo on the station for robot buttons (release/recall). Add RPP_Recycle_Matrix at the electric smelter to reclaim spare matrices. Settings via get_mod_settings.",
+ "keyDefs": [
+  "Table_RPP_RoboticsBench",
+  "RPP_Research_Fundamentals",
+  "RPP_Research_Matrix_I",
+  "RPP_Research_Matrix_III",
+  "RPP_Research_Omni_All",
+  "RPP_Production_Component",
+  "RPP_Production_Matrix_I",
+  "RPP_Production_Matrix_II",
+  "RPP_Production_Matrix_III",
+  "RPP_Production_Hauler_I",
+  "RPP_Production_Cleaner_I",
+  "RPP_Production_Kitchen_I",
+  "RPP_Production_Builder_I",
+  "RPP_Production_Crafter_I",
+  "RPP_Production_ER_I",
+  "RPP_Production_Omni_V",
+  "RPP_Component",
+  "RPP_Matrix_I",
+  "RPP_Recycle_Matrix",
+  "AIRobot_RechargeStation_Hauler"
+ ],
+ "tabs": [
+  "Robotics (research tab)"
+ ],
+ "settings": "Has a small mod settings page (MiscPlusPlusSettings); check it with get_mod_settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

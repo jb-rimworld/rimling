@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "mlie.showmodupdates",
+ "name": "Show Mod Updates",
+ "workshopId": "3218690663",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-03",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "https://img.litet.net/logos/Self-Info.png This mod adds info about what mods have updated since you last saved your game. On startup it will check against your most recently saved game but if you load an older save it will rescan based on that save.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

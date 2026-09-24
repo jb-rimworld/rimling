@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vwel",
+ "name": "Vanilla Weapons Expanded - Laser",
+ "workshopId": "1989352844",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-29",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VWE Laser",
+  "VWE - Laser"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds armor-piercing ultratech laser weaponry with an accelerating warm-up firing mechanic when stationary, along with craftable salvaged variants.",
+ "guide": "Research salvaged laser weapons (VWE_LaserWeapons) at a high-tech bench to begin crafting salvaged weapons at workbenches using the Salvage_LaserWeapon recipe and intellectual pawns. In combat, position laser-armed pawns in sturdy cover early and avoid moving them needlessly so their warm-up mechanic can reach maximum firing speed. Salvaged laser weapons overheat easily and are less accurate than true ultratech versions, so watch weapon condition and prioritize acquiring pristine spacer laser weapons from quests and traders.",
+ "rimling": "Queue laser technology with set_research using VWE_LaserWeapons. Add the Salvage_LaserWeapon recipe bill to crafting tables via add_bill and monitor component supplies with find_things. In combat, position pawns in defensive cover using draft, move_to, and take_cover to capitalize on the stationary fire rate warm-up buff.",
+ "keyDefs": [
+  "VWE_LaserWeapons",
+  "Salvage_LaserWeapon"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

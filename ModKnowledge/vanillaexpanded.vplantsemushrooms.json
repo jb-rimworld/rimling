@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vplantsemushrooms",
+ "name": "Vanilla Plants Expanded - Mushrooms",
+ "workshopId": "3006389281",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-22",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VPE Mushrooms",
+  "VPE - Mushrooms"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds a variety of underground fungi and crops that enable subterranean and tunneler colonies to produce food, wood, medicine, electricity, and cloth in the dark.",
+ "guide": "Establish subterranean fungal farming zones under mountain roofs on rough or fungal ground to sustain underground settlements. Plant VPE_Building_Zapcap to generate passive electricity without relying on fuel or surface power generators. Cultivate specialized mushrooms for lumber, herbal remedies, and raw materials, then set up bills at craft stations using add_bill to execute VPE_WeaveClothFromMycothread.",
+ "rimling": "Designate mushroom farming plots using create_zone and order harvesting or planting with designate. Queue fabric production at worktables with add_bill for VPE_WeaveClothFromMycothread, and track zapcap energy generation (VPE_Building_Zapcap) using find_things.",
+ "keyDefs": [
+  "VPE_Building_Zapcap",
+  "VPE_WeaveClothFromMycothread"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

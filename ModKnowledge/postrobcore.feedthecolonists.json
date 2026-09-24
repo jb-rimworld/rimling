@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "postrobcore.feedthecolonists",
+ "name": "Feed The Colonists",
+ "workshopId": "729690064",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-08-29",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "v1.2.3 (final) for Version 1.2! My mod got eaten by the Core game!",
+ "rimling": "Automatic entry from the mod files: its recipes work with add_bill.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

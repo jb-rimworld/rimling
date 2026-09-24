@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vwems",
+ "name": "Vanilla Weapons Expanded - Makeshift",
+ "workshopId": "2419690698",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-02",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VWE Makeshift"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds crude improvised firearms and ammunition that can be crafted early without high-tech machining tables, ideal for primitive and survival starts.",
+ "rimling": "Unlock the mod's tech with set_research, check available guns using list_defs with mod='vanillaexpanded.vwems', and queue low-tech weapon crafting using add_bill on crafting spots or smithies.",
+ "compat": {
+  "status": "untested"
+ }
+}

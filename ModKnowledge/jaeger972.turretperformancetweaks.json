@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "jaeger972.turretperformancetweaks",
+ "name": "Turret Performance Tweaks",
+ "workshopId": "3621644930",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "performance",
+ "size": "small",
+ "summary": "Improves game performance in turret-heavy colonies by throttling target searching, retaining previous targets, and preventing scanning when no danger is present.",
+ "rimling": "Passive performance patch with nothing for Rimling to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

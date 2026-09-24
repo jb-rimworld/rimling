@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "jaeger972.psycastxpvpe",
+ "name": "VPE - Psycasters should practice (XP from Psycasting)",
+ "workshopId": "3597672164",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Psycasters Should Practice"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Grants Vanilla Psycasts Expanded psycaster XP from casting psycasts based on neural heat and psyfocus costs, with configurable meditation XP scaling.",
+ "rimling": "Rimling can use get_mod_settings and set_mod_setting to check or tune XP gain rates, and track pawns' psycaster progression using get_pawn.",
+ "settings": "Settings allow tuning xpPerFocusPercent, xpPerHeatPoint, meditationMultiplier, xpPerReservedHeatPerDay, and toggling showXpPopups.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

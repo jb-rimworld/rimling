@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "polymeric.bedownershiptools",
+ "name": "Bed Ownership Tools",
+ "workshopId": "3558407174",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Reduces bed micromanagement by adding communal beds, pinned bed assignments, multiple beds per colonist, and automated deathrest scheduling.",
+ "guide": "Designate beds as communal to allow guests or unassigned colonists to sleep without unseating primary owners, or use them for ordered medical rest. Pin bed assignments for core colonists so they do not lose their assigned bedrooms after hospital stays or caravan trips. For Biotech deathresters, designate secondary deathrest chambers and activate automated deathrest schedules to prevent pawns from collapsing from exhaustion unexpectedly.",
+ "rimling": "Inspect bed assignments and colonist locations using find_things and get_colonists. Use list_gizmos and use_gizmo on beds and deathrest buildings to toggle communal status, pin assignments, or configure automatic deathrest schedules. Check get_mod_settings to review communal and deathrest handling rules.",
+ "settings": "ModSettingsImpl allows toggling communal beds, assignment pinning, multi-bed groups, spare deathrest bindings, and automatic deathrest scheduling.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

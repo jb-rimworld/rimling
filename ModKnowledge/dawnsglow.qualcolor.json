@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "dawnsglow.qualcolor",
+ "name": "Quality Colors (Continued)",
+ "workshopId": "3513846773",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-06",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Quality Colors"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Colors item names and labels in the trade window based on their quality tier.",
+ "rimling": "Passive UI modification for trade screens with nothing for Rimling to operate directly. Settings can be inspected or adjusted with get_mod_settings and set_mod_setting.",
+ "settings": "QualityColors.ColorSettings allows customizing RGBA colors for each quality tier and toggling whether full item labels are colored.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

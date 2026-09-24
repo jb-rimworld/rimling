@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "lwm.deepstorage",
+ "name": "LWM's Deep Storage",
+ "workshopId": "1617282896",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-06-09",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Deep Storage",
+  "LWM Deep Storage"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds storage buildings (shelves, pallets, lockers, racks, cabinets, meat hooks, hampers, etc.) that hold multiple stacks per cell, for a tidy and compact stockpile.",
+ "guide": "What it changes: adds about 30 storage buildings in a separate Storage architect tab. Each cell of a deep storage unit holds several stacks (sometimes different items), which massively saves space compared to floor stockpiles.\n\nHow to start:\n- Open the Storage architect tab. Early units (pallets, crates, clothing racks, weapon lockers, medicine cabinets) are cheap; meat hooks need Smithing research; some units need later research or power.\n- Place units inside a roofed storeroom and set their storage filters like a stockpile.\n\nKey mechanics:\n- Storing and retrieving takes time: haulers spend extra ticks per item, so very busy storerooms can slow hauling slightly.\n- Animals cannot haul into deep storage by default (setting can change this).\n- Each unit type has a default filter by purpose (medicine, apparel, weapons, meat, etc.); hampers are made of fabric and do not store fabric.\n- Filters can be widened in the unit's storage tab, and Mod Settings allow adding more storable things.\n\nInteractions: works alongside vanilla shelves and stockpile zones; compatible with most mods; alternatives like other storage mods may overlap in function. Items in deep storage count for bills and trade normally.\n\nPitfalls:\n- Units with a restrictive default filter look empty because items don't fit the filter.\n- Priority: set storage priority higher than floor stockpiles so haulers fill units first.\n- Right-click menus on crowded cells can be slow.",
+ "rimling": "Rimling can use place_blueprints to build deep storage units (look up exact defNames with list_defs mod=lwm.deepstorage type=ThingDef, since they are not listed here), e.g. medicine cabinet near hospital, weapon lockers near barracks, meat hooks in the freezer. Use find_things/get_rooms to check stored items, and suggest raising storage priority. Adjusting a unit's storage filter/priority may need list_gizmos/use_gizmo or ui_layout/ui_click in the storage tab. Mod settings (e.g. animals hauling, storage capacity) via get_mod_settings/set_mod_setting after asking the player.",
+ "keyDefs": [
+  "LWM_DS_Storage"
+ ],
+ "tabs": [
+  "Storage"
+ ],
+ "settings": "Settings allow changing stack capacity, storing time, animal hauling and which items each unit accepts.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "yan.nmaxvalue4tpi",
+ "name": "No Max Value for Trade Price Improvement",
+ "workshopId": "3226278439",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Removes the hard cap on trade price improvement, enabling high-Social negotiators and inspired traders to obtain uncapped price bonuses.",
+ "rimling": "Passive stat adjustment; use get_colonists to select pawns with high Social skill or trade inspiration, then carry out bartering via get_trade and propose_trade.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

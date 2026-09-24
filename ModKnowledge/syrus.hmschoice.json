@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "syrus.hmschoice",
+ "name": "Healer Mech Serum Choice",
+ "workshopId": "2714095848",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-12",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Brings up an interactive condition selection window when administering a Healer Mech Serum, allowing players to choose the specific injury or illness to cure.",
+ "rimling": "When queueing Healer Mech Serum administration via add_operation, the custom target selection window may require ui_layout and ui_click if the dialog pauses for explicit condition selection.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "thumb.durablespiketraps",
+ "name": "Durable Spike Traps",
+ "workshopId": "3213994174",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Makes spike traps lose hitpoints proportional to the damage dealt rather than instantly breaking upon springing, allowing them to trigger multiple times.",
+ "rimling": "Operates passively during defense triggers with no new buildings to configure; Rimling can place standard spike trap blueprints with place_blueprints without needing to rebuild them after every single activation.",
+ "settings": "Includes a damageMultiplier setting to adjust how much hitpoint damage spike traps sustain relative to the damage inflicted on targets.",
+ "compat": {
+  "status": "untested"
+ }
+}

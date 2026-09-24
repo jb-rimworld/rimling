@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "edb.preparecarefully",
+ "name": "EdB Prepare Carefully",
+ "workshopId": "735106432",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-03",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Prepare Carefully",
+  "EdB"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Allows players to customize colonists, equipment, and starting supplies prior to landing, and save presets for future runs.",
+ "rimling": "This mod is only active during the pre-game colonist and scenario setup screen, so Rimling has nothing to operate or monitor during active colony gameplay.",
+ "compat": {
+  "status": "untested"
+ }
+}

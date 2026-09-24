@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "coldcrow.betterorbitaltraders",
+ "name": "Better Orbital Traders",
+ "workshopId": "3009866854",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Rebalances orbital trade ships with higher silver capacities and introduces three new trader varieties, including an Orbital Scrapyard that purchases any item.",
+ "rimling": "Use get_trade and propose_trade at comms consoles to offload excess colony wealth to the new Orbital Scrapyard and trade with better-funded ships.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "brrainz.zombieland",
+ "name": "Zombieland 1.6",
+ "workshopId": "3577005360",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Zombieland",
+  "Zombies",
+  "ZL"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Zombieland adds hordes of zombies that dig out of the ground, follow noise, light and smell, and attack everything that moves. It also adds zombie bites and infection, cures made from zombie extract, contamination, and a few anti-zombie buildings and weapons.",
+ "guide": "Zombieland turns RimWorld into a survival game against a steady and growing flood of zombies. Zombies belong to their own hostile faction, 'Zombies'. They rise from the ground, roam, and at night move toward your base. They attack colonists, animals, raiders and traders alike. Some settings let them respawn. Shots to the head work best.\n\nZombie types:\n- Normal zombies, plus special ones: tanky armoured zombies, suicide bombers wearing a bomb vest, toxic splashers, miners that dig through walls, electrifiers, and dark zombies that leave sticky tar slime and smoke.\n- Two special creatures: the zombie spitter (ZombieSpitter), which shoots goo from range, and the zombie blob (ZombieBlob).\n\nInfection:\n- A zombie bite (ZombieBite) can turn into a zombie infection (ZombieInfection).\n- If an infected colonist dies, they rise again as a zombie.\n- Treat bites early. To save an infected pawn, amputate the infected body part, or run the surgery 'cure zombie infection' (CureZombieInfection). That surgery uses up one zombie serum.\n\nMaking serum:\n- Doctors extract zombie extract (ZombieExtract) from zombie corpses. This is the 'extract serum from zombie corpses' job under Doctor work.\n- At a drug lab, make zombie serums from extract plus industrial medicine. The more extract a serum uses, the higher its success chance: 10% (Zombie10Serum) up to 100% (Zombie100Serum). Medicine and Intellectual skills are needed.\n- Tribal colonies can make a simple serum at a crafting spot instead (recipe MakeZombieSerum).\n\nContamination:\n- Zombies leave contamination on ground and items. Pawns that touch contaminated things build up contamination (ContaminationEffect). It lowers efficiency and causes strange mental states. At 100% it is fatal.\n- Cleaning work clears contamination from the ground (ClearContamination) and from items (CleanContaminatedItem).\n\nDefence, in rough order:\n- Walls and doors. Zombies bash doors, so use strong walls and killboxes. The Hunting work type has a 'double tap' job (DoubleTap) that finishes off corpses so they cannot rise again.\n- Zombie Thumper (Thumper), Security tab, needs Smithing research. It uses chemfuel and lures zombies to a spot. Useful to pull them away from the base or into a trap.\n- Zombie shocker (ZombieShocker), Security tab, needs Electricity research. You build it into the wall of a room. When activated, it knocks out every zombie inside that room for a short time. Use it in trap rooms.\n- Chainsaw (Chainsaw), made at a fabrication bench after Gas operation research. It works only against zombies and breaks on anything else. It needs chemfuel and can easily hit friendly pawns.\n\nPitfalls:\n- Zombies can overwhelm colonists at night and punish noise and light. Keep pawns inside at night early in the game.\n- Watch for bitten pawns. Infection spreads quietly.\n- Some settings allow thousands of zombies, which costs performance. Tune the spawn numbers in the mod settings.\n- Not compatible with Multiplayer. Loads after Combat Extended and Save Our Ship 2.",
+ "rimling": "Rimling can help like this:\n- Watch get_alerts and get_letters for zombie warnings. When zombies close in at night, use set_schedule to keep pawns inside, or draft_all/retreat_to.\n- Use get_pawn to check pawns for ZombieBite/ZombieInfection. Queue add_operation 'CureZombieInfection' if a zombie serum is in stock (find_things). If not, suggest amputation.\n- Make sure Doctor, Hunting and Cleaning priorities are set (set_work_priorities), so extract, double-tapping and decontamination actually get done.\n- Add a bill at the DrugLab for Zombie10Serum…Zombie100Serum (add_bill).\n- Use place_blueprints for Thumper and ZombieShocker. Then use list_gizmos/use_gizmo to activate the shocker or switch the thumper on and off.\n- Mod settings can be changed with get_mod_settings/set_mod_setting. Zombieland's big custom settings window needs the player, or ui_layout/ui_click.",
+ "keyDefs": [
+  "Thumper",
+  "ZombieShocker",
+  "Chainsaw",
+  "ZombieExtract",
+  "Zombie10Serum",
+  "Zombie50Serum",
+  "Zombie100Serum",
+  "ZombieSerumSimple",
+  "MakeZombieSerum",
+  "CureZombieInfection",
+  "ZombieBite",
+  "ZombieInfection",
+  "ContaminationEffect",
+  "ExtractZombieSerum",
+  "DoubleTap",
+  "ClearContamination",
+  "CleanContaminatedItem",
+  "Zombies",
+  "ZombieSpitter",
+  "ZombieBlob"
+ ],
+ "tabs": [
+  "Security (architect): Zombie Thumper, zombie shocker"
+ ],
+ "settings": "Very extensive settings: how many zombies spawn and how fast, day and night behaviour, special zombie types, infection and contamination rules. You can set them in the mod settings, and for each save when you start a game.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Prefix)); no conflict seen so far."
+ }
+}

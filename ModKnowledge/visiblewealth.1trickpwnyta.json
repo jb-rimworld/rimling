@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "visiblewealth.1trickpwnyta",
+ "name": "Visible Wealth",
+ "workshopId": "3461137081",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-06",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Did you know that your thrumbofur stockpile makes up a massive portion of your colony's wealth? Did you know that your snowhare corpse is worth $18?",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

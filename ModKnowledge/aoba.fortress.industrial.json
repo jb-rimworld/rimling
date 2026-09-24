@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "aoba.fortress.industrial",
+ "name": "Fortifications - Industrial",
+ "workshopId": "2561619583",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-03",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Fortifications Industrial"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds industrial-era defenses, power infrastructure, and military hardware, including concrete manufacturing, defensive barriers, artillery, and ENIAC computing.",
+ "guide": "Start by researching concrete (FT_Concrete) to unlock stone-based crafting recipes at work tables (FT_Make_ConcreteByChunk, FT_Make_ConcreteByBlock). Use concrete to fortify perimeter defenses with concrete barriers (FT_Barrier) and tank traps (FT_TankTrap). Progress through chemistry (FT_Chemistry) and ENIAC (FT_ENIAC) to unlock advanced power options like FT_PowerPole and heavy artillery like the multi-barrel rocket launcher (FT_TurretHexMortar).",
+ "rimling": "Queue research projects such as FT_Concrete, FT_Chemistry, and FT_ENIAC with set_research. Add bills to workbenches using add_bill for recipes like FT_Make_ConcreteByChunk or FT_Make_ConcreteByBlock. Place defenses and infrastructure like FT_Barrier, FT_TankTrap, FT_PowerPole, and FT_TurretHexMortar with place_blueprints.",
+ "keyDefs": [
+  "FT_Concrete",
+  "FT_Chemistry",
+  "FT_ENIAC",
+  "FT_HeavyArtillery",
+  "FT_IndustrialCannon",
+  "FT_Lathe",
+  "FT_Barrier",
+  "FT_TankTrap",
+  "FT_TurretHexMortar",
+  "FT_Make_ConcreteByChunk",
+  "FT_Make_ConcreteByBlock",
+  "FT_PowerPole"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

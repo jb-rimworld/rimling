@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.viesas",
+ "name": "Vanilla Ideology Expanded - Splits and Schisms",
+ "workshopId": "2573138902",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VIE - Splits and Schisms",
+  "VIE Splits and Schisms"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds ideological schisms that cause larger colonies to split into competing factions with divergent memes, creating internal social friction.",
+ "guide": "As the colony expands in population, watch for ideological schism incidents where a fraction of colonists adopt a divergent belief system with altered memes. Check colonist relationships and mood using get_colonists and get_pawn to mitigate social friction and social fights. Counter schisms by organizing conversion rituals, assigning moral guides to convert dissenters, or imprisoning dissenting pawns with conversion prisoner policies before further splits occur.",
+ "rimling": "Track colonist ideoligions with get_colonists and get_pawn, and catch schism notifications using get_letters or get_alerts. Manage ideological unrest by adjusting assignments with set_schedule and setting prisoner conversion directives with set_policy.",
+ "compat": {
+  "status": "untested"
+ }
+}

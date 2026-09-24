@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vanillatradingexpanded",
+ "name": "Vanilla Trading Expanded",
+ "workshopId": "2785616901",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VTE",
+  "Vanilla Trading"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Dynamically simulates a planetary market with fluctuating prices driven by supply, demand, bank loans, stock investments, and trading contracts.",
+ "guide": "Build a trading terminal (VTE_TradingTerminal) to access banks, contracts, news, and stock investments. Monitor market trends and news events to buy low and dump excess colony goods during price spikes. Beware of market crashes or taking loans you cannot repay, as debt collectors will arrive to seize wealth.",
+ "rimling": "Use place_blueprints to construct the trading terminal (VTE_TradingTerminal) and list_gizmos or use_gizmo to interact with it. Trade transactions via get_trade and propose_trade will actively shift planetary prices based on trade volume. Modded bank and contract interfaces without direct tools can be navigated with ui_layout and ui_click. Check get_mod_settings to review price fluctuation ranges and contract multipliers.",
+ "keyDefs": [
+  "VTE_TradingTerminal",
+  "VTE_Collectors",
+  "VTE_CaravanArriveForItems"
+ ],
+ "settings": "Settings allow tuning news spawn rates, player transaction market impact, contract limits, and price fluctuation caps.",
+ "compat": {
+  "status": "untested"
+ }
+}

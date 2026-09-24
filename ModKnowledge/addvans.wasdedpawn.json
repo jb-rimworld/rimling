@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "addvans.wasdedpawn",
+ "name": "WASDed Pawn",
+ "workshopId": "3471835151",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-09",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Mod version: 1.1 Get full control of your pawn in combat using WASDed mode. Move around using WASD, use weapons with LMB and aim with your mouse!",
+ "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

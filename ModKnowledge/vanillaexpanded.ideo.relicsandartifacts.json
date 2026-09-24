@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.ideo.relicsandartifacts",
+ "name": "Vanilla Ideology Expanded - Relics and Artifacts",
+ "workshopId": "2564895018",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-16",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VIE - Relics and Artifacts",
+  "VIE Relics and Artifacts"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds dozens of new cultural relic items to the Ideology DLC and unlocks all apparel types to be selected as sacred relics.",
+ "rimling": "Passive content expansion for ideoligion creation and relic quest generation with no direct mechanisms to operate. Rimling can track discovered sacred relics using find_things and monitor relic recovery missions using quests.",
+ "compat": {
+  "status": "untested"
+ }
+}

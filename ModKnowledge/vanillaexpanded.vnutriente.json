@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vnutriente",
+ "name": "Vanilla Nutrient Paste Expanded",
+ "workshopId": "2920385763",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VNPE",
+  "VNP Expanded"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands nutrient paste into a piped distribution system with food grinders, bulk storage vats, automated taps, and patient drip feeders.",
+ "guide": "Set up a VNPE_NutrientPasteGrinder near raw food stockpiles and connect it with VNPE_NutrientPastePipe to one or more VNPE_NutrientPasteVat storage containers. Route pipes from the vats to VNPE_NutrientPasteTap in dining rooms for colonist meals, or install VNPE_NutrientPasteDripper directly over hospital and prison beds for automatic bedside feeding. Keep grinders loaded with raw ingredients and isolate pipe networks with valves to prevent entire tanks from draining during breaches.",
+ "rimling": "Construct grinders, vats, taps, and drippers from the VCHE_PipeNetworks tab using place_blueprints. Monitor paste storage and food stock levels with find_things, interact with drippers and valves using list_gizmos and use_gizmo, and verify network options with get_mod_settings.",
+ "keyDefs": [
+  "VNPE_NutrientPasteGrinder",
+  "VNPE_NutrientPasteVat",
+  "VNPE_NutrientPasteTap",
+  "VNPE_NutrientPasteFeeder",
+  "VNPE_NutrientPasteDripper",
+  "VNPE_NutrientPastePipe",
+  "VNPE_UndergroundNutrientPastePipe",
+  "VNPE_NutrientPasteValve"
+ ],
+ "tabs": [
+  "VCHE_PipeNetworks"
+ ],
+ "settings": "Settings under VNPE.NutrientPasteMod_Settings allow adjusting nutrient paste output ratios, grinder efficiency, and pipe connection parameters.",
+ "compat": {
+  "status": "untested"
+ }
+}

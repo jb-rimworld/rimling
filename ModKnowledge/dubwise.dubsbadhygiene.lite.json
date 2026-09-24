@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "dubwise.dubsbadhygiene.lite",
+ "name": "Dubs Bad Hygiene Lite",
+ "workshopId": "2570319432",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-05",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Adds toilets, bathing and hygiene-related needs and mood effects. Lite version of my Bad Hygiene mod",
+ "rimling": "Automatic entry from the mod files: list_defs mod=dubwise.dubsbadhygiene.lite shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

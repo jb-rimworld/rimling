@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "dracoix.doormat.r12a",
+ "name": "Door Mat",
+ "workshopId": "1505423207",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-11",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Door Mat",
+  "Door Mats"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds buildable doormats that scrape outdoor dirt and filth off pawns' shoes as they walk over them, reducing indoor messes.",
+ "rimling": "Use place_blueprints to place doormats at exterior doorways and high-traffic room thresholds to keep interiors clean. Check room filth and cleanliness levels using get_rooms.",
+ "compat": {
+  "status": "untested"
+ }
+}

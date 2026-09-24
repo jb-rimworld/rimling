@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vanillasocialinteractionsexpanded",
+ "name": "Vanilla Social Interactions Expanded",
+ "workshopId": "2439736083",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-02",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VSIE"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Overhauls pawn social life with aspirations, dynamic trait acquisition, dating, venting, discord, and deep relationship mechanics.",
+ "guide": "Vanilla Social Interactions Expanded enriches pawn relationships and social dynamics with new behaviors, psychological depth, and emergent storytelling.\n\nPawns no longer treat social interaction as simple chat rolls. They develop aspirations, form best friendships or bitter rivalries, vent about their problems, date, and occasionally engage in one-night stands. Inspirations are overhauled with more varied triggers, and pawns can gain new traits dynamically through shared experiences and life events.\n\nHow to engage with the mod:\n- No research or construction is required; mechanics activate immediately upon starting a game.\n- Monitor pawn moods, relationships, and social tabs to spot developing bonds, dating pairs, or rising discord.\n- Fulfill individual pawn aspirations to grant significant mood buffs and guide pawn progression.\n- Group activities and shared workspaces encourage pawns to teach skills to one another and benefit from cooperative work buffs.\n\nInteractions and mechanics:\n- Discord and hostile environments can lead to friction, insulting sprees, or social fights if incompatible pawns are forced into close quarters.\n- United We Stand and venting mechanics provide recovery buffers during colony hardships and mental strain.\n- Integrates seamlessly with the base game social system and other Vanilla Expanded mods without altering core combat or survival systems.\n\nPitfalls:\n- Forced confinement or prolonged shared quarters between hostile pawns can trigger severe discord spirals.\n- Sudden trait gains from major life events can occasionally introduce undesirable personality traits to critical pawns.\n- Keep mood management tight so venting and social frictions do not escalate into full mental breaks.",
+ "rimling": "Track pawn social states, mood thoughts, and traits using get_pawn, get_colonists, and get_letters. Adjust daily routines with set_schedule and separate conflicting colonists using set_allowed_area when discord flares. Review mod toggles with get_mod_settings if specific mechanics like discord or trait acquisition need adjustment.",
+ "keyDefs": [
+  "VSIE_OneNightStand"
+ ],
+ "settings": "Mod options allow individually toggling each mechanic including aspirations, dating, discord, venting, and obtaining new traits.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); Verse.AI.MentalStateHandler::TryStartMentalState (Prefix,Postfix); Verse.Pawn::Kill (Prefix)); no conflict seen so far."
+ }
+}

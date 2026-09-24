@@ -1,0 +1,50 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vwe",
+ "name": "Vanilla Weapons Expanded",
+ "workshopId": "1814383360",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-06",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VWE",
+  "Vanilla Weapons Expanded"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds 30+ lore-friendly weapons across neolithic, medieval, industrial and spacer tiers, plus grenades, tied to vanilla research and three new research projects.",
+ "guide": "What it changes\nVanilla Weapons Expanded fills gaps in the weapon progression. Weapons are crafted like vanilla ones (smithy for melee and bows, machining table for guns, fabrication bench for charge weapons, crafting spot for rocks), appear on raiders and traders, and support Odyssey unique weapon traits. Needs Vanilla Expanded Framework and Harmony. Its research sits in the Vanilla Expanded research tab.\n\nWeapons by tier and unlocking research\n- Neolithic: throwing rocks (crafting spot, from stone chunks), hatchet (Smithing, +3% plant work speed).\n- Medieval: hammer (Smithing, +5% construction speed), battle axe and poleaxe (Long blades), throwing knives (Smithing), longbow and crossbow (Greatbow).\n- Industrial, vanilla research: heavy revolver, sawn-off shotgun, lever-action rifle (Gunsmithing); combat handgun, light SMG, semi-automatic rifle (Blowback operation); SMG (Gas operation); service rifle, battle rifle, carbine, marksman rifle (Precision rifling); compound bow and grenade launcher (Machining); smoke grenades (Smokepop belt); stun grenades (Microelectronics basics).\n- Trench warfare (new, needs Mortars): shovel (+5% construction), baton, combat knife, flamethrower, trench gun.\n- Heavy weapons (new, needs Heavy turrets): HMG, anti-materiel rifle, single-use rocket launcher.\n- Spacer: charge pistol, charge shotgun, charge SMG (Charged shot); laser targeting systems (new, needs Heavy weapons + Charged shot, uses the multi-analyzer) unlocks charge blaster, heavy charge blaster, charge missile launcher, charge sniper rifle.\n\nKey mechanics\n- Tool weapons: hatchet helps growers, hammer and shovel help builders; handy as sidearms for workers.\n- Rocket launcher is single use (like vanilla doomsday/triple rocket), strong vs mechanoids and structures, big minimum range.\n- Charge missile launcher can fire indirectly; flamethrower sets fires (careful near your base).\n- Smoke grenades block line of sight; stun grenades stun targets and mechanoids.\n- With Odyssey, unique versions get extra traits, some granting abilities (disruptor flare, underbarrel shotgun).\n\nHow to start\n1. Early: make hatchets and hammers for workers, bows for hunters.\n2. After Gunsmithing/Blowback: lever-action or semi-auto rifles are cheap upgrades.\n3. Research trench warfare and heavy weapons before big raids; HMG and anti-materiel rifle handle mechs.\n\nPitfalls\n- Raiders also carry these weapons, so expect flamethrowers and rocket launchers in raids.\n- Heavy weapons are slow; keep heavy gunners behind cover.\n- Friendly fire and fire from flamethrowers and grenades.",
+ "rimling": "Rimling can set_research VWE_TrenchWarfare, VWE_HeavyWeapons or VWE_LaserTargetingSystems (Vanilla Expanded research tab) and check prerequisites with get_research. add_bill works on vanilla benches for VWE weapons, e.g. VWE_Gun_SemiAutomaticRifle or VWE_Gun_HMG at the machining table, VWE_MeleeWeapon_Hammer at the smithy, VWE_MakeThrowingRocks at a crafting spot. list_defs mod=vanillaexpanded.vwe type=item shows everything. Rimling can suggest giving hatchets to growers and hammers/shovels to builders (equipping itself may need the player). In combat, draft/attack/take_cover work normally; heavy weapons should stay behind cover. Unique-weapon trait abilities appear as gizmos: list_gizmos + use_gizmo can fire the flare or underbarrel shotgun for a drafted pawn.",
+ "keyDefs": [
+  "VWE_TrenchWarfare",
+  "VWE_HeavyWeapons",
+  "VWE_LaserTargetingSystems",
+  "VWE_MeleeWeapon_Axe",
+  "VWE_MeleeWeapon_Hammer",
+  "VWE_MeleeWeapon_Shovel",
+  "VWE_Bow_Compound",
+  "VWE_Bow_Long",
+  "VWE_Gun_LeverActionRifle",
+  "VWE_Gun_SemiAutomaticRifle",
+  "VWE_Gun_BattleRifle",
+  "VWE_Gun_MarksmanRifle",
+  "VWE_TrenchGun",
+  "VWE_Gun_Flamethrower",
+  "VWE_Gun_HMG",
+  "VWE_Gun_AntiMaterialRifle",
+  "VWE_Gun_RocketLauncher",
+  "VWE_Gun_ChargeSniperRifle",
+  "VWE_SmokeGrenade",
+  "VWE_FlashGrenade"
+ ],
+ "tabs": [
+  "Research: Vanilla Expanded"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

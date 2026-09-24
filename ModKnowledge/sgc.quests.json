@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "sgc.quests",
+ "name": "Quest Reward Rebalance",
+ "workshopId": "2312419897",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-22",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Rejiggers quest reward generation so you actually see archotech-level rewards like the Vanometric Powercell and Chemfuel Reactor. Dedicated to the wonderful VES community and for all the work they do.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

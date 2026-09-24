@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "packageId": "kentington.saveourship2",
+ "name": "Save Our Ship 2",
+ "workshopId": "1909914131",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-11",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "SoS2",
+  "Save Our Ship",
+  "SOS2"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Save Our Ship 2 lets the colony build a liveable spaceship, fly it to orbit, fight ship-to-ship battles, loot derelicts and reach two custom endings (Johnson-Tanaka drive for New Game+, or archotech ascension).",
+ "guide": "What it changes: the vanilla ship ending is replaced by a full space layer. Ships are built from hull, reactors, engines, life support and weapons, can launch into orbit and become a second map. There, ship combat (ShipCombat), Pirates! (SpacePirates), space debris and pod recovery events happen. Requires Harmony and Vehicle Framework.\n\nHow to start:\n- Research the SoS2 ship tech in the Research tab (ship basics, then reactors, engines, weapons, shields). Keep a strong industrial base first: steel, plasteel, components, uranium.\n- Build a small, fully enclosed hull (hull tiles and ship hull walls, airlocks, vents), a reactor, heat sinks/thermal conduits (ShipHeatConduit), engines, a bridge/pilot console and life support.\n- Stock hullfoam (MakeHullFoam / MakeHullFoam10) for breach repair and uranium fuel pods (MakeShuttleFuelPods100) for engines.\n- Launch only when everything is powered, sealed and heat capacity is sufficient.\n\nKey mechanics:\n- Heat: weapons and shields (ShipCombatShieldGenerator) produce heat that must go to heat sinks via conduits; overheated ships lose shields and weapons.\n- Vacuum: breached rooms decompress; pawns need EVA gear or vacuum-adapted genes (SoS2_VacuumAdapted). Stats DecompressionResistance / HypoxiaResistance matter.\n- Combat: turrets (ShipTurret_ACI, ShipTurret_Laser, ShipTurret_Plasma, ShipTurret_Kinetic), spinal weapons (ShipSpinalEmitter + ShipSpinalAmplifier + barrel), torpedoes (ShipTorpedoOne). Since 2.8, small high thrust-to-weight ships dodge; a manned pilot console with a good Intellectual pilot improves dodge.\n- Archotech tree (ArchotechMechanites ... ArchotechPsychicWeapon) after finding the archotech spore; archo-animals and organs.\n\nInteractions: Odyssey gravships can land in SoS2 space; custom storytellers Sara Spacer and Kim Kismet. Heavy Harmony patching (256 patches) - conflicts possible with other space/vacuum mods.\n\nPitfalls:\n- Unsealed rooms and unmanned turrets lose fights.\n- Too little heat sink capacity.\n- Leaving colonists on the ground map while the ship leaves.\n- Large, slow ships cannot dodge.",
+ "rimling": "Rimling can: set_research on ship techs and archotech projects; add_bill for MakeHullFoam10, MakeShuttleFuelPods100, MakeHighExplosiveShellx4 at the relevant benches; place_blueprints for hull, ShipHeatConduit, ShipCombatShieldGenerator, turrets like ShipTurret_Laser; find_things/get_rooms to check sealed rooms and fuel. Use list_gizmos/use_gizmo on the bridge for launch, Command_SelectShipMap, Command_TargetShipCombat, Command_TargetWreck and weapon/shield toggles. Set work priorities so gunners/pilot man consoles during combat. The ship combat window and orbit/world ship menus may need the player or ui_layout/ui_click. Warn before launching: check power, heat, sealing, EVA gear.",
+ "keyDefs": [
+  "ShipCombatShieldGenerator",
+  "ShipHeatConduit",
+  "ShipTurret_ACI",
+  "ShipTurret_Laser",
+  "ShipTurret_Plasma",
+  "ShipTurret_Kinetic",
+  "ShipSpinalEmitter",
+  "ShipSpinalAmplifier",
+  "ShipSpinalBarrelLaser",
+  "ShipTorpedoOne",
+  "ShipAirlockMech",
+  "MakeHullFoam10",
+  "MakeShuttleFuelPods100",
+  "MakeHighExplosiveShellx4",
+  "ShipCombat",
+  "SpacePirates",
+  "SoS2_VacuumAdapted",
+  "ArchotechMechanites",
+  "ArchotechShields",
+  "Gremlin"
+ ],
+ "tabs": [
+  "Ship (Architect)",
+  "Research"
+ ],
+ "settings": "Mod settings (SaveOurShip2.ModSettings_SoS) tune ship combat, event frequency and space options; Rimling can read them via get_mod_settings.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); Verse.Pawn::Kill (Postfix)); no conflict seen so far."
+ }
+}

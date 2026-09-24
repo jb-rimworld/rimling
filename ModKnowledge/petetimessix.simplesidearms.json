@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "packageId": "petetimessix.simplesidearms",
+ "name": "Simple sidearms",
+ "workshopId": "927155256",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Simple Sidearms",
+  "SS",
+  "sidearms"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Lets pawns carry extra weapons in their inventory as sidearms and switch between them on their own: melee when an enemy gets close, the best ranged weapon for the range, and tools such as a pickaxe for work.",
+ "guide": "What it changes\nIn vanilla a pawn holds exactly one weapon. With Simple Sidearms a pawn can carry extra weapons in their inventory. The pawn remembers them, switches to the right one for the situation and picks them back up after they are dropped. No research, buildings or items are added. Everything happens through a Sidearms gizmo on the selected pawn and a right-click menu option.\n\nHow to use it\n- Select a colonist and right-click a weapon on the ground. The menu offers to equip it as a sidearm, which puts it in the inventory next to the main weapon.\n- The Sidearms gizmo on the colonist lists all carried weapons. On a ranged weapon, left click makes it the default ranged weapon and right click drops it. On a melee weapon, left click makes it the preferred melee weapon. While drafted, left click forces that weapon until combat ends, and right click removes the forced choice. Unarmed combat can also be set as the preferred melee option.\n- Classic setup: a sniper rifle or other long gun as the main weapon plus a knife, mace or sword as a sidearm. The pawn then fights in melee when an enemy gets close.\n\nKey mechanics\n- Automatic switching, set in mod options: Melee combat autoswitch (draw melee when attacked up close), Use best ranged weapon (pick the best gun for the target range), Use best melee weapon, and Tool use autoswitch (use a carried tool weapon for fitting work).\n- Memory: pawns remember their sidearms. If a weapon is lost, the pawn looks for it or a replacement. An alert reports colonists missing a remembered sidearm, and you can right click a remembered entry to forget it.\n- Limits: carry limits can be set by mass (absolute or relative to carry capacity), by number of slots, or by a list of specific weapons, separately for melee and ranged. Carry capacity always applies.\n- Fumbling: optionally, pawns may drop their weapon in distress or in combat and re-equip it later. This is controlled by the Weapon fumble criteria, Re-equip dropped weapons and Re-equip best available options.\n- NPCs spawn with sidearms too. Weapon tag maps such as GunMap and NeolithicMeleeBasicMap decide which sidearms raiders may get.\n\nInteractions\n- Works with vanilla weapons and with most modded weapons.\n- Combat Extended: supported, with its own handling of loadouts and inventory. A tutorial concept (Concept_CEOverride) explains this.\n- Offhand or dual-wield mods: there is support for offhand weapons, with warnings when a two-handed primary or a shield blocks the offhand.\n- Grenades and EMP weapons can be sidearms. By default pawns do not auto-equip dangerous or EMP weapons unless you allow it.\n\nPitfalls\n- Sidearms add weight and can slow pawns if they carry too much. Keep one light melee sidearm.\n- Forced weapon choices stay until you remove them, so reset them after a fight.\n- Outfit or weapon policies from other mods can fight with sidearm memory. If a pawn keeps dropping or grabbing weapons, clear its sidearm memory.",
+ "rimling": "Rimling can check what each colonist carries with get_pawn, where sidearms show in the inventory. It can read the missing-sidearm alert with get_alerts. With find_things it can locate spare knives or swords to hand out. Select a pawn and call list_gizmos to read the Sidearms gizmo. use_gizmo can then press a weapon entry to set the default ranged weapon or preferred melee weapon, or, while drafted, force a weapon for the fight. Right-click actions such as drop, forget or unset may not be exposed as gizmo actions, so the player may need to do those. Equipping a floor weapon as a sidearm is a right-click menu option. There is no dedicated tool for it, so it needs ui_click or the player. Before a raid Rimling can draft with draft_all and give ranged pawns a melee sidearm. It can change mod options such as ToolAutoSwitch, CQCAutoSwitch, RangedCombatAutoSwitch and OptimalMelee with get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "EquipSecondary",
+  "ReequipSecondary",
+  "ReequipSecondaryCombat",
+  "WeaponRetrieval",
+  "GunMap",
+  "SniperRifleMap",
+  "MedievalMeleeBasicMap",
+  "UltratechMeleeMap",
+  "BladelinkMap",
+  "Concept_SimpleSidearmsBasic",
+  "Concept_CEOverride"
+ ],
+ "settings": "Mod options include presets plus a Custom setting, and toggles for autoswitching (ToolAutoSwitch, CQCAutoSwitch, RangedCombatAutoSwitch, OptimalMelee). There are also carry limits by mass, slots or specific weapons (LimitModeSingle and LimitModeAmount), fumble and re-equip behaviour, whether pawns skip dangerous or EMP weapons, and spawn chances for NPC sidearms.",
+ "compat": {
+  "status": "untested"
+ }
+}

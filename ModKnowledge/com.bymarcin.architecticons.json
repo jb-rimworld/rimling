@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "com.bymarcin.architecticons",
+ "name": "Architect Icons",
+ "workshopId": "1195427067",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Replaces plain text Architect menu category headers with clean, recognizable graphic icons. Makes navigating construction categories quicker and more intuitive.",
+ "rimling": "This is a visual UI enhancement modifying Architect menu tab buttons, with nothing for Rimling to operate. Standard building commands like place_blueprints and plan_rooms continue to function normally.",
+ "compat": {
+  "status": "untested"
+ }
+}

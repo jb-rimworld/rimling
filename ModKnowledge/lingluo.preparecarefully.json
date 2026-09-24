@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "lingluo.preparecarefully",
+ "name": "EdB Prepare Carefully_zh",
+ "workshopId": "1556486573",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-01-04",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "翻译：LingLuo 边缘汉化组官网：Rimworld-zh.com 这是个独立完整的Mod，不需要与英文原版同时安装 精心准备 中文版（简、繁） 版本：1.1~1.4 本模组为 EdB Prepare Carefully 中文化版本。 遵循 MIT 许可协议 原模组：http://steamcommunity.com/sharedfiles/filedetails/?id=735106432 角色人数过多、物品过多、花费点数过高等，有可能导致开局时人物消失。 如果你遇到无法启用「精心准备」的问题，可以尝试以下几种方法： - 重启游戏 - 随便新建一个殖民地，然后退出到主菜单，再次新建殖民地。 - 修改模组的排序：将「精心准备」排在最后，或者紧接着排在Core/DLC/HugSlib下方。",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

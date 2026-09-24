@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "packageId": "rimsenal.core",
+ "name": "Rimsenal: Murder diversified",
+ "workshopId": "725947920",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-08",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rimsenal",
+  "Rimsenal Core",
+  "Murder Diversified"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Rimsenal Core adds four late-game equipment lines (weapons, modular armor and helmets) with their own mechanics, unlocked by a separate Rimsenal research tab.",
+ "guide": "Rimsenal: Murder Diversified expands late-game combat gear. Instead of flat upgrades it adds four themed equipment lines, each with distinct strengths, weaknesses and mechanics (crystalline shard weapons, microwave emitters, molten/micro-furnace weapons, kinetic gel and focused kinetic field gear, plus heavy siege guns and modular armor).\n\nHow to start:\n- Open the Rimsenal research tab. Projects: refined crystalline shard (ShardTech), microwave emitter (MicrowaveTech), micro furnace (MoltenTech), siege gun (SiegeTech), kinetic energy conservation gel (KineticTech), focused kinetic field (FocusTech), modular equipment manufacturing (DefenceTech).\n- These are late-game: have vanilla machining/fabrication (Multi-analyzer, fabrication bench, components/advanced components, plasteel) running first.\n- Pick one or two lines that fit your colony instead of researching everything.\n- Craft gear at the vanilla machining table / fabrication bench (check get_bills on those benches after research to see new recipes).\n\nKey mechanics:\n- Modular gear: modular rifles, sidearms, hybrid rifles, armor and helmets can be disassembled back into parts (DisassembleMRS-R, DisassembleMSS, DisassembleMRS-H, DisassembleMBPS, DisassembleMBPSH), letting you rebuild into another configuration.\n- Multi launcher weapons have a setting that can be reset via the ResetMultiLauncher recipe.\n- One ability: launch micro missile (MicroMissileLauncher), granted by specific equipment; the pawn uses it from its gizmo bar while drafted.\n- New damage types mean some weapons are strong against armor or shields and weak elsewhere; read item descriptions before arming the whole squad.\n\nInteractions:\n- Works alongside vanilla, Combat Extended requires compatibility patches (check list_mods). Other Rimsenal modules (factions, races) are separate mods that build on this core.\n- Gear is expensive in plasteel/components; balance against colony needs.\n\nPitfalls:\n- Heavy siege guns slow pawns and are poor at close range.\n- Don't disassemble the only good armor set right before a raid.\n- Wealth rises fast with this gear, which raises raid size.",
+ "rimling": "- get_research / set_research: queue the Rimsenal tab projects in a sensible order (DefenceTech for armor first, then one weapon line such as ShardTech or KineticTech).\n- list_defs mod=rimsenal.core type=ThingDef to see exact weapon/apparel defNames before add_bill.\n- get_bills + add_bill on the machining table / fabrication bench for Rimsenal gear; add_bill with DisassembleMBPS etc. to convert modular gear.\n- set_policy (apparel/weapon) to hand out new armor; list_gizmos + use_gizmo to trigger MicroMissileLauncher on a drafted pawn.\n- Weapon loadout choices per pawn are the player's call when unsure; explain trade-offs.",
+ "keyDefs": [
+  "ShardTech",
+  "MicrowaveTech",
+  "MoltenTech",
+  "SiegeTech",
+  "KineticTech",
+  "FocusTech",
+  "DefenceTech",
+  "DisassembleMRS-R",
+  "DisassembleMSS",
+  "DisassembleMRS-H",
+  "DisassembleMBPS",
+  "DisassembleMBPSH",
+  "ResetMultiLauncher",
+  "MicroMissileLauncher"
+ ],
+ "tabs": [
+  "Rimsenal (research tab)"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

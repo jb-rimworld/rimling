@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "cheatereater.precisionstockpilecontrol",
+ "name": "Precision Stockpile Control",
+ "workshopId": "3753045134",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "PSC"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Adds advanced stockpile configuration tools including item count limits, feeder links between stockpiles, batch filling and emptying, and sub-priorities.",
+ "guide": "Establish feeder connections between bulk storage zones and specialized workshop stockpiles to streamline hauling routes. Configure per-tile item limits and batch fill thresholds to prevent haulers from constantly interrupting work for single items. Monitor storage levels to ensure production chains do not stall from depleted source stockpiles.",
+ "rimling": "Rimling can establish and adjust storage zones with create_zone, command hauling with designate, interact with stockpile controls and toggles using list_gizmos and use_gizmo, and adjust configuration defaults using get_mod_settings.",
+ "settings": "Configures automated feeder source and destination priorities, hopping behaviors, subpriority letters, priority numbering, and feeder link visualization lines.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

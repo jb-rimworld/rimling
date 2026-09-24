@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vwec",
+ "name": "Vanilla Weapons Expanded - Coilguns",
+ "workshopId": "2375692535",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-05",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VWE Coilguns",
+  "VWE - Coilguns"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds high-tier Spacer mass drivers (Gauss Rifle, Revolver, and Lance) that feature absolute armor penetration and multi-target line penetration at the cost of doubled warm-up time.",
+ "guide": "Research mass drivers (VWE_MassDrivers) at the hi-tech research bench to unlock Gauss weaponry. Craft the Gauss rifle, revolver, and lance at fabrication benches to counter heavily armored threats and mechanoids. In combat, position shooters so high-power penetrating rounds pierce through multiple lined-up targets, while being mindful of the doubled warm-up delay and potential friendly fire.",
+ "rimling": "Use set_research to prioritize mass drivers (VWE_MassDrivers), and queue Gauss weapon crafting bills at the fabrication bench using add_bill. In combat, use draft, move_to, and attack to line up multi-target piercing shots while accounting for weapon warm-up times.",
+ "keyDefs": [
+  "VWE_MassDrivers"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

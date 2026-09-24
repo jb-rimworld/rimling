@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "ow.ru.armour",
+ "name": "Vanilla Armour Expanded Russian Language Pack",
+ "workshopId": "3215448648",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-26",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Перевод на русский язык мода Vanilla Armour Expanded. Подробности ищите на странице в мастерской.",
+ "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "compat": {
+  "status": "untested"
+ }
+}

@@ -160,7 +160,7 @@ namespace Rimling.Tools.Mods
             int official = all.Count(m => m.Official);
             int known = all.Count(m => m.Knowledge != null);
             int guides = all.Count(m => m.Knowledge != null && m.Knowledge.HasGuide);
-            int unknown = all.Count(m => m.Knowledge == null && !m.Official);
+            int unknown = all.Count(m => m.Knowledge == null && !m.Official && !ModLookup.IsRimling(m));
             int outdated = all.Count(m => m.Outdated);
 
             var matches = all.Where(m => MatchesFilter(m, filter) && MatchesOnly(m, only)).ToList();
@@ -201,7 +201,7 @@ namespace Rimling.Tools.Mods
             switch (only)
             {
                 case "known": return m.Knowledge != null;
-                case "unknown": return m.Knowledge == null && !m.Official;
+                case "unknown": return m.Knowledge == null && !m.Official && !ModLookup.IsRimling(m);
                 case "large": return m.Size == "large";
                 case "outdated": return m.Outdated;
                 default: return true;
@@ -218,7 +218,7 @@ namespace Rimling.Tools.Mods
                 if (m.Outdated) status += ", possibly outdated";
                 if (m.Official) status = "official, " + status;
             }
-            else status = m.Official ? "official" : "no notes";
+            else status = m.Official ? "official" : ModLookup.IsRimling(m) ? "this is Rimling itself" : "no notes";
             string line = (m.Index + 1) + ". " + Short(m.Name, 48) + " [" + m.PackageIdPlayerFacing + "]" + (m.Size == "large" ? " large" : "") +
                           " - " + m.ShortFacts(5) + " - " + status;
             return Short(line, 220);

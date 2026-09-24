@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "jomar.pawncompatibilityeditor",
+ "name": "Pawn Compatibility Editor",
+ "workshopId": "3692227939",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds an interface tab that allows viewing and directly overriding romantic and social compatibility values between pawns.",
+ "rimling": "Use ui_layout and ui_click via RimBridgeServer to interact with the CompatibilityEditor tab and adjust pawn compatibility values, and get_mod_settings to inspect slider limits.",
+ "tabs": [
+  "CompatibilityEditor"
+ ],
+ "settings": "Configures minimum and maximum slider values and whether to display the button bar.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

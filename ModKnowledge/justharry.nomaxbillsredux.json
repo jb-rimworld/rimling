@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "justharry.nomaxbillsredux",
+ "name": "No Max Bills: Redux",
+ "workshopId": "3526216885",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "No Max Bills"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Removes the default limit of fifteen bills per workbench, allowing workbenches to hold unlimited crafting tasks.",
+ "rimling": "Rimling can use add_bill to queue as many crafting recipes as needed on any workbench without being stopped by the vanilla bill cap. Existing bills can be checked with get_bills and adjusted using modify_bill or remove_bill.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

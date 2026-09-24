@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "packageId": "fxz.solaris.ratkinracemod.odyssey",
+ "name": "NewRatkinPlus[1.6]",
+ "workshopId": "3497673755",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-12",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "other",
+ "size": "large",
+ "summary": "New Ratkin Race Mod.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=fxz.solaris.ratkinracemod.odyssey shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "compat": {
+  "status": "untested"
+ }
+}

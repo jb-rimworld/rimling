@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vfe.mechanoid",
+ "name": "Vanilla Factions Expanded - Mechanoids",
+ "workshopId": "2329011599",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-03-15",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "VFE Mechanoids",
+  "VFEM"
+ ],
+ "category": "faction",
+ "size": "large",
+ "summary": "Adds landing mechanoid ships with a Total War escalation mechanic, plus player-buildable drones, automated factories, autosowers/autoharvesters and advanced turrets.",
+ "guide": "What it changes\n- Mechanoid swarm faction lands ships (frigate, destroyer, cruiser, troopship, carrier). The more ships sit on the planet, the stronger they get; destroy ships to push them back.\n- Player drones from charging stations: autocleaner, autohauler, autominer, combat, riot, mobile turret, auto-medic, raider, pyro, autostrider. Each drone lives at its own charging station and needs power.\n- Factory architect tab: factory hopper feeds automated machines (steel extractor, component assembler, advanced assembler, chemfuel clarifier, mechanized weaponsmith, artillery foundry) that produce without labor.\n- Autosower and autoharvester farm fields automatically; auto turrets (charge blaster, charge lance, inferno cannon, auto-mortar); conduit pylon.\n- Igor Invader storyteller.\n\nHow to start (research order)\n- VFE_FactoryBasics, then VFE_BasicDroneAssembly (cleaner/hauler drones are huge labor savers), VFE_AutomatedDefensiveMeasures, then specific factories (VFE_ElectronicsFabricationFactory etc.), VFE_AdvancedDroneAssembly, VFE_HardwareUpgrade.\n- Build a solid power grid first; stations and factories draw a lot.\n\nPitfalls\n- Power outages stop drones and factories; solar flares hurt.\n- Factories need hoppers stocked with inputs.\n- Ignoring landed ships lets the faction escalate.\n- Drones add wealth and raid points.",
+ "rimling": "- set_research VFE_FactoryBasics then VFE_BasicDroneAssembly; place_blueprints VFE_Mechanoids_AutocleanerBase and VFE_Mechanoids_AutohaulerBase inside the home area.\n- place_blueprints factory machines with VFEM_HeavyHopper next to them (Factory tab); use get_bills/add_bill or list_gizmos/use_gizmo to pick outputs.\n- VFE_Mechanoids_Autosower/Autoharvester on growing zones.\n- Defense: VFE_Turret_AutoChargeBlaster, VFE_Turret_AutoMortar at chokepoints; get_alerts for ship landings, then plan a strike (caravans) on the ship site.\n- get_mod_settings/set_mod_setting for ship incident chances only with player consent.",
+ "keyDefs": [
+  "VFE_FactoryBasics",
+  "VFE_BasicDroneAssembly",
+  "VFE_AdvancedDroneAssembly",
+  "VFE_AutomatedDefensiveMeasures",
+  "VFE_ElectronicsFabricationFactory",
+  "VFE_Mechanoids_AutocleanerBase",
+  "VFE_Mechanoids_AutohaulerBase",
+  "VFE_Mechanoids_AutominerBase",
+  "VFE_Mechanoids_CombatBase",
+  "VFE_Mechanoids_AutoMedicBase",
+  "VFE_Mechanoids_Autosower",
+  "VFE_Mechanoids_Autoharvester",
+  "VFE_Turret_AutoChargeBlaster",
+  "VFE_Turret_AutoMortar",
+  "VFEM_HeavyHopper",
+  "VFEM_ElectronicsFabricationFactory_ComponentAssembler",
+  "VFEM_ElectronicsFabricationFactory_SteelExtractor",
+  "VFE_ConduitPylon",
+  "VFE_Mechanoid",
+  "VFEMech-IgorInvader"
+ ],
+ "tabs": [
+  "Factory"
+ ],
+ "settings": "Mech ship incident chances, presence and colonist/wealth thresholds can be tuned in the mod settings.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

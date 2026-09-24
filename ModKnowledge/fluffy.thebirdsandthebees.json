@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.thebirdsandthebees",
+ "name": "The Birds and the Bees",
+ "workshopId": "751049133",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-12-22",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Adds reproductive organs to the animals, and then you, raiders and time can take them away again. Does NOT require a new save game Should be fine to use with any other mod that adds animals, races, relations, or anything else.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=fluffy.thebirdsandthebees shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

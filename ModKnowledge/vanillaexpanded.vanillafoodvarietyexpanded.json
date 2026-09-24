@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vanillafoodvarietyexpanded",
+ "name": "Vanilla Food Variety Expanded",
+ "workshopId": "3334272487",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-12-10",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Vanilla Food Variety Expanded introduces a \"Food Variety\" need, adding a new layer of complexity to meal planning. This need keeps track of the range of meals and ingredients that each colonist consumes.",
+ "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.vanillafoodvarietyexpanded shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

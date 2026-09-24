@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "avilmask.commonsense",
+ "name": "Common Sense",
+ "workshopId": "1561769193",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-12",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Common Sense",
+  "CS"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "An AI-behaviour tweak mod: pawns clean before working at a bench, haul all bill ingredients at once, avoid mixing bad meals into stacks, eat soon-to-spoil food first and use drugs more sensibly. Almost everything can be toggled in the mod settings.",
+ "guide": "Common Sense adds no new buildings, items or research. It changes how pawns decide and carry out jobs, mostly through Harmony patches. You notice it as smarter behaviour, not as new content. There is nothing to build to get started: it works as soon as it is enabled. Most behaviours are toggles in Options > Mod Settings > Common Sense.\n\nMain behaviours (defaults can vary):\n- Opportunistic cleaning: pawns clean the room before operating a workbench, clean after tending a patient, and optionally clean in between hauling ingredients and crafting. Filth limits for each case can be tuned (0 = unlimited). Only pawns allowed to clean do this. It keeps kitchens and hospitals clean without a dedicated cleaner.\n- \"Clean around this bench\" toggle: an optional gizmo on workbenches turns the pre-bill cleaning on or off per bench.\n- Bill hauling: pawns can pick up all ingredients into their inventory before delivering them. They can also prefer hauling ingredients to a stockpile instead of taking just a fraction. There is an option for more accurate bill pathing (more CPU).\n- Food: pawns will not stack disgusting or cannibal meals with normal ones. Optionally, insect meat counts as normal. They prefer eating (and cooking with) ingredients closer to spoiling. Randomly generated meals from traders or loot can get random mood-neutral ingredients. Recipes show the full ingredient list.\n- Joy and needs: pawns top off joy only below about 80%. During recreation time they grab a spare meal and fulfil hygiene needs if Dubs Bad Hygiene is present. They seek recreation outdoors when they need outdoors. Social relaxing with drugs is more efficient. Drug use respects the potential mood level, so pawns do not overuse joy drugs. Pawns can give allowed social drugs or joy food to sick pawns. They meditate only as much as needed.\n- Misc: mood slowly moves toward 50% while asleep (optional). Pawns avoid bad weather when wandering. Friendly pawns avoid wandering into bedrooms and prison cells. They put inventory items back when interrupted and take only as many sweets as they can eat. Hay can be used to feed animals.\n- Manual unload: a button in a colonist's inventory marks items to be hauled to a stockpile (job UnloadMarkedItems).\n- Adds a \"fridge room\" room role (CooledStoreroom) for refrigerated storerooms.\n\nPitfalls:\n- \"Optimal Patching\" setting: when on, changed toggles only apply after a game restart.\n- Some options (prefer spoiling ingredients/meals) can cause lag with large stockpiles.\n- Cleaning before work slows production a little in filthy rooms. Lower the filth limit or disable the bench toggle for time-critical benches.\n- Pawns that cannot clean (incapable or cleaning disabled) will not start cleaning.",
+ "rimling": "Common Sense has no buildings or research, so Rimling mostly explains behaviour and tunes it. Use get_mod_settings on avilmask.commonsense to read the active toggles, and set_mod_setting to change them (e.g. disable pre-bill cleaning if production feels slow, or lower filth limits). Mention that with Optimal Patching on, changes need a restart. Per-bench cleaning: list_gizmos on a workbench shows the \"Clean around this bench\" toggle, and use_gizmo switches it. The inventory \"Unload\" button lives in the pawn's gear tab, so the player should use it, or use ui_layout/ui_click as a fallback. When pawns seem to \"waste time cleaning\" or carry many ingredients, explain that this mod is the cause. Because cleaning only happens for pawns allowed to clean, set_work_priorities for Cleaning affects it.",
+ "keyDefs": [
+  "UnloadMarkedItems",
+  "SocialRelaxCommonSense",
+  "CooledStoreroom",
+  "TakeDrugPatient"
+ ],
+ "settings": "Many toggles grouped as Opportunistic jobs, Meal stacking, Meal generation, Fulfillment of needs, Pathing, Advanced behaviours and Tweakable numbers (filth limits). The Optimal Patching option means changes take effect only after a restart.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "doug.nojobauthors",
+ "name": "No Job Authors",
+ "workshopId": "2009825774",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-26",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Removes author restrictions from unfinished crafting items so any colonist with the required skill can continue and complete them.",
+ "rimling": "Passive crafting modification with no direct tools to operate, though bill management via add_bill and modify_bill becomes more flexible as crafters can seamlessly share and resume unfinished projects. Configuration options can be inspected using get_mod_settings.",
+ "settings": "Configures behavior options such as forcing colonists to finish unfinished items first, restricting to non-quality items, preventing unfinished items in stockpiles, and toggling mod compatibilities.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

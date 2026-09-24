@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "defi.blueprints.fork",
+ "name": "Blueprints Forked - 1.6",
+ "workshopId": "3525001145",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-14",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Blueprints"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Enables players to capture existing room structures into reusable blueprints and place duplicate construction orders across the colony.",
+ "guide": "Select the Create tool under the blueprints architect tab and drag over a completed room or structure to save it as a named blueprint. Place saved layouts via the blueprints tab, using the lower-left info panel to select building materials for stuffable items and walls. Shift-click when placing a blueprint to lay down planning mode outlines instead of immediate construction orders. Always claim any ancient or foreign structures before creating a blueprint to ensure they are included.",
+ "rimling": "Provides UI designators under the blueprints architect tab, though Rimling primarily builds directly via place_blueprints, plan_rooms, and build_room. Custom blueprint creation and management dialogs can be handled via ui_layout and ui_click if needed.",
+ "tabs": [
+  "blueprints"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "juliusberger00.luciferiumoverhaul",
+ "name": "Luciferium Overhaul",
+ "workshopId": "",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "overhaul",
+ "size": "medium",
+ "summary": "Provides comprehensive live settings to customize Luciferium mood buffs, body capacity multipliers, addiction withdrawal lethality, chronic condition cures, and limb regrowth.",
+ "guide": "Use this mod to tailor Luciferium benefits and risks to your colony difficulty preference without restarting. You can configure it to cure permanent scars, chronic illnesses, toxic buildup, or regrow missing organs and limbs over time. If keeping withdrawal lethal, ensure you maintain a reliable drug supply before administering it to colonists.",
+ "rimling": "Rimling can query get_mod_settings to check configured healing capabilities, withdrawal fatality, and dose frequency. Colonist health conditions, scars, and addictions can be monitored using get_pawn and get_colonists, while drug administration orders can be queued via add_operation.",
+ "settings": "Controls mood offsets, bodily capacity buffs, withdrawal lethality, days to death, scar and chronic disease healing options, and limb regrowth speed.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

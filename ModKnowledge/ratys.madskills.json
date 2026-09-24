@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "ratys.madskills",
+ "name": "Mad Skills",
+ "workshopId": "731111514",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Mad Skills"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Customizes or removes colonist skill degradation over time and daily experience learning saturation limits.",
+ "rimling": "Changes apply passively to pawn learning, so there are no buildings or manual orders to operate. Call get_mod_settings to inspect the active degradation rate and saturation limits.",
+ "settings": "Configures skill degradation rates, allows turning off skill decay completely, and lets players adjust or remove daily XP saturation limits.",
+ "compat": {
+  "status": "untested"
+ }
+}

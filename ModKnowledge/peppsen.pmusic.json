@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "peppsen.pmusic",
+ "name": "P-Music",
+ "workshopId": "725130005",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-08",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "PMusic"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds 56 fan-made instrumental music tracks to the game soundtrack.",
+ "rimling": "Passive music expansion with no in-game defs, jobs, or mechanics for Rimling to operate.",
+ "compat": {
+  "status": "untested"
+ }
+}

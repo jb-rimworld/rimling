@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "scherub.stonecuttingextended",
+ "name": "Stonecutting Extended",
+ "workshopId": "2571676542",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-30",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "This mod adds learning XP for stonecutting again, as well as bulk recipes, cutting three chunks at once. Features: - Adds bulk bills: 3 chunks at once - Allows you to gain XP again - Adjustable Work Amount - Select Artistic, Construction or Crafting as used skill Supported Mods: The following stone block mods are supported: - Alpha Biomes - CCP's Stone Tweaks - Cupro's Stones - Gulden Biome - [K]E",
+ "rimling": "Automatic entry from the mod files: its recipes work with add_bill; get_mod_settings shows its options.",
+ "compat": {
+  "status": "untested"
+ }
+}

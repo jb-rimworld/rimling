@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "mlie.killedenemyautoallowed",
+ "name": "KilledEnemyAutoAllowed (Continued)",
+ "workshopId": "2159090973",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Automatically un-forbids items and gear dropped by killed enemies and other pawns across the map, whether inside or outside the home area.",
+ "rimling": "Passive functionality with nothing to operate directly. Dropped items from dead enemies and pawns are automatically unforbidden, allowing Rimling to immediately use designate to haul them or assign them to stockpiles without needing to call forbid first.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

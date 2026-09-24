@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "kirboh.steriletileok",
+ "name": "[KB] Sterile Tile isn't Ugly",
+ "workshopId": "3261241636",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Removes the beauty penalty from sterile tiles so hospitals and research labs do not suffer beauty debuffs from their flooring.",
+ "rimling": "Rimling can lay down sterile tile blueprints in hospitals and research rooms via place_blueprints or build_room without causing negative beauty debuffs.",
+ "compat": {
+  "status": "untested"
+ }
+}

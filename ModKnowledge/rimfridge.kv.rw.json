@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "rimfridge.kv.rw",
+ "name": "RimFridge: Now with Shelves!",
+ "workshopId": "2898411376",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RimFridge"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds 1x1, 1x2, and 2x2 standalone and wall-mounted refrigerated shelving units that keep meals and perishable goods frozen without requiring a dedicated walk-in freezer. Wall fridges provide pass-through access between rooms, and units placed beside nutrient paste dispensers function as hoppers.",
+ "guide": "Construct 1x1 or 1x2 fridges directly in dining rooms, barracks, or hospitals to store prepared meals right where colonists gather. Use wall fridges between kitchen and dining areas to allow access from both sides without letting room temperature equalize. Place fridges adjacent to nutrient paste dispensers to serve as refrigerated hoppers. Research RimFridge_PowerFactorSetting to improve power efficiency once base refrigeration is established.",
+ "rimling": "Use place_blueprints to queue fridge construction in kitchens, dining halls, or beside nutrient paste dispensers. Manage stored perishable items by configuring storage settings or using create_zone rules. Queue RimFridge_PowerFactorSetting using set_research to decrease power consumption.",
+ "keyDefs": [
+  "RimFridge_PowerFactorSetting"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}

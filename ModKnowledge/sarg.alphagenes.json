@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "packageId": "sarg.alphagenes",
+ "name": "Alpha Genes",
+ "workshopId": "2891845502",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-12",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Alpha Genes",
+  "AG"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds 250+ new genes, 16 xenotypes, abandoned biotech lab quests and single-use genetic tools that edit colonists' genes. Requires Biotech, Harmony and Vanilla Factions Expanded - Core.",
+ "guide": "Alpha Genes is a large Biotech content mod. It adds several hundred genes (from cosmetic ears and fins to game-changing summoning, mech-control and UV-sensitivity genes), 16 new xenotypes such as fleetkind, helixan, animusen, lapis, wretch, taukai, hiveling, mind devourer, efreet and drakonori, two xenohuman factions (civil xenohuman union, xenohuman pirate gang), and new ways to get and manipulate genes during play.\n\nHow to start\n- There is no new research tree. You use the vanilla Biotech chain: Xenogermination research, gene extractor, gene bank, gene assembler, growth vats.\n- New genes arrive in normal genepacks, plus two new pack types: alphapacks (only Alpha genes) and mixedpacks (Alpha + vanilla genes). Store them in powered gene banks like any genepack, or they deteriorate.\n- The main source is the \"abandoned biotech lab\" quest/site. Labs are guarded ruins full of ancient biotech furniture (ancient gene assembler, gene bank, growth vat, mech gestator etc.), random genepacks and random gene tools. Send a well-armed team; labs can contain raiders and hazards.\n\nGene tools (single-use items, from labs and quest rewards)\n- gene remover: removes a random gene.\n- endogenefier / xenogenefier: turn a random xenogene into a germline gene, or the reverse.\n- xenotype nullifier: removes all xenogenes, back to baseline.\n- xenotype injector: wipes all genes and applies a random xenotype.\n- germline mutator: adds one random endogene.\n- genepack tweaker / genepack disruptor: add or delete a random gene in a genepack (tweaker needs 3 or fewer genes, disruptor needs 2 or more).\n- Archotech versions of remover, endogenefier and xenogenefier can also act on archite genes.\n- Most pawn tools put the target into a 3-day coma, and a pawn already in that coma cannot be targeted again. Plan for the downtime and keep the pawn in bed with food and medicine nearby.\n\nKey mechanics\n- Some genes give abilities: animal summons (minor, normal, major), mech IFF scrambler (converts a mech), bandwidth loop, temporary band node, summon militor/tesseron. Several abilities are toggles shown as pawn buttons.\n- Some genes create resources (for example a metal resource gauge) or random mutations. Unstable mutation genes can add harmful effects over time.\n- The Forsaken Knowledge gene unlocks the forsaken forge (Production tab, 75 steel, 2 components). Only a pawn with that gene can build it; it crafts forsaken weapons and tools through normal bills.\n- A \"Custom random\" xenotype lets your own designed xenotypes spawn in two custom factions.\n- Some pawns can get a \"parasitic implantation\" hediff; surgery \"remove parasitic implantation\" cures it.\n\nInteractions and pitfalls\n- Works with the vanilla gene assembler and with VE Genetics style gene banks. Complexity, metabolism and archite limits still apply.\n- UV-sensitive xenotypes take mood or health damage in daylight. Give them roofed, indoor work and a night schedule.\n- Lab quests can be frequent. Use the quest rate or disable-quests setting if they clutter the quest tab.\n- Removing the mod mid-save breaks pawns that carry its genes.",
+ "rimling": "- Use get_pawn to read a colonist's genes, xenotype and coma hediffs before and after a gene tool, and to spot UV sensitivity; then use set_schedule to move sensitive pawns to night shifts and set_allowed_area to keep them under roofs.\n- find_things with def AG_Alphapack, AG_Mixedpack or gene tools (AG_GeneRemover, AG_XenotypeInjector, AG_GermlineMutator, AG_GenepackTweaker ...) to see what the colony owns; list_defs mod=sarg.alphagenes for the full list.\n- Quests: check the quest list for abandoned biotech labs and plan a caravan; draft/move_to the team on arrival.\n- place_blueprints AG_ForsakenForge (only if a pawn has Forsaken Knowledge), then add_bill on it.\n- add_operation AG_RemoveImplantation for parasitic implantation.\n- Gene abilities and toggles: list_gizmos + use_gizmo on the pawn.\n- Using a gene tool on a target and the gene assembler's xenogerm window need the player or ui_layout/ui_click.\n- get_mod_settings / set_mod_setting for AG_QuestRate or AG_DisableQuests.",
+ "keyDefs": [
+  "AG_Alphapack",
+  "AG_Mixedpack",
+  "AG_GeneRemover",
+  "AG_Endogenefier",
+  "AG_Xenogenefier",
+  "AG_XenotypeNullifier",
+  "AG_XenotypeInjector",
+  "AG_GermlineMutator",
+  "AG_GenepackTweaker",
+  "AG_GenepackDisruptor",
+  "AG_ArchoGeneRemover",
+  "AG_ArchoEndogenefier",
+  "AG_ArchoXenogenefier",
+  "AG_ForsakenForge",
+  "AG_RemoveImplantation",
+  "AG_AbandonedBiotechLab",
+  "AG_OpportunitySite_AbandonedBiotechLab",
+  "AG_RandomCustom",
+  "AG_Ultima",
+  "AG_HumanEgg"
+ ],
+ "settings": "Settings for the lab quest rate (AG_QuestRate) or turning quests off completely, muting mutation and thalassophobia messages, showing all animal summon genes, whether gene removal causes a coma, and random genes for shamblers.",
+ "compat": {
+  "status": "ok",
+  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+ }
+}
