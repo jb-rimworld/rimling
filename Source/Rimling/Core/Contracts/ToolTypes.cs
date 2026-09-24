@@ -1,0 +1,91 @@
+using System;
+using System.Collections.Generic;
+using Verse;
+
+namespace Rimling.Core
+{
+    // Permission tiers. Enforced in ToolRegistry.Invoke (never only in prompts).
+    public enum ToolTier { Observe = 0, Help = 1, Cheat = 2, Destructive = 3 }
+
+    // Where a tool can run. Any = everywhere; MainMenu = no game; PreGame = new-game setup pages; InGame = a map is loaded.
+    [Flags] public enum ToolScope { MainMenu = 1, PreGame = 2, InGame = 4, Any = MainMenu | PreGame | InGame }
+
+    public enum ToolCaller { Brain, Mcp, Schedule, User, Autopilot }
+
+    public sealed class ToolDef
+    {
+        public string Name;                 // snake_case, unique
+        public string Description;          // English, written for the model
+        public string ParametersSchema = "{\"type\":\"object\",\"properties\":{}}";   // JSON Schema (object)
+        public ToolTier Tier = ToolTier.Observe;
+        public ToolScope Scope = ToolScope.Any;
+        public bool Mutates;                // false for pure reads
+        public string Category = "general"; // grouping for UI/docs: observe, colony, editor, cheat, ui, meta
+        public Func<ToolContext, JsonValue, ToolResult> Execute;   // MAIN THREAD
+        // Alternative to Execute for tools that must NOT run on the main thread (they wait for the game
+        // themselves, e.g. RimBridgeServer calls). Called on a worker thread by ToolRegistry.InvokeFromWorker.
+        public Func<ToolContext, JsonValue, ToolResult> ExecuteWorker;
+        public Func<ToolContext, JsonValue, string> Preview;       // optional, MAIN THREAD, human-readable plan line
+    }
+
+    public sealed class ToolContext
+    {
+        public ToolCaller Caller = ToolCaller.Brain;
+        public bool DryRun;
+        public string BatchId;
+        public Map Map => Find.CurrentMap;
+    }
+
+    public sealed class ToolResult
+    {
+        public bool Ok = true;
+        public string Error;                 // not_found | invalid_args | forbidden | unavailable | failed | declined_by_user | wrong_scope
+        public string Text;                  // concise result for model + log
+        public JsonValue Data;               // optional structured payload
+        public List<string> Changes = new List<string>();   // human-readable change lines
+        public Action Undo;                  // optional; recorded in ActionLog
+        public string UndoLabel;
+        public int ActionLogId = -1;        // set by ToolRegistry when recorded
+
+        public static ToolResult Success(string text, JsonValue data = null) => new ToolResult { Ok = true, Text = text, Data = data };
+        public static ToolResult Fail(string code, string message) => new ToolResult { Ok = false, Error = code, Text = message };
+
+        public ToolResult WithChange(string line) { Changes.Add(line); return this; }
+        public ToolResult WithUndo(Action undo, string label = null) { Undo = undo; UndoLabel = label; return this; }
+
+        // Compact JSON for the model (tool message content / MCP text content).
+        public string ToModelString(int maxChars = 12000)
+        {
+            var o = JsonValue.NewObject();
+            o.Set("ok", Ok);
+            if (!Ok && Error != null) o.Set("error", Error);
+            if (!string.IsNullOrEmpty(Text)) o.Set("result", Text);
+            if (Data != null) o["data"] = Data;
+            if (Changes.Count > 0) o["changes"] = JsonValue.ArrayOf(Changes);
+            var s = o.ToJson();
+            if (s.Length > maxChars) s = s.Substring(0, maxChars) + "…(truncated; narrow your query)";
+            return s;
+        }
+    }
+
+    // A mutating call waiting for the player's approval (confirmMode = AskFirst).
+    public sealed class PlannedCall
+    {
+        public string Tool;
+        public JsonValue Args;
+        public string Preview;
+        public ToolTier Tier;
+        public ToolResult Result;            // filled after execution
+    }
+
+    public sealed class PendingPlan
+    {
+        public string Id;
+        public string Summary;               // optional one-liner from the model
+        public List<PlannedCall> Calls = new List<PlannedCall>();
+        public ToolCaller Caller;
+        public double CreatedAt;             // Time.realtimeSinceStartup
+        public bool? Decision;               // null = pending
+        public System.Threading.ManualResetEventSlim Waiter; // for MCP holds (worker thread waits)
+    }
+}

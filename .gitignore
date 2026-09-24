@@ -1,0 +1,4 @@
+Source/**/obj/
+Source/**/bin/
+Source/Check/
+.DS_Store
