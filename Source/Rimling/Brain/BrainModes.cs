@@ -39,6 +39,7 @@ namespace Rimling.Brain
         string urgentTrigger;            // a danger the autopilot must handle as soon as the brain is free
         float saveAccum;                 // real seconds of autopilot since its last own save
         bool saveSlotB;
+        float lastDefendNotice = -999f;
         CompanionMode lastMode = (CompanionMode)(-1);
         readonly List<KeyValuePair<float, double>> autopilotSpend = new List<KeyValuePair<float, double>>();
         readonly Random rng = new Random();
@@ -247,7 +248,14 @@ namespace Rimling.Brain
                 if (s.mode == CompanionMode.Autopilot && (sig.Kind == SignalKind.ThreatArrived || sig.Kind == SignalKind.CombatStarted || sig.Kind == SignalKind.ColonistDowned))
                 {
                     urgentTrigger = "DANGER: " + BrainText.OneLine(sig.Text ?? sig.Kind.ToString(), 200);
-                    brain.Presenter.AutopilotDefending(BrainText.OneLine(SignalRaiser.DisplayLabel(sig), 120));
+                    // A calm cycle still running would delay the defence by minutes: stop it (its finished actions stay).
+                    brain.AbortCalmAutopilot();
+                    float t = Now;
+                    if (t - lastDefendNotice > 90f)
+                    {
+                        lastDefendNotice = t;
+                        brain.Presenter.AutopilotDefending(BrainText.OneLine(SignalRaiser.DisplayLabel(sig), 120));
+                    }
                     return;
                 }
 

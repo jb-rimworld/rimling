@@ -125,6 +125,15 @@ namespace Rimling.Brain
         }
 
         // Silently stops a running autopilot cycle (the temporary autopilot was stopped by the player or the game changed).
+        // A danger arrived: an autopilot cycle that is not already a defence turn stops so the defence starts now.
+        internal void AbortCalmAutopilot()
+        {
+            var job = active;
+            if (job == null || job.Kind != TurnKind.Autopilot) return;
+            if (job.Trigger != null && job.Trigger.StartsWith("DANGER")) return;
+            AbortActiveWake();
+        }
+
         // The temporary autopilot ended while one of its turns runs: that turn may still answer, but not change anything.
         internal void RevokeActiveAutopilotMutations()
         {
