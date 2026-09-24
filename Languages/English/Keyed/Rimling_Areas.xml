@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Rimling area tools (list_areas, manage_area, set_play_settings): plan-card previews, change lines and
+       undo labels (player visible). Shares the Rimling.Colony.* namespace with Rimling_ToolsColony.xml. -->
+
+  <Rimling.Colony.On>on</Rimling.Colony.On>
+
+  <!-- manage_area -->
+  <Rimling.Colony.PreviewAreaCreate>Create the allowed area '{0}'</Rimling.Colony.PreviewAreaCreate>
+  <Rimling.Colony.PreviewAreaCreateCells>(with {0} cells already placed)</Rimling.Colony.PreviewAreaCreateCells>
+  <Rimling.Colony.PreviewAreaRename>Rename the allowed area '{0}' to '{1}'</Rimling.Colony.PreviewAreaRename>
+  <Rimling.Colony.PreviewAreaDelete>Delete the allowed area '{0}'</Rimling.Colony.PreviewAreaDelete>
+  <Rimling.Colony.PreviewAreaSet>Set '{0}' to {1} cells</Rimling.Colony.PreviewAreaSet>
+  <Rimling.Colony.PreviewAreaAdd>Add {1} cells to '{0}'</Rimling.Colony.PreviewAreaAdd>
+  <Rimling.Colony.PreviewAreaRemove>Remove {1} cells from '{0}'</Rimling.Colony.PreviewAreaRemove>
+  <Rimling.Colony.PreviewAreaClear>Empty the area '{0}'</Rimling.Colony.PreviewAreaClear>
+  <Rimling.Colony.ChangeAreaCreated>Created the allowed area '{0}' ({1} cells)</Rimling.Colony.ChangeAreaCreated>
+  <Rimling.Colony.ChangeAreaRenamed>Allowed area renamed: '{0}' → '{1}'</Rimling.Colony.ChangeAreaRenamed>
+  <Rimling.Colony.ChangeAreaDeleted>Deleted the allowed area '{0}'</Rimling.Colony.ChangeAreaDeleted>
+  <Rimling.Colony.ChangeAreaSet>{0}: set to {1} cells</Rimling.Colony.ChangeAreaSet>
+  <Rimling.Colony.ChangeAreaAdd>{0}: +{1} cells</Rimling.Colony.ChangeAreaAdd>
+  <Rimling.Colony.ChangeAreaRemove>{0}: -{1} cells</Rimling.Colony.ChangeAreaRemove>
+  <Rimling.Colony.ChangeAreaClear>{0}: cleared ({1} cells removed)</Rimling.Colony.ChangeAreaClear>
+  <Rimling.Colony.UndoRemoveArea>Remove the new area again</Rimling.Colony.UndoRemoveArea>
+
+  <!-- set_play_settings -->
+  <Rimling.Colony.PreviewSettingLine>{0}: {1}</Rimling.Colony.PreviewSettingLine>
+  <Rimling.Colony.PreviewPlaySettings>Change play settings: {0}</Rimling.Colony.PreviewPlaySettings>
+  <Rimling.Colony.ChangePlaySetting>{0}: {1} → {2}</Rimling.Colony.ChangePlaySetting>
+  <Rimling.Colony.PS_autoHomeArea>Auto-expand home area</Rimling.Colony.PS_autoHomeArea>
+  <Rimling.Colony.PS_autoRebuild>Auto-rebuild</Rimling.Colony.PS_autoRebuild>
+  <Rimling.Colony.PS_useWorkPriorities>Manual work priorities</Rimling.Colony.PS_useWorkPriorities>
+  <Rimling.Colony.PS_showZones>Show zones</Rimling.Colony.PS_showZones>
+  <Rimling.Colony.PS_showRoofOverlay>Roof overlay</Rimling.Colony.PS_showRoofOverlay>
+  <Rimling.Colony.PS_showBeauty>Beauty overlay</Rimling.Colony.PS_showBeauty>
+  <Rimling.Colony.PS_showColonistBar>Colonist bar</Rimling.Colony.PS_showColonistBar>
+  <Rimling.Colony.PS_showTemperatureOverlay>Temperature overlay</Rimling.Colony.PS_showTemperatureOverlay>
+  <Rimling.Colony.PS_showFertilityOverlay>Fertility overlay</Rimling.Colony.PS_showFertilityOverlay>
+  <Rimling.Colony.PS_showRoomStats>Room stats</Rimling.Colony.PS_showRoomStats>
+  <Rimling.Colony.PS_showPollutionOverlay>Pollution overlay</Rimling.Colony.PS_showPollutionOverlay>
+  <Rimling.Colony.PS_showVacuumOverlay>Vacuum overlay</Rimling.Colony.PS_showVacuumOverlay>
+  <Rimling.Colony.PS_showLearningHelper>Learning helper</Rimling.Colony.PS_showLearningHelper>
+  <Rimling.Colony.PS_lockNorthUp>Lock north up</Rimling.Colony.PS_lockNorthUp>
+  <Rimling.Colony.PS_showTerrainAffordanceOverlay>Terrain affordance overlay</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+
+</LanguageData>
