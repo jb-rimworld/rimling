@@ -6,6 +6,8 @@ using System.Text;
 using RimWorld;
 using Verse;
 using Rimling.Core;
+using Rimling.Core.Mods;
+using Rimling.Tools.Mods;
 
 namespace Rimling.Tools.Cheats
 {
@@ -31,10 +33,12 @@ namespace Rimling.Tools.Cheats
                 Scope = ToolScope.Any,
                 Mutates = false,
                 Description = "List concrete, currently-loaded game content in one category (includes modded content), so you know exact defNames before calling a cheat tool. " +
-                              "Supports paging via offset+limit for large categories. Categories: " + string.Join(", ", Categories) + ".",
+                              "Supports paging via offset+limit for large categories. Optional mod = only content added by that mod (packageId or name, see list_mods). " +
+                              "Categories: " + string.Join(", ", Categories) + ".",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{" +
                     "\"category\":{\"type\":\"string\",\"enum\":[" + string.Join(",", Categories.Select(c => "\"" + c + "\"")) + "]}," +
                     "\"filter\":{\"type\":\"string\",\"description\":\"case-insensitive substring on defName/label\"}," +
+                    "\"mod\":{\"type\":\"string\",\"description\":\"only defs added by this mod: packageId (preferred) or name, see list_mods\"}," +
                     "\"limit\":{\"type\":\"integer\",\"description\":\"default 40, max 80\"}," +
                     "\"offset\":{\"type\":\"integer\",\"description\":\"default 0, for paging past a previous 'more' note\"}" +
                     "},\"required\":[\"category\"]}",
@@ -48,8 +52,17 @@ namespace Rimling.Tools.Cheats
                     int limit = Math.Max(1, Math.Min(80, a.GetInt("limit", 40)));
                     int offset = Math.Max(0, a.GetInt("offset", 0));
 
+                    ModInfo mod = null;
+                    string modQuery = (a.GetString("mod", "") ?? "").Trim();
+                    if (modQuery.Length > 0)
+                    {
+                        mod = ModLookup.Find(modQuery, out var modErr);
+                        if (mod == null) return ToolResult.Fail("not_found", modErr);
+                        if (category == "factor") return ToolResult.Fail("invalid_args", "Difficulty factors do not come from mods; call list_defs factor without mod.");
+                    }
+
                     List<string> all;
-                    try { all = BuildLines(category, ctx.Map, filter); }
+                    try { all = BuildLines(category, ctx.Map, filter, mod?.Pack); }
                     catch (Exception e) { return ToolResult.Fail("failed", "list_defs '" + category + "' failed: " + e.Message); }
 
                     int total = all.Count;
@@ -57,6 +70,7 @@ namespace Rimling.Tools.Cheats
                     var sb = new StringBuilder();
                     sb.Append(category).Append(": ").Append(total).Append(" total");
                     if (filter.Length > 0) sb.Append(", filter='").Append(filter).Append('\'');
+                    if (mod != null) sb.Append(", mod='").Append(mod.Name).Append("' [").Append(mod.PackageIdPlayerFacing).Append(']');
                     sb.AppendLine();
                     foreach (var line in page) sb.AppendLine("  " + line);
                     int shown = offset + page.Count;
@@ -71,73 +85,74 @@ namespace Rimling.Tools.Cheats
         // Which permission fire_incident / start_condition will need for this def.
         static string SafetyTag(bool gameOver, bool harmless) => gameOver ? " [ends the game: always refused]" : harmless ? "" : " [harmful: needs Destructive]";
 
-        static List<string> BuildLines(string category, Map map, string filter)
+        static List<string> BuildLines(string category, Map map, string filter, ModContentPack pack = null)
         {
             var res = new List<string>();
             bool F(string s) => CheatCommon.Match(filter, s);
+            bool M(Def d) => pack == null || (d != null && d.modContentPack == pack);   // optional mod filter
 
             switch (category)
             {
                 case "incident":
                     foreach (var d in DefDatabase<IncidentDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ") [cat=" + d.category?.defName + "]" + SafetyTag(CheatSafety.IsGameOverIncident(d), CheatSafety.IsHarmlessIncident(d)));
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ") [cat=" + d.category?.defName + "]" + SafetyTag(CheatSafety.IsGameOverIncident(d), CheatSafety.IsHarmlessIncident(d)));
                     break;
                 case "quest":
                     foreach (var d in DefDatabase<QuestScriptDef>.AllDefsListForReading.Where(q => q.rootSelectionWeight > 0f))
-                        if (F(d.defName)) res.Add(d.defName);
+                        if (M(d) && F(d.defName)) res.Add(d.defName);
                     break;
                 case "item":
                     foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.BaseMarketValue > 0f && t.category == ThingCategory.Item && ItemsPawnsToolsProvider.IsGivableItem(t)))
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ", mv=" + (int)d.BaseMarketValue + ", stack=" + d.stackLimit + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ", mv=" + (int)d.BaseMarketValue + ", stack=" + d.stackLimit + ")");
                     break;
                 case "weapon":
                     foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.IsWeapon && t.BaseMarketValue > 0f))
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + (d.IsRangedWeapon ? ", ranged" : ", melee") + ", mv=" + (int)d.BaseMarketValue + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + (d.IsRangedWeapon ? ", ranged" : ", melee") + ", mv=" + (int)d.BaseMarketValue + ")");
                     break;
                 case "apparel":
                     foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.IsApparel))
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ", mv=" + (int)d.BaseMarketValue + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ", mv=" + (int)d.BaseMarketValue + ")");
                     break;
                 case "pawn_kind":
                     foreach (var d in DefDatabase<PawnKindDef>.AllDefsListForReading.Where(k => k.RaceProps != null && k.RaceProps.Humanlike))
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ")");
                     break;
                 case "xenotype":
                     foreach (var d in DefDatabase<XenotypeDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ")");
                     break;
                 case "gene":
                     foreach (var d in DefDatabase<GeneDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ")");
                     break;
                 case "weather":
                     foreach (var d in DefDatabase<WeatherDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ")");
                     break;
                 case "game_condition":
                     foreach (var d in DefDatabase<GameConditionDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")" + SafetyTag(CheatSafety.IsGameOverCondition(d), CheatSafety.IsHarmlessCondition(d)));
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ")" + SafetyTag(CheatSafety.IsGameOverCondition(d), CheatSafety.IsHarmlessCondition(d)));
                     break;
                 case "disease":
                     // Illnesses and conditions only (no injuries, lost body parts or implants — those need a specific body part).
                     foreach (var d in DefDatabase<HediffDef>.AllDefsListForReading.Where(hd => hd.isBad && (hd.makesSickThought || hd.chronic || hd.lethalSeverity > 0f) && CheatCommon.CanInflictAsCondition(hd)))
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ")");
                     break;
                 case "mental_state":
                     foreach (var d in DefDatabase<MentalStateDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + (string.IsNullOrEmpty(d.label) ? "" : " (" + d.label + ")"));
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + (string.IsNullOrEmpty(d.label) ? "" : " (" + d.label + ")"));
                     break;
                 case "inspiration":
                     foreach (var d in DefDatabase<InspirationDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ")");
                     break;
                 case "trait":
                     foreach (var d in DefDatabase<TraitDef>.AllDefsListForReading)
-                        if (F(d.defName)) res.Add(d.defName);
+                        if (M(d) && F(d.defName)) res.Add(d.defName);
                     break;
                 case "skill":
                     foreach (var d in DefDatabase<SkillDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label)) res.Add(d.defName + " (" + d.label + ")");
+                        if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ")");
                     break;
                 case "factor":
                     var diff = Find.Storyteller?.difficulty;
@@ -151,14 +166,14 @@ namespace Rimling.Tools.Cheats
                     // (no world yet) — that's a normal state for this Scope=Any tool, not an error.
                     if (Find.World == null) { res.Add("(unavailable — no world loaded yet; start or load a game first)"); break; }
                     foreach (var f in Find.FactionManager.AllFactions.Where(f => !f.IsPlayer && !f.Hidden))
-                        if (F(f.def?.defName) || F(f.Name))
+                        if (M(f.def) && (F(f.def?.defName) || F(f.Name)))
                             res.Add((f.def?.defName ?? "?") + " (\"" + f.Name + "\"" + (f.HostileTo(Faction.OfPlayer) ? ", hostile" : ", goodwill=" + f.PlayerGoodwill) + (f.defeated ? ", defeated" : "") + ")");
                     break;
                 case "research":
                     // Find.ResearchManager => Current.Game.researchManager, unguarded — null in the main menu.
                     if (Current.Game == null) { res.Add("(unavailable — no game loaded yet; start or load a game first)"); break; }
                     foreach (var d in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
-                        if (F(d.defName) || F(d.label))
+                        if (M(d) && (F(d.defName) || F(d.label)))
                             res.Add(d.defName + " (" + d.label + (d.IsFinished ? ", DONE" : ", " + (int)d.ProgressReal + "/" + (int)d.Cost) + ")");
                     break;
             }
