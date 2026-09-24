@@ -73,7 +73,7 @@ namespace Rimling.Tools.Colony
                     var partial = areas.Where(x => x.Label != null && x.Label.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
                     if (partial.Count == 1) plan.area = partial[0];
                     else return NotFound("No allowed area called '" + q + "'. Areas on this map: " + (areas.Count == 0 ? "none" : string.Join(", ", areas.Select(x => x.Label))) +
-                                         ". (Creating new areas is done in the game's Areas menu.)");
+                                         ". (Use manage_area with action=create to make a new allowed area.)");
                 }
             }
             var refs = new Refs(map);

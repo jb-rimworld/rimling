@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Rimling Gebiets-Werkzeuge (list_areas, manage_area, set_play_settings): Plan-Vorschau, Änderungszeilen und
+       Rückgängig-Texte (für Spielende sichtbar). Teilt sich den Namensraum Rimling.Colony.* mit Rimling_ToolsColony.xml. -->
+
+  <Rimling.Colony.On>an</Rimling.Colony.On>
+
+  <!-- manage_area -->
+  <Rimling.Colony.PreviewAreaCreate>Das erlaubte Gebiet „{0}“ anlegen</Rimling.Colony.PreviewAreaCreate>
+  <Rimling.Colony.PreviewAreaCreateCells>(schon mit {0} Feldern)</Rimling.Colony.PreviewAreaCreateCells>
+  <Rimling.Colony.PreviewAreaRename>Das erlaubte Gebiet „{0}“ in „{1}“ umbenennen</Rimling.Colony.PreviewAreaRename>
+  <Rimling.Colony.PreviewAreaDelete>Das erlaubte Gebiet „{0}“ löschen</Rimling.Colony.PreviewAreaDelete>
+  <Rimling.Colony.PreviewAreaSet>„{0}“ auf {1} Felder setzen</Rimling.Colony.PreviewAreaSet>
+  <Rimling.Colony.PreviewAreaAdd>{1} Felder zu „{0}“ hinzufügen</Rimling.Colony.PreviewAreaAdd>
+  <Rimling.Colony.PreviewAreaRemove>{1} Felder aus „{0}“ entfernen</Rimling.Colony.PreviewAreaRemove>
+  <Rimling.Colony.PreviewAreaClear>Das Gebiet „{0}“ leeren</Rimling.Colony.PreviewAreaClear>
+  <Rimling.Colony.ChangeAreaCreated>Erlaubtes Gebiet „{0}“ angelegt ({1} Felder)</Rimling.Colony.ChangeAreaCreated>
+  <Rimling.Colony.ChangeAreaRenamed>Erlaubtes Gebiet umbenannt: „{0}“ → „{1}“</Rimling.Colony.ChangeAreaRenamed>
+  <Rimling.Colony.ChangeAreaDeleted>Erlaubtes Gebiet „{0}“ gelöscht</Rimling.Colony.ChangeAreaDeleted>
+  <Rimling.Colony.ChangeAreaSet>{0}: auf {1} Felder gesetzt</Rimling.Colony.ChangeAreaSet>
+  <Rimling.Colony.ChangeAreaAdd>{0}: +{1} Felder</Rimling.Colony.ChangeAreaAdd>
+  <Rimling.Colony.ChangeAreaRemove>{0}: -{1} Felder</Rimling.Colony.ChangeAreaRemove>
+  <Rimling.Colony.ChangeAreaClear>{0}: geleert ({1} Felder entfernt)</Rimling.Colony.ChangeAreaClear>
+  <Rimling.Colony.UndoRemoveArea>Das neue Gebiet wieder entfernen</Rimling.Colony.UndoRemoveArea>
+
+  <!-- set_play_settings -->
+  <Rimling.Colony.PreviewSettingLine>{0}: {1}</Rimling.Colony.PreviewSettingLine>
+  <Rimling.Colony.PreviewPlaySettings>Spieleinstellungen ändern: {0}</Rimling.Colony.PreviewPlaySettings>
+  <Rimling.Colony.ChangePlaySetting>{0}: {1} → {2}</Rimling.Colony.ChangePlaySetting>
+  <Rimling.Colony.PS_autoHomeArea>Heimatgebiet automatisch erweitern</Rimling.Colony.PS_autoHomeArea>
+  <Rimling.Colony.PS_autoRebuild>Automatisch wiederaufbauen</Rimling.Colony.PS_autoRebuild>
+  <Rimling.Colony.PS_useWorkPriorities>Manuelle Arbeitsprioritäten</Rimling.Colony.PS_useWorkPriorities>
+  <Rimling.Colony.PS_showZones>Zonen anzeigen</Rimling.Colony.PS_showZones>
+  <Rimling.Colony.PS_showRoofOverlay>Dach-Überlagerung anzeigen</Rimling.Colony.PS_showRoofOverlay>
+  <Rimling.Colony.PS_showBeauty>Schönheits-Überlagerung anzeigen</Rimling.Colony.PS_showBeauty>
+  <Rimling.Colony.PS_showColonistBar>Koloniestreifen anzeigen</Rimling.Colony.PS_showColonistBar>
+  <Rimling.Colony.PS_showTemperatureOverlay>Temperatur-Überlagerung anzeigen</Rimling.Colony.PS_showTemperatureOverlay>
+  <Rimling.Colony.PS_showFertilityOverlay>Fruchtbarkeits-Überlagerung anzeigen</Rimling.Colony.PS_showFertilityOverlay>
+  <Rimling.Colony.PS_showRoomStats>Raumstatistiken anzeigen</Rimling.Colony.PS_showRoomStats>
+  <Rimling.Colony.PS_showPollutionOverlay>Verschmutzungs-Überlagerung anzeigen</Rimling.Colony.PS_showPollutionOverlay>
+  <Rimling.Colony.PS_showVacuumOverlay>Vakuum-Überlagerung anzeigen</Rimling.Colony.PS_showVacuumOverlay>
+  <Rimling.Colony.PS_showLearningHelper>Lernhilfe anzeigen</Rimling.Colony.PS_showLearningHelper>
+  <Rimling.Colony.PS_lockNorthUp>Norden immer oben (Kamera nicht drehen)</Rimling.Colony.PS_lockNorthUp>
+  <Rimling.Colony.PS_showTerrainAffordanceOverlay>Untergrund-Eignungs-Überlagerung anzeigen</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+
+</LanguageData>
