@@ -87,9 +87,9 @@ namespace Rimling.Tools.Editors
                 case SetupStage.SelectScenario: return "The scenario list is open. edit_scenario opens the scenario editor with an editable copy. Storyteller, ideoligion and colonists come on later pages.";
                 case SetupStage.ScenarioEditor: return "The scenario editor is open; edit_scenario changes it directly.";
                 case SetupStage.Storyteller: return "Storyteller page: set_storyteller works. Scenario items, animals and research can still be changed.";
-                case SetupStage.WorldParams: return "World settings page. The player sets planet options and presses Next to generate the world.";
-                case SetupStage.WorldGenerating: return "The world is being generated; wait a moment.";
-                case SetupStage.StartingSite: return "The player picks a landing site on the world map.";
+                case SetupStage.WorldParams: return "World settings page. setup_next_page generates the world (same as the Generate button), then wait_until_ready.";
+                case SetupStage.WorldGenerating: return "The world is being generated: call wait_until_ready.";
+                case SetupStage.StartingSite: return "Landing site page: choose_start_site picks one (optionally by biome), then setup_next_page.";
                 case SetupStage.IdeoPreset: return "Ideoligion page: generate_ideo_from_memes creates a custom ideoligion and opens the editor.";
                 case SetupStage.IdeoEditor: return "Ideoligion editor: edit_ideo and generate_ideo_from_memes work.";
                 case SetupStage.StartingPawns: return "Colonist page: edit_starting_pawn, reroll_starting_pawn, swap_starting_pawns" + (ModsConfig.BiotechActive ? ", apply_xenotype" : "") + " and set_starting_pawn_count work" + (ModsConfig.IdeologyActive ? "; edit_ideo still changes the ideoligion" : "") + ".";

@@ -205,7 +205,8 @@ namespace Rimling.Creature
             float scale = Skin.Def != null ? Skin.Def.scale : 1f;
             Metrics = new BodyMetrics
             {
-                S = Mathf.Clamp(s.creatureSize * (scale > 0.05f ? scale : 1f), 40f, 360f),
+                // Size grows with the screen (high-res/Retina at UI scale 1 would otherwise make it tiny).
+                S = Mathf.Clamp(s.creatureSize * (scale > 0.05f ? scale : 1f) * Mathf.Clamp(Verse.UI.screenHeight / 1080f, 1f, 2.2f), 40f, 420f),
                 BodyN = Skin.BodyN,
                 FootN = Skin.FootN
             };

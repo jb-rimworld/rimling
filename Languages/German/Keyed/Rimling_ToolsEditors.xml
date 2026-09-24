@@ -106,4 +106,9 @@
   <Rimling.Editors.Pawn.UndoSwap>Tausch rückgängig machen</Rimling.Editors.Pawn.UndoSwap>
   <Rimling.Editors.Pawn.UndoCount>Zurück zu {0} Startkolonisten</Rimling.Editors.Pawn.UndoCount>
 
+  <Rimling.Editors.Nav.Next>Weiter zur nächsten Seite (von „{0}“)</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>Eine Seite zurück (von „{0}“)</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>Einen guten zufälligen Landeplatz wählen</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>Einen Landeplatz in diesem Biom wählen: {0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>Landeplatz gewählt: {0}</Rimling.Editors.Nav.SiteChosen>
 </LanguageData>

@@ -51,6 +51,7 @@ namespace Rimling.Core
         public static bool HoldForApproval(PlannedCall call, ToolCaller caller, int timeoutMs = 180000)
         {
             if (RimlingMainThread.IsMainThread) { RLog.Error("PlanBroker.HoldForApproval called on the main thread — refusing (would freeze the game)."); return false; }
+            lock (gate) { if (mcpTrustUntil > RealtimeApprox()) return true; }
             PendingPlan plan;
             try
             {
@@ -83,8 +84,12 @@ namespace Rimling.Core
             return plan.Decision == true;
         }
 
-        // MAIN THREAD (UI buttons)
-        public static void Resolve(bool accept)
+        // While > now, MCP holds are accepted automatically (player chose "do all of it" for an agent's request).
+        static double mcpTrustUntil;
+        public static void EndTrust() { lock (gate) mcpTrustUntil = 0; }
+
+        // MAIN THREAD (UI buttons). acceptAll: approve this card AND the rest of the current request.
+        public static void Resolve(bool accept, bool acceptAll = false)
         {
             Action<PendingPlan> cb;
             PendingPlan p;
@@ -93,6 +98,8 @@ namespace Rimling.Core
                 p = current;
                 if (p == null || p.Decision != null) return;
                 cb = onResolved;
+                p.AcceptAll = accept && acceptAll;
+                if (p.AcceptAll && p.Waiter != null) mcpTrustUntil = RealtimeApprox() + 300;
                 ResolveInternal(accept);
             }
             try { cb?.Invoke(p); } catch (Exception e) { RLog.Exception("plan callback", e); }

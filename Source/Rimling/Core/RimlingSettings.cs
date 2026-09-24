@@ -69,7 +69,7 @@ namespace Rimling.Core
         public ToolTier maxTier = ToolTier.Help;
         public bool allowDestructive = false;
         public string personaOverride = "";
-        public int maxRounds = 6;
+        public int maxRounds = 14;
         public int historyTurns = 16;
 
         // ---- creature ----
@@ -165,7 +165,7 @@ namespace Rimling.Core
             Scribe_Values.Look(ref maxTier, "maxTier", ToolTier.Help);
             Scribe_Values.Look(ref allowDestructive, "allowDestructive", false);
             Scribe_Values.Look(ref personaOverride, "personaOverride", "");
-            Scribe_Values.Look(ref maxRounds, "maxRounds", 6);
+            Scribe_Values.Look(ref maxRounds, "maxRounds", 14);
             Scribe_Values.Look(ref historyTurns, "historyTurns", 16);
             Scribe_Values.Look(ref skin, "skin", "Rimling_Pip");
             Scribe_Values.Look(ref creatureSize, "creatureSize", 110f);

@@ -18,6 +18,7 @@ namespace Rimling.Brain
             RimlingEvents.Signal += OnSignal;
             PlanBroker.Changed += OnPlanChanged;
             ActionLog.Changed += OnActionLogChanged;
+            ActionLog.Undone += OnUndone;
             RLog.Debug("Brain ready.");
         }
 
@@ -28,6 +29,19 @@ namespace Rimling.Brain
             PlanBroker.Changed -= OnPlanChanged;
             ActionLog.Changed -= OnActionLogChanged;
             try { Service?.Cancel(); } catch { }
+        }
+
+        // Tell the model what the player reverted, so it does not simply redo it later (e.g. in autopilot).
+        static void OnUndone(ActionEntry e)
+        {
+            try
+            {
+                if (Service == null || e == null) return;
+                string what = e.Changes != null && e.Changes.Count > 0 ? string.Join("; ", e.Changes) : e.Summary;
+                if (what != null && what.Length > 400) what = what.Substring(0, 400) + "…";
+                Service.Store.AddTurn("action", "[The player UNDID this change and wants it reverted — do not redo it unless asked: " + what + "]");
+            }
+            catch (Exception ex) { BrainLog.Exception("undo note", ex); }
         }
 
         static void OnSlowUpdate()

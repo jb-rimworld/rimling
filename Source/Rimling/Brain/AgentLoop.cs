@@ -108,7 +108,7 @@ namespace Rimling.Brain
                             ToolRunner.Reject(u, "not_now", "No more changes in this turn. Tell the player what was done.", job);
                             break;
                         default:
-                            if (!ToolRunner.IsApprovalExempt(u) && NeedsApproval(u, job.Caller)) needApproval.Add(u);
+                            if (!job.AutoApprove && !ToolRunner.IsApprovalExempt(u) && NeedsApproval(u, job.Caller)) needApproval.Add(u);
                             else ToolRunner.Execute(u, job);
                             break;
                     }
@@ -153,6 +153,9 @@ namespace Rimling.Brain
                 PostNewActions(job);
                 if (!withModel) return TurnOutcome.Of(OutcomeKind.Done);
                 if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
+                // Keep working on the rest of the request ("…and then click Next"): the normal loop continues
+                // with the remaining rounds; further changes get their own plan card again.
+                if (job.Policy == ToolPolicy.Full) return RunToolLoop(job);
                 job.Policy = ToolPolicy.Closing;
                 return ClosingAfterPlan(job);
             }
@@ -182,6 +185,10 @@ namespace Rimling.Brain
             if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
             if (resp.ToolCalls != null && resp.ToolCalls.Count > 0)
                 BrainLog.Debug("closing call after plan asked for " + resp.ToolCalls.Count + " tool call(s); not executed");
+            // Models often answer an accepted plan with more tool calls and no text: ask once more, tool-free,
+            // so the player gets a real sentence in the right language instead of a generic "Done!".
+            if (string.IsNullOrWhiteSpace(resp.Text))
+                return FinalWithoutTools(job, "The player accepted your plan and it has been carried out (results above). Tell them in one or two short, in-character sentences what changed.");
             return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
         }
 

@@ -113,6 +113,7 @@ namespace Rimling.Bridge
             var targetsOut = JsonValue.NewArray();
             int total = 0;
             bool truncated = false;
+            var candidates = new List<KeyValuePair<int, JsonValue>>();
             o.Set("captureId", p?.GetInt("captureId") ?? 0);
             var surfaces = p?["surfaces"];
             if (surfaces != null && surfaces.IsArray)
@@ -131,6 +132,9 @@ namespace Rimling.Bridge
                         .Set("actionable", s.GetInt("actionableElementCount")));
                     var elements = s["elements"];
                     if (elements == null || !elements.IsArray) continue;
+                    string stype = ShortType(s.GetString("type")) ?? "";
+                    if (stype.StartsWith("Window_Rimling")) continue;          // never offer Rimling's own UI to the model
+                    int surfaceRank = stype == "EditWindow_Log" ? 2 : 1;      // the debug log is noise
                     string lastLabel = null;
                     foreach (var e in elements.Arr)
                     {
@@ -138,10 +142,20 @@ namespace Rimling.Bridge
                         var t = CompactElement(e, kind, window, title, includeText, ref lastLabel);
                         if (t == null) continue;
                         total++;
-                        if (targetsOut.Count >= maxTargets) { truncated = true; continue; }
-                        targetsOut.Add(t);
+                        candidates.Add(new KeyValuePair<int, JsonValue>(IsNavLabel(t.GetString("label")) ? 0 : surfaceRank, t));
                     }
                 }
+            }
+            // Keep the important controls when the list must be shortened: navigation/confirm buttons first,
+            // then regular windows, the debug log last. Stable order within a rank.
+            int idx = 0;
+            var ordered = new List<KeyValuePair<int, KeyValuePair<int, JsonValue>>>();
+            foreach (var c in candidates) ordered.Add(new KeyValuePair<int, KeyValuePair<int, JsonValue>>(idx++, c));
+            ordered.Sort((a, b) => a.Value.Key != b.Value.Key ? a.Value.Key.CompareTo(b.Value.Key) : a.Key.CompareTo(b.Key));
+            foreach (var c in ordered)
+            {
+                if (targetsOut.Count >= maxTargets) { truncated = true; break; }
+                targetsOut.Add(c.Value.Value);
             }
             o["surfaces"] = surfOut;
             o["targets"] = targetsOut;
@@ -155,6 +169,13 @@ namespace Rimling.Bridge
             summary = "Captured " + total + " target(s) in " + surfOut.Count + " surface(s)" + (truncated ? " (list shortened)" : "") + ".";
             return o;
         }
+
+        static readonly HashSet<string> NavLabels = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Next", "Back", "Accept", "OK", "Yes", "No", "Close", "Cancel", "Confirm", "Start", "Done", "Generate", "Continue",
+            "Weiter", "Zurück", "Akzeptieren", "Ja", "Nein", "Schließen", "Abbrechen", "Bestätigen", "Starten", "Fertig", "Generieren", "Fortfahren"
+        };
+        static bool IsNavLabel(string label) => !string.IsNullOrEmpty(label) && NavLabels.Contains(label.Trim());
 
         static JsonValue CompactElement(JsonValue e, string surfaceKind, string window, string title, bool includeText, ref string lastLabel)
         {

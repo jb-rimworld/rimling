@@ -94,16 +94,19 @@ namespace Rimling.UI
             }
             Text.Font = GameFont.Small;
 
-            float bw = (inner.width - 8f) / 2f;
+            float bw = (inner.width - 16f) / 3f;
             var yes = new Rect(inner.x, inner.yMax - ButtonsH, bw, ButtonsH);
-            var no = new Rect(inner.x + bw + 8f, inner.yMax - ButtonsH, bw, ButtonsH);
+            var all = new Rect(inner.x + bw + 8f, inner.yMax - ButtonsH, bw, ButtonsH);
+            var no = new Rect(inner.x + 2f * (bw + 8f), inner.yMax - ButtonsH, bw, ButtonsH);
             if (Widgets.ButtonText(yes, T("Rimling.UI.Plan.Yes"))) Resolve(true);
+            if (Widgets.ButtonText(all, T("Rimling.UI.Plan.All"))) Resolve(true, true);
+            TooltipHandler.TipRegion(all, T("Rimling.UI.Plan.AllTip"));
             if (Widgets.ButtonText(no, T("Rimling.UI.Plan.No"))) Resolve(false);
         }
 
-        static void Resolve(bool accept)
+        static void Resolve(bool accept, bool all = false)
         {
-            try { PlanBroker.Resolve(accept); }
+            try { PlanBroker.Resolve(accept, all); }
             catch (Exception e) { UiLog.Warn("plan resolve", e); }
             try { RimlingServices.Creature?.React(accept ? CreatureMood.Happy : CreatureMood.Neutral, 1.5f); } catch { }
         }

@@ -86,6 +86,7 @@ namespace Rimling.Core
         public ToolCaller Caller;
         public double CreatedAt;             // Time.realtimeSinceStartup
         public bool? Decision;               // null = pending
+        public bool AcceptAll;               // player chose "do all of it": no more cards for the rest of this request
         public System.Threading.ManualResetEventSlim Waiter; // for MCP holds (worker thread waits)
     }
 }

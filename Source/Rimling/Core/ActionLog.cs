@@ -25,6 +25,7 @@ namespace Rimling.Core
         static readonly List<ActionEntry> entries = new List<ActionEntry>();
         static int seq;
         public static event Action Changed;
+        public static event Action<ActionEntry> Undone;   // main thread, after a successful undo
         public static IReadOnlyList<ActionEntry> Entries => entries;
 
         public static ActionEntry Record(string tool, ToolResult r, ToolTier tier, ToolCaller caller)
@@ -48,7 +49,13 @@ namespace Rimling.Core
         {
             var e = Get(id);
             if (e == null || !e.CanUndo) { message = "Nothing to undo."; return false; }
-            try { e.Undo(); e.Undone = true; message = "Undone: " + e.Summary; Changed?.Invoke(); return true; }
+            try
+            {
+                e.Undo(); e.Undone = true; message = "Undone: " + e.Summary;
+                Changed?.Invoke();
+                try { Undone?.Invoke(e); } catch (Exception ue) { RLog.Exception("undo listener", ue); }
+                return true;
+            }
             catch (Exception ex) { message = "Undo failed: " + ex.Message; RLog.Exception("undo " + e.Tool, ex); return false; }
         }
 

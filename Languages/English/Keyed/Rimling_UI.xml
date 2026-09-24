@@ -392,4 +392,6 @@
   <Rimling.UI.VoiceOut.Off.Desc>Rimling only writes. No sounds.</Rimling.UI.VoiceOut.Off.Desc>
   <Rimling.UI.VoiceOut.Speech>Real voice</Rimling.UI.VoiceOut.Speech>
   <Rimling.UI.VoiceOut.Speech.Desc>Rimling reads its answers out loud.</Rimling.UI.VoiceOut.Speech.Desc>
+  <Rimling.UI.Plan.All>Do all of it</Rimling.UI.Plan.All>
+  <Rimling.UI.Plan.AllTip>Do this and everything else needed for this request without asking again.</Rimling.UI.Plan.AllTip>
 </LanguageData>

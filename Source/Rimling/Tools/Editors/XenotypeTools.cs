@@ -57,8 +57,9 @@ namespace Rimling.Tools.Editors
             {
                 Name = "list_genes",
                 Description = "List genes for designing a xenotype: id, label, category, complexity (cpx), metabolism (met, negative = eats more), archite capsules (arc), exclusion tags " +
-                              "(genes sharing a tag conflict unless marked random), prerequisite gene. Paged; filter by text or category.",
-                ParametersSchema = Kit.J("{'type':'object','properties':{'filter':{'type':'string'},'category':{'type':'string','description':'Gene category defName or label, e.g. Hair, Melee, Psychic.'}," +
+                              "(genes sharing a tag conflict unless marked random), prerequisite gene. filter accepts several keywords separated by commas (any may match; also searches descriptions). " +
+                              "TIP: call ONCE with compact=true to get ALL genes as short lines (id|label|category|cpx|met|arc|excl) instead of searching many times.",
+                ParametersSchema = Kit.J("{'type':'object','properties':{'compact':{'type':'boolean','description':'One short line per gene, up to 300 genes in one call.'},'filter':{'type':'string'},'category':{'type':'string','description':'Gene category defName or label, e.g. Hair, Melee, Psychic.'}," +
                     "'include_archite':{'type':'boolean','description':'Default true. Archite genes need ignore_restrictions in create_xenotype.'},'offset':{'type':'integer'},'limit':{'type':'integer','description':'Default 40, max 100.'}}}"),
                 Tier = ToolTier.Observe, Scope = ToolScope.Any, Mutates = false,
                 Execute = ListGenes
@@ -132,8 +133,22 @@ namespace Rimling.Tools.Editors
                 pool = pool.Where(g => g.displayCategory == cat).ToList();
             }
             if (!a.GetBool("include_archite", true)) pool = pool.Where(g => g.biostatArc <= 0).ToList();
-            var f = Kit.Norm(a.GetString("filter"));
-            if (f.Length > 0) pool = pool.Where(g => Kit.Norm(g.defName).Contains(f) || Kit.Norm(g.label).Contains(f)).ToList();
+            var words = (a.GetString("filter") ?? "").Split(new[] { ',', ';', '|' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(w => Kit.Norm(w)).Where(w => w.Length > 0).ToList();
+            if (words.Count > 0)
+                pool = pool.Where(g => words.Any(w => Kit.Norm(g.defName).Contains(w) || Kit.Norm(g.label).Contains(w) || Kit.Norm(g.description ?? "").Contains(w))).ToList();
+            if (a.GetBool("compact"))
+            {
+                var sb = new System.Text.StringBuilder();
+                foreach (var g in pool.Take(300))
+                {
+                    sb.Append(g.defName).Append('|').Append(g.label).Append('|').Append(g.displayCategory?.defName ?? "").Append('|')
+                      .Append(g.biostatCpx).Append('|').Append(g.biostatMet).Append('|').Append(g.biostatArc > 0 ? g.biostatArc.ToString() : "")
+                      .Append('|').Append(g.exclusionTags.NullOrEmpty() ? "" : string.Join(",", g.exclusionTags)).Append('\n');
+                }
+                var cd = JsonValue.NewObject().Set("format", "id|label|category|cpx|met|arc|excl").Set("genes", sb.ToString());
+                return ToolResult.Success(Math.Min(300, pool.Count) + " of " + pool.Count + " genes (compact).", cd);
+            }
             Kit.Paging(a, 40, 100, out int offset, out int limit);
             var page = pool.Skip(offset).Take(limit).ToList();
             var arr = JsonValue.NewArray();

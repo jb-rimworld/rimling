@@ -106,4 +106,9 @@
   <Rimling.Editors.Pawn.UndoSwap>Undo the swap</Rimling.Editors.Pawn.UndoSwap>
   <Rimling.Editors.Pawn.UndoCount>Back to {0} starting colonists</Rimling.Editors.Pawn.UndoCount>
 
+  <Rimling.Editors.Nav.Next>Go on to the next page (from '{0}')</Rimling.Editors.Nav.Next>
+  <Rimling.Editors.Nav.Back>Go back one page (from '{0}')</Rimling.Editors.Nav.Back>
+  <Rimling.Editors.Nav.SiteRandom>Pick a good random landing site</Rimling.Editors.Nav.SiteRandom>
+  <Rimling.Editors.Nav.SiteBiome>Pick a landing site in this biome: {0}</Rimling.Editors.Nav.SiteBiome>
+  <Rimling.Editors.Nav.SiteChosen>Landing site chosen: {0}</Rimling.Editors.Nav.SiteChosen>
 </LanguageData>

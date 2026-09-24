@@ -129,7 +129,7 @@ namespace Rimling.Creature
                 try
                 {
                     if (Find.MainTabsRoot?.OpenTab == null)
-                        Soft.Add(new Rect(0f, sh - 65f - 160f, 330f, 165f));
+                        Hard.Add(new Rect(0f, sh - 65f - 170f, 340f, 200f));   // players read this constantly: never cover it
                 }
                 catch { }
             }

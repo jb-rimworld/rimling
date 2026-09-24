@@ -364,6 +364,7 @@ namespace Rimling.Brain
 
         void OnJobFinished(TurnJob job, TurnOutcome o)
         {
+            if (o == null || o.Kind != OutcomeKind.AwaitingPlan) PlanBroker.EndTrust();
             try
             {
                 AccountCost(job);
@@ -438,6 +439,7 @@ namespace Rimling.Brain
             planJob = null;
             job.PlanResolvedByCallback = true;
             bool accepted = plan != null && plan.Decision == true;
+            if (accepted && plan.AcceptAll) job.AutoApprove = true;
             Presenter.SystemEntry(accepted ? "Rimling.Brain.PlanAccepted" : "Rimling.Brain.PlanDeclined");
             if (accepted) Presenter.React(CreatureMood.Happy, 2f);
             bool withModel = active == null && ReferenceEquals(job.ContextKey, Store.ContextKey);

@@ -55,7 +55,9 @@ namespace Rimling.Core
                         var line = raw.Trim();
                         if (line.Length == 0) continue;
                         if (line == "/plan yes") { PlanBroker.Resolve(true); Out("[dev] plan accepted"); continue; }
+                        if (line == "/plan all") { PlanBroker.Resolve(true, true); Out("[dev] plan accepted (all)"); continue; }
                         if (line == "/plan no") { PlanBroker.Resolve(false); Out("[dev] plan declined"); continue; }
+                        if (line.StartsWith("/")) { DevCommand(line); continue; }
                         if (RimlingServices.Brain == null) { Out("[dev] no brain service"); continue; }
                         Out("[dev>] " + line);
                         RimlingServices.Brain.SubmitUserMessage(line, InputSource.Text);
@@ -86,6 +88,52 @@ namespace Rimling.Core
         }
 
         static string lastPlanId;
+
+        // Test-only commands: /speak <text>, /voice off|babble|speech, /mode ondemand|curious|random|autopilot,
+        // /tier observe|help|cheat|destructive, /undo last, /signal <kind> <severity> <text>, /confirm ask|do
+        static void DevCommand(string line)
+        {
+            var s = RimlingMod.Settings;
+            var parts = line.Split(new[] { ' ' }, 2);
+            string cmd = parts[0].ToLowerInvariant(), arg = parts.Length > 1 ? parts[1].Trim() : "";
+            try
+            {
+                switch (cmd)
+                {
+                    case "/speak": RimlingServices.Voice?.Speak(arg); Out("[dev] speaking"); break;
+                    case "/voice": s.voiceOutput = (VoiceOutput)Enum.Parse(typeof(VoiceOutput), arg, true); Out("[dev] voiceOutput=" + s.voiceOutput); break;
+                    case "/mode": s.mode = (CompanionMode)Enum.Parse(typeof(CompanionMode), arg, true); Out("[dev] mode=" + s.mode); break;
+                    case "/tier":
+                        if (arg.Equals("destructive", StringComparison.OrdinalIgnoreCase)) { s.maxTier = ToolTier.Cheat; s.allowDestructive = true; }
+                        else { s.maxTier = (ToolTier)Enum.Parse(typeof(ToolTier), arg, true); s.allowDestructive = false; }
+                        Out("[dev] maxTier=" + s.maxTier + " destructive=" + s.allowDestructive); break;
+                    case "/billing":
+                        {
+                            var p2 = arg.Split(' ');
+                            s.billingPath = (BillingPath)Enum.Parse(typeof(BillingPath), p2[0], true);
+                            if (p2.Length > 1) s.cliKind = p2[1].StartsWith("claude") ? CliKind.ClaudeCode : p2[1].StartsWith("codex") ? CliKind.Codex : CliKind.Antigravity;
+                            RimlingServices.Llm?.ResetSessions();
+                            Out("[dev] billing=" + s.billingPath + " cli=" + s.cliKind); break;
+                        }
+                    case "/confirm": s.confirmMode = arg.StartsWith("do") ? ConfirmMode.JustDoIt : ConfirmMode.AskFirst; Out("[dev] confirm=" + s.confirmMode); break;
+                    case "/undo":
+                        {
+                            ActionEntry last = null;
+                            foreach (var e in ActionLog.Entries) if (e.CanUndo) last = e;
+                            if (last == null) { Out("[dev] nothing to undo"); break; }
+                            ActionLog.UndoEntry(last.Id, out var msg); Out("[dev] " + msg); break;
+                        }
+                    case "/signal":
+                        {
+                            var p = arg.Split(new[] { ' ' }, 3);
+                            RimlingEvents.Raise(new GameSignal { Kind = (SignalKind)Enum.Parse(typeof(SignalKind), p[0], true), Severity = p.Length > 1 ? int.Parse(p[1]) : 2, Text = p.Length > 2 ? p[2] : p[0] });
+                            Out("[dev] signal raised"); break;
+                        }
+                    default: Out("[dev] unknown command " + cmd); break;
+                }
+            }
+            catch (Exception e) { Out("[dev] command failed: " + e.Message); }
+        }
 
         static void Out(string line)
         {

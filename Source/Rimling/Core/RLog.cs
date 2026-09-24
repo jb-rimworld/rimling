@@ -8,11 +8,24 @@ namespace Rimling.Core
     {
         const string P = "[Rimling] ";
         public static bool Verbose => RimlingMod.Settings != null && RimlingMod.Settings.debugLog;
-        public static void Msg(string s) { try { Log.Message(P + s); } catch { } }
+        // Verse.Log is not thread-safe (the debug log window enumerates it while drawing), so lines written
+        // from worker threads are handed to the main thread.
+        static void Write(int level, string line)
+        {
+            if (!RimlingMainThread.IsMainThread) { RimlingMainThread.Enqueue(() => Write(level, line)); return; }
+            try
+            {
+                if (level == 0) Log.Message(line);
+                else if (level == 1) Log.Warning(line);
+                else Log.Error(line);
+            }
+            catch { }
+        }
+        public static void Msg(string s) => Write(0, P + s);
         public static void Debug(string s) { if (Verbose) Msg(s); }
-        public static void Warn(string s) { try { Log.Warning(P + s); } catch { } }
-        public static void Error(string s) { try { Log.Error(P + s); } catch { } }
-        public static void Exception(string where, Exception e) { try { Log.Warning(P + where + ": " + e); } catch { } }
+        public static void Warn(string s) => Write(1, P + s);
+        public static void Error(string s) => Write(2, P + s);
+        public static void Exception(string where, Exception e) => Write(1, P + where + ": " + e);
 
         // Redacts anything that looks like a key/token before logging.
         public static string Redact(string s)
