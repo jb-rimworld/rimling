@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
+using Rimling.Core.Compat;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -75,7 +76,7 @@ namespace Rimling.Creature
             Hard.Add(new Rect(0f, sh - 35f, sw, 35f));
 
             bool worldView = false;
-            try { worldView = WorldRendererUtility.WorldSelected; } catch { }
+            try { worldView = GameCompat.WorldSelected; } catch { }
             bool mapView = !worldView && Find.CurrentMap != null;
 
             // colonist bar: bounding box of the live draw locations (+ name labels below the portraits)
@@ -184,7 +185,7 @@ namespace Rimling.Creature
         static void CollectEntry(int sw, int sh)
         {
             bool worldSelected = false;
-            try { worldSelected = WorldRendererUtility.WorldSelected; } catch { }
+            try { worldSelected = GameCompat.WorldSelected; } catch { }
             if (worldSelected || LongEventHandler.AnyEventNowOrWaiting) return;
             var ws = Find.WindowStack;
             if (ws != null)

@@ -102,10 +102,17 @@ namespace Rimling.Tools.Colony
             var r = ToolResult.Success("");
             foreach (var p in plan.pawns)
             {
+#if RW15_OR_NEWER
                 var prev = p.playerSettings.AreaRestrictionInPawnCurrentMap;
                 if (prev == plan.area) continue;
                 old.Add((p, prev));
                 p.playerSettings.AreaRestrictionInPawnCurrentMap = plan.area;
+#else
+                var prev = p.playerSettings.AreaRestriction;
+                if (prev == plan.area) continue;
+                old.Add((p, prev));
+                p.playerSettings.AreaRestriction = plan.area;
+#endif
                 r.WithChange(Tx("ChangeArea", Label(p), AreaLabel(prev), AreaLabel(plan.area)));
             }
             r.Text = old.Count == 0 ? "Everyone already had that area; nothing changed."
@@ -118,7 +125,11 @@ namespace Rimling.Tools.Colony
                     {
                         if (p == null || p.Destroyed || p.playerSettings == null || p.MapHeld == null) continue;
                         if (prev != null && (prev.areaManager == null || !prev.areaManager.AllAreas.Contains(prev) || prev.Map != p.MapHeld)) continue;
+#if RW15_OR_NEWER
                         p.playerSettings.AreaRestrictionInPawnCurrentMap = prev;
+#else
+                        p.playerSettings.AreaRestriction = prev;
+#endif
                     }
                 }, Tx("UndoRestore"));
             return r;
@@ -129,6 +140,7 @@ namespace Rimling.Tools.Colony
 
         sealed class PolicyPlan { public List<Pawn> pawns = new List<Pawn>(); public string kind; public Policy policy; }
 
+#if RW15_OR_NEWER
         static List<Policy> AllPolicies(string kind)
         {
             var g = Current.Game;
@@ -150,6 +162,43 @@ namespace Rimling.Tools.Colony
             else if (kind == "food") p.foodRestriction.CurrentFoodPolicy = (FoodPolicy)pol;
             else p.drugs.CurrentPolicy = (DrugPolicy)pol;
         }
+#else
+        // 1.4: Outfit, FoodRestriction and DrugPolicy share no base class (1.5 added Policy); wrapped for this tool.
+        sealed class Policy : IEquatable<Policy>
+        {
+            public readonly object value;
+            public Policy(object value) { this.value = value; }
+            public static Policy Of(object value) => value == null ? null : new Policy(value);
+            public string label => value is Outfit o ? o.label : value is FoodRestriction f ? f.label : (value as DrugPolicy)?.label;
+            public bool Equals(Policy other) => !ReferenceEquals(other, null) && ReferenceEquals(value, other.value);
+            public override bool Equals(object obj) => Equals(obj as Policy);
+            public override int GetHashCode() => value.GetHashCode();
+            public static bool operator ==(Policy a, Policy b) => ReferenceEquals(a, null) ? ReferenceEquals(b, null) : a.Equals(b);
+            public static bool operator !=(Policy a, Policy b) => !(a == b);
+        }
+
+        static List<Policy> AllPolicies(string kind)
+        {
+            var g = Current.Game;
+            if (kind == "apparel") return g.outfitDatabase.AllOutfits.Select(x => new Policy(x)).ToList();
+            if (kind == "food") return g.foodRestrictionDatabase.AllFoodRestrictions.Select(x => new Policy(x)).ToList();
+            return g.drugPolicyDatabase.AllPolicies.Select(x => new Policy(x)).ToList();
+        }
+
+        static Policy Current_(Pawn p, string kind)
+        {
+            if (kind == "apparel") return Policy.Of(p.outfits?.CurrentOutfit);
+            if (kind == "food") return Policy.Of(p.foodRestriction?.CurrentFoodRestriction);
+            return Policy.Of(p.drugs?.CurrentPolicy);
+        }
+
+        static void Assign(Pawn p, string kind, Policy pol)
+        {
+            if (kind == "apparel") p.outfits.CurrentOutfit = (Outfit)pol.value;
+            else if (kind == "food") p.foodRestriction.CurrentFoodRestriction = (FoodRestriction)pol.value;
+            else p.drugs.CurrentPolicy = (DrugPolicy)pol.value;
+        }
+#endif
 
         static bool Supports(Pawn p, string kind)
         {

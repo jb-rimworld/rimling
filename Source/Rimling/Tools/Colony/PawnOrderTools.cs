@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using Verse;
 using static Rimling.Tools.Colony.ColonyUtil;

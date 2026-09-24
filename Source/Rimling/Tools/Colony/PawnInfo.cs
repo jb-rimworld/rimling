@@ -134,8 +134,13 @@ namespace Rimling.Tools.Colony
             try
             {
                 var pol = JsonValue.NewObject();
+#if RW15_OR_NEWER
                 if (p.outfits != null) pol.Set("apparel", p.outfits.CurrentApparelPolicy?.label ?? "-");
                 if (p.foodRestriction != null && p.foodRestriction.Configurable) pol.Set("food", p.foodRestriction.CurrentFoodPolicy?.label ?? "-");
+#else
+                if (p.outfits != null) pol.Set("apparel", p.outfits.CurrentOutfit?.label ?? "-");
+                if (p.foodRestriction != null && p.foodRestriction.Configurable) pol.Set("food", p.foodRestriction.CurrentFoodRestriction?.label ?? "-");
+#endif
                 if (p.drugs != null) pol.Set("drugs", p.drugs.CurrentPolicy?.label ?? "-");
                 if (pol.Count > 0) o["policies"] = pol;
             }
@@ -143,7 +148,11 @@ namespace Rimling.Tools.Colony
             try
             {
                 if (p.playerSettings != null && p.playerSettings.SupportsAllowedAreas)
+#if RW15_OR_NEWER
                     o.Set("allowedArea", p.playerSettings.AreaRestrictionInPawnCurrentMap?.Label ?? "unrestricted");
+#else
+                    o.Set("allowedArea", p.playerSettings.AreaRestriction?.Label ?? "unrestricted");
+#endif
             }
             catch { }
             try

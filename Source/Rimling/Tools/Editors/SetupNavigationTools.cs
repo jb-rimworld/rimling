@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -136,7 +137,7 @@ namespace Rimling.Tools.Editors
                     // scenario file (the edited copy is still used for this game), like answering "No".
                     // The world selector sometimes drops a programmatic selection (e.g. after a click elsewhere);
                     // re-apply the site Rimling chose so Next does not fail with "Please select a site".
-                    if (p is Page_SelectStartingSite && lastChosenSite.Valid && Find.World != null && ReferenceEquals(Find.World, lastChosenWorld) && Find.WorldInterface != null && !Find.WorldInterface.SelectedTile.Valid)
+                    if (p is Page_SelectStartingSite && lastChosenSite.Valid && Find.World != null && ReferenceEquals(Find.World, lastChosenWorld) && Find.WorldInterface != null && !((PlanetTile)Find.WorldInterface.SelectedTile).Valid)
                     { try { Find.WorldInterface.SelectedTile = lastChosenSite; } catch { } }
                     if (p is Page_ScenarioEditor && NeedsSave != null) { try { NeedsSave(p as Page_ScenarioEditor) = false; } catch { } }
                     // CanDoNext shows the page's own message when something is missing; collect it for the model.
@@ -197,7 +198,7 @@ namespace Rimling.Tools.Editors
                 PlanetTile t;
                 try { t = TileFinder.RandomStartingTile(); } catch { t = PlanetTile.Invalid; }
                 if (!t.Valid) continue;
-                if (biome != null && Find.WorldGrid[t].PrimaryBiome != biome) continue;
+                if (biome != null && GameCompat.PrimaryBiome(Find.WorldGrid[t]) != biome) continue;
                 if (!TileFinder.IsValidTileForNewSettlement(t, null)) continue;
                 found = t; break;
             }
@@ -208,7 +209,7 @@ namespace Rimling.Tools.Editors
             lastChosenWorld = Find.World;
             try { Find.WorldCameraDriver?.JumpTo(found); } catch { }
             var tile = Find.WorldGrid[found];
-            string desc = (tile.PrimaryBiome?.LabelCap.ToString() ?? "?");
+            string desc = (GameCompat.PrimaryBiome(tile)?.LabelCap.ToString() ?? "?");
             var r = ToolResult.Success("Selected a landing site: " + desc + ". Call setup_next_page to continue.");
             r.Changes.Add(Kit.T("Rimling.Editors.Nav.SiteChosen", desc));
             r.Undo = () => { try { if (Find.WorldInterface != null) Find.WorldInterface.SelectedTile = old; } catch { } };

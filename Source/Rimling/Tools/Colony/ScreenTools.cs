@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -87,7 +88,7 @@ namespace Rimling.Tools.Colony
             Map map = null;
             try { map = Find.CurrentMap; } catch { }
             bool world = false;
-            try { world = WorldRendererUtility.WorldSelected; } catch { }
+            try { world = GameCompat.WorldSelected; } catch { }
             screen = world || map == null ? "world_map" : "colony_map";
             o.Set("screen", screen);
             o.Set("mapLoaded", map != null);
@@ -107,7 +108,7 @@ namespace Rimling.Tools.Colony
             {
                 var tm = Find.TickManager;
                 var t = JsonValue.NewObject().Set("paused", tm.Paused).Set("speed", SpeedName(tm.CurTimeSpeed));
-                if (tm.ForcePaused) t.Set("forcePausedByWindow", true);
+                if (GameCompat.ForcePaused(tm)) t.Set("forcePausedByWindow", true);
                 o["time"] = t;
             }
             catch { }

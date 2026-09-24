@@ -67,7 +67,11 @@ namespace Rimling.Tools.Colony
         // ============================ forbid ============================
         sealed class ForbidPlan { public bool forbid; public List<Thing> targets = new List<Thing>(); public int already; }
 
+#if RW16
         static bool Forbiddable(Thing t) => t is ThingWithComps twc && twc.compForbiddable != null && t.Spawned;
+#else
+        static bool Forbiddable(Thing t) => t is ThingWithComps twc && twc.GetComp<CompForbiddable>() != null && t.Spawned;
+#endif
 
         static ToolResult PlanForbid(JsonValue a, out ForbidPlan plan)
         {

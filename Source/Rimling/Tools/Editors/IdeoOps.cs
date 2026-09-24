@@ -43,7 +43,11 @@ namespace Rimling.Tools.Editors
             catch { return null; }
         }
 
+#if RW15_OR_NEWER
         public static bool IsClassic(Ideo ideo) => ideo != null && (ideo.classicMode || ideo.memes.NullOrEmpty());
+#else
+        public static bool IsClassic(Ideo ideo) => ideo != null && ((Find.IdeoManager?.classicMode ?? false) || ideo.memes.NullOrEmpty());   // game-wide in 1.4
+#endif
 
         public static FactionDef RandomizationFaction(Ideo ideo)
         {
@@ -138,7 +142,9 @@ namespace Rimling.Tools.Editors
 
         public static string MemeBlockedReason(Ideo ideo, MemeDef meme)
         {
+#if RW15_OR_NEWER
             if (meme.hiddenInChooseMemes) return "not selectable";
+#endif
             if (Find.World == null)
             {
                 var fac = EditorAccess.FactionOf(Find.Scenario);
@@ -191,7 +197,11 @@ namespace Rimling.Tools.Editors
         }
 
         public static MemeDef FindMeme(string q, out string error) =>
+#if RW15_OR_NEWER
             Kit.FindDef<MemeDef>(q, "meme", out error, m => !m.hiddenInChooseMemes);
+#else
+            Kit.FindDef<MemeDef>(q, "meme", out error, m => true);
+#endif
 
         // ---------- snapshot for undo / rollback (vanilla Dialog_ReformIdeo pattern: CopyTo there and back) ----------
         internal sealed class Snapshot

@@ -46,7 +46,11 @@ namespace Rimling.Tools.Colony
             string role = a.GetString("role");
 
             var rooms = new List<(Room room, float imp, string role)>();
+#if RW16
             foreach (var r in map.regionGrid.AllRooms)
+#else
+            foreach (var r in map.regionGrid.allRooms)
+#endif
             {
                 try
                 {

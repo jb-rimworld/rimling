@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -54,7 +55,7 @@ namespace Rimling.Tools.Colony
                 entries.RemoveAll(e => e.until < now || (e.target.HasThing && (e.target.Thing == null || e.target.Thing.Destroyed)) ||
                                        (e.map != null && !Find.Maps.Contains(e.map)));
                 Map cur = Find.CurrentMap;
-                bool drawingMap = WorldRendererUtility.DrawingMap;
+                bool drawingMap = GameCompat.DrawingMap;
                 for (int i = 0; i < entries.Count; i++)
                 {
                     var e = entries[i];

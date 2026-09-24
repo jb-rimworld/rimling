@@ -9,6 +9,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Rimling.Core;
+using Rimling.Core.Compat;
 
 namespace Rimling.Tools.Vision
 {
@@ -191,7 +192,7 @@ namespace Rimling.Tools.Vision
             if (Current.ProgramState == ProgramState.Playing && Current.Game != null)
             {
                 bool world = false;
-                try { world = WorldRendererUtility.WorldSelected; } catch { }
+                try { world = GameCompat.WorldSelected; } catch { }
                 var map = Find.CurrentMap;
                 var tm = Find.TickManager;
                 string time = tm == null ? "" : tm.Paused ? "paused" : "speed " + tm.CurTimeSpeed;

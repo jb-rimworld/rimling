@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -187,13 +188,17 @@ namespace Rimling.Tools.Colony
                 o.Set("colonistCount", cols.Count);
                 o["colonists"] = arr;
                 if (cols.Count > 20) o.Set("colonistsNotListed", cols.Count - 20);
-                int away = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Count(p => p.MapHeld != map);
+                int away = GameCompat.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Count(p => p.MapHeld != map);
                 if (away > 0) o.Set("colonistsElsewhere", away);
                 o.Set("prisoners", map.mapPawns.PrisonersOfColonySpawned.Count);
                 int slaves = map.mapPawns.SlavesOfColonySpawned.Count;
                 if (slaves > 0) o.Set("slaves", slaves);
                 o.Set("animals", map.mapPawns.SpawnedColonyAnimals.Count);
+#if RW15_OR_NEWER
                 int mechs = map.mapPawns.SpawnedColonyMechs.Count;
+#else
+                int mechs = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).Count(x => x.RaceProps.IsMechanoid);
+#endif
                 if (mechs > 0) o.Set("mechs", mechs);
             }
             catch (Exception e) { LogOnce("overview pawns", e); }

@@ -107,8 +107,12 @@ namespace Rimling.Tools.Colony
                     if (!c.InBounds(map)) continue;
                     foreach (var t in map.thingGrid.ThingsListAt(c))
                     {
+#if RW16
                         if (t is Frame f && it.def.blueprintDef.replaceTags.NotNullAndContainsAnyElement(f.def.replaceTags)) n++;
                         else if (GenSpawn.SpawningWipes(it.def.blueprintDef, t.def)) n++;
+#else
+                        if (GenSpawn.SpawningWipes(it.def.blueprintDef, t.def)) n++;   // no replaceTags before 1.6
+#endif
                     }
                 }
             }
@@ -131,7 +135,11 @@ namespace Rimling.Tools.Colony
                 {
                     if (t == null || t.Destroyed || t.Faction != Faction.OfPlayer || !(t is Blueprint_Build || t is Frame)) continue;
                     if (ours != null && ours.Contains(t)) continue;
+#if RW16
                     bool goes = (c == it.cell && t is Frame f && bpDef.replaceTags.NotNullAndContainsAnyElement(f.def.replaceTags)) || GenSpawn.SpawningWipes(bpDef, t.def);
+#else
+                    bool goes = GenSpawn.SpawningWipes(bpDef, t.def);
+#endif
                     if (!goes) continue;
                     var bd = t.def.entityDefToBuild;
                     if (bd == null || into.Any(m => m.cell == t.Position && m.def == bd)) continue;
@@ -150,10 +158,12 @@ namespace Rimling.Tools.Colony
             {
                 try { RememberReplaced(it, map, replaced, ours); } catch (Exception e) { LogOnce("remember replaced", e); }
             }
+#if RW16
             var thingList = c.GetThingList(map);
             for (int i = thingList.Count - 1; i >= 0; i--)
                 if (thingList[i] is Frame frame && it.def.blueprintDef.replaceTags.NotNullAndContainsAnyElement(frame.def.replaceTags))
                     frame.Destroy(DestroyMode.Cancel);
+#endif
             GenSpawn.WipeExistingThings(c, it.rot, it.def.blueprintDef, map, DestroyMode.Deconstruct);
             var bp = GenConstruct.PlaceBlueprintForBuild(it.def, c, map, it.rot, Faction.OfPlayer, it.stuff);
             try { FleckMaker.ThrowMetaPuffs(GenAdj.OccupiedRect(c, it.rot, it.def.Size), map); } catch { }

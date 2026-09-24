@@ -38,7 +38,9 @@ namespace Rimling.Tools.Editors
         public static readonly AccessTools.FieldRef<Page_CreateWorldParams, OverallRainfall> WorldRainfall = Ref<Page_CreateWorldParams, OverallRainfall>("rainfall");
         public static readonly AccessTools.FieldRef<Page_CreateWorldParams, OverallTemperature> WorldTemperature = Ref<Page_CreateWorldParams, OverallTemperature>("temperature");
         public static readonly AccessTools.FieldRef<Page_CreateWorldParams, OverallPopulation> WorldPopulation = Ref<Page_CreateWorldParams, OverallPopulation>("population");
+#if RW16
         public static readonly AccessTools.FieldRef<Page_CreateWorldParams, LandmarkDensity> WorldLandmarks = Ref<Page_CreateWorldParams, LandmarkDensity>("landmarkDensity");
+#endif
         public static readonly AccessTools.FieldRef<Page_CreateWorldParams, List<FactionDef>> WorldFactions = Ref<Page_CreateWorldParams, List<FactionDef>>("factions");
         public static readonly AccessTools.FieldRef<Page_ConfigureStartingPawns, int> PawnPageIndex = Ref<Page_ConfigureStartingPawns, int>("curPawnIndex");
 

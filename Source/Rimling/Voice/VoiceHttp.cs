@@ -2,10 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
+#if RW16
 using System.Net.Http;
+#endif
 using System.Text;
 using System.Threading;
 using Rimling.Core;
+#if !RW16
+using Rimling.Core.Compat;
+#endif
 
 namespace Rimling.Voice
 {
@@ -16,12 +21,16 @@ namespace Rimling.Voice
     // live 24.09.2026; the same body with quoted names is accepted). Mono ships the same implementation.
     public static class VoiceHttp
     {
+#if RW16
         static readonly HttpClient client;
+#endif
 
         static VoiceHttp()
         {
             try { ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12; } catch { }
+#if RW16
             client = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
+#endif
         }
 
         public static HttpResult PostMultipart(string url, byte[] fileBytes, string fileName, string fileContentType,
@@ -45,6 +54,9 @@ namespace Rimling.Voice
                 body = ms.ToArray();
             }
 
+#if !RW16
+            return GameCompat.HttpSend("POST", url, body, "multipart/form-data; boundary=" + boundary, headers, timeoutMs, false, cancel);
+#else
             var result = new HttpResult();
             var sw = System.Diagnostics.Stopwatch.StartNew();
             try
@@ -74,6 +86,7 @@ namespace Rimling.Voice
             catch (Exception e) { result.Error = (e.InnerException ?? e).Message; }
             result.LatencyMs = sw.Elapsed.TotalMilliseconds;
             return result;
+#endif
         }
 
         static string Esc(string s) => (s ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "").Replace("\n", "");

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -44,8 +45,12 @@ namespace Rimling.Tools.Editors
             if (ModsConfig.RoyaltyActive) dlc.Add("Royalty");
             if (ModsConfig.IdeologyActive) dlc.Add("Ideology");
             if (ModsConfig.BiotechActive) dlc.Add("Biotech");
+#if RW15_OR_NEWER
             if (ModsConfig.AnomalyActive) dlc.Add("Anomaly");
+#endif
+#if RW16
             if (ModsConfig.OdysseyActive) dlc.Add("Odyssey");
+#endif
             o["dlc"] = Kit.StrArr(dlc);
 
             if (!PreGame.CheckReady(false, out var busy))
@@ -137,7 +142,9 @@ namespace Rimling.Tools.Editors
                     if (EditorAccess.WorldRainfall != null) o.Set("rainfall", EditorAccess.WorldRainfall(wp).ToString());
                     if (EditorAccess.WorldTemperature != null) o.Set("temperature", EditorAccess.WorldTemperature(wp).ToString());
                     if (EditorAccess.WorldPopulation != null) o.Set("population", EditorAccess.WorldPopulation(wp).ToString());
+#if RW16
                     if (EditorAccess.WorldLandmarks != null) o.Set("landmarks", EditorAccess.WorldLandmarks(wp).ToString());
+#endif
                     o.Set("pollution_percent", (int)Math.Round(wp.pollution * 100f));
                     var facs = EditorAccess.WorldFactions?.Invoke(wp);
                     if (facs != null) o.Set("faction_count", facs.Count);
@@ -148,7 +155,11 @@ namespace Rimling.Tools.Editors
                     var info = Current.Game.World.info;
                     var o = JsonValue.NewObject().Set("status", "generated").Set("seed", info.seedString ?? "").Set("coverage_percent", (int)Math.Round(info.planetCoverage * 100f));
                     o.Set("rainfall", info.overallRainfall.ToString()).Set("temperature", info.overallTemperature.ToString()).Set("population", info.overallPopulation.ToString());
+#if RW16
                     o.Set("landmarks", info.landmarkDensity.ToString()).Set("pollution_percent", (int)Math.Round(info.pollution * 100f));
+#else
+                    o.Set("pollution_percent", (int)Math.Round(info.pollution * 100f));
+#endif
                     return o;
                 }
             }
@@ -163,11 +174,11 @@ namespace Rimling.Tools.Editors
                 var init = Find.GameInitData;
                 if (init == null || !PreGame.HasWorld || !PreGame.InConfiguration(PreGame.Stage())) return null;
                 var o = JsonValue.NewObject();
-                var tile = init.startingTile;
+                PlanetTile tile = init.startingTile;
                 if (tile.Valid)
                 {
                     o.Set("tile", tile.tileId);
-                    var biome = Find.WorldGrid[tile]?.PrimaryBiome;
+                    var biome = GameCompat.PrimaryBiome(Find.WorldGrid[tile]);
                     if (biome != null) o.Set("biome", biome.label);
                 }
                 else o.Set("tile", "not chosen");

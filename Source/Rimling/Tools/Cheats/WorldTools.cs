@@ -137,7 +137,11 @@ namespace Rimling.Tools.Cheats
                     var mapRef = map;
                     return ToolResult.Success("Weather -> " + def.label + ".")
                         .WithChange("Rimling.Cheats.Change.Weather".Translate().Formatted(CheatCommon.LabelCapOf(def)).ToString())
+#if RW15_OR_NEWER
                         .WithUndo(() => { if (mapRef != null && !mapRef.Disposed) mapRef.weatherManager.TransitionTo(old); },
+#else
+                        .WithUndo(() => { if (mapRef != null && Find.Maps.Contains(mapRef)) mapRef.weatherManager.TransitionTo(old); },
+#endif
                                   "Rimling.Cheats.Undo.SetWeather".Translate().Formatted(CheatCommon.LabelOf(old)));
                 }
             });

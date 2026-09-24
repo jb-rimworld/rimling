@@ -1,8 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Net;
+#if RW16
 using System.Net.Http;
 using System.Net.Http.Headers;
+#else
+using Rimling.Core.Compat;
+#endif
 using System.Text;
 using System.Threading;
 
@@ -24,23 +28,35 @@ namespace Rimling.Core
     // Synchronous HTTP wrapper. Callers MUST be on a worker thread (never the Unity main thread).
     public static class Http
     {
+#if RW16
         static readonly HttpClient client;
+#endif
 
         static Http()
         {
             try { ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12; } catch { }
+#if RW16
             client = new HttpClient();
             client.Timeout = Timeout.InfiniteTimeSpan; // per-request timeouts via CancellationTokenSource
+#endif
         }
 
         public static HttpResult PostJson(string url, string json, Dictionary<string, string> headers = null, int timeoutMs = 120000, bool binary = false, CancellationToken cancel = default(CancellationToken))
         {
+#if RW16
             var content = new StringContent(json ?? "{}", Encoding.UTF8, "application/json");
             return Send(HttpMethod.Post, url, content, headers, timeoutMs, binary, cancel);
+#else
+            return GameCompat.HttpSend("POST", url, Encoding.UTF8.GetBytes(json ?? "{}"), "application/json; charset=utf-8", headers, timeoutMs, binary, cancel);
+#endif
         }
 
         public static HttpResult Get(string url, Dictionary<string, string> headers = null, int timeoutMs = 30000, CancellationToken cancel = default(CancellationToken))
+#if RW16
             => Send(HttpMethod.Get, url, null, headers, timeoutMs, false, cancel);
+#else
+            => GameCompat.HttpSend("GET", url, null, null, headers, timeoutMs, false, cancel);
+#endif
 
         // multipart/form-data: file part + string fields. Built by hand: OpenRouter rejects .NET's default
         // encoding (unquoted part names + filename*=); it needs quoted names and an unquoted boundary.
@@ -63,11 +79,16 @@ namespace Rimling.Core
             W("Content-Type: " + (fileContentType ?? "application/octet-stream") + "\r\n\r\n");
             var fb = fileBytes ?? new byte[0]; ms.Write(fb, 0, fb.Length);
             W("\r\n--" + boundary + "--\r\n");
+#if RW16
             var content = new ByteArrayContent(ms.ToArray());
             content.Headers.TryAddWithoutValidation("Content-Type", "multipart/form-data; boundary=" + boundary);
             return Send(HttpMethod.Post, url, content, headers, timeoutMs, false, cancel);
+#else
+            return GameCompat.HttpSend("POST", url, ms.ToArray(), "multipart/form-data; boundary=" + boundary, headers, timeoutMs, false, cancel);
+#endif
         }
 
+#if RW16
         static HttpResult Send(HttpMethod method, string url, HttpContent content, Dictionary<string, string> headers, int timeoutMs, bool binary, CancellationToken cancel)
         {
             var result = new HttpResult();
@@ -100,5 +121,6 @@ namespace Rimling.Core
             result.LatencyMs = sw.Elapsed.TotalMilliseconds;
             return result;
         }
+#endif
     }
 }
