@@ -94,4 +94,7 @@
   <Rimling.Brain.PrankReveal>Hehe, remember this? {0} That was me!</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>Secretly done earlier: {0}</Rimling.Brain.PrankRevealAction>
 
+  <Rimling.Brain.AutopilotDefending>Danger: {0}! I am defending the colony (drafting, taking cover, rescuing the wounded).</Rimling.Brain.AutopilotDefending>
+  <Rimling.Brain.AutopilotDefendingBubble>Danger! Leave it to me!</Rimling.Brain.AutopilotDefendingBubble>
+  <Rimling.Brain.Autopilot.Saved>Autopilot saved the game as "{0}".</Rimling.Brain.Autopilot.Saved>
 </LanguageData>

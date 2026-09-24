@@ -40,7 +40,7 @@
   <Rimling.UI.Automatic>Automatisch</Rimling.UI.Automatic>
   <Rimling.UI.Behaviour.AutopilotCap>Autopilot gibt höchstens {0} pro Stunde aus</Rimling.UI.Behaviour.AutopilotCap>
   <Rimling.UI.Behaviour.AutopilotNote>Der Autopilot läuft nur, solange das Spiel nicht pausiert ist, und nur im Rahmen deiner Erlaubnisse.</Rimling.UI.Behaviour.AutopilotNote>
-  <Rimling.UI.Behaviour.AutopilotPause>Spiel pausieren, wenn Gefahr droht</Rimling.UI.Behaviour.AutopilotPause>
+  <Rimling.UI.Behaviour.AutopilotPause>Bei Gefahr pausieren und an mich übergeben (statt die Kolonie selbst zu verteidigen)</Rimling.UI.Behaviour.AutopilotPause>
   <Rimling.UI.Behaviour.AutopilotSeconds>Prüft die Kolonie alle {0} s</Rimling.UI.Behaviour.AutopilotSeconds>
   <Rimling.UI.Behaviour.AutopilotTitle>Autopilot</Rimling.UI.Behaviour.AutopilotTitle>
   <Rimling.UI.Behaviour.CuriousGap>Mindestens {0} s zwischen Kommentaren</Rimling.UI.Behaviour.CuriousGap>
@@ -533,4 +533,7 @@
   <Rimling.UI.Personality.royal.Desc>Redet wie ein Adliger, nennt dich "Eure Majestät" und liebt große Pläne.</Rimling.UI.Personality.royal.Desc>
   <Rimling.UI.S2.Compat.Metered>Wird pro Nutzung abgerechnet (API-Schlüssel) — auf die Ausgabengrenzen anrechnen</Rimling.UI.S2.Compat.Metered>
   <Rimling.UI.S2.Compat.MeteredTip>An: Jede Antwort kostet Geld auf deinem Anbieterkonto; Rimling rechnet eine (eher hohe) Schätzung auf deine Tages-/Monatsgrenze an. Aus: Dein Schlüssel ist ein pauschaler Coding-Plan.</Rimling.UI.S2.Compat.MeteredTip>
+  <Rimling.UI.Behaviour.AutopilotWhilePaused>Auch bei pausiertem Spiel weiterspielen (Rimling setzt es fort, wenn nichts auf dich wartet)</Rimling.UI.Behaviour.AutopilotWhilePaused>
+  <Rimling.UI.Behaviour.AutopilotSave>Autopilot speichert alle {0} Min. (zwei eigene Speicherplätze)</Rimling.UI.Behaviour.AutopilotSave>
+  <Rimling.UI.Behaviour.AutopilotSaveOff>Autopilot speichert: aus</Rimling.UI.Behaviour.AutopilotSaveOff>
 </LanguageData>

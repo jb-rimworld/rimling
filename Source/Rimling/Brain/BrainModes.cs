@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Text;
 using Rimling.Core;
@@ -35,6 +36,9 @@ namespace Rimling.Brain
         bool capNotified;
         bool noBackendNotified;
         bool threatHold;                 // paused for a threat: no autopilot cycles until the player unpauses
+        string urgentTrigger;            // a danger the autopilot must handle as soon as the brain is free
+        float saveAccum;                 // real seconds of autopilot since its last own save
+        bool saveSlotB;
         CompanionMode lastMode = (CompanionMode)(-1);
         readonly List<KeyValuePair<float, double>> autopilotSpend = new List<KeyValuePair<float, double>>();
         readonly Random rng = new Random();
@@ -98,6 +102,7 @@ namespace Rimling.Brain
             autopilotAccum = 0f;
             noBackendNotified = false;
             threatHold = false;
+            urgentTrigger = null;
         }
 
         static bool InColony(out bool unpaused)
@@ -167,6 +172,17 @@ namespace Rimling.Brain
 
             if (s.mode == CompanionMode.Autopilot || tempActive)
             {
+                AutoSave(s, dt);
+                // A danger arrived while the brain was busy: handle it first.
+                if (urgentTrigger != null && CanWakeNow())
+                {
+                    string trig = urgentTrigger;
+                    urgentTrigger = null;
+                    autopilotAccum = 0f;
+                    if (AutopilotCapReached(s)) OnAutopilotCapReached();
+                    else brain.Wake(WakeReason.Autopilot, trig);
+                    return;
+                }
                 double cap = s.autopilotCapUsdPerHour;
                 if (capNotified && (cap <= 0 || AutopilotSpendLastHour() < cap * 0.9)) capNotified = false;
                 if (tempActive && tempKick && CanWakeNow())
@@ -177,9 +193,13 @@ namespace Rimling.Brain
                     if (AutopilotCapReached(s)) OnAutopilotCapReached();
                     else brain.Wake(WakeReason.Autopilot, null);
                 }
-                else if (unpaused)
+                else if (unpaused || (!tempActive && !threatHold && s.autopilotWhilePaused))
                 {
+                    // During a fight the autopilot looks more often; while paused (full autopilot only) it still wakes,
+                    // more slowly, and decides itself whether to resume the game.
                     float interval = tempActive ? TempInterval(s) : Math.Max(20f, s.autopilotSeconds);
+                    if (CombatWatcher.AnyFight) interval = Math.Min(interval, 25f);
+                    else if (!unpaused) interval = Math.Max(60f, interval);
                     autopilotAccum += dt;
                     if (autopilotAccum >= interval)
                     {
@@ -223,6 +243,13 @@ namespace Rimling.Brain
                     PauseForThreat(sig);
                     return;
                 }
+                // Full autopilot defends the colony itself: a danger starts a cycle right away (after the current one).
+                if (s.mode == CompanionMode.Autopilot && (sig.Kind == SignalKind.ThreatArrived || sig.Kind == SignalKind.CombatStarted || sig.Kind == SignalKind.ColonistDowned))
+                {
+                    urgentTrigger = "DANGER: " + BrainText.OneLine(sig.Text ?? sig.Kind.ToString(), 200);
+                    brain.Presenter.AutopilotDefending(BrainText.OneLine(SignalRaiser.DisplayLabel(sig), 120));
+                    return;
+                }
 
                 int threshold;
                 if (s.mode == CompanionMode.Curious) threshold = Math.Max(0, Math.Min(3, s.curiousMinSeverity));
@@ -237,6 +264,31 @@ namespace Rimling.Brain
             if (buffer.Count == 0) bufferStart = now;
             foreach (var b in buffer) if (b.Text == sig.Text && b.Kind == sig.Kind) return;
             if (buffer.Count < 8) buffer.Add(sig);
+        }
+
+        // The autopilot keeps its own two save slots (alternating, so a crash while saving never loses both) every
+        // autopilotSaveMinutes of real time, never during a fight or while the brain works.
+        void AutoSave(RimlingSettings s, float dt)
+        {
+            if (s.autopilotSaveMinutes <= 0f) return;
+            saveAccum += dt;
+            if (saveAccum < s.autopilotSaveMinutes * 60f || CombatWatcher.AnyFight || !CanWakeNow()) return;
+            saveAccum = 0f;
+            try
+            {
+                if (LongEventHandler.AnyEventNowOrWaiting) return;
+                string colony = "";
+                try { colony = Find.World?.info?.name ?? ""; } catch { }
+                colony = new string((colony ?? "").Where(c => char.IsLetterOrDigit(c) || c == ' ' || c == '-' || c == '_').ToArray()).Trim();
+                if (colony.Length > 40) colony = colony.Substring(0, 40);
+                saveSlotB = !saveSlotB;
+                string name = "Rimling Autopilot " + (colony.Length > 0 ? colony + " " : "") + (saveSlotB ? "B" : "A");
+                var args = JsonValue.NewObject().Set("name", name).Set("overwrite", true);
+                var r = ToolRegistry.Invoke("save_game", args, new ToolContext { Caller = ToolCaller.Autopilot });
+                if (r != null && r.Ok) brain.Presenter.SystemEntryText("Rimling.Brain.Autopilot.Saved".Translate(name).Resolve());
+                else BrainLog.Debug("autopilot save skipped: " + (r?.Text ?? "no result"));
+            }
+            catch (Exception e) { BrainLog.Exception("autopilot save", e); }
         }
 
         void PauseForThreat(GameSignal sig)

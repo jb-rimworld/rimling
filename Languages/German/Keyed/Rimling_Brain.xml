@@ -94,4 +94,7 @@
   <Rimling.Brain.PrankReveal>Hihi, weißt du noch? {0} Das war ich!</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>Heimlich erledigt: {0}</Rimling.Brain.PrankRevealAction>
 
+  <Rimling.Brain.AutopilotDefending>Gefahr: {0}! Ich verteidige die Kolonie (einziehen, in Deckung, Verwundete retten).</Rimling.Brain.AutopilotDefending>
+  <Rimling.Brain.AutopilotDefendingBubble>Gefahr! Überlass das mir!</Rimling.Brain.AutopilotDefendingBubble>
+  <Rimling.Brain.Autopilot.Saved>Der Autopilot hat das Spiel als „{0}“ gespeichert.</Rimling.Brain.Autopilot.Saved>
 </LanguageData>

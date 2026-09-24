@@ -40,7 +40,7 @@
   <Rimling.UI.Automatic>Automatic</Rimling.UI.Automatic>
   <Rimling.UI.Behaviour.AutopilotCap>Autopilot spends at most {0} per hour</Rimling.UI.Behaviour.AutopilotCap>
   <Rimling.UI.Behaviour.AutopilotNote>The autopilot only runs while the game is not paused, and only within your permissions.</Rimling.UI.Behaviour.AutopilotNote>
-  <Rimling.UI.Behaviour.AutopilotPause>Pause the game when danger arrives</Rimling.UI.Behaviour.AutopilotPause>
+  <Rimling.UI.Behaviour.AutopilotPause>When danger comes, pause and hand over to me (instead of defending the colony itself)</Rimling.UI.Behaviour.AutopilotPause>
   <Rimling.UI.Behaviour.AutopilotSeconds>Checks the colony every {0} s</Rimling.UI.Behaviour.AutopilotSeconds>
   <Rimling.UI.Behaviour.AutopilotTitle>Autopilot</Rimling.UI.Behaviour.AutopilotTitle>
   <Rimling.UI.Behaviour.CuriousGap>At least {0} s between comments</Rimling.UI.Behaviour.CuriousGap>
@@ -533,4 +533,7 @@
   <Rimling.UI.Personality.royal.Desc>Talks like a noble, calls you "Your Majesty" and loves grand plans.</Rimling.UI.Personality.royal.Desc>
   <Rimling.UI.S2.Compat.Metered>Charged per use (API key) — count it against the spending caps</Rimling.UI.S2.Compat.Metered>
   <Rimling.UI.S2.Compat.MeteredTip>On: every answer costs money on your provider account, so Rimling counts an estimate (on the high side) against your daily/monthly caps. Off: your key is a flat monthly coding plan.</Rimling.UI.S2.Compat.MeteredTip>
+  <Rimling.UI.Behaviour.AutopilotWhilePaused>Keep playing while the game is paused (Rimling resumes it when nothing needs you)</Rimling.UI.Behaviour.AutopilotWhilePaused>
+  <Rimling.UI.Behaviour.AutopilotSave>Autopilot saves every {0} min (its own two save slots)</Rimling.UI.Behaviour.AutopilotSave>
+  <Rimling.UI.Behaviour.AutopilotSaveOff>Autopilot saves: off</Rimling.UI.Behaviour.AutopilotSaveOff>
 </LanguageData>

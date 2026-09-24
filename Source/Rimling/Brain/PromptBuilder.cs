@@ -368,6 +368,7 @@ namespace Rimling.Brain
             sb.Append("[AUTOPILOT] You are playing this colony for the player. Check the situation with read tools, then make the most useful changes now ")
               .Append("(max 8 actions) using tools, and report what you did in one short sentence. Respect the player's saved notes. ")
               .Append("If nothing needs doing, reply exactly [silent].");
+            AppendAutopilotSituation(sb, trigger);
             if (!string.IsNullOrEmpty(trigger)) sb.Append(" Trigger: ").Append(BrainText.OneLine(trigger, 300)).Append('.');
             return sb.ToString();
         }
@@ -383,8 +384,27 @@ namespace Rimling.Brain
             sb.Append("Check the situation with read tools, then make the most useful changes for this goal now (max 8 actions) using tools, and report what ")
               .Append("you did in one short sentence. Respect the player's saved notes. When the goal is reached, call stop_temporary_autopilot with a short reason. ")
               .Append("If nothing needs doing right now, reply exactly [silent].");
+            AppendAutopilotSituation(sb, trigger);
             if (!string.IsNullOrEmpty(trigger)) sb.Append(" Trigger: ").Append(BrainText.OneLine(trigger, 300)).Append('.');
             return sb.ToString();
+        }
+
+        // Fight and pause state for autopilot turns (main thread): the autopilot defends the colony itself and keeps
+        // the game running at a sensible speed.
+        static void AppendAutopilotSituation(StringBuilder sb, string trigger)
+        {
+            bool fight = false, paused = false;
+            try { fight = CombatWatcher.AnyFight; } catch { }
+            try { paused = Find.TickManager != null && Find.TickManager.Paused; } catch { }
+            if (fight || (trigger != null && trigger.StartsWith("DANGER")))
+                sb.Append(" DANGER: defend the colony now. get_combat_state first; draft_all who can fight (or draft the best fighters), then take_cover ")
+                  .Append("near the enemies' approach or attack the most dangerous enemy; keep non-fighters safe; rescue and tend downed colonists. ")
+                  .Append("Set the game to normal speed during the fight. When no enemies are left, undraft_all and send everyone back to work.");
+            else if (paused)
+                sb.Append(" The game is paused. If nothing needs the player's own decision (an open question or letter only they should answer), ")
+                  .Append("resume it with set_time_speed.");
+            sb.Append(" Keep the game running at a sensible speed with set_time_speed (fast or superfast when calm, normal in fights). ")
+              .Append("Rimling saves the autopilot game automatically; use save_game only before something risky.");
         }
 
         // Used when a turn must end without further tool use (declined plan, round limit).

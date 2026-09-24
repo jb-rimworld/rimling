@@ -279,6 +279,16 @@ namespace Rimling.Brain
             brain.Store.AddTurn("action", text);
         }
 
+        public void AutopilotDefending(string label)
+        {
+            string what = string.IsNullOrEmpty(label) ? "Rimling.Brain.ThreatUnknown".Translate().Resolve() : label;
+            Entry("system", "Rimling.Brain.AutopilotDefending".Translate(what).Resolve());
+            Bubble("Rimling.Brain.AutopilotDefendingBubble".Translate().Resolve(), 6f);
+            React(CreatureMood.Scared, 3f);
+        }
+
+        public void SystemEntryText(string text) => Entry("system", text);
+
         public void AutopilotThreat(string label)
         {
             string what = string.IsNullOrEmpty(label) ? "Rimling.Brain.ThreatUnknown".Translate().Resolve() : label;
