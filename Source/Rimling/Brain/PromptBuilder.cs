@@ -155,6 +155,7 @@ namespace Rimling.Brain
             var sb = new StringBuilder(1024);
             try { AppendScreen(sb); } catch (Exception e) { BrainLog.Exception("ctx screen", e); }
             try { AppendGame(sb); } catch (Exception e) { BrainLog.Exception("ctx game", e); }
+            try { AppendMods(sb); } catch (Exception e) { BrainLog.Exception("ctx mods", e); }
             try { AppendPlan(sb); } catch (Exception e) { BrainLog.Exception("ctx plan", e); }
             var s = RimlingMod.Settings;
             sb.Append("Mode: ").Append(DescribeMode(s)).Append('\n');
@@ -272,6 +273,14 @@ namespace Rimling.Brain
                 sb.Append('\n');
             }
             AppendAlerts(sb);
+        }
+
+        // One line about the running mods (in a game or the new-game setup; the catalog is built on first use).
+        static void AppendMods(StringBuilder sb)
+        {
+            if (LongEventHandler.AnyEventNowOrWaiting || ToolRegistry.CurrentScope() == ToolScope.MainMenu) return;
+            string line = Rimling.Core.Mods.ModCatalog.PromptLine();
+            if (!string.IsNullOrEmpty(line)) sb.Append(line).Append('\n');
         }
 
         static float FoodDays(Map map)
