@@ -26,6 +26,7 @@
  "settings": "Allows restricting Uhlan weapon aptitudes to vanilla weapons only and toggling the allowance of non-biocodable weapons.",
  "compat": {
   "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling",
   "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix)); no conflict seen so far."
  }
 }

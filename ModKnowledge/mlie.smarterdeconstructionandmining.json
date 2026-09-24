@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "mlie.smarterdeconstructionandmining",
+ "name": "Smarter Deconstruction and Mining (Continued)",
+ "workshopId": "3261302741",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-10",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Smarter Deconstruction"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Prevents colonists from causing roof collapses on top of themselves while mining walls, deconstructing structures, or removing mountain roofs.",
+ "rimling": "Operates passively while pawns execute mining and deconstruction orders queued via designate. Inspect or tune safety parameters such as mountain roof handling and animal or non-colonist checks using get_mod_settings and set_mod_setting.",
+ "settings": "Settings allow configuring roof collapse checks for mining and deconstruction, handling or removing mountain roofs, and applying safety checks to non-colonists and animals.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

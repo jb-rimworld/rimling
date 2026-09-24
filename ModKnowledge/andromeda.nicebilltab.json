@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "andromeda.nicebilltab",
+ "name": "Nice Bill Tab",
+ "workshopId": "3520130671",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-17",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Overhauls the bill configuration interface on workbenches with an enhanced visual design and stat readouts.",
+ "rimling": "Primarily a client UI modification. Work table bills can still be inspected and manipulated via get_bills, add_bill, modify_bill, and remove_bill.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

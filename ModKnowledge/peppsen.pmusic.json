@@ -22,6 +22,7 @@
  "summary": "Adds 56 fan-made instrumental music tracks to the game soundtrack.",
  "rimling": "Passive music expansion with no in-game defs, jobs, or mechanics for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

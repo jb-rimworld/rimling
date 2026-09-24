@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "nephlite.advexplosions",
+ "name": "Better Explosions",
+ "workshopId": "2572683272",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-16",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Enhances the visual effects and flecks of explosions in the game.",
+ "rimling": "Visual mod; no Rimling tools or actions apply.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

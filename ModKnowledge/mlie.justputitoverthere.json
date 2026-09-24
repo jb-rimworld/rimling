@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "mlie.justputitoverthere",
+ "name": "Just Put It Over There",
+ "workshopId": "2856471776",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-09",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Just Put It Over There"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Causes trading caravans and map guests to deliver purchased items and gifts directly into valid storage areas rather than dropping them on the ground.",
+ "rimling": "Runs passively during trade and visits; Rimling can propose trades with propose_trade and ensure caravans have drop destinations by setting up stockpiles with create_zone.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

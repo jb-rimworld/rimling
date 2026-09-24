@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "overhaul",
  "size": "small",
- "summary": "Changes how damage is calculated against buildings, so that only breaching weapons are actually strong at demolition. \\nNow forces escaping prisoners and caravans to bash walls instead of mining.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Modifies structure damage calculations so walls resist ordinary weapons, requiring dedicated breaching tools to demolish.",
+ "rimling": "Operates passively on combat and escape damage formulas. Factor in that walls are virtually impervious to standard pawn attacks when designing prison compounds or perimeter defenses using build_room and plan_rooms.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

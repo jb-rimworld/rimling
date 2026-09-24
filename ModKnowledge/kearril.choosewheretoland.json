@@ -8,11 +8,13 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Choose Where To Land: Steam Workshop Link: https://steamcommunity.com/sharedfiles/filedetails/?id=3537970831 Github Link: https://github.com/kearril/Choose-Where-To-Land",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Allows players to manually designate the landing position for arriving drop pods and transports instead of landing randomly.",
+ "rimling": "Rimling cannot directly target landing spots without UI fallback tools like ui_layout or ui_click, but can view and modify landing preferences using get_mod_settings and set_mod_setting.",
+ "settings": "Features options to toggle custom landing locations (useCustomLandingSpot) and reveal space maps (unfogSpaceMap).",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

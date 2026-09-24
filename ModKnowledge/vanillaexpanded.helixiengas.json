@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.helixiengas",
+ "name": "Vanilla Helixien Gas Expanded",
+ "workshopId": "2877699803",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-07",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Helixien Gas",
+  "VHGE"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds an infrastructure network centered on extracting Helixien gas to fuel power generators, heaters, and solar-flare-immune crafting stations.",
+ "guide": "Research Gas Extraction (VHGE_GasExtraction) to unlock the network. Locate gas vents or subterranean pockets, build a Helixien Pump (VHGE_HelixienPump) over them, and connect buildings via Gas Pipe (VHGE_HelixienPipe) or Subterranean Gas Pipe (VHGE_SubterraneanHelixienPipe). Construct gas generators (VHGE_HelixienGenerator) or solar-flare-immune appliances like the Gas-Powered Stove (VHGE_GasPoweredStove) and Gas Cooler (VHGE_GasCooler) to maintain colony operations during electrical blackouts.",
+ "rimling": "Select research with set_research for VHGE_GasExtraction, then place pumps and pipes via place_blueprints under the VCHE_PipeNetworks tab. Manage bills on stations such as VHGE_GasPoweredSmelter and VHGE_GasPoweredStove using add_bill, and toggle gas generators with list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "VHGE_GasExtraction",
+  "VHGE_HelixienPump",
+  "VHGE_HelixienGenerator",
+  "VHGE_IndustrialHelixienGenerator",
+  "VHGE_HelixienPipe",
+  "VHGE_SubterraneanHelixienPipe",
+  "VHGE_GasOperatedPodLauncher",
+  "VHGE_GasPoweredCrematorium",
+  "VHGE_GasPoweredSmelter",
+  "VHGE_GasPoweredStove",
+  "VHGE_GasPoweredSmithy",
+  "VHGE_GasCooler"
+ ],
+ "tabs": [
+  "VCHE_PipeNetworks"
+ ],
+ "settings": "Allows configuring deep deposit amounts, gas geyser frequency, spawn commonality, and gas overlay display.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

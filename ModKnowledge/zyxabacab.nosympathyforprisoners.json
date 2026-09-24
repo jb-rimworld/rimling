@@ -13,10 +13,10 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Are you tired of your pawns feeling bad every time a prisoner starves to death? Don't think it's fair that you have to justify every single prisoner execution, while raiders can just bust in whenever they want and try to murder all your dogs?",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Removes negative colonist mood thoughts related to mistreatment, starvation, execution, or butchering of prisoners.",
+ "rimling": "Passive thought patch. Rimling can safely schedule executions or organ harvests via add_operation and manage prisoners without triggering colony-wide debuffs.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

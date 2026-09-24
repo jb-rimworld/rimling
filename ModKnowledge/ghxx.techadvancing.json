@@ -23,6 +23,7 @@
  "rimling": "Rimling can check tech tree progress with get_research and queue projects using set_research to advance the colony's tech level. Configuration parameters and era advancement thresholds can be viewed with get_mod_settings.",
  "settings": "Configures tech level advancement rules, required tech thresholds per era, and research cost multiplier behaviors.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

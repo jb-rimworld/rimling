@@ -10,11 +10,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "small",
- "summary": "Adds a collection of ancient medieval weapons and armour to the game.",
- "rimling": "Automatic entry from the mod files: list_defs mod=botchjob.ancientarmory shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds a collection of ancient medieval weapons, pieces of armor, and a smithing research project.",
+ "rimling": "Select BotchJob_AncientSmithing using set_research, then add crafting bills at smithing stations with add_bill to produce the added ancient weapons and armors.",
+ "keyDefs": [
+  "BotchJob_AncientSmithing"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

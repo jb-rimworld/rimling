@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.simplefx.smoke2",
+ "name": "Simple FX: Smoke",
+ "workshopId": "3261314247",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-19",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Simple FX Smoke"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds smoke and particle effects to active heat sources and production facilities like stoves and campfires.",
+ "rimling": "Purely visual with nothing for Rimling to operate; production buildings like campfires and stoves function normally with add_bill and modify_bill.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

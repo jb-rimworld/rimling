@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.moonlight",
+ "name": "Moonlight",
+ "workshopId": "2589384830",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-03-24",
+ "gameVersions": [
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Dynamically shifts nightly darkness based on a moon cycle, transitioning smoothly between full moonlight and realistic pitch-black nights.",
+ "rimling": "Operates entirely passively with no direct tools required; ambient night illumination changes automatically according to the day of the quadrum. Settings can be inspected with get_mod_settings.",
+ "settings": "Mod settings (Moonlight.ModSettings_Moonlight) configure darkness curve levels, cycle progression, and minimum ambient brightness.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

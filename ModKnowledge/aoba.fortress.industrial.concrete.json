@@ -10,11 +10,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Industrial Concrete"
+ ],
+ "category": "content",
  "size": "small",
- "summary": "a standalone version of Fortification Industrial Concrete with a new concrete mixer. can still load with Fortification Industrial if you want a power-free concrete production.",
- "rimling": "Automatic entry from the mod files: list_defs mod=aoba.fortress.industrial.concrete shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "summary": "Adds industrial concrete production featuring a concrete mixer, raw concrete material, and concrete flooring options.",
+ "rimling": "Place the concrete mixer using place_blueprints. Add mixing bills to create concrete using add_bill on the mixer, then pave areas or build structures using designate or place_blueprints.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

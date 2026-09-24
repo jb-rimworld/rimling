@@ -9,11 +9,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Claim and move monoliths.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Allows claiming, uninstalling, and relocating the Anomaly monolith to any desired position on the colony map.",
+ "rimling": "Find the monolith using find_things, then use list_gizmos and use_gizmo to claim or reinstall it in a more secure or convenient sector of the base.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

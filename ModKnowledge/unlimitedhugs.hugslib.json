@@ -20,6 +20,6 @@
  "rimling": "This is a shared library with no direct colony operations to manage; Rimling can inspect loaded mod status using list_mods and get_mod_info.",
  "compat": {
   "status": "ok",
-  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

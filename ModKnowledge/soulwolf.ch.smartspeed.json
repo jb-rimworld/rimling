@@ -12,11 +12,12 @@
   "1.7",
   "1.8"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "——繁简汉化，未经允许，禁止搬运！ Smart Speed的汉化 模组简单介绍： 增加了四倍速，当遇到特殊事件遭到限速时，右键倍速按钮可以调节限速的限制 ------------------------------------------------------ 汉化不易，动动小手给个免费的赞吧！",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Chinese translation for the Smart Speed mod, which adds 4x game speed and speed-lock toggles.",
+ "rimling": "Translation mod; no Rimling tools or actions apply directly.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

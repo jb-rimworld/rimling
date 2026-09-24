@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.musicmanager",
+ "name": "Music Manager",
+ "workshopId": "2229205672",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-16",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds an interface widget and audio controls to manage background music playback, track selection, and intervals between songs during peace and combat.",
+ "rimling": "This is a client-side audio player and UI manager with no colony gameplay systems to operate. Rimling can check peace and war song delay ranges using get_mod_settings.",
+ "settings": "Settings allow configuring peace and war song intervals, screen widget anchoring, and widget position.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

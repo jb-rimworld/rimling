@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.stuffedfloors",
+ "name": "Stuffed Floors",
+ "workshopId": "853043503",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-23",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Expands architectural flooring options by allowing players to construct a wide variety of patterned floors using different wood, stone, and metal materials.",
+ "rimling": "Rimling can query available modded floor definitions using list_defs and designate them across rooms using place_blueprints. Note that built stuffed floors cannot be safely removed from an ongoing save without first deconstructing them.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "cp.rimmunation.2.clothing",
+ "name": "[RH2] Rimmu-Nation² - Clothing",
+ "workshopId": "2563506048",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-02",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rimmu-Nation Clothing",
+  "RN2 Clothing"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds a massive catalog of modern, tactical, and civilian apparel, including tactical rigs, body armor, helmets, uniforms, and backpacks.",
+ "guide": "Craft modern military clothing and protective gear at tailoring benches and machining tables, or buy them from combat traders. Backpacks and tactical webbing significantly increase pawn inventory capacity and gear loadouts. Ensure combat pawns are equipped with proper helmets and armored vests before major engagements.",
+ "rimling": "Use list_defs category='apparel' to explore added clothing items. Queue crafting orders with add_bill on appropriate workbenches, manage outfitting via set_policy, and trade for gear using get_trade and propose_trade.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

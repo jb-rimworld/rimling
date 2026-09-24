@@ -20,6 +20,7 @@
  "rimling": "Passive room calculation changes. Rimling can design more space-efficient bedrooms and workstations using build_room and plan_rooms without causing cramped interior mood debuffs. Mod settings can be checked via get_mod_settings.",
  "settings": "Allows adjusting minimum space thresholds for each room spaciousness tier and toggling filth generation adjustments.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

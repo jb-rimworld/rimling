@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "packageId": "jecrell.starwarstheforce",
+ "name": "Star Wars - The Force",
+ "workshopId": "918226861",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-08",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "The Force",
+  "Star Wars Force"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds RPG-style Force leveling, light and dark side alignment, Force powers, and themed equipment to RimWorld.",
+ "guide": "Look for colonists with the Force sensitive trait; they gain Force XP by working and meditating. Direct their development along light or dark paths, remembering that top-tier powers require strict alignment purity. Equip Force wielders with Jedi apparel to bolster their capabilities and draft them in combat to unleash offensive or defensive Force abilities.",
+ "rimling": "Use get_colonists and get_pawn to check for Force sensitivity traits, alignment, and force-related hediffs. During combat, draft force wielders with draft and activate their specialized abilities using list_gizmos and use_gizmo. Manage XP rate and wielder difficulty via get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "PJ_ForceGhostR",
+  "PJ_GhostFaction"
+ ],
+ "settings": "Settings include forceXPDelayFactor, forceWielderDifficultyModifier, and forceXPDelayStringBuffer to adjust XP growth and challenge.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

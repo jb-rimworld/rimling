@@ -10,10 +10,17 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
- "size": "small",
- "summary": "Requirement: Polarisbloc - Core LAB \\n\\nThe security forces belonging to the Polarisbloc provide security support for the Polarisbloc. At the same time, it is also ordered by Polarisbloc to carry out the untold task.They are usually friendly to anyone until someone has annoyed them.\\n\\nAnd a storyteller named Erica will play with you.Erica is the child of the aristocracy in the core world.Erica li",
- "rimling": "Automatic entry from the mod files: list_defs mod=vanya.polarisbloc.securityforce shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "category": "faction",
+ "size": "medium",
+ "summary": "Adds the high-tech Polarisbloc Security Force faction, advanced shield technologies, and the eccentric aristocrat storyteller Erica.",
+ "guide": "The Security Force faction starts neutral but possesses deadly high-tech armaments that make combat costly. Trade with their caravans to acquire memory sticks and specialized gear. Research Security force kits once you obtain the required tech blueprints to craft Polaris-II shield belts and elite defensive equipment.",
+ "rimling": "Monitor relations with Polaribloc_SecuirityForce and manage trade caravans using trade and caravans. Set PolarisSFKits with set_research once prerequisites are unscrambled, and build decorative PolarisBunnyGundamSculpture installations via place_blueprints.",
+ "keyDefs": [
+  "PolarisBunnyGundamSculpture",
+  "PolarisSFKits",
+  "Polaribloc_SecuirityForce",
+  "Polarisbloc_Erica"
+ ],
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

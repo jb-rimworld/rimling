@@ -10,11 +10,34 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Mincho"
+ ],
+ "category": "race",
  "size": "large",
- "summary": "========== Info ========== Mod Version : [9.1.0 - 260921] This mod add a mincho race. Mincho is a slime-like race whose whole body is made of mintchoco ice cream.",
- "rimling": "Automatic entry from the mod files: list_defs mod=sutsutman.minchothemintchocoslimeharver shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; get_mod_settings shows its options.",
+ "summary": "Adds the Mincho race, a humanoid slime species made of mint chocolate ice cream, featuring custom furniture, food crafts, weapons, and special abilities.",
+ "guide": "Mincho introduces an alien race born from runaway food mechanites that mimics humans. Mincho colonists possess slime-like physiology, unique temperature resistances, and sweet-themed mechanics.\n\n- Work & Production: Construct the Mincho Bench (Mincho_MinchoBench) to craft race-specific items, mint candies, candy canes, and mintchoco cakes, as well as extract chocolate or ingredients from clothing.\n- Furniture & Housing: Dedicated Mincho furniture is accessed via the 'minchomincho' architect tab (Mincho_Furniture), including sweet beds (Mincho_Single_Size_Cake_Bed, Mincho_Full_Size_Cake_Bed), macaron chairs, mintchoco walls, and the dessert throne.\n- Weapons & Combat: Mincho weapons feature mode transformations, jump attacks, and whip abilities operated through gizmos.\n- Interactions: Mincho can recruit unique allied creatures like minchonyang and minmoong. Be mindful of their distinct biology, temperature preferences, and unique medical surgeries (such as adding supplementary cores).",
+ "rimling": "Build race workbenches and sweets using place_blueprints with Mincho_MinchoBench and Mincho_MintchocoWall. Queue crafting recipes like Mincho_Make_MintCandy and Mincho_Make_MintchocoCake with add_bill. Manage weapon state toggles and jump attacks via list_gizmos and use_gizmo. Check settings with get_mod_settings.",
+ "keyDefs": [
+  "Mincho_MinchoBench",
+  "Mincho_MintchocoWall",
+  "Mincho_Macaron_Chair",
+  "Mincho_Single_Size_Cake_Bed",
+  "Mincho_Full_Size_Cake_Bed",
+  "Mincho_Dessert_Throne",
+  "Mincho_Extract_Chocolate_From_Mintchoco",
+  "Mincho_Make_MintCandy",
+  "Mincho_Make_CandyCane",
+  "Mincho_Make_MintchocoCake",
+  "Mincho_JumpAttack",
+  "Mincho_RotationSlash"
+ ],
+ "tabs": [
+  "Mincho_Furniture"
+ ],
+ "settings": "Includes appearance and gameplay configuration settings for Mincho slime mechanics and visuals.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

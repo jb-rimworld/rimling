@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "arandomkiwi.killforme",
+ "name": "Kill For Me",
+ "workshopId": "1629854111",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-22",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Kill For Me",
+  "KFM"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Allows colonists to train tamed animals into organized combat packs and regiments that can be ordered to hunt down and kill designated targets.",
+ "guide": "Train eligible animals in the Kill trainable skill, then assign them into regiments with dedicated pack leaders. Use attack designations to direct animal packs against hostile raiders or predators without endangering human colonists. Avoid sending frail or slow animals against enemies with high-caliber ranged weapons or heavy armor.",
+ "rimling": "Rimling can inspect trained animal combat readiness with get_pawn and detect approaching threats with find_things. Managing custom pack regiments and target assignments relies on modded UI windows, so fallback to ui_layout and ui_click when direct gizmos are unavailable.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Postfix); Verse.Pawn::SetFaction (Prefix); Verse.Pawn_HealthTracker::MakeDowned (Postfix)); no conflict seen so far."
+ }
+}

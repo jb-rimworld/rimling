@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "notfood.frameratecontrol",
+ "name": "FrameRateControl",
+ "workshopId": "1591142767",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-20",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "performance",
+ "size": "small",
+ "summary": "Disables VSync and lets players set a custom frame rate cap to reduce GPU temperatures and power consumption.",
+ "rimling": "Runs passively with no in-game colony tools, defs, or settings to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

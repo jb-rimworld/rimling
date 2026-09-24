@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "aoba.deadmanswitch.motorized",
+ "name": "The Dead Man's Switch - Motorized",
+ "workshopId": "3288321439",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-24",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "DMS Motorized"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds motorized military vehicles including an ATV, APC, tank destroyer, and main battle tank built on Vehicle Framework for the Dead Man's Switch series.",
+ "guide": "Research the required Dead Man's Switch technologies to unlock vehicle blueprints. Queue assembly recipes at appropriate production benches to build vehicle frames and assemble them into operational units. Equip ammunition and fuel before deploying them in combat or caravans.",
+ "rimling": "Queue vehicle construction using add_bill with recipe defs DMS_Make_Mule_ATV_Blueprint, DMS_Make_ArmySteed_APC_Blueprint, DMS_Make_Chameleon_TD_Blueprint, or DMS_Make_Chelydridae_MBT_Blueprint. Control completed vehicles and weapons using draft, move_to, attack, list_gizmos, and use_gizmo.",
+ "keyDefs": [
+  "DMS_Make_Mule_ATV_Blueprint",
+  "DMS_Make_ArmySteed_APC_Blueprint",
+  "DMS_Make_Chameleon_TD_Blueprint",
+  "DMS_Make_Chelydridae_MBT_Blueprint"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

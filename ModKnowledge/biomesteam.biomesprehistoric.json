@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "biomesteam.biomesprehistoric",
+ "name": "Biomes! Prehistoric",
+ "workshopId": "2860715703",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-19",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Biomes Prehistoric",
+  "Biomes! Prehistoric",
+  "dinosaurs"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds more than 60 prehistoric animals (dinosaurs, pterosaurs, aquatic reptiles) and more than 80 prehistoric plants to all vanilla biomes. It is part of the Biomes! family and needs Biomes! Core.",
+ "guide": "What it changes\nEvery vanilla biome gets new wildlife and optionally new plants: over 50 land dinosaurs and prehistoric creatures, over 10 aquatic animals, 4 pterosaurs, and over 80 plants. A mod option chooses between Animals Only, Animals and Plants, or Prehistoric World (prehistoric plants only). A prehistoric music soundtrack is included.\n\nKey mechanics\n- All dinos lay eggs. Compies can lay unfertilized eggs, which makes them a cheap source of egg food, like chickens.\n- Raptors can be sheared for Proto-Feathers, a wool-like textile.\n- Many dinos can be trained, and several can carry packs for caravans.\n- Some dinos hunt in packs and will attack colonists. Large predators such as yutyrannus (BMT_Yutyrannus), anteosaurus (BMT_Anteosaurus) and the tyrannosaur are deadly early on.\n- Piscivores eat fish from water tiles.\n- Special butcher trophies, for example from the T-rex.\n- Nests (BMT_SmallNest, BMT_LargeNest) serve as egg-laying spots for dinos.\n- A world event, \"saurumbos pass\" (BMT_SaurumboPasses), sends a herd of large animals across the map.\n\nHow to start\n- There is no research. Before settling, look at which animals live in your biome and treat big predators like thrumbos or bears: avoid them and never hunt them with weak colonists.\n- Early taming targets are small egg-layers and herbivores. Get Animals skill up before trying big ones.\n- Build pens and nests for egg production. Keep fertilized eggs in the right temperature range if you want them to hatch.\n\nInteractions and pitfalls\n- Requires Biomes! Core and Harmony. Works together with Biomes! Islands and other Biomes! mods.\n- With a large animal mod list, the spawn tables get diluted. Performance can drop with many animals on the map.\n- Manhunter packs of big dinos are far more dangerous than vanilla ones. Keep walls, doors and a safe zone ready.\n- Hunting pack predators provokes the whole group.",
+ "rimling": "Use find_things to scan for wildlife and point out dangerous predators (BMT_Yutyrannus, BMT_Anteosaurus, raptors) early. Keep colonists away with a restricted allowed area (manage_area + set_allowed_area), and switch to a safe zone when a manhunter or pack-hunt alert shows up in get_alerts. designate hunt/tame targets safe herbivores and egg-layers. Build pens with create_zone, and place nests (BMT_SmallNest/BMT_LargeNest) with place_blueprints. Use set_work_priorities to put good Animals-skill pawns on taming and shearing (Proto-Feathers). Use draft_all/retreat_to when a saurumbos pass (BMT_SaurumboPasses) event crosses the base. Use get_mod_settings/set_mod_setting for the spawn mode (Animals Only / Animals and Plants / Prehistoric World).",
+ "keyDefs": [
+  "BMT_SmallNest",
+  "BMT_LargeNest",
+  "BMT_SaurumboPasses",
+  "BMT_Yutyrannus",
+  "BMT_Anteosaurus",
+  "BMT_Stygimoloch",
+  "BMT_Juravenator",
+  "BMT_Pulmonoscorpius",
+  "BMT_Boomasaur",
+  "BMT_Dimorphodon",
+  "BMT_Polacanthus",
+  "BMT_Dryosaurus",
+  "BMT_Wuerhosaurus"
+ ],
+ "settings": "PrehistoricSettings chooses the spawn mode: Animals Only, Animals and Plants, or Prehistoric World (prehistoric plants only).",
+ "compat": {
+  "status": "untested"
+ }
+}

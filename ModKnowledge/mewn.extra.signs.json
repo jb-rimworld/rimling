@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "mewn.extra.signs",
+ "name": "Medieval Overhaul Extra Signs",
+ "workshopId": "2967087032",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-15",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds decorative medieval-style signage for inns, shops, stables, armories, and other specialized colony rooms.",
+ "rimling": "Rimling can place blueprints for the new signs using place_blueprints or find placed signs using find_things.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

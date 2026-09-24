@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "packageId": "redmattis.bettergeneinheritance",
+ "name": "Better Gene Inheritance",
+ "workshopId": "3046776238",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-23",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Better Gene Inheritance",
+  "BGI"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Improves Biotech gene inheritance calculations so offspring reliably inherit shared and parental genes without traits unintentionally disappearing.",
+ "rimling": "Inheritance logic applies automatically during pawn reproduction with no active in-game commands needed. Rimling can view or adjust inheritance chances and metabolism rules using get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "BGI_DominantGenes",
+  "BGI_RecessiveGenes",
+  "BGI_BinaryInheritance",
+  "BGI_PrimaryGenes",
+  "BGI_SecondaryGenes"
+ ],
+ "settings": "Configures gene inheritance behavior including inheritSharedArchiteGenes, inheritance chances for archite and xenogenes, metabolism limits, and binary inheritance toggles.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

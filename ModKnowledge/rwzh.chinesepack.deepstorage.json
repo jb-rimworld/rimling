@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "rwzh.chinesepack.deepstorage",
+ "name": "LWM's Deep Storage zh-pack",
+ "workshopId": "1964080448",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-06-28",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7",
+  "1.8",
+  "1.9"
+ ],
+ "category": "translation",
+ "size": "small",
+ "summary": "Provides Simplified and Traditional Chinese translations for LWM's Deep Storage.",
+ "rimling": "This is a passive translation pack with no tools to operate directly; refer to the base mod for storage management.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

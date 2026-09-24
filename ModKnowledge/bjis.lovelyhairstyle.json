@@ -13,8 +13,8 @@
  ],
  "category": "other",
  "size": "small",
- "summary": "Adding lovely hair styles.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds 20 decorative hairstyle options for humanlike pawns.",
+ "rimling": "Passive cosmetic mod with nothing for Rimling to operate; hair styles apply to pawn generation and can be selected at styling stations.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

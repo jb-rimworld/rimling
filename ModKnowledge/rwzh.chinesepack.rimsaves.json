@@ -17,11 +17,12 @@
   "1.8",
   "1.9"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "原模组：RimSaves 中文名：边缘存档 翻译者：leafzxg 边缘汉化组出品，禁止转载和用于AI训练。 简介： 功能强大的存档管理模组。 漏译反馈： 请直接在该汉化包的工坊发布界面留言。 玩家交流：（官方已入驻） QQ群： 1056474771；1067096831；571344860；451594623 QQ频道： 边缘世界 RimWorld（搜索频道号：4b65yw31cx） 百度贴吧： rimworld",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Provides Simplified and Traditional Chinese translations for the RimSaves mod.",
+ "rimling": "This is a passive translation pack with no game-world operations.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

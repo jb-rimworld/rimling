@@ -8,12 +8,17 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Run and Gun",
+  "Run & Gun"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "Your colonists can never be a true Rambo if they cannot gun while they are running. Therefore, this mod adds a mode that, when enabled, allows drafted colonists to shoot while moving at the cost of an accuracy and movement penalty.These penalties can be modified in the mod settings of this mod.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Allows drafted colonists with ranged weapons to shoot while moving at the cost of accuracy and movement speed penalties.",
+ "rimling": "Inspect drafted colonists using get_colonists and get_pawn, and use list_gizmos with use_gizmo to toggle RunAndGun mode on or off. Ensure colonists are drafted, carrying ranged weapons, and set to fire at will when maneuvering with move_to and attack.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Postfix)); no conflict seen so far."
  }
 }

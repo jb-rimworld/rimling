@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "haecriver.injuredcarry",
+ "name": "Injured Carry",
+ "workshopId": "2413690575",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-29",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Injured Carry"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows colonists to pick up and rescue injured pawns to beds even when they are still conscious and walking.",
+ "rimling": "Operates passively during rescue tasks. When pawns are bleeding heavily or moving slowly due to injuries, drafted colonists can be commanded to carry them to a medical bed before they collapse.",
+ "settings": "Offers an option to allow rescuing pawns that are completely uninjured.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -12,9 +12,10 @@
  ],
  "category": "other",
  "size": "small",
- "summary": "Replaces vanilla's melee sounds with Monty Python-esque clashing sounds, from free audio sources on youtube. Code is salvaged from the original Enhanced Combat Sounds mod, but does not require Harmony - mod is purely based on XML.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Replaces vanilla melee combat audio with Monty Python-style weapon clashing sound effects.",
+ "rimling": "Sound replacement mod. No tools to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "regrowth.botr.aspenforest",
+ "name": "ReGrowth 2: Aspen",
+ "workshopId": "2545774148",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-24",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "ReGrowth Aspen"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds the Aspen Forest biome featuring unique autumn-toned vegetation, customized wildlife, and vanilla-friendly landscape features.",
+ "guide": "When colonizing an Aspen Forest, capitalize on the dense tree coverage early for construction materials and fuel. Monitor seasonal temperature swings, as temperate and cold stretches can alter foraging availability. Standard defensive setups apply, though dense tree lines can obstruct lines of sight during raids.",
+ "rimling": "Use designate to cut or harvest native aspen flora and clear firebreaks. Locate modded wildlife and foraging items using find_things, and manage base construction in the biome with place_blueprints and build_room.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~38 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

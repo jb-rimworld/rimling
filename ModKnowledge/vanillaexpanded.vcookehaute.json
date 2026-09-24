@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vcookehaute",
+ "name": "Vanilla Cooking Expanded - Haute",
+ "workshopId": "3455694362",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-08",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VCE Haute"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Introduces luxury haute cuisine dishes and a dedicated high-end cooking station requiring culinary masters.",
+ "rimling": "Research VCE_HauteCuisine with set_research and build the VCE_ElectricHauteSection using place_blueprints. Use add_bill to schedule VCE_CookMealHaute, and ensure via get_pawn and set_work_priorities that only high-skill cooks handle the bill due to high labor times.",
+ "keyDefs": [
+  "VCE_ElectricHauteSection",
+  "VCE_HauteCuisine",
+  "VCE_CookMealHaute"
+ ],
+ "settings": "Check get_mod_settings for VanillaCookingExpandedHaute to inspect module configuration.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

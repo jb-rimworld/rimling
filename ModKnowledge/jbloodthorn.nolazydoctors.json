@@ -9,10 +9,10 @@
   "1.2",
   "1.3"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Stops doctor pawns from faffing about while their patients die.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adjusts doctor pawn AI priorities so doctors immediately attend to dying and bleeding patients instead of idling or doing trivial chores.",
+ "rimling": "Passive AI patch. Ensure doctors have medical duties prioritized via set_work_priorities, and they will reliably attend to urgent medical alerts.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

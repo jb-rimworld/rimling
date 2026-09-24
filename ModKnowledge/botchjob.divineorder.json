@@ -10,11 +10,22 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "faction",
  "size": "medium",
- "summary": "Adds a new medieval/fantasy faction to the game, along with a bunch of associated weapons, apparel, items, styles and more.",
- "rimling": "Automatic entry from the mod files: list_defs mod=botchjob.divineorder shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds a medieval religious faction along with thematic weapons, armor, ideology styles, decorative banners, and custom research projects.",
+ "guide": "Begin by researching BotchJob_DivineOrderSmithing at the research bench to craft basic crusader armaments, then advance to BotchJob_DivineOrderEliteArmor and BotchJob_DivineOrderStaffResearch for high-tier holy gear. Place BotchJob_DivineOrderBanner in temples and halls to elevate beauty and ideological style. Prepare defensive choke points and drafted pawns for skirmishes against hostile BotchJob_DivineOrderFaction raids, or establish peaceful trade relationships with their caravans.",
+ "rimling": "Use set_research to advance through BotchJob_DivineOrderSmithing, BotchJob_DivineOrderEliteArmor, and BotchJob_DivineOrderStaffResearch. Build BotchJob_DivineOrderBanner with place_blueprints, queue gear production using add_bill at smithies, and handle faction diplomacy, combat, and trading via draft, attack, and trade tools.",
+ "keyDefs": [
+  "BotchJob_DivineOrderBanner",
+  "BotchJob_DivineOrderSmithing",
+  "BotchJob_DivineOrderEliteArmor",
+  "BotchJob_DivineOrderStaffResearch",
+  "BotchJob_DivineOrderFaction",
+  "BotchJob_DivineOrderPlayerFaction",
+  "BotchJob_DivineOrderHorse"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

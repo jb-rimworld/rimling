@@ -15,6 +15,7 @@
  "summary": "Increases item stack sizes tenfold for most resources while keeping meat and drug stack limits untouched.",
  "rimling": "Works passively on stack limits; Rimling can design more compact stockpiles with create_zone and order hauling with designate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

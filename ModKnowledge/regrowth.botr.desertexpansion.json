@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "regrowth.botr.desertexpansion",
+ "name": "ReGrowth: Arid",
+ "workshopId": "2466442910",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-02-19",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "ReGrowth Arid"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Enhances arid and desert biomes with vanilla-style flora, fauna, and environmental elements.",
+ "rimling": "Rimling can detect new desert flora and materials with find_things, mark them with designate for harvesting, and adjust stockpiles accordingly.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

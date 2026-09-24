@@ -11,10 +11,10 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
+ "category": "textures",
  "size": "small",
- "summary": "A micro-mod which simply alters the tree draw layer so items/chunks/pawns are not drawn in front of it. This is a trade off between gameplay and graphical aesthetics, as some things may be harder to see in wooded areas.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adjusts the rendering draw layer of trees so items, chunks, and pawns are not drawn in front of them.",
+ "rimling": "Passive visual adjustment with no tools, buildings, or settings to manage.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

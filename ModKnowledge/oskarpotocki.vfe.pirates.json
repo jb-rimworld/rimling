@@ -46,7 +46,7 @@
  "settings": "One notable setting: disableGauntlet turns off the gauntlet charge cannon on crashed pirate ship chunks.",
  "compat": {
   "status": "ok",
-  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix)); no conflict seen so far."
  }
 }

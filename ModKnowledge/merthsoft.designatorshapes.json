@@ -19,6 +19,7 @@
  "rimling": "Player-facing designator interface enhancement. Rimling coordinates constructions directly using place_blueprints, build_room, designate, and create_zone without needing the shapes menu. Mod settings can be inspected or modified with get_mod_settings and set_mod_setting.",
  "settings": "Configures UI visibility, flood-fill cell limits, panel positioning, hotkeys, and rotation controls.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -25,6 +25,7 @@
  "rimling": "Purely a visual player HUD element with nothing for Rimling to operate; Rimling can track pawns and hostile threats directly using find_things and get_overview. Use get_mod_settings to inspect or tune minimap marker display options and alert toggles.",
  "settings": "Includes settings for marker visibility across colonists, hostiles, and animals, icon scaling, color customization, coordinates, and attack alerts.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

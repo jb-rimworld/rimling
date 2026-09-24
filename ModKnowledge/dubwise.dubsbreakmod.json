@@ -24,6 +24,7 @@
  "rimling": "Passive mood system tweak that requires no operational commands. Use get_pawn and get_colonists to monitor individual negative thoughts, and call get_mod_settings or set_mod_setting to check or adjust the break limits.",
  "settings": "Configures the minimum thought penalty limits required to trigger minor, major, and extreme mental breaks, with a toggle to restrict rules to colonists only.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

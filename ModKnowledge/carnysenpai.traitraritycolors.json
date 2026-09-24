@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "carnysenpai.traitraritycolors",
+ "name": "Trait Rarity Colors",
+ "workshopId": "1751884355",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-16",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Color-codes pawn traits according to rarity tiers to make standout characteristics immediately identifiable at a glance.",
+ "rimling": "Purely visual mod for the pawn bio UI. Rimling can inspect trait definitions via list_defs and check settings with get_mod_settings, but requires no actions.",
+ "settings": "Allows configuring custom rarity tiers, tier cutoffs, and hex color codes for each rarity tier.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

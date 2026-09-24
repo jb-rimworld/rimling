@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "kathanon.floatsubmenu",
+ "name": "Float Sub-Menus",
+ "workshopId": "2864015430",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-20",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "library",
+ "size": "small",
+ "summary": "A technical library mod providing support for nested sub-menus within right-click float menus for dependent mods.",
+ "rimling": "Passive framework mod with nothing for Rimling to operate directly. Rimling operates game actions via high-level tools rather than manually navigating float sub-menus.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

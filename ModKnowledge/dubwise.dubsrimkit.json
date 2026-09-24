@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "dubwise.dubsrimkit",
+ "name": "Dubs Rimkit",
+ "workshopId": "832333531",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-22",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rimkit"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds refillable medkits and repair kits as wearable accessories, granting field-tending abilities and the capacity to salvage and repair broken components.",
+ "guide": "Craft and equip doctors and combatants with wearable medkits to give them instant field-tending capabilities without requiring a hospital bed. Equip construction pawns with repair kits so they salvage broken components while repairing damaged infrastructure. Regularly schedule component repair tasks at a machining table to convert broken component parts into usable components.",
+ "rimling": "Check colonist gear using get_colonists and get_pawn to ensure field medics and builders carry the appropriate kits. When colonists are injured away from base, trigger emergency bandaging actions directly on the equipped pawn using list_gizmos and use_gizmo. Add and monitor the RepairComponent recipe at the machining table with add_bill.",
+ "keyDefs": [
+  "RepairComponent"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

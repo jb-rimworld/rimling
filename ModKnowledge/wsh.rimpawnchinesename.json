@@ -10,11 +10,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "RimPawnChineseName"
+ ],
+ "category": "translation",
  "size": "small",
- "summary": "给所有小人一个中文名字。 名字取自网络，从6000女性名字与5900男性名字中随机。 190个姓氏，依照百家姓顺序，越靠前的姓随机到的概率越高。",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Assigns Chinese names and surnames to generated pawns based on realistic naming conventions and the Hundred Family Surnames.",
+ "rimling": "Passive naming mod with no direct Rimling interactions required. Pawn names can be viewed normally via get_colonists or get_pawn.",
+ "settings": "Allows forcing Chinese naming generation on or off via mod settings.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

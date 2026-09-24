@@ -12,11 +12,22 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Rimmu-Nation Weapons",
+  "RH2 Weapons"
+ ],
+ "category": "content",
  "size": "large",
- "summary": "Arm your community with the right tool for the right job. RIMMU-NATION Defending your rights Credits: Chicken Plucker - Weapon art Fiendakko - Weapon art TMC - Weapon art Erok - Weapon art Dandman68 - Weapon art qux - Troubleshooting Taranchuk - Update of the WeaponsExtension.dll which makes the Auger work Jecrell - Original WeaponsExtension.dll creator ThatCoolSnek - Weapons research fixes Samael",
- "rimling": "Automatic entry from the mod files: list_defs mod=cp.rimmunation.2.weapons shows its things; buildable ones work with place_blueprints.",
+ "summary": "Adds an extensive arsenal of modern real-world firearms, heavy weapons, and dedicated crafting benches.",
+ "guide": "Rimmu-Nation² Weapons adds dozens of modern firearms categorized into close-quarters battle (CQB), long-barrel weapons (LBW), and heavy weaponry.\n\nProgression and crafting:\n- Place specialized crafting tables to fabricate modern armaments: RN CQB desk (RNBench_CQB) for pistols and SMGs, RN LBW desk (RNBench_LBW) for assault rifles and sniper rifles, and RN HW desk (RNBench_HeavyWeapons) for machine guns, launchers, and anti-materiel systems.\n- Production requires standard industrial components and steel, unlocked through Machining and weapon research projects.\n\nTips:\n- Equip pawns according to their shooting skill and role: CQB weapons excel in close-range hallway defense and drop-pod attacks, while LBWs dominate open-field engagements.\n- Heavy weapons provide massive suppression and fire superiority against raids but slow down carrying pawns.",
+ "rimling": "Rimling can build the weapon workbenches using place_blueprints with RNBench_CQB, RNBench_LBW, or RNBench_HeavyWeapons. It can also manage production bills on those benches via add_bill and inspect colonist weaponry using get_colonists and get_pawn.",
+ "keyDefs": [
+  "RNBench_CQB",
+  "RNBench_LBW",
+  "RNBench_HeavyWeapons"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

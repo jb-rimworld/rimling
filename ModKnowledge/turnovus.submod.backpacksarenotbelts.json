@@ -12,11 +12,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Moves the jump pack, low-shield, and some modded packs to the torso slot so they can be worn with belts. Also moves some items to custom apparel layers, providing a wide array of loadout options.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Moves jump packs, low-shield packs, and various modded packs to the torso apparel layer so pawns can wear them alongside utility belts.",
+ "rimling": "Passive layer modification; assign combined utility belts and jump packs via set_policy or equip orders without slot conflicts.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

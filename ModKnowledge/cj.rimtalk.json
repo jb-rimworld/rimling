@@ -9,12 +9,21 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "ui",
  "size": "medium",
- "summary": "Ever wonder what your colonists are actually talking about when they chat around the campfire or pass each other in the hallway? RimTalk replaces repetitive preset interactions with real conversations.",
- "rimling": "Automatic entry from the mod files: list_defs mod=cj.rimtalk shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "summary": "Replaces static social interactions with dynamic, AI-generated dialogue tailored to colonist mood, health, jobs, and surroundings.",
+ "guide": "RimTalk integrates LLMs (both cloud providers and local runners like Ollama/LM Studio) to transform colonist chit-chat into realistic conversations.\n\nHow it works:\n- Whenever colonists socialize, pass each other, or engage in recreation, RimTalk generates natural dialogue reflecting their current job, health conditions, mental state, and recent colony events.\n- Fully asynchronous; generation runs in background threads without stuttering the main game tick.\n- Fully configurable personalities, chat frequency, and speech bubbles.\n\nPitfalls & Configuration:\n- Requires valid API keys or a working local endpoint (such as Ollama or LM Studio) configured in mod settings before dialogue can generate.\n- Ensure speech intervals and simultaneous conversation toggles match your performance tolerance or API quota.",
+ "rimling": "RimTalk operates passively during colonist interactions; no pawn commands, work priorities, or bills are required. Use get_mod_settings to verify AI provider configuration, model settings, and conversation interval rates.",
+ "keyDefs": [
+  "RimTalkDebug"
+ ],
+ "tabs": [
+  "RimTalkDebug"
+ ],
+ "settings": "Extensive settings allow configuring cloud or local AI providers (OpenAI, Gemini, Ollama, DeepSeek), API keys, talk intervals, bubble modes, and custom prompt instructions.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Postfix)); no conflict seen so far."
  }
 }

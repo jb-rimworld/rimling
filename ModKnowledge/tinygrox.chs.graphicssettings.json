@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "Graphics Settings+ 的简中翻译。建议配合rimpy使用更佳（optimize tex）。 \\n以下是 Mod 中的涉及的部分名词的大致解释： \\n- Mip-Mapping\\n意为多级渐远纹理技术，将源贴图纹理提前用一种滤波处理，会生成一堆的以 2 的倍数缩小的贴图，经典的用空间换时间。用通用的例子说明，即为类似于一个金字塔的层级贴图集合，上层的贴图都是相对于下层贴图的降采样（每上一层降二分之一），比如现有一个像素为16x16大小的贴图，经过处理就会生成像素8x8、4x4、2x2、1x1四个Mipmap级别。这样的好处就是当游戏内镜头拉近拉远时，在特定的渲染场景范围内，就能直接使用适合该场景的缩小好的贴图，比如拉远镜头看物品就只有一个点，此时这个点就只用到 1x1 的贴图，而不是原来的16x16，放大也同理。这从视觉上会免去锯齿或者摩尔纹，清晰度能提升，顺带降低了游戏的图",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Simplified Chinese translation for the Graphics Settings+ mod.",
+ "rimling": "Translation mod; no Rimling tools or actions apply.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

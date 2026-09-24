@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "textures",
  "size": "small",
- "summary": "Want more vanilla textures for the base game mechanitor gear ? Well you are at the right place!",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Visual overhaul providing higher resolution, vanilla-friendly textures for Biotech mechanitor gear.",
+ "rimling": "Pure visual retexture; no Rimling tools or actions apply.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

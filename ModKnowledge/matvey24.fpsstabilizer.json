@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "performance",
  "size": "small",
- "summary": "RimWorld mod that overrides \"worst allowed fps\" from 22 fps to 60. This softly reduces amount of ticks per frame to stabilize FPS in cost of slightly lower TPS The value \"60\" is editable in settings.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Overrides the engine's minimum allowed FPS threshold to stabilize frame rate at 60 FPS by dynamically throttling ticks per frame when necessary.",
+ "rimling": "Runs passively in the engine loop to balance frame rate and ticks per frame; no active Rimling management is needed.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

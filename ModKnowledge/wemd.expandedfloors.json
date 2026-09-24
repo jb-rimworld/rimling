@@ -11,11 +11,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "A big cosmetic mod that adds many new floors. \\n\\nUpdated: 18.06.2025",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "aliases": [
+  "Expanded Floors"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds dozens of decorative flooring options made from wood, stone, metal, and carpets.",
+ "rimling": "Use place_blueprints or build_room with any of the new floor terrain defs added by the mod. Discover specific terrain defs using list_defs with mod='wemd.expandedfloors'.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

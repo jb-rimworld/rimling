@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "ogliss.toastehs.veinminer",
+ "name": "Veinminer R1.1",
+ "workshopId": "1541978411",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-23",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds a vein mining designation tool that marks all connected mineral tiles of the same type for excavation, including hidden tiles.",
+ "rimling": "Rimling can designate mining across mineral veins or inspect designated tiles using designate, though this mod primarily adds an interactive player designator.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

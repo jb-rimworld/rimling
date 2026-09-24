@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.desirepaths",
+ "name": "Desire Paths",
+ "workshopId": "2072410063",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-14",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Simulates natural foot traffic paths by wearing down vegetation and soil or smoothing rough stone along frequently traveled routes.",
+ "rimling": "This mod operates passively in the background as colonists and animals walk across the map, requiring no active building or colony commands. Rimling can inspect path creation and degradation parameters using get_mod_settings and fine-tune them with set_mod_setting.",
+ "settings": "Settings control path creation and degradation thresholds, snow clearing multipliers, stone smoothing speeds, and adjacent tile wear factors.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

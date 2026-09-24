@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "aoba.fortress.medieval",
+ "name": "Fortifications - Medieval",
+ "workshopId": "2501486827",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-20",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds medieval-themed defensive structures, including reinforced ditches, high castle walls, rock-dropping boxes, and swivel guns.",
+ "guide": "Construct reinforced ditches (FT_ReinforcedDitch) to slow down approaching raiders before they reach your perimeter. Line your defenses with sturdy castle walls (FT_CastleWall) and mount rock boxes (FT_Turret_RockBox) or swivel guns (FT_Turret_SwivelGun) to repel early-game sieges and tribal assaults.",
+ "rimling": "Place defensive blueprints using place_blueprints with FT_ReinforcedDitch, FT_CastleWall, FT_Turret_RockBox, and FT_Turret_SwivelGun. Monitor ammunition and target priorities using list_gizmos and use_gizmo on the turrets.",
+ "keyDefs": [
+  "FT_ReinforcedDitch",
+  "FT_CastleWall",
+  "FT_Turret_RockBox",
+  "FT_Turret_SwivelGun"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

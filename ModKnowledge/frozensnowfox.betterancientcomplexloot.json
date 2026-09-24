@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "frozensnowfox.betterancientcomplexloot",
+ "name": "[FSF] Better Ancient Complex Loot",
+ "workshopId": "2559244124",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-02",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Improves the loot generation tables for Ideology ancient complex containers to provide higher-value, more worthwhile rewards.",
+ "rimling": "Passive loot enhancement. Use caravans to travel to ancient complexes and designate hauling to bring back the improved container loot.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

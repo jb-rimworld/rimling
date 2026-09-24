@@ -14,11 +14,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "We Had a Trader"
+ ],
+ "category": "ui",
  "size": "small",
- "summary": "https://i.imgur.com/buuPQel.png Update of Electric_Knards mod https://steamcommunity.com/sharedfiles/filedetails/?id=865395290 - Added time left on orbital traders - Added support for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2046222331]Trader ships -mod - Added option to ignore visitors, this also includes guests from the Hospitality-mod - Chinese language by: ℕ𝖎𝙰𝖓𝕪🅸 Όſ⅁ - Spani",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds an on-screen alert showing when trade caravans or orbital trade ships are present on the map, along with their remaining departure time.",
+ "rimling": "Check active trade alerts using get_alerts, locate traders across the map with find_things, and initiate trades or move colonists accordingly.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

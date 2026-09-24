@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "uuugggg.tdsbugfixes",
+ "name": "TDS Bug Fixes",
+ "workshopId": "2895035527",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-03-24",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Applies a collection of general bug fixes and edge-case patches across RimWorld and various community mods.",
+ "rimling": "Operates entirely in the background with no actions or gizmos for Rimling to manage.",
+ "settings": "Mod settings include basic toggles for individual bug fix patches.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

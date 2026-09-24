@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "puremj.mjrimmods.vanillafixhaulafterslaughter",
+ "name": "Vanilla Fix: Haul After Slaughter",
+ "workshopId": "2801452324",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-15",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Haul After Slaughter"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Ensures colonists automatically haul animal corpses to an appropriate stockpile immediately after slaughtering a tamed animal.",
+ "rimling": "Colonists haul slaughtered corpses automatically, so no direct intervention is needed. Rimling can inspect or modify hauling radius and debug settings using get_mod_settings and set_mod_setting.",
+ "settings": "Allows toggling debug logging and setting maxDistanceToHaul to control how far colonists will travel to haul slaughtered animal corpses.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

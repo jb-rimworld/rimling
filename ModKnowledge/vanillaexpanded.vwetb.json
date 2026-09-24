@@ -19,6 +19,7 @@
  "summary": "Adds neolithic and tribal weaponry such as clubs, stone axes, throwing shards, slings, and chemfuel-filled clay pots to enrich early-game defense and tribal raid variety.",
  "rimling": "Use find_things to locate tribal weapons across the map and evaluate colonist equipment. Rimling can automate crafting these tribal weapons at crafting spots or smithies via add_bill, and manage battlefield cleanup using designate haul or forbid.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

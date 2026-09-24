@@ -13,11 +13,13 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Quality of Life mod that allows you to quickly create a stockpile, shelf, or bookcase directly from an item, for just that item type, with a few other features. This works fine with modded items and item categories, and is safe to add to - and be removed from - existing games.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Adds contextual gizmos to haulable items that instantly generate matching stockpiles or shelves configured specifically for that item or its category. It also provides quick options to disallow selected items from an existing stockpile.",
+ "rimling": "Passive player convenience tool; Rimling can inspect items with find_things and designate storage zones or furniture directly using create_zone and place_blueprints. Check default stockpile priorities via get_mod_settings.",
+ "settings": "Allows setting whether newly created stockpiles default to higher priority and configuring the default storage priority level.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

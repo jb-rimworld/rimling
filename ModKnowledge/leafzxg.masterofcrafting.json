@@ -17,11 +17,19 @@
   "1.8",
   "1.9"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Supported Languages: English Russian (русский) Korean (한국) Polish ChineseSimplified (简体中文) ChineseTraditional (繁體中文) [Mod version: 1.3.0] Function: Allowed to make 5/10/20 Drugs in bulk Allowed to make 5 Components(Component,AdvancedComponent) in bulk Allowed to make 5 Chemfuel in bulk Allowed to make 10 Shells(HighExplosive,Incendiary,EMP,Firefoam) in bulk Allowed to make 10 patchleather in bulk",
- "rimling": "Automatic entry from the mod files: its recipes work with add_bill.",
+ "summary": "Adds bulk production recipes for medicine, drugs, components, chemfuel, mortar shells, and stone blocks to reduce crafter hauling overhead.",
+ "rimling": "Add batch crafting bills at drug labs, machining tables, or stonecutter tables using add_bill and modify_bill with recipe defNames like Make5Medicine or Make5Penoxycyline to save crafter travel time.",
+ "keyDefs": [
+  "Make5Medicine",
+  "Make10Medicine",
+  "Make20Medicine",
+  "Make5Penoxycyline",
+  "Make10Penoxycyline"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

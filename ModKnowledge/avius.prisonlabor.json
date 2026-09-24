@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "avius.prisonlabor",
+ "name": "Prison Labor",
+ "workshopId": "1899474310",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-12",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "overhaul",
+ "size": "medium",
+ "summary": "Enables prisoners to be put to forced labor, requiring wardens to supervise and motivate them to prevent strikes and revolts.",
+ "guide": "Prison Labor allows colonies to force prisoners to work in farming, crafting, mining, or hauling.\n\n- How to Enable: In the prisoner tab, toggle 'Force to work'. The prisoner will then appear in the custom Labor schedule and work assignment tabs.\n- Motivation Mechanics: Prisoners require motivation to work efficiently. Colonists assigned to the Jailor work type (PrisonLabor_Jailor) supervise them. If motivation drops too low, prisoners become sluggish, refuse tasks, or trigger revolts (PrisonLabor_Revolt) and suicides.\n- Prison Zones: Ensure prison doors are marked 'Hold Open' so prisoners can access workshops and fields inside their designated enclosure. Enclose the area completely; if prisoners spot a direct path off the map, prison breaks become common.\n- Designations: Use prisoner-only tools to mark bills and harvest/mining designations so free colonists do not do prisoner labor.\n- Pitfalls: Arming prisoners or letting them access weapons in crafting rooms is dangerous during sudden rebellions. Watch out for mental breaks and low food/rest.",
+ "rimling": "Set colonist supervision priorities on PrisonLabor_Jailor using set_work_priorities. Designate mining, harvesting, and cutting areas within prison grounds using designate. To configure labor assignments and schedules for forced laborers, navigate the Prisoners tab (PL_Prisoners_Menu) or use ui_layout and ui_click if standard work tools cannot target prisoner labor entries.",
+ "keyDefs": [
+  "PL_Prisoners_Menu",
+  "PrisonLabor_Jailor",
+  "PrisonLabor_Revolt",
+  "PrisonLabor_Suicide",
+  "PrisonLabor_ResocializationOffer"
+ ],
+ "tabs": [
+  "PL_Prisoners_Menu"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix)); no conflict seen so far."
+ }
+}

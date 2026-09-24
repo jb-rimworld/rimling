@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "ow.ru.android",
+ "name": "Vanilla Races Expanded - Android Russian Language Pack",
+ "workshopId": "2977916968",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-19",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "translation",
+ "size": "small",
+ "summary": "Russian translation pack for Vanilla Races Expanded - Android.",
+ "rimling": "Passive translation pack; no direct Rimling interaction needed.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -9,11 +9,32 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "large",
- "summary": "This mod offers a variety of urban exploration experiences and maps, featuring an extensive collection of architectural and debris art assets, and includes a system for importing floor plans and generating quest maps.",
- "rimling": "Automatic entry from the mod files: list_defs mod=xmb.ancienturbanruins.mo shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "summary": "Introduces sprawling abandoned urban ruin maps, multi-floor exploration, modern furniture, and extensive weapon and armor recycling systems.",
+ "guide": "Ancient urban ruins creates procedural city ruins and bunkers on quest maps, populated by pirate scavengers, automated defenses, and vast amounts of scavengeable modern infrastructure.\n\n- How to start: Accept urban ruin exploration quests when they appear on the world map. Send heavily armed expeditions capable of both CQB combat and hauling massive quantities of scavenged goods.\n- Exploration & Bunkers: City ruins feature street layouts, abandoned vehicles, barricades, and bunker entrances (AM_Entrance_Bunker). Move units across levels and track level status using the Level Schedule tab. Expect ambushes from pirate scavengers (AM_EnemyPirate) and automated defenses such as ancient security turrets (AM_AncientSecurityTurret).\n- Salvage & Recycling: Haul broken equipment, modern electronics, and captured gear back to base. Research Recycling assembly (AM_RecyclingAssembly) to unlock workbench bills for dismantling firearms (AM_DecomposingWeapons, AM_DecomposingWeaponsI) and stripping armor (AM_DisassembleLightArmor, AM_DisassembleHeavyArmor, AM_DisassemblePolyethylenePlate) down to valuable components.\n- Exotic Enhancements: High-tier exploration yields rare cybernetic or biological augmentations, including parasite implants (InstallIntegratedTorsoArmor, InstallRampageParasite) that can be installed on combat pawns.",
+ "rimling": "Manage multi-level explorations by navigating squads between areas using draft and move_to around AM_Entrance_Bunker entryways. Use add_bill on crafting benches to schedule disassembly recipes such as AM_DecomposingWeapons and AM_DisassembleHeavyArmor once AM_RecyclingAssembly is researched. Inspect and configure generation or multi-level pathing behavior using get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "AM_RecyclingAssembly",
+  "AM_LevelSchedule",
+  "AM_AncientSecurityTurret",
+  "AM_Entrance_Bunker",
+  "AM_DecomposingWeapons",
+  "AM_DecomposingWeaponsI",
+  "AM_DisassembleLightArmor",
+  "AM_DisassembleHeavyArmor",
+  "AM_DisassemblePolyethylenePlate",
+  "InstallIntegratedTorsoArmor",
+  "InstallRampageParasite",
+  "AM_AncientVendingMachine"
+ ],
+ "tabs": [
+  "AM_LevelSchedule",
+  "AM_FLOOR"
+ ],
+ "settings": "Settings allow toggling compatibility patches, enabling landfill map generation, and permitting AI cross-level navigation.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

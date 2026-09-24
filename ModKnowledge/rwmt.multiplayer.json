@@ -17,6 +17,7 @@
  "summary": "Enables co-op multiplayer support, allowing multiple players to connect over LAN or the internet to manage the same colony simultaneously.",
  "rimling": "Multiplayer is an engine synchronization mod with no modded buildings or bills to operate, but any actions Rimling performs in the colony will synchronize across all connected players.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

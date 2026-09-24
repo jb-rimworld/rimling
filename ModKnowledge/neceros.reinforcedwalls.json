@@ -11,10 +11,15 @@
   "1.2",
   "1.3"
  ],
- "category": "other",
+ "category": "content",
  "size": "small",
- "summary": "Adds expensive heavy reinforced walls with exceptional hit points that resists explosive damage. Additionally, you get an embrasure version of the heavy reinforced wall (you can shoot through it, but not walk through it) providing 75% cover from fire.",
- "rimling": "Automatic entry from the mod files: list_defs mod=neceros.reinforcedwalls shows its things; buildable ones work with place_blueprints; set_research for its research; get_mod_settings shows its options.",
+ "summary": "Adds heavy reinforced walls with high hit points and explosive resistance, as well as an embrasure variant that provides cover while allowing shooting.",
+ "rimling": "Use set_research to unlock ResearchReinforcedWalls, then place_blueprints or build_room with NEC_ReinforcedWall to fortify perimeter defenses and killboxes. Check get_mod_settings to verify wall hit points and embrasure cover stats.",
+ "keyDefs": [
+  "NEC_ReinforcedWall",
+  "ResearchReinforcedWalls"
+ ],
+ "settings": "Notable settings allow adjusting embrasure cover percentage and base wall hit points.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

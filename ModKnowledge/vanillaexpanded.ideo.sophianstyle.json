@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.ideo.sophianstyle",
+ "name": "Vanilla Ideology Expanded - Sophian Style",
+ "workshopId": "3194606539",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-28",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Sophian Style",
+  "VIE Sophian"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds an Empire-inspired Sophian ideological style with regal Imperial textures, ritual effects, and audio for structures, furniture, and weapons.",
+ "guide": "Vanilla Ideology Expanded - Sophian Style introduces an ideology style themed around the Royalty DLC's Fallen Empire, offering custom looks for vanilla and Vanilla Expanded items.\n\n- The Fallen Empire faction is guaranteed to adopt this style upon world generation.\n- Apply the Sophian style to player ideologies during ideoligion creation or reform to give colony structures, furniture, and weapons an opulent imperial appearance.\n- Custom ritual sound effects and visual imperial banners trigger during ideological ceremonies such as executions.\n- Includes built-in texture integrations for other mods such as Vanilla Furniture Expanded and Vanilla Weapons Expanded without requiring manual configuration.",
+ "rimling": "This mod is largely passive, applying styling to ideological buildings and items automatically. Use place_blueprints to build styled items or inspect colony styles via get_overview; there are no active gizmos or workbenches introduced.",
+ "compat": {
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
+ }
+}

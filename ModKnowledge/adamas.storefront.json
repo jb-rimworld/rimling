@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "adamas.storefront",
+ "name": "Hospitality: Storefront",
+ "workshopId": "2952321484",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-25",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Storefront"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds a storefront register tab and selling work type that allows social colonists to sell goods to visiting caravans and guests.",
+ "guide": "Build a cash register and designate shelves in the shop area stocked with trade goods like excess apparel, weapons, or meals. Assign a pawn with high Social to the Storefront_Selling work type under work priorities so they attend the register when customers browse. Ensure the store area is accessible to visitors and caravans to generate steady income.",
+ "rimling": "Use set_work_priorities to assign high-Social colonists to Storefront_Selling, and check find_things to ensure shop shelves are stocked. Use list_gizmos or ui_click to configure the storefront tab on cash registers, and get_mod_settings to check customer standby behavior.",
+ "keyDefs": [
+  "Storefront_Selling"
+ ],
+ "tabs": [
+  "Storefront"
+ ],
+ "settings": "Includes a StandByOnlyWhenCustomersAround setting to toggle whether sellers wait at the counter only when customers are nearby.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

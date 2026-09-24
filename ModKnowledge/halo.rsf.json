@@ -10,10 +10,15 @@
   "1.1",
   "1.2"
  ],
- "category": "other",
- "size": "small",
- "summary": "Rimworld: Spartan Foundry is a vanilla power armor expansion adding 9 new sets of advanced, end-game power armor. A set of Powered Assault Armor is craftable in very late game, requiring Ship Computer Core technology and an AI Persona Core.",
- "rimling": "Automatic entry from the mod files: list_defs mod=halo.rsf shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "aliases": [
+  "Spartan Foundry"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds nine endgame power armor suits equipped with regenerating glitterworld overshields and specialized stat enhancements.",
+ "guide": "Equip the nine advanced power armor sets on frontline combatants to take advantage of their regenerating glitterworld overshields during firefights. Powered Assault Armor can be crafted at late-game tech tiers using an AI Persona Core, while the remaining eight specialized sets must be earned from quests or taken from high-tier raiders. Protect wearers from sustained fire while overshields recharge between engagements.",
+ "rimling": "Use set_policy to manage colonist apparel rules for Spartan armor suits, and check shield health and gear using get_pawn and get_colonists. When crafting late-game Powered Assault Armor, queue fabrication bills with add_bill on the appropriate workbench.",
+ "settings": "Settings integrate with Vanilla Achievements Expanded to manage achievement tracking options.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

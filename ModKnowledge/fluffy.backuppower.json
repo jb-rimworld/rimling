@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.backuppower",
+ "name": "Backup Power",
+ "workshopId": "2084493662",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-14",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Backup Power"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds an automated control switch attached to power generators that activates or deactivates them based on battery charge levels.",
+ "rimling": "Unlock the switch via set_research (BackupPower) and attach it to generators with place_blueprints (BackupPower_Attachment). Inspect and adjust the generator's threshold toggles using list_gizmos and use_gizmo, or check update rates via get_mod_settings.",
+ "keyDefs": [
+  "BackupPower_Attachment",
+  "BackupPower"
+ ],
+ "settings": "Allows customizing the minimum generator running time and update interval.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

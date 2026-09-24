@@ -10,10 +10,10 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "Перевод на русский язык мода Vanilla Recycling Expanded. Подробности ищите на странице в мастерской.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Russian language pack for Vanilla Recycling Expanded.",
+ "rimling": "No operational features to interact with; purely language localization strings.",
  "compat": {
   "status": "untested"
  }

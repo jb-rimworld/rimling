@@ -8,11 +8,19 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Vanilla Plants Expanded - Flowers adds a variety of new, decorative flora to your colony, enriching your gardens with a dynamic, season-based blooming system. Here is what you can expect: - Flowers follow specific blooming schedules throughout the year.",
- "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.vpeflowers shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "aliases": [
+  "VPE Flowers"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds decorative flowers with dynamic seasonal blooming cycles, aging beauty multipliers, and winter dormancy.",
+ "rimling": "Unlock decorative flora by setting research to VPEF_Horticulture using set_research. Plan decorative plots or green spaces near barracks and recreation rooms with place_blueprints or create_zone, and monitor garden disruptions from VPEF_Weeds incidents with get_letters.",
+ "keyDefs": [
+  "VPEF_Horticulture",
+  "VPEF_Weeds"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

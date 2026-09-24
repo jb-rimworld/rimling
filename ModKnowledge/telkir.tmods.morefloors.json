@@ -14,11 +14,21 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "More Floors",
+  "T MoreFloors"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "Updated to 1.6 by Rain. Removed fine carpet, updated other carpets to the new carpet system.",
- "rimling": "Automatic entry from the mod files: list_defs mod=telkir.tmods.morefloors shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "summary": "Adds dozens of new floor options, including diverse wood patterns, 55 stone tile styles, colored wool and cloth carpets, and high-end plasteel and jade flooring.",
+ "guide": "Stone flooring styles unlock once Stonecutting is researched. To craft wool carpets, construct the BenchWoolLoom workbench and weave raw animal wool into wool cloth. Be mindful of resource stockpiles when designating expensive plasteel or jade luxury floors.",
+ "rimling": "Place new flooring blueprints using place_blueprints. Construct the wool loom with place_blueprints (defName: BenchWoolLoom) and queue fabric crafting with add_bill (defName: MakeWoolCloth).",
+ "keyDefs": [
+  "BenchWoolLoom",
+  "MakeWoolCloth"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

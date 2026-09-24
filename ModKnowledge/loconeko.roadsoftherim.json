@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "loconeko.roadsoftherim",
+ "name": "Roads of the Rim",
+ "workshopId": "1613783924",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-06-05",
+ "gameVersions": [
+  "1.0",
+  "1.1"
+ ],
+ "aliases": [
+  "Roads of the Rim",
+  "RotR"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Allows caravans to establish construction sites and build tiered roads across the world map using delivered resources and work. Modifies travel speed multipliers across existing and player-built roads.",
+ "guide": "Research road building projects in the research tree starting with Stone roads before moving on to Asphalt and Glitter roads. Send well-provisioned caravans carrying stone, wood, steel, and chemfuel to adjacent world map tiles to establish and supply construction sites. Once unlocked, construct ISR2G or AISR2G machines to greatly accelerate or automate road building efforts.",
+ "rimling": "Select road research projects using set_research and monitor caravan progress with caravans. Manage construction equipment using find_things for RotR_ISR2G or RotR_AISR2G, and inspect construction difficulty with get_mod_settings.",
+ "keyDefs": [
+  "RotR_ISR2G",
+  "RotR_AISR2G",
+  "ResearchProject_RotRStoneRoad",
+  "ResearchProject_RotRAsphaltRoad",
+  "ResearchProject_RotRGlitterRoad",
+  "ResearchProject_RotRISR2G",
+  "ResearchProject_RotRAISR2G"
+ ],
+ "settings": "Allows configuring base work effort, overriding resource costs, adjusting elevation cost multipliers, and toggling ISR2G automation.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

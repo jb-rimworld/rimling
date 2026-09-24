@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "keshash.extraexplosioneffects",
+ "name": "Extra Explosion Effects",
+ "workshopId": "3066208882",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-21",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Enhances all explosions across the game with dynamic particle effects and custom visual flecks.",
+ "rimling": "Purely cosmetic visual effect mod; there are no Rimling tools, bills, or settings to manage.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -11,11 +11,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Adds facial animations for New Ratkin Plus, using functions from Nals Facial Animation mod. Recommend using with Camera+ and Nals Experimentals mod.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "aliases": [
+  "Ratkin Facial Animation"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Cosmetic patch adding Nal's Facial Animation faces (eyes, mouths, blinking, emotions) to New Ratkin Plus pawns.",
+ "guide": "What it changes: purely visual. Ratkin pawns from New Ratkin Plus get animated faces (blinking, eye movement, mouth shapes, emotions) via Nal's Facial Animation. No gameplay, buildings, research or items.\n\nRequirements: Nals.FacialAnimation and Solaris.RatkinRaceMod (the Ratkin race) must be loaded; load after both. Camera+ recommended for zoom.\n\nPitfalls:\n- Missing Facial Animation framework causes errors or missing faces.\n- Face editing is done in the Facial Animation editor window, not a colony tab.\n- Visual glitches (missing heads) usually come from load order or conflicting face/head mods.",
+ "rimling": "Nothing to manage in gameplay. Rimling can use list_mods to verify Facial Animation and the Ratkin race are loaded and in correct order, and take_screenshot to check for rendering glitches. Face customization happens in Facial Animation's edit window; that needs the player or the ui_* fallback.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -13,11 +13,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Animals are fun"
+ ],
+ "category": "content",
  "size": "small",
- "summary": "Spend time and have fun with your pets! This mod lets your pawns play fetch or go for a walk for recreation.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Adds recreation activities where pawns play fetch and walk tamed pets, gaining recreation and leveling their Animals skill.",
+ "rimling": "Pawns autonomously play fetch or walk pets during recreation hours; monitor colonist mood and training progress with get_colonists and get_pawn, and adjust recreation hours with set_schedule. Check mod options using get_mod_settings.",
+ "settings": "Includes settings to adjust pet recreation frequency and behavior.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

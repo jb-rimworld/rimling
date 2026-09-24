@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "anthitei.athsstyleableframework.style",
+ "name": "ATH's Styleable Framework",
+ "workshopId": "3016405872",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-28",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "Patches unstylable vanilla items and structures to support Ideology style variations and styling.",
+ "rimling": "Functions passively in the background by enabling Ideology styles on previously unstylable items; inspect buildable options with list_defs and build decorative structures using place_blueprints.",
+ "keyDefs": [
+  "Decoration"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

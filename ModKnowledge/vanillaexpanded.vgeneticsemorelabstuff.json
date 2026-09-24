@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vgeneticsemorelabstuff",
+ "name": "Vanilla Genetics Expanded - More Lab Stuff",
+ "workshopId": "2810324444",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-04",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VGE More Lab Stuff"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands Vanilla Genetics Expanded with animal draftability implants, genetrainers, gender selectors, and aging pills.",
+ "guide": "Research genetrainer repurposing to unlock the genetrainer bench. Use the bench to convert spare skill, healer, or resurrector trainers into permanent colonist implants without occupying body slots. Craft animal mind controllers to grant direct drafting capabilities to any animal, and produce gender selectors to control livestock breeding programs.",
+ "rimling": "Queue GR_GenetrainerRepurposing via set_research and construct GR_GenetrainerBench with place_blueprints. Add production bills like GR_MakeAnimalControlImplant, GR_Craft_GenderSelector_Female, or GR_Craft_GenderSelector_Male with add_bill. Use add_operation to apply crafted animal mind controllers to target animals.",
+ "keyDefs": [
+  "GR_GenetrainerBench",
+  "GR_GenetrainerRepurposing",
+  "GR_Craft_GenderSelector_Female",
+  "GR_Craft_GenderSelector_Female_Bulk",
+  "GR_Craft_GenderSelector_Male",
+  "GR_Craft_GenderSelector_Male_Bulk",
+  "GR_MakeAnimalControlImplant"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

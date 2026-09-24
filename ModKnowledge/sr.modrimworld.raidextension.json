@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "sr.modrimworld.raidextension",
+ "name": "[SR]Raid Extension",
+ "workshopId": "2554928098",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-22",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Raid Extension"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds four non-standard hostile incidents including hostile poaching, logging, lost raiders, and passing hostile caravans.",
+ "rimling": "Check get_letters and get_alerts when hostile events occur, locate intruders on the map using find_things, and respond with draft, move_to, and attack if they threaten colony assets.",
+ "keyDefs": [
+  "SrPoaching",
+  "SrLogging",
+  "SrHositleTraveler",
+  "SrHositleCaravanPassing"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "erin.body.texture",
+ "name": "Erin's Body Retexture",
+ "workshopId": "2662457442",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-08",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Replaces vanilla humanoid pawn body textures with custom stylized versions.",
+ "rimling": "Pure visual body texture replacement. There are no gameplay mechanics or tools to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

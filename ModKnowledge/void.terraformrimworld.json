@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "void.terraformrimworld",
+ "name": "Terraform Rimworld",
+ "workshopId": "1874652867",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-21",
+ "gameVersions": [
+  "0.19",
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Terraform Rimworld"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Allows colonists to terraform terrain, place or remove water, build natural rocks and mineable ores, and deploy terraforming emitters.",
+ "guide": "Unlock terrain types incrementally starting with BasicTerrain and RockyTerrain, or research RockTerraforming and MineralTerraforming to fabricate resources. Open the Terraform architect tab to order terrain modifications, dig or fill water bodies, and place rock walls. Construct automated terraforming emitters when modifying large areas without excessive manual labor. Keep material costs in mind, as converting harsh terrain and creating minerals requires substantial raw resources.",
+ "rimling": "Direct research with set_research across tech nodes like BasicTerrain and MineralTerraforming. Place terraforming designations and emitter buildings from the Terraform architect tab using place_blueprints or designate. Monitor colonists' construction work priorities to ensure terraforming projects are completed efficiently.",
+ "keyDefs": [
+  "BasicTerrain",
+  "RockyTerrain",
+  "OtherTerrain",
+  "ExoticTerrain",
+  "LavaTerrain",
+  "WaterTerrain",
+  "RockTerraforming",
+  "MineralTerraforming"
+ ],
+ "tabs": [
+  "Terraform"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

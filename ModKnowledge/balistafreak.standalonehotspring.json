@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "balistafreak.standalonehotspring",
+ "name": "Standalone Hot Spring",
+ "workshopId": "2205980094",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-18",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Allows excavating steam geysers into hot springs that provide powerful recreation and healing warmth for colonists.",
+ "rimling": "Place the hot spring over steam geysers using place_blueprints with def StandaloneHotSpring, and track colonist recreation joy buffs using get_pawn.",
+ "keyDefs": [
+  "StandaloneHotSpring"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

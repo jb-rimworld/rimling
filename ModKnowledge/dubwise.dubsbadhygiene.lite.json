@@ -11,11 +11,43 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "DBH Lite",
+  "Dubs Bad Hygiene Lite"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "Adds toilets, bathing and hygiene-related needs and mood effects. Lite version of my Bad Hygiene mod",
- "rimling": "Automatic entry from the mod files: list_defs mod=dubwise.dubsbadhygiene.lite shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "summary": "Adds Bladder and Hygiene needs plus toilets, washing, plumbing, water, sewage, heating and cooling buildings. Lite version: no thirst and no water-quality simulation of full DBH.",
+ "guide": "What it changes: colonists get Bladder and Hygiene needs. Unmet bladder means soiling and mood penalties; low hygiene gives mood debuffs and higher disease risk. Guests and animals can be included via settings.\n\nHow to start:\n- Early: build latrines/outhouse-style toilets and wash basins or showers from the Hygiene architect tab; a primitive well (PrimitiveWell) supplies water without power. Place a burn pit (BurnPit) or dig spots for waste as needed.\n- Research Plumbing first, then ElectricPumps, ModernFixtures, SepticTanks/SewageTreatment, LogBoilers and CentralHeating.\n- Plumbing: fixtures connect to water sources via pipes; sewage goes to a SewageOutlet (pollutes nearby terrain) or better a SewageSepticTank / SewageTreatment. Hot water comes from a HotWaterTank heated by boilers, SolarHeater or GeothermHeater.\n\nKey mechanics and chains:\n- Water: well or pump -> pipes -> toilets, showers, KitchenSink, WashingMachine.\n- Sewage: fixtures -> pipes -> outlet/septic/treatment; septic tanks must be emptied by haulers; fecal sludge can become fertilizer via BiosolidsComposter or chemfuel via Make_ChemfuelFromFecalSludge.\n- Comfort/joy: HotTub, DBHSwimmingPool, saunas (DBHSaunaHeaterLog, DBHSaunaHeaterElec, DBHSaunaSeating).\n- Climate: AirConOutdoorUnit with airPipe (MultiSplitAirCon), central heating radiators.\n- Utility: IrrigationSprinkler boosts crops, FireSprinkler fights fire, WaterTreatment improves water.\n- plumbingValve splits networks; ToiletStallDoor for shared bathrooms.\n\nInteractions: kitchens near a KitchenSink matter for food poisoning; rooms with toilets count as bathrooms (impressiveness counts). Works with most race mods; nonhuman races can be exempted in settings.\n\nPitfalls:\n- Forgetting sewage capacity: full septic tanks back up and fixtures stop working.\n- Sewage outlets near crops/water pollute terrain.\n- Hot water tank too small for many showers means cold showers (mood hit).\n- Wells need clean ground; pipes under walls are fine but must be connected.\n- Make sure someone has Cleaning/Hauling for emptying tanks and cleaning filth.",
+ "rimling": "- Check get_alerts and get_colonists for low Hygiene/Bladder needs and mood thoughts.\n- Research order via set_research: Plumbing, ElectricPumps, ModernFixtures, SepticTanks, LogBoilers, CentralHeating.\n- place_blueprints for PrimitiveWell, SewageSepticTank, HotWaterTank, KitchenSink, BurnPit, WashingMachine (Hygiene tab); build_room for bathrooms, then place toilets/showers inside.\n- find_things to locate outlets and septic tanks; ensure Cleaning/Hauling priorities with set_work_priorities.\n- add_bill Make_ChemfuelFromFecalSludge on a refinery when sludge piles up.\n- use_gizmo for drain level on tanks (Command_SetTargetDrainLevel).\n- Pipe placement overlays and exemption dialogs: player or ui_* fallback. get_mod_settings/set_mod_setting for need toggles.",
+ "keyDefs": [
+  "PrimitiveWell",
+  "SewageOutlet",
+  "SewageSepticTank",
+  "SewageTreatment",
+  "WaterTreatment",
+  "HotWaterTank",
+  "SolarHeater",
+  "GeothermHeater",
+  "KitchenSink",
+  "WashingMachine",
+  "HotTub",
+  "DBHSwimmingPool",
+  "BurnPit",
+  "IrrigationSprinkler",
+  "FireSprinkler",
+  "BiosolidsComposter",
+  "Plumbing",
+  "ElectricPumps",
+  "SepticTanks",
+  "Make_ChemfuelFromFecalSludge"
+ ],
+ "tabs": [
+  "Hygiene"
+ ],
+ "settings": "Options toggle bladder/hygiene for guests, animals and specific races, passive water coolers, hydroponics and fertilizer visibility.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

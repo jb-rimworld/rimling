@@ -8,11 +8,16 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Adds a new high tech hydroponics bay that tends to itself.",
- "rimling": "Automatic entry from the mod files: list_defs mod=poncho.automatichydroponics shows its things; buildable ones work with place_blueprints.",
+ "category": "content",
+ "size": "small",
+ "summary": "Adds high-tech hydroponics basins that automatically sow, tend, and harvest crops without requiring colonist labor.",
+ "rimling": "Build automated basins by placing AutoHydroponic or SmallAutoHydroponic with place_blueprints, and monitor crop growth with find_things or get_overview. Select plant types or toggle basin settings using list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "AutoHydroponic",
+  "SmallAutoHydroponic"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -12,11 +12,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "Перевод на русский язык мода Vanilla Social Interactions Expanded. Подробности ищите на странице в мастерской..",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Russian language pack for Vanilla Social Interactions Expanded.",
+ "rimling": "Passive localization mod. No special tools or automation needed.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

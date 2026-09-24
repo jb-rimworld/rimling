@@ -9,11 +9,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "small",
- "summary": "[HRK] Medieval deathrest coffin",
- "rimling": "Automatic entry from the mod files: list_defs mod=harkon.biotechaddon.medievaldeathrestcoffin shows its things; buildable ones work with place_blueprints.",
+ "summary": "Adds medieval-style deathrest coffins so Sanguophages can deathrest in low-tech or tribal colonies without industrial components.",
+ "rimling": "Use place_blueprints to build medieval deathrest coffins when playing pre-industrial colonies with Biotech vampires.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

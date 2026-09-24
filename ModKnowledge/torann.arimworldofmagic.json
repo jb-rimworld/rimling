@@ -52,6 +52,7 @@
  "settings": "Settings control XP and need multipliers, class spawn chances, AI casting behaviour, event challenge levels (rift, demon, lich), undead upkeep and auto-created areas.",
  "compat": {
   "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling",
   "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix); Verse.Pawn::Kill (Prefix)); no conflict seen so far."
  }
 }

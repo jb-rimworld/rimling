@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "creeper.betterinfocard",
+ "name": "BetterInfoCard",
+ "workshopId": "2890920739",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Overhauls the vanilla info card interface with search filtering, collapsible stat categories, and detailed combat tool and body part breakdowns.",
+ "rimling": "Enhances the in-game information window for the player with no active automation required from Rimling, though window behavior and search preferences can be inspected via get_mod_settings.",
+ "keyDefs": [
+  "AttackTool",
+  "BodyPart"
+ ],
+ "settings": "Provides settings for information card keybindings, initial window dimensions, auto-pausing when opened, default search focus, and favorite stat lists.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

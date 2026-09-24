@@ -23,6 +23,7 @@
  "summary": "Replaces the standard text-based colonist gear tab with an RPG-style graphical inventory display organized by body slots.",
  "rimling": "This is a passive UI mod with nothing for Rimling to operate; colonist equipment and inventory can be monitored as usual through get_pawn.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

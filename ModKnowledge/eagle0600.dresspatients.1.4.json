@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "eagle0600.dresspatients.1.4",
+ "name": "Dress Patients (Continued)",
+ "workshopId": "2877763074",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-10-19",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Dress Patients"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows players to order a colonist to fetch specific clothing items from stockpiles and dress bedridden patients or prisoners.",
+ "rimling": "Operates primarily through context menu jobs targeting bedridden pawns; use ui_layout and ui_click as a fallback if the command cannot be queued through standard work assignments. Mod configuration can be read or modified with get_mod_settings and set_mod_setting.",
+ "settings": "Includes a dressPrisoners boolean toggle in DressPatient.DressPatientsSettings to permit or restrict dressing prisoners.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

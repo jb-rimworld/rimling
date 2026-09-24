@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "packageId": "sarg.alphamemes",
+ "name": "Alpha Memes",
+ "workshopId": "2661356814",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-10",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Alpha Memes",
+  "AM"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Ideology expansion adding 23+ memes, 13 structures (origins like Kemetic, Jewish, Sikh, Corsair, Neolithic, Scavenger, Atheism) and over 500 styled items and buildings, with new rituals, precepts and special buildings.",
+ "guide": "Alpha Memes extends Ideology. It mostly acts at ideoligion creation and through rituals, precepts and styled buildings; it does not add a production economy.\n\nWhat it changes:\n- New memes such as Vow of Nonviolence, Artist, Sadist, Youth, Madness, Gauranlen supremacy, Bulwark, Sharpshooter, Gladiator, Iconoclast, Monastic, Vampire hunting, Epicurean, Tea/Water primacy, Cowboys, Deforestation, Fertility, Prefab preference, plus Deep devotion (AM_DeepDevotion), Pain is divine (AM_PainIsDivine), Naked truth (AM_NakedTruth).\n- New structures (Atheism AM_Structure_Atheist, Kemetic AM_Structure_Kemetism, Jewish, Jain, Sikh origins and more), each with its own ritual and required buildings such as themed slabs, the great pyramid (AM_GreatPyramid), sphinx (AM_Sphynx) or megalith (AM_Megalith).\n- Many meme-specific buildings: grog dispenser (AM_GrogDispenser), baptismal font (AM_BaptismalFont), relic smashing altar (AM_RelicSmashingAltar), animal database (AM_AnimalDatabase), blunt trap (AM_TrapBlunt), ancient razor wire and fences.\n- Styles: vanilla styles get hundreds of styled weapons and furniture; abilities like change style can restyle things.\n\nHow to start:\n- Choose memes at game start or during ideoligion reform. Read each meme's required buildings and precepts in the Ideoligion window.\n- Build the required altar/structure buildings early, because missing ones cause mood penalties and block rituals.\n- Hold the structure's rituals regularly via the ritual spot/altar.\n\nKey mechanics:\n- Precepts create mood thoughts; some memes are harsh (Vow of Nonviolence stops violence, Sadist needs suffering, Madness wants mental breaks, Deforestation hates trees).\n- Gauranlen supremacy adds new dryad castes (e.g. AM_Dryad_Ocular, AM_Dryad_Spitter).\n- The sanguophage radio beacon (AM_RaidSpawner) calls sanguophages for Vampire hunting; only build it if ready to fight.\n\nInteractions: requires Ideology and Vanilla Expanded Framework. Works with Biotech/Anomaly (extra structures Cubicism, Flesh cult, Void-touched with Anomaly).\n\nPitfalls:\n- Memes restrict work and behaviour; check role and precept requirements before assigning tasks.\n- Nonviolence colonists cannot be drafted to attack; plan defenses with traps and turrets.\n- Monumental structures (pyramids) are huge stone projects.",
+ "rimling": "Rimling can inspect the ideoligion effects through get_colonists/get_pawn moods and get_alerts (missing required buildings, ritual reminders). Use list_defs mod=sarg.alphamemes category=building to see buildable defs, then place_blueprints for required structures such as AM_GrogDispenser, AM_BaptismalFont, AM_RelicSmashingAltar, AM_GreatPyramid or themed slabs. Respect meme rules when calling set_work_priorities or draft/attack (Vow of Nonviolence pawns should not fight; prefer AM_TrapBlunt and turrets). Abilities like change style can be triggered via list_gizmos/use_gizmo on the pawn. Ideoligion creation/reform and ritual start dialogs need the player or the ui_* fallback. Warn before building AM_RaidSpawner.",
+ "keyDefs": [
+  "AM_GrogDispenser",
+  "AM_BaptismalFont",
+  "AM_RelicSmashingAltar",
+  "AM_TrapBlunt",
+  "AM_AnimalDatabase",
+  "AM_RaidSpawner",
+  "AM_GrandGate",
+  "AM_GreatPyramid",
+  "AM_Sphynx",
+  "AM_Megalith",
+  "AM_AncientRazorwire",
+  "AM_AncientFence",
+  "AM_DeepDevotion",
+  "AM_PainIsDivine",
+  "AM_NakedTruth",
+  "AM_Structure_Atheist",
+  "AM_Structure_Kemetism",
+  "AM_Dryad_Ocular",
+  "AM_ChangeStyle",
+  "AM_FinishConstruction"
+ ],
+ "settings": "Mod settings (AlphaMemes_Settings) toggle optional features of the mod.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

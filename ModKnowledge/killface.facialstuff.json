@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "killface.facialstuff",
+ "name": "Facial Stuff 1.1",
+ "workshopId": "818322128",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2020-03-29",
+ "gameVersions": [
+  "1.0",
+  "1.1"
+ ],
+ "aliases": [
+  "Facial Stuff"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds colonist facial features, animated eyes and mouths, hands, feet, walking animations, beards, and apparel visibility options.",
+ "guide": "Colonist animations and facial graphics are applied automatically based on genetics and body parts. Use the Walk Animator main tab to configure or preview custom walk cycles. If headgear or layered apparel obscures faces indoors, configure the apparel visibility settings in the mod options menu.",
+ "rimling": "Inspect colonist appearance and traits via get_colonists and get_pawn. The WalkAnimator main tab is available for animation inspection, and rendering options can be checked with get_mod_settings.",
+ "tabs": [
+  "WalkAnimator"
+ ],
+ "settings": "Mod settings provide toggles for walk cycles, hands and feet rendering, head and body types, and apparel visibility rules in rooms.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

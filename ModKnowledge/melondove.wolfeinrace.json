@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "melondove.wolfeinrace",
+ "name": "Wolfein Race",
+ "workshopId": "3473140562",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-23",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Wolfein",
+  "Wolfein Race"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds the Wolfein, a wolf-eared humanoid race (Humanoid Alien Races) with its own Mega Corp and Resistance factions, a storyteller, mechanoid drones, and a big set of apparel, weapons, turrets and furniture.",
+ "guide": "What it changes:\n- New playable race and player factions (Wolfein_PlayerFaction, plus a variant where the Mega Corp starts hostile). Two NPC factions: Wolfein Mega Corp (Wolfein_Faction_MegaCorp, corporate, uses mech drones) and the Wolfein Resistance army (Wolfein_Faction_Rebel). There is also a refugee group.\n- Custom storyteller Fenrir Sparre (Wolfein_Storyteller), plus the incidents Wolfein Rebel Raid and Drone Attack.\n- Around 39 research projects, 138 apparel items, 74 weapons and 61 buildings, found under the architect tab \"Wolfein\".\n\nHow to start:\n- Research the tiers in order. Apparel: Wolfein_Apparel_I, then Wolfein_Apparel_Basic, Wolfein_Apparel_II and Wolfein_Apparel_III, then the combat line Wolfein_Apparel_CombatI and CombatII. Weapons: Wolfein_Weapon_I, then II, III, IV and V. Wolfein_Industrial_production unlocks the material recipes.\n- Composite fabric (Make_Wolfein_CompositeFabric) and alloy materials (Make_Wolfein_AlloyMaterials) are the intermediate materials for gear. Queue them early.\n- Food: staff meals and resistance rations (Cook_Wolfein_PackingStaffMeals, Cook_Wolfein_ResistanceArmyRations, and the x4 bulk versions) work as travel or caravan food.\n\nKey mechanics:\n- Turrets range from sentry rifles to rocket and mortar turrets (Wolfein_Turret_A, B, D, E and F), plus anesthetic turrets that knock enemies down instead of killing them (Wolfein_AIPTTurret_A, Wolfein_Turret_G). These are useful for capturing prisoners.\n- Defenses include Wolfein_DefenseWall and Wolfein_ReinforcedDoor/Wolfein_SecurityDoor.\n- Pawns get abilities such as Wolfein Sprint and Warp Slash. Mega Corp mechanoids can be very tanky (Wolfein_Mechanoid_MilitaryGiant).\n- The Artificial Moon Apparatus is a special building. Check its gizmos.\n\nPitfalls:\n- Requires Humanoid Alien Races and Ancot Library.\n- Relations with the Mega Corp and the Resistance tend to pull against each other.\n- Drone raids bring EMP-vulnerable mechs, so EMP and anesthetic weapons are valuable.\n- Many items need composite fabric or alloy, so keep a stockpile.",
+ "rimling": "- Use list_defs mod=melondove.wolfeinrace to see the unlocked research, buildings and recipes.\n- set_research can queue the apparel and weapon tiers, starting with Wolfein_Industrial_production.\n- add_bill can set up Make_Wolfein_CompositeFabric and Make_Wolfein_AlloyMaterials as \"until X\" bills. For caravans, it can queue Cook_Wolfein_PackingStaffMealsBulk.\n- place_blueprints can put Wolfein_Turret_B or the anesthetic turrets at chokepoints, and Wolfein_DefenseWall and Wolfein_SecurityDoor on the perimeter.\n- Use list_gizmos/use_gizmo for the Artificial Moon Apparatus and for pawn abilities such as Wolfein_Sprint.\n- get_mod_settings/set_mod_setting reads and changes the Wolfein settings.\n- Check faction relations with get_overview before quests or trade.",
+ "keyDefs": [
+  "Wolfein_PlayerFaction",
+  "Wolfein_Faction_MegaCorp",
+  "Wolfein_Faction_Rebel",
+  "Wolfein_Storyteller",
+  "Wolfein_Industrial_production",
+  "Wolfein_Apparel_I",
+  "Wolfein_Weapon_I",
+  "Make_Wolfein_CompositeFabric",
+  "Make_Wolfein_AlloyMaterials",
+  "Cook_Wolfein_PackingStaffMealsBulk",
+  "Wolfein_Turret_B",
+  "Wolfein_Turret_F",
+  "Wolfein_AIPTTurret_A",
+  "Wolfein_DefenseWall",
+  "Wolfein_SecurityDoor",
+  "Wolfein_ArtificialMoonApparatus",
+  "Wolfein_IntegratedRepairUnit",
+  "Wolfein_MedicalBed",
+  "Wolfein_DroneRaid",
+  "Wolfein_Sprint"
+ ],
+ "tabs": [
+  "Wolfein"
+ ],
+ "settings": "Has a mod settings page (Wolfein.WolfeinSettings) for race and event options.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

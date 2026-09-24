@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "orion.moremechanoids",
+ "name": "More Mechanoids",
+ "workshopId": "846222458",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-02-25",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Introduces five new mechanoid combat variants to enemy raids, including fast crawlers, flamebots, and heavily armored mammoths.",
+ "guide": "Prepare colony killboxes and defenses for diverse mechanoid combat roles, especially incendiary fire from flamebots and heavy suppression from mammoths. Keep EMP weapons, anti-armor firearms, and firefoam ready when mechanoid raids trigger. Defeated mechanoids can be hauled and shredded at machining tables for steel and plasteel.",
+ "rimling": "Detect incoming mechanoid raid threats using find_things targeting Mech_Crawler, Mech_Skullywag, Mech_Flamebot, Mech_Mammoth, or Mech_Assaulter. Coordinate combat tactics against them using draft_all, attack, take_cover, and retreat_to.",
+ "keyDefs": [
+  "Mech_Crawler",
+  "Mech_Skullywag",
+  "Mech_Flamebot",
+  "Mech_Mammoth",
+  "Mech_Assaulter"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

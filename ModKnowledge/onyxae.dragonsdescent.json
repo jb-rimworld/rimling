@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "onyxae.dragonsdescent",
+ "name": "Dragons Descent",
+ "workshopId": "2026992161",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-18",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Introduces powerful tamable dragons, draconic equipment, incubation mechanics, and dragon rituals to the Rim.",
+ "guide": "Dragons are apex creatures that occasionally wander into maps via the DragonsPasses incident. Research DraconicIncubation to build BasicIncubator or AdvancedIncubator structures to hatch dragon eggs. Provide adequate resting spots like DragonNest and DragonPillow, and prepare massive food supplies. In combat, dragons possess abilities such as DD_DragonSpit_Fire and DD_DragonBreath_Fire; draft and direct them carefully to prevent friendly fire and wild infernos. Dragon statues like DD_DragonStatueRitual_Grand allow performing draconic rituals.",
+ "rimling": "Monitor dragon health and taming attempts with find_things and get_pawn. Place incubation nests and facilities using place_blueprints with defNames like BasicIncubator, AdvancedIncubator, DragonNest, or DD_DragonStatueRitual_Grand. Queue research via set_research with DraconicIncubation or DraconicApparelAndWeapons. Inspect settings via get_mod_settings.",
+ "keyDefs": [
+  "DD_DragonStatueRitual_Grand",
+  "DDOfferingSpot",
+  "DragonNest",
+  "DragonPillow",
+  "BasicIncubator",
+  "AdvancedIncubator",
+  "DraconicIncubation",
+  "DraconicApparelAndWeapons",
+  "DraconicAdvancedIncubation",
+  "DraconicDrugProduction"
+ ],
+ "settings": "Configurable draconic settings via DD.DraconicSettings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

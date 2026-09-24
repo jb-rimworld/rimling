@@ -8,11 +8,28 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "Vanilla Races Expanded is a brand new series of mods to enhance Biotech features, add to the storytelling and the world-building of RimWorld, and to introduce new, cool types of xenohumans, complete with their own unique genes, behaviors, mechanics and items. In Vanilla Races Expanded – Starjack, we're expanding the Starjack xenotype into a fully space-adapted species.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "aliases": [
+  "VRE Starjack"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Expands the Starjack xenotype into zero-gravity voidborn specialists featuring orbital astrogenes, vacuum immunity, and surface oxygen penalties.",
+ "guide": "Starjacks excel in vacuum and deep-space ship operations due to total vacuum imperviousness and zero-g buffs, but they suffer on planetary surfaces from oxygen sensitivity. Keep them assigned to orbital craft, vac-sealed facilities, or low-atmosphere conditions when possible. Take advantage of their spacejump ability for rapid repositioning during combat or void operations.",
+ "rimling": "Check colonist xenotype genes using get_pawn to monitor penalties like VREStarjack_OxygenSensitivity_Mild, VREStarjack_OxygenSensitivity_Intense, or VREStarjack_OxygenSensitivity_Extreme. Trigger the VREStarjack_SpacejumpLegs ability during tactical maneuvers via use_gizmo.",
+ "keyDefs": [
+  "VREStarjack_SpacejumpLegs",
+  "VREStarjack_Gene_Randomizer",
+  "VREStarjack_VacuumResistance_Total",
+  "VREStarjack_Cryostasis",
+  "VREStarjack_OxygenSensitivity_Mild",
+  "VREStarjack_OxygenSensitivity_Intense",
+  "VREStarjack_OxygenSensitivity_Extreme",
+  "VREStarjack_VacuumEfficiency",
+  "VREStarjack_GravshipAffinity"
+ ],
+ "settings": "Check get_mod_settings for VanillaRacesExpandedStarjack to inspect gene options.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

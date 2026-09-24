@@ -10,11 +10,23 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "BTE Core"
+ ],
+ "category": "framework",
  "size": "small",
- "summary": "Core mod for the Biotech Expansion series. Mandatory for every mod on there!",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Foundational framework for the Biotech Expansion series, adding core gene definitions including shearable, milkable, and dietary traits.",
+ "rimling": "Passive library mod with no direct buildings or crafting bills to operate. Rimling can inspect colonist gene compositions via get_pawn and list loaded gene definitions using list_defs.",
+ "keyDefs": [
+  "BTE_FeralMight",
+  "BTE_Carnivorous",
+  "BTE_Herbivorous",
+  "BTE_BeardlessFurskin",
+  "BTE_ShearableGene",
+  "BTE_MilkableGene"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "vat.epoeforkedroyalty",
+ "name": "EPOE-Forked: Royalty DLC expansion",
+ "workshopId": "2008970276",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-29",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "EPOE Royalty"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands EPOE-Forked to support Royalty DLC, upgrading DLC combat implants and field tools into full bionics and introducing synthetic organs.",
+ "guide": "Research projects like EPOE_AdvancedSpecializedLimbs and EPOE_AdvancedCompactWeaponry at the research bench. Upgrade Royalty's drill arms and field hands to advanced variants to eliminate the movement penalty. Craft and install upgraded melee implants like bionic hand talons or knee spikes, and replace toxic-damaged organs with synthetic detoxifier livers.",
+ "rimling": "Set research projects such as EPOE_AdvancedSpecializedLimbs via set_research. Add crafting bills for upgraded body parts on bionic workbenches using add_bill. Schedule operations like InstallEPOE_DetoxifierEnhancer, InstallEPOE_DetoxifierSyntheticLiver, and InstallEPOE_ImmunoenhancerSyntheticKidney on colonists via add_operation.",
+ "keyDefs": [
+  "EPOE_AdvancedSpecializedLimbs",
+  "EPOE_AdvancedCompactWeaponry",
+  "EPOE_SyntheticOrgansIntegration",
+  "InstallEPOE_DetoxifierEnhancer",
+  "InstallEPOE_DetoxifierSyntheticLiver",
+  "InstallEPOE_ImmunoenhancerSyntheticKidney",
+  "EPIA_UpgradeBionicHandTalon",
+  "EPIA_RemoveDetoxifierEnhancer"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

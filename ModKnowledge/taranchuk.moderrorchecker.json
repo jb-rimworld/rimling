@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "taranchuk.moderrorchecker",
+ "name": "Mod Error Checker",
+ "workshopId": "2877266511",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "A diagnostic startup tool that scans loaded mods for outdated assemblies, missing field references, and misconfigured XML defs.",
+ "rimling": "Operates during game startup to log mod issues; Rimling has no active in-game tools to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

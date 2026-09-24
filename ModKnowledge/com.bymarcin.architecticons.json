@@ -19,6 +19,7 @@
  "summary": "Replaces plain text Architect menu category headers with clean, recognizable graphic icons. Makes navigating construction categories quicker and more intuitive.",
  "rimling": "This is a visual UI enhancement modifying Architect menu tab buttons, with nothing for Rimling to operate. Standard building commands like place_blueprints and plan_rooms continue to function normally.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

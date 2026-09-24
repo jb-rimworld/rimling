@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "cp.rimdeed",
+ "name": "[RH2] Rimdeed® - Pawn Recruitment",
+ "workshopId": "2411722784",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-19",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rimdeed"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces the Rimdeed recruitment agency accessible via the comms console to purchase applicant CV packages and hire new colonists delivered by drop pod.",
+ "guide": "Build and power a comms console, then interact with it to browse Rimdeed job candidate packages or take advantage of the free trial every 90 days. Review submitted applicant CVs over the following days and accept the best matches to have them drop podded into the colony, or use the trade-in system to offload prisoners.",
+ "rimling": "Rimling cannot click custom interactive UI dialogs directly; use ui_layout and ui_click as a fallback to navigate the comms console recruitment window. Inspect new arrivals with get_pawn and assign duties using set_work_priorities, set_schedule, and set_allowed_area.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Postfix)); no conflict seen so far."
+ }
+}

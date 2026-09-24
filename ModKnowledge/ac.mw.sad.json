@@ -13,11 +13,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "MWSAD"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "In this mod, the pawns \"Melee skill\" and \"Manipulation\" now affect melee weapon damage and cooldown. You can change scaling in mod options.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Makes pawn Melee skill and Manipulation scale melee weapon damage and attack cooldowns.",
+ "rimling": "Passive stat calculation with no buildings or jobs to directly operate. Use get_colonists or get_pawn to evaluate pawns for melee roles, and get_mod_settings or set_mod_setting to view or adjust damage and cooldown multipliers.",
+ "settings": "Allows configuring damage and attack cooldown multipliers for melee skill and manipulation above or below level 10 and 100%.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

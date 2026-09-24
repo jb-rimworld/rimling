@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Stops colonists from using chairs that don't belong to them! Allows you to assign chairs to colonists, colony slaves, specific colonists, or disallow them from being used entirely!",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Allows assigning chairs to specific colonists or slaves and forbidding unassigned pawns from sitting in them.",
+ "rimling": "Use find_things to locate chairs in dining or recreation rooms, then use list_gizmos and use_gizmo to assign specific colonists or restrict usage.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

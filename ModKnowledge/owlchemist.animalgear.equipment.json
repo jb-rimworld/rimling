@@ -9,10 +9,21 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
- "size": "small",
- "summary": "Using the Animal Gear framework, this mod allows you to research and craft equipment such as warm clothes and armor across various technological levels for your domestic animals. This is a fork and continuation of the mod Animal Armor: Vanilla.",
- "rimling": "Automatic entry from the mod files: list_defs mod=owlchemist.animalgear.equipment shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "aliases": [
+  "Animal Armor"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds craftable protective clothing and armor across multiple tech tiers for tamed animals.",
+ "guide": "Research AnimalRidingGear and ComplexAnimalClothing early to protect working beasts against hostile temperatures. Unlock PlateAnimalArmor, FlakAnimalArmor, and PoweredAnimalArmor to equip combat animals for frontline engagements. Craft gear at tailoring or smithing stations and manage animal equipment policies to ensure combat animals don armor before battle.",
+ "rimling": "Queue technology projects with set_research for AnimalRidingGear, ComplexAnimalClothing, PlateAnimalArmor, FlakAnimalArmor, and PoweredAnimalArmor. Manage apparel production at crafting benches using add_bill, and track crafted animal armor across storage zones using find_things.",
+ "keyDefs": [
+  "AnimalRidingGear",
+  "ComplexAnimalClothing",
+  "PlateAnimalArmor",
+  "FlakAnimalArmor",
+  "PoweredAnimalArmor"
+ ],
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

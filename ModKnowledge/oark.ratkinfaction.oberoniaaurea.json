@@ -10,11 +10,41 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Oberonia Aurea",
+  "OA Ratkin",
+  "Golden Iris"
+ ],
+ "category": "faction",
  "size": "large",
- "summary": "“我曾经做过一个梦。” “在那场梦里，我去了一个盛开着金色的鸢尾兰的地方。那里的人们温柔而友善，社区的氛围和谐而繁荣。没有战乱，没有纷争。我不知道那个地方叫什么名字，也许，它叫乌托邦。” \"I once had a dream. In that dream, I went to a place where golden irises bloomed.",
- "rimling": "Automatic entry from the mod files: list_defs mod=oark.ratkinfaction.oberoniaaurea shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "summary": "Ratkin expansion that adds the friendly interstellar Oberonia Aurea empire faction, with a reputation system, special quests, 27 research projects, weapons, apparel, rocket turrets and utility buildings. Requires the Ratkin mod and Royalty.",
+ "guide": "What it changes:\n- New NPC faction OA_RK_Faction, the Oberonia Aurea Imperial Outpost Colony. It is friendly by default and helps allies through quests, supply ships, gift and birthday events, prospecting teams, multi-party talks and urban construction incidents.\n- Playable starts: OA_RK_PlayerFaction (New Travelers).\n- Storytellers: Begonia_Oberonia_Aurea and OA_RK_Penoy.\n- Memes: OA_RK_meme_Elite and OA_RK_meme_Friendly. Genes include the cold and heat adaptation genes. Xenotype: Ratkin_OA.\n\nHow to start:\n1. Research OA_RK_Oberonia_Aurea_Research, then OA_RK_Oberonia_Aurea_Research_B (traditional food) and OA_RK_Oberonia_Aurea_Research_C (extracting Qingsu from the flower).\n2. Grow the Oberonia Aurea flower crop. Cook flower cakes, nectar (Make_Oberonia_Aurea_Chanwu_D) and tea (Make_Oberonia_Aurea_Tea). Refine Qingsu (Make_Oberonia_Aurea_Chanwu_E), a valuable trade and drug-like good.\n3. Engineering: OA_RK_Basic_Building, OA_RK_Electrical_System and OA_RK_Electrical_System_B unlock power columns such as OA_RK_Zhuzi_B (self-generating energy) and OA_RK_Zhuzi_C (battery), plus the circuit control cabinet OA_RK_CircuitRegulator.\n4. OA_RK_Constant_Temperature_Hydroponics unlocks the thermostatic hydroponic tank and the plant culture cabinets (OA_RK_Shuipei_A/B).\n5. Fabric: OA_RK_Cloth_Processing unlocks the processing and recycling facilities and the sewing platform OA_RK_Tailor.\n6. Weapons: OA_RK_Weapon_A through H, plus turrets from OA_RK_GunTurrets (rocket arrays OA_RK_Turret_A to D, with an EMP version). The EMP generator OA_RK_EMP comes from OA_RK_EMP_Building.\n\nMore:\n- Research benches OA_RK_Rese_A, B and C and the telescope are research facilities.\n\nPitfalls:\n- The English text is machine-translated, and some labels stay Chinese.\n- Combat Extended support is incomplete.\n- Reputation matters: attacking their people is punished.\n- Requires Ratkin (Solaris.RatkinRaceMod) and Royalty.",
+ "rimling": "- list_defs mod=oark.ratkinfaction.oberoniaaurea lists the buildings, research and recipes. Use defNames because some labels are in Chinese.\n- set_research can queue OA_RK_Oberonia_Aurea_Research, then _B and _C, then OA_RK_Electrical_System.\n- create_zone makes a growing zone for the Oberonia Aurea crop.\n- add_bill can queue Make_Oberonia_Aurea_Tea, Make_Oberonia_Aurea_Chanwu_D and Make_Oberonia_Aurea_Chanwu_E for trade value.\n- place_blueprints can build OA_RK_Zhuzi_B for power and OA_RK_Turret_B at approaches.\n- The OA_RK_CircuitRegulator and energy shield gizmos work through list_gizmos/use_gizmo.\n- Watch get_letters for faction quests and events, and handle them with the quests tool.\n- Any special faction windows need ui_layout/ui_click.",
+ "keyDefs": [
+  "OA_RK_Faction",
+  "OA_RK_PlayerFaction",
+  "Ratkin_OA",
+  "OA_RK_Oberonia_Aurea_Research",
+  "OA_RK_Oberonia_Aurea_Research_B",
+  "OA_RK_Oberonia_Aurea_Research_C",
+  "OA_RK_Electrical_System",
+  "OA_RK_GunTurrets",
+  "OA_RK_Zhuzi_B",
+  "OA_RK_CircuitRegulator",
+  "OA_RK_Constant_Temperature_Hydroponics",
+  "OA_RK_Tailor",
+  "OA_RK_Turret_B",
+  "OA_RK_EMP",
+  "Make_Oberonia_Aurea_Tea",
+  "Make_Oberonia_Aurea_Chanwu_E",
+  "OA_RK_Make_Hecheng",
+  "OARK_GravFieldExtender",
+  "Begonia_Oberonia_Aurea",
+  "OA_RK_meme_Friendly"
+ ],
+ "settings": "Has a mod settings page (OberoniaAurea.OberoniaAureaSettings) for faction and event options.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

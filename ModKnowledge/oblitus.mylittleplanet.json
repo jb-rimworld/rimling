@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "oblitus.mylittleplanet",
+ "name": "My Little Planet",
+ "workshopId": "1117406550",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-31",
+ "gameVersions": [
+  "0.19",
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Enables generating smaller planet sizes during world generation for faster load times and compact world maps.",
+ "rimling": "World generation setting applied before map generation. Rimling operates within active games and has no tools for planet creation steps.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "lts.i",
+ "name": "Integrated Implants",
+ "workshopId": "3223443793",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-18",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Integrated Implants",
+  "LTS implants"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds a large set of implants and bionics (extra arms, subdermal armor, shoulder turrets, hormonal and sanguophage implants, psychic devices) with its own research tree and a bionic module bench.",
+ "guide": "Integrated Implants adds hundreds of surgeries and implants built on vanilla medical mechanics. Implants are crafted items installed by operations.\n\nHow to start:\n- Research mechanical implants (I_BasicImplants) first, then pick branches: hormonal implants (I_BasicHormonalImplants), extra limbs (I_ExtraArms), subdermal armour (I_SubdermalArmour), implanted turrets (I_ShoulderTurrets), emergency implants (LTS_EmergencyImplants), bionic tails, faceplates, telecommunication and field manipulation implants.\n- Build the bionic module bench (LTS_ModuleBench) to craft modules; many implants are also crafted at vanilla fabrication/machining benches.\n- Install via the pawn's Health tab operations, e.g. install extra bionic arm (left/right) (InstallLeftExtraBionicArm, InstallRightExtraBionicArm), extra power claws (InstallLeftExtraPowerClaw).\n\nKey mechanics:\n- Extra arms add manipulation and extra melee attacks.\n- Toggle abilities: birth control (ToggleFertility), psychic nullifier (TogglePsychicNullifier), lactation (ToggleLactation).\n- DLC-linked content: sanguophage implants (Biotech, I_SanguophageImplants), advanced ghoul enhancements and dreadheart/agonizer/blacksight (Anomaly), remote activation (I_CaptiveControl) and brain shocker (LTS_ActivateBrainShocker) for prisoners.\n- New stats such as EMP resistance (I_BrainShockResistance) and mood offset factor (I_MoodFactor).\n\nPitfalls:\n- Surgery failure risk: use a good doctor, hospital bed and medicine.\n- Implanted explosives are dangerous around allies.\n- Content depending on a missing DLC is hidden.",
+ "rimling": "- set_research I_BasicImplants, then branch research like I_ExtraArms or I_SubdermalArmour.\n- place_blueprints LTS_ModuleBench; add_bill for implant crafting on it or vanilla benches (list_defs mod=lts.i category=recipe for exact recipes).\n- add_operation e.g. InstallLeftExtraBionicArm / InstallRightExtraBionicArm on a chosen pawn, with the best doctor.\n- list_gizmos + use_gizmo for toggle abilities (ToggleFertility, TogglePsychicNullifier) and LTS_ActivateBrainShocker.\n- get_pawn to inspect installed hediffs.",
+ "keyDefs": [
+  "LTS_ModuleBench",
+  "I_BasicImplants",
+  "I_BasicHormonalImplants",
+  "I_ExtraArms",
+  "I_SubdermalArmour",
+  "I_ShoulderTurrets",
+  "I_ImplantedExplosives",
+  "LTS_EmergencyImplants",
+  "I_SanguophageImplants",
+  "I_CaptiveControl",
+  "InstallLeftExtraBionicArm",
+  "InstallRightExtraBionicArm",
+  "InstallLeftExtraPowerClaw",
+  "InstallRightExtraPowerClaw",
+  "ToggleFertility",
+  "TogglePsychicNullifier",
+  "LTS_ActivateBrainShocker",
+  "I_BrainShockResistance",
+  "I_MoodFactor",
+  "LTS_Mech_Isopod"
+ ],
+ "tabs": [
+  "Research (implant tabs)",
+  "Health (operations)"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

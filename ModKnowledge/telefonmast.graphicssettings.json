@@ -23,6 +23,7 @@
  "rimling": "Passive texture and graphics configuration mod with nothing for Rimling to operate in-game; settings can be inspected via get_mod_settings.",
  "settings": "Configures graphic rendering settings and texture quality enhancements for modded assets.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

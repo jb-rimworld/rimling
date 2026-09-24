@@ -19,6 +19,7 @@
  "rimling": "This is a visual combat feedback mod with no gameplay functions for Rimling to operate. Display filters for neutral factions or specific pawn types can be inspected using get_mod_settings.",
  "settings": "Settings allow toggling floating damage numbers for neutral factions, player pawns only, or instigating pawns only.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

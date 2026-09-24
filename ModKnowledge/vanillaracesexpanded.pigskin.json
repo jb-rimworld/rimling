@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.pigskin",
+ "name": "Vanilla Races Expanded - Pigskin",
+ "workshopId": "3164798809",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-09",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Pigskin"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Expands the pigskin xenotype with unique genetics including organ regeneration and butchering traits, while introducing the muscular Boarskin xenotype.",
+ "guide": "Identify VRE_Boarskin pawns in raids or recruit pools for tough frontline fighters enhanced by mouth tusks and ever-growing size. Pawns with organ regeneration can regrow harvested or lost organs over time, making them resilient to permanent damage. Prepare extra food stocks for pawns carrying the gluttonous gene to prevent malnutrition or mental breaks.",
+ "rimling": "Inspect pawns for genes like VRE_EverGrowing, VRE_Gluttonous, and VRE_PorkFlesh using get_pawn and get_colonists. Adjust food policies and meal supply using set_policy and add_bill to feed gluttonous pawns, and manage surgical procedures on regenerating pawns via add_operation.",
+ "keyDefs": [
+  "VRE_Boarskin",
+  "VRE_PigSkin",
+  "VRE_PorkFlesh",
+  "VRE_CurledTail",
+  "VRE_MouthTusks",
+  "VRE_ChocolateSkin",
+  "VRE_HazelnutSkin",
+  "VRE_AuburnSkin",
+  "VRE_EverGrowing",
+  "VRE_Gluttonous",
+  "VRE_RapidAging"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

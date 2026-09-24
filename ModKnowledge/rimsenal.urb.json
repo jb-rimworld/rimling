@@ -10,11 +10,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "This mod adds an ideological style inspired by dieselpunk — because the colony must survive.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "aliases": [
+  "Rimsenal Urbworld"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds a dieselpunk-inspired Urbworld Ideology style that gives colony structures, armor, and weapons an industrial aesthetic.",
+ "rimling": "There is nothing for Rimling to operate directly as this mod passively adds visual Ideology styles and building appearances.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

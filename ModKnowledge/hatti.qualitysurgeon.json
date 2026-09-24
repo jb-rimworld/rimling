@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "hatti.qualitysurgeon",
+ "name": "QualitySurgeon",
+ "workshopId": "857350593",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-31",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Ensures that only the colonist with the highest surgery success chance conducts medical operations, automatically falling back to the next best doctor if incapacitated.",
+ "rimling": "Rimling does not need to micromanage surgeon priority since the mod handles doctor selection automatically. When scheduling surgeries using add_operation, check doctor health and manipulation with get_colonists if surgeries are stalling.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "packageId": "rimofmadness.callofcthulhucults",
+ "name": "Call of Cthulhu - Cults",
+ "workshopId": "815039373",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-11-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Call of Cthulhu Cults",
+  "Cults"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds worship of Lovecraftian cosmic deities, cult rituals, animal and human sacrifices, occult research, and supernatural spells and boons at the cost of sanity.",
+ "guide": "Cult mechanics begin early in the game when a colonist experiences an incident prompting them to investigate an eldritch phenomenon, unlocking the path to founding a cult.\n\n- Progression: Construct a forbidden knowledge center (Cults_ForbiddenKnowledgeCenter) to begin occult research starting with Decipher strange symbols (Forbidden_Studies) and Probe occult deities (Forbidden_Deities). Build a cult altar (Cult_SacrificialAltar) and linkable pews (Cults_PewLinkable) to hold sermons and offerings.\n- Worship & Sacrifices: Holding sermons builds deity favor, unlocking potent spells, supernatural boons, and entity summons. Offerings range from crops and meals to livestock and prisoner human sacrifices unlocked by Forbidden_Sacrifice and Forbidden_Human. Equipping ritual attire greatly boosts worship success and favor gains.\n- Cult-mindedness & Sanity: Colonists gain a cult-mindedness need tracking their devotion. Dedicated cultists gain mood boosts from rituals, but anti-cult colonists will actively conspire or sabotage ceremonies. Careless or failed rituals can inflict mental breaks or trigger dangerous events like stars are wrong.",
+ "rimling": "Rimling can place blueprints for Cults_ForbiddenKnowledgeCenter and Cult_SacrificialAltar, set bills for offerings such as OfferingOfPlants_Decent or OfferingOfMeals_Decent, and manage occult research projects. Monitor colonist sanity and conspiratorial moods via get_pawn, get_letters, and get_alerts. Notable options can be inspected or toggled using get_mod_settings.",
+ "keyDefs": [
+  "Cults_ForbiddenKnowledgeCenter",
+  "Cult_SacrificialAltar",
+  "Cults_PewLinkable",
+  "Cults_MonolithNightmare",
+  "Forbidden_Studies",
+  "Forbidden_Deities",
+  "Forbidden_Sacrifice",
+  "Forbidden_Human",
+  "OfferingOfPlants_Decent",
+  "OfferingOfMeals_Decent",
+  "Cults_PsionicBlast"
+ ],
+ "settings": "Settings allow toggling voluntary sermon attendance, forcing initial cult investigations, and enabling repeatable lore research.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

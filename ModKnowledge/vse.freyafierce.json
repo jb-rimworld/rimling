@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "vse.freyafierce",
+ "name": "Vanilla Storytellers Expanded - Freya Fierce",
+ "workshopId": "2231483525",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-23",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "VSE Freya Fierce",
+  "Freya Fierce"
+ ],
+ "category": "storyteller",
+ "size": "medium",
+ "summary": "Introduces the Freya Fierce storyteller, who penalizes passive colonies with escalating unhappiness every Aprimay unless pawns venture out on raids or adventures.",
+ "guide": "Freya forces an aggressive, mobile playstyle. Starting in year two, your settlement will suffer mounting mood debuffs at the start of Aprimay if you remain dormant. Form expedition parties with combat pawns and pack animals to raid enemy outposts, complete world quests, and travel. Keep home defenses compact and self-sufficient so the base can survive while primary fighters are on the road.",
+ "rimling": "Rimling can track available world events with quests, launch expeditions via caravans, and monitor colonist mood impacts using get_colonists and get_alerts.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

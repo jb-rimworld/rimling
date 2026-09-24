@@ -19,6 +19,7 @@
  "guide": "Select any constructed vehicle from Vanilla Vehicles Expanded to access its upgrade tree. Spend industrial resources such as steel, plasteel, and components to install upgrades like reinforced armor plating, enhanced engines, or vehicle turrets. Tailor each vehicle for designated roles, such as high-capacity cargo hauling, swift reconnaissance, or heavily armored combat fire support.",
  "rimling": "Track and inspect modified vehicles via find_things, and interact with vehicle turrets or onboard systems using list_gizmos and use_gizmo. Upgrades directly enhance vehicle combat performance during drafted maneuvers.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~38 other mods, save loaded, Rimling tools ran without errors"
  }
 }

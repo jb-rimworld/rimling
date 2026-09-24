@@ -9,12 +9,19 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "VAE Insanity",
+  "Vanilla Insanity"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "Vanilla Anomaly Expanded - Sanity introduces a new gameplay mechanic centered around a \"Sanity\" system, in many ways similar to Sanity present in other video games, representing your characters' mental and emotional connection to human concerns. You’ll need to manage the sanity levels of your colonists, as low sanity leads to detachment from human priorities, and may eventually lead to inhumanizat",
- "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.vanomalyeinsanity shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "summary": "Introduces a long-term Sanity need for pawns that degrades when dealing with Anomaly entities and void horrors, potentially causing madness or inhumanization.",
+ "guide": "Vanilla Anomaly Expanded - Insanity adds a persistent Sanity system tracking each pawn's connection to mundane humanity and susceptibility to the void.\n\n- Sanity is separate from standard mood and mental breaks; eating nutrient paste or losing relatives does not drain sanity.\n- Sanity is primarily drained by studying Anomaly entities, prolonged exposure to void phenomena, and specific eldritch occurrences. Fighting and destroying entities actively restores sanity.\n- It is balanced as a strategic resource that takes seasons or years to empty or restore, governed by stats like sanity loss multiplier, sanity gain multiplier, and daily sanity gain.\n- Dropping to critically low sanity triggers custom mental states, aberrant social interactions, and eventually full Inhumanization. Inhuman pawns lose ordinary human priorities, though they can later be rehumanized through care.\n- Keep dedicated void researchers rotated out to avoid permanent detachment, and deploy pawns with low sanity into active combat against anomaly threats to replenish their mental state.",
+ "rimling": "Monitor pawn sanity using get_pawn and get_colonists to watch their need bars, mental states, and sanity hediffs. Adjust assigned tasks via set_work_priorities to rotate researchers away from dark study or draft pawns to fight void entities when sanity recovery is needed. Inspect configuration using get_mod_settings.",
+ "settings": "Configurable through VAEInsanityModSettings to adjust sanity mechanics and balancing.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Postfix)); no conflict seen so far."
  }
 }

@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "spincrus.dinosauria",
+ "name": "Dinosauria",
+ "workshopId": "1136958577",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-17",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces 32 prehistoric dinosaur species that naturally spawn across RimWorld biomes as wildlife, pack animals, and apex predators.",
+ "guide": "Exercise caution when hunting or settling around apex predators like TyrannosaurusRex, Spinosaurus, and Allosaurus, which hunt colonists aggressively. Giant herbivores like Brachiosaurus and Brontosaurus yield enormous amounts of meat and leather but can devastate a colony upon revenge. Keep non-combatants restricted to safe zones when large carnivores are spotted on the map.",
+ "rimling": "Locate dangerous predators or valuable wildlife on the map using find_things, and mark targets for hunting with designate. Restrict pawn movement with set_allowed_area to protect colonists from manhunters, and direct combat defense using draft, draft_all, take_cover, and attack when carnivores threaten the base.",
+ "keyDefs": [
+  "TyrannosaurusRex",
+  "Yutyrannus",
+  "Carnotaurus",
+  "Allosaurus",
+  "Spinosaurus",
+  "Baryonyx",
+  "Ankylosaurus",
+  "Minmi",
+  "Brachiosaurus",
+  "Brontosaurus"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

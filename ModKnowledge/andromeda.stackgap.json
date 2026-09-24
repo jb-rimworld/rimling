@@ -10,11 +10,13 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "designed to carefully set up your storages",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds fine-grained controls to set upper capacity limits and gaps on stockpile stacks.",
+ "rimling": "Locate storage zones and containers with find_things or get_rooms, then view and adjust storage capacity caps and stack limits using list_gizmos and use_gizmo. Global storage upper bounds can be inspected with get_mod_settings.",
+ "settings": "Configures global storage upper bound limits and stack gap hauling behavior.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

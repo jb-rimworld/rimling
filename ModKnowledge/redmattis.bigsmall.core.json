@@ -10,11 +10,46 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Big and Small",
+  "BS Genes",
+  "Big & Small Genes"
+ ],
+ "category": "content",
  "size": "large",
- "summary": "This mod adds a whole bunch of Biotech Genes, Traits, and a few related items. If you want races, factions, etc.",
- "rimling": "Automatic entry from the mod files: list_defs mod=redmattis.bigsmall.core shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "summary": "Biotech gene expansion adding about 290 genes (size changes, morphing, abilities), traits, xenotypes, serums and mechanical body frames.",
+ "guide": "What it changes: adds a large Biotech gene library, including body size genes (giants and tiny pawns with scaled carry capacity, melee and food need), metamorphosis genes that swap xenotypes on triggers (age, day/night, pregnancy), undead and demonic xenotypes (Returned, Succubus, Imp, Hellguard, Frost Jotun) and new abilities like acid spray, devour and regenerate. The separate Big and Small Races mod adds races and factions; this core mod is genes, traits and items. Requires Biotech and Better Prerequisites.\n\nHow to start:\n- Genes come the vanilla way: gene extraction, genepacks, gene assembler. Many of these genes appear in genepacks and on xenotype pawns you meet.\n- Research experimental gene tools (BS_GeneScience), then experimental archite gene tools (BS_ArchiteGeneScience) for serums and gene-altering items; animal size serums (BS_AnimalGrowthSerums) resize animals; mad science field testing (BS_MadScienceField) unlocks gadgets like the shrink-ray mini-turret (BMAD_ShrinkTurret).\n- Mechanical frame surgeries (TITAN, OGRE, JOTUN, Bouncer, Roomba, Mechanic) turn pawns into androids/mech-bodied pawns; queue them like operations.\n\nKey mechanics:\n- Size affects carrying, melee reach, food and bed/apparel fit; large pawns eat much more. Bulk large meals (BS_CookLargeMealSimple, BS_CookLargeMealSimpleBulk) help.\n- Morph genes change a pawn's xenotype when a condition triggers; this can remove or add genes unexpectedly.\n- Undead xenotypes may not eat, sleep or age normally; check needs per pawn.\n- Pilot genes/equipment let small pawns pilot larger ones (Eject Pilot ability).\n\nPitfalls:\n- Very oversized pawns may not fit normal apparel; tiny pawns do little hauling.\n- Gene metabolism still limits combos. Read a gene's description before implanting.\n- Mod settings allow tuning size scaling and many features; defaults are sane.",
+ "rimling": "- get_pawn shows genes, size and xenotype; use it before assigning heavy hauling or melee roles (large pawns haul/fight better).\n- set_research BS_GeneScience then BS_ArchiteGeneScience when the colony does gene work; BS_AnimalGrowthSerums for animal-focused colonies.\n- add_bill BS_CookLargeMealSimpleBulk at the stove for giant pawns' food needs.\n- add_operation for frame surgeries (e.g. BATR_Install_Titan_Frame) only with player consent; these are drastic.\n- Place BMAD_ShrinkTurret with place_blueprints for defence.\n- Gene assembly itself uses the vanilla gene assembler window; use ui_* fallback or ask the player.",
+ "keyDefs": [
+  "BS_GeneScience",
+  "BS_ArchiteGeneScience",
+  "BS_AnimalGrowthSerums",
+  "BS_MadScienceField",
+  "BMAD_ShrinkTurret",
+  "BS_CookLargeMealSimple",
+  "BS_CookLargeMealSimpleBulk",
+  "BATR_Install_Titan_Frame",
+  "BATR_Install_Ogre_Frame",
+  "BATR_Install_Jotun_Frame",
+  "BATR_Install_MechanicFrame",
+  "BATR_Install_PilotingEquipment",
+  "InstallBS_IndestructibelApparel",
+  "BS_FrostJotunInBlue",
+  "VU_Returned",
+  "VU_Succubus",
+  "VU_Imp",
+  "BS_Regenerate",
+  "BS_EjectPilot",
+  "BS_WomanInBlueJoin"
+ ],
+ "tabs": [
+  "Research",
+  "Gene assembler (vanilla)",
+  "Mod settings: Big and Small"
+ ],
+ "settings": "Mod settings tune size scaling effects and toggle many features; defaults are fine for most games.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

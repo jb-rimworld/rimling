@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "ow.ru.vie",
+ "name": "Vanilla Ideology Expanded Russian Language Pack",
+ "workshopId": "2569397678",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-08",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "translation",
+ "size": "small",
+ "summary": "Russian language pack for various modules of the Vanilla Ideology Expanded series.",
+ "rimling": "Translation pack with no active buildings or commands to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "vfme.caravanpacks",
+ "name": "VFME - Caravan Packs!",
+ "workshopId": "2255432128",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-06-16",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Caravan Packs"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds visual pack textures and pack animal capabilities to 23 core animals and numerous modded creatures.",
+ "rimling": "Rimling can form trade and travel caravans using caravans with newly enabled pack animals, and verify animal gear and pack capacities using get_pawn.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "sbz.neatstoragefridge",
+ "name": "[sbz] Fridge",
+ "workshopId": "3486264784",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-04",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "sbz fridge"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds dedicated refrigerated storage units, including corpse fridges, to cleanly preserve food and bodies without massive freezers.",
+ "rimling": "Place cold storage blueprints using place_blueprints with defs like sbz_CorpseFridge. Monitor stored nutrition and corpses using find_things, and manage storage settings through standard zone or gizmo commands.",
+ "keyDefs": [
+  "sbz_CorpseFridge"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

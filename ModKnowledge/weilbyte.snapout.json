@@ -23,6 +23,7 @@
  "rimling": "Rimling can monitor pawn mental breaks using get_alerts or get_colonists and ensure pawns with high social skill are assigned to warden work using set_work_priorities. Calming success chances, cooldowns, and non-faction targets can be checked or adjusted using get_mod_settings and set_mod_setting.",
  "settings": "Settings allow configuring calming success formulas, cooldown durations, catharsis thoughts, and whether pawns can calm aggressive pawns or visiting traders.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

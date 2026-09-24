@@ -10,11 +10,33 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "large",
- "summary": "Events expanded for kiiro race, add specific events and new interactions related to kiiro faction. Should be load after kiiro race mod.",
- "rimling": "Automatic entry from the mod files: list_defs mod=ancot.kiirostoryeventsexpanded shows its things; buildable ones work with place_blueprints; set_research for its research; get_mod_settings shows its options.",
+ "aliases": [
+  "Kiiro Story"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands the Kiiro race experience with multi-tiered visiting merchants, rent mechanics, and numerous faction-specific events and quests.",
+ "guide": "This mod enhances colonies playing with or hosting the Kiiro race by introducing deep mercantile interactions and dynamic story incidents.\n\nKey additions:\n- Dynamic Merchants & Rent: Merchants visit or establish themselves, requiring commerce infrastructure like the Kiiro merchant cash register (Kiiro_Cashier). As merchants operate, events like Merchant pays rent (Kiiro_MerchantRent) trigger, scaling with merchant inventory capacity.\n- Merchant Tab: A dedicated Merchant main tab (Kiiro_Merchant) lets you manage visiting traders, multi-level merchants, and commercial agreements.\n- Faction Events & Wanderers: Adds diverse incidents including Kiiro wanderers joining (KiiroWandererJoin), relative joins (KiiroRelativeJoin), beggars (Kiiro_GiveQuest_Beggars), orphan refugees (Kiiro_Refugee_Baby), mineral discoveries, and friendly raid reinforcements.\n- Progression: Complete the Kiiro furniture (Kiiro_Furniture) research to unlock essential decorative and commercial furniture required to host upscale traders.",
+ "rimling": "Check research progress with get_research and set Kiiro_Furniture via set_research. Place the commercial cash register using place_blueprints with defName 'Kiiro_Cashier', inspect merchant transactions using ui_layout/ui_click on the Kiiro_Merchant tab, and review config options with get_mod_settings.",
+ "keyDefs": [
+  "Kiiro_Cashier",
+  "Kiiro_Furniture",
+  "Kiiro_Merchant",
+  "KiiroWandererJoin",
+  "KiiroRelativeJoin",
+  "Kiiro_GiveQuest_Beggars",
+  "Kiiro_Refugee_Baby",
+  "Kiiro_Mineral_Discovery",
+  "Kiiro_NewSettlement_Establish",
+  "Kiiro_RaidFriendly_CallForAid",
+  "Kiiro_MerchantRent"
+ ],
+ "tabs": [
+  "Kiiro_Merchant"
+ ],
+ "settings": "Settings in Kiiro_Event.KiiroEventSettings allow adjusting event frequency and merchant behavior.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

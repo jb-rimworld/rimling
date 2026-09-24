@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "vin.warehouse.storage",
+ "name": "Warehouse Storage",
+ "workshopId": "3519963835",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-12",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Converts ancient ruin props into functional item storage containers using the Adaptive Storage Framework.",
+ "rimling": "Construct usable storage units such as the Vin_FR roller fridge using place_blueprints. Inspect stored goods using find_things and configure item storage filters using set_policy.",
+ "keyDefs": [
+  "Vin_FR"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

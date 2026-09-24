@@ -11,11 +11,20 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Fish Traps"
+ ],
+ "category": "content",
  "size": "small",
- "summary": "Add-on for Vanilla Fishing Expanded. Adds production buildings to catch fish over time.",
- "rimling": "Automatic entry from the mod files: list_defs mod=warlocksforge.fishtraps shows its things; buildable ones work with place_blueprints; set_research for its research; get_mod_settings shows its options.",
+ "summary": "An add-on for Vanilla Fishing Expanded that adds passive fish traps and nets to harvest fish over time.",
+ "rimling": "Research WFFT_FishTrap and WFFT_FishNet using set_research, then place the WFFT_FishTrap and WFFT_FishNet structures over water using place_blueprints.",
+ "keyDefs": [
+  "WFFT_FishTrap",
+  "WFFT_FishNet"
+ ],
+ "settings": "Includes configurable capture rates and mod options via get_mod_settings.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

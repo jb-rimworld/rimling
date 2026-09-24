@@ -13,10 +13,13 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
+ "aliases": [
+  "Room Sense"
+ ],
+ "category": "ui",
  "size": "small",
- "summary": "Toggleable panels to show relevant room stats, such as beauty, cleanliness, etc, over appropriate rooms using graphical meters and optionally a coloured overlay.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Provides toggleable visual meters and color overlays displaying room beauty, cleanliness, impressiveness, and space.",
+ "rimling": "Pure UI overlay mod for displaying room stats visually; Rimling evaluates room metrics directly using get_rooms and does not need to toggle or interact with the overlay panels.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "rooandgloomy.yuranracemod",
+ "name": "Yuran race",
+ "workshopId": "2844129100",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-17",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Yuran"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds the Yuran, an all-female rabbit-eared demi-human race centered around Shinto-style shrine miko traditions, nature magic, and spirit summons.",
+ "guide": "The Yuran are an all-female rabbit race that relies on miko bloodlines, ancestral cherry tree worship, and spirit crafting.\n\n- Progression: Research begins at the Yuran research tree, starting with cherry tree (Yuran_TreeTech) and shrine (Yuran_BaseTech). Workbenches and decor are found in the Yuran building architect tab, including the Yuran brewery (YR_P_Brewery), sewing machine (YR_P_sewingmachine), and Yuran Smithy (YR_P_Smithy).\n- Shrines & Prayers: Construct Yuran Shrines (YR_Shine), torii gates (YR_Torie), and tribute boxes. Assigning pawns to the Yuran_Shine work type performs prayers that generate restorative and defensive boons. Miko wield special tactical abilities such as bondage spell (YR_bondagespell) and fatal speech (YR_CurseWords), which scale damage with custom spell stats.\n- Shikigami & Defense: Research Shikigami (Yuran_Shikigami) to manifest guardian spirits like Turtle Shikigami (YR_Shikigami_Turtle) and Raccoon Shikigami (YR_Shikigami_Raccoon). Fortify colonies using Yuran guardian pillars (YR_guardianpillar), bait decoy turrets (YR_DecoyTurret), and specialized window coolers or vents.\n- Production: Craft unique food like dango and rice balls, process Hanakoji sake, and use decolorization or dyeing bills to tailor traditional Yuran garments.",
+ "rimling": "Rimling can place Yuran blueprints from the Yuranbuilding tab (such as YR_Shine, YR_Torie, and YR_P_sewingmachine), assign pawns to the Yuran_Shine work type via set_work_priorities, add cooking and tailoring bills, and command miko combat abilities using pawn gizmo tools.",
+ "keyDefs": [
+  "YR_Shine",
+  "YR_Torie",
+  "YR_P_Brewery",
+  "YR_P_sewingmachine",
+  "YR_P_Smithy",
+  "YR_guardianpillar",
+  "YR_DecoyTurret",
+  "Yuran_BaseTech",
+  "Yuran_TreeTech",
+  "Yuran_Shikigami",
+  "YR_bondagespell",
+  "YR_CurseWords"
+ ],
+ "tabs": [
+  "Yuranbuilding"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

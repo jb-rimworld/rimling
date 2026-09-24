@@ -10,11 +10,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "ui",
  "size": "small",
- "summary": "This mod adds a more advanced planning menu. Features - Draw colored designations, such as walls, doors, objects and floors - Use different shapes, e.g.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Greatly enhances the planning architect menu with colored planning shapes, lines, grids, cut-and-paste capabilities, and persistent markers.",
+ "rimling": "While Rimling relies on native tools like plan_rooms and place_blueprints, planning defaults and display options can be viewed and configured with get_mod_settings and set_mod_setting.",
+ "tabs": [
+  "PlanningExtended"
+ ],
+ "settings": "PlanningExtended.Settings.PlanningSettings configures undo and redo history limits, designation persistence, designator visibility, and default drawing behaviors.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

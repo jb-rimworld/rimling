@@ -22,6 +22,7 @@
  "summary": "Significantly increases item stack limits across configurable resource categories, drastically reducing the physical footprint required for storage.",
  "rimling": "Passive storage overhaul with no direct tools to operate, though you can use create_zone to designate smaller stockpiles and check item storage using find_things and get_rooms.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

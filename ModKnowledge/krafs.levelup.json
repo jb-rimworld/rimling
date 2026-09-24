@@ -20,6 +20,7 @@
  "rimling": "Purely informational UI and audio notifications with nothing to operate directly, though preferences can be checked using get_mod_settings.",
  "settings": "Notable settings allow configuring sound effects, animation flecks, and skill level thresholds that trigger alerts.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

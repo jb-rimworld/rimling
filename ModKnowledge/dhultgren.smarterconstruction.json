@@ -21,6 +21,7 @@
  "summary": "Improves pawn construction pathfinding to prevent builders from trapping themselves behind walls or blocking unfinished structures.",
  "rimling": "Passive AI improvement requiring no direct operation. Rimling can lay down dense structural plans with place_blueprints or build_room without needing manual micromanagement to avoid trapped builders.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

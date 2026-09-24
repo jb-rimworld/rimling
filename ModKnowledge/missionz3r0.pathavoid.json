@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "missionz3r0.pathavoid",
+ "name": "Path Avoid",
+ "workshopId": "3328743204",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-09-10",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables designating map areas that pawns will prefer or avoid during pathfinding without blocking travel entirely.",
+ "rimling": "Rimling can track colonist paths using get_pawn and get_overview, but path preference markers are applied via map designators under the Pathing architect tab.",
+ "tabs": [
+  "Pathing"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

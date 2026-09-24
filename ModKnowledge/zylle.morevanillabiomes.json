@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "zylle.morevanillabiomes",
+ "name": "More Vanilla Biomes",
+ "workshopId": "1931453053",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-02",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "MVB"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds ten vanilla-friendly biomes such as Marsh, Stormy Savanna, Coastal Dunes, Sandbar, Alpine Meadow, Desert Oasis, Ice Floes, Cloud Forest, Badlands, and Glacial Shield.",
+ "guide": "Each biome features unique plant density, soil fertility, predator frequency, and temperature ranges. Plan room layout and heating/cooling around biome quirks: Alpine Meadow offers great farming but severe winters, whereas Desert Oasis provides isolated fertile pockets and Sandbar/Ice Floes offer harsh survival challenges.",
+ "rimling": "Observe map conditions and biomes via get_overview, check for local resources using find_things, and designate farming or building zones appropriate to the biome using create_zone and place_blueprints.",
+ "settings": "Allows tweaking biome appearances and weights using VanillaBiomes.BiomeSettings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

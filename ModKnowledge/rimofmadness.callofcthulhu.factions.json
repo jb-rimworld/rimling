@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "packageId": "rimofmadness.callofcthulhu.factions",
+ "name": "Call of Cthulhu - Factions",
+ "workshopId": "764375772",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-28",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Call of Cthulhu Factions",
+  "CoC Factions"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Adds three Lovecraftian factions: The Agency, Coastal Fishing Towns, and the Lost Platoon, alongside themed apparel, weapons, and Innsmouth genes.",
+ "guide": "Coastal Fishing Towns offer nautical gear like harpoons and flare guns, while The Agency features stylish trench coats, bowler hats, and revolvers. You can unlock craftable faction gear by researching occupational clothing (ROM_OccupationClothing) and riot combat gear (ROM_MERFOutfits). Be cautious when dealing with coastal dwellers carrying distinctive Innsmouth genetic mutations.",
+ "rimling": "Use set_research for ROM_OccupationClothing and ROM_MERFOutfits, and queue production using add_bill with recipes like MakeAmmo_Harpoon and MakeAmmo_Flare. Check faction standings with get_overview and handle trading interactions via trade.",
+ "keyDefs": [
+  "ROM_AgencySymbolFloorPainting",
+  "ROM_OccupationClothing",
+  "ROM_MERFOutfits",
+  "MakeAmmo_Harpoon",
+  "MakeAmmo_Flare",
+  "ROM_LostPlatoon",
+  "ROM_Townsfolk",
+  "ROM_TheAgency",
+  "ROM_InnsmouthLook_Ears",
+  "ROM_InnsmouthLook_Jaw",
+  "ROM_InnsmouthLook_Hands",
+  "ROM_InnsmouthLook_Eyes"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

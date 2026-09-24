@@ -23,6 +23,7 @@
  "rimling": "Inspect colonist Shooting and Intellectual skills using get_pawn or get_colonists to man mortars with your most capable pawns. Use get_mod_settings to verify how accuracy calculations and targeting preview options are configured.",
  "settings": "Notable settings allow adjusting how Intellectual and Shooting skills affect accuracy, weather penalties, target leading, and trajectory previews.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -10,10 +10,21 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
- "size": "medium",
- "summary": "-License- Contact LTS for any inquiries.",
- "rimling": "Automatic entry from the mod files: list_defs mod=limetreesnake.systems shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "aliases": [
+  "LTS Systems"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "Core framework that provides shared backend logic, custom work types, and dedicated architect categories for the [LTS] mod collection.",
+ "rimling": "Framework mod with no standalone structures to place; manage the modded LTS_Tasks work type using set_work_priorities and inspect configuration using get_mod_settings.",
+ "keyDefs": [
+  "LTS_Tasks"
+ ],
+ "tabs": [
+  "LTSFurniture",
+  "LTSStructure"
+ ],
+ "settings": "Contains general configuration toggles and system options for dependent LTS mod modules.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

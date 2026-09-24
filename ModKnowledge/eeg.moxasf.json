@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "eeg.moxasf",
+ "name": "Medieval Overhaul: Adaptive Storage",
+ "workshopId": "3425601715",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-20",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "MO ASF",
+  "MO Adaptive Storage"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Integrates Adaptive Storage Framework mechanics into Medieval Overhaul, giving MO storage containers dynamic visuals based on stored items.",
+ "guide": "Medieval Overhaul: Adaptive Storage bridges Medieval Overhaul (MO) and Adaptive Storage Framework (ASF).\n\nKey features:\n- Upgrades Medieval Overhaul storage containers (crates, barrels, racks, and pallets) to dynamically show their contents visually based on the items placed inside.\n- Adds a dedicated architect category EEG_MOxASFStorage for easy placement of medieval-themed adaptive containers.\n- Helps organize medieval storehouses while keeping storage compact and aesthetically immersive.\n\nTips:\n- Requires both Medieval Overhaul and Adaptive Storage Framework loaded beforehand.\n- Group containers by category (e.g. food barrels in cold cellars, weapon racks in armories) to maximize storage density and visual feedback.",
+ "rimling": "Rimling can plan and place MO adaptive storage buildings via place_blueprints in designated storehouse rooms and monitor storage capacity using get_rooms and find_things. Settings can be inspected using get_mod_settings.",
+ "keyDefs": [
+  "EEG_MOxASFStorage"
+ ],
+ "tabs": [
+  "EEG_MOxASFStorage"
+ ],
+ "settings": "Includes mod settings for Adaptive Storage display behavior and configurations under MedievalOverhaulAdaptiveStorage_ModSettings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

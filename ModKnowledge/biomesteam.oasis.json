@@ -12,10 +12,26 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Biomes Oasis"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "In the vast, merciless desert, there exist small spots of life and color. Areas rich in groundwater, or where the rainwater pools together in sufficient quantities to support a thriving and unique ecosystem: The Chromatic Oasis!",
- "rimling": "Automatic entry from the mod files: list_defs mod=biomesteam.oasis shows its things; buildable ones work with place_blueprints.",
+ "summary": "Introduces the Chromatic Oasis biome, providing lush, groundwater-fed desert sanctuaries teeming with specialized wildlife and flora.",
+ "guide": "Establish the colony hub around the fertile water pocket while managing extreme desert temperatures on the periphery. Prioritize foraging local vegetation and securing animal enclosures near the water source. Take precautions when hunting, as aggressive desert fauna like BMT_Tarimtula and predatory BMT_Sandstalker pose serious threats to lone colonists.",
+ "rimling": "Use find_things to locate oasis wildlife such as BMT_DuneStrider or BMT_GemScorpion for hunting and taming. Direct colonists using designate to harvest local plants or mine resources, and draft pawns to neutralize threats from venomous BMT_Tarimtula or BMT_Sandstalker.",
+ "keyDefs": [
+  "BMT_Scarab",
+  "BMT_DuneStrider",
+  "BMT_Tarimtula",
+  "BMT_Tamarin",
+  "BMT_GemScorpion",
+  "BMT_Heron",
+  "BMT_OrchidOkapi",
+  "BMT_PalmWarbler",
+  "BMT_Sandstalker",
+  "BMT_Sunsnake"
+ ],
  "compat": {
   "status": "untested"
  }

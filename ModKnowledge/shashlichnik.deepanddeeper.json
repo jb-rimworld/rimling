@@ -9,11 +9,17 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "medium",
- "summary": "Out of steel? Neighbours not selling components?",
- "rimling": "Automatic entry from the mod files: list_defs mod=shashlichnik.deepanddeeper shows its things; buildable ones work with place_blueprints.",
+ "summary": "Introduces subterranean mining expeditions where colonists delve into underground cave maps to extract ores and resources.",
+ "guide": "Place a cave entrance (ShashlichnikCaveEntrance) to generate and access subterranean cave maps filled with rich ore veins. Dispatch well-equipped mining teams down into the caverns, treating these excursions as temporary mining missions rather than permanent settlements. Prioritize mining valuable minerals while keeping a defensive watch for subterranean threats, and use the cave exit (ShashlichnikCaveExit) to transport gathered loot back up to the surface.",
+ "rimling": "Deploy ShashlichnikCaveEntrance blueprints on the surface using place_blueprints. Direct colonists inside cave layers using designate for mining and hauling, and issue draft, move_to, and attack commands to manage underground threats. Track subterranean minerals and monitor colony danger using find_things and get_alerts.",
+ "keyDefs": [
+  "ShashlichnikCaveEntrance",
+  "ShashlichnikCaveExit"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

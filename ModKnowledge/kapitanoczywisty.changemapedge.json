@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "kapitanoczywisty.changemapedge",
+ "name": "Change map edge limit",
+ "workshopId": "1546494565",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-07",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows customization or removal of the restricted map edge borders that normally prevent building or zoning close to the map boundary.",
+ "rimling": "With reduced edge limits, Rimling can place structures, walls, and zones closer to the map edge using place_blueprints, build_room, and create_zone. Query or configure the tile limits using get_mod_settings and set_mod_setting.",
+ "settings": "Settings control noBuildEdge and noZoneEdge tile distances from the map border.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "hawkwood.floorsarealmostworthless",
+ "name": "Floors Are (Absolutely) Worthless",
+ "workshopId": "2960126462",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-15",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Sets the wealth contribution of all constructed and pre-existing floors to zero, preventing extensive flooring from inflating raid sizes.",
+ "rimling": "Passive XML patch. You can freely use place_blueprints or build_room with high-end floors without inflating colony raid strength checked by get_overview.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

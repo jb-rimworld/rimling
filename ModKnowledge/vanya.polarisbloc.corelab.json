@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "vanya.polarisbloc.corelab",
+ "name": "Polarisbloc - Core LAB",
+ "workshopId": "1500244593",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-30",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Polarisbloc Core LAB",
+  "Polarisbloc"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds high-tech Polarisbloc medical supplies, advanced bionic chips, and unique surgeries including scar removal and gender changing, alongside utility buildings.",
+ "guide": "Start by researching PolarisSecretArchives to unlock access to specialized medical projects. Craft wonder drugs like combined antibiotics or receptor antagonists to quickly cure serious diseases or curb drug addictions. Build the PolarisThermostat to stabilize room temperatures and the PolarisMendingShelf to automatically repair colonist gear. Use surgical programs to cure persistent scars or install performance-enhancing chips like psionwire and combat chips.",
+ "rimling": "Queue medical and chip-crafting recipes using add_bill on appropriate workbenches. Place key structures like PolarisThermostat and PolarisMendingShelf with place_blueprints. Assign medical operations like PolarisCureScars, InstallPolarisCombatChip, or InstallPolarisPsionwire using add_operation.",
+ "keyDefs": [
+  "PolarisShipReactor",
+  "PolarisThermostat",
+  "PolarisMendingShelf",
+  "PolarisNanoRepairHazeGenerator",
+  "PolarisSecretArchives",
+  "PolarisDrugFormula",
+  "PolarisAntibioticProduction",
+  "PolarisCureScarsSurgery",
+  "PolarisCureScars",
+  "InstallPolarisCombatChip",
+  "InstallPolarisPsionwire"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

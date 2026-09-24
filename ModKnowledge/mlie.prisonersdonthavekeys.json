@@ -13,11 +13,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Prisoners Don't Have Keys"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "https://img.litet.net/logos/Self-Info.png I found it odd that prisoners could open doors when escaping when fleeing raiders cannot. So this mod makes prisoner having to bash doors when escaping as well.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Prevents escaping prisoners from opening locked doors, forcing them to physically bash through doors to escape.",
+ "rimling": "This mod operates passively with no direct Rimling actions required. Escaping prisoners and rioting pawns will naturally be slowed down by locked doors during break attempts.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

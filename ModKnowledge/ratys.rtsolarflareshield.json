@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "ratys.rtsolarflareshield",
+ "name": "RT Solar Flare Shield",
+ "workshopId": "728315620",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds a researchable magnetic shield that protects colony electronics from solar flares and EMI events at the cost of massive heat generation.",
+ "guide": "Research solar flare shielding (ResearchProject_RTMagneticShield) on the RT Mods research tab. Construct the magnetic shield (Building_RTMagneticShield) in a well-ventilated or actively cooled area with reliable power. When a solar flare or EMI event triggers, the shield absorbs the disturbance but dissipates immense amounts of heat, easily causing extreme heatstroke or combustion if enclosed in an uncooled room.",
+ "rimling": "Queue the shield project using set_research with ResearchProject_RTMagneticShield. Order construction using place_blueprints with Building_RTMagneticShield, and inspect shield status or toggles using list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "Building_RTMagneticShield",
+  "ResearchProject_RTMagneticShield"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "tixiv.whoshotmylegoff",
+ "name": "Who shot my leg off?",
+ "workshopId": "3491552121",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-13",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Displays the original combat battle log entry and date on hediffs and scars permanently, showing exactly what caused an injury.",
+ "rimling": "Passive UI addition; inspect colonist health histories and old wounds using get_pawn without needing to check purged battle logs.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

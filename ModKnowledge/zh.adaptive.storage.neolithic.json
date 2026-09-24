@@ -11,11 +11,12 @@
   "1.6",
   "1.7"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "Adaptive Storage系列 简繁汉化。",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Chinese Simplified and Traditional language translation for the Adaptive Storage Neolithic mod.",
+ "rimling": "This is a passive language translation pack. Rimling has no specific tools to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

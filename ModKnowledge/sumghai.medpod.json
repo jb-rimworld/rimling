@@ -10,11 +10,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "medium",
- "summary": "Adds advanced regenerative medical beds capable of treating virtually every injury and disease.",
- "rimling": "Automatic entry from the mod files: list_defs mod=sumghai.medpod shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds high-tech medical pods that automatically scan and regenerate colonists to treat virtually all injuries, chronic conditions, and diseases.",
+ "guide": "Unlock the pods by researching Accelerated Cellular Regeneration. Build the MedPod in an accessible hospital with a stable, high-capacity power grid. When pawns suffer severe disease, lost limbs, or traumatic injuries, order them to enter the MedPod; it will rapidly treat the pawn until fully stabilized.",
+ "rimling": "Queue the research project AcceleratedCellularRegeneration using set_research. After construction, use get_pawn and get_colonists to monitor health, and assign critically injured colonists to treatment pods or use use_gizmo if manual activation is required.",
+ "keyDefs": [
+  "AcceleratedCellularRegeneration"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -11,11 +11,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Bed Rest For Food Poisoning"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "If you're constantly vomitting and can barely move, would you go hunting? No, you would rest in bed.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Makes colonists treat food poisoning as an affliction worthy of bed rest, keeping them resting rather than vomiting across the map while attempting to work.",
+ "rimling": "Rimling can manage bed rest priorities using set_work_priorities and check colonist food poisoning severity through get_pawn to ensure sick pawns stay in bed.",
+ "settings": "Allows adjusting the food poisoning severity threshold that triggers pawns to prioritize resting in bed.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

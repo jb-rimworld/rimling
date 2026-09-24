@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.undergroundpowerconduits",
+ "name": "Underground Power Conduits",
+ "workshopId": "1735421319",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-05-05",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds underground power conduits that are hidden and protected from fire and explosions at the cost of significantly higher construction labor.",
+ "rimling": "Discover the underground conduit defName via list_defs with mod owlchemist.undergroundpowerconduits, then order installation using place_blueprints. Prioritize colonist construction labor with set_work_priorities to accommodate the ten-fold work requirement.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

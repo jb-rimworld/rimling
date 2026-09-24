@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "isorex.pawneditor",
+ "name": "Pawn Editor",
+ "workshopId": "3219801790",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-10",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Pawn Editor"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Provides an in-game and character creation editor to customize pawn traits, appearance, backstories, and heal injuries.",
+ "rimling": "Rimling cannot directly execute pawn edits through standard gameplay commands, but can view pawn data via get_pawn and get_colonists. Check configuration using get_mod_settings to see if point limits or silver costs are enforced.",
+ "settings": "Notable settings include options for point limits, requiring silver for edits, toggling the in-game dev button, and hiding specific factions.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

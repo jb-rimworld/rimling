@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "mlie.smartervisitors",
+ "name": "Smarter Visitors",
+ "workshopId": "3012491521",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Delays visitor groups from leaving during dangerous conditions like raids, extreme weather, medical rest, or UV sensitivity, and provides a designated gathering spot for guests.",
+ "rimling": "Place a SmarterChillSpot in safe dining or recreation areas using place_blueprints so visitors gather away from hazards. Monitor incoming visitor departure requests via get_alerts and get_letters when threats or wounded pawns delay their exit.",
+ "keyDefs": [
+  "SmarterChillSpot"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

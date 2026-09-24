@@ -19,6 +19,7 @@
  "summary": "Allows colonists to save defensive formations and run to their assigned defensive positions upon command with a single hotkey or button press.",
  "rimling": "While Rimling can directly draft and position colonists using draft, draft_all, move_to, and take_cover during raids, pawns can also execute saved positions via gizmos using list_gizmos and use_gizmo.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

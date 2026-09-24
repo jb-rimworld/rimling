@@ -9,10 +9,14 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
+ "aliases": [
+  "Infusion"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "Extra equipment randomization for weapons and apparels.",
- "rimling": "Automatic entry from the mod files: list_defs mod=latta.infusion shows its things; buildable ones work with place_blueprints.",
+ "summary": "Adds RPG-style random infusions and tier prefixes to weapons and apparel, granting unique stat modifiers and combat bonuses.",
+ "guide": "Infused weapons and apparel drop from raiders, quests, and traders with randomized affix bonuses and tier ratings. Check dropped equipment stats before assigning them to colonists to maximize combat effectiveness and work speed. Watch out for enemy combatants spawning with high-tier weapon infusions during raids.",
+ "rimling": "Inspect pawn equipment and stats using get_colonists or get_pawn to evaluate active infusions. Search for dropped or stored infused gear with find_things, and set colonist outfit rules using set_policy.",
  "compat": {
   "status": "untested",
   "notes": "Patches some of the same game methods as Rimling (Verse.Pawn_HealthTracker::MakeDowned (Postfix)); no conflict seen so far. The mod does not list RimWorld 1.6 as supported."

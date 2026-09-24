@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "arylice.rimworld.automaticstumpchopping",
+ "name": "[ARY] Automatic Stump Chopping [1.5 - 1.6]",
+ "workshopId": "3357749890",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-11",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Automatic Stump Chopping"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Automatically designates tree stumps and newly blighted plants for cutting so pawns immediately clear them after tree chopping or blight outbreaks.",
+ "rimling": "Runs passively in the background without requiring manual intervention, though Rimling can view and adjust automation toggles using get_mod_settings and set_mod_setting.",
+ "settings": "Allows configuring whether to auto-chop stumps, auto-cut blighted plants, auto-harvest fully grown trees or crops, and toggle felling visual effects.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

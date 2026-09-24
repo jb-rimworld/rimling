@@ -40,7 +40,7 @@
  "settings": "Has a Mod Settings page for the framework plus a separate one for MVCF (multi-verb combat); VE content mods may add their own sections to the framework settings.",
  "compat": {
   "status": "ok",
-  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); Verse.GameComponentUtility::LoadedGame (Postfix); Verse.GameComponentUtility::StartedNewGame (Postfix)); no conflict seen so far."
  }
 }

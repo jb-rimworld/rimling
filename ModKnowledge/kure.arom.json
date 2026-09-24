@@ -12,11 +12,31 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "RoM Class Expansion",
+  "Kure's class pack"
+ ],
+ "category": "content",
  "size": "large",
- "summary": "Version 1.64 A class expansion pack for Rimworld of Magic!",
- "rimling": "Automatic entry from the mod files: list_defs mod=kure.arom shows its things; buildable ones work with place_blueprints.",
+ "summary": "Class expansion pack for Rimworld of Magic that adds many new magic and might classes with their abilities, traits, hediffs, traps and magical buildings.",
+ "guide": "This is an add-on for Rimworld of Magic (Torann's mod); it does nothing on its own. It adds a large number of new classes (as traits), each with its own ability tree (TMAbilityDef), custom powers, autocast conditions and many hediffs.\n\nHow it works:\n- A pawn gains a class via its class trait (at generation or by using a class tome/scroll from RoM). Class abilities appear as gizmos when the pawn is selected/drafted and level up with experience.\n- Skill points are spent in RoM's Mage/Fighter character tab.\n- Autocast: many abilities can autocast based on conditions; configure in the RoM class tab.\n\nBuildings and traps (placed mainly by abilities of engineer/trapper-style classes):\n- Traps: Explosive Trap (TM_ExplosiveTrapBD), Flame Trap (TM_FlameTrapBD), Stun Trap (TM_StunTrapBD), Proximity Mine (TM_ProximityChargeBD), Mini Mine (TM_MiniMineBD), The Big One (TM_BarrelBombBD); higher tiers use suffix _I/_II/_III.\n- Utility: Mining Explosive (TM_MiningExplosiveBD) for fast mining, Magelight (TM_ArchitectLightBD), Lucky Lantern (TM_LuckyLanternBD).\n\nPlaying with it:\n- Mixed colonies benefit from assigning roles: healers on Doctor, fighters on defense, utility classes on mining/construction.\n- Keep mana/stamina in mind; abilities fail when resources are empty.\n\nPitfalls:\n- Requires Rimworld of Magic loaded before it.\n- Very many defs; heavy load time and possible balance swings.\n- Traps placed by abilities can hurt your own pawns and animals if placed on paths.",
+ "rimling": "- get_pawn / get_colonists to read class traits and hediffs; recommend work priorities matching the class (set_work_priorities).\n- list_gizmos + use_gizmo on a drafted pawn to trigger class abilities in combat (draft, then use).\n- find_things for placed traps like TM_ExplosiveTrapBD, TM_FlameTrapBD, TM_StunTrapBD to check that they are not on traffic paths; use manage_area/set_allowed_area to keep colonists away.\n- Suggest TM_MiningExplosiveBD for ore veins.\n- Skill point spending and autocast config live in RoM's class tab: needs the player or ui_layout/ui_click.",
+ "keyDefs": [
+  "TM_ExplosiveTrapBD",
+  "TM_FlameTrapBD",
+  "TM_StunTrapBD",
+  "TM_ProximityChargeBD",
+  "TM_MiniMineBD",
+  "TM_BarrelBombBD",
+  "TM_MiningExplosiveBD",
+  "TM_ArchitectLightBD",
+  "TM_LuckyLanternBD"
+ ],
+ "tabs": [
+  "Rimworld of Magic class tab (Mage/Fighter)"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

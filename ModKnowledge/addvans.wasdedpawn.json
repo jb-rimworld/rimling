@@ -9,11 +9,13 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Mod version: 1.1 Get full control of your pawn in combat using WASDed mode. Move around using WASD, use weapons with LMB and aim with your mouse!",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Enables direct player control of drafted pawns in combat using WASD keys for movement and the mouse for aiming and shooting.",
+ "rimling": "This mod is designed for real-time manual player keyboard and mouse control, so Rimling cannot directly drive WASD movement. Rimling should continue issuing automated tactical commands using draft, move_to, and attack, and can inspect or tweak combat parameters using get_mod_settings.",
+ "settings": "Configures pawn movement speed multipliers, camera follow speed, zoom limits, aiming restrictions, arm exhaustion, and arcade versus vanilla playstyles.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

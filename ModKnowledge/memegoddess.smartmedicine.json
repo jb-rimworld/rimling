@@ -13,11 +13,17 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "large",
- "summary": "Doctors will use medicine from their inventory. What a concept!",
- "rimling": "Automatic entry from the mod files: list_defs mod=memegoddess.smartmedicine shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "aliases": [
+  "Smart Medicine"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Smarter medical AI allowing doctors to use medicine from pawns' inventories, share reservations, downgrade medicine when sufficient, and tend in the field.",
+ "guide": "Smart Medicine revamps doctor tending AI without requiring complex manual micromanagement.\n\nKey behaviors:\n- Doctors and patients will automatically pull medicine directly out of their own inventories, pack animals, or nearby colonists rather than running across the map to a stockpile.\n- Multiple doctors can access the same stack of medicine simultaneously without reservation blocks.\n- Doctors can automatically downgrade to cheaper medicine if tending quality is already capped by skill and bed stats, saving valuable glitterworld or industrial medicine for surgeries.\n- Field tending allows emergency stabilization of downed pawns directly where they fall if no hospital beds are immediately accessible.\n- Stocking options allow pawns to carry a designated supply of medicine in their inventories at all times.",
+ "rimling": "This is primarily a passive AI modification that requires no direct orders. Doctors will intelligently tend using inventory items during draft, add_operation, or standard work priority routines. Mod behaviors (like field tending and medicine downgrade thresholds) can be tuned via get_mod_settings and set_mod_setting.",
+ "settings": "Extensively customizable via settings including useDoctorMedicine, usePatientMedicine, fieldTendingForLackOfBed, minimalMedicineForNonUrgent, and stockUp.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

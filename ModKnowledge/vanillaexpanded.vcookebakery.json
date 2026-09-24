@@ -8,11 +8,24 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "Vanilla Cooking Expanded – Decorative Baking Module introduces the world of creative baking to RimWorld, expanding your colony’s culinary artistry beyond savory meals and into the realm of sweet, hand-crafted confections. At the heart of this module lies the new Bakery Oven, where colonists can bake cookies, cupcakes, and donuts—each confection a small masterpiece of color and craftsmanship.",
- "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.vcookebakery shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "aliases": [
+  "VCE Bakery"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces decorative confection baking that lets colonists prepare cookies, cupcakes, and donuts to soothe minds and purge negative memories.",
+ "guide": "Begin by researching VCE_DecorativeBaking to access baking structures. Construct either a VCE_BakeryOven_Fueled or VCE_BakeryOven_Electric in the kitchen. Add cooking bills to prepare batter using VCE_CookCakeBatter or VCE_CookGourmetCakeBatter, then bake confections. Consume baked goods to remove severe negative thoughts after mental breaks or colony disasters.",
+ "rimling": "Rimling can initiate research with set_research on VCE_DecorativeBaking, construct baking ovens using place_blueprints with VCE_BakeryOven_Fueled or VCE_BakeryOven_Electric, and manage confection crafting queues using add_bill with VCE_CookCakeBatter and VCE_CookGourmetCakeBatter.",
+ "keyDefs": [
+  "VCE_BakeryOven_Fueled",
+  "VCE_BakeryOven_Electric",
+  "VCE_DecorativeBaking",
+  "VCE_CookCakeBatter",
+  "VCE_CookGourmetCakeBatter"
+ ],
+ "settings": "Mod settings configure memory removal strengths and confection crafting parameters.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

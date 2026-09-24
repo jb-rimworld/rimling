@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "com.yayo.combat3",
+ "name": "Yayo's Combat 3 [Adopted]",
+ "workshopId": "2513695736",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-08-10",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3"
+ ],
+ "aliases": [
+  "YC3",
+  "Yayo Combat"
+ ],
+ "category": "overhaul",
+ "size": "medium",
+ "summary": "Overhauls combat algorithms, weapon accuracy, projectile speed, and armor penetration while adding optional animations and unified ammo tiers.",
+ "guide": "Yayo's Combat 3 revamps RimWorld combat into a faster, deadlier experience while remaining much lighter and more compatible than Combat Extended.\n\nKey changes and mechanics:\n- Armor rework: Armor behaves more like a solid defense threshold. Heavy armor turns weak attacks into minor bruises or completely ricochets them, making armored pawns very resilient against low-tier weapons.\n- Accuracy and projectile speed: Bullets travel significantly faster and accuracy curves are sharpened, reducing the frustration of missing at point-blank range.\n- Ammo system: Unlike CE's granular caliber system, Yayo's Combat groups ammunition into broad tech levels (primitive, industrial, etc.) and variants (standard, fire/explosive, EMP). Pawns need ammo in inventory to fire ranged weapons.\n- Crafting: Produce ammunition at relevant crafting benches using recipes such as Make_yy_ammo_primitive or Make_yy_ammo_industrial.\n\nPitfalls:\n- Running out of ammunition mid-battle will leave ranged pawns defenseless. Always stockpile standard and specialty ammo.\n- Fighting heavily armored enemies (centipedes, marine armor) without armor-penetrating or special ammo (EMP/explosive) will result in almost zero dealt damage.",
+ "rimling": "Rimling can check ammo stockpiles with find_things and queue ammo production using add_bill on crafting spots or machining tables with recipes like Make_yy_ammo_primitive or Make_yy_ammo_industrial. During combat, use draft, move_to, and attack to position pawns effectively behind cover. Check mod toggles via get_mod_settings.",
+ "keyDefs": [
+  "Make_yy_ammo_primitive",
+  "Make_yy_ammo_primitive10",
+  "Make_yy_ammo_primitive_fire",
+  "Make_yy_ammo_primitive_fire10",
+  "Make_yy_ammo_primitive_emp",
+  "Make_yy_ammo_primitive_emp10",
+  "Make_yy_ammo_industrial",
+  "Make_yy_ammo_industrial10",
+  "Make_yy_ammo_industrial_fire",
+  "Make_yy_ammo_industrial_fire10",
+  "Make_yy_ammo_industrial_emp",
+  "Make_yy_ammo_industrial_emp10"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

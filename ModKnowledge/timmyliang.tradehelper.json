@@ -22,6 +22,7 @@
  "rimling": "UI enhancement for the trading and caravan dialogs that requires no direct tool operation, as Rimling conducts trades directly via get_trade and propose_trade. The player's configured wish list can be inspected via get_mod_settings.",
  "settings": "Allows configuring the wishList string to automatically highlight desired goods in trade screens.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

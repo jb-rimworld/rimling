@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "zylle.childrensdrawings",
+ "name": "Childrens Drawings",
+ "workshopId": "2918817041",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-12",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds over 70 new floor drawing textures for children and removes the room cleanliness penalty caused by floor drawings.",
+ "rimling": "Purely visual and passive XML patch. Rimling does not need to clean floor drawings since they no longer lower room cleanliness.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

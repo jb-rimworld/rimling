@@ -11,10 +11,28 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
+ "aliases": [
+  "MVT"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "Version: 1.94 A little mod that adds eight carefully balanced turret variations, each unique in its own way while matching the vanilla art style. Original by Paradox, updated to 1.1+ by legodude17.",
- "rimling": "Automatic entry from the mod files: list_defs mod=paradox.morevanillaturrets shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds eight balanced automated and manned turret variants matching the vanilla style to expand defensive options.",
+ "guide": "Research GunComplex and RocketComplex for inexpensive manned positions early on, then progress to MilitaryTurret and ShredderTurret for automated base defense. Set up ShredderTurretGun near close-range choke points, and position PrecisionTurretGun and VulcanCannon along long firing lines behind defensive cover. Ensure adequate power grid generation and steel stockpiles before placing heavy emplacements like DevastatorMortar.",
+ "rimling": "Unlock defense technologies like GunComplex, MilitaryTurret, ShredderTurret, and VulcanCannon using set_research. Position automated defenses like ShredderTurretGun, MilitaryTurretGun, or VulcanCannon using place_blueprints. Direct colonists to manned emplacements with move_to, and manage turret targeting or hold-fire controls via list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "GunComplex",
+  "RocketComplex",
+  "MilitaryTurret",
+  "ShredderTurret",
+  "PrecisionTurret",
+  "BlastTurret",
+  "VulcanCannon",
+  "DevastatorMortar",
+  "MilitaryTurretGun",
+  "ShredderTurretGun",
+  "PrecisionTurretGun",
+  "BlastTurretGun"
+ ],
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

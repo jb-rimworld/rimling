@@ -14,11 +14,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Prisoner Outfit"
+ ],
+ "category": "content",
  "size": "small",
- "summary": "When these prisoners aren't busy raiding your base in tattered apparel, they ought to look good in uniform. Gotta make the colony look good in front of those visitors!",
- "rimling": "Automatic entry from the mod files: list_defs mod=cp.prisoner.outfit shows its things; buildable ones work with place_blueprints.",
+ "summary": "Adds an orange jumpsuit prisoner uniform for dressing inmates and detainees.",
+ "rimling": "Queue crafting of prisoner outfits at tailoring benches using add_bill. Manage prisoner apparel assignments or strip incoming prisoners using designate or pawn operations.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

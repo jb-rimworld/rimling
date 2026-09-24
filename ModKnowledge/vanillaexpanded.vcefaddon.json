@@ -18,6 +18,7 @@
  "summary": "Expands Vanilla Fishing Expanded by adding rare modded items and special treasures to the catch table when colonists fish.",
  "rimling": "Operates passively through fishing work bills defined on Vanilla Fishing Expanded zones. Use find_things or get_overview to check newly retrieved treasure catches in colony storage zones.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

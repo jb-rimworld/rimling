@@ -22,6 +22,7 @@
  "rimling": "This is an informational interface mod with no actionable components for Rimling to operate. Label styling, formatting, and mod exclusions can be inspected or altered using get_mod_settings.",
  "settings": "Settings provide extensive options for label formatting, font styling, colors, blank lines, patch detection, Combat Extended compatibility, and mod or def type exclusions.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -12,11 +12,24 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "In times of civilization, it has always been a problem for people to secure their settlements against the hostilities of nature or man itself, as such, is the reason why people in each era have used their own wisdom to develop and devise various of kinds of fortifications to protect the inhabitants of these dangers....",
- "rimling": "Automatic entry from the mod files: list_defs mod=aoba.fortress.medieval.material shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "category": "content",
+ "size": "small",
+ "summary": "Introduces early-tech stone gathering spots, pebble collecting recipes, and masonry tables for low-tech stone construction and dry stacking.",
+ "rimling": "Unlock masonry technologies with set_research for FT_Stonestacking and FT_Stonecrushing. Place gathering spots (FT_GatheringSpot) and masonry tables (FT_TableMasonry) using place_blueprints, and add bills with add_bill for recipes like Make_FT_Pebbles to harvest and process stone.",
+ "keyDefs": [
+  "FT_Stonestacking",
+  "FT_Stonecrushing",
+  "FT_GatheringSpot",
+  "FT_TableMasonry",
+  "FT_DryStack",
+  "Make_FT_Pebbles",
+  "Make_FT_PebblesSandstone",
+  "Make_FT_PebblesGranite",
+  "Make_FT_PebblesSlate",
+  "Make_FT_PebblesLimestone"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

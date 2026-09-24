@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "zal.wmbp",
+ "name": "World Map Beautification Project (Continued)",
+ "workshopId": "3266720501",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-01",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "WMBP"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Cosmetic overhaul for the world map, adding forest graphics variants, hill sprites, and canyon rivers carved through mountains.",
+ "rimling": "Purely visual world map mod with no mechanical tools or commands to operate. Mod settings can be read or modified with get_mod_settings and set_mod_setting.",
+ "settings": "Toggle visual enhancements and default displays via BiomesKit.WMBPSettings (enabled, displayDefault).",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

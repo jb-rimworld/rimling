@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "rh2.handtohand",
+ "name": "[RH2] Hand-To-Hand",
+ "workshopId": "2556532381",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-19",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Hand-To-Hand",
+  "H2H"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds activated hand-to-hand martial abilities and finishing moves that melee pawns can trigger during close-quarters combat.",
+ "rimling": "Use list_gizmos and use_gizmo on drafted melee colonists during combat to activate special hand-to-hand maneuvers and finishing moves. Monitor pawn combat status and applied hediffs using get_pawn.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

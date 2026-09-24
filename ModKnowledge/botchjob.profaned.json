@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "botchjob.profaned",
+ "name": "The Profaned",
+ "workshopId": "3202008037",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-01-25",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds the Profaned xenotype, undead creatures, specialized profane alchemy, bone-crafting recipes, and dark rituals centered around death and souls.",
+ "guide": "Start by researching BotchJob_ProfanedBasics to unlock profane crafting, bone processing, and base structures. Build a BotchJob_ProfaneAlchemyBench to handle undead butchering (BotchJob_ButcherUndead), soul extraction (BotchJob_ExtractSoul), and soul gem ascension. Construct a BotchJob_ProfaneRitualCircle for dark rites and fortify your base with BotchJob_BloodStoneTurret defenses. Be wary of sunlight and fire vulnerabilities if playing with Profaned pawns, and defend against wandering undead attacks.",
+ "rimling": "Set research to BotchJob_ProfanedBasics, BotchJob_ProfanedAdvanced, or BotchJob_ProfaneAlchemy with set_research. Order construction of BotchJob_ProfaneAlchemyBench, BotchJob_ProfaneRitualCircle, or BotchJob_BloodStoneTurret using place_blueprints. Add bills like BotchJob_ButcherUndead and BotchJob_ExtractSoul with add_bill, and trigger pawn abilities like BotchJob_BestowCurse using list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "BotchJob_ProfaneAlchemyBench",
+  "BotchJob_ProfaneRitualCircle",
+  "BotchJob_BloodStoneTurret",
+  "BotchJob_ProfanedThrone",
+  "BotchJob_ProfanedBrazier",
+  "BotchJob_ProfanedLantern",
+  "BotchJob_ProfanedBasics",
+  "BotchJob_ProfanedAdvanced",
+  "BotchJob_ButcherUndead",
+  "BotchJob_ExtractSoul",
+  "BotchJob_AscendSoulGem"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

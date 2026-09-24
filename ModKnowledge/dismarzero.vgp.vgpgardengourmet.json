@@ -14,10 +14,28 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Garden Gourmet"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "VGP Garden Gourmet (Requires Vegetable Garden, loaded first) Garden Gourmet adds a bunch of new worktables, recipes, food based joy items, and meal items into the game. Along with new ways to preserve them.",
- "rimling": "Automatic entry from the mod files: list_defs mod=dismarzero.vgp.vgpgardengourmet shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "summary": "Adds specialized food prep tables, ovens, candy stations, and food preservation processes to expand cooking recipes and shelf-stable goods.",
+ "guide": "Research CookingI and CookingII to unlock specialized confectionery tables and industrial baking ovens. Construct processing stations like the Canningstove, Oven, and GrindStone, placing CookingTools nearby to boost overall kitchen work speed. Utilize food presses and fruit drying racks alongside salt mining to preserve food supplies and create long-lasting rations.",
+ "rimling": "Queue baking and candy technologies with set_research, and place processing structures like Oven, Canningstove, or GrindStone using place_blueprints. Add food processing orders such as Makesoymilk, Makesoycheese, or salt mining via add_bill and modify_bill. Keep track of specialty crop yields and raw ingredients using find_things and designate harvest or haul tasks.",
+ "keyDefs": [
+  "Oven",
+  "ElectricOven",
+  "HandCanningstove",
+  "Canningstove",
+  "FueledCandyTable",
+  "CandyTable",
+  "CookingTools",
+  "GrindStone",
+  "ElectricGrindStone",
+  "VG_SaltMine",
+  "CookingI",
+  "CookingII"
+ ],
  "compat": {
   "status": "untested"
  }

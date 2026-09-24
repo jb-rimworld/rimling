@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "solaris.bioreactor",
+ "name": "BioReactor",
+ "workshopId": "1564657272",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-24",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Bio Reactor"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds bioreactor pods that enclose living pawns or creatures to convert them into living chemical power sources.",
+ "guide": "Build bioreactors to harness captured raiders or unwanted creatures as continuous power generators. Assign colonists to capture and haul targets into the reactors, and ensure power conduits connect the reactors to your grid. Monitor colonist mood thoughts as imprisoning living beings in reactors may cause negative reactions.",
+ "rimling": "Locate bioreactors using find_things and check power grid outputs. Use add_operation, draft, or attack to down and secure candidates, then interact with reactors via list_gizmos and use_gizmo to control unit toggles.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

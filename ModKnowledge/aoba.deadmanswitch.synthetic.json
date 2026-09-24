@@ -9,10 +9,24 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "DMS Synthetic"
+ ],
+ "category": "content",
  "size": "small",
- "summary": "Biological evolution is an optimization process driven by survival. It may not be the best, but it must be the most adaptable to the current environment.\\n\\n We may not yet understand the tacit understanding between biological structures that has lasted billions of years, but some superficial imitation is enough to bring a lot of benefits in the field of robotics.",
- "rimling": "Automatic entry from the mod files: list_defs mod=aoba.deadmanswitch.synthetic shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "summary": "Introduces biologically-modeled synthetic automatroids that can be gestated and resurrected using a specialized constructor.",
+ "rimling": "Build the Synthetic Constructor (DMS_MechGestatorSynthetic) via place_blueprints and use add_bill to schedule gestation recipes like DMS_Make_Armiman, DMS_Make_BigSister, or DMS_Make_Maiden. Use add_bill with DMS_ResurrectSynthetic to revive lost automatroids, and inspect their status using get_colonists.",
+ "keyDefs": [
+  "DMS_MechGestatorSynthetic",
+  "DMS_Make_Armiman",
+  "DMS_ResurrectSynthetic",
+  "DMS_Make_Lady",
+  "DMS_Make_BigSister",
+  "DMS_Make_Maiden",
+  "DMS_Mech_Armiman",
+  "DMS_Mech_BigSister",
+  "DMS_Mech_Maiden"
+ ],
  "compat": {
   "status": "untested"
  }

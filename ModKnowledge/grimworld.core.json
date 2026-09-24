@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "grimworld.core",
+ "name": "GrimWorld 40,000 - Core Imperialis",
+ "workshopId": "3018671708",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-15",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "GrimWorld Core",
+  "Grimworld 40k Core"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces core Warhammer 40,000 Imperial technology, weaponry, structural defenses, advanced materials, and indoctrination chambers to strip unwavering loyalty.",
+ "guide": "Begin by researching Imperial technologies like lasguns (MPI_GW_Lasguns) and plasma reactor (GW_PlasmaReactor). Fortify your defenses using reinforced walls (GW_ReinforcedWall), imperium embrasures (GW_HOI_Embrasure), and defensive barbed wire (DefensiveBarbedWire). Set up a repair table (GW_RepairBench) to keep armor and weapons serviced, and produce structural materials like rockcrete (GW_Make_Rockcrete). Capture prisoners and place them in the indoctrination chamber (IndoctrinationChamber) to remove unwavering loyalty so they can be recruited.",
+ "rimling": "Rimling can queue research like MPI_GW_Lasguns and GW_PlasmaReactor with set_research, place defensive structures and benches like GW_HOI_Embrasure and GW_RepairBench using place_blueprints, and add production bills with add_bill for GW_RepairEquipment and GW_Make_Rockcrete. Rimling can also manage assignments for IndoctrinationChamber.",
+ "keyDefs": [
+  "IndoctrinationChamber",
+  "GW_Wall",
+  "GW_ReinforcedWall",
+  "GW_HOI_Embrasure",
+  "GW_RepairBench",
+  "GW_PlasmaGenerator",
+  "GW_Cogitator",
+  "DefensiveBarbedWire",
+  "MPI_GW_Lasguns",
+  "GW_PlasmaReactor",
+  "GW_RepairEquipment",
+  "GW_Make_Rockcrete"
+ ],
+ "compat": {
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
+ }
+}

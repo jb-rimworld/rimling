@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "ushanka.glittertechexpansion",
+ "name": "Ushankas Glittertech Expansion",
+ "workshopId": "3522676478",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-04",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Introduces late-game glitterworld technology, including fabricators, teleporters, anti-mechanoid defenses, skilltrainer manufacturing, and colonist memory manipulation.",
+ "guide": "Advance through the glittertech research tree starting with USH_GlittertechFabrication to unlock the glittertech fabricator (USH_GlittertechFabricator). Construct molecular disassemblers (USH_MolecularDisassembler) and neutroamine extractors (USH_NeutroamineExtractor) to craft advanced components and skilltrainers. Protect against power disruptions using the solar flare bank (USH_SolarFlareBank), place ADP chain pylons (USH_Turret_ADP) for heavy defense, and manage pawn moods using memory pylons and the Neuroclear console.",
+ "rimling": "Prioritize mod research projects using set_research (such as USH_GlittertechFabrication). Queue constructions like USH_GlittertechFabricator, USH_MolecularDisassembler, and USH_Telepad using place_blueprints. Add skilltrainer production bills using add_bill on the fabricator, and monitor pylon status using list_gizmos.",
+ "keyDefs": [
+  "USH_GlittertechFabricator",
+  "USH_MolecularDisassembler",
+  "USH_Telepad",
+  "USH_GlittertechTargeter",
+  "USH_NeutroamineExtractor",
+  "USH_SolarFlareBank",
+  "USH_NeuroclearConsole",
+  "USH_GlittertechRepairer",
+  "USH_ResearchProbe",
+  "USH_Turret_ADP",
+  "USH_MemoryPylon",
+  "USH_GlittertechFabrication"
+ ],
+ "settings": "Adjusts forming speeds, mood effect multipliers for memory pylons, neutroamine costs, and cosmetic skin changes.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Prefix)); no conflict seen so far."
+ }
+}

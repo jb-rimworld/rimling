@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "avilmask.selfdyeing",
+ "name": "Self Dyeing",
+ "workshopId": "2562859859",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-12-02",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enables pawns to automatically dye their own apparel according to their ideoligion or preferred colors.",
+ "rimling": "Passive behavior handled via pawn think trees; ensure dye supplies are stocked using find_things and styling stations are accessible.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

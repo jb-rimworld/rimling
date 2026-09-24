@@ -12,11 +12,21 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "This version of Mines mod makes it possible to mine modded resources from other mods. The Mines, a place for your pawns to excavate the treasures of the earth.",
- "rimling": "Automatic entry from the mod files: list_defs mod=cain.mineshaft shows its things; buildable ones work with place_blueprints; set_research for its research; get_mod_settings shows its options.",
+ "aliases": [
+  "Mines"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds buildable mine shafts where colonists can excavate stone chunks, vanilla ores, and modded resources indefinitely.",
+ "guide": "Research MinesAutomated_ResearchProjectDef_minecraft at the research bench to unlock deep resource excavation. Place MinesAutomated_ThingDef_Mine blueprints in or near the base and assign miners to dig continuously for stones, metal, or modded minerals. Check mineral yields and deposit limits to keep production balanced without flooding storage zones.",
+ "rimling": "Queue excavation research with set_research targeting MinesAutomated_ResearchProjectDef_minecraft, place mine shafts using place_blueprints with MinesAutomated_ThingDef_Mine, and tune mining labor assignments via set_work_priorities. Mod resource limits and deposit toggles can be reviewed using get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "MinesAutomated_ThingDef_Mine",
+  "MinesAutomated_ResearchProjectDef_minecraft"
+ ],
+ "settings": "Allows configuring stone chunk extraction, restricting excavation to deep deposits, and setting global or individual resource spawn tables.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

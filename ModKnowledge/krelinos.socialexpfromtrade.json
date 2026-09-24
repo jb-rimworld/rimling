@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "krelinos.socialexpfromtrade",
+ "name": "Social Experience from Trade",
+ "workshopId": "3400608063",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-11",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Awards Social skill experience to pawns whenever they buy or sell goods with traders, scaling with item market value and trade negotiations.",
+ "rimling": "Passive mod with no physical objects or bills to operate; observe colonist social progress using get_colonists and initiate trades using trade or caravans. View or tweak trade experience multipliers using get_mod_settings.",
+ "settings": "Allows adjusting the base social experience multiplier earned from buying and selling goods.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

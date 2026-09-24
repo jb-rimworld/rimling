@@ -19,6 +19,7 @@
  "summary": "Introduces Perry Persistent, an investigation-themed storyteller who generates events nearly every day while allowing a slightly higher colonist population limit.",
  "rimling": "There are no modded structures or gizmos to manage. Rimling should closely track incoming events via get_letters and get_alerts, and swiftly adjust assignments and zones using set_work_priorities and set_allowed_area.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

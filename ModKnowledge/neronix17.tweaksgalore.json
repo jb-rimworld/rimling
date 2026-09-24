@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "neronix17.tweaksgalore",
+ "name": "Tweaks Galore",
+ "workshopId": "2695164414",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-27",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "A modular collection of quality-of-life adjustments, performance fixes like lag-free lamps, and game rule tweaks configurable via mod settings.",
+ "guide": "Tweaks Galore consolidates dozens of minor tweaks, balance changes, and optimizations into a single modular framework.\n\n- Modularity: Every feature in Tweaks Galore can be toggled on or off individually in the mod options menu. None are mandatory, and features only apply if enabled.\n- Performance & Lighting: Includes options for lag-free lamps and power conduits, disabling tick-heavy vanilla checks on certain building classes.\n- Tech Level & Research: Provides settings to constrain tech levels for factions and colonist starts, adjust research speeds, and alter tech tree progression.\n- General QoL: Features options for animal behavior, pawn maintenance tasks, resource stacking rules, and minor interface enhancements.\n- Pitfalls: Adjusting tech progression or pawn stat tweaks mid-save can cause minor balance anomalies. Review settings carefully after installation.",
+ "rimling": "Tweaks Galore operates almost entirely via its settings menu. Use get_mod_settings to inspect active tweaks and set_mod_setting to enable or disable individual flags such as lagFreeLampsSettings or debugMode.",
+ "settings": "TweaksGalore.TweaksGaloreSettings offers individual toggles for dozens of tweak categories, lag-free lamp optimizations, and tech level bounds.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

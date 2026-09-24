@@ -23,6 +23,7 @@
  "rimling": "This is a menu and save interface overhaul with nothing to operate during active colony gameplay.",
  "settings": "Save interface preferences and folder behaviors can be viewed through get_mod_settings for ARS.Settings.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

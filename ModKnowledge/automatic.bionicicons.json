@@ -22,6 +22,7 @@
  "summary": "Adds distinctive visual icons to body part and prosthetic boxes so players can quickly distinguish specific bionics at a glance.",
  "rimling": "Passive texture mod with nothing to operate; Rimling can locate specific bionic boxes in stockpiles using find_things.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

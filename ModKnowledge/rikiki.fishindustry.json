@@ -11,10 +11,27 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
+ "aliases": [
+  "Fish Industry"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "This mod adds several fish-related resources, buildings and activities.",
- "rimling": "Automatic entry from the mod files: list_defs mod=rikiki.fishindustry shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "summary": "Introduces fishing piers, breedable fish species, aquaculture basins, and cooking recipes for aquatic food production and recreation.",
+ "guide": "Build a FishingPier along coastlines or riverbanks so pawns can fish for wild species like Blueblade and Seasnake for recreation and sustenance. Research ResearchAquaculture to construct the indoor AquacultureBasin for controlled fish breeding in any biome. Set up bills like GrillFishCampfire at campfires to process catches into cooked food, and prepare for the MicroFungus incident which can threaten fish health.",
+ "rimling": "Queue ResearchAquaculture using set_research, then place blueprints for FishingPier or AquacultureBasin using place_blueprints. Add GrillFishCampfire bills to cooking stations using add_bill, assign fishing labor with set_work_priorities, and review mod options with get_mod_settings.",
+ "keyDefs": [
+  "AquacultureBasin",
+  "FishingPier",
+  "ResearchAquaculture",
+  "GrillFishCampfire",
+  "Blueblade",
+  "Seasnake",
+  "Mashgon",
+  "Sduiggles",
+  "Tailteeth",
+  "MicroFungus"
+ ],
+ "settings": "FishIndustry.Settings allows configuring fishing mechanics and mod options.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

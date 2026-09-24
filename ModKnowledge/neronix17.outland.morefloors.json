@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Adds some new terrain! Designed to fit in with the rest of the Outland series but can function totally standalone!",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "category": "content",
+ "size": "small",
+ "summary": "Adds over a hundred decorative flooring and terrain types designed to expand building options standalone or alongside Outland mods.",
+ "rimling": "Use place_blueprints or build_room to lay down new modded floor types, querying list_defs with type=\"terrain\" to see available options.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

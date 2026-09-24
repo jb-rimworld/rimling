@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "linnun.keepconverting",
+ "name": "Keep Converting",
+ "workshopId": "3461478214",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-09",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Automates the Ideology Moral Guide's Convert ability by continuously targeting a chosen pawn whenever the ability cooldown expires until conversion succeeds.",
+ "rimling": "Inspect pawn gizmos with list_gizmos and toggle the keep-converting command on your Moral Guide targeting prisoners or unconverted colonists using use_gizmo. Settings can be viewed via get_mod_settings.",
+ "settings": "Settings allow configuring the behavior of automatic moral guide conversion.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

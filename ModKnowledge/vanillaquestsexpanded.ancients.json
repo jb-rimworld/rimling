@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "packageId": "vanillaquestsexpanded.ancients",
+ "name": "Vanilla Quests Expanded - Ancients",
+ "workshopId": "3618306875",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-17",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "VQE Ancients",
+  "Vanilla Quests Expanded Ancients"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Quest mod about ancient subterranean vaults with archite genetic machines: explore vaults, fight splicelings, and bring home archite mutation equipment to gain powerful genes.",
+ "guide": "What it changes: Adds quests leading to ancient vaults full of abandoned archite labs, mutated spliceling monsters and loot. The rewards are genetic engines that implant strong genes and abilities. Needs Biotech and VFE Core. Also adds a 'New vault' start faction (VQE_NewVaultPlayerFaction) with vault-dweller backstories.\n\nHow to start:\n- Accept vault quests from letters/quests; prepare a well-armed caravan or shuttle team.\n- Inside vaults: restore power (ancient chemfuel generator VQEA_AncientChemfuelGenerator, ancient biobattery VQEA_AncientBioBattery), open caskets (VQEA_AncientLaboratoryCasket, VQEA_CandidateCryptosleepCasket) for candidates or loot.\n- Bring home the archogen injector (VQEA_ArchogenInjector) and its add-on modules to mutate colonists.\n\nKey mechanics:\n- Archogen injector: put a colonist in to gain archite genes such as herculean (VQEA_Herculean), genius (VQEA_Genius), plasteel skin (VQEA_PlasteelSkin), marksman (VQEA_Marksman), levitation (VQEA_Levitation). Mutation risk and genetic complexity limit it.\n- Facilities improve outcomes: neurostabilizer array, cognitive recovery array, rapid infusion pump, archite recycler, genomic attenuator, rejection buffer coil, spliceframe uplink, mutagen inhibitor core, trait selection prism (pick traits), aberration redirector, complexity harmonizer, archite pathing array.\n- Enemies: spliceling, splicehulk, splicefiend, splicetoot; some have abilities like inferno spew or EMP.\n- Useful loot: ancient wonderdoc (VQEA_AncientWonderdoc, repair the busted one), ancient greenbed, sun lamp.\n\nPitfalls:\n- Failed mutations cause aberrations; build the inhibitor/buffer facilities first.\n- Splicehulks are tanky; bring EMP/heavy weapons.\n- Vault maps are dark; bring light and power.",
+ "rimling": "- get_letters and quests to accept vault quests; caravans to send a strike team.\n- In vaults: find_things for VQEA_AncientChemfuelGenerator, VQEA_AncientLaboratoryCasket, VQEA_AncientWonderdoc; designate/draft_all to clear splicelings.\n- At home: place_blueprints for VQEA_ArchogenInjector plus facilities (VQEA_MutagenInhibitorCore, VQEA_RejectionBufferCoil, VQEA_TraitSelectionPrism) adjacent to it.\n- list_gizmos/use_gizmo on the injector to start a mutation; gene/trait selection windows may need the player or ui_layout/ui_click.\n- get_pawn to check genes and complexity before mutating.",
+ "keyDefs": [
+  "VQEA_ArchogenInjector",
+  "VQEA_NeurostabilizerArray",
+  "VQEA_MutagenInhibitorCore",
+  "VQEA_RejectionBufferCoil",
+  "VQEA_TraitSelectionPrism",
+  "VQEA_ComplexityHarmonizer",
+  "VQEA_AberrationRedirector",
+  "VQEA_AncientWonderdoc",
+  "VQEA_BustedAncientWonderdoc",
+  "VQEA_AncientChemfuelGenerator",
+  "VQEA_AncientBioBattery",
+  "VQEA_AncientLaboratoryCasket",
+  "VQEA_CandidateCryptosleepCasket",
+  "VQEA_Spliceling",
+  "VQEA_Splicehulk",
+  "VQEA_Splicefiend",
+  "VQEA_Herculean",
+  "VQEA_Genius",
+  "VQEA_PlasteelSkin",
+  "VQE_NewVaultPlayerFaction"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

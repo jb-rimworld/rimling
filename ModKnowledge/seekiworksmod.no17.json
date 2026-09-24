@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "seekiworksmod.no17",
+ "name": "AAAA(Allowed Area Automatic Adapter)",
+ "workshopId": "3264193512",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-06",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "AAAA",
+  "Allowed Area Automatic Adapter"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Automatically evacuates colonists and pets during raids, manhunters, and mech drops by swapping their allowed area to an existing matching zone named '#safe'.",
+ "guide": "Create your normal allowed areas for colonists and animals, then create fallback areas named identically with '#safe' appended (for example, 'Home#safe' or 'Animals#safe'). When danger arrives, the mod swaps pawns to their corresponding safe area, and reverts them back once the map is clear.",
+ "rimling": "Create and adjust base and emergency safe zones using manage_area, and ensure pawns are assigned appropriately with set_allowed_area. Check the emergency broadcast status via the AAAA_EmergencySpeaker main tab using ui_layout or ui_click.",
+ "tabs": [
+  "AAAA_EmergencySpeaker"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

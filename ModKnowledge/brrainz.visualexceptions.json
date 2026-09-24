@@ -12,11 +12,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "ui",
  "size": "small",
- "summary": "A tool to display exceptions in a graphical way with all involved mods visualized",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Displays game exceptions and errors in an interactive visual window showing which installed mods caused or contributed to the crash.",
+ "rimling": "Passive diagnostic and UI tool with nothing for Rimling to operate in-game.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

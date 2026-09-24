@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "adamas.hospitalitycasino",
+ "name": "Hospitality: Casino",
+ "workshopId": "2939292644",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-14",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds casino and gambling structures that allow guests and colonists to gamble silver for entertainment and profit.",
+ "rimling": "Rimling can place blueprints for casino items and gambling machines discovered via list_defs (category='building', mod='adamas.hospitalitycasino'). Use list_gizmos and use_gizmo to toggle or configure machine settings, and get_mod_settings to check EmptyAfterHours.",
+ "settings": "EmptyAfterHours controls when machines are emptied of accumulated silver.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

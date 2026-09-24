@@ -9,11 +9,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Provide facial animation for Milira.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "category": "textures",
+ "size": "small",
+ "summary": "Provides facial animations, eye movements, and facial expressions for the Milira alien race.",
+ "rimling": "Visual mod with nothing for Rimling to operate. Colonist appearance and mood expressions can be checked visually using take_screenshot or inspected via get_pawn.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "framework",
  "size": "small",
- "summary": "Add more varieties to gene graphics.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "A rendering framework that expands visual variations and graphics handling for Biotech xenotype genes.",
+ "rimling": "Passive visual framework; Rimling has no actions or tools to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

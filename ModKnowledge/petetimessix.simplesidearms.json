@@ -39,6 +39,7 @@
  ],
  "settings": "Mod options include presets plus a Custom setting, and toggles for autoswitching (ToolAutoSwitch, CQCAutoSwitch, RangedCombatAutoSwitch, OptimalMelee). There are also carry limits by mass, slots or specific weapons (LimitModeSingle and LimitModeAmount), fumble and re-equip behaviour, whether pawns skip dangerous or EMP weapons, and spawn chances for NPC sidearms.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

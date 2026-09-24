@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "van.beasts",
+ "name": "Dark Ages : Beasts and Monsters",
+ "workshopId": "3472275628",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-03-12",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Dark Ages Beasts"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces dark fantasy beasts, aggressive monsters, and trolls to biomes, complete with custom combat abilities, harvestable materials, and craftable rugs.",
+ "guide": "Dark Ages : Beasts and Monsters expands wildlife and threats across vanilla biomes with folklore and dark fantasy creatures.\n\n- Wildlife & Threats: Spawns new fauna ranging from domesticable or tameable creatures (like dwarven mufftons, owlcats, and goldilox) to dangerous apex monsters (such as bearded trolls, barogoths, and leviathans). Trolls form their own hostile faction and can spawn from burrows.\n- Combat Abilities: High-tier monsters use dangerous active abilities in combat, such as boulder throws, crushing slams, toxic barbed quills, and stunning screeches. Keep ranged fighters dispersed and armored.\n- Production & Trophies: Hunted or sheared creatures provide unique materials: dwarven muffton milk can be stirred into Karhan, and goldwool sheared from goldilox can be smelted directly into gold bars at smithies. Monster pelts can be crafted into decorative creature rugs.",
+ "rimling": "Track and monitor dangerous monster events or troll burrows with get_letters and find_things. Manage hunting or culling of aggressive beasts using designate. Queue specialized smelting jobs like DA_SmeltGoldwool or food recipes like DA_Make_Karhan with add_bill on appropriate workbenches.",
+ "keyDefs": [
+  "DA_TrollRug",
+  "DA_LarpahRug",
+  "DA_DrogRug",
+  "DA_TrollBurrow",
+  "DA_SmeltGoldwool",
+  "DA_SmeltGoldwoolBulk",
+  "DA_Make_Karhan",
+  "DA_BeardedTroll",
+  "DA_Goldilox",
+  "DA_DwarvenMuffton",
+  "DA_Barog",
+  "DA_GiantRockThrow"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

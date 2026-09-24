@@ -9,11 +9,17 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "Vanilla Food Variety Expanded introduces a \"Food Variety\" need, adding a new layer of complexity to meal planning. This need keeps track of the range of meals and ingredients that each colonist consumes.",
- "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.vanillafoodvarietyexpanded shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "aliases": [
+  "VFVE"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds a Food Variety need that rewards colonists with mood bonuses for eating diverse meals and favorite ingredients while penalizing diet monotony.",
+ "guide": "Cultivate a broad range of crops and hunt varied meats rather than relying on single food staples. Colonists gain enhanced variety boosts when consuming their designated favorite meal or ingredient, which can be expanded with tradeable recipe books. Maintain multiple cooking bills with varied ingredient allowances so pawns do not consume identical meals consecutively.",
+ "rimling": "Inspect colonist dietary needs and preferences with get_pawn. Rimling can adjust kitchen production using add_bill and modify_bill to ensure a rotating mix of meal types and ingredient ingredients, and acquire recipe books using trade or propose_trade.",
+ "settings": "Settings allow configuring the intensity of the food variety need, mood thresholds, and favorite food mechanics.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

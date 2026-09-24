@@ -20,6 +20,7 @@
  "rimling": "This is a hotkey-driven visual range overlay for the player with no active functions for Rimling to operate. Key bindings, maximum ranges, and custom color-coding options can be checked via get_mod_settings.",
  "settings": "Settings configure hotkeys for showing weapon range or range at mouse, color coding, maximum range limits, and custom range colors.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -12,10 +12,10 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
+ "category": "ui",
  "size": "small",
- "summary": "Prepare your landing by picking the right tile on the world map! You can also change tile characteristics to your liking.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds a world map search and filtering tool to help players locate and customize ideal starting tiles before embarking.",
+ "rimling": "Operates entirely on the world map during landing site selection via custom UI windows, with no active colony tools to operate.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

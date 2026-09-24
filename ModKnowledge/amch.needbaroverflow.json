@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "amch.needbaroverflow",
+ "name": "Need Bar Overflow",
+ "workshopId": "2566316158",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-09",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows pawn need bars (such as food, rest, recreation, and chemicals) to overflow beyond 100%, preventing wasted nutrition on small body-sized pawns or children.",
+ "rimling": "Operates passively. Use get_pawn to observe overflowed need percentages when assessing colonist nourishment and schedule needs.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

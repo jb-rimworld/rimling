@@ -18,6 +18,7 @@
  "summary": "Adds over 150 balanced, community-crafted backstories for pawns that appear during generation.",
  "rimling": "Passive backstory mod with nothing directly to operate or trigger. Use get_pawn or get_colonists to view pawn traits, childhood, and adulthood backgrounds.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -12,10 +12,20 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
+ "aliases": [
+  "Star Wars Factions"
+ ],
+ "category": "faction",
  "size": "medium",
- "summary": "1.5.0.0 (04-08-2024) C# Programming by Jecrell. C# updates, Art Assets, and XML by Xen.",
- "rimling": "Automatic entry from the mod files: list_defs mod=projectjedi.factions shows its things; buildable ones work with place_blueprints.",
+ "summary": "Adds three Star Wars factions—The Galactic Empire, Rebel Alliance, and Bounty hunters—along with themed weapons, apparel, imperial taxation events, and an advanced fabrication bench.",
+ "guide": "Construct the advanced fabrication bench (Table_PJ_Bench) to produce high-tech Star Wars weaponry and specialized apparel. Be cautious when interacting with The Galactic Empire (PJ_GalacticEmpire), as refusing imperial tax demands will immediately trigger hostilities. Prepare defensive perimeters for difficult raids from hostile factions like the bounty hunters (PJ_Bounty), whose gear features enhanced heat damage and deflection capabilities.",
+ "rimling": "Rimling can place the advanced fabrication bench blueprint using place_blueprints with Table_PJ_Bench, then configure weapon and apparel crafting queues with add_bill. Use trade, caravans, and quests to interact with PJ_GalacticEmpire, PJ_RebelFac, or PJ_Bounty settlements. During raids, manage combat tactics using draft, attack, take_cover, and retreat_to.",
+ "keyDefs": [
+  "Table_PJ_Bench",
+  "PJ_GalacticEmpire",
+  "PJ_RebelFac",
+  "PJ_Bounty"
+ ],
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

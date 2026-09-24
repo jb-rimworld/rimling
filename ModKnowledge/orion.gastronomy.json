@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "orion.gastronomy",
+ "name": "Gastronomy",
+ "workshopId": "2279786905",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-09-28",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Allows colonies to run restaurants where visitors and colonists sit, order food from menus, and get served by dedicated waitstaff.",
+ "guide": "Build dining areas with tables and a cash register (from Orion.CashRegister). Set up restaurant shifts and assign pawns to the Gastronomy_Waiting work type so patrons are served promptly. Ensure a steady supply of cooked meals stored near the dining area to minimize travel time for waiters. Ensure colonists have scheduled work hours during restaurant open times to avoid starving patrons.",
+ "rimling": "Assign waiter duties via set_work_priorities for Gastronomy_Waiting. Check restaurant stocking and tables with find_things and get_bills on cooking stations. Interact with cash register configurations and restaurant UI using list_gizmos, use_gizmo, or ui_click.",
+ "settings": "Settings managed through CashRegister.ModSettings_CashRegister to adjust register and service options.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

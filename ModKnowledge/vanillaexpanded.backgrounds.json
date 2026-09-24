@@ -19,6 +19,7 @@
  "rimling": "Purely an out-of-game aesthetic modification with nothing for Rimling to operate during colony management. Background display preferences can be reviewed with get_mod_settings.",
  "settings": "Provides extensive controls to cycle backgrounds, adjust cycle intervals, randomize images, and enable or disable animated backgrounds.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

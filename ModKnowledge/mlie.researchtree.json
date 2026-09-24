@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "mlie.researchtree",
+ "name": "Research Tree (Continued)",
+ "workshopId": "3030499331",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-19",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "medium",
+ "summary": "Replaces the vanilla research menu with an interactive, organized node tree that supports project queuing and research progress info.",
+ "guide": "Research projects can be queued and reordered directly in the visual tree window. Ctrl+Click adds or bumps projects to the front of the queue, while holding Shift allows opening the vanilla research dialog if needed. Keep in mind that queued projects will automatically be worked on sequentially by colony researchers.",
+ "rimling": "Rimling can inspect available and active research projects with get_research and assign them directly using set_research without needing the UI tree.",
+ "tabs": [
+  "research"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Prefix,Postfix)); no conflict seen so far."
+ }
+}

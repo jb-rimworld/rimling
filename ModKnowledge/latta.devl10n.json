@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "latta.devl10n",
+ "name": "Dev In Your Language",
+ "workshopId": "2142743468",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-26",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "translation",
+ "size": "small",
+ "summary": "Translates RimWorld developer mode tools, actions, and debug view settings into the user's selected language.",
+ "rimling": "Passive localization mod for debug menus. Rimling tools are unaffected, though debug menus and developer gizmos will display localized strings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

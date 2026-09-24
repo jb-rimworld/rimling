@@ -11,11 +11,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "Dev In Your Language 的简体翻译包。 基于 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2190249420] 开发者模式汉化 制作。 第一次翻译，有任何错误的话可以在评论区留言，或者github的issues [url=https://github.com/Obsoletes/Dev-In-Your-Language_zh] Github 繁體由Word翻譯，有任何問題的話請留言 感谢：HumbleCoderX",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Chinese translation pack for the Dev In Your Language mod.",
+ "rimling": "Passive translation pack; no direct Rimling interaction needed.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

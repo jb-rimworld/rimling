@@ -12,11 +12,30 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Version 1.8.3 Caravan Adventures aims to transform traveling around the world into a fun adventure by providing new features to replace the annoying micromanagement, make traveling more fun and give you a sense of purpose doing so. Quick heads-up, about 25% of this mod's content is the Storyline, which requires Royalty.",
- "rimling": "Automatic entry from the mod files: list_defs mod=iforgotmysocks.caravanadventures shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "aliases": [
+  "Caravan Adventures"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Transforms world map travel with automatic camp creation, survival mechanics, an allied hunter faction, and an ancient mechanoid story arc with unique abilities.",
+ "guide": "Craft spacer tent supplies via Make_CASpacerTentSupplies at workbenches before leaving on journeys to enable automatic, high-tier camp construction. When establishing temporary camps, pawns automatically erect tents based on headcount, prisoners, and relationships, managed by CACampControl. Interact with the Sacrileg Hunters (CASacrilegHunters) to progress the ancient storyline and unlock powerful combat abilities like CAAncientThunderBolt.",
+ "rimling": "Use caravans to organize travel and prepare supplies with add_bill for Make_CASpacerTentSupplies. After camping, inspect or adjust the camp setup using list_gizmos and use_gizmo on CACampControl, and cast unlocked combat powers like CAAncientThunderBolt or CAAncientProtectiveAura using use_gizmo on drafted pawns.",
+ "keyDefs": [
+  "CACampControl",
+  "Make_CASpacerTentSupplies",
+  "CACookGrillSnack",
+  "CACampfireRoast",
+  "CAMake_ChemfuelFromWood",
+  "CAAncientThunderBolt",
+  "CAAncientProtectiveAura",
+  "CAAncientMeditate",
+  "CAAncientMechSignal",
+  "CAAncientCoordinator",
+  "CAShrinePortal",
+  "CAMagicLight"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

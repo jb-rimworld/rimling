@@ -16,11 +16,25 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "Adds recipes for the robots in Misc. Robots mod made by Haplo_X1.",
- "rimling": "Automatic entry from the mod files: list_defs mod=leion247658.miscvhcraftablehrobots shows its things; buildable ones work with place_blueprints.",
+ "aliases": [
+  "Craftable Robots"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds crafting recipes and pawn types for autonomous utility robots, including cleaning, hauling, gardening, mining, crafting, construction, and medical bots.",
+ "guide": "Fabricate specialized autonomous bots at machining or crafting benches using steel, plasteel, and advanced components. Once created, deploy bots to handle dedicated tasks such as cleaning, hauling, farming, mining, crafting, or medical treatment to free up colonist labor. Protect robot recharge stations from raid pathing and repair damaged frames promptly.",
+ "rimling": "Queue robot production bills at machining workbenches using add_bill or modify_bill. Track deployed robots and recharge stations across the map using find_things, and monitor robot health using get_pawn.",
+ "keyDefs": [
+  "AIRobot_GardenerBot",
+  "AIRobot_CraftingBot",
+  "AIRobot_MiningBot",
+  "AIRobot_ConstructionBot",
+  "AIRobot_MedBot",
+  "AIRobot_Hauler",
+  "AIRobot_Cleaner"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

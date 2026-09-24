@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "petetimessix.researchreinvented",
+ "name": "Research Reinvented",
+ "workshopId": "2868392160",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-18",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Research Reinvented",
+  "RR"
+ ],
+ "category": "overhaul",
+ "size": "medium",
+ "summary": "Research Reinvented replaces bench-only research with research opportunities: analysing materials, reverse engineering, prototyping, field research and interrogation, plus a fallback theory research at the bench.",
+ "guide": "What it changes:\n- The active project now lists research opportunities: analysing specific items or materials, reverse engineering existing buildings/items, experiments, building prototypes, social brainstorming, asking allies and interrogating prisoners for science.\n- Opportunities are much faster than plain bench research. Theory research at a bench still works at vanilla speed (can be slowed in settings).\n- Adds a Project main tab showing current project and its opportunities.\n\nHow to play:\n- Pick a project, open the Project tab and see which items/buildings are needed.\n- Make sure the needed material is in the colony (buy or mine it); researchers analyse items in their inventory or at a bench.\n- Prototypes: the first time you build or craft something new it may be a prototype (slower, lower quality). This counts as research.\n- Field research: colonists doing related work outdoors (e.g. plant research while growing) gain progress; research kits apparel boosts field research speed (stat Field research speed multiplier). Settings can make research possible without kits.\n- Prisoners: a prisoner interaction mode lets wardens extract science.\n\nInteractions:\n- Works with most research mods; modded projects get generic opportunities. Can conflict with mods that heavily rework the research screen.\n\nPitfalls:\n- Research work type still matters; enable Research for good intellectual pawns.\n- Prototypes may be low quality; do not rely on them for critical defense.\n- If progress stalls, check the Project tab for missing materials.",
+ "rimling": "- get_research and set_research to choose projects; then open the Project tab via ui_layout/ui_click (needs RimBridgeServer) or take_screenshot to read opportunities, since there is no dedicated tool.\n- find_things to check whether needed materials/buildings exist; trade or designate mining to obtain them.\n- set_work_priorities to put the best intellectual pawns on Research; place_blueprints for a research bench for theory.\n- Prisoner science interrogation needs the player or UI fallback.\n- get_mod_settings/set_mod_setting for presets, kitless research and theory speed.\n- Note: the mod also patches research completion and guest status like Rimling does; report oddities.",
+ "keyDefs": [
+  "ResearchReinvented",
+  "FieldResearchSpeedMultiplier"
+ ],
+ "tabs": [
+  "Project"
+ ],
+ "settings": "Presets and toggles for theory speed, kitless research, progress motes and science interrogation.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.Pawn_GuestTracker::SetGuestStatus (Postfix); RimWorld.ResearchManager::FinishProject (Postfix)); no conflict seen so far."
+ }
+}

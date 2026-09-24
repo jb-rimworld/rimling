@@ -18,6 +18,7 @@
  "summary": "Increases the beauty values of outdoor terrain, grass, bushes, and trees so pawns gain positive mood from observing natural scenery.",
  "rimling": "Operates passively through XML beauty patches on nature and terrain; Rimling can use get_rooms and get_colonists to monitor pawns' beauty needs and outdoor mood impressions.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~38 other mods, save loaded, Rimling tools ran without errors"
  }
 }

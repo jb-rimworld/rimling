@@ -10,11 +10,29 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Apparello"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "Tingle your colonists' sense of fashion with mix of clothing and armour!",
- "rimling": "Automatic entry from the mod files: list_defs mod=shinzy.apparello shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "summary": "Adds a broad collection of apparel and armor along with specialized tinkering furniture, prototype designs, and armor reassembly recipes.",
+ "guide": "Research Apparel design and patterning (ApparelloResearchDesign) to unlock and construct the Tinkering bench (ApparelloTinkerer) and Schematic cabinet (ApparelloSchematics). Colonists can produce specialized work outfits and protective clothing tailored to specific labor bonuses or biome temperatures. Advanced research like Apparel reassembly (ApparelloReassembly) lets the colony reconstruct high-tier power armor variants into functional gear.",
+ "rimling": "Queue research projects such as ApparelloResearchDesign or ApparelloReassembly using set_research. Place blueprints for ApparelloTinkerer and ApparelloSchematics with place_blueprints, and add crafting or armor reassembly bills like Assemble_CataphractArmor or Assemble_Recon via add_bill. Adjust colonist apparel policies with set_policy to manage the new outfits.",
+ "keyDefs": [
+  "ApparelloTinkerer",
+  "ApparelloSchematics",
+  "ApparelloResearchDesign",
+  "ApparelloResearchWork",
+  "ApparelloResearchPrototype",
+  "ApparelloReassembly",
+  "Assemble_CataphractArmor",
+  "Assemble_LocustArmor",
+  "Assemble_GrenadierArmor",
+  "Assemble_PhoenixArmor",
+  "Assemble_Recon"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

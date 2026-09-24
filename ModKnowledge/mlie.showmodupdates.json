@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "ui",
  "size": "small",
- "summary": "https://img.litet.net/logos/Self-Info.png This mod adds info about what mods have updated since you last saved your game. On startup it will check against your most recently saved game but if you load an older save it will rescan based on that save.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Displays a notification and window on startup listing mods that have updated since the last save, complete with links to Steam workshop pages and changelogs.",
+ "rimling": "There is nothing to operate in-game as this is a passive startup and utility window for viewing mod updates and changelogs.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

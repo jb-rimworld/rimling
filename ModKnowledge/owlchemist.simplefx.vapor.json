@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.simplefx.vapor",
+ "name": "Simple FX: Vapor",
+ "workshopId": "2886571275",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-11-26",
+ "gameVersions": [
+  "1.4"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds visual cold vapor particle effects to freezing rooms such as walk-in freezers.",
+ "rimling": "Purely visual effect mod; no tools required. You can inspect active mod settings via get_mod_settings.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

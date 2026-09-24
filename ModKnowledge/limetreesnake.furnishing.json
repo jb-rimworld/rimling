@@ -10,11 +10,21 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "large",
- "summary": "-License- Contact LTS for any inquiries.",
- "rimling": "Automatic entry from the mod files: list_defs mod=limetreesnake.furnishing shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "aliases": [
+  "LTS Furnishing"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds decorative and functional furniture, specialized flooring, and utility appliances like sinks and fridges.",
+ "guide": "LTS Furnishing provides an array of aesthetic and practical home amenities to enhance colonies.\n\n- Build LTS_Fridge to keep food cold and accessible in dining or cooking spaces without needing full walk-in freezers.\n- Build LTS_Sink to provide sanitation or visual kitchen/bathroom enhancements.\n- Lay down extensive custom flooring options to improve room beauty and cleanliness across varied tech tiers.\n\nKeep power requirements in mind for powered appliances like fridges.",
+ "rimling": "Use place_blueprints to construct LTS_Fridge and LTS_Sink when furnishing living quarters, hospitals, or kitchens. Inspect settings using get_mod_settings.",
+ "keyDefs": [
+  "LTS_Fridge",
+  "LTS_Sink"
+ ],
+ "settings": "Configurable mod options available under LTSFurnishing.Settings.Settings.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -23,6 +23,7 @@
  "rimling": "Visual and camera mod for the player with no in-game colony mechanics or buildings for Rimling to operate.",
  "settings": "Extensive options control zoom-in and zoom-out limits, panning speed, edge markers, dot styles, and label display thresholds.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

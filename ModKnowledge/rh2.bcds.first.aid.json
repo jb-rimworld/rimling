@@ -12,11 +12,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "BCD First Aid",
+  "First Aid"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "Save precious time during the golden hour of survival with this first aid mod! \"BCDs\" also known as the Battlefield Casualty Drills are a series of emergency medical procedures for the basic soldier.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds battlefield casualty drills that let pawns quickly tend to downed casualties on the spot without needing a hospital bed, using nearby medicine if available or tending barehanded at reduced quality.",
+ "rimling": "Rimling cannot directly issue the custom first aid job without direct pawn interaction, but can locate bleeding or downed pawns using get_colonists and get_pawn to alert the player. There are no buildings or bills to manage.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -10,11 +10,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Hospitality Spa"
+ ],
+ "category": "content",
  "size": "small",
- "summary": "Make guests pay for a good time in your pool, hot tub or sauna. Requires either DubsBadHygiene or DubsBadHygiene.Lite to do something!",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Allows visiting Hospitality guests to pay silver to use Dubs Bad Hygiene pools, hot tubs, and saunas.",
+ "rimling": "Ensure pools, hot tubs, or saunas are placed within guest-accessible zones, and use list_gizmos or use_gizmo to toggle guest pricing on facilities. Check get_mod_settings to see guest clearing timings.",
+ "settings": "Includes an EmptyAfterHours setting to configure when guest facilities are cleared out.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

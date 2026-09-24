@@ -11,11 +11,22 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "This is just a patch for the Empire faction in the game and some mechanics related to them. It does not contain any graphics and works only in combination with Medieval Overhaul",
- "rimling": "Automatic entry from the mod files: list_defs mod=accurex.medievalempireoverhaul shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "aliases": [
+  "Medieval Overhaul: Royalty",
+  "MO Royalty",
+  "Medieval Empire"
+ ],
+ "category": "faction",
+ "size": "small",
+ "summary": "Patch for Medieval Overhaul that turns the Royalty Empire faction into a medieval-themed empire (pawnkinds, gear, settlements, titles) fitting a medieval playthrough. It adds almost no content of its own and needs Royalty plus Medieval Overhaul.",
+ "guide": "What it changes\nMedieval Overhaul (MO) makes the world medieval but, on its own, leaves the Royalty Empire with its high-tech look. This patch reworks the Empire so it fits: medieval pawnkinds (knights, nobles and similar), medieval apparel and weapons in their loadouts, medieval-style settlement and structure layouts, and patches to the faction, culture and research defs so the Empire matches MO's tech level. It has no graphics of its own and uses MO's assets.\n\nContent\n- About 20 new pawnkinds for the Empire (troops, nobles, guards).\n- About 68 item defs, mostly faction gear and loot, a few apparel and one weapon.\n- One building: grand column (EEG_GrandColumn), a decorative/throne-room style column.\n- One royal permit and new settlement/structure layouts for Empire bases.\n- Harmony patches and a settings window (the Medieval Overhaul Royalty settings).\n\nHow to play with it\n- Nothing needs researching. The changes show up whenever you deal with the Empire: its visitors, caravans, quests, bestowing ceremonies and raids.\n- Royal titles, permits and throne-room requirements still follow vanilla Royalty. Build the throne room and bedrooms with MO furniture where MO offers replacements, and check the title requirements in the Royalty tab.\n- Empire troops arriving as permit reinforcements or raiders now carry medieval arms and armor. A hostile Empire is therefore much less dangerous than vanilla cataphracts with charge lances, but still a serious threat to a medieval colony.\n\nInteractions and pitfalls\n- It needs Medieval Overhaul (DankPyon.Medieval.Overhaul), Royalty and Harmony. Load it after MO.\n- Changing it mid-save is mostly safe, but existing Empire pawns keep their old gear until they are generated again.\n- Other Empire overhauls or faction-replacement mods can conflict on FactionDef or PawnKindDef patches. Keep only one.\n- Faction-restricting mods (e.g. medieval-only filters) may already hide the Empire. If so, this mod has no visible effect.",
+ "rimling": "Use get_mod_info and get_mod_settings / set_mod_setting to read or change the Medieval Overhaul Royalty settings. Use get_overview, get_letters and quests to track Empire quests, title progress and bestowing ceremonies, and remind the player about throne-room and bedroom requirements (check them with get_rooms). place_blueprints can place the grand column (EEG_GrandColumn) to decorate the throne room. When Empire raiders or permit troops show up, use get_alerts plus draft_all/take_cover/retreat_to to fight or hide from them. Keep them out with set_allowed_area/manage_area defensive zones. The mod adds no new workbenches, so bills work the same as with plain Medieval Overhaul. If the settings window has no set_mod_setting entry, fall back to ui_layout/ui_click.",
+ "keyDefs": [
+  "EEG_GrandColumn"
+ ],
+ "settings": "Has its own mod settings window (MedievalOverhaulRoyalty) for Empire-related tweaks.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

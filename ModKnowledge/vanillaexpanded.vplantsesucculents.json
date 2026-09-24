@@ -18,6 +18,7 @@
  "summary": "Adds low-maintenance decorative succulent plants that provide long-lasting beauty indoors and outdoors.",
  "rimling": "Unlock succulents with set_research, then plant them in decorative pots or plots using place_blueprints or create_zone to improve beauty reported by get_rooms.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

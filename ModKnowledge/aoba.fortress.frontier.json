@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "packageId": "aoba.fortress.frontier",
+ "name": "Fortification Industrial - Frontier",
+ "workshopId": "3093455596",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-11-23",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Fortification Frontier"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds industrial defensive emplacements, including barbed wire entanglements, portable ballistic shields, and heavy mounted machine guns.",
+ "rimling": "Unlock defense technology with set_research for FT_Deployable. Construct perimeter defenses using place_blueprints with FT_BarbedWire, FT_BallisticShield, FT_GPMG, and FT_HeavyMachinegun, then position defenders behind cover using draft and move_to.",
+ "keyDefs": [
+  "FT_BarbedWire",
+  "FT_BallisticShield",
+  "FT_GPMG",
+  "FT_HeavyMachinegun",
+  "FT_InfantryAutoCannon",
+  "FT_RecoillessRifle",
+  "FT_Deployable"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

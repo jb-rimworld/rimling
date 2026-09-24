@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "ancot.kiirorace",
+ "name": "Kiiro Race",
+ "workshopId": "2988200143",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-07",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Kiiro"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds the feline Kiiro race, featuring specialized apparel, medieval-to-industrial weaponry, distinct workbenches, catmint consumables, and unique defense turrets.",
+ "guide": "Kiiro Race introduces a humanoid cat race with its own factions, technologies, food items, and craftable gear.\n\n- Getting Started: Begin researching along the Kiiro tech tree, starting with Kiiro basic apparel (Kiiro_Apparel_I), Kiiro food (Kiiro_Food), and Kiiro smithing (Kiiro_Smithing). Progress into Kiiro machining (Kiiro_Machining) and advanced weapons later.\n- Workbenches & Production: Construct the Kiiro handle tailoring bench (Kiiro_HandleTailoringBench) or electric tailoring bench (Kiiro_TailoringBench) for cultural apparel. Build the fueled smithy (Kiiro_FueledSmithy) or electric smithy (Kiiro_ElectricSmithy) and machining bench (Kiiro_MachiningBench) for specialized weaponry. Use the paper making bench (Kiiro_PaperMakingBench) and paper art bench (Kiiro_PaperArtBench) to write textbooks and novels.\n- Nutrition & Mood: Produce cat treats (Kiiro_Make_BabyCatTreat) and canned cat foods (Kiiro_CookCannedCatFood) to satisfy Kiiro culinary preferences. Build the catmint censer (Kiiro_CatmintCenser) for recreation and mood buffs.\n- Base Defense: Utilize automated crossbow and launcher turrets such as KiiroTurret_AutoCrossBow, KiiroTurret_AutoEMPLauncher, and KiiroTurret_PT_HMG for perimeter defense, backed by the low-shield projector (Kiiro_BroadshieldProjector).\n- Pitfalls: Kiiro pawns have unique traits and post-process dodge modifiers, requiring gear crafted specifically for their body size and apparel layers.",
+ "rimling": "Check research progress via get_research and queue mods tech using set_research (e.g., Kiiro_Food, Kiiro_Smithing). Place blueprints for workbenches like Kiiro_TailoringBench or defensive turrets like KiiroTurret_AutoCrossBow using place_blueprints. Add food or crafting bills using add_bill on Kiiro workbenches, and monitor bionic tail operations via add_operation (Kiiro_InstallBionicTail). Check Kiiro.KiiroRaceSettings with get_mod_settings.",
+ "keyDefs": [
+  "Kiiro_TailoringBench",
+  "Kiiro_ElectricSmithy",
+  "Kiiro_MachiningBench",
+  "Kiiro_PaperMakingBench",
+  "Kiiro_CatmintCenser",
+  "KiiroTurret_AutoCrossBow",
+  "KiiroTurret_AutoEMPLauncher",
+  "KiiroTurret_PT_HMG",
+  "Kiiro_BroadshieldProjector",
+  "Kiiro_Food",
+  "Kiiro_Smithing",
+  "Kiiro_Machining"
+ ],
+ "tabs": [
+  "Kiiro_Furniture"
+ ],
+ "settings": "Kiiro.KiiroRaceSettings contains options governing race behavior and mod mechanics.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

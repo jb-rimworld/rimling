@@ -9,11 +9,29 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "large",
- "summary": "Adds more than 200 Prefab structures that can be bough by the player to create awesome looking colonies. Credits Thanks to Reel, Stelfer, Eragon, OpGamer97, Heretic, Kolopo, Kad, Woofwoofwoofwoofwoofwoofwoof and Robosium for providing structures for the mod.",
- "rimling": "Automatic entry from the mod files: list_defs mod=sarg.alphaprefabs shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "aliases": [
+  "Prefabs",
+  "AP"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Lets you buy more than 200 ready-made structures (rooms, furniture sets, decorations) from a prefab catalog and deploy them instantly in the colony.",
+ "guide": "What it changes: adds a prefab economy. Instead of building every wall and bench, you buy prefab kits (layouts of walls, floors, furniture) with silver and deploy them. Requires Vanilla Expanded Framework.\n\nHow to start:\n- Build a prefab catalog (AP_PrefabCatalogBuilding) and a prefab delivery spot (AP_PrefabDeliverySpot).\n- Use the catalog to order a prefab by category (bedrooms, kitchens, workshops, defences, decorations and more); pay with silver. The kit is delivered to the delivery spot as an item.\n- Place the kit: it becomes a prefab builder (AP_DeployedPrefab) on the chosen footprint, and a pawn with construction work finishes it; the structure appears complete with furniture.\n- Prefab kits can also appear at traders (the mod patches trader stock).\n\nKey mechanics:\n- Prefabs cost silver instead of materials and labour, so they are a way to turn trade income into buildings fast, especially early or after a disaster.\n- The footprint must be clear and valid; things in the way block placement.\n- Filled cupboards (AP_FilledCupboard) are decorative storage furniture included in some sets.\n\nInteractions and pitfalls:\n- Works alongside vanilla and VE furniture; some prefabs use items from other Alpha/VE mods only if present.\n- Prices can be high; do not spend silver needed for medicine or defence.\n- Room layouts are fixed; check doors, temperature control and power connection after deployment.\n- Mod settings can adjust prices/availability.",
+ "rimling": "- Check silver with get_overview before recommending a purchase.\n- place_blueprints can place AP_PrefabCatalogBuilding and AP_PrefabDeliverySpot.\n- The catalog is a modded window without a dedicated tool: try list_gizmos/use_gizmo on the catalog, otherwise ui_layout/ui_click (RimBridgeServer) or ask the player to order.\n- After delivery, installing the kit is a placement the player may need to do; then set_work_priorities so a builder handles construction.\n- Afterwards use get_rooms to verify the new room's quality, doors and power.",
+ "keyDefs": [
+  "AP_PrefabCatalogBuilding",
+  "AP_PrefabDeliverySpot",
+  "AP_DeployedPrefab",
+  "AP_FilledCupboard",
+  "AP_FilledCupboard_Alternate"
+ ],
+ "tabs": [
+  "Prefab catalog window",
+  "Mod settings: Alpha Prefabs"
+ ],
+ "settings": "Mod settings adjust prefab-related options such as prices and availability.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

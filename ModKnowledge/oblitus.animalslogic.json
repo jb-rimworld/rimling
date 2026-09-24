@@ -20,6 +20,7 @@
  "summary": "Applies quality-of-life adjustments to animal management, adding medical emergency alerts, predator hostility alerts, and trade menu training indicators.",
  "rimling": "This mod functions passively via Harmony patches and game alerts, requiring no direct management. Rimling can observe animal medical emergencies reported by the mod via get_alerts and get_colonists.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

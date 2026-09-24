@@ -52,7 +52,8 @@
  ],
  "settings": "Mod settings (SaveOurShip2.ModSettings_SoS) tune ship combat, event frequency and space options; Rimling can read them via get_mod_settings.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~38 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); Verse.Pawn::Kill (Postfix)); no conflict seen so far."
  }
 }

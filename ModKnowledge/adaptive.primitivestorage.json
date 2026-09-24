@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "adaptive.primitivestorage",
+ "name": "Adaptive Primitive Storage",
+ "workshopId": "3400037215",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-15",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds primitive-tech storage furniture like baskets and racks using the Adaptive Storage Framework to save space early on.",
+ "rimling": "Discover storage structures with list_defs (category='building', mod='adaptive.primitivestorage') and place blueprints using place_blueprints. Storage filters can be managed using standard stockpile or container tools.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

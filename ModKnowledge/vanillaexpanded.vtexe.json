@@ -19,6 +19,7 @@
  "summary": "Replaces over 450 low-resolution vanilla textures with high-definition vector-drawn sprites aligned with Vanilla Expanded aesthetics.",
  "rimling": "Passive visual overhaul with no gameplay mechanics, buildings, or actions for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

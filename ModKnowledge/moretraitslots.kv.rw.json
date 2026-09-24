@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "moretraitslots.kv.rw",
+ "name": "[KV] More Trait Slots [1.4]",
+ "workshopId": "2878346573",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-22",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "More Trait Slots"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Configures the minimum and maximum number of trait slots pawns spawn with and expands the character tab display to show up to nine traits.",
+ "rimling": "Passive pawn generation modifier. Rimling can inspect generated traits on any colonist using get_pawn or get_colonists.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

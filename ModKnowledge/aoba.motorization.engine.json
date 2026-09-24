@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "packageId": "aoba.motorization.engine",
+ "name": "Engine Industries",
+ "workshopId": "3009527756",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-14",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds an industrial engine manufacturing production line featuring casting research and component assembly recipes from steam engines to turbojets.",
+ "rimling": "Advance the engine technology tree using set_research starting with MoldCasting and EngineBasis. Configure machining bills with add_bill for recipes such as Make_EngineAssemble_Light, Make_EngineAssemble_Medium, and Make_EngineAssemble_Heavy to manufacture components needed for vehicle construction.",
+ "keyDefs": [
+  "MoldCasting",
+  "EngineBasis",
+  "EnginePlus",
+  "EngineAdvanced",
+  "Make_EngineAssemble_Light",
+  "Make_EngineAssemble_Steam",
+  "Make_EngineAssemble_Medium",
+  "Make_EngineAssemble_Heavy",
+  "Make_EngineAssemble_TurboJet"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

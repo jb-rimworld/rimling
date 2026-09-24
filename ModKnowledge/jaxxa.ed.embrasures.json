@@ -22,6 +22,7 @@
  "summary": "Adds defensive embrasure walls that colonists can shoot through while blocking melee passage, though temperature equalizes across them.",
  "rimling": "Use place_blueprints or build_room to construct embrasure defensive lines around perimeter defenses. Colonists can be drafted with draft and positioned behind embrasures using move_to or take_cover to engage enemies while staying protected against melee rushers.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

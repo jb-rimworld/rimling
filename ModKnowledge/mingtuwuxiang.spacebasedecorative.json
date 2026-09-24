@@ -9,11 +9,33 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Space Base Furniture"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "一款太空科幻风格的家具组合，包含50+的家具和墙体模块等。 A collection of furniture in a space sci-fi style, consisting of over 50 pieces of furniture and wall modules, etc.",
- "rimling": "Automatic entry from the mod files: list_defs mod=mingtuwuxiang.spacebasedecorative shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds over 50 futuristic space-themed furniture pieces, seating options, tables, bar counters, and decorative modules.",
+ "guide": "Research SpaceBase Furniture (SpaceBase_Explorer_Furniture) to unlock the catalog under the Museum_Decoration architect tab. Construct the sci-fi styled beds, sofas, and tables to furnish advanced living quarters and communal areas. Plan power and material stockpiles to support high-tech interior decoration.",
+ "rimling": "Rimling can queue the research project SpaceBase_Explorer_Furniture using set_research, then place furniture blueprints such as MUS_SpaceBase_Bed or MUS_SpaceBase_DoubleSofa using place_blueprints under the Museum_Decoration architect tab.",
+ "keyDefs": [
+  "SpaceBase_Explorer_Furniture",
+  "MUS_SpaceBase_Bed",
+  "MUS_SpaceBase_BedV",
+  "MUS_SpaceBase_DoubleSofa",
+  "MUS_SpaceBase_Sofa",
+  "MUS_SpaceBase_BarStool",
+  "MUS_SpaceBase_LeftBench",
+  "MUS_SpaceBase_RightBench",
+  "MUS_SpaceBase_SmallTable",
+  "MUS_SpaceBase_Table",
+  "MUS_SpaceBase_BigTable",
+  "MUS_SpaceBase_BarCounter"
+ ],
+ "tabs": [
+  "Museum_Decoration"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

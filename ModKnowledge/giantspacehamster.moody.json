@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "giantspacehamster.moody",
+ "name": "Moody",
+ "workshopId": "826998327",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-18",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Adds a customizable overview dashboard window to easily monitor colonist mood, needs, thoughts, and temperature status.",
+ "rimling": "Passive UI window with nothing to automate; Rimling already monitors pawn moods, thoughts, and health using get_colonists and get_pawn, and can view UI options with get_mod_settings.",
+ "settings": "Provides options to customize the dashboard window layout and the specific pawn statistics being tracked.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

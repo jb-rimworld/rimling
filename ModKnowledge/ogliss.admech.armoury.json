@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "packageId": "ogliss.admech.armoury",
+ "name": "Adeptus Mechanicus: Armoury",
+ "workshopId": "1541438614",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-30",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "AdMech Armoury",
+  "Adeptus Mechanicus Armoury",
+  "40k Armoury"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds hundreds of Warhammer 40k weapons, armour and wargear (Imperial, Chaos, Ork, Eldar, Tau and more) with their own research trees, special weapon rules and xenos crafting materials.",
+ "guide": "What it changes: about 237 weapons and 64 apparel pieces from the 40k universe, plus faction research trees, special damage rules and a few buildings (Teklab, tool cabinet shelf, pintle-mounted storm bolter). It is the armoury core of the Adeptus Mechanicus mod family and integrates with Astra Militarum and Corruption mods when loaded after them.\n\nHow to start:\n- Imperial guns and armour are crafted at the vanilla machining table, Imperial melee weapons at the smithy, each gated behind the mod's research projects (open the research tab and look for the 40k projects).\n- Xenos gear (Ork, Eldar, Tau, Chaos) needs that race's tech line, e.g. Orkish Kulture (OG_Ork_Tech_Base_T1) -> Mek Tek (OG_Ork_Tech_Base_T2) -> Big Mek Brainz (OG_Ork_Tech_Base_T3); Craftworld Eldar (OG_Eldar_Tech_Base_T1) -> The Eldar Path -> Infinity Circuit; Heretical Inclinations (OG_Chaos_Tech_Base_T1) for Chaos. Some xenos crafting tables come from quests, combat loot or the Xenotech rogue trader.\n- Xenos materials have their own recipes: Make_OGE_Component, Make_OGE_Wraithbone, Make_OGE_SpiritStone (Eldar), Make_ComponentOrk, Make_OGO_Bitz (Ork), Make_ComponentTau, Make_OGT_Fiotak, Make_OGT_Mortonium (Tau). OG_ExtractMetalFromComponents recycles components.\n\nKey mechanics:\n- Special rules: Rending (chance to ignore armour), Power weapons (ignore armour), Force weapons (psychic), Plagued/Toxic (disease/poison), Strength X (damage scales with target size), Pacifier (non-lethal subdue).\n- New stats: Disruption Field damage multiplier, Reliability (weapons can jam/misfire), Invulnerable Save armour.\n- Some weapons and wargear grant abilities (e.g. fire bolter, shuriken catapult) and personal energy shields with a status gizmo.\n- Energy weapons may need ammo such as Zapp Powa packs (MakeOG_Ammo_ArcOrk); with Combat Extended, ammo sets apply.\n\nInteractions and pitfalls:\n- Very large mod with 190 Harmony patches; load after Astra Militarum/Corruption for integration.\n- Many categories can be hidden via mod settings; items may seem missing if a category is disabled.\n- High-tier gear is expensive; do not rush it before basic defences. Reliability means cheap weapons can fail at bad moments.",
+ "rimling": "- Use list_defs mod=ogliss.admech.armoury category=research/weapon to see what is available; set_research on the tier-1 base project of the colony's chosen faction line.\n- Queue gear with add_bill at the machining table (guns, armour) or smithy (melee); materials via Make_OGO_Bitz, Make_ComponentOrk, Make_OGE_Wraithbone etc. at the relevant xenos table.\n- Check alerts for jammed weapons and reload turrets (OGI_Turret_StormBolter_Manual) with list_gizmos/use_gizmo; wargear abilities and shield toggles are gizmos too.\n- Mod settings (category visibility) via get_mod_settings; complex lists may need the player or ui_* fallback.",
+ "keyDefs": [
+  "OGTekLab",
+  "ToolCabinetShelf",
+  "OGI_Turret_StormBolter_Manual",
+  "OG_Ork_Tech_Base_T1",
+  "OG_Ork_Tech_Base_T2",
+  "OG_Ork_Tech_Base_T3",
+  "OG_Eldar_Tech_Base_T1",
+  "OG_Eldar_Tech_Base_T2",
+  "OG_Chaos_Tech_Base_T1",
+  "OG_Eldar_Tech_Weapons_Shuriken",
+  "Make_OGE_Component",
+  "Make_OGE_Wraithbone",
+  "Make_OGE_SpiritStone",
+  "Make_ComponentOrk",
+  "Make_OGO_Bitz",
+  "Make_ComponentTau",
+  "Make_OGT_Fiotak",
+  "OG_ExtractMetalFromComponents",
+  "MakeOG_Ammo_ArcOrk",
+  "OG_AMA_DeepStrike"
+ ],
+ "tabs": [
+  "Research (40k projects)",
+  "Mod settings: Adeptus Mechanicus"
+ ],
+ "settings": "Mod settings toggle which faction item categories (Imperial, Astartes, Mechanicus, Militarum, Sororitas, xenos etc.) are shown and craftable.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.GameComponentUtility::LoadedGame (Postfix)); no conflict seen so far."
+ }
+}

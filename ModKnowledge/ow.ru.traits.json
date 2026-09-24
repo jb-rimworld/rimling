@@ -12,11 +12,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "Перевод на русский язык мода Vanilla Traits Expanded. Подробности ищите на странице в мастерской.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Russian language pack for Vanilla Traits Expanded.",
+ "rimling": "No active features to manage; provides Russian text strings for traits.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

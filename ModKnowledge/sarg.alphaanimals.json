@@ -42,6 +42,7 @@
  ],
  "settings": "Mod options toggle each animal's spawning, Black Hive raids and individual events (clutch mothers, stalking lions, Aerofleets, etc.) and set an overall spawn multiplier.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

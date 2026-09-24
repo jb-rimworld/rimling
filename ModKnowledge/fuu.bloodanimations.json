@@ -18,7 +18,8 @@
  "summary": "Adds visual combat animations including directional blood sprays, animated pawn bleeding, ricochets off armor, impact debris, and ejected bullet casings.",
  "rimling": "This is a passive visual mod with no buildings, bills, or actions for Rimling to operate. Note that it harmony-patches Verse.Pawn::Kill, which shares a prefix patch with Rimling.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Prefix)); no conflict seen so far."
  }
 }

@@ -13,11 +13,13 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "-=[ Royalty Tweaks 1.38 ]=- * Bug fixes - Bestowing ceremony quests now respect the throne room tweak: promoting a pawn who is NOT your highest-ranking royal no longer demands a throne room for them, for both accepting the quest and starting the ceremony. (Reported with Vanilla Factions Expanded - Empire, but the gap was in the vanilla quest path, so this fixes it everywhere.)",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Adjusts Royalty DLC mechanics so royal requirements (such as throne rooms, bedroom tiers, apparel, and work restrictions) only apply to the highest-ranking noble or can be softened.",
+ "rimling": "Rimling can inspect settings via get_mod_settings and modify options like disabling bedroom/apparel requirements or letting royals work passion skills via set_mod_setting. Bestowing ceremonies and pawn promotions proceed normally without requiring excessive duplicate throne rooms.",
+ "settings": "Allows configuring throne room requirements for non-primary royals, spouse throne demands, work permissions for passionate skills, and disabling bedroom/apparel requirements.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

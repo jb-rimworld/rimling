@@ -19,6 +19,7 @@
  "rimling": "There is nothing directly to operate as this is a framework, though Rimling can inspect enhanced storage buildings or use list_gizmos on them. Framework settings can be checked via get_mod_settings.",
  "settings": "Configurable via AdaptiveStorageFrameworkSettings for storage behavior and graphical preferences.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

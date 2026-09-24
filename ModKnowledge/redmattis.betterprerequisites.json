@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "redmattis.betterprerequisites",
+ "name": "Big and Small - Framework",
+ "workshopId": "2925432336",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-08",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Big and Small - Framework",
+  "Big and Small",
+  "BS Framework"
+ ],
+ "category": "framework",
+ "size": "large",
+ "summary": "Big and Small - Framework is a race/gene/hediff framework that adds body size scaling, custom races (centaurs, nagas, multi-armed humanoids, etc.), android repair and many extended gene mechanics for other mods.",
+ "guide": "What it enables:\n- Body size scaling of pawns via genes/hediffs (size affects hunger, damage and visuals), plus stats like body size offsets and raid wealth multipliers.\n- Race bodies used by content mods: centauroid, snake-person, spider-person, winged and tailed humanoids, four- and six-armed humans, disembodied heads.\n- Android and robot support: android conversion research, repair recipes for android brain, reactor, components and parts, and shredding/smashing robots.\n- Optional sapient animals/mechanoids and a zombie-like faction (lost).\n- Gene resource gizmos (e.g. slime/soul resources) used by dependent mods.\n\nHow to use:\n- Mostly passive; it matters through mods built on it (Big and Small races/genes). Research android conversion if androids are present.\n- Oversized pawns eat more and may not fit certain apparel; small pawns deal less damage.\n\nPitfalls:\n- Heavy Harmony patching; if visuals glitch try disabling texture caching in settings.\n- Settings like sapient animals change pawn generation globally.",
+ "rimling": "- get_pawn shows size, genes and hediffs; explain body size effects on food and combat.\n- set_research BS_AndroidConversion when androids matter; add_operation for BS_RepairAndroidBrain, BS_RepairAndroidReactor, BS_RepairAndroidPart.\n- list_gizmos/use_gizmo on pawns for gene resource toggles.\n- get_mod_settings/set_mod_setting for scaling, hunger rate and sapient options; ask the player before changing global options.",
+ "keyDefs": [
+  "BS_AndroidConversion",
+  "BS_RepairAndroidBrain",
+  "BS_RepairAndroidReactor",
+  "BS_RepairAndroidOrgan",
+  "BS_RepairAndroidPart",
+  "BS_ShredRobot",
+  "BS_SmashRobot",
+  "BS_Centaur",
+  "BS_Naga",
+  "BS_SpiderPersonRace",
+  "SM_BodySizeOffset",
+  "SM_BodySizeMultiplier"
+ ],
+ "settings": "Extensive settings for size scaling visuals, hunger rate, sapient animals/mechanoids and experimental features.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (PawnKillPrefix); Verse.Pawn::Kill (Postfix)); no conflict seen so far."
+ }
+}

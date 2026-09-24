@@ -11,11 +11,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Family Reunion"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "Unite with others, together We Are United! \"We Are United\" formerly \"Family Reunion\" - allows you to recruit pawns who are related to your colonist or has no home.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Allows colonists to recruit visiting relatives or homeless pawns peacefully through social dialogue without provoking faction hostility.",
+ "rimling": "Identify visiting family members through get_pawn and get_colonists, and trigger peaceful recruitment interactions or gizmos via use_gizmo, or fallback UI clicks with ui_layout/ui_click. Check and adjust recruitment multipliers using get_mod_settings and set_mod_setting.",
+ "settings": "Mod settings allow adjusting recruitment probability multipliers for opinion, skill, and relations, while optionally permitting recruitment of non-relatives and unwaveringly loyal pawns.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -17,6 +17,7 @@
  "summary": "Adds 27 aesthetic furniture and storage pieces powered by Adaptive Storage Framework to organize colony items neatly.",
  "rimling": "Rimling can place any of the neat storage containers using place_blueprints, discover available storage types via list_defs with packageId sbz.neatstorage, and locate filled or empty containers using find_things.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~38 other mods, save loaded, Rimling tools ran without errors"
  }
 }

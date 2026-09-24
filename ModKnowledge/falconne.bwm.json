@@ -23,6 +23,7 @@
  "rimling": "Rimling interacts with workbenches using get_bills, add_bill, modify_bill, and remove_bill. Advanced bill filters and linked bill configurations can be viewed or adjusted through ui_layout and ui_click, and mod options can be checked with get_mod_settings.",
  "settings": "Provides mod options through ImprovedWorkbenches settings to customize bill UI navigation and counting options.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.fridgeutilities",
+ "name": "Simple Utilities: Fridge",
+ "workshopId": "2645100914",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-04-05",
+ "gameVersions": [
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Simple Utilities: Fridge",
+  "Owl's Fridge"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds simple, high-performance refrigerated storage units that keep perishable food and meals frozen without building full walk-in freezers.",
+ "rimling": "Use list_defs with mod=\"owlchemist.fridgeutilities\" and type=\"building\" to discover available fridge buildings, then place_blueprints to install them in kitchens or dining rooms.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

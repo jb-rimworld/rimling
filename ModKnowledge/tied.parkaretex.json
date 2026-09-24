@@ -14,11 +14,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "textures",
  "size": "small",
- "summary": "A simple retexture I made for the Parka outfit, as I hated how plain it looked and I couldn't find any up-to-date vanilla styled retextures.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Vanilla-styled visual retexture for the parka apparel item.",
+ "rimling": "Pure visual retexture; no Rimling tools or actions apply.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

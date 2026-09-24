@@ -9,11 +9,23 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Reel's Storage",
+  "Expanded Storage"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "!!! Requires Adaptive Storage Framework !!!",
- "rimling": "Automatic entry from the mod files: list_defs mod=reel.expanded.storage shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Expands storage options by turning decorative props and linkables into functional, higher-capacity storage buildings via Adaptive Storage Framework.",
+ "guide": "Reel's Expanded Storage adds balanced, multi-tier storage furniture utilizing the Adaptive Storage Framework and Vanilla Expanded art assets.\n\nProgression:\n- Progress through four tech tiers of storage research: Neolithic storage (ReelNeolithicStorage), Medieval storage (ReelMedievalStorage), Industrial storage (ReelIndustrialStorage), and Spacer storage (ReelSpacerStorage).\n- Place storage buildings, dressers, and patched linkable benches to store items inside workshops and bedrooms without cluttering floor tiles.\n- Configure storage settings like vanilla stockpiles, filtering allowed item categories and priorities.\n\nNote that it depends on Adaptive Storage Framework and Vanilla Furniture Expanded: Props and Decor to operate.",
+ "rimling": "Check unlocked research tiers with get_research and queue them via set_research (ReelNeolithicStorage, ReelMedievalStorage, ReelIndustrialStorage, ReelSpacerStorage). Inspect buildable containers with list_defs (category='building', mod='reel.expanded.storage') and build them using place_blueprints.",
+ "keyDefs": [
+  "ReelNeolithicStorage",
+  "ReelMedievalStorage",
+  "ReelIndustrialStorage",
+  "ReelSpacerStorage"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

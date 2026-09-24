@@ -11,12 +11,22 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "medium",
- "summary": "We have a dual responsibility to serve you as the player while enhancing your gameplay experience and help you exploit advantages provided and extend your colony development capabilities. The capability to project power across your Rimworld is an essential element of colonial strategy.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Introduces a bounty hunting system that allows players to take or post warrants for capturing criminals, taming creatures, and recovering artifacts.",
+ "guide": "Open the SW_Warrants tab to browse available bounties or post requests for missing colonists, valuable artifacts, or animals. Dispatch combat and capture teams via caravans, taking care to capture targets alive when required to collect the full reward. Prepare defenses for hostile bounty hunter raids targeting colonists who have active warrants placed on them.",
+ "rimling": "Access the SW_Warrants tab using ui_layout and ui_click to inspect or accept bounty contracts, and dispatch bounty hunting parties using caravans. Track incoming hunter raids or SW_Visitors incidents via get_letters and get_alerts, and inspect warrant settings with get_mod_settings.",
+ "keyDefs": [
+  "SW_Warrants",
+  "SW_Visitors"
+ ],
+ "tabs": [
+  "SW_Warrants"
+ ],
+ "settings": "Toggles valid warrant targets like colonists, artifacts, and animals while scaling reward sizes and bounty hunter raid frequency in SimpleWarrants.SimpleWarrantsSettings.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Postfix)); no conflict seen so far."
  }
 }

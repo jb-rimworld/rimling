@@ -8,11 +8,43 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "VQE Drone Factory",
+  "Drone Factory"
+ ],
+ "category": "content",
  "size": "large",
- "summary": "In the Drone Factory mod, players are thrust into a rust-choked industrial conflict as the planet’s dormant war machines mysteriously blink back to life. The escalating crisis begins with expeditions into derelict drone scrapyards - valuable but perilous dens of discarded military hardware.",
- "rimling": "Automatic entry from the mod files: list_defs mod=vanillaquestsexpanded.dronefactory shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "summary": "Quest chain about reawakened war drones (scrapyards, transmitter, pirate drone factory with The Tinkerer) that unlocks building your own drone workforce and defenders.",
+ "guide": "What it changes: a Vanilla Quests Expanded campaign. Dormant drones reawaken; you raid drone scrapyards, face waves of vagrant drones, strike a robotics warehouse to silence a long-range transmitter, and finally assault a pirate-run drone factory holding The Tinkerer (rescue him for full knowledge or kill him).\n\nHow to start:\n- Follow the quest letters; send well-armed caravans to scrapyard sites. Dismantle disabled/dormant drones and salvageable drone wrecks for command cores and blueprints.\n- Research dronetech (VQE_Dronetech).\n- Build the drone tinkering bench (VQE_DroneTinkeringBench) and assemble drones there.\n\nKey mechanics:\n- Assembly recipes: hauler, cleaner, miner, farming, firefighter drones for labor; battle, turret, raider, hornet drones and the protolancer for defense; autobroadcaster as support. Disassemble drone recycles one.\n- Drones have a lifespan stat (VQE_LifespanYears, drain speed VQE_LifespanDrainSpeed) - they wear out and must be replaced.\n- New Drones main tab to manage your drones.\n- Drone raids hit hard; EMP weapons and turrets are effective against mechanical enemies.\n\nInteractions: needs Harmony and Vanilla Expanded Framework. Coexists with Biotech mechanitors (drones are a separate system, no bandwidth). Factory sites contain conveyor belts, roboarms and machinery that are scenery/loot.\n\nPitfalls:\n- Do not attack the factory under-equipped: pirates plus continuously produced drones.\n- Drone waves continue until the transmitter is silenced - prioritize that quest.\n- Plan component/steel supply for assembly and replacements.",
+ "rimling": "- get_research / set_research: queue VQE_Dronetech once the chain starts.\n- place_blueprints VQE_DroneTinkeringBench, then add_bill with VQE_AssembleHaulerDrone, VQE_AssembleCleanerDrone, VQE_AssembleMinerDrone, VQE_AssembleBattleDrone etc. by colony needs; list_defs mod=vanillaquestsexpanded.dronefactory category=recipe for costs.\n- designate/deconstruct salvage wrecks (VQE_SalvageableDroneWreck) at sites; get_letters and quests to track the chain; caravans for the strike missions.\n- list_gizmos/use_gizmo on drones and buildings; draft and defend against drone waves.\n- The Drones main tab (VQE_Drones) has no dedicated tool: use ui_layout/ui_click or ask the player. Settings via get_mod_settings.",
+ "keyDefs": [
+  "VQE_Dronetech",
+  "VQE_DroneTinkeringBench",
+  "VQE_DroneTransmitter",
+  "VQE_SalvageableDroneWreck",
+  "VQE_AssembleHaulerDrone",
+  "VQE_AssembleCleanerDrone",
+  "VQE_AssembleMinerDrone",
+  "VQE_AssembleFarmingDrone",
+  "VQE_AssembleFirefighterDrone",
+  "VQE_AssembleBattleDrone",
+  "VQE_AssembleTurretDrone",
+  "VQE_AssembleHornetDrone",
+  "VQE_AssembleProtolancer",
+  "VQE_AssembleRaiderDrone",
+  "VQE_AssembleAutobroadcasterDrone",
+  "VQE_DisassembleDrone",
+  "VQE_Drones",
+  "VQE_LifespanYears",
+  "VQE_HaulerDrone",
+  "VQE_BattleDrone"
+ ],
+ "tabs": [
+  "Drones"
+ ],
+ "settings": "Has its own mod settings page (VanillaQuestsExpandedDroneFactory settings) readable via get_mod_settings.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

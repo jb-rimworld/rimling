@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "van.dacrypts",
+ "name": "Dark Ages : Crypts and Tombs",
+ "workshopId": "2963826335",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-10-27",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds dark medieval crypt and mausoleum structures, including burial urns, coffins, ossuary walls, and grand sarcophagi.",
+ "guide": "Unlock burial structures by completing the DA_Catacombs and DA_BloodflameCatacomb research projects. Construct DA_WallTomb or DA_OssuaryWall along tomb perimeter walls to maximize burial density in compact spaces. Place DA_GrandSarcophagus, DA_Coffin, or DA_BurialUrn in dedicated crypts to honor fallen colonists and boost room impressiveness.",
+ "rimling": "Rimling can prioritize DA_Catacombs and DA_BloodflameCatacomb using set_research. It can design and construct tombs by placing DA_Coffin, DA_GrandSarcophagus, DA_BurialUrn, DA_WallTomb, and DA_OssuaryWall via place_blueprints.",
+ "keyDefs": [
+  "DA_Coffin",
+  "DA_GrandSarcophagus",
+  "DA_BurialUrn",
+  "DA_WallTomb",
+  "DA_OssuaryWall",
+  "DA_Catacombs",
+  "DA_BloodflameCatacomb"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

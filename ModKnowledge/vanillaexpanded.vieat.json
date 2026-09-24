@@ -19,6 +19,7 @@
  "summary": "Rethemes Gauranlen trees and their associated dryads into Anima-styled flora, renaming them Ancient Anima Trees and allowing them to be used for anima meditation.",
  "rimling": "This is a visual and theme overhaul with no dedicated modded buildings to construct. Rimling can direct colonists to meditate at Ancient Anima Trees by configuring meditation hours with set_schedule.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

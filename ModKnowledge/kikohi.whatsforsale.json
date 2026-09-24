@@ -12,11 +12,21 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "WFS"
+ ],
+ "category": "ui",
  "size": "small",
- "summary": "What's for sale allows you to know what the world settlements sells before visiting them. By default you only get trade stock informations when you built a powered comms console.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds an interface allowing players to see what world faction settlements have in stock before sending a caravan.",
+ "rimling": "Rimling can plan trade expeditions and caravans around remote settlement inventories, though inspecting the custom trade stock tab directly requires ui_layout or ui_click fallback. Standard caravan and trade tools apply for interacting with those settlements.",
+ "keyDefs": [
+  "WFS_TradeStock"
+ ],
+ "tabs": [
+  "trade stock"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

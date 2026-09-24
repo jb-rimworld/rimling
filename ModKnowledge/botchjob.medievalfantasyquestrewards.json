@@ -12,9 +12,10 @@
  ],
  "category": "other",
  "size": "small",
- "summary": "Changes many of the vanilla quest reward items to have a more medieval fantasy theme. They function exactly the same as their vanilla counterparts just with new names, descriptions and textures.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Reskins and renames vanilla quest reward items into medieval fantasy-themed counterparts without altering their mechanics.",
+ "rimling": "Cosmetic text and texture replacement for quest items. Inspect and accept quests normally through quests tools.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

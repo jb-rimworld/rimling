@@ -10,10 +10,28 @@
   "1.1",
   "1.2"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Contains organ growing, organ extraction, animal/humanoid cloning, brain reprogramming... and all manner of ethically questionable stuff!",
- "rimling": "Automatic entry from the mod files: list_defs mod=kongmd.qee shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "aliases": [
+  "QEE"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Introduces cloning and biological vat-growing systems to produce replacement organs, duplicate colonists or animals, and overwrite brain templates.",
+ "guide": "Research biological distillation (QE_Distillation) and organ vat (QE_OrganVat) first to construct an organ vat (QE_Building_OrganVat) for replacement body parts. Progress toward cloning vat (QE_VatGrownBeings) and build a clone vat (QE_PawnVat) to replicate animals or colonists from genome sequences. Maintain steady supplies of raw biomass and nutrient ingredients to prevent vat failures or malformed clones, and assign reliable doctors or handlers to vat maintenance.",
+ "rimling": "Queue research projects like QE_Distillation or QE_OrganVat with set_research, and place vats using place_blueprints for QE_Building_OrganVat and QE_PawnVat. Assign colonist priorities to the QE_MaintainVat work type using set_work_priorities. Check or adjust growth speeds and resource multipliers with get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "QE_Building_OrganVat",
+  "QE_PawnVat",
+  "QE_Distillation",
+  "QE_OrganVat",
+  "QE_GenomeSequencing",
+  "QE_VatGrownBeings",
+  "QE_AdvancedRefining",
+  "QE_Neutroamine",
+  "QE_MaintainVat",
+  "QE_Natural_Arm",
+  "QE_Natural_Eye"
+ ],
+ "settings": "Adjusts vat growth rates, maintenance frequencies, nutrient requirements, and brain templating constraints.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

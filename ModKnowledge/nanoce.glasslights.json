@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "nanoce.glasslights",
+ "name": "Glass+Lights",
+ "workshopId": "826153738",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-25",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces glass crafting, windows, reinforced glass, and ceiling, wall, and outdoor lighting fixtures.",
+ "guide": "Begin by researching GlassworksResearch, then construct either an electric glassworks (GlassworkTable) or fueled glassworks (FueledGlassworkTable). Queue the MakeGlass recipe on the workbench to produce glass, which is required for placing windows (Window) and decorative or outdoor groundlamps (OutdoorGroundLamp). Later, research ReinforcedGlassResearch to produce reinforced glass for stronger fortifications.",
+ "rimling": "Set up research using set_research with GlassworksResearch or ReinforcedGlassResearch. Construct workbenches using place_blueprints with GlassworkTable or FueledGlassworkTable, configure glass production with add_bill using MakeGlass or MakeReinforcedGlass, and place Window or OutdoorGroundLamp structures.",
+ "keyDefs": [
+  "GlassworkTable",
+  "FueledGlassworkTable",
+  "ReinforcedGlassworkTable",
+  "Window",
+  "OutdoorGroundLamp",
+  "GlassMonitorLarge",
+  "GlassworksResearch",
+  "ReinforcedGlassResearch",
+  "DecorativeGlassResearch",
+  "MakeGlass",
+  "MakeCircularGlass",
+  "MakeReinforcedGlass"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

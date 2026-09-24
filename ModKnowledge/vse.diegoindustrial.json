@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "vse.diegoindustrial",
+ "name": "Vanilla Storytellers Expanded - Diego Industrial",
+ "workshopId": "2455898522",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-23",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "storyteller",
+ "size": "medium",
+ "summary": "Adds Diego Industrial, a custom storyteller who caps tech and factions to the industrial era while pacing raids with distinct breathing room.",
+ "guide": "Diego creates a tension curve with escalating challenges followed by guaranteed recovery periods. Most factions encountered and all accessible research projects are restricted to the industrial tech level. Plan colony defenses and industry around standard firearms, electricity, and drop-pod technology without expecting spacer-tier or archotech advancements.",
+ "rimling": "Rimling should track colony defense readiness via get_overview and get_alerts between event waves, and manage research progression strictly within industrial tiers using get_research and set_research.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -12,10 +12,18 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
- "size": "small",
- "summary": "This mod allows several NPC faction related events which are processed automatically without any player input. - NPC faction can become hostile or neutral to another NPC faction (permanently hostile factions excluded).",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "category": "faction",
+ "size": "medium",
+ "summary": "Automates dynamic relations and warfare between NPC factions, allowing them to conquer settlements, forge alliances, expand, and spread ideologies.",
+ "guide": "Monitor notifications frequently as wars between NPC factions will alter trade routes and eliminate potential trading partners. Beware of expanding hostile factions taking over neighboring settlements, as they can become larger regional threats. Factor changing ideological loyalties into global diplomacy and caravan route planning.",
+ "rimling": "Monitor get_letters and get_alerts to track faction wars, territorial conquests, and diplomatic shifts across the globe. Coordinate caravans and trade around safe settlements, and inspect or modify configuration options using get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "NPC_DiploChange",
+  "NPC_Conquest",
+  "NPC_Expansion",
+  "NPC_Convert"
+ ],
+ "settings": "Notable settings configure conquest mechanics, diplomatic shifts, alliance formations, expansion limits, and ideology conversion options.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

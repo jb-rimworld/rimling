@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "oskarpotocki.vfe.insectoid2",
+ "name": "Vanilla Factions Expanded - Insectoids 2",
+ "workshopId": "3309003431",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-15",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VFE Insectoids 2",
+  "VFEI2",
+  "Insectoids 2"
+ ],
+ "category": "faction",
+ "size": "large",
+ "summary": "Vanilla Factions Expanded - Insectoids 2 overhauls insectoid threats (new insect kinds, bosses, infested ship crashes, horde waves, burrow sieges) and lets the player run their own artificial hives to breed insectoids and harvest resources.",
+ "guide": "What it changes:\n- Many new insectoids (e.g. megawasp, teramantis, acidspitter, gigalocust, boomtick, titantick, swarmlings) plus bosses like the insectoid queen and the empress.\n- New insect events: infested ship chunk/part/module crashes, roaming insectoids, large infestations, burrow sieges and horde wave raids. Wild hive genelines (Kemian, Chelis, Xanides, Nuchadus, Sorne) each field different insects.\n- Player hives: build artificial hives, feed and breed insectoids, harvest jelly and other products, and use insect-only structures.\n\nHow to start:\n- Research basic hivetech first, then standard hivetech and exotic hivetech.\n- Build an artificial basic hive (architect tab Insectoids); later geneline hives (Sorne, Nuchadus, Chelis, Kemian, Xanides) by administering the matching pherocore (surgery-like recipes) - pherocores come from defeating wild hives/bosses.\n- Support buildings: jelly farm, tendril farm, heat pod / deep heater (insects need warmth), glow pods for light, jelly morpher.\n\nKey mechanics:\n- Hives have their own gizmo panel (breeding choices, insect count, production). Insectoids you raise act as colony creatures.\n- Infested ship crashes spawn waves until the crashed part is destroyed - treat them like mech clusters: prepare, then assault with fire or explosives.\n- Horde waves come in several waves; a killbox with chokepoints and firebreaks works best. Acid and chemfuel spitters punish tight clumps.\n\nInteractions:\n- Requires Vanilla Expanded Framework. Works with vanilla infestations and Biotech/Anomaly. Custom storytellers Empress Evil and Han Horde-mode increase insect pressure.\n\nPitfalls:\n- Burrow sieges and infestations appear near overhead mountain; keep flammables away and keep firefighters ready.\n- Hives go dormant when cold; keep heat.\n- Do not melee titanticks/boomticks; boomticks explode.",
+ "rimling": "- get_alerts/get_letters to spot infested crash and horde wave events; draft_all, take_cover, retreat_to, attack to fight waves; manage_area/set_allowed_area to keep non-combatants in a safe zone during sieges.\n- set_research: VFEI2_BasicHivetech -> VFEI2_StandardHivetech -> VFEI2_ExoticHivetech.\n- place_blueprints for VFEI2_ArtificialBasicHive, VFEI2_JellyFarm, VFEI2_HeatPod, VFEI2_DeepHeater, VFEI2_GlowPodSpire (tab Insectoids).\n- list_gizmos/use_gizmo on hives (Gizmo_Hive) to change breeding/production.\n- add_operation for pherocore recipes like VFEI2_AdministerSornePherocore.\n- get_mod_settings/set_mod_setting for event toggles.",
+ "keyDefs": [
+  "VFEI2_BasicHivetech",
+  "VFEI2_StandardHivetech",
+  "VFEI2_ExoticHivetech",
+  "VFEI2_ArtificialBasicHive",
+  "VFEI2_ArtificialSorneHive",
+  "VFEI2_ArtificialNuchadusHive",
+  "VFEI2_ArtificialChelisHive",
+  "VFEI2_ArtificialKemianHive",
+  "VFEI2_ArtificialXanidesHive",
+  "VFEI2_JellyFarm",
+  "VFEI2_TendrilFarm",
+  "VFEI2_HeatPod",
+  "VFEI2_DeepHeater",
+  "VFEI2_JellyMorpher",
+  "VFEI2_AdministerSornePherocore",
+  "VFEI_HordeWaveRaid",
+  "VFEI_BurrowSiege",
+  "VFEI_InfestedChunkCrash",
+  "VFEI2_Empress",
+  "VFEI2_Queen"
+ ],
+ "tabs": [
+  "Insectoids"
+ ],
+ "settings": "Mod settings (VFEInsectoidsSettings) let the player tune insect events and features.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

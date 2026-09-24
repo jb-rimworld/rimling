@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "packageId": "vanillaquestsexpanded.deadlife",
+ "name": "Vanilla Quests Expanded - Deadlife",
+ "workshopId": "3497226454",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-11",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VQE Deadlife",
+  "Operation Deadlife"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Anomaly quest mod: raid sealed ancient silos guarded by shambler hordes for resources, study map tables to find the Command Center Silo and deal with deadlife-laced ICBMs.",
+ "guide": "What it changes: Adds ancient silo sites across the world, each surrounded by a roaming shambler horde. Inside are dark corridors full of shamblers and rooms with steel, plasteel, medicine, books and weapons. A quest chain leads to the Command Center Silo and an archotech gateway leaking deadlife particles. Needs Anomaly and VFE Core.\n\nHow to play:\n- Approach silos stealthily; the horde chases caravans that come too close.\n- Breach the reinforced entrance, go down the stairs into darkness.\n- Restore power with ancient burnout generators to light the complex.\n- Study ancient planning desks/map tables (VQED_AncientPlanningDesk) to gradually reveal the Command Center Silo.\n- Loot chambers; watch for eerie sarcophagi (VQED_EerieSarcophagus), deadlife caskets (VQED_ClosedDeadlifeCasket), deadlife vents (VQED_ActiveDeadlifeVent), rotstink vents, death pits and chutes that spawn or release shamblers.\n- Dormant military turrets (VQED_DormantMilitaryTurret) can wake up.\n- Endgame: ICBM silos (VQED_LockedICBMSilo, VQED_LoadedICBMSilo) and the ICBM launch terminal (VQED_ICBMLaunchTerminal).\n\nTips:\n- Bring melee blockers plus shooters; shamblers are slow but numerous. Fire and chokepoints work well.\n- Bring light sources and plenty of medicine; fights happen in narrow corridors.\n- Deadlife dust raises the dead as shamblers; do not leave corpses near your base when a deadlife event is active.\n\nPitfalls: Provoking the surface horde with a weak caravan; exploring unlit; opening caskets without a firing line.",
+ "rimling": "- get_letters/quests to track silo quests; caravans to send a team, avoiding the horde.\n- On site: find_things for VQED_AncientPlanningDesk, VQED_DeadlifeNode, VQED_EerieSarcophagus, VQED_DormantMilitaryTurret; draft_all, move_to and take_cover to hold corridor chokepoints.\n- designate haul/loot, forbid dangerous caskets until the squad is ready.\n- list_gizmos/use_gizmo on terminals (VQED_ActiveTerminal, VQED_ICBMLaunchTerminal) and silos; world-map targeting may need the player or ui_layout/ui_click.\n- At home: create_zone/manage_area for dumping corpses away from base during deadlife events.",
+ "keyDefs": [
+  "VQED_AncientPlanningDesk",
+  "VQED_AncientDesk",
+  "VQED_LockedICBMSilo",
+  "VQED_LoadedICBMSilo",
+  "VQED_ICBMLaunchTerminal",
+  "VQED_ActiveTerminal",
+  "VQED_EerieSarcophagus",
+  "VQED_ClosedDeadlifeCasket",
+  "VQED_ActiveDeadlifeVent",
+  "VQED_DeadlifeNode",
+  "VQED_DormantMilitaryTurret",
+  "VQED_DeathPit",
+  "VQED_OpenChute",
+  "VQED_SealedDeathPit"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

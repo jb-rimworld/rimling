@@ -13,11 +13,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Adds a \"Set owner\" function for prisoner beds.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds a Set Owner action to prisoner beds, enabling direct assignment of individual prisoners to specific beds.",
+ "rimling": "Rimling can inspect prisoner bed assignments and interact with prisoner bed options using list_gizmos and use_gizmo, or assign specific prisoners via ui_layout and ui_click.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

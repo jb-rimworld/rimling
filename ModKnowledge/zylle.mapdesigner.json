@@ -19,6 +19,7 @@
  "rimling": "There is nothing for Rimling to operate during active colony gameplay since the mod only affects map generation. Rimling can inspect or configure map generation sliders before map creation using get_mod_settings and set_mod_setting.",
  "settings": "Settings provide extensive sliders for mountain shapes and clumping, cave generation, river styles, special features like round islands or natural lakes, and density multipliers for plants, animals, ruins, and dangers.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

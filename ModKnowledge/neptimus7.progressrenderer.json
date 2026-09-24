@@ -10,11 +10,13 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Progress Renderer Original Mod: https://steamcommunity.com/sharedfiles/filedetails/?id=1438693028 Automatically create scheduled renderings of the full map or only a chosen part of it. There are many options to configure the mod in the settings.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Periodically creates automated high-resolution renders of the full map or marked areas at scheduled intervals.",
+ "rimling": "Renders map captures automatically in the background, though get_mod_settings can be checked to verify screenshot intervals and output directories.",
+ "settings": "Mod settings allow configuring the rendering interval, output file directory, and target file size or compression quality.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

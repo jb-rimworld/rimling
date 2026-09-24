@@ -23,6 +23,7 @@
  ],
  "settings": "Mod settings allow enabling or disabling the achievement points system and collating mod tabs into a single unified window.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

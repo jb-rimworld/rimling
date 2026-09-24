@@ -18,6 +18,7 @@
  "summary": "Adds fourteen new ideological apparel and headgear items to expand role clothing and precept options.",
  "rimling": "Query available clothing using list_defs with mod='vanillaexpanded.viehar' and type='apparel', queue tailoring using add_bill at workbenches, and assign them to pawns via set_policy.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

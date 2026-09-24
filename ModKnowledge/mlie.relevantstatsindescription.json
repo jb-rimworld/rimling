@@ -12,11 +12,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Relevant Stats In Description"
+ ],
+ "category": "ui",
  "size": "small",
- "summary": "https://img.litet.net/logos/Self-Info.png Depending on the type of building, selected stats are shown in the description-window in the architect-menu. This can make it easier to select the best wall for your defence or the right power-generator for your current need.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Displays key building stats like defense hit points, power generation, or fuel usage directly inside the Architect menu description and tooltips.",
+ "rimling": "Passive UI modification with nothing for Rimling to operate in-game.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

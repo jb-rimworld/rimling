@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "ve.vanillachristmasexpanded",
+ "name": "Vanilla Christmas Expanded",
+ "workshopId": "3380695249",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-16",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Vanilla Christmas Expanded"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds holiday-themed defenses, festive recreation items, festive recipes, and the Santa Seasonal storyteller.",
+ "guide": "Construct festive defenses like the snowthrower or snowcannon for crowd-control support against winter assaults. Build recreation structures like the festive jukebox to sustain colonist recreation during harsh weather. Use cooking stations to produce festive consumables like eggnog or hot cocoa for quick mood buffs.",
+ "rimling": "Deploy festive defenses like VCE_Turret_Snowthrower, VCE_Turret_Snowcannon, and VCE_SnowSpewer or recreation items like VCE_FestiveJukebox via place_blueprints. Add cooking bills for VCE_MakeEggnog, VCE_MakeHotCocoa, and VCE_MakeMilkAndCookies using add_bill. Locate and tame VCE_Megareindeer using find_things and designate.",
+ "keyDefs": [
+  "VCE_Turret_Snowthrower",
+  "VCE_Turret_Snowcannon",
+  "VCE_SnowSpewer",
+  "VCE_FestiveJukebox",
+  "VCE_FestivityBaby",
+  "VCE_FestivityFather",
+  "VCE_FestivityMother",
+  "VCE_SantaSeasonal",
+  "VCE_Megareindeer",
+  "VCE_MakeEggnog",
+  "VCE_MakeHotCocoa",
+  "VCE_MakeMilkAndCookies"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

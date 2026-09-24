@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "harkon.veaddon.vanillaexpandedextraembrasures",
+ "name": "[HRK] Vanilla Expanded Extra Embrasures",
+ "workshopId": "2763411067",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-19",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Extra Embrasures"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds decorative and armored embrasure walls styled after Vanilla Expanded themes, allowing colonists to fire ranged weapons safely through wall fortifications.",
+ "rimling": "Use place_blueprints to construct HRK_ArmoredEmbrasure or themed castle embrasures along defensive lines, then order colonists to take positions behind them using draft and move_to.",
+ "keyDefs": [
+  "HRK_ArmoredEmbrasure",
+  "HRK_CastleWallEmbrasure",
+  "HRK_DamagedCastleWallEmbrasure",
+  "HRK_RusticEmbrasure"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

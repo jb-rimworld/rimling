@@ -11,9 +11,10 @@
   "1.4"
  ],
  "category": "other",
- "size": "medium",
- "summary": "Adds puddles when a pawn is bleeding and footprints when a pawn stepped in filth. Thanks to: - Hauvega for developing the idea and encouraging me by doing so.",
- "rimling": "Automatic entry from the mod files: list_defs mod=goudaquiche.bloodandstains shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "size": "small",
+ "summary": "Causes bleeding pawns to form growing blood puddles and pawns walking through filth to leave tracks and footprints behind.",
+ "rimling": "Rimling can detect increased blood puddles and footprints with find_things and designate cleaning or adjust set_work_priorities to keep hospital and kitchen areas clean. Notable options can be checked with get_mod_settings and set_mod_setting.",
+ "settings": "Configures multipliers for puddle sizes, filth carried, filth spawned per step, and whether red footprints only appear if injured.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

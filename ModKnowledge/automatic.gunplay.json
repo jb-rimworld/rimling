@@ -22,6 +22,7 @@
  "rimling": "Combat visual mod with no buildings or jobs to operate; standard combat commands like draft, attack, and take_cover work unchanged. Gunplay visual effects and projectile speeds can be inspected with get_mod_settings.",
  "settings": "GunplaySettings allows toggling projectile trails, sounds, weapon animations, visual effects, and adjusting projectileSpeed.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "gt.sam.basicdoubledoors",
+ "name": "Basic Double Doors",
+ "workshopId": "3223646936",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-23",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds two-tile wide double door versions of vanilla doors using native multi-tile door mechanics.",
+ "rimling": "Use place_blueprints to place double doors in high-traffic hallways, main base entrances, or barn openings to avoid pawn pathing congestion.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

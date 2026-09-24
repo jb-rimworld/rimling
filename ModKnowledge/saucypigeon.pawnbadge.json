@@ -14,11 +14,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Pawn Badge"
+ ],
+ "category": "ui",
  "size": "small",
- "summary": "An update to Saucy_Pigeon's fan fork of the mod \"Pawn Badge\" originally by Rangel Reale which allows adding up to two informative badges to the colonist bar. Fixed issue where other mods calling ResolveReferences on race ThingDefs would remove the Badges Tab.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Displays up to two customizable visual badges per pawn directly on the colonist bar to quickly communicate roles and proficiencies.",
+ "rimling": "Inspect pawn assignments and roles via colonist data, and check mod configuration using get_mod_settings.",
+ "settings": "Configured through RR_PawnBadge.Settings to manage badge display and formatting preferences on the colonist bar.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

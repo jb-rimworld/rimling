@@ -12,11 +12,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Real Faction Guest"
+ ],
+ "category": "faction",
  "size": "small",
- "summary": "https://i.imgur.com/buuPQel.png Update of YAYOs mod https://steamcommunity.com/sharedfiles/filedetails/?id=2263021260 https://i.imgur.com/pufA0kM.png [url=https://discord.gg/h5TY6DA] https://i.imgur.com/zdzzBrc.png [url=https://github.com/emipa606/RealFactionGuest] https://i.imgur.com/kTkpTOE.png https://i.imgur.com/WjDSfUn.png https://i.imgur.com/h5VwTNL.png https://i.imgur.com/Z4GOv8H.png Previe",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Ensures that guests and pawns arriving from modded factions and alien races retain their true modded race and appearance during quests and events.",
+ "rimling": "Purely passive compatibility fix with nothing for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

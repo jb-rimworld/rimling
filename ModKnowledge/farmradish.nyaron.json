@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "farmradish.nyaron",
+ "name": "Nyaron race",
+ "workshopId": "1854376306",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-01",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Nyaron"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds the feline humanoid Nyaron race alongside custom factions, apparel, weapons, specialized tech, unique incidents, and the Calicat Cozy storyteller.",
+ "guide": "Nyarons are agile cat-like humanoids that can join the colony, be bought from slavers, or encountered in separate tribal and cult factions. Construct unique structures like the subterranean entrance hatch (Nr_SubterraneanHatch) and tumor (Nyaron_Tumor), and craft specialized gear or bionics such as bionic cat tails (InstallBionicCatTail). Watch out for unique race-related incidents like crop mutation (Nyaron_Cropmutated) and Nyaron infestations (Nyaron_Infestation).",
+ "rimling": "Use get_colonists and get_pawn to inspect Nyaron pawns, their feline genes, and rest fall rate. Place blueprints for Nr_SubterraneanHatch or Nyaron_Tumor using place_blueprints, and schedule surgery bills like InstallBionicCatTail or craft Nr_MeowSentry with add_operation and add_bill. In combat against NyaronFactionEnemy or cultists, direct colonists using draft, attack, and take_cover.",
+ "keyDefs": [
+  "Nr_SubterraneanHatch",
+  "Nyaron_Tumor",
+  "InstallBionicCatTail",
+  "Nr_MeowSentry",
+  "CalicatCozy",
+  "NyaronFaction",
+  "NyaronFactionEnemy",
+  "Nr_PlantMonster_Race",
+  "Nr_Mech_SentryMeow",
+  "Nyaron_Infestation",
+  "Nyaron_Cropmutated",
+  "GypsyCaravan"
+ ],
+ "compat": {
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
+ }
+}

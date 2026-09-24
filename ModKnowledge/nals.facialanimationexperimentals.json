@@ -16,6 +16,7 @@
  "summary": "Adds experimental facial textures and animation definitions to human pawns as an extension for [NL] Facial Animation.",
  "rimling": "This is a passive asset mod with nothing for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

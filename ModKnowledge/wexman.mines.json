@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "wexman.mines",
+ "name": "Mines",
+ "workshopId": "1545681321",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Mines"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Introduces a placeable mine building where pawns can perform excavation bills to gather infinite steel, plasteel, uranium, silver, and gold.",
+ "rimling": "Queue research for Minecraft using set_research, construct the Mine using place_blueprints, and add resource excavation bills (such as Excavate_Steel or Excavate_Plasteel) using add_bill.",
+ "keyDefs": [
+  "Mine",
+  "Minecraft",
+  "Excavate_Steel",
+  "Excavate_Plasteel",
+  "Excavate_Uranium",
+  "Excavate_Silver",
+  "Excavate_Gold"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

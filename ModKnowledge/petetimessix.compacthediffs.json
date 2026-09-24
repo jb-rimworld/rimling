@@ -19,6 +19,7 @@
  "rimling": "Purely visual UI enhancement with nothing for Rimling to operate directly. Pawn medical status and injuries can still be inspected via get_pawn and operations queued through add_operation.",
  "settings": "Provides options for body part health bar placements, bleeding and tending icon displays, sorting priority, and severity bars.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~38 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "packageId": "rah.rbse",
+ "name": "RBSE",
+ "workshopId": "850429707",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-21",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RBSE",
+  "Rah's Bionics"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Overhauls medical mechanics with a tiered bionics and prosthetics crafting progression, organ harvesting rules, and scar-healing operations.",
+ "guide": "Rah's Bionics and Surgery Expansion (RBSE) introduces an extensive multi-tier medical tree requiring dedicated infrastructure to manufacture and implant prosthetics.\n\n- Progression begins with basic anatomy and physiology (Prosthetics), advancing into RegenerativeMedicine, OrganTransplantation, Bionics, AdvancedBionics, SyntheticOrgans, Neuroscience, and Nanomedicine.\n- Crafting requires dedicated medical workstations: build the BionicWorkbench for standard prostheses and bionics, and the AdvancedMedicalStation for advanced components and synthetic organs.\n- Advanced medical procedures allow surgeons to repair old scars, fix shattered bones, and install cutting-edge implants like the cortexaugmentor, neurostimulator, and hyporegulator.\n- RBSE strictly balances organ harvesting: harvested organs require refrigeration to avoid spoiling, and surgeries carry realistic failure chances based on bed cleanliness and doctor skill.\n- Pitfalls: Highly complex surgeries have strict prerequisite materials and high doctor skill floors; performing them in dirty environments or without proper medicine frequently results in fatal surgical failures.",
+ "rimling": "Use set_research on projects like Bionics, AdvancedBionics, or SyntheticOrgans. Construct the BionicWorkbench and AdvancedMedicalStation with place_blueprints, schedule item crafting via add_bill, and queue installations like InstallBionicArm, InstallBionicLeg, or InstallCortexaugmentor via add_operation.",
+ "keyDefs": [
+  "BionicWorkbench",
+  "AdvancedMedicalStation",
+  "Prosthetics",
+  "RegenerativeMedicine",
+  "OrganTransplantation",
+  "Bionics",
+  "AdvancedBionics",
+  "SyntheticOrgans",
+  "Neuroscience",
+  "Nanomedicine",
+  "InstallBionicArm",
+  "InstallBionicLeg"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

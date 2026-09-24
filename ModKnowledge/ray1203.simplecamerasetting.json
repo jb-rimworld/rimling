@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "ray1203.simplecamerasetting",
+ "name": "SimpleCameraSetting",
+ "workshopId": "3232415388",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-18",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Performance-friendly camera adjustment mod allowing extended zoom ranges, smooth zooming, and pawn-following features.",
+ "rimling": "Client-side camera control mod; no Rimling colony tools apply. Settings can be inspected using get_mod_settings.",
+ "settings": "Extensive camera settings for zoom speed, distance scales, smooth zoom, and follow behavior in SimpleCameraSetting.ModSetting.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

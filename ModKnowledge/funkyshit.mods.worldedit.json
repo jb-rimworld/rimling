@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "funkyshit.mods.worldedit",
+ "name": "WorldEdit 2.0",
+ "workshopId": "2314163152",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-20",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "WorldEdit"
+ ],
+ "category": "other",
+ "size": "medium",
+ "summary": "Provides an in-game world map editor to modify planet generation, terraform tiles, alter biomes, and design custom world templates.",
+ "guide": "WorldEdit is used from the world map interface to sculpt planet terrain, change tile biomes, alter elevation, and create custom world templates. It is primarily suited for scenario designers and custom world setup rather than regular colony survival tasks.",
+ "rimling": "Because this mod functions via custom world map editor windows, standard colony action tools do not interact with it directly. Rimling can inspect editor options via get_mod_settings or utilize ui_layout and ui_click to interact with open WorldEdit windows.",
+ "settings": "WorldEdit settings configure editor preferences and tool behavior via its settings manager.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

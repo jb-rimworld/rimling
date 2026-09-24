@@ -10,11 +10,32 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "CQF"
+ ],
+ "category": "framework",
  "size": "medium",
- "summary": "(WIP) Have you ever thought about editing a quest yourself? Build your own map for other players to explore?",
- "rimling": "Automatic entry from the mod files: list_defs mod=hailuan.customquestframework shows its things; buildable ones work with place_blueprints.",
+ "summary": "Provides a quest and map framework enabling players and mods to create custom quests, multi-level sub-maps, dungeons, and interactive exploration objects.",
+ "guide": "Accept custom quests to explore hand-crafted quest sites and dungeon maps. Direct colonists to enter structures like ladders and cellar doors to navigate between sub-maps and interior levels. Search containers like ancient cabinets and treasure chests for loot before reaching the exit point to complete the map.",
+ "rimling": "Use quests to track active framework missions and caravans to travel to target sites. Order drafted colonists using draft, move_to, and use_gizmo to interact with entry points like QE_Labber, QE_LadderDown, and QE_CellarDoor, or loot containers like QE_TreasureChest. The CQF_QuestBook main tab can be opened to review custom quest progress.",
+ "keyDefs": [
+  "QE_Exit",
+  "QE_CellarDoor",
+  "QE_Labber",
+  "QE_LabberEntrance",
+  "QE_LadderDown",
+  "QE_SubMap_Burrow",
+  "QE_SubMap_StoneBurrow",
+  "QE_Cabinet",
+  "QE_TreasureChest",
+  "QE_LootBox_Corpses",
+  "QE_LootBox_HumanCorpses"
+ ],
+ "tabs": [
+  "CQF_QuestBook"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

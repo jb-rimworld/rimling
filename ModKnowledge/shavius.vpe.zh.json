@@ -13,11 +13,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "原版植物扩展的简繁汉化包。增加了很多植作物，建议和厨艺扩展一起食用。请在原mod之后加载，内置了多肉植物，更多植物，蘑菇，花卉扩展。",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Simplified and Traditional Chinese translation pack for Vanilla Plants Expanded and its sub-modules.",
+ "rimling": "Language translation pack with no gameplay mechanics to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

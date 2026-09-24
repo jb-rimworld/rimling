@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "A mod that aims to make some of the storage objects in Ideology buildable and useable as storage container using the Adaptive Storage Framework.",
- "rimling": "Automatic entry from the mod files: list_defs mod=adaptive.ideology.storage shows its things; buildable ones work with place_blueprints.",
+ "category": "content",
+ "size": "small",
+ "summary": "Converts decorative storage objects from the Ideology expansion into functional storage containers using the Adaptive Storage Framework.",
+ "rimling": "Use place_blueprints to construct the converted Ideology storage containers in storage rooms or temples. Manage storage filters and item categories using list_gizmos or use_gizmo.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -11,10 +11,22 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
+ "aliases": [
+  "Better Infestations"
+ ],
+ "category": "overhaul",
  "size": "medium",
- "summary": "This mod changes almost everything about infestations, the way they produce and insect behavior.",
- "rimling": "Automatic entry from the mod files: list_defs mod=machine.betterinfestations shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "summary": "Overhauls insect infestations and insectoid behavior by introducing reproducing hives, insect queens, swarming horde events, and insect raids.",
+ "guide": "Monitor underground activity closely, as unchecked infestations spawn hives that reproduce and spread dynamically across the map. Target the insect queen (BI_Queen) and destroy hives (BI_Hive) promptly to prevent infinite reinforcements during horde events. Prepare defensive chokepoints with heavy firepower and fire weapons to counter aggressive insect raid behaviors.",
+ "rimling": "Check get_alerts and get_letters for BI_SwarmingHorde and BI_InsectRaid events. Locate active BI_Hive and BI_Queen targets using find_things, and coordinate defense forces with draft and attack. Mod behavior and spawn frequencies can be inspected with get_mod_settings.",
+ "keyDefs": [
+  "BI_Hive",
+  "BI_Queen",
+  "BI_SwarmingHorde",
+  "BI_WorldInfestation",
+  "BI_InsectRaid"
+ ],
+ "settings": "Controls whether infestations, raids, swarming hordes, and queens are permitted, alongside hive caps, jelly multipliers, and spawn day intervals.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

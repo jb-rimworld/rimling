@@ -9,10 +9,29 @@
   "1.0",
   "1.1"
  ],
- "category": "other",
+ "aliases": [
+  "RimWriter"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "1.21.0.0 (04-06-2020) Add tablets, books, scrolls and more to your RimWorld playthroughs. RimWriter is a mod that adds a lot of content focused on writing to supplement the standard vanilla RimWorld playthrough such as: -Items * Stone Tablets * Leather Scrolls * Journals * Handwritten Books * Typed Books and Journals * Skillbooks for improving skills -Furniture * Stone shelves for tablets * Scroll",
- "rimling": "Automatic entry from the mod files: list_defs mod=jecrell.rimwriter shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research; get_mod_settings shows its options.",
+ "summary": "Adds writing mechanics, furniture, and research to create stone tablets, leather scrolls, handwritten books, and typed manuscripts for recreation and skill learning.",
+ "guide": "Start by researching earth writing or leather scribing to begin creating basic tablets and scrolls. Place a writer's table or papermaking bench, then use typewriting tables once advanced technology is researched. Set bills to author books or journals to provide colonists with recreational reading that trains skills and boosts mood. Construct bookcases and scrollcases in dedicated rooms to safely store completed works and establish libraries.",
+ "rimling": "Set research priorities using set_research for RimWriter_TechPrimitiveWriting, RimWriter_TechBookshelves, or RimWriter_TechTypewriting. Construct workstations using place_blueprints for RimWriter_TableWriting or Jecrell_Bookcase, and queue manufacturing using add_bill for recipes like RimWriter_MakeBookAtTypewriter.",
+ "keyDefs": [
+  "RimWriter_TableTypewriter",
+  "RimWriter_TableWriting",
+  "Jecrell_Bookcase",
+  "RimWriter_PapermakingBench",
+  "Jecrell_Scrollcase",
+  "RimWriter_TechPrimitiveWriting",
+  "RimWriter_TechSimpleWriting",
+  "RimWriter_TechBookshelves",
+  "RimWriter_TechHandWriting",
+  "RimWriter_TechTypewriting",
+  "RimWriter_MakeBookAtTypewriter",
+  "RimWriter_MakeJournalAtTable"
+ ],
+ "settings": "Mod settings configure writing behaviors and options through RimWriter's settings menu.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

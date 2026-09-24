@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "mlie.roadsoftherim",
+ "name": "Roads of the Rim (Continued)",
+ "workshopId": "2280318231",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-13",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RotR",
+  "Roads of the Rim"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Allows players to construct upgradable roads directly on the world map using caravans, materials, and specialized road-building machinery to speed up travel.",
+ "guide": "Begin by researching ResearchProject_RotRStoneRoad to unlock basic stone road construction across the world map. Establish a road construction site on the world map and dispatch caravans equipped with construction workers, pack animals, and building materials to complete road legs. Construct deployable road-building machines like RotR_ISR2G or RotR_AISR2G to drastically reduce construction effort and accelerate progress toward advanced asphalt and glitter roads. Ensure caravans carry adequate provisions, as rough terrain and high elevation significantly raise construction effort.",
+ "rimling": "Queue road tech using set_research with projects like ResearchProject_RotRStoneRoad and construct support machinery like RotR_ISR2G using place_blueprints. Coordinate construction expeditions via caravans and inspect road effort or material multipliers using get_mod_settings.",
+ "keyDefs": [
+  "RotR_ISR2G",
+  "RotR_AISR2G",
+  "ResearchProject_RotRStoneRoad",
+  "ResearchProject_RotRAsphaltRoad",
+  "ResearchProject_RotRGlitterRoad",
+  "ResearchProject_RotRISR2G",
+  "ResearchProject_RotRAISR2G"
+ ],
+ "settings": "Configures base construction effort, elevation cost thresholds, upgrade rebates, custom material costs, and whether ISR2G units can be used.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

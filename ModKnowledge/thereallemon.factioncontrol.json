@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "thereallemon.factioncontrol",
+ "name": "Faction Control (1.4-1.6)",
+ "workshopId": "2882785581",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Faction Control"
+ ],
+ "category": "overhaul",
+ "size": "medium",
+ "summary": "Gives complete control over the total number, individual count, and settlement density of vanilla and modded factions generated on the world map.",
+ "guide": "Configure faction counts and density sliders in Mod Settings prior to generating a new world map. You can disable unwanted factions entirely (e.g., remove mechanoids or tribals) or boost settlements for specific modded factions. Changes take effect upon planet generation and cannot reconfigure factions on an already-generated save.",
+ "rimling": "Configuration applies before world generation. Rimling can inspect or update faction distribution variables via get_mod_settings and set_mod_setting before world generation.",
+ "settings": "Configures master base density and minimum/maximum settlement density limits across world factions.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

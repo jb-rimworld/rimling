@@ -9,10 +9,17 @@
   "1.1",
   "1.2"
  ],
- "category": "other",
+ "aliases": [
+  "RuntimeGC"
+ ],
+ "category": "performance",
  "size": "small",
- "summary": "RuntimeGC In-Game Cleaner (See in-game GUI for target version) +(New) A dynamic Memory Monitor - Fully costomizable! +(New) 3 new Auto-cleanup items!",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "In-game savegame cleaner and memory monitor that removes redundant world pawns, battle logs, avoid grids, corpses, and snow to restore game performance.",
+ "rimling": "Trigger maintenance and cleanup routines by navigating the RGC_UI main tab via ui_layout and ui_click. Check automated memory and cleanup toggles using get_mod_settings.",
+ "tabs": [
+  "RGC_UI"
+ ],
+ "settings": "Configures auto-cleaning of mod metadata, language caches, def packages, and log muting options.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

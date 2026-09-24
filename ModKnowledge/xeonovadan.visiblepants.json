@@ -13,11 +13,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Visible Pants"
+ ],
+ "category": "textures",
  "size": "small",
- "summary": "A mod that allows you to see everybody's trousers, for that complete feel!",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Renders equipped pants and legwear on pawn sprites beneath shirts and coats.",
+ "rimling": "Purely visual mod with no tools required; pawn apparel can still be checked through get_pawn.",
+ "settings": "Contains minor rendering adjustment settings accessible via get_mod_settings.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

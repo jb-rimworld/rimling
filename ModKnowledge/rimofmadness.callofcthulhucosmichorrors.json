@@ -1,0 +1,43 @@
+{
+ "schema": 1,
+ "packageId": "rimofmadness.callofcthulhucosmichorrors",
+ "name": "Call of Cthulhu - Cosmic Horrors",
+ "workshopId": "765890823",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-11-12",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Cosmic Horrors",
+  "Call of Cthulhu"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Adds terrifying Lovecraftian factions, monsters, and incidents that assault colonies and yield strange meat for specialized cooking recipes.",
+ "guide": "Prepare fortified killzones, long-range armaments, and mental break treatments before cosmic horrors like ROM_StarVampire, ROM_Shoggoth, and ROM_DeepOne begin raiding. Butchering slain horrors yields strange meat, which can be turned into sustenance via ROM_CookStrangeMealSimple or animal feed via ROM_MakeStrangeKibble at the cost of colonist sanity. Watch for sudden ground openings from the ROM_ChthonianPit incident and respond swiftly to ROM_RaidCosmicHorrors assaults.",
+ "rimling": "Detect incoming raids with get_letters and get_alerts, then coordinate colony defense using draft_all, take_cover, and attack against terrifying foes like ROM_Shoggoth or ROM_StarVampire. Queue food processing bills with add_bill for recipes such as ROM_CookStrangeMealSimple or ROM_MakeStrangeKibble, and inspect cosmicHorrorEventsDelay via get_mod_settings.",
+ "keyDefs": [
+  "ROM_CookStrangeMealSimple",
+  "ROM_CookStrangeMealFine",
+  "ROM_MakeStrangeKibble",
+  "ROM_RaidCosmicHorrors",
+  "ROM_StarVampireAttack",
+  "ROM_ChthonianPit",
+  "ROM_DeepOne",
+  "ROM_MiGo",
+  "ROM_Shoggoth",
+  "ROM_StarVampire",
+  "ROM_DarkYoung",
+  "ROM_Chthonian"
+ ],
+ "settings": "CosmicHorror.Settings configures cosmicHorrorEventsDelay to set how many days pass before cosmic horror events and raids can begin.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

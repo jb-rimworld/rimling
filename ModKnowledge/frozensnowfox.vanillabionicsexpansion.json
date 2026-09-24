@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "packageId": "frozensnowfox.vanillabionicsexpansion",
+ "name": "[FSF] Vanilla Bionics Expansion",
+ "workshopId": "1419675146",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-05",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Vanilla Bionics Expansion",
+  "VBE"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Expands vanilla prosthetics and bionics to cover missing body parts such as eyes, hands, feet, power arms, and spines.",
+ "guide": "Fills gaps in the vanilla bionics tree by introducing prosthetic and bionic alternatives for previously omitted body parts like spines, hands, feet, and eyes. Fabricate parts at machining and fabrication tables, then schedule operations to treat wounded colonists or enhance melee combatants with bionic power arms. Pawns assigned to crafting benefit from the new bionics crafting speed stat.",
+ "rimling": "Use add_bill on fabrication or machining benches to queue crafting for prosthetic and bionic body parts. Check colonist health and missing capacities with get_pawn, then apply add_operation for surgeries like InstallFSFBionicPowerArm, InstallFSFProstheticEye, InstallFSFProstheticHand, InstallFSFProstheticFoot, or InstallFSFProstheticSpine.",
+ "keyDefs": [
+  "InstallFSFBionicPowerArm",
+  "InstallFSFProstheticEye",
+  "InstallFSFProstheticHand",
+  "InstallFSFProstheticFoot",
+  "InstallFSFProstheticSpine",
+  "FSFBionicsCraftingSpeed"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

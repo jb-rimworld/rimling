@@ -14,11 +14,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Move Steam Geyser"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "It allows you to change the SteamGayer's position",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Allows players to relocate steam geysers to optimize base layouts and geothermal generator positioning.",
+ "rimling": "Locate map geysers with find_things, use use_gizmo or designate to reposition them, and plan geothermal power networks using place_blueprints.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

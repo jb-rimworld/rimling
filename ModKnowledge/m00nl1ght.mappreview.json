@@ -16,6 +16,7 @@
  "summary": "Displays an interactive visual terrain and elevation preview for world map tiles before embarking or settling.",
  "rimling": "World map UI tool with no colony-level structures to manage. Rimling can capture the screen state during site selection using take_screenshot.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

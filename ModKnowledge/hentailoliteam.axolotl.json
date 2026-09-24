@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "packageId": "hentailoliteam.axolotl",
+ "name": "MoeLotl Race",
+ "workshopId": "3292351432",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-12",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "MoeLotl",
+  "Axolotl race",
+  "萌螈族"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds the MoeLotl, an axolotl-derived humanoid race (Humanoid Alien Races) with limb regeneration, LotlQi cultivation via alchemy pills and skill books, own crafting benches, apparel, weapons and two storytellers.",
+ "guide": "MoeLotl Race adds a playable axolotl-like race with its own factions (MoeLotl Wanderers as player faction, MoeLotl Dynasty as NPC faction), xenotype, apparel, weapons, food, a Leaf Sheep animal and a cultivation system called LotlQi.\n\nKey mechanics:\n- Regeneration: MoeLotl regrow lost limbs; the ability Tail Severance for Survival (Axolotl_BreakTaillForSurvival) sheds the tail to escape.\n- LotlQi cultivation: pills refined in alchemy furnaces and skill books unlock LotlQi skills such as LotlQi Slash (Axolotl_SwordAura) and its elemental variants, plus Floating Cloud Crossing (Axolotl_SkillMove). Reading skill books is its own work type (Axolotl_ReadMoeLotlQiSkillBooks) and must be enabled in Work.\n- Gene slow researcher (Axolotl_Research_Slow): MoeLotl research slowly, so prioritize research carefully.\n\nHow to start (research order):\n- Basic Clothing (Axolotl_Research_BaseClothing) and Basic Plant (Axolotl_Research_BasePlant) first; build the MoeLotl loom (Axolotl_HandBench) for race clothing and Lotlgilt Silk.\n- LotlQi Cultivation (Axolotl_Research_Alchemy): build Grinding table (Axolotl_GrindingTable), Heaven-Reaching Cauldron (Axolotl_AlchemyStove_Neolithic) and Soul-Returning Furnace (Axolotl_DeputyStove_Neolithic). Make Embryo of Qi Pill (MakeAxolotlIngredient) and Jade Essence Powder.\n- Later: Alchemy Industrial (Axolotl_Research_Alchemy_Industrial) for Heaven-Reaching Instrument and Essence Pillar, MoeLotl Mechanical Loom (Axolotl_ElectricHandBench), then armor and weapon research lines.\n\nProduction chains:\n- Silk: Make Lotlgilt Silk (MakeAxolotlSilk) at the loom feeds race apparel.\n- Alchemy: ingredients -> Qi pill embryo -> refined in the cauldron; furnaces need fuel and have a gizmo to choose which pill to refine.\n- Food: charred tail, Leaf Flower Jelly, stargazy pie recipes.\n\nPitfalls:\n- Requires Humanoid Alien Races.\n- Alchemy stoves use custom gizmos (set pill to refine, fuel sliders) instead of normal bills.\n- Race apparel is often race-restricted; non-MoeLotl pawns may be unable to wear it.",
+ "rimling": "- set_research through Axolotl_Research_BaseClothing, Axolotl_Research_BasePlant, Axolotl_Research_Alchemy; remember slow researcher gene.\n- place_blueprints Axolotl_HandBench, Axolotl_GrindingTable, Axolotl_AlchemyStove_Neolithic, Axolotl_DeputyStove_Neolithic.\n- add_bill MakeAxolotlSilk / MakeAxolotlIngredient / MakeAxolotlJadeEssencePowder on the matching benches.\n- set_work_priorities for the work type Axolotl_ReadMoeLotlQiSkillBooks so pawns cultivate.\n- list_gizmos + use_gizmo on alchemy stoves to choose the pill to refine and fuel targets.\n- Draft MoeLotl and use their abilities via list_gizmos; custom windows/ITabs of the stoves may need ui_layout/ui_click.\n- get_mod_settings / set_mod_setting for the mod's options.",
+ "keyDefs": [
+  "Axolotl_HandBench",
+  "Axolotl_ElectricHandBench",
+  "Axolotl_GrindingTable",
+  "Axolotl_AlchemyStove_Neolithic",
+  "Axolotl_DeputyStove_Neolithic",
+  "Axolotl_AlchemyStove_Industrial",
+  "Axolotl_DeputyStove_Industrial",
+  "Axolotl_Research_BaseClothing",
+  "Axolotl_Research_BasePlant",
+  "Axolotl_Research_Alchemy",
+  "Axolotl_Research_Alchemy_Industrial",
+  "MakeAxolotlSilk",
+  "MakeAxolotlIngredient",
+  "MakeAxolotlJadeEssencePowder",
+  "Axolotl_ReadMoeLotlQiSkillBooks",
+  "Axolotl_SwordAura",
+  "Axolotl_BreakTaillForSurvival",
+  "Axolotl_Xenotype_MoeLotlBase",
+  "Axolotl_PlayerFaction",
+  "Axolotl_LeafSheep"
+ ],
+ "tabs": [
+  "Work (Read MoeLotl Qi skill books)",
+  "Research"
+ ],
+ "settings": "Has its own mod settings page (Axolotl.AxolotlModSetting) readable via get_mod_settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "won.hair",
+ "name": "Won hair_men",
+ "workshopId": "1879950403",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-16",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Won hair men"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds 37 male hairstyles for pawn generation and styling.",
+ "rimling": "No direct gameplay mechanics or buildings to control. Pawns can spawn with these hair defs or be restyled at a styling bench.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -10,11 +10,28 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "This mod expands on the several new xenotypes added by the Biotech DLC, adding the dwarf-like stoneborn, a race of burly and short-tempered miners.",
- "rimling": "Automatic entry from the mod files: list_defs mod=det.stoneborn shows its things; buildable ones work with place_blueprints.",
+ "aliases": [
+  "Stoneborn"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Adds the Stoneborn xenotype, a resilient dwarven lineage of short-tempered mountain miners with unique genes and rough clan factions.",
+ "guide": "Stoneborn colonists excel at mining, underground excavation, and enduring hostile environments thanks to traits like Undergrounder and mighty liver. Monitor their social interactions closely, as their irascible temperament makes them prone to starting social fights. In emergency combat situations, leverage their innate stonecall ability to alter battlefield rock terrain.",
+ "rimling": "Identify Stoneborn colonists and examine their traits and genes via get_colonists and get_pawn. Optimize their work assignments toward mining with set_work_priorities, designate deep mountain excavations with designate, and trigger their DV_Stonecall ability in battle using list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "Stoneborn",
+  "OutlanderRoughStoneborn",
+  "DV_Stonecall",
+  "DV_ExtendedMemory",
+  "DV_NarrowMemory",
+  "DV_BushyEyebrows",
+  "DV_MightyLiver",
+  "DV_LifespanLong",
+  "DV_Undergrounder",
+  "DV_Aggression_Irascible"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

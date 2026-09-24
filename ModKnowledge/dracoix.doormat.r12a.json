@@ -23,6 +23,7 @@
  "summary": "Adds buildable doormats that scrape outdoor dirt and filth off pawns' shoes as they walk over them, reducing indoor messes.",
  "rimling": "Use place_blueprints to place doormats at exterior doorways and high-traffic room thresholds to keep interiors clean. Check room filth and cleanliness levels using get_rooms.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

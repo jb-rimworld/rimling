@@ -9,10 +9,14 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
+ "aliases": [
+  "Scattered Stones"
+ ],
+ "category": "textures",
  "size": "small",
- "summary": "A graphical mod which alters the appearance of chunk clusters. Chunks are drawn at random rotations, scale, offset, and given a second layer of rocky rubble which only despawns after the chunks are cleared.",
- "rimling": "Automatic entry from the mod files: list_defs mod=owlchemist.scatteredstones shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "summary": "Alters chunk clusters and cliff faces with randomized rotations, scaling, and scattered rocky rubble overlays.",
+ "rimling": "Operates passively with nothing to manage directly; rock chunks can still be targeted for hauling or stonecutting using designate. Mod options can be inspected with get_mod_settings.",
+ "settings": "Mod settings (ModSettings_ScatteredStones) configure rubble visuals, chunk scaling, and randomized rotation variation.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

@@ -33,7 +33,8 @@
  ],
  "settings": "Notable settings include MaxExpertise to adjust the limit of expertises per pawn, AllowExpertiseOverlap, AllowMultipleCritical, and toggles for skill degradation and notifications.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors",
   "notes": "The mod does not list RimWorld 1.6 as supported."
  }
 }

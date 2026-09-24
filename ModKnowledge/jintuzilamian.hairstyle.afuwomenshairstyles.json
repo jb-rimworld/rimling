@@ -19,6 +19,7 @@
  "summary": "Adds 80 new female hairstyles usable by player colonists and NPC faction members.",
  "rimling": "Purely cosmetic hair additions with nothing for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

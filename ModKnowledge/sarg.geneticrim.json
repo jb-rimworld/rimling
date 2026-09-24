@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "sarg.geneticrim",
+ "name": "Genetic Rim",
+ "workshopId": "1113137502",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2021-03-02",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2"
+ ],
+ "aliases": [
+  "Genetic Rim",
+  "GR"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Genetic Rim lets you extract animal DNA, grow 77 hybrid creatures, paragon animals and hybrid implants, draft animals via Animal Control, and pursue an alternative Archotech Project win condition.",
+ "guide": "What it changes:\n- Adds a genetics lab chain: extract genomes from animals, combine them into hybrid embryos, grow them in genepods. 77 hybrids (e.g. bearodile, boomsnake, thrumbolizard) plus 14 paragon animals.\n- Hybrid implants (animal or humanoid gene based) crafted from grown tissue.\n- Animal Control lets you draft and move animals, with special abilities per species line.\n- Archotech Project: a win condition instead of leaving the planet.\n- Note: the brief lists versions only up to 1.2; on 1.6 check that an updated version is actually loaded (get_mod_info), otherwise expect errors.\n\nHow to start:\n- Research genetic engineering (GR_GeneticEngineering) first; reptilian and insectoid genomes (GR_ReptilianGenome, GR_InsectoidGenome) unlock more gene sources.\n- Build in the Genetics architect tab: genetic extraction table, gene recombinator, genepod, lab shelf for storage.\n- Tame or butcher-source animals: extraction consumes an animal corpse or works on the animal to produce a genome item.\n- Combine two genomes at the recombinator into an embryo, insert into the genepod and supply power; the hybrid pops out later.\n\nKey chains:\n- Genome extraction -> recombination -> genepod growth -> hybrid (random result among the two directions).\n- Tissue growing vat -> hybrid implants (tier 1 steel mesh, tier 2 plasteel, tier 3 uranium), unlocked via hybrid implantology.\n- Animal enrichment -> paragon serum extraction table and animal enrichment center -> paragon animals.\n- Animal control -> animal control hub, lets you draft animals.\n- Late: advanced genetic engineering, gene duplication, archotech project, archotech computing, archotech platform and database.\n- Cryo-stabilized generators burn cryofuel, which can be converted to chemfuel.\n\nPitfalls:\n- Hybrids can be huge food eaters and some are aggressive or explosive (boomsnake). Check traits before growing many.\n- Genepods need steady power; outages ruin growth.\n- Wild hybrid spawns and hybrid manhunters can appear.\n- Keep training and zoning in mind: large animal pens use the animal area and food.\n- Works alongside Biotech genes but is a separate system (animal genomes, not xenogenes).",
+ "rimling": "- Check the mod is active and version-appropriate with get_mod_info sarg.geneticrim; list_defs mod=sarg.geneticrim category=building/recipe.\n- set_research GR_GeneticEngineering, then GR_HybridImplantology or GR_AnimalControl depending on goals.\n- place_blueprints GR_GeneticExtractionTable, GR_GeneRecombinator, GR_GenePod, GR_LabShelf near power in a clean lab room (build_room).\n- add_bill at the extraction table and tissue vat (e.g. GR_BearLeg, GR_CanidEye, GR_CraftImplantSteelWireMesh); add_operation to install implants.\n- Genepod insertion and recombination may use gizmos: list_gizmos/use_gizmo on GR_GenePod. If a window has no tool, use ui_layout/ui_click.\n- With Animal Control, draft/move_to animals like colonists.\n- Keep animals in an animal area via set_allowed_area.",
+ "keyDefs": [
+  "GR_GeneticExtractionTable",
+  "GR_GeneRecombinator",
+  "GR_GenePod",
+  "GR_AdvancedGenePod",
+  "GR_TissueGrowingVat",
+  "GR_LabShelf",
+  "GR_AnimalControlHub",
+  "GR_AnimalEnrichmentCenter",
+  "GR_AlphaSerumExtractionTable",
+  "GR_CryostabilizedEngine",
+  "GR_ArchotechPlatform",
+  "GR_GeneticEngineering",
+  "GR_HybridImplantology",
+  "GR_AnimalControl",
+  "GR_AnimalEnrichment",
+  "GR_ArchotechProject",
+  "GR_CraftImplantSteelWireMesh",
+  "GR_BearLeg",
+  "GR_CryofuelToFuel",
+  "GR_Boomsnake"
+ ],
+ "tabs": [
+  "Genetics"
+ ],
+ "settings": "Options to use legless graphics and remove the update notice (useLeglessGraphics, removeUpdateNotice).",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

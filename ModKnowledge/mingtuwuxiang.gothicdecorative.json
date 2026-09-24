@@ -12,11 +12,33 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Gothicstyle Vampire Furniture"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "用奢靡腐烂风格的家具和结构布置你的城堡，包含50多项吸血鬼城堡结构以及家具 Decorate your castle with luxurious and decaying furniture and structures, including over 50 vampire castle structures and furniture",
- "rimling": "Automatic entry from the mod files: list_defs mod=mingtuwuxiang.gothicdecorative shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds over 50 gothic and vampire-themed architectural pieces, defensive fortifications, decorative columns, arches, and castle flooring.",
+ "guide": "Complete the Gothicstyle Vampire Furniture (Gothicstyle_Vampire_Furniture) research project to unlock vampire-themed structural and decorative elements. Access the MUS architect tab to lay out castle defenses and courtyards using Gothic style walls (MUS_Gothicstyle_Wall), shooting holes (MUS_Gothicstyle_WallShootingHole), columns, arches, and barricades. Combine decorative hedges and specialized columns to furnish luxurious, castle-like interior chambers and keeps.",
+ "rimling": "Set Gothicstyle_Vampire_Furniture as the active project with set_research. Construct castle structures such as MUS_Gothicstyle_Wall, MUS_Gothicstyle_Column, and MUS_Gothicstyle_Arch using place_blueprints under the MUS architect tab.",
+ "keyDefs": [
+  "Gothicstyle_Vampire_Furniture",
+  "MUS_Gothicstyle_Wall",
+  "MUS_Gothicstyle_WallShootingHole",
+  "MUS_Gothicstyle_Fence",
+  "MUS_Gothicstyle_Hedge",
+  "MUS_Gothicstyle_RoseHedge",
+  "MUS_Gothicstyle_Barricade",
+  "MUS_Gothicstyle_Column",
+  "MUS_Gothicstyle_WallColumn",
+  "MUS_Gothicstyle_Arch",
+  "MUS_Gothicstyle_SmallArch",
+  "MUS_Gothicstyle_CourtyardArch"
+ ],
+ "tabs": [
+  "MUS"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

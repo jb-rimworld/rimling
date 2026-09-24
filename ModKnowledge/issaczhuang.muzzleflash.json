@@ -18,6 +18,7 @@
  "summary": "Adds visual muzzle flash animations and effects to firearms when fired in combat.",
  "rimling": "Purely visual weapon effect with nothing for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

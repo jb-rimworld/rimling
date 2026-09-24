@@ -14,11 +14,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "Creates a nursing job to handle doctor duties non-dependent on the medicine skill. Also slightly reorders task, such as prioritizing rescuing someone over feeding them.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds a dedicated Nurse work type for handling non-medical-skill tasks like patient rescue and feeding, reprioritizing life-saving duties.",
+ "rimling": "Use set_work_priorities to assign low-skill pawns to the Nurse work column so skilled doctors can focus purely on treatment and surgery. View current staff distribution with get_work_table.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

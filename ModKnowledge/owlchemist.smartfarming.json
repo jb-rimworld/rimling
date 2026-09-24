@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.smartfarming",
+ "name": "Smart Farming",
+ "workshopId": "3220129183",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-28",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Enhances growing zones with smarter sowing and harvesting management, priority controls, and detailed crop yield forecasts.",
+ "rimling": "Inspect crop zones using find_things or get_overview, manage planting zones with create_zone, and interact with zone toggles using list_gizmos and use_gizmo. Check or adjust mod configurations using get_mod_settings and set_mod_setting.",
+ "settings": "Adjusts smart harvest thresholds, auto-cut settings, and crop forecasting display options in SmartFarming.ModSettings_SmartFarming.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

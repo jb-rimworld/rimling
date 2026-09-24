@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "sarg.alphapropsparks",
+ "name": "Alpha Props - Parks and Gardens",
+ "workshopId": "3146268928",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-16",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds outdoor garden- and park-themed decorative props, fences, hedges, functional park benches, and street lamps.",
+ "guide": "Alpha Props - Parks and Gardens extends Vanilla Furniture Expanded - Props and Decorations by introducing park, garden, and exterior decoration assets.\n\n- Content: Adds various hedges (including flowery, ocular, gauranlen, and anima hedges), pathways, plants, exterior props, and functional furniture like street lights and stone/park benches that colonists can actually sit on and use for recreation or rest.\n- Usage: Functional items and decorative props are found under the Props and Architect designator categories provided by VFE Props. They require basic construction materials (wood, stone, metal).\n- Considerations: While most props are purely cosmetic and non-blocking or simple cover, the hedges and functional benches have collision, beauty, and interaction spots. Check space requirements when laying out garden paths.",
+ "rimling": "Place functional benches and streetlights using place_blueprints with defNames like VFEPD_AP_ParkBench_Functional, VFEPD_AP_StoneBench_Functional, AP_Hedge, or VFEPD_AP_LamplightA_Functional. Inspect room impressiveness and outdoor beauty using get_rooms.",
+ "keyDefs": [
+  "VFEPD_AP_ParkBench_Functional",
+  "VFEPD_AP_SimpleParkBench_Functional",
+  "VFEPD_AP_StoneBench_Functional",
+  "VFEPD_AP_LamplightA_Functional",
+  "VFEPD_AP_LamplightB_Functional",
+  "AP_Hedge",
+  "AP_Hedge_Flowery",
+  "AP_Hedge_FloweryTwo",
+  "AP_Hedge_Ocular",
+  "AP_LowHedge",
+  "AP_Hedge_Gau",
+  "AP_Hedge_Anima"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -27,6 +27,7 @@
  ],
  "settings": "Settings allow toggling bed tinting, job mode, button visibility on the UI, the Paint Shop main tab button, and custom color palettes.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

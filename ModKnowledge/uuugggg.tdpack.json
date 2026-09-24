@@ -12,10 +12,16 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
- "size": "large",
- "summary": "Various things that just should be in the game. Check Steam or in-game settings for features since I don't want to update yet another list here.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "aliases": [
+  "TD Enhancement Pack",
+  "TDPack"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "TD Enhancement Pack is a large quality-of-life collection: overlays, extra alerts, pawn behaviour tweaks (grenade dodging, stop gizmo), camera and bill fixes, all toggled in mod settings.",
+ "guide": "What it changes:\n- No new buildings or items; it is a bundle of many small QoL features patched into vanilla (over 500 Harmony patches), each toggleable in mod settings.\n- Overlays: buildable terrain, build/turret coverage, smoothable stone, tree growth, plant harvest, wind blockers, lighting. Many can auto-show when you pick the matching designator.\n- Around 30 extra alerts (e.g. idle colonists, things at risk, missing materials type warnings).\n- Pawn behaviour: pawns dodge grenades (optionally enemies/NPCs too), ignore sleeping enemies, stop fleeing, a Stop gizmo for pawns (also drafted).\n- Bills: count equipped items toward \"do until X\".\n- Camera drag fixes and caravan dialog improvements.\n\nHow to use:\n- Open Options > Mod Settings > TD Enhancement Pack and switch on what you want. Default set is sensible.\n- Overlays appear as toggle buttons at the bottom right of the map or automatically with certain designators.\n\nInteractions:\n- Generally compatible; it touches many vanilla methods, so conflicts are possible with other QoL mega-packs that patch the same behaviour.\n- It patches the caravan form dialog like Rimling does; if caravan forming behaves oddly, test with the TD caravan features disabled.\n- Its alerts show up in the normal alert list and Rimling sees them.\n\nPitfalls:\n- Features only work if enabled; do not assume a feature is on.\n- Some overlays cost performance on huge maps.\n- Last listed version is 1.5; check 1.6 support.",
+ "rimling": "- get_mod_settings uuugggg.tdpack to see which features are on; set_mod_setting to toggle e.g. dodgeGrenade, showStopGizmo, billCountEquippedAny, autoOverlayBuildable (ask the player before changing their preferences).\n- get_alerts includes the extra TD alerts; use them to spot idle pawns or problems.\n- billCountEquippedAny changes how \"do until X\" counts; consider it when using add_bill/modify_bill.\n- The Stop gizmo on pawns can be pressed via list_gizmos/use_gizmo.\n- Overlays are visual only; use take_screenshot to read them, otherwise ui_click.\n- If caravan forming via tools fails, mention the shared Dialog_FormCaravan patch.",
+ "settings": "Many boolean toggles, e.g. ignoreSleepingEnemies, stopFlee, dodgeGrenade, showStopGizmo, cameraDragFixes, billCountEquippedAny and numerous overlay show/auto options.",
  "compat": {
   "status": "untested",
   "notes": "Patches some of the same game methods as Rimling (RimWorld.Dialog_FormCaravan::PostOpen (Transpiler)); no conflict seen so far. The mod does not list RimWorld 1.6 as supported."

@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "turnovus.biotech.integratedgenes",
+ "name": "Integrated Genes",
+ "workshopId": "2884115974",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-21",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds Biotech genes focused on integrating features from Royalty psylinks, Ideology beliefs, and Anomaly.",
+ "guide": "Look for new gene traits like Natural Leader or Variable Phenotype in xenotype pawns and genepacks. Pawns carrying psylink-linked genes may automatically gain psylink levels depending on mod settings. Monitor colonist mental stability and traits when integrating extreme aesthetic or grandeur genes.",
+ "rimling": "Check colonist genes and stats using get_pawn. Review psylink granting rules for new or unspawned pawns using get_mod_settings.",
+ "keyDefs": [
+  "Turn_Gene_NaturalLeader",
+  "Turn_Gene_SkinBrightOrange",
+  "Turn_Gene_SkinFleshColor",
+  "Turn_Gene_Eyes_Vacuous",
+  "Turn_Gene_TraitGrandeur",
+  "Turn_Gene_LowBeautyStandard",
+  "Turn_Gene_HighBeautyStandard",
+  "Turn_Gene_Blindness",
+  "Turn_Gene_Bliss",
+  "Turn_Gene_VariablePhenotype",
+  "Turn_Stat_TerrifiedFaintingInterval"
+ ],
+ "settings": "Controls whether unspawned pawns, outsiders, and newly joined colonists receive automatic psylinks and levels.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

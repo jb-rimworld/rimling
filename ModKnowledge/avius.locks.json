@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "avius.locks",
+ "name": "Locks",
+ "workshopId": "1157085076",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-02",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Locks"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Adds configurable lock permissions to all doors, allowing granular control over which colonists, visitors, slaves, animals, or mechs can pass.",
+ "guide": "Select any door to access lock controls directly or open its Lock inspector tab. Changing lock states creates a flick-like job that a colonist must physically perform before taking effect. Use locks to isolate prisoner barracks, keep pets out of food freezers, or permit guest access into designated trading areas without micro-managing zones.",
+ "rimling": "Interact with door lock commands using list_gizmos and use_gizmo on door buildings, or inspect lock tabs via ui_layout. Note that pawns must walk over to flick the door after toggles are set.",
+ "settings": "Settings configure default door lock states and permission behavior across pawn kinds.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

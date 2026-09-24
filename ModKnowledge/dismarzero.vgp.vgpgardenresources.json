@@ -14,11 +14,24 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "Garden Resources (Does not require Vegetable Garden) Research Resource Plants: -Steel Shrooms -Plasteel Bulb Chunks -Gold Fern Leaves -Silver Flower Petals -Uranium Root Bulbs -Adds new recipes added to the Electric Smelter to smelt plants. Grow Resources: - Grow plants, which soak up minerals from the ground.",
- "rimling": "Automatic entry from the mod files: list_defs mod=dismarzero.vgp.vgpgardenresources shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "aliases": [
+  "Garden Resources"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces cultivable resource plants that can be grown and refined at an electric smelter into raw industrial metals and minerals.",
+ "guide": "Research the resourceleafs project to gain access to mineral-absorbing plants like steel shrooms, plasteel bulbs, gold ferns, and uranium roots. Plant these crops in dedicated fertile zones and ensure high-skill growers manage their prolonged grow cycles. Once harvested, refine the organic chunks at an electric smelter to extract pure ores for manufacturing.",
+ "rimling": "Prioritize resource crop unlocking using set_research for resourceleafs. Establish dedicated farming zones with create_zone, assign high-skill growers through set_work_priorities, and add extraction recipes like ExtractRawSteelLeaf or ExtractBulkSteelLeaf to smelters via add_bill.",
+ "keyDefs": [
+  "resourceleafs",
+  "ExtractRawSteelLeaf",
+  "ExtractBulkSteelLeaf",
+  "ExtractRawPlasteelLeaf",
+  "ExtractBulkPlasteelLeaf",
+  "ExtractRawGoldLeaf"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

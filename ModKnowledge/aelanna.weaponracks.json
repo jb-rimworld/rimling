@@ -11,11 +11,13 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "small",
- "summary": "Adds decorative storage racks for displaying weapons.",
- "rimling": "Automatic entry from the mod files: list_defs mod=aelanna.weaponracks shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "summary": "Adds decorative storage racks that hold and visually display weapons in the colony.",
+ "rimling": "Discover available rack types with list_defs for mod 'aelanna.weaponracks', build them with place_blueprints, and manage stored weapons or interactions using list_gizmos and use_gizmo. Use get_mod_settings to check rack configuration options.",
+ "settings": "Provides options to configure weapon rack display behavior and storage settings.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

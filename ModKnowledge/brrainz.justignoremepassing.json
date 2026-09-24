@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "brrainz.justignoremepassing",
+ "name": "Just Ignore Me Passing",
+ "workshopId": "1231617602",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-23",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Prevents pawns from interrupting their current work (like constructing or mining) simply because another pawn walks past them.",
+ "rimling": "This mod is completely passive with no settings or gizmos. Rimling does not need to interact with it directly.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

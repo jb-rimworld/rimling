@@ -14,11 +14,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Animal Variety Coats"
+ ],
+ "category": "textures",
  "size": "small",
- "summary": "Ever wondered if animals really should all have the same shades? I sure did, so I utilized the assembly from Animal Collab Project to give vanilla animals a bit of variation.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds natural texture and color shade variations across vanilla animals.",
+ "rimling": "Visual-only animal coat variations. No tool operations required.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

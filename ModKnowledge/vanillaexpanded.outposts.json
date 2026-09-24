@@ -20,6 +20,7 @@
  "guide": "Send caravans with colonists to designated world tiles to establish specialized camps matching their best skills, such as mining or farming. Build an outpost drop-off spot within your home colony so shipments arrive in a secure, convenient area. Be ready to defend outposts, as hostile factions can launch raids that require sending reinforcements or taking direct tactical command.",
  "rimling": "Rimling can evaluate colonist skills via get_pawn before forming outpost expedition caravans with caravans, place the outpost drop-off spot using place_blueprints, and monitor incoming raid alerts on outposts via get_letters and get_alerts.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

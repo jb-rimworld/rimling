@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "regrowth.botr.wastelands",
+ "name": "ReGrowth: Wastelands",
+ "workshopId": "2122461695",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-10-29",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "ReGrowth Wastelands"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds three desolate, heavily polluted wasteland biomes inspired by Fallout, complete with dangerous weather, toxic fauna, and ancient debris.",
+ "guide": "Colonizing wastelands requires dealing with constant pollution and severe food scarcity. Prepare toxic resistance gear, detoxifier organs, or pollution-adapted genes early. Watch for aggressive mutant fauna like the rimclaw (RG_Rimclaw), toxirrel (RG_Toxirrel), and toxbeaver (RG_Toxbeaver), and beware of ancient hazards like toxic barrels (RG_ToxicBarrel) and reactor hives (RG_ReactorHive).",
+ "rimling": "Check pawn health and toxic buildup with get_pawn, and use find_things to locate hazardous structures like RG_ToxicBarrel and RG_ReactorHive. Use attack or draft to manage hostile rimclaw passes (RG_Rimclaw_RimclawsPasses), and enforce safe zones using set_allowed_area when dangerous weather hits.",
+ "keyDefs": [
+  "RG_AncientPowerPole",
+  "RG_ToxicBarrel",
+  "RG_ReactorHive",
+  "RG_Toxirrel",
+  "RG_Toxbeaver",
+  "RG_Rimclaw",
+  "RG_Rimclaw_RimclawsPasses"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

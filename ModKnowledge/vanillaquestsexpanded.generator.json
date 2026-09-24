@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "packageId": "vanillaquestsexpanded.generator",
+ "name": "Vanilla Quests Expanded - The Generator",
+ "workshopId": "3411401573",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-07",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VQE The Generator",
+  "VQE Generator",
+  "ARC"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Quest chain around the ARC, an ancient powerful generator you uncover, repair and upgrade (nuclear, geothermal or chemfuel) as a colony power source.",
+ "guide": "What it changes: a Vanilla Quests Expanded chain that leads you through ancient sites (construction yards, research terminals, prototypes) to find and restore the ARC, a huge generator with upgrade paths.\n\nHow to start:\n- Follow quest letters; send caravans to sites. Hack/read research terminals and files, collect ancient and experimental ARC parts (study the experimental part).\n- Colonists can use the ability Craft an ARC component; ARC components can be disassembled (VQE_DisassembleGenetronComponent).\n- Claim/rebuild the ancient ARC (VQE_AncientGenetron) or geothermal variant (VQE_AncientGeothermalGenetron) and upgrade it.\n\nKey mechanics:\n- The ARC needs maintenance; its maintenance loss (VQE_GenetronMaintenanceLoss) degrades it if neglected - assign constructors/crafters.\n- Fuel/upgrade paths: nuclear (uranium, with a set-target-uranium gizmo), geothermal (on a geyser), chemfuel.\n- Several alerts warn about ARC state; failures can be dangerous.\n- Adds a technophobia meme for Ideology.\n\nInteractions: needs Harmony and Vanilla Expanded Framework. Replaces most generator/battery infrastructure mid-game; combine with batteries and power switches. Visuals are procedurally generated.\n\nPitfalls:\n- Neglected maintenance or bad fuel levels cause breakdowns or worse.\n- Site quests include guarded ruins - bring combat-ready caravans.\n- Ancient cryptosleep caskets at sites may release threats.",
+ "rimling": "- get_letters / quests to follow the chain; caravans to sites.\n- find_things for VQE_AncientGenetron / VQE_ExperimentalARCPart / VQE_AncientARCPart; get_alerts for ARC maintenance warnings.\n- set_work_priorities so constructors/crafters maintain the ARC; add_bill VQE_DisassembleGenetronComponent when recovering parts.\n- list_gizmos/use_gizmo on the ARC: upgrades, toggles and the uranium target setting (Command_SetTargetUraniumLevel).\n- The ARC upgrade/customization windows have no tool: use ui_layout/ui_click or ask the player.",
+ "keyDefs": [
+  "VQE_AncientGenetron",
+  "VQE_AncientGeothermalGenetron",
+  "VQE_AncientARCPart",
+  "VQE_ExperimentalARCPart",
+  "VQE_ExperimentalARCPart_Studied",
+  "VQE_GenetronJunk",
+  "VQE_AncientResearchTerminal",
+  "VQE_AncientResearchFiles",
+  "VQE_DisassembleGenetronComponent",
+  "VQE_CraftAnARCComponent",
+  "VQE_GenetronMaintenanceLoss",
+  "VQE_Technophobia"
+ ],
+ "settings": "Has its own mod settings page (VanillaQuestsExpandedTheGenerator settings) readable via get_mod_settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

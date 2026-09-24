@@ -13,11 +13,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Prosthetic No Missing Body Parts"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "https://img.litet.net/logos/Info.png Update of iamrespawns mod https://steamcommunity.com/sharedfiles/filedetails/?id=2103563425 - Replaced the destructive Harmony prefix with a postfix instead to increase compatibility - Added settings for hand and feet-bionics - Verified working in CE - Added support for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1386412863]Android tiers /[url=h",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Enables pawns with prosthetic or bionic arms and legs to continue wearing hand and foot apparel such as gloves, boots, and jewelry.",
+ "rimling": "Passive functionality that requires no routine tools during colony management. Use get_mod_settings and set_mod_setting to inspect or edit the prosthetic limb whitelists.",
+ "settings": "Allows modifying whitelists for arm, leg, hand, and foot prosthetics that allow wearing extremity apparel.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

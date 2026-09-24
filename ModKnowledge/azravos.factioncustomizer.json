@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "azravos.factioncustomizer",
+ "name": "Faction Customizer",
+ "workshopId": "3336572602",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-21",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Faction Customizer"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Provides an in-game interface to rename factions and leaders, modify ideologies, alter relationships, and create, relocate, or delete world settlements.",
+ "guide": "Access the customization panel by clicking the FC button on the bottom right of the screen to adjust faction identities and world state. Use it to rebalance faction relationships, replace ideologies, or spawn and relocate world map settlements during an active playthrough without restarting.",
+ "rimling": "Operates via a custom standalone UI menu triggered by the on-screen FC icon, requiring ui_layout and ui_click for navigation, while runtime feature permissions can be checked via get_mod_settings.",
+ "settings": "Controls confirmation dialogs and permits or restricts runtime mid-game settlement relocation, deletion, and new faction generation.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

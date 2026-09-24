@@ -18,6 +18,7 @@
  "summary": "Adds crude improvised firearms and ammunition that can be crafted early without high-tech machining tables, ideal for primitive and survival starts.",
  "rimling": "Unlock the mod's tech with set_research, check available guns using list_defs with mod='vanillaexpanded.vwems', and queue low-tech weapon crafting using add_bill on crafting spots or smithies.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

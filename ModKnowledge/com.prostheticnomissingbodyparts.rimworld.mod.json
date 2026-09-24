@@ -8,10 +8,11 @@
  "gameVersions": [
   "1.1"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "This mod allow your pawns with bionic arms and legs continue wearing any gear for feet and hands. Works with vanilla, EPOE, VAE, Jewelry, AVP (gauntlets), etc.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Patches apparel checks so pawns with prosthetic or bionic limbs can still equip gloves, boots, and other hand and foot gear.",
+ "rimling": "Passive equipment check fix that requires no direct control; Rimling can queue bionic surgeries via add_operation and manage hand or foot gear policies via set_policy without pawns being blocked from wearing them. Whitelists can be checked with get_mod_settings.",
+ "settings": "Includes whitelists for custom prosthetic arms and legs to determine which replacements permit hand and foot clothing.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

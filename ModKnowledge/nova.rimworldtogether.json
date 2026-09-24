@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "nova.rimworldtogether",
+ "name": "RimWorld Together",
+ "workshopId": "3005289691",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-31",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "RWT"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Enables online multiplayer in a shared world map where players can trade, chat, visit, spy on, or raid each other's colonies in real time.",
+ "guide": "Build up a self-sustaining base before heavily engaging in multiplayer trade or warfare. Construct an RTTransferSpot to designate drop locations for player-to-player trade items, and establish RTDefenseSpot markers for combat positioning. Keep defensive forces prepared for potential raids from hostile player factions, while sending caravans to ally player settlements for cooperative trade.",
+ "rimling": "Use place_blueprints to construct RTTransferSpot, RTDefenseSpot, and RTChillSpot across the colony. Manage caravans and trade to interact with other player settlements, inspect configuration via get_mod_settings, and use ui_layout and ui_click as fallbacks for multiplayer UI windows.",
+ "keyDefs": [
+  "RTDefenseSpot",
+  "RTTransferSpot",
+  "RTChillSpot",
+  "RTNeutral",
+  "RTFaction",
+  "RTEnemy",
+  "RTAlly"
+ ],
+ "settings": "Notable settings handle multiplayer connection parameters and client configuration options.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Prefix)); no conflict seen so far."
+ }
+}

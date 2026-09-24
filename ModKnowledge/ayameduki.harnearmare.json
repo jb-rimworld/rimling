@@ -13,11 +13,27 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Nearmare"
+ ],
+ "category": "race",
  "size": "large",
- "summary": "このMODは新しい種族と専用家畜・専用装備を追加するMODです。 【==========================================更新==========================================】 2020/8/25 新しい髪型・角・翼・衣装を追加、眷属を段階的に強くなるよう仕様変更 【========================================================================================】 【追加される種族】 ・ニアメーア(Nearmare) 【前提ではないが推奨するMOD】 ・Camera+ 【ニアメーアの特徴】 ・寿命が人間の二倍 ・強力な眷属を召喚することが出来る 眷属はLvによって強さ・召喚数が変動する、Lvの高さ・召喚数は召喚するニアメーアの「人工種族」のLvに",
- "rimling": "Automatic entry from the mod files: list_defs mod=ayameduki.harnearmare shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds the Nearmare race, delicate but long-lived beings skilled in diplomacy and capable of summoning powerful demonic familiars.",
+ "guide": "Nearmare is a specialized alien race designed around fragile bodies, long life spans, and powerful familiar summons.\n\nRace Traits & Mechanics:\n- Strengths: Double human lifespan, faster move speed, boosted diplomacy/trade capabilities, and low psychic sensitivity.\n- Weaknesses: Very low physical durability, high vulnerability to diseases and toxins, and slow immunity development. They cannot wear standard vanilla clothing—they require race-exclusive apparel.\n- Familiars (Servants): Nearmare can summon Nightstalkers (NM_M_NightStalker variants) and Nightgaunts (NM_M_NightGaunts variants). Their summon count and familiar tier scale with the artificial race level/demonic stat (魔性).\n- Research & Tech: Advance through Hallucinatory Weapon research (HAR_NM_R_Weapon_A, HAR_NM_R_Weapon_B, HAR_NM_R_Weapon_C) to craft unique equipment, defensive broadshield projectors (HAR_NM_BroadshieldProjector), and Diastima power generators (HAR_NM_VanometricPowerCell).\n\nPitfalls:\n- Protect Nearmare pawns from frontline physical damage; rely on their summoned minions and broadshield projectors for frontline defense.",
+ "rimling": "Inspect pawn stats with get_pawn, queue tech with set_research on HAR_NM_R_Weapon_A/B/C, and construct special power and shield structures using place_blueprints with defNames 'HAR_NM_BroadshieldProjector' or 'HAR_NM_VanometricPowerCell'. Control broadshield activation radiuses on buildings and pawns using list_gizmos and use_gizmo.",
+ "keyDefs": [
+  "HAR_NM_BroadshieldProjector",
+  "HAR_NM_VanometricPowerCell",
+  "HAR_NM_R_Weapon_A",
+  "HAR_NM_R_Weapon_B",
+  "HAR_NM_R_Weapon_C",
+  "Nearmaere_P_Faction",
+  "NM_M_NightStalker",
+  "NM_M_NightGaunts",
+  "HAR_NM_TES_a"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

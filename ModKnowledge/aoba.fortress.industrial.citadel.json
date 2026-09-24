@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "packageId": "aoba.fortress.industrial.citadel",
+ "name": "Fortification Industrial - Citadel",
+ "workshopId": "2887532326",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-11-23",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Fortification Citadel",
+  "Citadel"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds permanent concrete bunkers, heavy sandbag bastions, deceptive signal decoys, Katyusha rocket launchers, and industrial recycling of junk and corpses.",
+ "guide": "Research FTC_PermanentStructure and FTC_PermanentBunker to access heavy concrete bunker fortifications located under the permanent architect tab. Place strategic decoys like FTC_InfrasonicDecoy to divert incoming raid attention away from vital colony infrastructure. Establish overlapping firing zones with heavy turrets like FTC_Katyusha_Turret and FTC_TurretTwinHeavyFlak, powering them via the FT_CitadelGenerator while sustaining fuel supplies using FT_ExtractChemFuelByCorpses.",
+ "rimling": "Select fortifications from the FTC_PermanentStructure architect tab and designate them using place_blueprints, including FTC_SandBag1x2c, FTC_TurretTwinHeavyFlak, and FTC_Katyusha_Turret. Queue resource recovery bills at work tables using add_bill for FT_ExtractChemFuelByCorpses and FT_ExtractSteelByJunks.",
+ "keyDefs": [
+  "FTC_PermanentStructure",
+  "FTC_PermanentBunker",
+  "FTC_TurretBunker",
+  "FTC_Katyusha_Turret",
+  "FTC_TurretTwinHeavyFlak",
+  "FTC_SandBag1x2c",
+  "FTC_SandBag2x2c",
+  "FT_CitadelGenerator",
+  "FTC_InfrasonicDecoy",
+  "FT_ExtractChemFuelByCorpses",
+  "FT_ExtractSteelByJunks",
+  "FTC_FieldKitchen"
+ ],
+ "tabs": [
+  "FTC_PermanentStructure"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

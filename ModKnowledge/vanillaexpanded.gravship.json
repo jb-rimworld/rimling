@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.gravship",
+ "name": "Vanilla Gravship Expanded - Chapter 1",
+ "workshopId": "3609835606",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-17",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "VGE",
+  "Vanilla Gravship Expanded",
+  "Gravship Expanded Chapter 1"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Vanilla Gravship Expanded - Chapter 1 overhauls Odyssey gravships into a managed home: oxygen networks, piped astrofuel, heat, maintenance, compact workspaces, ship living and new space events.",
+ "guide": "What it changes:\n- Requires Odyssey and Vanilla Expanded Framework. Turns the gravship into a ship you maintain: oxygen, astrofuel, power, heat and maintenance matter.\n- Adds space incidents (solar flare, micrometeor storm, space debris, asteroid shower, comets, dust clouds, gravitational anomaly) plus launch boons and landing outcomes.\n- New stats such as gravship maintenance and maintenance sensitivity: parts degrade and need engineers.\n- Incompatible with other mods that change gravships.\n\nHow to start (research order):\n- Oxygen network (VGE_OxygenNetwork): oxygen pipes, tanks, oxygen harvester, algae oxygenator, canister filler. Vacuum areas need oxygen.\n- Astrofuel refining (VGE_AstrofuelRefining): astrofuel pipes, giant tank, taps/drains, synthesizer; make astrofuel from chemfuel.\n- Gravship power (VGE_GravshipPower): astrofuel generators.\n- Heat dissipation (VGE_HeatDissipation), compact workspaces (VGE_CompactWorkspaces), gravship living (VGE_GravshipLiving), then gravship weaponry (VGE_GravshipWeaponry).\n\nKey mechanics:\n- Oxygen: harvesters/oxygenators fill tanks through the pipe net; canisters supply pawns. Valves split networks.\n- Astrofuel: synthesizer or chemfuel recipe; pipes feed engines and generators, so no manual hauling.\n- Maintenance: the engineering console and engineers keep systems in shape; neglect raises failure risk.\n- Architect tabs: Platform, Vacuum, Fuel, Combat.\n- Gestation recipes for astronaut, astropede and hunter creatures.\n\nPitfalls:\n- Everything on the ship counts toward substructure; watch support and mass.\n- Oxygen leaks to vacuum: sealant poppers help on breaches.\n- Keep astrofuel and oxygen tanks topped before launching.\n- Space incidents can hit hard; keep repair priorities high and pawns inside.",
+ "rimling": "- set_research VGE_OxygenNetwork, VGE_AstrofuelRefining, VGE_GravshipPower in that order.\n- place_blueprints VGE_OxygenPipe, VGE_SmallOxygenTank, VGE_OxygenHarvester, VGE_LifeSupportSystem, VGE_AstrofuelPipe, VGE_GiantAstrofuelTank, VGE_AstrofuelSynthesizer, VGE_EngineeringConsole on the substructure.\n- add_bill VGE_Make_AstrofuelFromChemfuel at the refinery bench.\n- Raise Construction/repair priority (set_work_priorities) before launches and space incidents; get_alerts shows maintenance/oxygen warnings.\n- Valves, oxygen provider and launch actions: list_gizmos/use_gizmo (Gizmo_OxygenProvider). Launch/landing dialogs may need ui_layout/ui_click.\n- Note: Rimling and VGE both postfix ResearchManager.FinishProject; report research oddities.",
+ "keyDefs": [
+  "VGE_OxygenPipe",
+  "VGE_OxygenValve",
+  "VGE_SmallOxygenTank",
+  "VGE_LargeOxygenTank",
+  "VGE_OxygenHarvester",
+  "VGE_LifeSupportSystem",
+  "VGE_OxygenCanisterFiller",
+  "VGE_AstrofuelPipe",
+  "VGE_GiantAstrofuelTank",
+  "VGE_AstrofuelSynthesizer",
+  "VGE_AstrofuelGenerator",
+  "VGE_EngineeringConsole",
+  "VGE_SealantPopper",
+  "VGE_Make_AstrofuelFromChemfuel",
+  "VGE_OxygenNetwork",
+  "VGE_AstrofuelRefining",
+  "VGE_GravshipPower",
+  "VGE_HeatDissipation",
+  "VGE_CompactWorkspaces",
+  "VGE_GravshipLiving"
+ ],
+ "tabs": [
+  "Platform",
+  "Vacuum",
+  "Fuel",
+  "Combat"
+ ],
+ "settings": "Has its own gravship mod settings plus bundled bunk bed settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix)); no conflict seen so far."
+ }
+}

@@ -22,6 +22,7 @@
  "summary": "Makes virtually every building in the game minifiable, allowing structures to be uninstalled, moved, hauled, and reinstalled.",
  "rimling": "Rimling can use designate to uninstall, move, or haul previously immovable buildings and place_blueprints to reinstall them. Use find_things to locate uninstalled buildings in storage zones.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

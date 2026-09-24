@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "mlie.prisoncommons",
+ "name": "Prison Commons (Continued)",
+ "workshopId": "2898000489",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-22",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Prison Commons"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows players to designate enclosed gather spots as prison commons areas. Prisoners can freely pass through doors to access these communal areas for eating, recreation, or socializing.",
+ "rimling": "Use list_gizmos and use_gizmo on tables, campfires, or other enclosed gather spots to toggle the prison commons status. No additional crafting or work bills are introduced.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

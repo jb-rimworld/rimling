@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "packageId": "nunahuralshamikh.medp",
+ "name": "Medieval Prosthetics",
+ "workshopId": "2101545242",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-09-20",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds medieval and fantasy prosthetic limbs, enabling pre-industrial colonies to treat missing appendages before bionics are unlocked.",
+ "guide": "Start by researching CrudeLimbs and ArtificialLimbs to craft basic replacements for missing hands, arms, feet, and legs. Progress into MechanicalLimbs and AmbroisenLimbs to fabricate higher-efficiency parts as advanced materials become available. Schedule operations on injured colonists at a medical bed once replacement parts are crafted.",
+ "rimling": "Queue research projects using set_research for CrudeLimbs, ArtificialLimbs, MechanicalLimbs, or AmbroisenLimbs. Add crafting bills for prosthetic parts with add_bill, find completed limbs using find_things, and schedule surgeries on injured pawns with add_operation using recipes like InstallMechanicalMedArm or InstallMechanicalMedLeg. Mod settings can be viewed and configured with get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "CrudeLimbs",
+  "ArtificialLimbs",
+  "MechanicalLimbs",
+  "AmbroisenLimbs",
+  "InstallMechanicalMedHand",
+  "InstallMechanicalMedArm",
+  "InstallMechanicalMedLeg",
+  "InstallMechanicalMedFoot",
+  "InstallMechanicalMedToe"
+ ],
+ "settings": "Allows configuring the crafting work amount required for artificial, mechanical, and ambroisen parts.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

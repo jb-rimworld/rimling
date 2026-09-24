@@ -14,11 +14,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "ROっぽい髪型セット。1.0-1.6版。 ※ノービス装備は付属していません。",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds 58 anime-style hairstyles inspired by Ragnarok Online for pawn customization.",
+ "rimling": "This mod adds purely cosmetic hairstyles and provides no interactive buildings, bills, or mechanics for Rimling to manage.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

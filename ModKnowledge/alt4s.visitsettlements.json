@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "alt4s.visitsettlements",
+ "name": "Visit Settlements",
+ "workshopId": "3247900860",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-08-28",
+ "gameVersions": [
+  "1.5"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Enables player caravans to enter and physically visit friendly faction settlement maps to interact, trade, or rent beds.",
+ "guide": "Form a caravan and travel to a friendly settlement. Upon arrival, use the visit option to generate a settlement map instead of only trading through a world menu. Be aware of settlement laws and configured penalties: stealing, encroaching, minifying, or damaging buildings will negatively impact faction relations.",
+ "rimling": "Use caravans tool to route pawns to settlements. Once on the settlement map, control drafted or undrafted pawns using move_to, draft, and trade. Check get_mod_settings to inspect enabled penalties (enableStealingPenalty, enableDestructionPenalty, basePenalty) and interaction settings.",
+ "settings": "Configures faction penalties for theft, destruction, or encroaching, bed rental costs, and buyable item lists.",
+ "compat": {
+  "status": "untested",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn_HealthTracker::MakeDowned (Postfix)); no conflict seen so far. The mod does not list RimWorld 1.6 as supported."
+ }
+}

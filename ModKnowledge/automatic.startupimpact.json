@@ -11,10 +11,14 @@
   "1.2",
   "1.3"
  ],
- "category": "other",
+ "aliases": [
+  "Startup Impact"
+ ],
+ "category": "performance",
  "size": "small",
- "summary": "Measures how long it takes for mods to load. Use the button in main menu to view statistics.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Benchmarks and displays mod loading times from the main menu to help players identify mods causing slow game startup.",
+ "rimling": "This is a main menu diagnostic tool with nothing to operate during active colony gameplay, though settings can be inspected via get_mod_settings.",
+ "settings": "Allows configuring the profiler type and toggling whether reference resolution is tracked during mod startup benchmarking.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

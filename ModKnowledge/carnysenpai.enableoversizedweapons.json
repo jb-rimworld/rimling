@@ -21,6 +21,7 @@
  "rimling": "This is a passive rendering framework with no interactive elements or commands for Rimling to operate. Mod settings can be inspected via get_mod_settings to verify north-facing offset handling.",
  "settings": "Settings allow toggling whether north draw offsets are removed from equipped weapons.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

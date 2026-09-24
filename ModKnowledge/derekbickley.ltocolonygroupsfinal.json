@@ -21,6 +21,7 @@
  "summary": "Allows organizing the colonist bar into custom hierarchical groups and squads with bulk management options and customizable pawn portraits.",
  "rimling": "This is a player-facing interface enhancement for the top colonist bar. Rimling can inspect and command pawns directly through get_colonists, draft, draft_all, and set_schedule without interacting with the custom groups.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -8,11 +8,41 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "VGE Chapter 2",
+  "Vanilla Gravship Expanded 2",
+  "VGE2"
+ ],
+ "category": "content",
  "size": "large",
- "summary": "The aim of Vanilla Gravships Expanded - Chapter 2, titled ‘The Battle’, is to take your precious gravship and plunge it into the unforgiving theater of orbital combat. Instead of being undefeated in the late game, your gravship must now contend with an expanded selection of threats, turning your home into a heavily armed fortress.",
- "rimling": "Automatic entry from the mod files: list_defs mod=vanillaexpanded.gravship2 shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "summary": "Second chapter of Vanilla Gravship Expanded ('The Battle'): orbital combat, gravship threat/visibility, enemy gravships, bombardment platforms, mechanoid clusters, boarding and space infestations.",
+ "guide": "What it changes: Your gravship (Odyssey) is no longer safe in late game. Launches and activity raise a gravship visibility level; enemies in orbit notice you and send enemy gravships, automated bombardment platforms, mechanoid orbital clusters and space infestations of exo-creatures. Combat is mostly long-range artillery between world tiles, plus hellpod boarding of enemy ships and pirate stations.\n\nRequires: Odyssey, VFE Core, Vanilla Gravship Expanded Chapter 1. Any other mod changing gravships is likely incompatible.\n\nHow to start:\n- Research Gravship defenses (VGE_GravshipDefenses) first, then Advanced gravship weaponry (VGE_AdvancedGravshipWeaponry) and Advanced orbital tech (VGE_AdvancedOrbitalTech).\n- Build a Warcomputer (VGE_Warcomputer) to coordinate ship weapons, then artillery and shield/interceptor buildings from the gravship tabs.\n- Keep visibility low: Gravlaunch cloaker (VGE_GravlaunchCloaker) reduces launch visibility; grav field dilutor (VGE_GravFieldDilutor) helps too. Visibility stats: VGE_GravshipVisibilityFactor, VGE_GravshipLaunchVisibilityOffset.\n- Extend range and endurance with the auxiliary oxygen tank (VGE_AuxiliaryOxygenTank) and auxiliary astrofuel tank (VGE_AuxiliaryAstrofuelTank); oxygen affects jump range (VGE_OxygenJumpRange).\n\nKey mechanics:\n- Threat detection: the more and the more visibly you launch, the more orbital attacks.\n- Artillery exchanges: normal walls and turrets help little against bombardment; you need interceptors/shields (heat-based hit points) and counter-artillery.\n- Boarding: hellpods to assault enemy ships and pirate stations; salvage wrecks yields destroyed ship parts (e.g. VGE_DestroyedPilotConsole) that can be repaired/salvaged.\n- Space infestation (VGE_SpaceInfestation): exoworms, exopedes, exoleeches (VGE_Exoworm, VGE_Exopede, VGE_Exoleech) and hives; burn or fight them quickly.\n\nPitfalls:\n- Oxygen matters in vacuum; enemy oxygen pumps and hull breaches kill crews.\n- Shields overheat; watch heat gizmos.\n- Save before first ship battle; it is a large, world-spanning event.",
+ "rimling": "- Use get_research/set_research for VGE_GravshipDefenses -> VGE_AdvancedGravshipWeaponry -> VGE_AdvancedOrbitalTech.\n- list_defs mod=vanillaexpanded.gravship2 category=building to find weapons; place_blueprints for VGE_Warcomputer, VGE_GravlaunchCloaker, VGE_AuxiliaryOxygenTank, VGE_AuxiliaryAstrofuelTank.\n- list_gizmos/use_gizmo on artillery, interceptors (heat) and oxygen-verb gizmos to fire, target and toggle.\n- get_alerts for visibility/threat and oxygen alerts; draft_all/take_cover during bombardment; set_allowed_area to keep pawns inside pressurized hull.\n- Targeting on the world map and the designer window may need the player or ui_layout/ui_click.",
+ "keyDefs": [
+  "VGE_Warcomputer",
+  "VGE_GravlaunchCloaker",
+  "VGE_GravFieldDilutor",
+  "VGE_AuxiliaryOxygenTank",
+  "VGE_AuxiliaryAstrofuelTank",
+  "VGE_GravshipDefenses",
+  "VGE_AdvancedGravshipWeaponry",
+  "VGE_AdvancedOrbitalTech",
+  "VGE_SpaceInfestation",
+  "VGE_Exohive",
+  "VGE_Exoworm",
+  "VGE_Exopede",
+  "VGE_Exoleech",
+  "VGE_GravshipVisibilityFactor",
+  "VGE_GravshipLaunchVisibilityOffset",
+  "VGE_OxygenJumpRange",
+  "VGE_Designer",
+  "VGE_DestroyedPilotConsole"
+ ],
+ "tabs": [
+  "Designer"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

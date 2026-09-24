@@ -9,11 +9,19 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Visible Wealth"
+ ],
+ "category": "ui",
  "size": "small",
- "summary": "Did you know that your thrumbofur stockpile makes up a massive portion of your colony's wealth? Did you know that your snowhare corpse is worth $18?",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Adds a detailed breakdown window and pie chart of colony wealth, showing items, buildings, and pawns with raid point weighting options.",
+ "rimling": "Rimling can inspect wealth data directly via get_overview. If the main tab Wealth breakdown (VisibleWealth_MainButton) is enabled, it can be viewed or navigated with ui_layout and ui_click.",
+ "tabs": [
+  "Wealth breakdown"
+ ],
+ "settings": "Allows configuring shortcut keys, enabling a persistent main bottom tab button, and customizing display modes.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "goudaquiche.moharframework",
+ "name": "MoHAR framework",
+ "workshopId": "2057001924",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-05-06",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "MoHAR"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "Framework providing advanced hediffs, comp logic, and body part mechanics used by alien race and creature mods.",
+ "rimling": "Underlying framework with no direct colony commands. Settings can be inspected using get_mod_settings.",
+ "settings": "Contains safe removal toggle settings for dependent modules.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

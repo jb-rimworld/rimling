@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "packageId": "sihv.rombones",
+ "name": "Rim of Madness - Bones",
+ "workshopId": "1180573408",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-11",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Rim of Madness - Bones",
+  "RoM Bones"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds bone as a butcher byproduct from fresh or rotten corpses, which can substitute for wood in construction or be refined into advanced materials.",
+ "guide": "Butcher animal or humanoid corpses to harvest bones, which can immediately replace wood for early construction such as BoneWall. Research BoneRefine and BoneRefineII at a research bench to unlock industrial bone conversion recipes. Use refining bills to convert bones into bone china, bonecrete, calcium polymers, and eventually plasteel.",
+ "rimling": "Queue BoneRefine or BoneRefineII using set_research, and place defensive structures like BoneWall using place_blueprints. Add processing recipes such as ButcherCorpseRotten, MakeBoneChina, MakeBonecrete, and MakeBonePlasteel to butcher and refining benches using add_bill. Check bone inventory quantities using find_things.",
+ "keyDefs": [
+  "BoneWall",
+  "BoneRefine",
+  "BoneRefineII",
+  "ButcherCorpseRotten",
+  "MakeBoneChina",
+  "MakeBonecrete",
+  "MakeBonePlastic",
+  "MakeBonePlasteel"
+ ],
+ "settings": "Mod settings allow configuring bone yield amounts and drop behavior via get_mod_settings and set_mod_setting.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

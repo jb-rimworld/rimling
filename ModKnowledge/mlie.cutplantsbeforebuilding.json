@@ -14,11 +14,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "https://img.litet.net/logos/Info.png Update of 民火s mod https://steamcommunity.com/sharedfiles/filedetails/?id=1539025677 Special trees should no longer be marked for cutting Anima tree Gauranlen tree Harbringer tree Added mod-settings The default on-state Dig up if possible Only allow cutting by pawns with plant cutting enabled https://img.litet.net/logos/Notice.png [url=https://discord.gg/h5TY6DA",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Automatically designates obstructing plants and trees for clearing whenever blueprints, reinstallations, or roof areas are designated over them.",
+ "rimling": "Operates passively during construction; Rimling can place building blueprints or room plans with place_blueprints and build_room without needing to designate plant cutting manually, provided plant cutting work priorities are assigned via set_work_priorities.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

@@ -50,7 +50,8 @@
  ],
  "settings": "The mod settings cover visitor frequency, how recruiting works (including forced recruitment) and other behaviour. Use get_mod_settings to see the current values.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (RimWorld.Pawn_GuestTracker::SetGuestStatus (Prefix); Verse.AI.MentalStateHandler::TryStartMentalState (Prefix); Verse.Pawn::SetFaction (Prefix)); no conflict seen so far."
  }
 }

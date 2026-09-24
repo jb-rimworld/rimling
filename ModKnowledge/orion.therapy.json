@@ -13,10 +13,14 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
- "size": "small",
- "summary": "This mod allows you to let colonists do a \"therapist\" job. Build a therapy couch and a chair to create a therapy room.",
- "rimling": "Automatic entry from the mod files: list_defs mod=orion.therapy shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "category": "content",
+ "size": "medium",
+ "summary": "Allows colonists to work as therapists to counsel distressed pawns and alleviate negative thoughts in dedicated therapy rooms.",
+ "guide": "Research Therapy to unlock the therapy couch and assign a colonist to the Therapist work type. Build an enclosed therapy room containing a therapy couch and an adjacent chair. Colonists suffering from low mood, trauma, or mental breaks will attend sessions to gain mood-boosting thoughts.",
+ "rimling": "Set the Therapy research project using set_research, build counseling furniture with place_blueprints, and verify room status with get_rooms. Assign colonists with high Social skill to counseling using set_work_priorities on the Therapist work type, and monitor colonist mental states using get_colonists and get_pawn.",
+ "keyDefs": [
+  "Therapy"
+ ],
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

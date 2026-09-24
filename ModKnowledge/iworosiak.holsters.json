@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "iworosiak.holsters",
+ "name": "Holsters",
+ "workshopId": "2610120706",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-23",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Visually renders equipped weapons and items directly on pawns like apparel, keeping gear visible when not drafted.",
+ "rimling": "Purely a visual rendering mod with no gameplay logic. Rimling has nothing to operate.",
+ "settings": "Settings allow players to adjust the visual positioning, rotation, and offsets of holstered weapons and items on pawns.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

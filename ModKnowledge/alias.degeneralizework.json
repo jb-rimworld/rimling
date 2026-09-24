@@ -13,11 +13,18 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "1.1 lumped SculptingSpeed, SmeltingSpeed, SmithingSpeed and TailoringSpeed into one stat (GeneralLaborSpeed), unfortunately this change is a huge blow to trait mods (including my own Additional Traits mod) that used those stats to give the game just a little bit more depth. As such, this mod adds those stats back as dependents of GeneralLaborSpeed, this means that changes to GeneralLaborSpeed will",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Restores independent SculptingSpeed, TailoringSpeed, and SmithingSpeed stats so traits and modifiers can affect individual crafting tasks specifically.",
+ "rimling": "Acts passively by breaking GeneralLaborSpeed down into dedicated stats; inspect individual pawn crafting capabilities via get_pawn and assign matching bills at workbenches using add_bill. Check compatibility patch modes using get_mod_settings.",
+ "keyDefs": [
+  "SculptingSpeed",
+  "TailoringSpeed",
+  "SmithingSpeed"
+ ],
+ "settings": "Configures mod compatibility modes and patching behavior for restored labor stats.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

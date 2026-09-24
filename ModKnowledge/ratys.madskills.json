@@ -23,6 +23,7 @@
  "rimling": "Changes apply passively to pawn learning, so there are no buildings or manual orders to operate. Call get_mod_settings to inspect the active degradation rate and saturation limits.",
  "settings": "Configures skill degradation rates, allows turning off skill decay completely, and lets players adjust or remove daily XP saturation limits.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -19,6 +19,7 @@
  "summary": "Replaces vanilla female and thin body types with realistic, high-resolution textures.",
  "rimling": "This is a purely visual texture replacer for female and thin bodies, so there are no in-game defs or actions for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~38 other mods, save loaded, Rimling tools ran without errors"
  }
 }

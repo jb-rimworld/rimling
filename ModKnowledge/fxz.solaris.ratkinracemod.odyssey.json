@@ -8,11 +8,40 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "New Ratkin Plus",
+  "NewRatkinPlus",
+  "Ratkin"
+ ],
+ "category": "race",
  "size": "large",
- "summary": "New Ratkin Race Mod.",
- "rimling": "Automatic entry from the mod files: list_defs mod=fxz.solaris.ratkinracemod.odyssey shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "summary": "Adds the Ratkin, small rat-eared humanoids, with their own faction, player start, storyteller, weapons, apparel, workbenches, tunnel raids and a hamster wheel generator.",
+ "guide": "What it changes: new race Ratkin (small, fast, weaker in melee, fond of cheese/strawberry beer), the Ratkin kingdom faction (Rakinia) and player faction New Beginning (RK_PlayerFaction), storyteller Rotty Milden (RottyMilden), 28 weapons, 47 apparel, pets like the King Hamster (RK_KingHamster).\n\nHow to start:\n- Build RK_HandTailoringBench and RK_FueledSmithy early; Ratkin gear is made there (upgrade to RK_ElectricTailoringBench, RK_ElectricSmithy).\n- Research RatkinClothing, then HighClassClothing; for weapons PiercingWeapon, MechanicalWeapon, then Ballista, Advanced_BallistaBolt, Bigmouse (cannon), MicroOptical, FlechetteBullet.\n- RK_HamsterWheelGenerator gives early power: a pawn or animal runs it via the RK_HamsterWheel work type; set that priority.\n\nKey mechanics:\n- Turrets: RK_Ballista_Strait_Body and RK_Cannon_Strait_Body are manned defenses.\n- RK_Pulpit with the prayer service ability (RK_PrayerService) for mood/ritual.\n- Brewing: Make_RK_StrawberryBeer / Make_RK_StrawberryBeer_Bulk.\n- Surgery: RK_InstallFakeEar, RK_InstallFakeTail, RK_InstallBionicTail for ratkin lacking ears/tails.\n- Incidents: RatkinTunnel_Guerrilla (drill tunnels spawn raiders inside/near base), RatkinTunnel_Thief (rat hole thieves steal items), RatkinFollowUpTroops, RatkinVagabondJoin (joiner).\n- Gunlances show a status gizmo.\n\nInteractions: needs Humanoid Alien Races and Harmony. Apparel is sized for ratkin; humans often cannot wear it. Many addons (Facial Animation, Ratkin weapons/factions) build on it.\n\nPitfalls:\n- Tunnel raids bypass walls; keep armed pawns ready inside and cover storage.\n- Ratkin are frail; avoid melee lines, use ranged and turrets.\n- Hamster wheel needs someone assigned or it produces nothing.",
+ "rimling": "- set_research: RatkinClothing, PiercingWeapon, MechanicalWeapon, Ballista.\n- place_blueprints RK_HandTailoringBench, RK_FueledSmithy, RK_HamsterWheelGenerator, RK_Ballista_Strait_Body; add_bill on these benches (list_defs mod=fxz.solaris.ratkinracemod.odyssey category=recipe/apparel/weapon to find recipes).\n- set_work_priorities for RK_HamsterWheel work type.\n- add_bill Make_RK_StrawberryBeer at a brewery; add_operation RK_InstallFakeTail / RK_InstallBionicTail.\n- On RatkinTunnel_Guerrilla/Thief letters (get_letters): draft_all, attack, forbid valuables.\n- list_gizmos/use_gizmo for RK_PrayerService at the pulpit and gunlance status.",
+ "keyDefs": [
+  "RK_HandTailoringBench",
+  "RK_ElectricTailoringBench",
+  "RK_FueledSmithy",
+  "RK_ElectricSmithy",
+  "RK_HamsterWheelGenerator",
+  "RK_HamsterWheel",
+  "RK_Ballista_Strait_Body",
+  "RK_Cannon_Strait_Body",
+  "RK_Pulpit",
+  "RK_PrayerService",
+  "RatkinClothing",
+  "HighClassClothing",
+  "PiercingWeapon",
+  "MechanicalWeapon",
+  "Ballista",
+  "Make_RK_StrawberryBeer",
+  "RK_InstallBionicTail",
+  "RatkinTunnel_Guerrilla",
+  "RatkinTunnel_Thief",
+  "RK_PlayerFaction"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

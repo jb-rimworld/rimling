@@ -19,6 +19,7 @@
  "guide": "What it changes: purely cosmetic; adds hundreds of icons (XenotypeIconDef) selectable when creating a custom xenotype in the Xenotype creator. No gameplay, research or buildings.\n\nHow to use: open the xenotype editor (new game or gene assembler) and pick an icon from the expanded list.\n\nPitfalls: removing the mod mid-save may reset custom xenotype icons to defaults; otherwise safe. Requires Vanilla Expanded Framework and Biotech.",
  "rimling": "Nothing to automate: it has no buildings, bills or settings. Rimling can simply mention the extra icons when the player designs a custom xenotype; the xenotype creator window itself is player UI (ui_* fallback only if needed).",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

@@ -11,10 +11,14 @@
   "1.2",
   "1.3"
  ],
- "category": "other",
- "size": "small",
- "summary": "This version works in 1.3, 1.2, 1.1, 1.0, and B19 even if shown red. Free your haulers!",
- "rimling": "Automatic entry from the mod files: list_defs mod=historic.industrialrollers shows its things; buildable ones work with place_blueprints.",
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces an automated conveyor roller and pusher system to transport and sort items across the base without colonist hauling.",
+ "guide": "Build roller tracks under stockpiles or production drop spots to move items continuously toward designated storage areas without hauler pawns. Install roller pushers along the track system to scan items and redirect them onto separate branching paths. Ensure downstream stockpiles have sufficient free capacity to avoid conveyor backups and dropped items.",
+ "rimling": "Use list_defs with mod='historic.industrialrollers' to view available conveyor buildings, and place_blueprints under the Industrial architect tab to lay conveyor rails and pushers. Configure target stockpiles using create_zone or set_allowed_area.",
+ "tabs": [
+  "Industrial"
+ ],
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

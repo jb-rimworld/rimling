@@ -21,6 +21,7 @@
  "summary": "Redesigns the colonist gear tab into an RPG-style paperdoll layout with dedicated equipment slots for apparel and weapons.",
  "rimling": "This is a visual interface replacement for the colonist gear tab with no items or buildings to operate; Rimling can inspect colonist apparel, weapons, and inventory normally using get_pawn.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

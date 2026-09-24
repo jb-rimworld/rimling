@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "textures",
  "size": "small",
- "summary": "Add facial animation for Kiiros!",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds facial animations and expressive facial rendering for the Kiiro alien race.",
+ "rimling": "Visual mod with no interactive mechanics or colony tools for Rimling to operate. Pawn status and appearances can still be observed via get_pawn and take_screenshot.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

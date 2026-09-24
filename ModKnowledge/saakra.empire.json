@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "saakra.empire",
+ "name": "Empire 1_6 (Continued)",
+ "workshopId": "3542975872",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-27",
+ "gameVersions": [
+  "1.6"
+ ],
+ "aliases": [
+  "Empire",
+  "Faction Colonies"
+ ],
+ "category": "faction",
+ "size": "large",
+ "summary": "Allows players to establish and manage an expanding empire of vassal settlements that generate tax revenue, harvest regional resources, and provide military support.",
+ "guide": "Empire turns your primary base into the capital of a sprawling faction on the world map, managed primarily through the Settlements tab.\n\n- Vassal Settlements: Found new settlements across the world map. Upgrade settlements with specialized buildings, assign workers, and develop biomes to maximize silver tithes, agricultural output, or raw material collection.\n- Taxes & Deliveries: Place a Tax Spot (TaxSpot) in your main colony where tribute caravans or drop pods deliver scheduled tithes. Construct the faction power generator (EmpirePowerGenerator) to provide massive electrical power to your capital.\n- Military & Diplomacy: Raise settlement garrisons to fend off attacks on your vassals, deploy military strikes against hostile factions on the world map, or summon allied forces to defend your capital during difficult raids.\n- Crises & Loyalty: Settlements periodically experience political crises, unrest, and random faction events. High taxes or poor governance causes unrest that can escalate into rebellions or total secession.\n- Infrastructure: Research settlement road projects (FCRoadBuildingDirt through FCRoadBuildingHighway) to establish transit connections and boost economic efficiency across your territory.",
+ "rimling": "Rimling can place TaxSpot blueprints to designate tribute drop-off locations, manage research projects like FCRoadBuildingDirt, and inspect colony status. Interacting with the dedicated Settlements window (PColonyMainButton) requires ui_layout and ui_click, while core empire balance variables can be tuned via get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "TaxSpot",
+  "EmpirePowerGenerator",
+  "FCRoadBuildingDirt",
+  "FCRoadBuildingRoad",
+  "FCRoadBuildingHighway"
+ ],
+ "tabs": [
+  "PColonyMainButton"
+ ],
+ "settings": "Settings allow customizing tax intervals, silver tithe values, worker costs, settlement level limits, and disabling random events or hostile military actions.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); Verse.Pawn::Kill (Prefix)); no conflict seen so far."
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "packageId": "breadmo.cinders",
+ "name": "Cinders of the Embergarden",
+ "workshopId": "3421959154",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-29",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Cinders of the Embergarden",
+  "Cinder",
+  "Embergarden"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds the Cinder xenotype (genes, factions, backstories, faces) plus war walkers (mechanoid-like vehicles), ancient wreck buildings and a research tree for amorphous polymer, walkers and heavy munitions. Compatible with CE and Facial Animation.",
+ "guide": "What it changes\nThe mod adds the Cinder xenotype (Cinder_Xenotype) with genes such as amorphous revive (Cinder_Revive), amorphous regeneration (Cinder_Regeneration) and erosion eyes, plus hair, face and facial-animation content. It also adds the factions lantern fleet (Cinder_OutlanderCivil) and cradle (Cinder_ESDSP), and two player starts (\"new site\"). Maps can contain wrecks such as ancient tanks, trucks and armored vehicles, which can be deconstructed or mined for resources.\n\nProgression\nResearch runs through its own tree:\n- Amorphous polymer separation (Cinder_Separation)\n- Polymer tools (Cinder_PowerTools)\n- Twisted pharmacology (Cinder_TwistedPharmacology)\n- Heavy armor application (Cinder_HeavyArmor)\n- Shaped charges (Cinder_ShapedCharges), Multiple warheads (Cinder_MultipleWarheads), hellfire missile (Cinder_HellfireMissile)\n- Tentacle mechanism application (Cinder_TentacleMechanism) and Large walking mechanism (Cinder_TentacleWalkingMechanism)\n- War machinery (Cinder_WarMachinery), War attacker (Cinder_WarAttacker), main battle walker (Cinder_MainBattleWalker)\n\nProduction chains\n- Walker debris: smelt it for metal (Cinder_ExtractMetalFromSlag) or disassemble it for components (Cinder_ExtractCompFromSlag).\n- Amorphous polymer: chop it for burnt strange meat (Make_Cinder_BurntStrangeMeat), make erosion agent (Make_Cinder_ErosionAgent), and regenerated enhanced serum (Make_Cinder_RegeneratedEnhancedSerum, or Make_5Cinder_RegeneratedEnhancedSerum from mech serum).\n- Walkers: extra armour plates (Make_Cinder_ExtraArmour, Make_Cinder_HeavyExtraArmour) and resurrect war walkers (Cinder_ResurrectUltraheavyMech).\n- Many recipes are done at the ancient work station (Cinder_AncientWorkstation).\n\nWalkers\nWalkers (tactical turret, autocannon, rocketswarm, uranium slug) have Transformation abilities that turn them into stationary turrets (Cinder_TacticalTurret, Cinder_RocketswarmLauncher) and back. Heavy walkers like the Tombstone (Cinder_Mech_Krepost) are late-game.\n\nPitfalls\n- \"(Not Started)\" buildings are unactivated walker shells. They need to be started or repaired before they are useful.\n- Hellfire missiles and erosion shells are destructive. Keep friendly fire in mind.\n- With CE, the extra ammo recipes are enabled. Without CE they do not apply.\n- The mod setting \"Nerf\" tones down its power.",
+ "rimling": "Use set_research to queue the chain in order: Cinder_Separation, Cinder_PowerTools, Cinder_WarMachinery, then the walker projects. Use find_things to locate ancient wrecks (Cinder_Ancient*) and walker debris, and designate them for deconstruction. place_blueprints builds Cinder_AncientWorkstation and Cinder_AmorphousWall. add_bill queues Cinder_ExtractMetalFromSlag, Cinder_ExtractCompFromSlag, Make_Cinder_RegeneratedEnhancedSerum and armour plates. For walkers, list_gizmos/use_gizmo trigger Transformation (turret mode) and hellfire missiles, and the draft/attack tools control them in combat. set_mod_setting toggles Nerf and CommaEyes. Starting \"(Not Started)\" walker shells may require gizmos. If there is no gizmo, the player does it by hand.",
+ "keyDefs": [
+  "Cinder_Xenotype",
+  "Cinder_AncientWorkstation",
+  "Cinder_AmorphousWall",
+  "Cinder_Separation",
+  "Cinder_PowerTools",
+  "Cinder_WarMachinery",
+  "Cinder_MainBattleWalker",
+  "Cinder_HellfireMissile",
+  "Cinder_ExtractMetalFromSlag",
+  "Cinder_ExtractCompFromSlag",
+  "Make_Cinder_RegeneratedEnhancedSerum",
+  "Make_Cinder_ErosionAgent",
+  "Make_Cinder_ExtraArmour",
+  "Cinder_ResurrectUltraheavyMech",
+  "Cinder_TacticalTurret",
+  "Cinder_RocketswarmLauncher",
+  "Cinder_Mech_Krepost",
+  "Cinder_Revive",
+  "Cinder_OutlanderCivil",
+  "Cinder_ESDSP"
+ ],
+ "settings": "Embergarden settings: CommaEyes (eye style) and Nerf (balance reduction), both booleans.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

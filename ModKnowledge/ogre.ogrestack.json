@@ -22,6 +22,7 @@
  "rimling": "Passive storage modification with no active commands or buildings to operate. Rimling will observe larger resource piles via find_things and get_overview, and current stack rules can be verified using get_mod_settings.",
  "settings": "Allows setting fixed stack sizes or scalar multipliers across broad resource categories such as raw food, meat, and raw materials.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

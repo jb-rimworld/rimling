@@ -11,11 +11,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Puts a colonist's Job title (and more) In the colonist Bar below their name. Extremely useful for organizing your colony and remembering which pawn is good at what at a glance.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "aliases": [
+  "Job In Bar"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Displays each colonist's current job title or assigned role directly below their portrait in the top colonist bar.",
+ "rimling": "Purely a display enhancement for the player colonist bar with no active systems to operate. Rimling can inspect pawn assignments, current jobs, and capabilities directly using get_colonists and get_pawn instead of parsing the interface.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

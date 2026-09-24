@@ -18,6 +18,7 @@
  "summary": "Adds craftable grenade belts that pawns wear in the utility slot, allowing them to carry and throw grenades alongside their primary weapons.",
  "rimling": "Find grenade belts using list_defs with mod='vanillaexpanded.vweg', queue their production with add_bill on machining tables, and use list_gizmos with use_gizmo to order drafted pawns to throw grenades in combat.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

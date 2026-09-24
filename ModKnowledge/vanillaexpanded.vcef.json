@@ -47,6 +47,7 @@
  ],
  "settings": "Options include disabling gill rot (VCEF_DisableGillRot), the fishing work type/priority behaviour (VCEF_UseWorktype), minimum zone size (default 25), base fishing duration (default 4500 ticks), the special-catch chance (default 1%), the days between rare catches with Odyssey (default 5), and the temperatures where yield drops (default 0 C and 50 C).",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "packageId": "aoba.deadmanswitch.mobiledragoon",
+ "name": "The Dead Man's Switch - MobileDragoon",
+ "workshopId": "3377130226",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-30",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Mobile Dragoon",
+  "DMS Mobile Dragoon"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds Mobile Dragoon ultra-heavy exosuit power armors, modular chassis systems, heavy weaponry, ammunition recipes, and ejection catapult bays.",
+ "guide": "Begin by researching DMS_MobileDragoon to unlock baseline chassis and equipment, progressing to DMS_MobileDragoonAdvanced and DMS_MobileDragoonElite for heavier combat variants. Construct the Catapult (MF_Building_EjectorBay) to enable rapid tactical deployments across the map. Maintain continuous manufacturing bills for munitions such as MakeAmmo_80mmRocket_HE and MakeAmmo_40x102mm_Slug so deployed suits remain combat-effective.",
+ "rimling": "Queue research projects using set_research starting with DMS_MobileDragoon. Place blueprints for the Catapult (MF_Building_EjectorBay) via place_blueprints, and automate ammunition supply lines by queuing bills like MakeAmmo_80mmRocket_HE and MakeAmmo_40x102mm_Slug with add_bill.",
+ "keyDefs": [
+  "MF_Building_EjectorBay",
+  "DMS_MobileDragoon",
+  "DMS_MobileDragoonAdvanced",
+  "DMS_MobileDragoonElite",
+  "DMS_MobileDragoonModule",
+  "MakeAmmo_80mmRocket_HE",
+  "MakeAmmo_80mmRocket_HEAT",
+  "MakeAmmo_80mmRocket_Thermobaric",
+  "MakeAmmo_40x102mm_Buck",
+  "MakeAmmo_40x102mm_Slug"
+ ],
+ "compat": {
+  "status": "untested"
+ }
+}

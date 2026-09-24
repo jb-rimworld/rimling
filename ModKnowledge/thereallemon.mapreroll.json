@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "thereallemon.mapreroll",
+ "name": "Map Reroll (1.4/1.5/1.6)",
+ "workshopId": "3737879982",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-18",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Map Reroll"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows players to reroll starting map layouts and geyser locations at the cost of unmined surface resources.",
+ "rimling": "Reroll operations are initiated via the on-screen dice button using ui_click or player interaction. Use take_screenshot or get_screen to assess the rerolled terrain and geyser distributions, and inspect resource cost settings via get_mod_settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

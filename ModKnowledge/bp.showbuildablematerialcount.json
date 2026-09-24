@@ -9,11 +9,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "ui",
  "size": "small",
- "summary": "Display on-hand materials for buildables in the popup menu",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Shows current on-hand material counts inside the architect build menu and construction popups.",
+ "rimling": "Pure UI modification for the human player with no automated operations or commands for Rimling.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

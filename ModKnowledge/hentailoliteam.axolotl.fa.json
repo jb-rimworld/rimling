@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "packageId": "hentailoliteam.axolotl.fa",
+ "name": "MoeLotl Facial Animation",
+ "workshopId": "3292354961",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-12",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "Adds Facial Animation integration for the MoeLotl alien race, providing animated eyes, mouths, and emotion expressions.",
+ "rimling": "Passive visual add-on with no tools to operate; pawn facial expressions update automatically based on mood and emotional state.",
+ "compat": {
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
+ }
+}

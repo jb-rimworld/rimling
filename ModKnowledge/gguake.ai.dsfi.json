@@ -14,11 +14,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "DSFI"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "This mod makes colonists do something when they are idle: anything from taking a break time to cleaning their gun.",
- "rimling": "Automatic entry from the mod files: list_defs mod=gguake.ai.dsfi shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "summary": "Assigns flavor and maintenance tasks to idle colonists, such as cleaning their weapons, taking breaks, or examining rooms instead of aimlessly wandering.",
+ "rimling": "Operates passively through pawn job drivers and think trees; Rimling can monitor colonist states using get_colonists and get_pawn, and adjust or toggle specific idle behaviors using get_mod_settings and set_mod_setting.",
+ "settings": "Allows tuning wander speed urgency, wander multipliers, and toggling individual idle activities on or off.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

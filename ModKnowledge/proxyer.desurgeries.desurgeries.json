@@ -13,11 +13,24 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "DE Surgeries",
+  "DESurgeries"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "Adds new surgeries to Rimworld. - 2 cosmetic surgeries: Ear and Nose.",
- "rimling": "Automatic entry from the mod files: its recipes work with add_bill.",
+ "summary": "Adds surgical procedures allowing doctors to cure chronic diseases, physical scars, bone breaks, and lethal infections using standard or advanced medicines.",
+ "guide": "Establish a clean hospital and assign high-skill doctors to perform corrective surgeries for chronic conditions, permanent scars, and severe infections. Stockpile ample medicine, Penoxycyline, and Glitterworld medicine, which are consumed by complex operations like curing plague or severe chemical damage. Use these targeted procedures to restore impaired pawns to full working capacity without needing artificial bionics.",
+ "rimling": "Rimling can monitor pawn health and injuries with get_pawn, then schedule curative operations using add_operation (such as CureInfectionFlu, CureInfectionPlague, CureInfectionMalaria, CureChemicalDamageModerate, or CureChemicalDamageSevere). Ensure hospital rooms are properly maintained using get_rooms and assign capable doctors with set_work_priorities.",
+ "keyDefs": [
+  "CureInfectionFlu",
+  "CureChemicalDamageModerate",
+  "CureInfectionPlague",
+  "CureInfectionMalaria",
+  "CureChemicalDamageSevere"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "zhrocks11.stackablechunks_copy",
+ "name": "Stackable Chunks [1.4+]",
+ "workshopId": "2373632580",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-27",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Stackable Chunks"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Allows stone and slag chunks to stack on a single tile to save stockpile space.",
+ "rimling": "Operates passively. Configure dumping stockpiles with create_zone or manage hauling priorities with set_work_priorities to stack chunks densely.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

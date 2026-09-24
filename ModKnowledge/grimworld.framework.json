@@ -8,11 +8,24 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "This is the framework for the Grimworld 40,000 mod series. This currently adds: Core functionality leveraged by other mods in the series.",
- "rimling": "Automatic entry from the mod files: list_defs mod=grimworld.framework shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "aliases": [
+  "GrimWorld Framework"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "Provides foundational framework logic, custom gizmos, components, and the dedicated Grimworld architect category for the GrimWorld 40k mod series.",
+ "rimling": "Rimling can access modded buildables organized under the Grimworld architect tab (GrimworldCategory) using place_blueprints, interact with custom building controls via list_gizmos and use_gizmo, and adjust mod settings via get_mod_settings.",
+ "keyDefs": [
+  "GrimworldCategory",
+  "Gene_placeholderA",
+  "Gene_placeholderB"
+ ],
+ "tabs": [
+  "GrimworldCategory"
+ ],
+ "settings": "Provides unified settings tabs to configure features across GrimWorld series modules.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

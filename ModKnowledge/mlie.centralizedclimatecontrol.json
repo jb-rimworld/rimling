@@ -14,11 +14,32 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "https://img.litet.net/logos/Info.png Update of ColdToads mod https://steamcommunity.com/sharedfiles/filedetails/?id=973091113 - Chinese translation by YangHgRi - Added hidden air-pipes on request and grouped the build-buttons - Improved graphics by spoden - Removed climate-category and put the items in temperature instead - Removed legacy dependencies - Fixed the issue with the game crashing when",
- "rimling": "Automatic entry from the mod files: list_defs mod=mlie.centralizedclimatecontrol shows its things; buildable ones work with place_blueprints; set_research for its research; get_mod_settings shows its options.",
+ "aliases": [
+  "CCC",
+  "Centralized Climate Control"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Provides a centralized piped HVAC network that heats and cools an entire base from central climate control units and intake fans.",
+ "guide": "Begin by researching Basic Climate Control (BasicClimateControl) before expanding to Industrial Climate Control (IndustrialClimateControl). Build an IntakeFan outdoors to draw ambient air, pipe it into an AirThermal climate control unit to regulate heating or cooling, and route conditioned air through red, blue, or cyan air pipes to destination rooms. Avoid placing air intakes in enclosed or vacuum environments and ensure adequate power generation for large units.",
+ "rimling": "Rimling can prioritize BasicClimateControl with set_research, lay pipe networks and units like AirThermal and IntakeFan with place_blueprints, adjust temperature controls via list_gizmos and use_gizmo, and check airflow options with get_mod_settings.",
+ "keyDefs": [
+  "BasicClimateControl",
+  "IndustrialClimateControl",
+  "redAirPipe",
+  "redAirPipeHidden",
+  "blueAirPipe",
+  "blueAirPipeHidden",
+  "cyanAirPipe",
+  "cyanAirPipeHidden",
+  "IntakeFan",
+  "AirThermal",
+  "LargeIntakeFan",
+  "LargeAirThermal"
+ ],
+ "settings": "Allows configuring AirFlowMultiplier and AirExhaustMultiplier to adjust system air delivery capacity and exhaust rate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

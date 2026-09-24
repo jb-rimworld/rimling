@@ -14,11 +14,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Better Transhumanists"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "Increases the number of transhumanist (body modder) trait levels from 6 to 14. New max transhumanist mood bonus is +30 when using 14 artificial body parts.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Expands the transhumanist/body modder trait scaling from 6 levels up to 14, granting up to a +30 mood boost for heavily augmented pawns.",
+ "rimling": "Check transhumanist pawn thoughts and moods via get_pawn. Schedule additional bionic and prosthetic installations using add_operation to maximize their mood bonus.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

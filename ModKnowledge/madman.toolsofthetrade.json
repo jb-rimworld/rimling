@@ -14,11 +14,27 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Tools of the Trade"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "(v1.2.02/08/25) Medieval Madness: Tools of the Trade is a part of planned Medieval Madness modpack that provides access to 50+ melee and ranged weapons of medieval era for both combat and trade. Without upcoming factions mod, only melee pirates and outlanders will have access to new weapons, as tribes are not technologically developed enough to use advanced forging techniques.",
- "rimling": "Automatic entry from the mod files: list_defs mod=madman.toolsofthetrade shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds over 50 medieval melee and ranged weapons, including specialized crossbows, longbows, and two-handed arms, accompanied by eight research projects and a crafting workbench.",
+ "guide": "Build a crafting workbench (CraftingWorkBench) to begin forging medieval weaponry. Research Basic tool crafting (BasicTools), Throwing weapons (ThrowingWeapons), and Basic crossbows (BasicCrossbows) before advancing to heavier equipment like Heavy crossbows (HeavyCrossbows) and Two-handed melee weapons (HeavyWeapons). Equip pawns according to their roles, pairing longbows and heavy crossbows for armor penetration with heavy melee weapons for front-line engagements.",
+ "rimling": "Direct technology progress through set_research and place crafting benches using place_blueprints for CraftingWorkBench. Queue weapon production using add_bill on the bench and track finished armaments with find_things.",
+ "keyDefs": [
+  "CraftingWorkBench",
+  "BasicTools",
+  "ThrowingWeapons",
+  "AdvancedMeleeWeapons",
+  "HeavyWeapons",
+  "BasicCrossbows",
+  "MultishotCrossbows",
+  "HeavyCrossbows",
+  "LongBows"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

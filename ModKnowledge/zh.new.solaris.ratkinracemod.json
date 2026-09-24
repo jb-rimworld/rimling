@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "zh.new.solaris.ratkinracemod",
+ "name": "NewRatkinPlus_zh",
+ "workshopId": "2898638732",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-19",
+ "gameVersions": [
+  "1.5",
+  "1.6",
+  "1.7"
+ ],
+ "category": "translation",
+ "size": "small",
+ "summary": "Chinese Simplified and Traditional language translation for NewRatkinPlus race mod.",
+ "rimling": "This is a passive language translation pack. Rimling has no specific tools to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

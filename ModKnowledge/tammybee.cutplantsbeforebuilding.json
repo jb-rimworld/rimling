@@ -12,10 +12,10 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
+ "category": "qol",
  "size": "small",
- "summary": "If there is the plant that need to be cut on planned construction site or planned installation site, The MOD will designate to cut the plant. You can toggle auto felling designation mode by new play settings icon button or shortcut key(Default:Backslash).",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Automatically queues plant-cutting designations on tiles covered by newly placed blueprints or reinstallations.",
+ "rimling": "Passive quality-of-life automation; when Rimling builds rooms or places blueprints using place_blueprints or build_room, blocking plants are automatically designated for removal without manual cutting orders.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

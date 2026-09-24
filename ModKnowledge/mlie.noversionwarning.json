@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "mlie.noversionwarning",
+ "name": "No Version Warning",
+ "workshopId": "2599504692",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-19",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Suppresses out-of-date version mismatch warnings in the mod manager for verified working mods on the current RimWorld version.",
+ "rimling": "Passive mod manager patch with no in-game actions or colony tools required.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

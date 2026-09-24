@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "jaxe.toggleharvest",
+ "name": "Toggle Harvest",
+ "workshopId": "1499848654",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-12",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds an Allow Harvest toggle button to growing zones alongside the vanilla Allow Sowing option.",
+ "rimling": "Rimling can toggle harvesting on designated growing zones using list_gizmos and use_gizmo. It complements zone management via create_zone and manual plant orders with designate.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

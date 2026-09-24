@@ -14,11 +14,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Pawn Education"
+ ],
+ "category": "content",
  "size": "small",
- "summary": "https://img.litet.net/logos/Info.png Update of Tylers mod https://steamcommunity.com/sharedfiles/filedetails/?id=1729795429 - Added russian translation, via Reiquard https://img.litet.net/logos/Notice.png [url=https://discord.gg/h5TY6DA] https://img.litet.net/logos/Discord.png [url=https://github.com/emipa606/PawnEducation] https://img.litet.net/logos/Github.png https://img.litet.net/logos/SafeToA",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Allows colonists to passively teach and share skill experience with peers during social interactions, scaling with passion and high instructor skill.",
+ "rimling": "Runs passively through social interactions; Rimling can check pawn skills and passions with get_pawn and align social recreation blocks using set_schedule to encourage educational discussions.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

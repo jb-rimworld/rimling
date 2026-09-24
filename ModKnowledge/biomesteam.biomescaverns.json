@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "packageId": "biomesteam.biomescaverns",
+ "name": "Biomes! Caverns",
+ "workshopId": "2969748433",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-08-19",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Biomes Caverns",
+  "BMT Caverns"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds underground cavern biomes with fungi farming, crystals, cave fauna, diseases and cave-in/earthquake events. Requires Biomes! Core and Geological Landforms.",
+ "guide": "Biomes! Caverns adds cave biomes where the map is mostly rock with little or no sky, so normal farming and solar power barely work.\n\nHow to start:\n- Settle a cavern tile only with a plan for food: research mushroom mastery (BMT_ResearchMushrooms) and build the fungiponics basin; later specialized fungi (BMT_AdvancedFungi) for the advanced basin.\n- Power: powergen fungus and crystal-powered generator replace solar/wind; geothermal if vents exist.\n- Crystallization (BMT_CrystalIncubator) unlocks the crystal incubator for crystals.\n- Fungal fermenting barrel processes mushrooms.\n\nProduction chains:\n- Mushroom leather, fungal medicine to industrial medicine, chemfuel from blast spore sacs or glow goo, glass from cavern sand, psychite tea from jade glints, go-juice from glitter.\n\nKey mechanics and dangers:\n- Cave-ins and earthquakes can collapse roofs: avoid overhead mountain over key rooms where possible and keep pawns out of unsupported areas.\n- Diseases: athlete foot, purple lung, spore flesh, thermophile mechanites; keep medicine stocked.\n- Fauna: giant snails, fire salamanders, crystal beetles, bloodrop moths; fire salamanders can start fires.\n- Cavern dweller meme for Ideology players.\n\nPitfalls:\n- Temperature is stable but low light hurts work speed; build lamps.\n- Infestations are common under overhead rock.\n- Needs Biomes! Core loaded first.",
+ "rimling": "- set_research: BMT_ResearchMushrooms, then BMT_AdvancedFungi and BMT_CrystalIncubator.\n- place_blueprints: BMT_FungiponicsBasin, BMT_AdvancedFungiponicsBasin, BMT_FungalPowerGenerator, BMT_CrystalPoweredGenerator, BMT_MushroomFermentingBarrel, BMT_CrystalIncubator.\n- add_bill: BMT_IndustrialMedicineFromFungal, BMT_Make_Mushroomleather, BMT_Make_ChemfuelFromBoomSpore, BMT_Sand_SmeltGlass.\n- get_alerts/get_letters for cave-in and disease warnings; draft pawns out of danger with move_to.\n- Use manage_area to keep pawns away from collapse-prone zones and designate lamps in work rooms.",
+ "keyDefs": [
+  "BMT_FungiponicsBasin",
+  "BMT_AdvancedFungiponicsBasin",
+  "BMT_FungalPowerGenerator",
+  "BMT_CrystalPoweredGenerator",
+  "BMT_CrystalIncubator",
+  "BMT_MushroomFermentingBarrel",
+  "BMT_DrillPod",
+  "BMT_ResearchMushrooms",
+  "BMT_AdvancedFungi",
+  "BMT_IndustrialMedicineFromFungal",
+  "BMT_Make_Mushroomleather",
+  "BMT_Make_ChemfuelFromBoomSpore",
+  "BMT_Sand_SmeltGlass",
+  "BMT_Make_BlueCrystals",
+  "BMT_PsychiteTeaFromJadeGlints",
+  "CaveIn",
+  "Earthquake",
+  "BMT_CavernDweller"
+ ],
+ "settings": "Has mod settings (BiomesCaverns.ModSettings.Settings), e.g. for event behaviour; read via get_mod_settings.",
+ "compat": {
+  "status": "untested"
+ }
+}

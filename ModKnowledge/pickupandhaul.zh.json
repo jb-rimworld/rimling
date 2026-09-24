@@ -8,10 +8,10 @@
  "gameVersions": [
   "1.4"
  ],
- "category": "other",
+ "category": "translation",
  "size": "small",
- "summary": "pick up and haul mod菜单汉化，请在原mod之后加载。 翻译：简体中文 ——————————————————————————",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Simplified Chinese localization pack for the Pick Up And Haul mod.",
+ "rimling": "Pure translation pack; no direct companion interaction needed.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

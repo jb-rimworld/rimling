@@ -9,11 +9,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "framework",
  "size": "small",
- "summary": "Original mod by Orion https://steamcommunity.com/sharedfiles/filedetails/?id=2506046833 GNU General Public License All the same, if the original author requests it, I will remove this update. packageID of Orion.CashRegister has been retained for compatibility purposes.",
- "rimling": "Automatic entry from the mod files: list_defs mod=orion.cashregister shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "summary": "Adds a buildable cash register that acts as a control point for restaurant and store mods.",
+ "rimling": "Place registers in stores or dining areas with place_blueprints using CashRegister_CashRegister. Manage register controls and staff assignments with list_gizmos and use_gizmo, or interact with its custom interface via ui_layout and ui_click. Check mod configuration with get_mod_settings.",
+ "keyDefs": [
+  "CashRegister_CashRegister"
+ ],
+ "settings": "Provides settings to configure register behavior and staff limits.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

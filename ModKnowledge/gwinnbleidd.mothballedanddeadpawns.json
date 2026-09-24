@@ -10,11 +10,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Better GC"
+ ],
+ "category": "performance",
  "size": "small",
- "summary": "The mod is meant to improve game performance by (1) better pawn mothballing and (2) reducing the number of world pawns that the game keeps forever. It makes no impact on new games (since the world's not bloated yet), but rather on the games that ran for a while.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Improves long-term colony performance and reduces save file bloat by mothballing diseased world pawns and garbage collecting pawns unseen for over a year.",
+ "rimling": "Operates entirely passively during game save loads and pawn ticking; there are no active tools or settings for Rimling to manipulate.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

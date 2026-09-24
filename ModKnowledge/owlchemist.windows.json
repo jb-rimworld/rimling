@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.windows",
+ "name": "Windows",
+ "workshopId": "2571189146",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-04-03",
+ "gameVersions": [
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Open the Windows"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds buildable windows and glass technology that let natural light into rooms while allowing heat exchange with the outdoors.",
+ "guide": "Start by researching Glassworks to build basic windows, and later unlock AdvancedGlassworks for reinforced security glass. Place windows in exterior walls when laying out rooms with build_room or plan_rooms to provide indoor lighting and beauty. Keep climate control in mind, as windows insulate less effectively than solid walls and cause faster temperature equalisation.",
+ "rimling": "Queue research projects Glassworks and AdvancedGlassworks using set_research. Find available window defs with list_defs and construct them into walls using place_blueprints. Check room temperature and lighting effects with get_rooms, and view mod options with get_mod_settings.",
+ "keyDefs": [
+  "Glassworks",
+  "AdvancedGlassworks"
+ ],
+ "settings": "Adjusts light transmission rates, temperature leakage, and visual rendering options in OpenTheWindows.OpenTheWindowsSettings.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

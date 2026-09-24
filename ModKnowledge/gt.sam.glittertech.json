@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "packageId": "gt.sam.glittertech",
+ "name": "Glitter Tech Classic",
+ "workshopId": "725576127",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-08",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Glitter Tech",
+  "GlitterTech"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Adds ultra-advanced glitterworld technology, including high-output power generators, advanced fabrication recipes, bionics, energy weapons, and hostile high-tech factions.",
+ "guide": "Start by researching Metal Fabrication (MetalFab) and Advanced factorization (AdvancedFact) to craft magnetic coils and computer components needed for glitterworld goods. Replace unstable early grids with massive energy solutions like the Xenon-Ion Turbine (XenonIonTurbine), Plasma Fusion Reactor (PlasmaReactor), and Fission Battery (FissionBattery). Be cautious with rapid wealth inflation, as high tech levels trigger brutal raids from Orion Corporation (OrionCo) and Commando Squads (GTCommando) equipped with tanks and energy weapons.",
+ "rimling": "Set the tech tree progression using set_research with defs like MetalFab, DynElect, EMRGDefense, or ElectroPlasmatics. Queue crafting recipes for coils, components, and medicine via add_bill (e.g. MakeGT_MagneticCoil, MakeGT_ComputerComp, MakeGT_GlitterworldMedicine). Build high-tier energy structures using place_blueprints (XenonIonTurbine, PlasmaReactor). Track dangerous glitterworld raids using get_alerts and get_letters.",
+ "keyDefs": [
+  "XenonIonTurbine",
+  "PlasmaReactor",
+  "FissionBattery",
+  "ImpactionCharge",
+  "MetalFab",
+  "AdvancedArmor",
+  "EMRGDefense",
+  "EMRGRifles",
+  "DynElect",
+  "ElectroPlasmatics",
+  "AdvancedFact",
+  "RoboticEngineering"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

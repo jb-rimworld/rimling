@@ -14,11 +14,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "small",
- "summary": "Components that are much more reasonable to craft.",
- "rimling": "Automatic entry from the mod files: list_defs mod=twistedpacifist.reasonablecomponents shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "summary": "Makes crafting components and advanced components substantially more cost-effective and realistic in batch sizes and material costs.",
+ "rimling": "Rimling can inspect component crafting bills at machining tables and fabrication benches using get_work_table and get_bills, or queue up batch component recipes using add_bill and modify_bill.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

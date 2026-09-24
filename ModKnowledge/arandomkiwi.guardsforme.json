@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "packageId": "arandomkiwi.guardsforme",
+ "name": "Guards For Me",
+ "workshopId": "1855885448",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-10",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "GFM",
+  "Guards For Me"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Enables automated colonist security roles including perimeter patrols, personal bodyguards, stationary guard posts, and rapid reaction forces.",
+ "guide": "Assign reliable combat pawns to the GFM_Guard work priority to activate automated security routines without manual drafting. Set up patrol routes, guard perimeters, or assign bodyguards to protect fragile or high-value colonists during daily activities. Balance the guard work priority against essential hauling or construction to ensure colonists guard effectively without stalling base maintenance.",
+ "rimling": "Manage security assignments using set_work_priorities with the GFM_Guard work type. Check pawn combat readiness and guard status using get_colonists and get_pawn, and inspect or customize guard behavior parameters with get_mod_settings and set_mod_setting referencing aRandomKiwi.GFM.Settings.",
+ "keyDefs": [
+  "GFM_Guard"
+ ],
+ "settings": "Settings under aRandomKiwi.GFM.Settings allow configuring patrol frequencies, guard threat detection radiuses, and engagement rules.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.AI.MentalStateHandler::TryStartMentalState (Postfix); Verse.Pawn_HealthTracker::MakeDowned (Postfix)); no conflict seen so far."
+ }
+}

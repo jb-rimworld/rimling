@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "textures",
  "size": "small",
- "summary": "A retexture of mechanoids and their guns introduced in Biotech, ranging from upscaling with minor changes to full redesigns.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Retextures Biotech mechanoids and their weapons with redesigned, upscaled visual models.",
+ "rimling": "Pure visual texture replacement. There are no tools or colony mechanics to operate.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

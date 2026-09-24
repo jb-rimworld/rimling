@@ -12,9 +12,10 @@
  ],
  "category": "other",
  "size": "small",
- "summary": "A collection of new hair and beard styles.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds 21 hair styles and 13 beard styles with a rugged, frontier-inspired aesthetic.",
+ "rimling": "Passive cosmetic mod with nothing for Rimling to operate; added hairstyles and beards appear during pawn generation and styling.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

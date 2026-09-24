@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "packageId": "oels.vehiclemapframework",
+ "name": "Vehicle Map Framework",
+ "workshopId": "3426502333",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-14",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VMF",
+  "Vehicle Map Framework"
+ ],
+ "category": "framework",
+ "size": "medium",
+ "summary": "Extension to Vehicle Framework that gives vehicles their own small map, so pawns can build floors, walls and buildings on them and use them as mobile bases.",
+ "guide": "What it enables:\n- Vehicles from Vehicle Framework mods that support it carry an internal map. Pawns board through a ladder (VMF_Ladder), then build floors and furniture and work inside while the vehicle moves on the world map.\n- Parts to build on the vehicle map: vehicle structure (VMF_VehicleStructureFilled), cargo container (VMF_CargoContainer), fuel tank (VMF_FuelTank), turbo charger, lift fan, alternator, pipe connector and a wireless power transmitter (VMF_WirelessTransmitter). There is also a zipline turret (VMF_Turret_ZiplineTurret, with VMF_ZiplineEnd) for moving between maps.\n- On its own it adds only a few example vehicles and parts. Its value comes from vehicle mods built on it.\n\nMechanics and pitfalls:\n- Jobs can cross between the vehicle map and the main map, and settings control whether pawns get off automatically.\n- Vehicle maps may count as player home, depending on the treatAsPlayerHome setting.\n- It uses about 850 Harmony patches, so expect performance cost and possible conflicts with pathing and job mods. The dynamic patch settings help.\n- Weight affects the vehicle's stats (weightFactor setting).\n- Requires Harmony and Vehicle Framework.",
+ "rimling": "- On a vehicle map, place_blueprints and build_room may target the vehicle's map only if the tools support map selection. Otherwise the player places them.\n- Use list_gizmos/use_gizmo on the vehicle for Focus/Select vehicle map, flip building, and toggles.\n- place_blueprints can build VMF_CargoContainer, VMF_FuelTank and VMF_Ladder.\n- get_mod_settings/set_mod_setting can adjust autoGetOffPlayer, treatAsPlayerHome and drawVehicleMapGrid.\n- Warn about performance if the colony is large.",
+ "keyDefs": [
+  "VMF_Ladder",
+  "VMF_VehicleStructureFilled",
+  "VMF_CargoContainer",
+  "VMF_FuelTank",
+  "VMF_TurboCharger",
+  "VMF_LiftFan",
+  "VMF_Alternator",
+  "VMF_WirelessTransmitter",
+  "VMF_PipeConnector",
+  "VMF_Turret_ZiplineTurret",
+  "VMF_ZiplineEnd"
+ ],
+ "settings": "Settings cover auto get-off, treating vehicle maps as home, grid drawing, weight factor, the colonist bar and dynamic Harmony patch levels.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

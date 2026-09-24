@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "swablu.ambience",
+ "name": "Ambient Rim",
+ "workshopId": "3158997430",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-07-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Adds immersive environmental ambient audio effects such as waves, rivers, campfires, torches, and birdsong to the map.",
+ "rimling": "Purely audio-based mod; no tools or pawn interactions are required. Mod sound volumes and frequency settings can be queried with get_mod_settings.",
+ "settings": "Allows adjusting sound styles, max bird sounds, fly sound toggles, sound amplification, and range modifiers.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -14,11 +14,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Recipe Icons"
+ ],
+ "category": "ui",
  "size": "small",
- "summary": "https://i.imgur.com/buuPQel.png Update of AUTOMATICs mod https://steamcommunity.com/sharedfiles/filedetails/?id=1616643195 https://i.imgur.com/pufA0kM.png [url=https://dsc.gg/mlie] https://i.imgur.com/zdzzBrc.png [url=https://github.com/emipa606/RecipeIcons] https://i.imgur.com/kTkpTOE.png https://i.imgur.com/WjDSfUn.png https://i.imgur.com/h5VwTNL.png https://i.imgur.com/Z4GOv8H.png 1.1 ABOUT For",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Adds graphical icons and descriptive tooltips to recipe lists, bill creation menus, storage filters, and surgical procedures.",
+ "rimling": "Purely visual interface enhancement with nothing for Rimling to operate. Settings can be inspected using get_mod_settings if configuring tooltip or menu display behavior.",
+ "settings": "Allows toggling informative recipe tooltips, displaying mod source names, and disabling icons on compact menus.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

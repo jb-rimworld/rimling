@@ -14,11 +14,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "I Clearly Have Enough"
+ ],
+ "category": "ui",
  "size": "small",
- "summary": "https://img.litet.net/logos/Info.png Update of ChippedChaps mod https://steamcommunity.com/sharedfiles/filedetails/?id=1544107509 - Added japanese translation, thanks Ɖjur! https://img.litet.net/logos/Notice.png [url=https://discord.gg/h5TY6DA] https://img.litet.net/logos/Discord.png [url=https://github.com/emipa606/IClearlyHaveEnough] https://img.litet.net/logos/Github.png https://img.litet.net/l",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adjusts the blueprint placement resource counter to tally all available materials across the entire map instead of only counted stockpiles.",
+ "rimling": "Operates passively in the interface; Rimling can place structures with place_blueprints without being impeded by stockpile-only resource checks and verify map resources with get_overview.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

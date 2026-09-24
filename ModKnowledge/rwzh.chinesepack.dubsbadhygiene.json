@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "packageId": "rwzh.chinesepack.dubsbadhygiene",
+ "name": "Dubs Bad Hygiene zh-pack",
+ "workshopId": "2280087061",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-23",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7",
+  "1.8",
+  "1.9"
+ ],
+ "category": "translation",
+ "size": "small",
+ "summary": "Provides Simplified and Traditional Chinese translations for Dubs Bad Hygiene.",
+ "rimling": "This is a passive translation pack with no interactive elements to operate.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

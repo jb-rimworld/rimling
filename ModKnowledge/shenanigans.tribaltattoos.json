@@ -11,11 +11,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "small",
- "summary": "This mod adds tattoos with a tribal theme.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds 39 tribal-themed tattoo options for colonist body and face customization.",
+ "rimling": "Passive cosmetic additions with no direct tools to operate, though colonists can spawn with them or receive them through styling.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

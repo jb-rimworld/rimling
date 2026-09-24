@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "zeracronius.dynamictradeinterface",
+ "name": "Dynamic Trade Interface",
+ "workshopId": "3020706506",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-14",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "DTI"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Replaces the vanilla trading window with a high-performance, dynamic, and searchable interface.",
+ "rimling": "Replaces the trade dialog UI when trading with pawns or caravans. Rimling interacts through the trade tool (propose_trade/get_trade) or fallback ui_layout and ui_click.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (RimWorld.Dialog_Trade::PostOpen (Prefix)); no conflict seen so far."
+ }
+}

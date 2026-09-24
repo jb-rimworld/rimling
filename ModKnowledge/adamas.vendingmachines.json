@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "adamas.vendingmachines",
+ "name": "Hospitality: Vending machines",
+ "workshopId": "3014885065",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-01",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Vending Machines"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds powered vending machines where Hospitality guests can independently purchase goods and meals without needing a dedicated cashier.",
+ "rimling": "Use place_blueprints to install vending machines in guest areas, and manage pricing rules via list_gizmos or use_gizmo. Monitor stocking with find_things and inspect reservation timeouts using get_mod_settings.",
+ "settings": "Includes an EmptyAfterHours setting to configure when vending machine reservations clear out.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

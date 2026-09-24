@@ -10,10 +10,20 @@
   "1.1",
   "1.2"
  ],
- "category": "other",
- "size": "small",
- "summary": "Adds reproductive organs to the animals, and then you, raiders and time can take them away again. Does NOT require a new save game Should be fine to use with any other mod that adds animals, races, relations, or anything else.",
- "rimling": "Automatic entry from the mod files: list_defs mod=fluffy.thebirdsandthebees shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "aliases": [
+  "The Birds and the Bees",
+  "BnB"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds reproductive anatomy and fertility mechanics to humanoids and animals, introducing mating dependencies, fertility-related ailments, and surgical neutering or bionics.",
+ "guide": "Colonists and animals now require functional reproductive anatomy to mate and produce offspring. Neutering operations can be performed on livestock to manage herd sizes, while bionic and basic reproductive organs can be grafted onto injured or aged pawns to restore fertility. Keep in mind that neutering operations always consume medicine.",
+ "rimling": "Use get_pawn and get_colonists to monitor pawn fertility, reproductive health, and related mood thoughts. Queue surgical operations like Neuter, InstallBasicReproductiveOrgans, or InstallBionicReproductiveOrgans on pawns and livestock using add_operation.",
+ "keyDefs": [
+  "Neuter",
+  "InstallBionicReproductiveOrgans",
+  "InstallBasicReproductiveOrgans"
+ ],
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

@@ -12,10 +12,28 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
+ "aliases": [
+  "Biomes Islands"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "The islands module for the Biomes! mods.",
- "rimling": "Automatic entry from the mod files: list_defs mod=biomesteam.biomesislands shows its things; buildable ones work with place_blueprints; its recipes work with add_bill.",
+ "summary": "Adds several island biomes ranging from tropical atolls to frozen tundras, introducing marine ecosystems, aquatic creatures, and water-based hazards.",
+ "guide": "Island biomes feature abundant water, restricted landmasses, and distinct marine fauna. Construct BMT_AquaticFence across water passages to control animal movement or wall off aquatic approaches. Use crafting workbenches to execute BiomesIslands_Make_StoneBlocksCoral for building materials and BiomesIslands_MakeFishFood for animal feed. Beware of aquatic predators such as BiomesIslands_WhiteShark and BiomesIslands_Hammerhead, and prepare for unique events like CrabMigration.",
+ "rimling": "Use place_blueprints to install BMT_AquaticFence over water areas to secure the base perimeter. Queue stonecutting bills with add_bill for BiomesIslands_Make_StoneBlocksCoral and food bills for BiomesIslands_MakeFishFood. Use find_things to spot marine wildlife or dangerous predators like BiomesIslands_WhiteShark, and draft colonists to counter hostile incidents like RevenousCrabs.",
+ "keyDefs": [
+  "BMT_AquaticFence",
+  "BiomesIslands_MakeFishFood",
+  "BiomesIslands_Make_StoneBlocksCoral",
+  "BMT_Swordfish",
+  "BiomesIslands_Walrus",
+  "BiomesIslands_Sealion",
+  "BiomesIslands_WhiteShark",
+  "BiomesIslands_Hammerhead",
+  "BiomesIslands_Tuna",
+  "BiomesIslands_BlueSeaSnail",
+  "BiomesIslands_RedSnapper",
+  "BiomesIslands_MantaRay"
+ ],
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

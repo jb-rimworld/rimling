@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "textures",
  "size": "small",
- "summary": "You are using camera+ ? you appreciate quality ?",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "High-resolution medieval-flavored retextures for all vanilla melee weapons.",
+ "rimling": "Pure visual retexture; no Rimling tools or actions apply.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

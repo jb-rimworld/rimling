@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "mlie.yayoscaravan",
+ "name": "Yayo's Caravan (Continued)",
+ "workshopId": "2886919774",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-05-31",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Enhances world map caravan visuals by animating marching pawns and pack animals, replacing the simple static pin marker.",
+ "rimling": "Visual world map cosmetic enhancement. Rimling monitors and coordinates travel using caravans and get_overview, with no specialized hooks needed for map sprites.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

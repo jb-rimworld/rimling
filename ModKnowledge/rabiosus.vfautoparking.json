@@ -9,11 +9,20 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Vehicle Auto Parking",
+  "Auto Parking"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "Add automatic parking feature to the vehicle. Click on the gizmo to save the current position and orientation.",
- "rimling": "Automatic entry from the mod files: list_defs mod=rabiosus.vfautoparking shows its things; buildable ones work with place_blueprints; get_mod_settings shows its options.",
+ "summary": "Adds an automated parking feature and parking spots for Vehicle Framework, allowing vehicles to remember a designated spot and navigate back to park automatically.",
+ "rimling": "Rimling can construct parking spots with place_blueprints using VAP_ParkingSpot. Trigger vehicle parking routines or toggle vehicle functions via list_gizmos and use_gizmo. Settings such as automatic unloading and engine shutdown can be inspected and updated using get_mod_settings and set_mod_setting.",
+ "keyDefs": [
+  "VAP_ParkingSpot"
+ ],
+ "settings": "Provides options to automatically turn off engines, unload passengers or cargo, reset and reload turrets, and trigger auto-parking upon caravan arrival.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "nozome.mapmodeframework",
+ "name": "Map Mode Framework",
+ "workshopId": "3296654393",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-20",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "Adds switchable map overlay modes to the world map and provides an API for modders to implement custom world layers.",
+ "rimling": "This is a framework and UI mod with nothing for Rimling to directly operate in the colony. Mod caching behavior can be inspected via get_mod_settings.",
+ "settings": "Allows configuring map mode layer caching options to optimize world map performance.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -18,6 +18,7 @@
  "summary": "Adds devastating heavy weapons that require specialized power armor or exoskeletons for pawns to wield effectively.",
  "rimling": "Use list_defs with mod='vanillaexpanded.vwehw' to view available weapons and exoskeletons, queue crafting via add_bill at the machining table, and manage equipped gunners using draft, move_to, and attack.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -9,11 +9,14 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "Un-Limited Reborn: Because Flesh is So Last Season Still stuck with those pathetic flesh limitations? Welcome to Un-Limited Reborn—the mod that laughs in the face of your colonists’ biological constraints!",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "category": "overhaul",
+ "size": "medium",
+ "summary": "Removes or significantly increases vanilla stat caps, allowing bionics, genes, and traits to scale stats beyond normal biological limits.",
+ "guide": "Colonists can reach extreme levels of movement, manipulation, and work speed through stacking bionics, archotech, and traits. Prioritize cybernetic implants and stat-boosting equipment via add_operation to create super-specialized pawns. Keep in mind that high pawn speed can lead to erratic pathing or fast hunger drain depending on associated stat scaling.",
+ "rimling": "Use get_pawn and get_colonists to inspect uncapped pawn capabilities. Plan bionic surgeries with add_operation to push worker or combat stats beyond normal vanilla boundaries.",
+ "settings": "Settings can be configured through XML Extensions menu options.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

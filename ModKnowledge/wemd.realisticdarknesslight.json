@@ -15,9 +15,10 @@
  ],
  "category": "other",
  "size": "small",
- "summary": "A lighter version of \"Realistic Darkness\" mod. Darkens nights, dusks, eclipses and some weather to make the game more naturally and realistically looking.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "A softer version of Realistic Darkness that dims nights, dusks, and weather conditions without pitch-black obscurity.",
+ "rimling": "Passive visual mod with no direct tools to operate. Remember to place lighting fixtures around work areas and defensive positions to mitigate work and accuracy debuffs.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

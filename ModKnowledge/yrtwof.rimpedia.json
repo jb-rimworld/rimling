@@ -10,12 +10,21 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "Add The Rimpedia the Dictionary of animals, plants, and biome. This Mod allows you to collect information about species and get bonus.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "aliases": [
+  "Rimpedia"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds an illustrated dictionary (Rimpedia) of animals, plants, and biomes that unlocks entries and yields a 10% activity bonus once research on a species reaches 100%.",
+ "guide": "Interact with wildlife through recording, hunting, taming, and training to accumulate record points for that species. As progress reaches 100%, the encyclopedia entry is fully recorded and grants permanent efficiency bonuses when dealing with that species. Check progress using the new Rimpedia main tab at the bottom of the screen.",
+ "rimling": "Check the Rimpedia window using ui_layout/ui_click or inspect species entries via the new main tab RPMainButton. Rimling can assist with cataloging wildlife by setting hunting or taming designations with designate, and by inspecting pawn work with get_colonists. Settings can be inspected with get_mod_settings.",
+ "tabs": [
+  "RPMainButton"
+ ],
+ "settings": "Settings class Rimpedia.Rimpedia_Setting configures recording mechanics and bonuses.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (Verse.Pawn::Kill (Postfix)); no conflict seen so far."
  }
 }

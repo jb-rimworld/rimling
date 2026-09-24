@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "gloomylynx.kotobike",
+ "name": "Gloomy Hair",
+ "workshopId": "2883462751",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-21",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds nine custom hairstyles in Gloomylynx's distinct artistic aesthetic.",
+ "rimling": "Cosmetic hair addition for pawns. There are no tools to operate.",
+ "compat": {
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
+ }
+}

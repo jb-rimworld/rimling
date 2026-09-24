@@ -10,10 +10,10 @@
   "1.1",
   "1.2"
  ],
- "category": "other",
+ "category": "content",
  "size": "small",
- "summary": "v1.2.3 (final) for Version 1.2! My mod got eaten by the Core game!",
- "rimling": "Automatic entry from the mod files: its recipes work with add_bill.",
+ "summary": "Adds bulk meal cooking recipes to vanilla cooking stoves (largely integrated into modern base game features).",
+ "rimling": "Inspect bills using get_bills and add or modify cooking bills on vanilla stoves via add_bill.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

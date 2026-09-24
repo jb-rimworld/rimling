@@ -13,11 +13,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "content",
  "size": "small",
- "summary": "Metals don't burn. So, stop it!",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Patches metals so that metallic materials and structures are non-flammable.",
+ "rimling": "Passive balance patch. Rimling can safely place metal structures or designate metal firebreaks knowing steel and metals will not catch fire.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

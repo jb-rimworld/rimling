@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "ow.ru.skills",
+ "name": "Vanilla Skills Expanded Russian Language Pack",
+ "workshopId": "3215507769",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-20",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "translation",
+ "size": "small",
+ "summary": "Russian language pack for Vanilla Skills Expanded.",
+ "rimling": "Purely a language localization pack; no direct actions or tools apply.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

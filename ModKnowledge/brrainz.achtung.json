@@ -24,6 +24,7 @@
  "rimling": "Rimling relies on direct action tools like draft, draft_all, move_to, and designate rather than Achtung's drag-and-drop line UI. For emergency tasks, Rimling can enforce work using set_work_priorities and designate. Notable parameters can be viewed or tuned with get_mod_settings and set_mod_setting.",
  "settings": "Key settings include breakLevel and healthLevel thresholds for forced work, ignoreRestrictions, ignoreForbidden, and positioningEnabled toggles.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

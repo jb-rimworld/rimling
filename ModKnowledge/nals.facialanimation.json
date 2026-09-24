@@ -26,6 +26,7 @@
  ],
  "settings": "Mod settings allow toggling portrait animations, rendering eyebrow, eye, ear, and gene parts, and configuring dark skin shader thresholds.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -14,11 +14,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Haul to Stack"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "Compatible with Version 1.0-1.6 Features Haulers will check for an existing stack to add it's item to. Haulers no longer reserve the haul-to tile meaning multiple pawns can haul to the same tile at once.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Enhances hauling behavior by having pawns prioritize merging into existing item stacks without reserving destination tiles, allowing multiple haulers to deliver to the same tile simultaneously.",
+ "rimling": "Operates passively through automated pathing and hauling patch overrides. Rimling does not need to operate it directly, though colony hauling designated via designate or work priorities set with set_work_priorities will run more efficiently.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -18,6 +18,7 @@
  "summary": "Displays visible hands on drafted colonists holding weapons, dynamically positioning them according to weapon graphics.",
  "rimling": "This is a cosmetic visual mod with no gameplay elements or controls for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

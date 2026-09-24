@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "packageId": "owlchemist.giddyup",
+ "name": "Giddy-Up 2",
+ "workshopId": "2934245647",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2023-04-28",
+ "gameVersions": [
+  "1.4"
+ ],
+ "aliases": [
+  "Giddy-Up",
+  "Giddy-Up 2",
+  "GU"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Enables colonists to mount and ride animals across the colony map for routine travel, hauling work, and mounted warfare.",
+ "guide": "Tame or purchase suitable mount animals and configure riding permissions in animal or colonist management. Keep mounts pastured or zoned near main travel routes and work zones to accelerate hauling and hunting trips. In combat, mount mobile or tough animals for rapid flanking and hit-and-run tactics, but keep vulnerable pawns dismounted behind cover.",
+ "rimling": "Inspect rider and mount conditions using get_colonists and get_pawn, and command mounted pawns in combat with draft, move_to, and attack. Toggle riding rules and mount behaviors using list_gizmos and use_gizmo, and adjust global riding behavior via get_mod_settings.",
+ "settings": "Mod settings (ModSettings_GiddyUp) configure mountable species, combat mounting options, caravan riding behavior, and movement speeds.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors",
+  "notes": "Patches some of the same game methods as Rimling (Verse.Pawn_HealthTracker::MakeDowned (Postfix)); no conflict seen so far."
+ }
+}

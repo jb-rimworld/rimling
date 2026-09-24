@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.fungoid",
+ "name": "Vanilla Races Expanded - Fungoid",
+ "workshopId": "3042690053",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-11",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Fungoid"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Introduces the Fungoid xenotype, an archite-dependent fungal zombie-like lineage that trades mental faculties and skills for immense physical resilience and infectious spread.",
+ "guide": "Vanilla Races Expanded - Fungoid adds the fungal VRE_Fungoid xenotype and a specialized infection loop centered around biotech genetics.\n\n- Fungoids carry unique genes such as VRE_FungalArmor and VRE_FungalRegeneration, making them exceptionally tough melee combatants with rapid natural healing.\n- The downside is severe cognitive decline over time due to VRE_SkillDegradation, VRE_MinorSkillLoss, VRE_SevereSkillLoss, or VRE_ExtremeSkillLoss, coupled with VRE_NoStudy.\n- Fungoids can spread their infection via spores or melee attacks, gradually converting other pawns into fungoids.\n- Watch for the VRE_FungoidShipPartCrash event, which drops a VRE_FungoidShipPart that unleashes hostiles and infects nearby terrain.\n- Pitfalls: Infected colonists will steadily lose their passions and skill levels as their brains deteriorate; isolate or cure infected colonists early unless you intend to repurpose them as disposable super-soldiers.",
+ "rimling": "Monitor pawn health and genetic composition using get_pawn and get_colonists. Target and attack the crashed VRE_FungoidShipPart during crash events using draft and attack. Inspect mod-specific toggles using get_mod_settings.",
+ "keyDefs": [
+  "VRE_Fungoid",
+  "VRE_FungoidShipPart",
+  "VRE_FungoidShipPartCrash",
+  "VRE_FungalArmor",
+  "VRE_FungalRegeneration",
+  "VRE_FungalCrest",
+  "VRE_SkillDegradation",
+  "VRE_ExtremeSkillLoss",
+  "VRE_SevereSkillLoss",
+  "VRE_MinorSkillLoss",
+  "VRE_NoStudy",
+  "VRE_DeadVoice"
+ ],
+ "settings": "Settings allow customizing gene inheritance, infection mechanics, and incident frequencies.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

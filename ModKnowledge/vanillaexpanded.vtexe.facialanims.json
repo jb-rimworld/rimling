@@ -1,0 +1,31 @@
+{
+ "schema": 1,
+ "packageId": "vanillaexpanded.vtexe.facialanims",
+ "name": "Vanilla Textures Expanded - [NL] Facial Animation",
+ "workshopId": "2816938779",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-10",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7"
+ ],
+ "aliases": [
+  "VTE Facial Animation",
+  "Vanilla Facial Animation"
+ ],
+ "category": "textures",
+ "size": "small",
+ "summary": "A vanilla-styled texture overhaul for [NL] Facial Animation that replaces anime-style facial features with classic RimWorld aesthetic eyes, brows, and mouths.",
+ "guide": "Vanilla Textures Expanded - [NL] Facial Animation adapts the animated expressions of [NL] Facial Animation to fit RimWorld's minimalist art style.\n\n- Replaces colorful anime eyes, detailed noses, and stylized facial traits with simplified black eyes, vanilla brows, and subtle mouth shapes.\n- Operates automatically across all pawns compatible with [NL] Facial Animation.\n- Requires [NL] Facial Animation loaded prior to this retexture.\n- Does not add hands, feet, or gameplay mechanics.",
+ "rimling": "Purely visual texture replacement. No tools or management required; Rimling can use take_screenshot to see pawn faces in action.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

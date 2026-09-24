@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "packageId": "vanillaracesexpanded.insector",
+ "name": "Vanilla Races Expanded - Insector",
+ "workshopId": "3260509684",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-09-08",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "VRE Insector",
+  "Insector"
+ ],
+ "category": "race",
+ "size": "medium",
+ "summary": "Biotech xenotype of insectoid-human hybrids whose castes (genelines) can be switched with a button, balancing chosen evolutions against degrades.",
+ "guide": "What it changes: adds the insector xenotype (VRE_Insector), a playable New Hive faction and insect genes (insect flesh, antennae, bugblood, insectskin, insect jelly dependency, chestburst pregnancy, geneline evolution).\n\nHow to start:\n- Start as New Hive or recruit insectors (a chestburst wanderer-join event exists).\n- Configure genelines: each caste takes positive evolutions offset by negative degrades; switch a pawn's caste via its gizmo. Pawns pass through a metapod (VRE_Metapod) when changing.\n\nKey mechanics:\n- Insect jelly dependency: insectors need insect jelly (resource gizmo) - secure a supply (insect hives, jelly-producing castes).\n- Chestburst pregnancy: a surgery removes it (VRE_RemoveChestburstPregnancy_Victim).\n- Abilities: insectleap, inject royal jelly, locust farglide, breacher charge.\n- Typical castes: worker jelly producers, winged warriors, queens for reproduction.\n\nInteractions: requires Biotech and Vanilla Expanded Framework; designed for Vanilla Factions Expanded - Insectoids 2. Works with gene mods and genebanks.\n\nPitfalls:\n- Running out of jelly causes withdrawal-like penalties.\n- Strong genelines carry heavy degrades; check trade-offs before switching.\n- Infested ship parts can spawn insect threats.",
+ "rimling": "- get_pawn to read genes, jelly level and geneline; get_alerts for jelly shortages.\n- add_operation VRE_RemoveChestburstPregnancy_Victim for affected pawns.\n- list_gizmos/use_gizmo on insector pawns for caste switching and abilities (VREInsector_WingPoweredJump, VRE_RoyalJellyInjector, VFEI2_BreacherCharge_Colonists).\n- set_work_priorities per caste; keep jelly stockpiled (create_zone stockpile).\n- Geneline customization window has no tool: use ui_layout/ui_click or let the player decide.",
+ "keyDefs": [
+  "VRE_Insector",
+  "VRE_InsectorPlayerTribe",
+  "VRE_Metapod",
+  "VRE_GenelineEvolution",
+  "VRE_InsectJellyDependency",
+  "VRE_ChestburstPregnancy",
+  "VRE_RemoveChestburstPregnancy_Victim",
+  "VRE_InsectFlesh",
+  "VRE_BugBlood",
+  "VRE_InsectSkin",
+  "VRE_InsectAntennae",
+  "VREInsector_WingPoweredJump",
+  "VRE_RoyalJellyInjector",
+  "VFEI2_InsectGlide_Far_Colonists",
+  "VFEI2_BreacherCharge_Colonists",
+  "VRE_ChestburstWandererJoinQuest",
+  "VRE_InfestedShipPart_Spawned"
+ ],
+ "compat": {
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
+ }
+}

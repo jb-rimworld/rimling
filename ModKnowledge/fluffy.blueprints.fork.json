@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "packageId": "fluffy.blueprints.fork",
+ "name": "Blueprints - Forked",
+ "workshopId": "3150588521",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2024-04-20",
+ "gameVersions": [
+  "1.4",
+  "1.5"
+ ],
+ "aliases": [
+  "Blueprints"
+ ],
+ "category": "qol",
+ "size": "medium",
+ "summary": "Enables players to capture existing room structures into reusable blueprints that can be placed down elsewhere with selected building materials.",
+ "guide": "Create reusable blueprints by dragging over existing constructed rooms to capture walls, floors, and furniture configurations. Stamped blueprints can then be deployed repeatedly from the Blueprints tab with custom material choices, or shift-clicked into planning designations for mining and excavation.",
+ "rimling": "Rimling can perform construction directly with native tools like build_room, plan_rooms, and place_blueprints without needing blueprint items. For interacting with the mod's custom blueprint creation and selection dialogs, fallback to ui_layout and ui_click.",
+ "keyDefs": [
+  "Blueprints"
+ ],
+ "tabs": [
+  "Blueprints"
+ ],
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

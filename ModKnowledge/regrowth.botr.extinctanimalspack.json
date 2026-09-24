@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "regrowth.botr.extinctanimalspack",
+ "name": "ReGrowth: Extinct Animals",
+ "workshopId": "2266685892",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-05-04",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds genetically revived prehistoric and extinct animals such as mammoths, saber-toothed cats, dodos, and terror birds to various biomes.",
+ "guide": "Extinct animals spawn naturally across appropriate biomes as rare wildlife. Large herbivores like the woolly mammoth provide substantial meat and heavy fur, while carnivores like smilodons and terror birds present hunting dangers. Treat aggressive prehistoric carnivores with caution during hunting or taming expeditions.",
+ "rimling": "Locate prehistoric creatures using find_things or get_overview to tag them for hunting or taming. Designate hunts or manage animal pens and zones with designate, set_allowed_area, and create_zone.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

@@ -14,11 +14,18 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "Occasionally, colonists will change their minds about things. They can gain a trait, lose a trait, or have the trait's degree change.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "aliases": [
+  "People Can Change",
+  "PCC"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Allows colonists to dynamically gain, lose, or change traits over time based on random events and life experiences.",
+ "guide": "Colonists can organically acquire, lose, or shift trait degrees over time through life experiences and periodic random events. Periodically inspect colonist traits to catch changes that might impact work capabilities, mental break thresholds, or room assignments. Reassign work priorities promptly if a colonist gains or loses traits affecting their mood or job performance.",
+ "rimling": "Rimling can monitor shifts in pawn personality traits with get_colonists and get_pawn, detect TraitChange and TraitRemove letters with get_letters, and adjust event frequency rates with get_mod_settings.",
+ "settings": "Configures maximum and minimum traits per pawn, frequency of trait change and removal incidents, age thresholds, and whether modded traits can shift.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~34 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -11,11 +11,27 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "A company called Interstellar Industries Complex of Nara which has quietly came, peddling mysterious and dangerous technology to peoples of the rimworld.",
- "rimling": "Automatic entry from the mod files: list_defs mod=aoba.fortress.industrial.nucleardawn shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "aliases": [
+  "Nuclear Dawn"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Adds nuclear technology featuring RTG generators, high-output nuclear reactors, uranium centrifuge enrichment, and tactical nuclear missile launchers.",
+ "guide": "Research FT_NuclearDawn to unlock nuclear processing and power generation. Construct the Calutron (FT_Centrifuge) and add bills for FT_Make_SplitUranium to produce refined fissile material. Power the colony using steady passive FT_RTG units or high-output FT_Reactor installations, and construct FTND_Make_NukeLauncher as a deterrent against extreme raid threats.",
+ "rimling": "Queue research for FT_NuclearDawn with set_research. Place power infrastructure such as FT_RTG and FT_Reactor via place_blueprints, and schedule uranium enrichment or nuclear weapon assembly using add_bill with FT_Make_SplitUranium and FTND_Make_NukeLauncher.",
+ "keyDefs": [
+  "FT_NuclearDawn",
+  "FT_RTG",
+  "FT_Reactor",
+  "FT_Centrifuge",
+  "FT_Make_SplitUranium",
+  "FTND_Make_UraniumCompound",
+  "FTND_Make_NukeLauncher",
+  "FTND_Dismantle_NukeLauncher",
+  "FT_Make_RA_SplitUranium"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

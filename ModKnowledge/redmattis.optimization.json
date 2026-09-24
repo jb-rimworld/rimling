@@ -9,10 +9,13 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
+ "aliases": [
+  "Comp EggLayer Fix"
+ ],
+ "category": "performance",
  "size": "small",
- "summary": "As of writing this just swaps out ONE very expensive Ludeon method. E.g.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Optimizes the vanilla egg-laying component by replacing an expensive tick check that constantly scanned food needs, hediffs, and genes.",
+ "rimling": "Passively optimizes egg-laying tick calculations in the background; there are no Rimling tools or interactive actions to operate.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

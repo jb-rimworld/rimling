@@ -20,6 +20,7 @@
  "summary": "Adds primitive, neolithic-era defensive fortifications such as barricades and palisades to help protect early settlements.",
  "rimling": "Use list_defs with mod='aoba.fortress.neolithic' and type='building' to inspect available defensive structures, then place_blueprints to construct fortifications around vulnerable colony approaches.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

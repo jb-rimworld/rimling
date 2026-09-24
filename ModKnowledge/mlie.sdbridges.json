@@ -14,11 +14,34 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "SD Bridges",
+  "Bridges"
+ ],
+ "category": "content",
  "size": "medium",
- "summary": "https://img.litet.net/logos/Info.png Update of sulusdacors mod https://steamcommunity.com/sharedfiles/filedetails/?id=788610933 Floors and bridges are of the same type in the game, terrainDef. That is why you cannot build floors on bridges, you can only replace one with the other.",
- "rimling": "Automatic entry from the mod files: list_defs mod=mlie.sdbridges shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "summary": "Adds buildable wooden, stone, and pontoon bridges across deep and moving water, alongside multi-tile functional drawbridges and wetland terraforming.",
+ "guide": "Research bridges first to enable basic water crossings, then unlock drawbridges for defensive moats and terraforming to solidify wetlands. Craft foundation materials and pontoon parts at a stonecutter or machining table before constructing heavy river crossings. Place drawbridges over water chokepoints and assign pawns or gizmos to raise them whenever raids approach.",
+ "rimling": "Queue projects like sd_bridges_research_bridge or sd_bridges_research_drawbridge with set_research, then place structures using place_blueprints under the Terraform tab. Add crafting bills for pontoon parts and foundation materials using add_bill at stonecutter or machining benches. Use use_gizmo on drawbridges to raise or lower bridges during combat or peacetime.",
+ "keyDefs": [
+  "sd_bridges_drawbridge_up",
+  "sd_bridges_doubledrawbridge_up",
+  "sd_bridges_tripledrawbridge_up",
+  "sd_bridges_quaddrawbridge_up",
+  "sd_bridges_drawbridge_down",
+  "sd_bridges_doubledrawbridge_down",
+  "sd_bridges_tripledrawbridge_down",
+  "sd_bridges_quaddrawbridge_down",
+  "sd_bridges_research_bridge",
+  "sd_bridges_research_drawbridge",
+  "sd_bridges_research_terraforming",
+  "sd_bridges_recipe_pontoonbridgepart_tablestone"
+ ],
+ "tabs": [
+  "Terraform"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

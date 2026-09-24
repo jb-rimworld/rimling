@@ -9,11 +9,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "race",
  "size": "small",
- "summary": "The gene patch for milira race.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Integrates Biotech genes and xenotypes for the Milira race mod.",
+ "rimling": "Passive gene compatibility patch. Monitor pawn xenotype information using get_pawn, inspect gene definitions via list_defs mod='ancot.miliraracegenepatch', or apply genepacks and genetic operations using add_operation.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

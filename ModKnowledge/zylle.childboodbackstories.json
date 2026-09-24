@@ -10,11 +10,13 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Adds childhood backstories for colony children. Backstories are assigned based on what the child actually did/experienced for proper immersion.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "category": "content",
+ "size": "small",
+ "summary": "Replaces the generic 'Colony child' backstory by assigning dynamic childhood backstories and skill modifiers based on what children actually experience before turning 13.",
+ "rimling": "Passively tracks child behavior and assigns backstories at age 13. Rimling can monitor child traits, records, and skills with get_colonists and get_pawn, and adjust their learning activities using set_schedule and set_work_priorities.",
+ "settings": "Mod configurations can be inspected via get_mod_settings under ZCB.BackstorySettings.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "kathanon.showweapontallies",
+ "name": "Show Weapon Tallies",
+ "workshopId": "2901520677",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-16",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Displays counts on weapon icons when multiple enemy pawns are selected if more than one carries the same weapon.",
+ "rimling": "Passive UI enhancement with nothing for Rimling to operate; weapon tallies appear visually on weapon icons when selecting multiple hostile pawns.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

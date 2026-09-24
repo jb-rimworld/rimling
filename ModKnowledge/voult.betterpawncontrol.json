@@ -23,6 +23,7 @@
  "settings": "Controls whether pawns are automatically interrupted upon policy changes, allows disabling BPC on the Work tab, and toggles inventory stock saving.",
  "compat": {
   "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling",
   "notes": "Patches some of the same game methods as Rimling (RimWorld.Pawn_GuestTracker::SetGuestStatus (Postfix); Verse.UIRoot::UIRootOnGUI (Postfix)); no conflict seen so far."
  }
 }

@@ -8,12 +8,13 @@
  "gameVersions": [
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Loading Progress is a RimWorld mod that adds a detailed loading progress window to the game. It visually tracks each stage of RimWorld's startup process, showing which step is currently running.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "category": "ui",
+ "size": "small",
+ "summary": "Displays a visual progress bar and step-by-step loading breakdown during RimWorld's startup sequence. It helps players monitor game initialization and identify slow-loading stages in large mod lists.",
+ "rimling": "Purely a startup loading screen modification with no in-game components. Rimling has nothing to operate or interact with.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (Verse.WindowStack::WindowStackOnGUI (Prefix)); no conflict seen so far."
  }
 }

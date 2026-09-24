@@ -9,10 +9,11 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
- "size": "medium",
- "summary": "Allows the player to disable various GUI overlays, such as stack quantity, item quality, bed and throne assignment, power, fuel and forbidden icons, as well as pawn names. Hold the CTRL key down to quickly see all overlays like normal.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "category": "ui",
+ "size": "small",
+ "summary": "Allows toggling visibility for various in-game overlays such as item qualities, stack counts, forbidden markers, and colonist names to reduce clutter.",
+ "rimling": "Passive UI mod with nothing for Rimling to operate; configure overlay visibility preferences using get_mod_settings and set_mod_setting.",
+ "settings": "Configures which visual markers and overlays—such as stack counts, forbidden icons, and pawn names—remain hidden or visible in ToggleableOverlays.ModSettings_ToggleableOverlays.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

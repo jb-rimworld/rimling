@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "packageId": "jaeger972.factionterritories",
+ "name": "Faction Territories and Vassalage",
+ "workshopId": "3626725895",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-04-11",
+ "gameVersions": [
+  "1.6"
+ ],
+ "category": "faction",
+ "size": "medium",
+ "summary": "Draws visual faction territory zones around settlements on the world map and enables vassalization prompts when defeating enemy bases.",
+ "guide": "Toggle the territory map mode on the world map to survey borders and identify which factions control different geographic regions. Use this information when routing caravans, as traveling through foreign or difficult terrain affects movement speed and incident frequency. When conquering rival settlements, decide whether to vassalize them to expand faction influence and secure regional control.",
+ "rimling": "Rimling can inspect diplomatic status with get_overview and manage world travel using caravans and quests. Mod parameters for territory sizing and vassalage can be checked or adjusted with get_mod_settings and set_mod_setting.",
+ "settings": "Settings control territory radius steps, border line alpha and widths, movement difficulty penalties, and vassalage prompt triggers.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

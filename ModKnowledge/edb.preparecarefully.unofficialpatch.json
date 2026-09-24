@@ -8,10 +8,14 @@
  "gameVersions": [
   "1.3"
  ],
- "category": "other",
+ "aliases": [
+  "Prepare Carefully",
+  "EdB Prepare Carefully"
+ ],
+ "category": "qol",
  "size": "small",
- "summary": "Customize your colonists, choose your gear and prepare carefully for your crash landing! If you get a set of starting colonists that you like, save them as a preset so that you can start your game the same way next time.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Allows players to fully customize starting colonists, equipment, and relationships before landing, and save configurations as presets.",
+ "rimling": "Functions during the pre-game colonist setup screen before a game starts, so there are no colony buildings, pawns, or actions for Rimling to operate during active play.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

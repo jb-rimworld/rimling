@@ -12,11 +12,14 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "small",
- "summary": "This Mod adds 4 types of incidents.\\n\\nIn these incidents, you are not the protagonist, and you are not at the center of the war. You are just a bystander, and you have the right to choose whether to be involved in the incident.\\n\\nThe enemy's AI will have some more detailed performances, such as self-treat, killing enemy wounded, rescuing friendly wounded, destroying enemy factions and plundering",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces four bystander-style world incidents where hostile NPC factions fight each other across map sites or your home sector, with smart AI that treats wounded, loots camps, and kidnaps rivals.",
+ "guide": "Incidents like Faction Assault, Bombardment, and Defense generate battles where your colony is not the primary target. Monitor these battles from afar using drafted colonists or scouts; avoid getting caught in crossfires between high-tier factions. After the conflict concludes, send pawns to scavenge discarded weapons, strip fallen soldiers, capture downed pawns, and collect leftover loot from abandoned camps.",
+ "rimling": "Check incoming incident letters with get_letters and view event locations using get_overview. If scavenging or intervening, manage colonists using draft, move_to, and attack, and designate items left on the battlefield for hauling using designate. Mod balance can be inspected with get_mod_settings.",
+ "settings": "Includes threat point scaling factor and optimization toggles to manage performance during massive faction battles.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

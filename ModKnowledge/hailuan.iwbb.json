@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "hailuan.iwbb",
+ "name": "I will be back",
+ "workshopId": "3400259397",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-14",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "I Will Be Back"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds a random incident where deceased, lost, or previously missing colonists can return to the colony alive.",
+ "rimling": "Monitors returning colonists via get_letters when the return incident (CBC_Incident) triggers. Assign returning colonists to schedules, uniforms, and labor priorities using set_work_priorities, set_schedule, and set_policy.",
+ "keyDefs": [
+  "CBC_Incident"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

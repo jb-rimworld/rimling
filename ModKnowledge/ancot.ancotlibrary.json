@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "ancot.ancotlibrary",
+ "name": "Ancot Library",
+ "workshopId": "2988801276",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-12-09",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "framework",
+ "size": "medium",
+ "summary": "Core framework mod providing specialized drone mechanics, aerocraft stats, custom weapon charges, and tabs for Ancot race and gear mods.",
+ "guide": "Functions as a required dependency for Ancot's mod series. Access the Drones tab to manage drone tasks and work modes if using corresponding content mods.",
+ "rimling": "Inspect custom stats (such as Ancot_WeaponMaxChargeFactor or Ancot_ExtraCaravanCarryCapacity) on pawns via get_pawn. For drones and mech-like pawns, list_gizmos and use_gizmo trigger custom abilities and drone modes.",
+ "tabs": [
+  "Ancot_DronesTab"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -11,11 +11,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "performance",
  "size": "small",
- "summary": "Commissioned RimWorld mod to optimize Ideology creation on large mod lists Generating required Ideology apparel for roles takes a lot of time on large modlists with high amount of new apparel items, which causes the game to freeze on each modification of the ideology structure and/or memes. This mod bypasses that by simply disabling automatic apparel generation for these roles.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Prevents game freezing on large modlists by disabling automatic required apparel generation when editing Ideology memes and roles.",
+ "rimling": "Passive performance fix that disables role apparel generation in Ideology edit screens, with no in-game items, buildings, or actions for Rimling to operate.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

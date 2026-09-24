@@ -10,11 +10,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Simple FX Splashes"
+ ],
+ "category": "textures",
  "size": "small",
- "summary": "A graphical mod that helps sell the illusion of rain interacting with the world by adding splashes to hard surfaces.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Adds rain splash particle effects to hard surfaces and structures during precipitation weather.",
+ "rimling": "Operates purely visually in the background with no gameplay mechanics to manage. Configuration options can be checked with get_mod_settings.",
+ "settings": "Mod settings (ModSettings_SimpleFxSplashes) allow tuning particle density and performance for water splashes.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

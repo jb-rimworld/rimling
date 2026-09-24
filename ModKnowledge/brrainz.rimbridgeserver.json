@@ -17,6 +17,6 @@
  "rimling": "Serves as the automation and inspection server that powers Rimling's remote game state inspection and fallback UI tools such as ui_layout and ui_click.",
  "compat": {
   "status": "ok",
-  "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
  }
 }

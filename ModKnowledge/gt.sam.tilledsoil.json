@@ -22,6 +22,7 @@
  "summary": "Adds constructable tilled soil terrain that provides high fertility for growing crops anywhere.",
  "rimling": "Use set_research to unlock tilled soil technology, then use place_blueprints to lay down tilled soil over farm plots before creating growing zones with create_zone.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

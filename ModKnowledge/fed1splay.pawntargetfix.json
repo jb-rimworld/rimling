@@ -19,6 +19,7 @@
  "rimling": "Operates passively during automated combat targeting; Rimling can inspect and adjust targeting behavior using get_mod_settings and set_mod_setting. Use attack or draft to manually order pawns when specific targets must be prioritized.",
  "settings": "Configures targeting logic including PreferAccuracyOverProximity, AccuracyWeight, NearRangeNudgeEnabled, Downed handling, and target stickiness thresholds.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~58 other mods, save loaded, Rimling tools ran without errors"
  }
 }

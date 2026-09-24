@@ -19,6 +19,7 @@
  "summary": "Adds dozens of new cultural relic items to the Ideology DLC and unlocks all apparel types to be selected as sacred relics.",
  "rimling": "Passive content expansion for ideoligion creation and relic quest generation with no direct mechanisms to operate. Rimling can track discovered sacred relics using find_things and monitor relic recovery missions using quests.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

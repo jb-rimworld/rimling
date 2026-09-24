@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "packageId": "automatic.traderships",
+ "name": "Trader ships",
+ "workshopId": "2046222331",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-06-16",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Trader Ships"
+ ],
+ "category": "content",
+ "size": "medium",
+ "summary": "Introduces physical trading starships that land directly on the colony map to trade face-to-face like visiting caravans rather than staying in orbit.",
+ "guide": "Maintain clear outdoor zones or landing spots near primary storage rooms so visiting ships touch down conveniently close to trade goods. Colonists can interact directly with landed vessels without needing comms consoles or orbital trade beacons. If a ship crashes, send colonists to salvage TraderShipsShipChunk debris and rescue surviving crew.",
+ "rimling": "Rimling can locate landed TraderShipsShip buildings or crash debris TraderShipsShipChunk using find_things, initiate commerce with get_trade and propose_trade, monitor TraderShipsArrival via get_letters, and check configuration via get_mod_settings.",
+ "keyDefs": [
+  "TraderShipsShip",
+  "TraderShipsShipChunk"
+ ],
+ "settings": "Allows disabling vanilla orbital traders, requiring a comms console to trade, enabling ship quests, and customizing ship hull colors.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

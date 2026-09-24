@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "packageId": "dankpyon.medieval.overhaul",
+ "name": "Medieval Overhaul",
+ "workshopId": "3219596926",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-10",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Medieval Overhaul",
+  "MO"
+ ],
+ "category": "overhaul",
+ "size": "large",
+ "summary": "Large medieval overhaul adding timber, leather, cloth and metal processing chains, rustic furniture, medieval factions, creatures and siege weapons. Requires VFE Core and Processor Framework.",
+ "guide": "Medieval Overhaul turns RimWorld into a medieval game with deeper material chains.\n\nWhat it changes:\n- Wood chain: logs become timber at a sawing station (make timber); many buildings need timber, not raw wood.\n- Leather chain: raw hides need tanning liquor (from wood or food) and processing to become usable leather.\n- Cloth chain: textile spinning; silk.\n- Metal chain: mining and smelting ores.\n- Soil wear and plowing: fields lose fertility unless plowed (setting).\n\nHow to start (research order):\n- Basic woodworking (DankPyon_Lumber), Rustic furniture, Rustic storage.\n- Leather tanning, Textile spinning, Candle making (light).\n- Mining, Engineering, then Windmill/Watermill for power-free processing.\n- Defense: Crossbow, Arbalest, Ballista, Trebuchet.\n\nKey mechanics:\n- Processor Framework buildings (barrels, vats) show progress gizmos; fill them with ingredients.\n- Refuelable torches and nutrition-fed slop buildings have custom fuel gizmos.\n- Architect tabs Rustic Furn., Rustic Storage, Rustic Deco.\n- Factions: Knights of Ulrik, brigands, noble houses, witches, the forest; monsters like trolls, mimics, lindwurms, griffons; mineshaft infestations.\n\nPitfalls:\n- Beginners stall because stuff requires timber/leather: always keep a timber bill running.\n- Mimics disguise as chests.\n- Chains can be disabled individually in settings.",
+ "rimling": "- Keep materials flowing: add_bill DankPyon_Make_TimberAny (or DankPyon_Make_TimberAny_Bulk) set to 'until you have X', and MakeTanningLiquorFromWood.\n- set_research in order DankPyon_Lumber, DankPyon_RusticFurniture, DankPyon_RusticStorage, DankPyon_LeatherTanning, DankPyon_TextileSpinning, DankPyon_Mining, DankPyon_Crossbow.\n- place_blueprints from the rustic tabs (DankPyon_ToolRack, DankPyon_Grinder, DankPyon_Alembic).\n- list_gizmos/use_gizmo on processors and torches (target fuel/nutrition level).\n- get_mod_settings/set_mod_setting for woodChain, leatherChain, soilWear, autoPlow only on player request.",
+ "keyDefs": [
+  "DankPyon_Make_TimberAny",
+  "DankPyon_Make_TimberAny_Bulk",
+  "DankPyon_Make_Timber",
+  "MakeTanningLiquorFromWood",
+  "DankPyon_MakeTanningLiquorFromFood",
+  "DankPyon_Lumber",
+  "DankPyon_RusticFurniture",
+  "DankPyon_RusticStorage",
+  "DankPyon_LeatherTanning",
+  "DankPyon_TextileSpinning",
+  "DankPyon_CandleMaking",
+  "DankPyon_Mining",
+  "DankPyon_Engineering",
+  "DankPyon_Windmill",
+  "DankPyon_Crossbow",
+  "DankPyon_Ballista",
+  "DankPyon_ToolRack",
+  "DankPyon_Grinder",
+  "DankPyon_Alembic",
+  "DankPyon_RusticMimic"
+ ],
+ "tabs": [
+  "Rustic Furn.",
+  "Rustic Storage",
+  "Rustic Deco."
+ ],
+ "settings": "MedievalOverhaul settings toggle the wood/leather/cloth/metal chains, soil wear, auto-plow and more.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

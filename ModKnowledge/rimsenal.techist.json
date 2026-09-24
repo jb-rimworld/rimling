@@ -11,11 +11,15 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "Rimsenal Techist"
+ ],
+ "category": "textures",
  "size": "small",
- "summary": "This mod enhances Techist style. You know what?",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Enhances the Techist Ideology style by adding futuristic bullpup visual variants for firearms and gear.",
+ "rimling": "There is nothing for Rimling to operate directly as this mod passively adds visual Ideology weapon and equipment appearances.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "packageId": "sarg.rimbees",
+ "name": "Alpha Bees",
+ "workshopId": "1558161673",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-17",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Alpha Bees",
+  "RimBees"
+ ],
+ "category": "content",
+ "size": "large",
+ "summary": "Beekeeping mod: catch wild bees, put queen and drone pairs into beehouses, and centrifuge their combs into honey, wax and many other resources; breed and hybridize 100+ species.",
+ "guide": "Alpha Bees adds a full beekeeping production chain with its own work type (Beekeeping) and Architect tab Bees.\n\nHow to start:\n- Research basic beekeeping (RB_BasicBeekeeping).\n- Build a beekeeping workbench (RB_Beekeeping_Workbench_Building) and extract wild bees from wild hives (recipes like RB_ExtracTemperateHive / RB_ExtracMildHive) using hive items found on the map.\n- Build several beehouses (RB_Beehouse) outdoors near growing zones; a single one yields little. Set each one's queen and drone species with its gizmos.\n- Build a honey centrifuge (RB_Honey_Centrifuge) and add bills like RB_CentrifugeAnyComb to turn combs into honey, wax and extras.\n\nProgression:\n- Bee breeding (RB_BeeBreeding) unlocks the brood chamber (RB_BroodChamber) to multiply bees.\n- Bee hybridizing (RB_BeeHybridizing) unlocks the hybridization chamber (RB_HybridizationChamber) for new species from two parents; the bee research table (RB_BeeResearchTable) and tier research recipes discover combinations.\n- Climatized beehouses for extreme biomes (RB_ClimatizedBeehouses, RB_AdvancedClimatization), then advanced (RB_AdvancedBeehouses), spacer (RB_SpacerBeekeeping) and industrial apiary (VFE_IndustrialBeekeeping).\n- Mead brewing (RB_MeadBrewing) with the mead fermenting barrel; beeswax lighting (RB_BeeswaxLighting) gives candles (RB_WaxCandle).\n\nKey mechanics:\n- Beehouses need an allowed temperature range, and some species need light, darkness or beauty nearby (light source, darklight source, beauty source markers) or specific nearby plants/buildings.\n- Bees pollinate nearby crops, boosting growth; place beehouses beside fields.\n- Combs from special species give metals, chemfuel, even luciferium.\n- Honey is a cooking ingredient (RB_CookHoneyMealSimple, preserving meat/vegetables); wax is a building material and can become chemfuel (RB_WaxToChemfuel).\n\nPitfalls:\n- Winter/heat stops production unless climatized.\n- Assign pawns to the Beekeeping work type or nothing happens.\n- Combs rot/stack up; keep centrifuge bills on 'do until X'.",
+ "rimling": "Rimling can research the chain with set_research (RB_BasicBeekeeping, RB_BeeBreeding, RB_BeeHybridizing, RB_MeadBrewing, RB_ClimatizedBeehouses). place_blueprints RB_Beekeeping_Workbench_Building, RB_Honey_Centrifuge and several RB_Beehouse next to growing zones. Use set_work_priorities for the Beekeeping work type (RB_BeekeepingWork). add_bill on the centrifuge (RB_CentrifugeAnyComb, do until X) and on the workbench for hive extraction. Choosing queen/drone species on beehouses uses gizmos (Command_SetQueenList/SetBeeList): try list_gizmos + use_gizmo; if a species picker window opens, use ui_layout/ui_click or ask the player. find_things for combs and hives, get_alerts for beehouse problems.",
+ "keyDefs": [
+  "RB_BasicBeekeeping",
+  "RB_BeeBreeding",
+  "RB_BeeHybridizing",
+  "RB_MeadBrewing",
+  "RB_ClimatizedBeehouses",
+  "RB_Beekeeping_Workbench_Building",
+  "RB_Beehouse",
+  "RB_ClimatizedBeehouse",
+  "RB_AdvancedBeehouse",
+  "RB_BroodChamber",
+  "RB_HybridizationChamber",
+  "RB_BeeResearchTable",
+  "RB_Honey_Centrifuge",
+  "RB_MeadFermentingBarrel",
+  "RB_WaxCandle",
+  "RB_CentrifugeAnyComb",
+  "RB_WaxToChemfuel",
+  "RB_CookHoneyMealSimple",
+  "RB_BeekeepingWork",
+  "RB_IndustrialApiary"
+ ],
+ "tabs": [
+  "Bees"
+ ],
+ "settings": "Mod settings (RimBees_Settings) adjust bee behaviour and production options.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

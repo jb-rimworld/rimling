@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "usagirei.pocketsand",
+ "name": "Pocket Sand",
+ "workshopId": "2226330302",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-21",
+ "gameVersions": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds a lightweight inventory gizmo allowing pawns to quickly equip and unequip secondary weapons carried in their gear.",
+ "rimling": "Inspect colonist sidearms using get_pawn, and switch active equipment during combat drafts using list_gizmos and use_gizmo. Settings can be checked with get_mod_settings.",
+ "settings": "Allows configuring weapon inventory handling and caravan unloading behavior.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

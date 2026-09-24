@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "superniquito.traiticons",
+ "name": "Trait and Backstory Icons",
+ "workshopId": "2873494547",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-26",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "ui",
+ "size": "small",
+ "summary": "Displays visual icons next to traits and backstories in the pawn bio tab, with support for source DLC and mod badges.",
+ "rimling": "Passive UI mod. Rimling reads pawn bios and traits normally using get_pawn without any special tool interactions required.",
+ "settings": "Settings allow customizing display rules for source mod icons, DLC icons, and missing icon warnings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "revolus.animalsarefun",
+ "name": "Animals are fun",
+ "workshopId": "2108362126",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-20",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Enables pawns to play fetch and walk pets as recreational joy activities, slowly building their Animals skill.",
+ "rimling": "Purely passive autonomous joy behaviors. Monitor animal handlers and recreation levels via get_colonists and get_pawn, and review mod options with get_mod_settings.",
+ "settings": "Allows adjusting recreation parameters and preferences for pet interactions.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

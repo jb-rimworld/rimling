@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "packageId": "slimesenpai.endlessgrowth",
+ "name": "EndlessGrowth",
+ "workshopId": "2894401734",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-17",
+ "gameVersions": [
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Endless Growth"
+ ],
+ "category": "overhaul",
+ "size": "small",
+ "summary": "Removes the vanilla skill cap of 20, allowing colonist skills to scale dynamically up to level 100 with increasing experience requirements.",
+ "rimling": "Use get_pawn and get_colonists to monitor uncapped colonist skill proficiencies. Take advantage of add_bill or modify_bill knowing high-level crafting requirements and quality yields can exceed vanilla limits. Settings can be inspected with get_mod_settings.",
+ "settings": "Configures maximum achievable skill level, price scaling, bill level gaps, and crafting notifications.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

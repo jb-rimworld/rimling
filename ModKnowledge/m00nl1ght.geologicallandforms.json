@@ -16,6 +16,7 @@
  "summary": "Adds 44 biome-independent landforms to map generation, creating varied geographical terrain such as canyons, valleys, and craters.",
  "rimling": "Affects world and map generation passively. Rimling can inspect generated terrain features using get_overview and incorporate natural chokepoints when designing defenses with plan_rooms, place_blueprints, or designate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

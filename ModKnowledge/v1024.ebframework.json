@@ -14,11 +14,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "A common framework to change body part max HP. Mod version now provided via RimWorld's About.xml.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "aliases": [
+  "EBF"
+ ],
+ "category": "framework",
+ "size": "small",
+ "summary": "A framework that allows modded bionics, prosthetics, and implants to dynamically alter body part maximum hit points.",
+ "rimling": "Runs passively to support bionic mods; Rimling installs supported bionics normally via add_operation.",
+ "settings": "Mod settings allow toggling the display of hit point differences directly in health hediff names.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

@@ -11,10 +11,10 @@
   "1.2",
   "1.3"
  ],
- "category": "other",
+ "category": "ui",
  "size": "small",
- "summary": "ShowModDesignators (no description).",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Displays the originating mod name on architect designators, items, and inspect tooltips so players can easily identify which mod added what.",
+ "rimling": "Pure UI enhancement that annotates architect menus and inspect tooltips; there is nothing for Rimling to operate.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

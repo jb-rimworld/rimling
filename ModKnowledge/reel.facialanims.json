@@ -10,11 +10,12 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "textures",
  "size": "small",
- "summary": "My own Vanilla-Style textures for [NL] Facial Animations, built to work alongside Vanilla Expanded's retexture as well as EyeGenes2 to add custom eye coloring. Adds 6 custom eye mouth textures that are based on Roblox faces.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Adds Roblox-inspired vanilla-style facial animation textures, including custom mouth, eyelid, and eyeball shapes for [NL] Facial Animation.",
+ "rimling": "Purely cosmetic face textures; there are no Rimling tools or interactive actions to operate.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

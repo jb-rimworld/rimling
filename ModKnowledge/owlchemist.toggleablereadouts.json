@@ -11,11 +11,13 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "category": "ui",
  "size": "small",
- "summary": "This mod allows you to filter out things from the resource reader. It also optimizes the rendering of it, about twice as fast as vanilla.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Allows players to filter items from the resource readout while optimizing readout rendering performance.",
+ "rimling": "Passive UI mod with nothing for Rimling to operate; use get_mod_settings to review active readout filter options.",
+ "settings": "Manages which resource categories and items are displayed on the screen readout through ToggleableReadouts.ModSettings_ToggleableReadouts.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~66 other mods, save loaded, Rimling tools ran without errors"
  }
 }

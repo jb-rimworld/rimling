@@ -13,11 +13,16 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "ABTR"
+ ],
+ "category": "textures",
  "size": "small",
- "summary": "This mod is for resolving some texture error if apparel doesn't support some bodytype. You can select manually alternative bodytype for resolving some apparel in mod option.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Prevents texture errors by mapping apparel that lacks graphics for certain pawn body types to compatible alternative body types.",
+ "rimling": "Functions passively during pawn rendering; Rimling can inspect and update body type fallback mappings via get_mod_settings and set_mod_setting.",
+ "settings": "Allows manually selecting alternative body types for apparel that lacks textures for specific pawn body types.",
  "compat": {
-  "status": "untested"
+  "status": "untested",
+  "tested": "load test 2026-09-24: RimWorld disabled all mods because some mods in that test set were incompatible with each other or broken; not attributable to this mod or to Rimling"
  }
 }

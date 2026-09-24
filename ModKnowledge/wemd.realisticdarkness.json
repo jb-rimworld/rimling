@@ -14,8 +14,8 @@
  ],
  "category": "other",
  "size": "small",
- "summary": "A cosmetic patch. Darkens nights, dusks, eclipses and some weather to make the game more naturally and realistically looking.",
- "rimling": "Automatic entry from the mod files: nothing to operate directly (passive, UI or library).",
+ "summary": "Darkens ambient light during nights, dusks, eclipses, and stormy weather for realistic, high-contrast darkness.",
+ "rimling": "Passive visual mod with no direct tools to operate. Ensure outdoor areas and paths are adequately lit with torches or lamps to prevent pawn mood and movement penalties.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

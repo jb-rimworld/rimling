@@ -10,10 +10,13 @@
   "1.4",
   "1.5"
  ],
- "category": "other",
+ "aliases": [
+  "CE Melee"
+ ],
+ "category": "content",
  "size": "small",
- "summary": "Version: 15.1.2.1\\n\\nAdds several new melee weapons to take advantage of CE mechanics.",
- "rimling": "Automatic entry from the mod files: list_defs mod=ceteam.combatextendedmelee shows its things; buildable ones work with place_blueprints; set_research for its research.",
+ "summary": "Adds new melee weapons and pawn loadouts designed to leverage Combat Extended melee mechanics.",
+ "rimling": "Check newly available melee weapons using list_defs mod='ceteam.combatextendedmelee' category='weapon'. Queue crafting bills at smithies or machining tables with add_bill, and equip melee pawns via move_to or policy assignments.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

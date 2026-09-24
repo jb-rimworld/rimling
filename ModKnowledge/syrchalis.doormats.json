@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "packageId": "syrchalis.doormats",
+ "name": "[SYR] Doormats",
+ "workshopId": "1508778962",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2022-10-21",
+ "gameVersions": [
+  "1.0",
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4"
+ ],
+ "aliases": [
+  "Doormats"
+ ],
+ "category": "qol",
+ "size": "small",
+ "summary": "Adds buildable doormats that strip accumulated filth from passing pawns into a single concentrated stack to keep colony floors clean.",
+ "rimling": "Place doormats at entrance thresholds, freezer airlocks, and hospital doors using place_blueprints or plan_rooms. Cleaners can easily target the resulting single filth pile, reducing room dirtiness tracked via get_rooms.",
+ "compat": {
+  "status": "untested",
+  "notes": "The mod does not list RimWorld 1.6 as supported."
+ }
+}

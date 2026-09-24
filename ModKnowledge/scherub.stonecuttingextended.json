@@ -11,11 +11,20 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
- "size": "medium",
- "summary": "This mod adds learning XP for stonecutting again, as well as bulk recipes, cutting three chunks at once. Features: - Adds bulk bills: 3 chunks at once - Allows you to gain XP again - Adjustable Work Amount - Select Artistic, Construction or Crafting as used skill Supported Mods: The following stone block mods are supported: - Alpha Biomes - CCP's Stone Tweaks - Cupro's Stones - Gulden Biome - [K]E",
- "rimling": "Automatic entry from the mod files: its recipes work with add_bill; get_mod_settings shows its options.",
+ "category": "qol",
+ "size": "small",
+ "summary": "Re-enables skill XP gain when stonecutting and adds bulk recipes to process three stone chunks simultaneously at stonecutter benches.",
+ "rimling": "Use add_bill, modify_bill, and get_bills on stonecutter tables to assign bulk stonecutting recipes like Make_StoneBlocksHephalithGS and Make_StoneBlocksAnkoliteGS. Review configured skill assignments and XP rates using get_mod_settings.",
+ "keyDefs": [
+  "Make_StoneBlocksHephalithGS",
+  "Make_StoneBlocksAnkoliteGS",
+  "Make_StoneBlocksFrancoriumGS",
+  "Make_StoneBlocksTomaniteGS",
+  "Make_StoneBlocksKazinthGS"
+ ],
+ "settings": "StonecuttingExtended.Settings.StonecuttingSettings allows customizing work amount multipliers, bulk speed multipliers, skill learning factors, and the governing skill.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

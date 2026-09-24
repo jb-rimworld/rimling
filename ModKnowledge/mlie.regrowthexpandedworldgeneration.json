@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "packageId": "mlie.regrowthexpandedworldgeneration",
+ "name": "ReGrowth: Expanded World Generation (Continued)",
+ "workshopId": "2791768296",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-02-15",
+ "gameVersions": [
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "other",
+ "size": "small",
+ "summary": "Expands planet generation settings with additional sliders and controls for biomes, world conditions, and factions, including preview toggles and randomization.",
+ "rimling": "Pure world generation utility used during initial planet setup. Rimling has no colony-level tools to interact with it during active gameplay.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

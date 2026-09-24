@@ -10,11 +10,31 @@
   "1.5",
   "1.6"
  ],
- "category": "other",
+ "aliases": [
+  "RimThunder Core",
+  "RimThunder"
+ ],
+ "category": "framework",
  "size": "medium",
- "summary": "the framework and resource library for vehicle mods.",
- "rimling": "Automatic entry from the mod files: list_defs mod=rimthunder.core shows its things; buildable ones work with place_blueprints; its recipes work with add_bill; set_research for its research.",
+ "summary": "Serves as the core framework and resource library for RimThunder vehicle mods, adding specialized workshops, engine components, and heavy vehicle ammunition.",
+ "guide": "Begin by researching engine making (EngineBasis) followed by Otto Cycle (EnginePlus) and turbocharged engines (EngineAdvanced). Construct the assembly platform (RT_AssemblyBench) alongside support facilities such as the assembly gantry (RT_AssemblyCrane), tool shelf (RTC_ToolShelf), and engine hanger (RTC_EngineHanger). Use the assembly bench to manufacture essential parts including fuel tanks and transmissions, as well as vehicle munitions. Avoid queuing advanced vehicle components before securing the prerequisite research and component manufacturing lines.",
+ "rimling": "Use set_research to prioritize EngineBasis, EnginePlus, and EngineAdvanced. Place vehicle construction facilities like RT_AssemblyBench, RT_AssemblyCrane, and RTC_ToolShelf using place_blueprints. Automate vehicle component and ammunition production by applying add_bill to RT_AssemblyBench for recipes like Make_ComponentFuelTank, Make_ComponentTransmission, and MakeAmmo_120mmTC_HEAT.",
+ "keyDefs": [
+  "RT_AssemblyBench",
+  "RT_AssemblyCrane",
+  "RTC_ToolShelf",
+  "RTC_BlastCabinet",
+  "RTC_EngineHanger",
+  "EngineBasis",
+  "EnginePlus",
+  "EngineAdvanced",
+  "Make_ComponentFuelTank",
+  "Make_ComponentTransmission",
+  "MakeAmmo_120mmTC_HEAT",
+  "MakeAmmo_57x348sr_AP"
+ ],
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

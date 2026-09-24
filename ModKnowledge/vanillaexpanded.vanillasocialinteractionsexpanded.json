@@ -23,7 +23,8 @@
  ],
  "settings": "Mod options allow individually toggling each mechanic including aspirations, dating, discord, venting, and obtaining new traits.",
  "compat": {
-  "status": "untested",
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors",
   "notes": "Patches some of the same game methods as Rimling (RimWorld.ResearchManager::FinishProject (Postfix); Verse.AI.MentalStateHandler::TryStartMentalState (Prefix,Postfix); Verse.Pawn::Kill (Prefix)); no conflict seen so far."
  }
 }

@@ -12,10 +12,14 @@
   "1.3",
   "1.4"
  ],
- "category": "other",
+ "aliases": [
+  "Harvest Yield"
+ ],
+ "category": "overhaul",
  "size": "small",
- "summary": "You think you know what the stat \"Plant Harvest Yield\" does? Well, let me surprise you - it does NOT increase the amount you get when you harvest plants, like \"Mining Yield\" does for ores.",
- "rimling": "Automatic entry from the mod files: get_mod_settings shows its options.",
+ "summary": "Removes the 100% cap on harvest and yield stats, allowing skilled pawns with over 100% yield to produce proportionately extra crops, mined ores, butchered meat, and gathered animal products.",
+ "rimling": "Functions passively by modifying yield calculations. Rimling can inspect high-skill pawns with get_pawn, designate harvesting or mining via designate, and check settings with get_mod_settings.",
+ "settings": "Allows adjusting harvest yield patch behavior via HarvestYieldSettings.",
  "compat": {
   "status": "untested",
   "notes": "The mod does not list RimWorld 1.6 as supported."

@@ -21,6 +21,7 @@
  "rimling": "This is a purely aesthetic procedural animation mod with no operational commands for Rimling to execute. Animation toggles, speeds, angles, and combat twirl parameters can be queried via get_mod_settings.",
  "settings": "Settings configure animation toggles, speeds, angles, update tick frequency, zoom thresholds, combat twirling, and distinct options for jobs, sleep, animals, and mechanoids.",
  "compat": {
-  "status": "untested"
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
  }
 }

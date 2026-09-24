@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "packageId": "ancot.milirarace",
+ "name": "Milira Race",
+ "workshopId": "3256974620",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2026-06-20",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "aliases": [
+  "Milira",
+  "Sky Elves"
+ ],
+ "category": "race",
+ "size": "large",
+ "summary": "Adds the Milira, winged sky elves with their own faction, high-tech solar-forged industry, Milian mechanoid servants and powerful turrets. Requires Humanoid Alien Races, Ancot Library, Royalty and Biotech.",
+ "guide": "Milira are a flying alien race (Humanoid Alien Races) with a church faction, a hostile Sky Elves faction with Milian mechanoid clusters, and a late-game solar industry.\n\nHow to start:\n- Recruit via events like Wounded Angel (a fallen Milira), Skyfeather Missionary, or start as the Milira player faction.\n- Research Universal Workbench (Milira_UniversalPrinter) to build the Milira print workbench (Milira_UniversalBench); it prints Lustrous Steel and Feather Thread.\n- Milira Tailor Bench (Milira_TailoringBench) unlocks the tailor workbench for Milira costumes and battle suits (Artemis, Valkyr).\n- Sunlight Power Generator / Molten-Salt Energy Station give solar-fuel power: make solar fuel, run the Solar fuel power generator, store in the stable solar fuel battery.\n- Solar Furnace research (Milira_SunBlastFurnace_Build/_Use) unlocks the sunblast furnace for Solar-Forged Steel and slag recycling; add the booster.\n\nKey mechanics:\n- Milian mechanoids (Pawn I/II, Guard, float units) are controlled through the extra main tabs 'milian work' and 'milian config'.\n- Drone printer assembles freight, cleaning and storage units (helper drones).\n- Weapons: powered swords, spears, sickles, warhammers, ray weapons; field shields (high-angle vs mortars, low-angle vs bullets).\n- Milian clusters and Milira raids are very dangerous: shielded, heavy particle/plasma/railgun turrets, knight charges.\n\nPitfalls:\n- Milira wings/flight and high-end gear need Royalty+Biotech assets; don't attack clusters early.\n- Solar-forged chain needs steady fuel; plan storage for many new resources.\n- Milira have race-specific apparel; normal clothes may not fit.",
+ "rimling": "- Queue bills: add_bill at Milira_UniversalBench (Milira_PrintSplendidSteel, Milira_PrintFeatherThread), Milira_SunBlastFurnace (Milira_SmeltSunPlateSteel, Milira_ExtractMetalFromSlag), Milira_DroneBench (Milira_MakeDrone_Freight/_Cleansweeper/_Storage), fuel via Milira_MakeSunLightFuel.\n- set_research toward Milira_UniversalPrinter, Milira_TailoringBench, Milira_SunLightFuelPoweredGenerator.\n- place_blueprints for Milira_ShieldGeneratorMortar/Milira_ShieldGeneratorBullet and turrets like MiliraTurret_Plasma.\n- use_gizmo for Milian abilities (Milira_Fortress, Milian_RemoteRepair).\n- The 'milian work'/'milian config' tabs have no tool: ui_layout/ui_click or the player.\n- Warn before engaging Milira_MilianCluster sites.",
+ "keyDefs": [
+  "Milira_UniversalBench",
+  "Milira_TailoringBench",
+  "Milira_SunBlastFurnace",
+  "Milira_SunBlasterBoosterJar",
+  "Milira_DroneBench",
+  "Milira_SunLightFuelPoweredGenerator",
+  "Milira_StableSunLightFuelBattery",
+  "Milira_ShieldGeneratorMortar",
+  "Milira_ShieldGeneratorBullet",
+  "MiliraTurret_Plasma",
+  "Milira_PrintSplendidSteel",
+  "Milira_PrintFeatherThread",
+  "Milira_SmeltSunPlateSteel",
+  "Milira_MakeSunLightFuel",
+  "Milira_MakeDrone_Freight",
+  "Milira_UniversalPrinter",
+  "Milira_SunBlastFurnace_Build",
+  "Milira_Faction",
+  "Milira_AngelismChurch",
+  "Milian_Mechanoid_PawnI"
+ ],
+ "tabs": [
+  "milian work",
+  "milian config"
+ ],
+ "settings": "Has its own mod settings (Milira.MiliraRaceSettings) for race/faction behaviour; check with get_mod_settings.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

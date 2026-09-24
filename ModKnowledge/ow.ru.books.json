@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packageId": "ow.ru.books",
+ "name": "Vanilla Books Expanded Russian Language Pack",
+ "workshopId": "2202361278",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-07-18",
+ "gameVersions": [
+  "1.1",
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6"
+ ],
+ "category": "translation",
+ "size": "small",
+ "summary": "Russian translation pack for Vanilla Books Expanded.",
+ "rimling": "Passive translation pack; no direct Rimling interaction needed.",
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~65 other mods, save loaded, Rimling tools ran without errors"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "packageId": "mewn.medievalsigns",
+ "name": "Medieval Signs",
+ "workshopId": "3488857567",
+ "knowledgeDate": "2026-09-24",
+ "modUpdated": "2025-08-08",
+ "gameVersions": [
+  "1.5",
+  "1.6"
+ ],
+ "category": "content",
+ "size": "small",
+ "summary": "Adds 14 medieval-style decorative signboards with rotatable texture variations to visually label colony facilities like taverns, apothecaries, and armories.",
+ "rimling": "Find placed decorative signs using find_things or inspect colony aesthetic layouts; requires no routine Rimling intervention.",
+ "tabs": [
+  "Furniture"
+ ],
+ "compat": {
+  "status": "ok",
+  "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
+ }
+}
