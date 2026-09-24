@@ -10,11 +10,23 @@ namespace Rimling.Brain
     // Every letter that actually reaches the letter stack becomes a game signal.
     // Verified RW 1.6: LetterStack.ReceiveLetter(Letter let, string debugInfo = null, int delayTicks = 0, bool playSound = true).
     // The label/text overloads end up here too; delayed letters come back through this overload with delayTicks 0.
+#if RW15_OR_NEWER
     [HarmonyPatch(typeof(LetterStack), nameof(LetterStack.ReceiveLetter), new Type[] { typeof(Letter), typeof(string), typeof(int), typeof(bool) })]
+#else
+    // 1.4: ReceiveLetter(Letter let, string debugInfo = null), no delayed letters.
+    [HarmonyPatch(typeof(LetterStack), nameof(LetterStack.ReceiveLetter), new Type[] { typeof(Letter), typeof(string) })]
+#endif
     internal static class Patch_LetterSignals
     {
+#if RW15_OR_NEWER
         static void Postfix(LetterStack __instance, Letter let, int delayTicks)
+#else
+        static void Postfix(LetterStack __instance, Letter let)
+#endif
         {
+#if !RW15_OR_NEWER
+            const int delayTicks = 0;
+#endif
             try
             {
                 if (let == null || let.def == null || delayTicks > 0 || !SignalRaiser.Playing) return;

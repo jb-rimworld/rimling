@@ -19,8 +19,18 @@ namespace Rimling.Core
             Content = content;
             Settings = GetSettings<RimlingSettings>();
             Harmony = new Harmony("juliusberger00.rimling");
+#if RW16
             try { Harmony.PatchAll(Assembly.GetExecutingAssembly()); }
             catch (Exception e) { RLog.Error("Harmony patching failed: " + e); }
+#else
+            // Older game versions: patch class by class, so one target that differs in this version cannot stop the others.
+            foreach (var t in AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly()))
+            {
+                if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+                try { Harmony.CreateClassProcessor(t).Patch(); }
+                catch (Exception e) { RLog.Warn("Harmony patch " + t.Name + " skipped on RimWorld " + Compat.GameCompat.GameVersion + ": " + e.Message); }
+            }
+#endif
             RLog.Msg("A small creature stirs. (v" + typeof(RimlingMod).Assembly.GetName().Version + ")");
         }
 
