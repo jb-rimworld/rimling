@@ -111,4 +111,7 @@
   <Rimling.Editors.Nav.SiteRandom>Pick a good random landing site</Rimling.Editors.Nav.SiteRandom>
   <Rimling.Editors.Nav.SiteBiome>Pick a landing site in this biome: {0}</Rimling.Editors.Nav.SiteBiome>
   <Rimling.Editors.Nav.SiteChosen>Landing site chosen: {0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>Save the game as '{0}'</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>Game saved as '{0}'</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>Load the saved game '{0}' (unsaved progress is lost)</Rimling.Editors.Load.Preview>
 </LanguageData>

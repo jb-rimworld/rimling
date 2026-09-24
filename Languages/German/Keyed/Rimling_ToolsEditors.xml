@@ -111,4 +111,7 @@
   <Rimling.Editors.Nav.SiteRandom>Einen guten zufälligen Landeplatz wählen</Rimling.Editors.Nav.SiteRandom>
   <Rimling.Editors.Nav.SiteBiome>Einen Landeplatz in diesem Biom wählen: {0}</Rimling.Editors.Nav.SiteBiome>
   <Rimling.Editors.Nav.SiteChosen>Landeplatz gewählt: {0}</Rimling.Editors.Nav.SiteChosen>
+  <Rimling.Editors.Save.Preview>Spiel speichern als „{0}“</Rimling.Editors.Save.Preview>
+  <Rimling.Editors.Save.Done>Spiel gespeichert als „{0}“</Rimling.Editors.Save.Done>
+  <Rimling.Editors.Load.Preview>Spielstand „{0}“ laden (ungespeicherter Fortschritt geht verloren)</Rimling.Editors.Load.Preview>
 </LanguageData>
