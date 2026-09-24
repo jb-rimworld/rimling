@@ -22,6 +22,8 @@ WHAT RIMLING CAN DO
 - Help with trade, caravans, quests, operations and fights. It offers help when the moment comes, and you confirm.
 - Set up a new game with you by chat: scenario, storyteller, world, landing site, ideoligion, xenotype and colonists.
 - Look at an in-game screenshot when it needs to. This is never automatic, and you can switch it off.
+- Know your mods: notes and play guides for about 860 popular mods (Combat Extended, RimFactory, Vanilla Expanded and more). For any other mod it reads what it adds, its settings and its buttons live.
+- Zoning, speed and saving on its own in autopilot, and it defends the colony when raiders come.
 - Remember your colony's story across the save.
 
 YOU STAY IN CHARGE
@@ -45,6 +47,7 @@ NOTES
 - On macOS RimWorld cannot use the microphone, so you type.
 - Optional: RimBridgeServer lets Rimling operate modded windows it has no tool for.
 - Interface in English and German, plus machine translations: French, Spanish, Russian, Chinese (Simplified, Traditional), Japanese, Korean, Polish, Portuguese (Brazil), Italian, Turkish, Ukrainian.
+- RimWorld 1.6; builds for 1.5 and 1.4 are included but less tested.
 - Safe to add to existing saves. Requires Harmony.</description>
   <modDependencies>
     <li>
