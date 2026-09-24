@@ -28,13 +28,10 @@ namespace Rimling.Core.Compat
         // ---------- areas ----------
 
         // 1.6 added Area.Clear, Area_Allowed.SetLabel/SetColor and renamed SnowClear to SnowOrSandClear.
+        // Cell by cell on every version: the indexer notifies pathfinding and regions, Area.Clear() (1.6) does not.
         public static void AreaClear(Area a)
         {
-#if RW16
-            a.Clear();
-#else
             foreach (var c in new List<IntVec3>(a.ActiveCells)) a[c] = false;
-#endif
         }
 
         public static void AreaSetLabel(Area_Allowed a, string label)

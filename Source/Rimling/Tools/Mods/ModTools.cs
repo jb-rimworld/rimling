@@ -498,7 +498,11 @@ namespace Rimling.Tools.Mods
                     bool visible = true;
                     try { visible = g.Visible; } catch { }
                     if (!visible) continue;
-                    res.Add(Describe(g, res.Count));
+                    var d = Describe(g, res.Count);
+                    // Developer-mode buttons ("DEV: Fill", "Debug: …") are cheats: never offered or pressed.
+                    string lab = (d.Label ?? "").TrimStart();
+                    if (lab.StartsWith("DEV", StringComparison.OrdinalIgnoreCase) || lab.StartsWith("Debug", StringComparison.OrdinalIgnoreCase)) continue;
+                    res.Add(d);
                     if (res.Count >= 60) break;
                 }
             }
@@ -804,7 +808,7 @@ namespace Rimling.Tools.Mods
 
         static bool LooksSecret(string name, Type t)
         {
-            if (t != typeof(string) || string.IsNullOrEmpty(name)) return false;
+            if (string.IsNullOrEmpty(name)) return false;   // any type: a numeric pin or token is as secret as a string
             string n = name.ToLowerInvariant();
             return SecretWords.Any(w => n.Contains(w));
         }

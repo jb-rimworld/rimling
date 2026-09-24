@@ -456,6 +456,31 @@ namespace Rimling.Tools.Colony
             return r;
         }
 
+        // Vanilla tells every player pawn when the manual-priorities mode flips, so cached work-giver order is rebuilt.
+        static void NotifyWorkPriorities()
+        {
+            var m = HarmonyLib.AccessTools.Method(typeof(Pawn_WorkSettings), "Notify_UseWorkPrioritiesChanged");
+            if (m == null) return;
+            foreach (var p in PawnsFinder.AllMaps_FreeColonistsSpawned.ToList())
+                try { if (p.workSettings != null) m.Invoke(p.workSettings, null); } catch { }
+        }
+
+        static Area Restriction(Pawn p) =>
+#if RW15_OR_NEWER
+            p.playerSettings.AreaRestrictionInPawnCurrentMap;
+#else
+            p.playerSettings.AreaRestriction;
+#endif
+
+        static void SetRestriction(Pawn p, Area a)
+        {
+#if RW15_OR_NEWER
+            p.playerSettings.AreaRestrictionInPawnCurrentMap = a;
+#else
+            p.playerSettings.AreaRestriction = a;
+#endif
+        }
+
         static ToolResult DoDelete(AreaPlan plan)
         {
             var area = plan.allowed;
@@ -463,6 +488,14 @@ namespace Rimling.Tools.Colony
             string name = plan.oldLabel;
             Color color = area.Color;
             var cells = area.ActiveCells.ToList();
+            // Deleting clears every restriction to this area; remember them so undo can restore them.
+            var restricted = new List<Pawn>();
+            try
+            {
+                foreach (var p in manager.map.mapPawns.AllPawns)
+                    if (p?.playerSettings != null && Restriction(p) == area) restricted.Add(p);
+            }
+            catch { }
             area.Delete();
             var r = ToolResult.Success("Deleted the allowed area '" + name + "' (" + cells.Count + " cells).");
             r.WithChange(Tx("ChangeAreaDeleted", name));
@@ -473,8 +506,22 @@ namespace Rimling.Tools.Colony
                 GameCompat.AreaSetLabel(recreated, name);
                 try { GameCompat.AreaSetColor(recreated, color); } catch { }
                 foreach (var c in cells) if (c.InBounds(manager.map)) recreated[c] = true;
+                foreach (var p in restricted)
+                    if (p != null && !p.Destroyed && p.playerSettings != null && p.Map == manager.map && Restriction(p) == null) SetRestriction(p, recreated);
             }, Tx("UndoRestore"));
             return r;
+        }
+
+        // Build-roof and no-roof must not overlap (vanilla designators clear the other one), or constructors build and
+        // remove the same roof forever. Returns the opposite area and the cells taken out of it (for undo).
+        static Area ClearOppositeRoof(Area area, IEnumerable<IntVec3> cells, List<IntVec3> cleared)
+        {
+            var m = area?.areaManager;
+            if (m == null) return null;
+            Area opp = area == m.BuildRoof ? m.NoRoof : area == m.NoRoof ? m.BuildRoof : null;
+            if (opp == null) return null;
+            foreach (var c in cells) if (opp[c]) { opp[c] = false; cleared.Add(c); }
+            return opp;
         }
 
         static ToolResult DoSet(AreaPlan plan)
@@ -483,6 +530,8 @@ namespace Rimling.Tools.Colony
             var old = area.ActiveCells.ToList();
             GameCompat.AreaClear(area);
             foreach (var c in plan.shapeCells) area[c] = true;
+            var oppCleared = new List<IntVec3>();
+            var opp = ClearOppositeRoof(area, plan.shapeCells, oppCleared);
             var r = ToolResult.Success("Set '" + plan.oldLabel + "' to " + plan.shapeCells.Count + " cells" +
                                        (plan.skipped > 0 ? " (" + plan.skipped + " cells skipped: out of map or unexplored)" : "") + ".");
             r.WithChange(Tx("ChangeAreaSet", plan.oldLabel, plan.shapeCells.Count));
@@ -491,6 +540,7 @@ namespace Rimling.Tools.Colony
                 if (area.areaManager == null || !area.areaManager.AllAreas.Contains(area)) return;
                 GameCompat.AreaClear(area);
                 foreach (var c in old) if (c.InBounds(area.Map)) area[c] = true;
+                if (opp != null) foreach (var c in oppCleared) if (c.InBounds(area.Map)) opp[c] = true;
             }, Tx("UndoRestore"));
             return r;
         }
@@ -500,6 +550,8 @@ namespace Rimling.Tools.Colony
             var area = plan.area;
             var changed = new List<IntVec3>();
             foreach (var c in plan.shapeCells) if (!area[c]) { area[c] = true; changed.Add(c); }
+            var oppCleared = new List<IntVec3>();
+            var opp = ClearOppositeRoof(area, plan.shapeCells, oppCleared);
             if (changed.Count == 0) return ToolResult.Success("Every cell in that shape was already in '" + plan.oldLabel + "'; nothing changed.");
             var r = ToolResult.Success("Added " + changed.Count + " cells to '" + plan.oldLabel + "'" +
                                        (plan.skipped > 0 ? " (" + plan.skipped + " skipped: out of map or unexplored)" : "") + ".");
@@ -508,6 +560,7 @@ namespace Rimling.Tools.Colony
             {
                 if (area.areaManager == null || !area.areaManager.AllAreas.Contains(area)) return;
                 foreach (var c in changed) if (c.InBounds(area.Map)) area[c] = false;
+                if (opp != null) foreach (var c in oppCleared) if (c.InBounds(area.Map)) opp[c] = true;
             }, Tx("UndoRestore"));
             return r;
         }
@@ -608,9 +661,10 @@ namespace Rimling.Tools.Colony
                 changed.Add((i.labelKey, i.oldValue, i.value, i.set));
                 r.WithChange(Tx("ChangePlaySetting", Tx(i.labelKey), i.oldValue ? Tx("On") : Tx("Off"), i.value ? Tx("On") : Tx("Off")));
             }
+            if (changed.Any(c => c.labelKey == "PS_useWorkPriorities")) NotifyWorkPriorities();
             r.Text = changed.Count == 0 ? "Those settings already had those values; nothing changed."
                 : "Changed " + changed.Count + " setting(s): " + string.Join(", ", changed.Select(c => Tx(c.labelKey) + "=" + (c.val ? "on" : "off"))) + ".";
-            if (changed.Count > 0) r.WithUndo(() => { foreach (var c in changed) c.set(ps, c.old); }, Tx("UndoRestore"));
+            if (changed.Count > 0) r.WithUndo(() => { foreach (var c in changed) c.set(ps, c.old); if (changed.Any(c => c.labelKey == "PS_useWorkPriorities")) NotifyWorkPriorities(); }, Tx("UndoRestore"));
             return r;
         }
     }

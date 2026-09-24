@@ -415,7 +415,7 @@ namespace Rimling.Brain
                   .Append("resume it with set_time_speed.");
             sb.Append(" Zoning is your call: allowed areas (manage_area, set_allowed_area), the home area and play settings (set_play_settings) when they help the colony. ")
               .Append(" Keep the game running at a sensible speed with set_time_speed (fast or superfast when calm, normal in fights). ")
-              .Append("Rimling saves the autopilot game automatically; use save_game only before something risky.");
+              .Append("Rimling saves the autopilot game automatically.");
         }
 
         // Used when a turn must end without further tool use (declined plan, round limit).

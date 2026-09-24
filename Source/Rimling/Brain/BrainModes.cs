@@ -175,6 +175,7 @@ namespace Rimling.Brain
             {
                 AutoSave(s, dt);
                 // A danger arrived while the brain was busy: handle it first.
+                if (urgentTrigger != null && threatHold) urgentTrigger = null;   // "pause on danger": the player takes over
                 if (urgentTrigger != null && CanWakeNow())
                 {
                     string trig = urgentTrigger;
@@ -245,7 +246,8 @@ namespace Rimling.Brain
                     return;
                 }
                 // Full autopilot defends the colony itself: a danger starts a cycle right away (after the current one).
-                if (s.mode == CompanionMode.Autopilot && (sig.Kind == SignalKind.ThreatArrived || sig.Kind == SignalKind.CombatStarted || sig.Kind == SignalKind.ColonistDowned))
+                if (s.mode == CompanionMode.Autopilot && !s.autopilotPauseOnThreat && !threatHold &&
+                    (sig.Kind == SignalKind.ThreatArrived || sig.Kind == SignalKind.CombatStarted || sig.Kind == SignalKind.ColonistDowned))
                 {
                     urgentTrigger = "DANGER: " + BrainText.OneLine(sig.Text ?? sig.Kind.ToString(), 200);
                     // A calm cycle still running would delay the defence by minutes: stop it (its finished actions stay).
@@ -281,20 +283,25 @@ namespace Rimling.Brain
             if (s.autopilotSaveMinutes <= 0f) return;
             saveAccum += dt;
             if (saveAccum < s.autopilotSaveMinutes * 60f || CombatWatcher.AnyFight || !CanWakeNow()) return;
-            saveAccum = 0f;
             try
             {
-                if (LongEventHandler.AnyEventNowOrWaiting) return;
+                if (LongEventHandler.AnyEventNowOrWaiting || GameDataSaveLoader.SavingIsTemporarilyDisabled) return;
                 string colony = "";
                 try { colony = Find.World?.info?.name ?? ""; } catch { }
                 colony = new string((colony ?? "").Where(c => char.IsLetterOrDigit(c) || c == ' ' || c == '-' || c == '_').ToArray()).Trim();
                 if (colony.Length > 40) colony = colony.Substring(0, 40);
-                saveSlotB = !saveSlotB;
-                string name = "Rimling Autopilot " + (colony.Length > 0 ? colony + " " : "") + (saveSlotB ? "B" : "A");
-                var args = JsonValue.NewObject().Set("name", name).Set("overwrite", true);
-                var r = ToolRegistry.Invoke("save_game", args, new ToolContext { Caller = ToolCaller.Autopilot });
-                if (r != null && r.Ok) brain.Presenter.SystemEntryText("Rimling.Brain.Autopilot.Saved".Translate(name).Resolve());
-                else BrainLog.Debug("autopilot save skipped: " + (r?.Text ?? "no result"));
+                bool slotB = !saveSlotB;
+                string name = "Rimling Autopilot " + (colony.Length > 0 ? colony + " " : "") + (slotB ? "B" : "A");
+                // Not through save_game (the model's autopilot may not save or load on its own): a fixed internal save.
+                // Commitment mode keeps its single save file.
+                bool commitment = false;
+                try { commitment = Find.GameInfo != null && Find.GameInfo.permadeathMode; } catch { }
+                string file = commitment ? Find.GameInfo.permadeathModeUniqueName : name;
+                if (string.IsNullOrEmpty(file)) return;
+                LongEventHandler.QueueLongEvent(() => GameDataSaveLoader.SaveGame(file), "SavingLongEvent", false, null);
+                saveAccum = 0f;
+                if (!commitment) saveSlotB = slotB;
+                brain.Presenter.SystemEntryText("Rimling.Brain.Autopilot.Saved".Translate(file).Resolve());
             }
             catch (Exception e) { BrainLog.Exception("autopilot save", e); }
         }
@@ -310,6 +317,7 @@ namespace Rimling.Brain
             catch (Exception e) { BrainLog.Exception("pause on threat", e); }
             bool notify = !threatHold;
             threatHold = true;
+            urgentTrigger = null;
             buffer.Clear();
             autopilotAccum = 0f;
             if (notify) brain.Presenter.AutopilotThreat(BrainText.OneLine(SignalRaiser.DisplayLabel(sig), 120));
