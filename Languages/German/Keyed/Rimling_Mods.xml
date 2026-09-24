@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== Rimling: Mod-Wissen (Knöpfe von Mod-Inhalten, Mod-Einstellungen; Plan-Karten, Änderungsliste, Rückgängig) ===== -->
+
+  <Rimling.Mods.Preview.Generic>Rimling möchte einen Knopf drücken oder eine Mod-Einstellung ändern.</Rimling.Mods.Preview.Generic>
+
+  <!-- Knöpfe (Gizmos) -->
+  <Rimling.Mods.Preview.Press>Den Knopf „{0}“ bei {1} drücken</Rimling.Mods.Preview.Press>
+  <Rimling.Mods.Preview.SwitchOn>„{0}“ bei {1} einschalten</Rimling.Mods.Preview.SwitchOn>
+  <Rimling.Mods.Preview.SwitchOff>„{0}“ bei {1} ausschalten</Rimling.Mods.Preview.SwitchOff>
+  <Rimling.Mods.Preview.Toggle>Den Schalter „{0}“ bei {1} umlegen</Rimling.Mods.Preview.Toggle>
+  <Rimling.Mods.Preview.NoUndo>(lässt sich nicht automatisch rückgängig machen)</Rimling.Mods.Preview.NoUndo>
+  <Rimling.Mods.Change.Pressed>„{0}“ bei {1} gedrückt</Rimling.Mods.Change.Pressed>
+  <Rimling.Mods.Change.SwitchedOn>„{0}“ bei {1} eingeschaltet</Rimling.Mods.Change.SwitchedOn>
+  <Rimling.Mods.Change.SwitchedOff>„{0}“ bei {1} ausgeschaltet</Rimling.Mods.Change.SwitchedOff>
+
+  <!-- Mod-Einstellungen -->
+  <Rimling.Mods.Preview.Setting>Mod-Einstellung von {0}: „{1}“ auf {2} setzen (jetzt {3})</Rimling.Mods.Preview.Setting>
+  <Rimling.Mods.Change.Setting>Mod-Einstellung von {0}: „{1}“ von {3} auf {2} geändert</Rimling.Mods.Change.Setting>
+  <Rimling.Mods.Undo.Setting>Die Änderung der Mod-Einstellung rückgängig machen</Rimling.Mods.Undo.Setting>
+
+</LanguageData>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== Rimling: mod awareness (buttons of modded things, mod settings; plan cards, change log, undo) ===== -->
+
+  <Rimling.Mods.Preview.Generic>Rimling wants to press a button or change a mod setting.</Rimling.Mods.Preview.Generic>
+
+  <!-- buttons (gizmos) -->
+  <Rimling.Mods.Preview.Press>Press the button "{0}" on {1}</Rimling.Mods.Preview.Press>
+  <Rimling.Mods.Preview.SwitchOn>Switch on "{0}" on {1}</Rimling.Mods.Preview.SwitchOn>
+  <Rimling.Mods.Preview.SwitchOff>Switch off "{0}" on {1}</Rimling.Mods.Preview.SwitchOff>
+  <Rimling.Mods.Preview.Toggle>Flip the switch "{0}" on {1}</Rimling.Mods.Preview.Toggle>
+  <Rimling.Mods.Preview.NoUndo>(cannot be undone automatically)</Rimling.Mods.Preview.NoUndo>
+  <Rimling.Mods.Change.Pressed>Pressed "{0}" on {1}</Rimling.Mods.Change.Pressed>
+  <Rimling.Mods.Change.SwitchedOn>Switched on "{0}" on {1}</Rimling.Mods.Change.SwitchedOn>
+  <Rimling.Mods.Change.SwitchedOff>Switched off "{0}" on {1}</Rimling.Mods.Change.SwitchedOff>
+
+  <!-- mod settings -->
+  <Rimling.Mods.Preview.Setting>Mod setting of {0}: set "{1}" to {2} (now {3})</Rimling.Mods.Preview.Setting>
+  <Rimling.Mods.Change.Setting>Mod setting of {0}: "{1}" changed from {3} to {2}</Rimling.Mods.Change.Setting>
+  <Rimling.Mods.Undo.Setting>Undo the mod setting change</Rimling.Mods.Undo.Setting>
+
+</LanguageData>
