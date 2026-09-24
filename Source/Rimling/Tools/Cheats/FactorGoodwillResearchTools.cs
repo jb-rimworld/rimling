@@ -4,6 +4,7 @@ using System.Reflection;
 using RimWorld;
 using Verse;
 using Rimling.Core;
+using Rimling.Core.Compat;
 
 namespace Rimling.Tools.Cheats
 {

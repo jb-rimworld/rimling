@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -169,7 +170,7 @@ namespace Rimling.Tools.Adventure
         // ---------------- pawns ----------------
         static bool IsOurs(Pawn p, Map map) =>
             p != null && !p.Dead && p.Spawned && p.Map == map && p.Faction == Faction.OfPlayer && p.drafter != null &&
-            (p.IsColonist || (p.RaceProps != null && p.RaceProps.IsMechanoid) || p.IsColonySubhuman);
+            (p.IsColonist || (p.RaceProps != null && p.RaceProps.IsMechanoid) || GameCompat.IsColonySubhuman(p));
 
         static bool IsAllMember(Pawn p, Map map) => IsOurs(p, map) && p.IsColonist;
 
@@ -278,7 +279,11 @@ namespace Rimling.Tools.Adventure
         static float Range(Verb v)
         {
             if (v == null) return 0f;
+#if RW15_OR_NEWER
             try { return v.EffectiveRange; } catch { return v.verbProps?.range ?? 0f; }
+#else
+            try { return v.verbProps.AdjustedRange(v, v.CasterPawn); } catch { return v.verbProps?.range ?? 0f; }   // EffectiveRange is protected in 1.4
+#endif
         }
 
         static float CoverAgainst(IntVec3 cell, IntVec3 shooter, Map map)
@@ -636,7 +641,7 @@ namespace Rimling.Tools.Adventure
         static bool MayAttackAfterApproach(Pawn p, Thing target)
         {
             if (p.WorkTagIsDisabled(WorkTags.Violent) || !p.Drafted || p == target) return false;
-            if (!p.IsColonistPlayerControlled && !p.IsColonyMech && !p.IsColonySubhumanPlayerControlled) return false;
+            if (!p.IsColonistPlayerControlled && !p.IsColonyMech && !GameCompat.IsColonySubhumanPlayerControlled(p)) return false;
             if (target is Pawn victim)
             {
                 try

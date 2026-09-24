@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -139,7 +140,11 @@ namespace Rimling.Tools.Colony
             var valid = new HashSet<IntVec3>();
             foreach (var c in plan.rect)
             {
+#if RW15_OR_NEWER
                 bool ok = Designator_ZoneAdd.IsZoneableCell(c, map).Accepted && map.zoneManager.ZoneAt(c) == null;
+#else
+                bool ok = GameCompat.IsZoneableCell(c, map).Accepted && map.zoneManager.ZoneAt(c) == null;
+#endif
                 if (ok && !plan.growing && c.GetTerrain(map).passability == Traversability.Impassable) ok = false;
                 if (ok && plan.growing && c.GetFertility(map) < minFert) ok = false;
                 if (ok) valid.Add(c); else plan.skippedCells++;

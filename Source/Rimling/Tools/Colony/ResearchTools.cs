@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -66,9 +67,15 @@ namespace Rimling.Tools.Colony
                 if (!r.TechprintRequirementMet) l.Add("needs techprints " + r.TechprintsApplied + "/" + r.TechprintCount);
                 if (r.requiredResearchBuilding != null && !r.PlayerHasAnyAppropriateResearchBench) l.Add("needs a " + Strip(r.requiredResearchBuilding.LabelCap) + " (and its facilities)");
                 if (!r.PlayerMechanitorRequirementMet) l.Add("needs a mechanitor");
+#if RW15_OR_NEWER
                 if (!r.AnalyzedThingsRequirementsMet) l.Add("needs something studied first");
+#endif
+#if RW16
                 if (!r.InspectionRequirementsMet) l.Add("needs an inspection first");
+#endif
+#if RW15_OR_NEWER
                 if (r.IsHidden) l.Add("hidden");
+#endif
             }
             catch (Exception e) { LogOnce("locked reasons", e); }
             if (l.Count == 0) l.Add("not available right now");
@@ -92,7 +99,11 @@ namespace Rimling.Tools.Colony
             return o;
         }
 
+#if RW15_OR_NEWER
         static bool NormalProject(ResearchProjectDef r) => r != null && r.baseCost > 0f && r.knowledgeCategory == null;
+#else
+        static bool NormalProject(ResearchProjectDef r) => r != null && r.baseCost > 0f;
+#endif
 
         static ToolResult GetResearch(JsonValue a)
         {
@@ -130,7 +141,11 @@ namespace Rimling.Tools.Colony
             if (blocked)
             {
                 var bl = JsonValue.NewArray();
+#if RW15_OR_NEWER
                 foreach (var r in all.Where(r => !r.IsFinished && Match(r) && !r.IsHidden && r.PrerequisitesCompleted && !SafeCanStart(r)).OrderBy(r => r.CostApparent).Take(10))
+#else
+                foreach (var r in all.Where(r => !r.IsFinished && Match(r) && r.PrerequisitesCompleted && !SafeCanStart(r)).OrderBy(r => r.CostApparent).Take(10))
+#endif
                     bl.Add(ProjectJson(r, false).Set("blockedBy", string.Join("; ", LockedReasons(r))));
                 data["blocked"] = bl;
             }
@@ -159,7 +174,11 @@ namespace Rimling.Tools.Colony
             var err = Plan(a, out var proj, out _);
             if (err != null) return err;
             var rm = Find.ResearchManager;
+#if RW15_OR_NEWER
             var old = rm.GetProject(proj.knowledgeCategory);
+#else
+            var old = rm.GetProject();
+#endif
             if (old == proj) return ToolResult.Success(Strip(proj.LabelCap) + " is already being researched; nothing changed.");
             rm.SetCurrentProject(proj);
             try { SoundDefOf.ResearchStart.PlayOneShotOnCamera(); } catch { }
@@ -169,13 +188,19 @@ namespace Rimling.Tools.Colony
             bool noBench = false;
             try { noBench = !Find.CurrentMap.listerBuildings.allBuildingsColonist.Any(b => b is Building_ResearchBench); } catch { }
             if (noBench) r.Text += " Warning: the colony has no research bench, so nobody can research yet.";
+#if RW15_OR_NEWER
             var cat = proj.knowledgeCategory;
+#endif
             r.WithUndo(() =>
             {
                 var manager = Find.ResearchManager;
                 if (manager == null) return;
                 if (old != null && !old.IsFinished) manager.SetCurrentProject(old);
+#if RW15_OR_NEWER
                 else if (manager.GetProject(cat) == proj) manager.StopProject(proj);
+#else
+                else if (manager.GetProject() == proj) manager.StopProject(proj);
+#endif
             }, Tx("UndoResearch", oldLabel));
             return r;
         }

@@ -66,6 +66,7 @@ namespace Rimling.Bridge
                     RLog.Debug("RimBridgeServer is ready.");
                 }
 
+#if RW16
                 if (hide && now - readyAt <= EnforceSecondsAfterReady)
                 {
                     if (DebugViewSettings.showTpsCounter) DebugViewSettings.showTpsCounter = false;
@@ -75,6 +76,7 @@ namespace Rimling.Bridge
                     // Player switched the setting on later: hide the counter once.
                     DebugViewSettings.showTpsCounter = false;
                 }
+#endif
                 lastHideSetting = hide;
             }
             catch (Exception e)

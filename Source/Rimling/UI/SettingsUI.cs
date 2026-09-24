@@ -77,7 +77,11 @@ namespace Rimling.UI
                 float tabsH = TabDrawer.TabHeight + (rows - 1) * 31f;
                 var body = new Rect(inRect.x, inRect.y + headH + tabsH, inRect.width, inRect.height - headH - tabsH);
                 Widgets.DrawMenuSection(body);
+#if RW15_OR_NEWER
                 if (rows > 1) TabDrawer.DrawTabs(body, tabs, rows, null);
+#else
+                if (rows > 1) TabDrawer.DrawTabs(body, tabs, rows);
+#endif
                 else TabDrawer.DrawTabs(body, tabs);
 
                 var sc = ScrollFor(tab);

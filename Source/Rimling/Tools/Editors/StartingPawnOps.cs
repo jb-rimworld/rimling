@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using Verse;
 
@@ -55,7 +56,11 @@ namespace Rimling.Tools.Editors
                 req = changeRequest(req);
                 StartingPawnUtility.SetGenerationRequest(index, req);
             }
+#if RW15_OR_NEWER
             StartingPawnUtility.RandomizePawn(index);
+#else
+            GameCompat.RandomizeStartingPawn(index);
+#endif
             var p = PreGame.Pawns[index];
             PreGame.RefreshPawn(p);
             PreGame.ShowPawnOnPage(p);
@@ -84,10 +89,12 @@ namespace Rimling.Tools.Editors
                 var init = Find.GameInitData;
                 var starting = init.startingAndOptionalPawns.Take(init.startingPawnCount).ToList();
                 if (ModsConfig.BiotechActive && starting.Count > 0 && starting.All(p => p.DevelopmentalStage.Baby())) res.Add("At least one starting colonist must be a child or adult.");
+#if RW16
                 if (starting.Any(p => (p.DevelopmentalStage & init.allowedDevelopmentalStages) == 0)) res.Add("The scenario only allows " + init.allowedDevelopmentalStages + " starting colonists.");
                 if (!init.startingSkillsRequired.NullOrEmpty())
                     foreach (var sk in init.startingSkillsRequired)
                         if (!starting.Any(p => !p.skills.GetSkill(sk).TotallyDisabled)) res.Add("Someone must be capable of " + sk.skillLabel + ".");
+#endif
                 if (!init.startingXenotypesRequired.NullOrEmpty())
                     foreach (var req in init.startingXenotypesRequired)
                         if (starting.Count(p => p.genes != null && p.genes.Xenotype == req.xenotype && req.allowedDevelopmentalStages.Has(p.DevelopmentalStage)) != req.count)

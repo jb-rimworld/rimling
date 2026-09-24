@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using Verse;
 using Verse.Sound;
@@ -94,7 +95,7 @@ namespace Rimling.Tools.Adventure
 
             var arr = JsonValue.NewArray();
             int used = 0, shown = 0, total = 0;
-            var quests = qm.QuestsListForReading.Where(Visible).OrderBy(q => q.State == QuestState.NotYetAccepted ? 0 : 1).ThenBy(q => q.TicksUntilExpiry < 0 ? int.MaxValue : q.TicksUntilExpiry).ToList();
+            var quests = qm.QuestsListForReading.Where(Visible).OrderBy(q => q.State == QuestState.NotYetAccepted ? 0 : 1).ThenBy(q => GameCompat.TicksUntilExpiry(q) < 0 ? int.MaxValue : GameCompat.TicksUntilExpiry(q)).ToList();
             foreach (var q in quests)
             {
                 try
@@ -132,9 +133,9 @@ namespace Rimling.Tools.Adventure
             if (q.charity) o.Set("charity", true);
             if (st == QuestState.NotYetAccepted)
             {
-                int left = q.TicksUntilExpiry;
+                int left = GameCompat.TicksUntilExpiry(q);
                 if (left > 0) o.Set("expires_in_hours", Math.Round(left / 2500.0, 1));
-                var rep = QuestUtility.CanAcceptQuest(q);
+                AcceptanceReport rep = QuestUtility.CanAcceptQuest(q);   // bool before 1.6
                 o.Set("can_accept", rep.Accepted);
                 if (!rep.Accepted && !string.IsNullOrEmpty(rep.Reason)) o.Set("why_not", Strip(rep.Reason));
                 if (q.RequiresAccepter)
@@ -204,7 +205,7 @@ namespace Rimling.Tools.Adventure
         static IEnumerable<Pawn> AccepterCandidates(Quest q)
         {
             List<Pawn> list;
-            try { list = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists_NoSuspended.ToList(); }
+            try { list = GameCompat.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists_NoSuspended.ToList(); }
             catch { yield break; }
             foreach (var p in list)
             {
@@ -250,7 +251,7 @@ namespace Rimling.Tools.Adventure
             var err = FindOffer(a, out var q);
             if (err != null) return err;
             plan.quest = q;
-            var rep = QuestUtility.CanAcceptQuest(q);
+            AcceptanceReport rep = QuestUtility.CanAcceptQuest(q);   // bool before 1.6
             if (!rep.Accepted) return Invalid("The quest can't be accepted right now" + (string.IsNullOrEmpty(rep.Reason) ? "." : ": " + Strip(rep.Reason)));
 
             plan.choicePart = ChoicePart(q);

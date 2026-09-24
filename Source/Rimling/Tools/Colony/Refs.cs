@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using Verse;
 
@@ -62,7 +63,7 @@ namespace Rimling.Tools.Colony
 
         static Pawn PawnAnywhere(int id, string loadId)
         {
-            foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive)
+            foreach (var p in GameCompat.AllMapsCaravansAndTravellingTransporters_Alive)
                 if (p != null && (loadId != null ? p.GetUniqueLoadID() == loadId : p.thingIDNumber == id)) return p;
             return null;
         }
@@ -147,7 +148,7 @@ namespace Rimling.Tools.Colony
             if (!onMapOnly)
             {
                 var away = new List<Pawn>();
-                foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
+                foreach (var p in GameCompat.AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
                     if (p != null && !ours.Contains(p)) away.Add(p);
                 pools.Add(away);
             }

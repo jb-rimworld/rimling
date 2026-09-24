@@ -144,7 +144,11 @@ namespace Rimling.Tools.Cheats
                             }
                             else if (ms != null)
                             {
+#if RW15_OR_NEWER
                                 if (p.mindState.mentalStateHandler.TryStartMentalState(ms, forced: true, forceWake: true)) { n++; names.Add(p.LabelShort); }
+#else
+                                if (p.mindState.mentalStateHandler.TryStartMentalState(ms, forceWake: true)) { n++; names.Add(p.LabelShort); }
+#endif
                             }
                         }
                         catch (Exception e) { RLog.Exception("inflict", e); }

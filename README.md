@@ -35,7 +35,7 @@ Without any of these, Rimling is a pet: it still animates and reacts, but it can
 
 ## Requirements
 
-- RimWorld 1.6 (all DLCs optional).
+- RimWorld 1.6 (all DLCs optional). RimWorld 1.5 and 1.4 builds ship as well (`1.5/`, `1.4/`); they are compile- and API-checked against those versions but not yet tested in the game.
 - **Harmony** (`brrainz.harmony`), a hard dependency.
 - **RimBridgeServer** (`brrainz.rimbridgeserver`) is optional and soft-loaded through reflection. It unlocks the five `ui_*` fallback tools: 108 tools with it, 103 without (some appear only when their setting allows it, e.g. screenshots or the debug-only `save_screenshot_file`). RBS turns on a TPS counter and opens port 5174 for every player. Rimling hides the counter by default (Advanced → "Hide the RimBridge speed counter").
 
@@ -43,10 +43,11 @@ Without any of these, Rimling is a pet: it still animates and reacts, but it can
 
 ```sh
 export PATH="$HOME/.dotnet:$PATH"
-dotnet build Source/Rimling/Rimling.csproj -c Release     # → Assemblies/Rimling.dll
+dotnet build Source/Rimling/Rimling.csproj -c Release     # → 1.6/Assemblies/Rimling.dll
+Source/build-all.sh                                       # 1.6, 1.5 and 1.4 → <version>/Assemblies/Rimling.dll
 ```
 
-The project targets `net472`, C# 9, with no NuGet runtime dependencies. Reference paths point at the macOS Steam install (`RimManaged`, `HarmonyDll` in the `.csproj`). On other systems, override them, for example `-p:RimManaged=".../RimWorldWin64_Data/Managed"`.
+The project targets `net472`, C# 9, with no NuGet runtime dependencies. `-p:RimVersion=1.5` (or `1.4`) builds against that version's reference assemblies (`~/Library/Caches/RimlingModCompat/refs/`, property `RimRefs`) with the define `RW15` (`RW14`); 1.6 defines `RW16`, and `RW15_OR_NEWER`/`RW16_OR_NEWER` cover ranges. `LoadFolders.xml` makes each game version load the shared root folders plus only its own `<version>/Assemblies`. Version differences live behind `#if` next to their feature; shared helpers are in `Core/Compat/GameCompat.cs`. Reference paths point at the macOS Steam install (`RimManaged`, `HarmonyDll` in the `.csproj`). On other systems, override them, for example `-p:RimManaged=".../RimWorldWin64_Data/Managed"`.
 
 **Per-module check projects** (local only; `Source/Check/` is git-ignored) compile Core plus a single module in isolation. That catches accidental cross-module references:
 

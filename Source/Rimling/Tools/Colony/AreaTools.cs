@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -35,7 +36,9 @@ namespace Rimling.Tools.Colony
             ("showFertilityOverlay", "PS_showFertilityOverlay", "Show the soil fertility overlay.", p => p.showFertilityOverlay, (p, v) => p.showFertilityOverlay = v),
             ("showRoomStats", "PS_showRoomStats", "Show room role/stat labels.", p => p.showRoomStats, (p, v) => p.showRoomStats = v),
             ("showPollutionOverlay", "PS_showPollutionOverlay", "Show the pollution overlay.", p => p.showPollutionOverlay, (p, v) => p.showPollutionOverlay = v),
+#if RW16
             ("showVacuumOverlay", "PS_showVacuumOverlay", "Show the vacuum overlay (space maps).", p => p.showVacuumOverlay, (p, v) => p.showVacuumOverlay = v),
+#endif
             ("showLearningHelper", "PS_showLearningHelper", "Show the learning helper tips.", p => p.showLearningHelper, (p, v) => p.showLearningHelper = v),
             ("lockNorthUp", "PS_lockNorthUp", "Lock the map so north is always up (disables camera rotation).", p => p.lockNorthUp, (p, v) => p.lockNorthUp = v),
             ("showTerrainAffordanceOverlay", "PS_showTerrainAffordanceOverlay", "Show the terrain affordance overlay.",
@@ -131,7 +134,7 @@ namespace Rimling.Tools.Colony
             if (area.TrueCount > 0)
             {
                 CellRect bbox = CellRect.SingleCell(area.ActiveCells.First());
-                foreach (var c in area.ActiveCells) bbox = bbox.Encapsulate(c);
+                foreach (var c in area.ActiveCells) bbox = bbox.Encapsulate(CellRect.SingleCell(c));
                 o["bbox"] = RectJson(bbox);
             }
             if (kind == "allowed" || kind == "home")
@@ -140,7 +143,11 @@ namespace Rimling.Tools.Colony
                 foreach (var p in map.mapPawns.AllPawns)
                 {
                     if (p == null || p.Faction != Faction.OfPlayer || p.playerSettings == null || !p.playerSettings.SupportsAllowedAreas) continue;
+#if RW15_OR_NEWER
                     if (p.playerSettings.AreaRestrictionInPawnCurrentMap == area) names.Add(Label(p));
+#else
+                    if (p.playerSettings.AreaRestriction == area) names.Add(Label(p));
+#endif
                 }
                 if (names.Count > 0) o["assignedTo"] = StrArray(names);
             }
@@ -157,7 +164,7 @@ namespace Rimling.Tools.Colony
             if (mgr.Home != null) arr.Add(AreaJson(map, mgr.Home, "home"));
             if (mgr.BuildRoof != null) arr.Add(AreaJson(map, mgr.BuildRoof, "build_roof"));
             if (mgr.NoRoof != null) arr.Add(AreaJson(map, mgr.NoRoof, "no_roof"));
-            if (mgr.SnowOrSandClear != null) arr.Add(AreaJson(map, mgr.SnowOrSandClear, "snow_clear"));
+            if (GameCompat.SnowClearArea(mgr) != null) arr.Add(AreaJson(map, GameCompat.SnowClearArea(mgr), "snow_clear"));
             if (mgr.PollutionClear != null) arr.Add(AreaJson(map, mgr.PollutionClear, "pollution_clear"));
 
             var settingsJson = JsonValue.NewObject();
@@ -202,7 +209,7 @@ namespace Rimling.Tools.Colony
                 case "home": return map.areaManager.Home;
                 case "build_roof": return map.areaManager.BuildRoof;
                 case "no_roof": return map.areaManager.NoRoof;
-                case "snow_clear": return map.areaManager.SnowOrSandClear;
+                case "snow_clear": return GameCompat.SnowClearArea(map.areaManager);
                 case "pollution_clear": return map.areaManager.PollutionClear;
                 default: return null;
             }
@@ -271,7 +278,11 @@ namespace Rimling.Tools.Colony
                 {
                     int margin = Math.Max(0, a.GetInt("margin", 3));
                     var seeds = new HashSet<IntVec3>();
+                    #if RW15_OR_NEWER
                     foreach (var def in new[] { DesignationDefOf.Mine, DesignationDefOf.MineVein })
+#else
+                    foreach (var def in new[] { DesignationDefOf.Mine })
+#endif
                         foreach (var d in map.designationManager.SpawnedDesignationsOfDef(def).Take(500))
                             if (d != null && d.target.Cell.IsValid) seeds.Add(d.target.Cell);
                     if (seeds.Count == 0) return Invalid("around=mining needs at least one cell currently designated for mining.");
@@ -424,7 +435,7 @@ namespace Rimling.Tools.Colony
             var manager = plan.map.areaManager;
             if (!manager.TryMakeNewAllowed(out var newArea))
                 return ToolResult.Fail("limit_reached", "Could not create a new allowed area (the map's limit is reached).");
-            newArea.SetLabel(plan.newAreaName);
+            GameCompat.AreaSetLabel(newArea, plan.newAreaName);
             foreach (var c in plan.shapeCells) newArea[c] = true;
             int placed = newArea.TrueCount;
             var r = ToolResult.Success("Created the allowed area '" + plan.newAreaName + "'" +
@@ -438,10 +449,10 @@ namespace Rimling.Tools.Colony
         {
             var area = plan.allowed;
             string oldLabel = plan.oldLabel, newLabel = plan.newAreaName;
-            area.SetLabel(newLabel);
+            GameCompat.AreaSetLabel(area, newLabel);
             var r = ToolResult.Success("Renamed the allowed area '" + oldLabel + "' to '" + newLabel + "'.");
             r.WithChange(Tx("ChangeAreaRenamed", oldLabel, newLabel));
-            r.WithUndo(() => { if (area.areaManager != null && area.areaManager.AllAreas.Contains(area)) area.SetLabel(oldLabel); }, Tx("UndoRestore"));
+            r.WithUndo(() => { if (area.areaManager != null && area.areaManager.AllAreas.Contains(area)) GameCompat.AreaSetLabel(area, oldLabel); }, Tx("UndoRestore"));
             return r;
         }
 
@@ -459,8 +470,8 @@ namespace Rimling.Tools.Colony
             {
                 if (manager == null || !manager.CanMakeNewAllowed()) return;
                 if (!manager.TryMakeNewAllowed(out var recreated)) return;
-                recreated.SetLabel(name);
-                try { recreated.SetColor(color); } catch { }
+                GameCompat.AreaSetLabel(recreated, name);
+                try { GameCompat.AreaSetColor(recreated, color); } catch { }
                 foreach (var c in cells) if (c.InBounds(manager.map)) recreated[c] = true;
             }, Tx("UndoRestore"));
             return r;
@@ -470,7 +481,7 @@ namespace Rimling.Tools.Colony
         {
             var area = plan.area;
             var old = area.ActiveCells.ToList();
-            area.Clear();
+            GameCompat.AreaClear(area);
             foreach (var c in plan.shapeCells) area[c] = true;
             var r = ToolResult.Success("Set '" + plan.oldLabel + "' to " + plan.shapeCells.Count + " cells" +
                                        (plan.skipped > 0 ? " (" + plan.skipped + " cells skipped: out of map or unexplored)" : "") + ".");
@@ -478,7 +489,7 @@ namespace Rimling.Tools.Colony
             r.WithUndo(() =>
             {
                 if (area.areaManager == null || !area.areaManager.AllAreas.Contains(area)) return;
-                area.Clear();
+                GameCompat.AreaClear(area);
                 foreach (var c in old) if (c.InBounds(area.Map)) area[c] = true;
             }, Tx("UndoRestore"));
             return r;
@@ -522,7 +533,7 @@ namespace Rimling.Tools.Colony
             var area = plan.area;
             var old = area.ActiveCells.ToList();
             if (old.Count == 0) return ToolResult.Success("'" + plan.oldLabel + "' was already empty; nothing changed.");
-            area.Clear();
+            GameCompat.AreaClear(area);
             var r = ToolResult.Success("Cleared '" + plan.oldLabel + "' (" + old.Count + " cells removed).");
             r.WithChange(Tx("ChangeAreaClear", plan.oldLabel, old.Count));
             r.WithUndo(() =>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -70,8 +71,10 @@ namespace Rimling.Tools.Editors
                 {
                     if (!ModsConfig.BiotechActive && !e.TargetStage.Adult()) { error = "Child and baby colonists need the Biotech DLC."; return null; }
                     if (!e.TargetStage.Adult() && !global::ScenarioUtility.AllowsChildSelection(Find.Scenario)) { error = "This scenario does not allow child or baby colonists."; return null; }
+#if RW16
                     var allowed = Find.GameInitData.allowedDevelopmentalStages;
                     if (e.Index < PreGame.StartingCount && (allowed & e.TargetStage) == 0) e.Warnings.Add("The scenario only allows " + allowed + " starting colonists; move this one to the optional group or pick another age.");
+#endif
                 }
             }
 
@@ -262,7 +265,11 @@ namespace Rimling.Tools.Editors
         static int Gain(BackstoryDef b, SkillDef sk)
         {
             int n = 0;
+#if RW15_OR_NEWER
             if (b?.skillGains != null) foreach (var g in b.skillGains) if (g != null && g.skill == sk) n += g.amount;
+#else
+            if (b?.skillGains != null && b.skillGains.TryGetValue(sk, out int gain)) n += gain;   // a dictionary in 1.4
+#endif
             return n;
         }
 

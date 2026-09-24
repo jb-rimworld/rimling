@@ -193,7 +193,11 @@ namespace Rimling.Tools.Cheats
                     if (Current.Game == null) { res.Add("(unavailable — no game loaded yet; start or load a game first)"); break; }
                     foreach (var d in DefDatabase<ResearchProjectDef>.AllDefsListForReading)
                         if (M(d) && (F(d.defName) || F(d.label)))
+#if RW15_OR_NEWER
                             res.Add(d.defName + " (" + d.label + (d.IsFinished ? ", DONE" : ", " + (int)d.ProgressReal + "/" + (int)d.Cost) + ")");
+#else
+                            res.Add(d.defName + " (" + d.label + (d.IsFinished ? ", DONE" : ", " + (int)d.ProgressReal + "/" + (int)d.baseCost) + ")");
+#endif
                     break;
             }
             return res;

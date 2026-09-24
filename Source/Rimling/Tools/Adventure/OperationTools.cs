@@ -81,7 +81,9 @@ namespace Rimling.Tools.Adventure
         static string WhyNoOperations(Pawn p)
         {
             if (p.Dead) return Label(p) + " is dead.";
+#if RW15_OR_NEWER
             try { if (p.IsMutant && !p.mutant.Def.entitledToMedicalCare) return Label(p) + " can't get medical care."; } catch { }
+#endif
             if (p.Faction == Faction.OfPlayer) return null;
             if (p.IsPrisonerOfColony) return null;
             try { if (p.HostFaction == Faction.OfPlayer && !p.health.capacities.CapableOf(PawnCapacityDefOf.Moving)) return null; } catch { }

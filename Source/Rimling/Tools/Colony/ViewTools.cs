@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -106,13 +107,13 @@ namespace Rimling.Tools.Colony
             if (old == speed)
             {
                 var same = ToolResult.Success("The game speed already is " + ScreenTools.SpeedName(speed) + ".");
-                if (tm.ForcePaused && speed != TimeSpeed.Paused) same.Text += " Note: an open window is keeping the game paused.";
+                if (GameCompat.ForcePaused(tm) && speed != TimeSpeed.Paused) same.Text += " Note: an open window is keeping the game paused.";
                 return same;
             }
             tm.CurTimeSpeed = speed;
             if (tm.CurTimeSpeed != speed) return ToolResult.Fail("unavailable", "The game does not allow changing the speed right now (e.g. during a cutscene or landing).");
             var r = ToolResult.Success("Game speed: " + ScreenTools.SpeedName(old) + " -> " + ScreenTools.SpeedName(speed) + ".");
-            if (tm.ForcePaused && speed != TimeSpeed.Paused) r.Text += " Note: an open window is still keeping the game paused.";
+            if (GameCompat.ForcePaused(tm) && speed != TimeSpeed.Paused) r.Text += " Note: an open window is still keeping the game paused.";
             r.WithChange(Tx("ChangeSpeed", SpeedLabel(old), SpeedLabel(speed)));
             r.WithUndo(() => { var t = Find.TickManager; if (t != null) t.CurTimeSpeed = old; }, Tx("UndoRestore"));
             return r;
@@ -221,7 +222,7 @@ namespace Rimling.Tools.Colony
             if (a.GetBool("jump") && first.IsValid) CameraJumper.TryJump(first, CameraJumper.MovementMode.Pan);
             string text = "Highlighted for " + (int)seconds + " s: " + string.Join("; ", done) + "." + (problems.Count > 0 ? " Problems: " + string.Join(" | ", problems) : "");
             bool offMap = false;
-            try { offMap = WorldRendererUtility.WorldSelected; } catch { }
+            try { offMap = GameCompat.WorldSelected; } catch { }
             if (offMap) text += " Note: the player is on the world map, so highlights show once they open the colony map.";
             return ToolResult.Success(text);
         }

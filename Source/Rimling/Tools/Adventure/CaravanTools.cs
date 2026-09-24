@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -201,7 +202,7 @@ namespace Rimling.Tools.Adventure
             var hits = MatchByNames(named, raw, w => new[] { (w as Settlement)?.Name, w.Label });
             if (hits.Count == 1) { target = hits[0]; tile = target.Tile; return null; }
             if (hits.Count > 1)
-                return Invalid("Several places match '" + raw + "': " + string.Join(", ", hits.Take(8).Select(w => WorldLabel(w) + " (id " + w.ID + ", tile " + w.Tile.tileId + ")")) + ". Use the id.");
+                return Invalid("Several places match '" + raw + "': " + string.Join(", ", hits.Take(8).Select(w => WorldLabel(w) + " (id " + w.ID + ", tile " + ((PlanetTile)w.Tile).tileId + ")")) + ". Use the id.");
             return NotFound("No settlement or site called '" + raw + "'. get_caravan_options lists nearby settlements.");
         }
 
@@ -209,9 +210,14 @@ namespace Rimling.Tools.Adventure
         {
             tile = PlanetTile.Invalid;
             target = null;
+#if RW16
             var layer = from.Valid ? from.Layer : Find.WorldGrid.Surface;
             if (num < 0 || layer == null || num >= layer.TilesCount) return Invalid("Tile " + num + " does not exist.");
             tile = new PlanetTile(num, layer);
+#else
+            if (num < 0 || num >= Find.WorldGrid.TilesCount) return Invalid("Tile " + num + " does not exist.");
+            tile = new PlanetTile(num);
+#endif
             try { target = Find.WorldObjects.MapParentAt(tile); } catch { }
             return null;
         }
@@ -274,7 +280,7 @@ namespace Rimling.Tools.Adventure
                 foreach (var s in Find.WorldObjects.Settlements.Where(s => s != null && s.Faction != null && !s.Faction.IsPlayer)
                              .OrderBy(s => Distance(map.Tile, s.Tile)).Take(12))
                 {
-                    var o = JsonValue.NewObject().Set("id", s.ID).Set("name", WorldLabel(s)).Set("tile", s.Tile.tileId)
+                    var o = JsonValue.NewObject().Set("id", s.ID).Set("name", WorldLabel(s)).Set("tile", ((PlanetTile)s.Tile).tileId)
                         .Set("faction", Strip(s.Faction.Name)).Set("distance_tiles", Math.Round(Distance(map.Tile, s.Tile), 1));
                     if (s.Faction.HostileTo(Faction.OfPlayer)) o.Set("hostile", true);
                     try { if (s.CanTradeNow) o.Set("can_trade", true); } catch { }
@@ -427,7 +433,7 @@ namespace Rimling.Tools.Adventure
             var walkers = plan.pawns.Where(p => !p.Downed).ToList();
             IntVec3 root = walkers.Aggregate(IntVec3.Zero, (acc, p) => acc + p.Position);
             root = new IntVec3(root.x / walkers.Count, 0, root.z / walkers.Count);
-            if (!RCellFinder.TryFindClosestEdgeCellTo(root, map, out plan.exitSpot) &&
+            if (!GameCompat.TryFindClosestEdgeCellTo(root, map, out plan.exitSpot) &&
                 !CellFinder.TryFindRandomEdgeCellWith(c => !c.Fogged(map) && c.Standable(map) && walkers.Where(p => p.IsColonist).All(p => p.CanReach(c, PathEndMode.Touch, Danger.Deadly)), map, CellFinder.EdgeRoadChance_Always, out plan.exitSpot))
                 return Invalid("The colonists can't reach the edge of the map.");
             if (!TryFindPackingSpot(map, plan.exitSpot, out plan.meetingPoint)) return Invalid("There is no spot to pack the caravan (build a caravan packing spot).");
@@ -533,7 +539,7 @@ namespace Rimling.Tools.Adventure
 
         static JsonValue CaravanJson(Caravan c)
         {
-            var o = JsonValue.NewObject().Set("id", c.ID).Set("name", WorldLabel(c)).Set("tile", c.Tile.tileId).Set("at", TileLabel(c.Tile));
+            var o = JsonValue.NewObject().Set("id", c.ID).Set("name", WorldLabel(c)).Set("tile", ((PlanetTile)c.Tile).tileId).Set("at", TileLabel(c.Tile));
             var members = c.PawnsListForReading.Where(p => p != null).ToList();
             o.Set("colonists", members.Count(p => p.IsColonist));
             o["members"] = JsonValue.ArrayOf(members.Take(20).Select(p => Label(p) + " (" + PawnKind(p) + (p.Downed ? ", downed" : "") + ")"));
@@ -541,7 +547,7 @@ namespace Rimling.Tools.Adventure
             try { float d = DaysWorthOfFoodCalculator.ApproxDaysWorthOfFood(c); o.Set("days_of_food", d >= 600f ? 999 : Math.Round(d, 1)); } catch { }
             if (c.pather != null && c.pather.Moving)
             {
-                o.Set("destination", TileLabel(c.pather.Destination)).Set("destination_tile", c.pather.Destination.tileId);
+                o.Set("destination", TileLabel(c.pather.Destination)).Set("destination_tile", ((PlanetTile)c.pather.Destination).tileId);
                 try { if (c.pather.ArrivalAction != null) o.Set("on_arrival", Strip(c.pather.ArrivalAction.Label)); } catch { }
                 try { o.Set("days_to_arrive", Math.Round(CaravanArrivalTimeEstimator.EstimatedTicksToArrive(c, true) / 60000.0, 1)); } catch { }
                 if (c.pather.Paused) o.Set("paused", true);
@@ -638,7 +644,7 @@ namespace Rimling.Tools.Adventure
             if (err != null) return err;
             var c = plan.caravan;
             bool wasMoving = c.pather.Moving;
-            var oldDest = c.pather.Destination;
+            PlanetTile oldDest = c.pather.Destination;
             var oldAction = c.pather.ArrivalAction;
             if (!c.pather.StartPath(plan.tile, plan.action, repathImmediately: true))
                 return ToolResult.Fail("failed", WorldLabel(c) + " could not start travelling to " + TileLabel(plan.tile) + ".");

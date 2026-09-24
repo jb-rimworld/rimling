@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using HarmonyLib;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -212,7 +213,7 @@ namespace Rimling.Brain
             {
                 case ToolScope.InGame:
                     bool world = false;
-                    try { world = WorldRendererUtility.WorldSelected; } catch { }
+                    try { world = GameCompat.WorldSelected; } catch { }
                     sb.Append(world ? "in game (world map open)" : "in game (colony map)");
                     break;
                 case ToolScope.PreGame: sb.Append("new colony setup"); break;

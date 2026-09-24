@@ -182,11 +182,11 @@ namespace Rimling.Tools.Cheats
                 return null;
             }
 
-            if (typeof(Hediff_Implant).IsAssignableFrom(cls) || hd.defaultInstallPart != null)
+            if (typeof(Hediff_Implant).IsAssignableFrom(cls) || DefaultInstallPart(hd) != null)
             {
-                if (hd.defaultInstallPart == null) { error = hd.defName + " is an implant without a fixed body part; it has to be installed by surgery."; return null; }
-                var part = hs.GetNotMissingParts().Where(x => x.def == hd.defaultInstallPart && !hs.HasHediff(hd, x)).RandomElementWithFallback();
-                if (part == null) { error = p.LabelShort + " has no free " + hd.defaultInstallPart.label + " for " + hd.label + "."; return null; }
+                if (DefaultInstallPart(hd) == null) { error = hd.defName + " is an implant without a fixed body part; it has to be installed by surgery."; return null; }
+                var part = hs.GetNotMissingParts().Where(x => x.def == DefaultInstallPart(hd) && !hs.HasHediff(hd, x)).RandomElementWithFallback();
+                if (part == null) { error = p.LabelShort + " has no free " + DefaultInstallPart(hd).label + " for " + hd.label + "."; return null; }
                 var h = HediffMaker.MakeHediff(hd, p, part);
                 if (severity > 0f) h.Severity = severity;
                 p.health.AddHediff(h, part);
@@ -264,9 +264,15 @@ namespace Rimling.Tools.Cheats
 
         // Hediffs that can safely go on the whole body (for list_defs disease): no injury, no missing part, no implant,
         // or the game knows where they belong (TryAddHediff then picks the part).
+#if RW15_OR_NEWER
+        static BodyPartDef DefaultInstallPart(HediffDef hd) => hd.defaultInstallPart;
+#else
+        static BodyPartDef DefaultInstallPart(HediffDef hd) => null;   // HediffDef.defaultInstallPart came with 1.5
+#endif
+
         public static bool CanInflictAsCondition(HediffDef hd)
         {
-            if (hd == null || hd.injuryProps != null || hd.defaultInstallPart != null) return false;
+            if (hd == null || hd.injuryProps != null || DefaultInstallPart(hd) != null) return false;
             var cls = hd.hediffClass ?? typeof(Hediff);
             if (typeof(Hediff_Injury).IsAssignableFrom(cls) || typeof(Hediff_MissingPart).IsAssignableFrom(cls) || typeof(Hediff_Implant).IsAssignableFrom(cls)) return false;
             return true;

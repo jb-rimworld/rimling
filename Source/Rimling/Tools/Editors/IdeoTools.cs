@@ -93,7 +93,11 @@ namespace Rimling.Tools.Editors
             Ideo ideo = null;
             if (Current.ProgramState == ProgramState.Entry && PreGame.CheckReady(false, out _)) ideo = IdeoOps.Locate(out _, out _);
             else if (Current.ProgramState == ProgramState.Playing) ideo = Faction.OfPlayerSilentFail?.ideos?.PrimaryIdeo;
+#if RW15_OR_NEWER
             var all = DefDatabase<MemeDef>.AllDefsListForReading.Where(m => !m.hiddenInChooseMemes).ToList();
+#else
+            var all = DefDatabase<MemeDef>.AllDefsListForReading.ToList();
+#endif
             var arr = JsonValue.NewArray();
             foreach (var m in all.OrderBy(m => m.category).ThenBy(m => m.label))
             {
@@ -176,7 +180,11 @@ namespace Rimling.Tools.Editors
                 error = (stage == SetupStage.IdeoEditor ? "No ideoligion is selected in the editor yet; use generate_ideo_from_memes." : "There is no ideoligion to edit on this screen.") + " " + PreGame.StageHint(stage);
                 return null;
             }
+#if RW15_OR_NEWER
             if (ideo.classicMode) { error = "The player chose the classic ideoligion (no memes), which cannot be customised. Go back to the ideoligion page to pick a custom one."; return null; }
+#else
+            if (Find.IdeoManager != null && Find.IdeoManager.classicMode) { error = "The player chose the classic ideoligion (no memes), which cannot be customised. Go back to the ideoligion page to pick a custom one."; return null; }
+#endif
             if (ideo.memes.NullOrEmpty()) { error = "The ideoligion has no memes yet (the player is picking them). Use generate_ideo_from_memes, or let the player finish the meme picker first."; return null; }
             return ideo;
         }
