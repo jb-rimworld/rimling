@@ -14,51 +14,6 @@ using Verse;
 namespace Rimling.Tools.Mods
 {
     // Finds a running mod by package id, name, alias (from Rimling's notes) or workshop id. Shared with list_defs.
-    internal static class ModLookup
-    {
-        public static ModInfo Find(string query, out string error)
-        {
-            error = null;
-            if (string.IsNullOrWhiteSpace(query)) { error = "Missing mod (packageId, name or workshop id; see list_mods)."; return null; }
-            List<ModInfo> all;
-            try { all = ModCatalog.All; } catch (Exception e) { error = "The mod list is not available: " + e.Message; return null; }
-            string q = query.Trim();
-            string nq = ModKnowledgeStore.NormalizeId(q);
-            foreach (var m in all)
-                if (ModKnowledgeStore.NormalizeId(m.PackageId) == nq || ModKnowledgeStore.NormalizeId(m.PackageIdPlayerFacing) == nq) return m;
-            var hit = Kit.Find(all, q, Names, Display, "mod", out error);
-            if (hit == null) error = (error ?? "Unknown mod '" + q + "'.") + " Use list_mods (filter=...) to see the running mods.";
-            return hit;
-        }
-
-        static IEnumerable<string> Names(ModInfo m)
-        {
-            yield return m.Name;
-            yield return m.PackageId;
-            yield return m.PackageIdPlayerFacing;
-            if (m.WorkshopId != null) yield return m.WorkshopId;
-            if (m.Knowledge != null)
-            {
-                if (m.Knowledge.Name != null) yield return m.Knowledge.Name;
-                foreach (var a in m.Knowledge.Aliases) yield return a;
-            }
-        }
-
-        public static string Display(ModInfo m) => m.Name + " [" + m.PackageIdPlayerFacing + "]";
-
-        public static bool IsRimling(ModInfo m)
-        {
-            if (m == null) return false;
-            try
-            {
-                if (RimlingMod.Content != null && m.Pack == RimlingMod.Content) return true;
-                var asms = m.Pack?.assemblies?.loadedAssemblies;
-                if (asms != null && asms.Contains(typeof(ModLookup).Assembly)) return true;
-            }
-            catch { }
-            return ModKnowledgeStore.NormalizeId(m.PackageId) == "juliusberger00.rimling";
-        }
-    }
 
     // Mod awareness: which mods run, what they add, their notes, buttons (gizmos) of modded things and mod settings.
     [RimlingToolProvider]
