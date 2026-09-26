@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Rimling prisoners and orders (manage_prisoners, forbid scopes, mining by resource): plan-card previews, change
+       lines and undo labels (player visible). Shares the Rimling.Colony.* namespace with Rimling_ToolsColony.xml. -->
+
+  <!-- manage_prisoners -->
+  <Rimling.Colony.PreviewPrisonersList>Look at the prisoners</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>Prisoner mode for {0}: {1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>Turn off '{1}' for {0}</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>Set {0} bed(s) {1}</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>for prisoners</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>for colonists</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>for slaves</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>Capture {0}</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>Prisoner mode for {0}: {1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>'{1}' turned off for {0}</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>{0} bed(s) are now {1}</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>Capture ordered: {0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>Cancel the capture</Rimling.Colony.UndoCapture>
+
+  <!-- designate: mine by resource -->
+  <Rimling.Colony.PreviewMineResource>Mine {0} ({1} cells)</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>Careful: some of it is under overhead mountain (keep the roof supported; infestations can come).</Rimling.Colony.WarnThickRoof>
+
+</LanguageData>

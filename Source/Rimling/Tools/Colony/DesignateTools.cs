@@ -14,6 +14,7 @@ namespace Rimling.Tools.Colony
     public static class DesignateTools
     {
         static readonly string[] Actions = { "harvest", "cut", "chop_wood", "mine", "deconstruct", "haul", "hunt", "tame", "cancel" };
+        static readonly string[] Scopes = { "home", "near_colonists", "map" };
 
         public static void Register()
         {
@@ -21,13 +22,16 @@ namespace Rimling.Tools.Colony
             {
                 Name = "forbid",
                 Category = Category,
-                Description = "Forbid (forbidden=true) or allow (forbidden=false) things so colonists do or don't touch them. Give things (ids/names) or a rect; " +
-                              "a rect affects loose items and corpses only unless include_buildings=true (forbidding doors blocks colonists!). Undoable.",
+                Description = "Forbid (forbidden=true) or allow (forbidden=false) things so colonists do or don't touch them. Give things (ids/names), a rect or a scope; " +
+                              "a rect affects loose items and corpses only unless include_buildings=true (forbidding doors blocks colonists!). " +
+                              "scope (loose items only, skips fogged cells and items near active enemies): home (home area), near_colonists (25 cells around free colonists), map (everything reachable). " +
+                              "At the start of a new game the starting items are forbidden: allow them (forbidden=false, scope=near_colonists). Loot after raids stays forbidden until allowed. Undoable.",
                 ParametersSchema = Schema.Object()
                     .Prop("things", Schema.Array(Schema.Ref("Thing"), "Specific things.", 200))
                     .Prop("rect", Schema.Rect("Area on the current map (inclusive corners)."))
                     .Prop("forbidden", Schema.Boolean("true = forbid, false = allow."), true)
                     .Prop("include_buildings", Schema.Boolean("With rect: also doors and other forbiddable buildings (default false)."))
+                    .Prop("scope", Schema.Enum("Instead of things/rect: all loose items in an area.", Scopes))
                     .ToJson(),
                 Tier = ToolTier.Help,
                 Scope = ToolScope.InGame,
@@ -40,15 +44,22 @@ namespace Rimling.Tools.Colony
             {
                 Name = "designate",
                 Category = Category,
-                Description = "Give work orders on the current map like the Orders menu: harvest (ripe crops), cut (plants, not grown trees), chop_wood (grown trees), mine, " +
-                              "deconstruct, haul (to storage), hunt, tame, cancel (removes orders and unbuilt blueprints). Target a rect or specific things. " +
-                              "Deconstruct skips things that would be destroyed instantly (unfinished frames, zero-work items) unless allow_instant=true. " +
-                              "Colonists still have to do the work. Undo removes the orders (resources already gathered stay).",
+                Description = "Work orders on the current map like the Orders menu: harvest (ripe crops), cut (plants, not grown trees), chop_wood (grown trees), mine, " +
+                              "deconstruct, haul (to storage), hunt, tame, cancel (removes orders and unbuilt blueprints). Target a rect or things. " +
+                              "Deconstruct skips things that would vanish instantly (frames, zero-work items) unless allow_instant=true. Undo removes the orders. " +
+                              "mine + resource (steel, gold, plasteel, component, jade, uranium...; \"ore\" = all valuable ores, \"stone\" = normal rock; modded ores too): " +
+                              "without rect/things marks the nearest reachable veins (max_cells, default 60) near the colony or near x,z; with a rect only that resource. " +
+                              "Mining gives steel/components/stone chunks; prefer compact ore veins. Auto-picking skips thick 'overhead mountain' roof unless allow_thick_roof=true " +
+                              "(unsupported roof collapses, infestations come from overhead mountain).",
                 ParametersSchema = Schema.Object()
                     .Prop("action", Schema.Enum("The order.", Actions), true)
                     .Prop("rect", Schema.Rect("Area on the current map (inclusive corners)."))
                     .Prop("things", Schema.Array(Schema.Ref("Thing or animal"), "Specific targets instead of a rect.", 200))
                     .Prop("allow_instant", Schema.Boolean("deconstruct only: also remove things that vanish instantly (default false)."))
+                    .Prop("resource", Schema.String("mine only: which rock to mine (defName/label, \"ore\" or \"stone\")."))
+                    .Prop("max_cells", Schema.Integer("mine with resource and no rect: how many cells (default 60).", 1, 500))
+                    .Prop("near", Schema.String("mine with resource and no rect: \"colony\" (default) or \"x,z\"."))
+                    .Prop("allow_thick_roof", Schema.Boolean("mine with resource and no rect: also pick cells under thick mountain roof (default false)."))
                     .ToJson(),
                 Tier = ToolTier.Help,
                 Scope = ToolScope.InGame,
@@ -102,7 +113,14 @@ namespace Rimling.Tools.Colony
                     }
                 }
             }
-            if (!a.Has("rect") && Items(a["things"]).Count == 0) return Invalid("Give things or a rect.");
+            string scope = a.GetString("scope")?.Trim().ToLowerInvariant();
+            if (!string.IsNullOrEmpty(scope))
+            {
+                if (scope == "near" || scope == "colonists") scope = "near_colonists";
+                if (!Scopes.Contains(scope)) return Invalid("scope must be one of: " + string.Join(", ", Scopes) + ".");
+                foreach (var t in ScopeItems(map, scope)) set.Add(t);
+            }
+            else if (!a.Has("rect") && Items(a["things"]).Count == 0) return Invalid("Give things, a rect or a scope.");
             foreach (var t in set)
             {
                 if (t.IsForbidden(Faction.OfPlayer) == plan.forbid) plan.already++;
@@ -110,6 +128,35 @@ namespace Rimling.Tools.Colony
             }
             if (plan.targets.Count == 0 && plan.already == 0) return NotFound("Nothing forbiddable there.");
             return null;
+        }
+
+        // Loose items (never buildings) in a scope: not fogged, not next to active enemies, reachable for the colony.
+        static List<Thing> ScopeItems(Map map, string scope)
+        {
+            var res = new List<Thing>();
+            var enemies = new List<IntVec3>();
+            foreach (var p in map.mapPawns.AllPawnsSpawned)
+                if (p != null && !p.Dead && !p.Downed && p.HostileTo(Faction.OfPlayer) && !p.Position.Fogged(map)) enemies.Add(p.Position);
+            var colonists = map.mapPawns.FreeColonistsSpawned.Select(p => p.Position).ToList();
+            var home = map.areaManager.Home;
+            const float nearR = 25f, enemyR = 12f;
+            foreach (var t in map.listerThings.AllThings)
+            {
+                if (t == null || !t.Spawned || t.def.category != ThingCategory.Item || !Forbiddable(t)) continue;
+                var c = t.Position;
+                if (c.Fogged(map)) continue;
+                if (scope == "home" && (home == null || !home[c])) continue;
+                if (scope == "near_colonists" && !colonists.Any(x => x.InHorDistOf(c, nearR))) continue;
+                if (enemies.Any(x => x.InHorDistOf(c, enemyR))) continue;
+                if (scope == "map")
+                {
+                    bool reach = true;
+                    try { reach = map.reachability.CanReachColony(c); } catch { }
+                    if (!reach) continue;
+                }
+                res.Add(t);
+            }
+            return res;
         }
 
         static ToolResult Forbid(JsonValue a)
@@ -144,6 +191,8 @@ namespace Rimling.Tools.Colony
             public string sampleReason;
             public List<string> warnings = new List<string>();      // English, for the model
             public List<string> playerWarnings = new List<string>(); // translated, for the plan card
+            public string resourceLabel;                            // mine with resource
+            public int skippedThickRoof;
             public int Count => cells.Count + things.Count;
         }
 
@@ -205,7 +254,20 @@ namespace Rimling.Tools.Colony
             var seen = new HashSet<Thing>();
             var things = Items(a["things"]);
             bool hasRect = a.Has("rect");
-            if (!hasRect && things.Count == 0) return Invalid("Give a rect or things.");
+            Func<ThingDef, bool> mineFilter = null;
+            bool allowThick = a.GetBool("allow_thick_roof");
+            if (!string.IsNullOrEmpty(a.GetString("resource")?.Trim()))
+            {
+                if (plan.action != "mine") return Invalid("resource only works with action=mine.");
+                var ferr = ResolveMineFilter(map, a.GetString("resource"), out mineFilter, out plan.resourceLabel);
+                if (ferr != null) return ferr;
+            }
+            if (!hasRect && things.Count == 0)
+            {
+                if (mineFilter == null) return Invalid("Give a rect or things" + (plan.action == "mine" ? " (or a resource to mine)" : "") + ".");
+                var aerr = AutoMine(a, map, plan, mineFilter, allowThick);
+                if (aerr != null) return aerr;
+            }
 
             foreach (var it in things)
             {
@@ -226,6 +288,11 @@ namespace Rimling.Tools.Colony
                     if (CellBased(plan.action))
                     {
                         if (plan.action == "cancel" && c.Fogged(map)) continue;
+                        if (plan.action == "mine")
+                        {
+                            var rock = c.GetFirstMineable(map);
+                            if (mineFilter != null && (rock == null || !mineFilter(rock.def))) continue;
+                        }
                         var rep = plan.des.CanDesignateCell(c);
                         if (rep.Accepted) plan.cells.Add(c); else NoteReason(plan, rep);
                         continue;
@@ -253,8 +320,17 @@ namespace Rimling.Tools.Colony
                 }
             }
 
+            if (plan.skippedThickRoof > 0)
+                plan.warnings.Add("skipped " + plan.skippedThickRoof + " cell(s) under thick mountain roof (allow_thick_roof=true includes them)");
+            if (plan.action == "mine" && plan.cells.Any(c => ThickRoof(map, c)))
+            {
+                plan.warnings.Add("some cells are under thick mountain roof: keep the roof supported (walls/pillars within ~6 cells, or it collapses) and expect infestations under overhead mountain");
+                plan.playerWarnings.Add(Tx("WarnThickRoof"));
+            }
             if (plan.Count == 0)
             {
+                if (plan.skippedThickRoof > 0) return NotFound("Every matching cell is under thick mountain roof; use allow_thick_roof=true if you really want to mine there.");
+                if (plan.resourceLabel != null) return NotFound("No reachable, visible " + plan.resourceLabel + " left to mine" + (hasRect ? " in that rect" : "") + ".");
                 string why = plan.skippedInstant > 0 ? plan.skippedInstant + " target(s) would be destroyed instantly (use cancel for unfinished frames, or allow_instant=true)."
                     : (plan.sampleReason ?? "no valid targets");
                 return NotFound("Nothing there can be ordered to " + plan.action.Replace('_', ' ') + ": " + why);
@@ -278,9 +354,128 @@ namespace Rimling.Tools.Colony
 
         static string DescribeDesignate(DesignatePlan plan)
         {
-            var s = Tx("PreviewDesignate", ActionLabel(plan.action), plan.Count);
+            var s = plan.resourceLabel != null ? Tx("PreviewMineResource", plan.resourceLabel, plan.Count) : Tx("PreviewDesignate", ActionLabel(plan.action), plan.Count);
             if (plan.playerWarnings.Count > 0) s += " " + string.Join(" ", plan.playerWarnings);
             return s;
+        }
+
+        // ---------- mine by resource ----------
+        static bool ThickRoof(Map map, IntVec3 c)
+        {
+            var roof = map.roofGrid.RoofAt(c);
+            return roof != null && roof.isThickRoof;
+        }
+
+        static string MineLabel(ThingDef rock)
+        {
+            var prod = rock.building?.mineableThing;
+            return prod != null && rock.building.isResourceRock ? Label(prod) : Label(rock);
+        }
+
+        static ToolResult ResolveMineFilter(Map map, string q, out Func<ThingDef, bool> filter, out string label)
+        {
+            filter = null;
+            label = null;
+            q = q.Trim();
+            var ql = q.ToLowerInvariant();
+            if (ql == "ore" || ql == "ores" || ql == "valuable" || ql == "resources")
+            { filter = d => d.building != null && d.building.isResourceRock; label = "ore"; return null; }
+            if (ql == "stone" || ql == "rock" || ql == "stones")
+            { filter = d => d.building != null && d.building.isNaturalRock && !d.building.isResourceRock; label = "stone"; return null; }
+            if (ql == "any" || ql == "all")
+            { filter = d => true; label = "rock"; return null; }
+            var mineables = DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d.mineable && d.building != null).ToList();
+            bool Eq(string x) => !string.IsNullOrEmpty(x) && string.Equals(x.Trim(), q, StringComparison.OrdinalIgnoreCase);
+            bool Has(string x) => !string.IsNullOrEmpty(x) && q.Length >= 3 && x.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0;
+            var hits = mineables.Where(d => Eq(d.defName) || Eq(d.label) || (d.building.mineableThing != null && (Eq(d.building.mineableThing.defName) || Eq(d.building.mineableThing.label)))).ToList();
+            if (hits.Count == 0)
+                hits = mineables.Where(d => Has(d.defName) || Has(d.label) || (d.building.mineableThing != null && (Has(d.building.mineableThing.defName) || Has(d.building.mineableThing.label)))).ToList();
+            if (hits.Count == 0)
+            {
+                var onMap = new HashSet<string>();
+                foreach (var t in map.listerThings.AllThings)
+                    if (t.def.mineable && t.def.building != null && t.def.building.isResourceRock && !t.Position.Fogged(map)) onMap.Add(t.def.defName + " (" + MineLabel(t.def) + ")");
+                return NotFound("No mineable rock matches '" + q + "'. Use \"ore\", \"stone\" or one of the visible ores: " + (onMap.Count == 0 ? "none" : string.Join(", ", onMap.Take(15))) + ".");
+            }
+            var set = new HashSet<ThingDef>(hits);
+            filter = d => set.Contains(d);
+            label = string.Join("/", hits.Select(MineLabel).Distinct().Take(3));
+            return null;
+        }
+
+        static ToolResult AutoMine(JsonValue a, Map map, DesignatePlan plan, Func<ThingDef, bool> filter, bool allowThick)
+        {
+            int max = Math.Max(1, Math.Min(500, a.GetInt("max_cells", 60)));
+            // origin: "x,z" or the colonists' centre (map centre as fallback)
+            IntVec3 origin = IntVec3.Invalid;
+            var nearArg = a["near"];
+            if (nearArg != null && !nearArg.IsNull)
+            {
+                if (nearArg.IsObject)
+                {
+                    if (!TryReadCell(nearArg, map, out origin, out var cerr)) return Invalid(cerr);
+                }
+                else
+                {
+                    var ns = nearArg.AsString()?.Trim() ?? "";
+                    if (!string.Equals(ns, "colony", StringComparison.OrdinalIgnoreCase) && ns.Length > 0)
+                    {
+                        var parts = ns.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries);
+                        if (parts.Length != 2 || !int.TryParse(parts[0], out int nx) || !int.TryParse(parts[1], out int nz)) return Invalid("near must be \"colony\" or \"x,z\".");
+                        origin = new IntVec3(nx, 0, nz);
+                        if (!origin.InBounds(map)) return Invalid("near " + CellText(origin) + " is outside the map.");
+                    }
+                }
+            }
+            var colonists = map.mapPawns.FreeColonistsSpawned.Where(p => !p.Downed).ToList();
+            if (!origin.IsValid)
+                origin = colonists.Count > 0 ? new IntVec3((int)colonists.Average(p => p.Position.x), 0, (int)colonists.Average(p => p.Position.z)) : map.Center;
+            var reacher = colonists.OrderBy(p => p.Position.DistanceToSquared(origin)).FirstOrDefault();
+
+            var cand = new Dictionary<IntVec3, ThingDef>();
+            foreach (var t in map.listerThings.AllThings)
+            {
+                if (t == null || !t.Spawned || !t.def.mineable || !filter(t.def)) continue;
+                var c = t.Position;
+                if (c.Fogged(map) || cand.ContainsKey(c)) continue;
+                if (!allowThick && ThickRoof(map, c)) { plan.skippedThickRoof++; continue; }
+                cand[c] = t.def;
+            }
+            var taken = new HashSet<IntVec3>();
+            var queue = new Queue<IntVec3>();
+            foreach (var seed in cand.Keys.OrderBy(c => c.DistanceToSquared(origin)).ToList())
+            {
+                if (plan.cells.Count >= max) break;
+                if (taken.Contains(seed)) continue;
+                if (!plan.des.CanDesignateCell(seed).Accepted) continue;
+                if (reacher != null)
+                {
+                    bool ok = true;
+                    try { ok = reacher.CanReach(seed, Verse.AI.PathEndMode.Touch, Danger.Deadly); } catch { }
+                    if (!ok) continue;
+                }
+                // take the whole vein of this rock type (4-connected) before moving on
+                queue.Clear();
+                queue.Enqueue(seed);
+                taken.Add(seed);
+                var def = cand[seed];
+                while (queue.Count > 0 && plan.cells.Count < max)
+                {
+                    var c = queue.Dequeue();
+                    if (!plan.des.CanDesignateCell(c).Accepted) continue;
+                    plan.cells.Add(c);
+                    foreach (var dir in GenAdj.CardinalDirections)
+                    {
+                        var n = c + dir;
+                        if (taken.Contains(n) || !cand.TryGetValue(n, out var nd) || nd != def) continue;
+                        taken.Add(n);
+                        queue.Enqueue(n);
+                    }
+                }
+            }
+            // only mention the thick-roof skips when they matter (nothing found nearby, or it is ore)
+            if (plan.cells.Count >= max && plan.resourceLabel == "stone") plan.skippedThickRoof = 0;
+            return null;
         }
 
         sealed class BlueprintMemo { public BuildableDef def; public ThingDef stuff; public IntVec3 cell; public Rot4 rot; }
