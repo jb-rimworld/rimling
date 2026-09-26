@@ -41,7 +41,9 @@ namespace Rimling.Tools.Colony
                 Name = "set_schedule",
                 Category = Category,
                 Description = "Change daily schedules (Schedule tab). Each entry sets one hour (hour) or a range of hours (from..to, inclusive, may wrap past midnight) to an " +
-                              "assignment: anything, work, joy (recreation), sleep or meditate (Royalty). Hours are local map time 0-23. Use pawn \"all\" for every colonist.",
+                              "assignment: anything, work, joy (recreation), sleep or meditate (Royalty). Hours are local map time 0-23. Use pawn \"all\" for every colonist. " +
+                              "Tips: the default is sleep 22-5 and anything otherwise; 1-2 hours of joy before bed keeps recreation up; night owls are happier " +
+                              "working at night and sleeping by day; a staggered shift keeps someone awake to react at night.",
                 ParametersSchema = Schema.Object()
                     .Prop("pawn", Schema.Ref("Colonist, or \"all\""))
                     .Prop("pawns", Schema.Array(Schema.Ref("Colonist"), "Several colonists (alternative to pawn).", 40))
