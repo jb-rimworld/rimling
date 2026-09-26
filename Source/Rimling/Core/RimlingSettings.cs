@@ -95,6 +95,7 @@ namespace Rimling.Core
         public float randomMinutes = 12f;
         public float autopilotSeconds = 90f;
         public bool autopilotPauseOnThreat = false;     // false: the autopilot defends the colony itself (draft, fight, rescue)
+        public bool autopilotAllowCheats = false;       // false: the autopilot plays fair (normal player actions only, whatever the permission tier)
         public bool autopilotWhilePaused = true;        // autopilot cycles also run while the game is paused (it may resume it)
         public float autopilotSaveMinutes = 20f;        // the autopilot saves to its own two slots every N real minutes (0 = off)
         public float autopilotCapUsdPerHour = 1.00f;
@@ -293,6 +294,7 @@ namespace Rimling.Core
             Scribe_Values.Look(ref autopilotSeconds, "autopilotSeconds", 90f);
             Scribe_Values.Look(ref autopilotPauseOnThreat, "autopilotPauseOnThreat2", false);   // new key: old saved "true" defaults must not keep pausing
             Scribe_Values.Look(ref autopilotWhilePaused, "autopilotWhilePaused", true);
+            Scribe_Values.Look(ref autopilotAllowCheats, "autopilotAllowCheats", false);
             Scribe_Values.Look(ref autopilotSaveMinutes, "autopilotSaveMinutes", 20f);
             Scribe_Values.Look(ref autopilotCapUsdPerHour, "autopilotCapUsdPerHour", 1f);
             Scribe_Values.Look(ref confirmMode, "confirmMode", ConfirmMode.AskFirst);

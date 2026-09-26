@@ -357,6 +357,7 @@ namespace Rimling.Cli
                     return r;
                 }
                 if (ev == null) continue;
+                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
                 var prm = ev["params"];
                 string evTurn = prm?.GetString("turnId") ?? CliJson.Path(prm, "turn")?.GetString("id");
                 if (evTurn != null && evTurn != turnId) continue;

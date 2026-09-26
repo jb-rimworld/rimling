@@ -323,6 +323,7 @@ namespace Rimling.Tools.Colony
             public float OutdoorTemp;
             public bool TempOkNow;        // outdoor temperature is inside the usual 0..58 C growth range right now
             public float MaxYearTemp = 99f;
+            public int FrostInDays;       // Now: days until the seasonal temperature drops to 0 C (plants stop)
         }
 
         static SeasonInfo ComputeSeason(Map map)
@@ -338,31 +339,39 @@ namespace Rimling.Tools.Colony
                 s.YearRound = ok; s.Never = !ok; s.Now = ok;
                 return s;
             }
-            var list = GenTemperature.TwelfthsInAverageTemperatureRange(map.Tile, 6f, 42f);
-            var set = new HashSet<int>();
-            if (list != null) foreach (var tw in list) set.Add((int)tw);
+            // Step through the coming 60 days with the tile's seasonal temperature (no daily swing), like plants feel it:
+            // growth factor 0 at <= 0 C, rising to 1 at 6 C, full up to 42 C, 0 again at 58 C (vanilla plant rules).
+            // "Effective" days = days weighted by that factor, so a cold spring counts less than a warm summer.
+            long abs = GenTicks.TicksAbs;
+            var f = new float[61];
+            for (int d = 0; d <= 60; d++)
+            {
+                float t = GenTemperature.GetTemperatureFromSeasonAtTile((int)(abs + d * 60000L), map.Tile);
+                f[d] = t < 6f ? Mathf.Clamp01(t / 6f) : t > 42f ? Mathf.Clamp01((58f - t) / 16f) : 1f;
+            }
             try { s.MaxYearTemp = GenTemperature.MaxTemperatureAtTile(map.Tile); } catch { }
             s.Known = true;
-            s.PeriodTwelfths = set.Count;
-            if (set.Count == 12) { s.YearRound = true; s.Now = true; return s; }
-            if (set.Count == 0) { s.Never = true; return s; }
-            int cur = (int)GenLocalDate.Twelfth(map);
-            float progress = GenLocalDate.DayOfTwelfth(map) + GenLocalDate.HourFloat(map) / 24f;
-            if (set.Contains(cur))
+            int growing = 0;
+            for (int d = 0; d < 60; d++) if (f[d] > 0.05f) growing++;
+            s.PeriodTwelfths = growing / 5;
+            if (growing >= 60) { s.YearRound = true; s.Now = true; s.DaysLeft = 60f; return s; }
+            if (growing == 0) { s.Never = true; return s; }
+            if (f[0] > 0.05f)
             {
                 s.Now = true;
-                int k = 0;
-                while (k < 12 && set.Contains((cur + k) % 12)) k++;
-                s.DaysLeft = Math.Max(0f, k * 5f - progress);
+                float eff = 0f; int k = 0;
+                while (k < 60 && f[k] > 0.05f) { eff += f[k]; k++; }
+                s.DaysLeft = eff;          // effective growing days left
+                s.FrostInDays = k;
             }
             else
             {
                 int k = 1;
-                while (k < 12 && !set.Contains((cur + k) % 12)) k++;
-                s.DaysUntil = Math.Max(0f, k * 5f - progress);
-                int n = 0;
-                while (n < 12 && set.Contains((cur + k + n) % 12)) n++;
-                s.NextPeriodDays = n * 5f;
+                while (k < 60 && f[k] <= 0.05f) k++;
+                s.DaysUntil = k;
+                float eff = 0f; int n = 0;
+                while (k + n <= 60 && f[k + n] > 0.05f) { eff += f[k + n]; n++; }
+                s.NextPeriodDays = eff;
             }
             return s;
         }
@@ -386,8 +395,8 @@ namespace Rimling.Tools.Colony
             string now = s.TempOkNow ? "" : " (right now it is " + Temp(s.OutdoorTemp) + ": outdoor plants are NOT growing)";
             if (s.Never) return "never outdoors (needs indoor growing: hydroponics or heated greenhouse with sun lamp)" + now;
             if (s.YearRound) return "year-round" + now;
-            if (s.Now) return "growing season now, " + F1(s.DaysLeft) + " days left (period " + s.PeriodTwelfths * 5 + "/60 days)" + now;
-            return "not growing season; starts in " + F1(s.DaysUntil) + " days and lasts " + F1(s.NextPeriodDays) + " days" + now;
+            if (s.Now) return "growing season now: about " + F1(s.DaysLeft) + " effective growing days left, frost/winter (plants stop) in ~" + s.FrostInDays + " days" + now;
+            return "not growing season; it starts in ~" + F1(s.DaysUntil) + " days and gives about " + F1(s.NextPeriodDays) + " effective growing days" + now;
         }
 
         // ============================ crops ============================

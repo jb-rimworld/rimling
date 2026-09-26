@@ -107,6 +107,7 @@ namespace Rimling.Cli
                     return r;
                 }
                 if (ev == null) continue;
+                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
 
                 switch (ev.GetString("event"))
                 {

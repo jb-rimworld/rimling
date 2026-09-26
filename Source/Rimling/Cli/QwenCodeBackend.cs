@@ -107,6 +107,7 @@ namespace Rimling.Cli
                 var ev = q.Take(250, out bool eof);
                 if (eof) { error = Died(p); return false; }
                 if (ev == null) continue;
+                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
                 string type = ev.GetString("type");
                 if (type == "control_request") { AnswerControl(p, ev); continue; }
                 if (type != "control_response") continue;
@@ -230,6 +231,7 @@ namespace Rimling.Cli
                     return r;
                 }
                 if (ev == null) continue;
+                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
 
                 switch (ev.GetString("type"))
                 {

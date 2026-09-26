@@ -54,6 +54,7 @@ namespace Rimling.Cli
             var args = new List<string>
             {
                 "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+                "--include-partial-messages", // token-level events: lets the turn deadline see that the model is still working
                 "--mcp-config", McpFile, "--strict-mcp-config",
                 "--tools", "",
                 "--allowedTools", "mcp__rimling", // server-level rule covers every mcp__rimling__* tool (§A.1)
@@ -198,6 +199,7 @@ namespace Rimling.Cli
                     return r;
                 }
                 if (ev == null) continue;
+                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
 
                 switch (ev.GetString("type"))
                 {

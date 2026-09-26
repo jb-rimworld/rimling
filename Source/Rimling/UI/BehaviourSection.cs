@@ -216,6 +216,9 @@ namespace Rimling.UI
             bool whilePaused = s.autopilotWhilePaused;
             l.CheckboxLabeled(T("Rimling.UI.Behaviour.AutopilotWhilePaused"), ref whilePaused);
             if (whilePaused != s.autopilotWhilePaused) { s.autopilotWhilePaused = whilePaused; SettingsApplier.MarkSave(); }
+            bool cheats = s.autopilotAllowCheats;
+            l.CheckboxLabeled(T("Rimling.UI.Behaviour.AutopilotCheats"), ref cheats, T("Rimling.UI.Behaviour.AutopilotCheatsTip"));
+            if (cheats != s.autopilotAllowCheats) { s.autopilotAllowCheats = cheats; SettingsApplier.MarkSave(); }
             s.autopilotSaveMinutes = FloatSlider(l, s.autopilotSaveMinutes <= 0f ? T("Rimling.UI.Behaviour.AutopilotSaveOff") : T("Rimling.UI.Behaviour.AutopilotSave", Mathf.RoundToInt(s.autopilotSaveMinutes)), s.autopilotSaveMinutes, 0f, 120f, 5f);
             s.autopilotCapUsdPerHour = FloatSlider(l, T("Rimling.UI.Behaviour.AutopilotCap", FormatDollars(s.autopilotCapUsdPerHour)), s.autopilotCapUsdPerHour, 0.05f, 5f, 0.05f);
             Note(l, T("Rimling.UI.Behaviour.AutopilotNote"));

@@ -314,6 +314,8 @@ namespace Rimling.Brain
                     job.MaxActions = cycle == BrainModes.Cycle.Orientation || cycle == BrainModes.Cycle.Review ? 45 : 30;
                     job.MaxRounds = Math.Max(job.MaxRounds, cycle == BrainModes.Cycle.Orientation || cycle == BrainModes.Cycle.Review ? 30 : 20);
                     job.MaxTokens = 8000;
+                    // Fair play: unless the player allowed it, the autopilot only uses normal player actions (no spawning, healing, events).
+                    if (s == null || !s.autopilotAllowCheats) job.TierCap = ToolTier.Help;
                     job.Temperature = 0.4f;
                     job.Purpose = "autopilot";
                     prompt = Modes.TempActive
