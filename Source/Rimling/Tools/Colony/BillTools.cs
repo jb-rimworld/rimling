@@ -19,8 +19,11 @@ namespace Rimling.Tools.Colony
             {
                 Name = "get_bills",
                 Category = ReadCategory,
-                Description = "Workbenches on the current map (id, name, position, usable) with their bills (index 1 = top, recipe, repeat mode, count, suspended). " +
-                              "With a workbench given, also lists the recipes it can do right now (recipe defNames for add_bill).",
+                Description = "Workbenches on the current map (id, name, position, usable) with their bills (index 1 = top, recipe, repeat mode, count, suspended) " +
+                              "and what each bench type can make; with a workbench given, the recipes it can do now (defNames for add_bill). Mods add benches and recipes, so check here. " +
+                              "Tips: stove: simple/fine meals 'until you have X' (about colonists x 2-3 a day); butcher table: forever with a limit or 'until X meat'; " +
+                              "stonecutter: blocks until X; tailor clothes when needed; drugs/medicine to match your policies; smelters and mod benches (RimFactory, VE...): " +
+                              "check their recipes with workbench=...; unfinished bills block workers; an ingredient radius may be needed for far-away stock.",
                 ParametersSchema = Schema.Object().Prop("workbench", benchRef).ToJson(),
                 Tier = ToolTier.Observe,
                 Scope = ToolScope.InGame,
@@ -156,12 +159,46 @@ namespace Rimling.Tools.Colony
             var arr = JsonValue.NewArray();
             int used = 0;
             var ordered = benches.OrderBy(b => b.def.defName).ToList();
-            foreach (var b in ordered) if (!AddWithBudget(arr, BenchJson(b, false), ref used)) break;
+            foreach (var b in ordered) if (!AddWithBudget(arr, BenchJson(b, false), ref used, DataBudget - CanMakeBudget - 400)) break;   // room for canMake
             data["workbenches"] = arr;
             if (ordered.Count > arr.Count)
                 data["notListed"] = StrArray(ordered.Skip(arr.Count).Take(40).Select(b => b.thingIDNumber + " " + Label(b)));
+            var canMake = CanMake(ordered);
+            if (canMake != null) data["canMake"] = canMake;
             return ToolResult.Success(benches.Count == 0 ? "No workbenches on this map." :
                 benches.Count + " workbenches, " + benches.Sum(b => Stack(b)?.Count ?? 0) + " bills in total.", data);
+        }
+
+        // One compact line per workbench type: up to 8 products it can make right now. Omitted (with a hint) when too long.
+        const int CanMakeBudget = 2500;
+        static JsonValue CanMake(List<Thing> benches)
+        {
+            var o = JsonValue.NewObject();
+            int used = 0, skipped = 0;
+            foreach (var g in benches.GroupBy(b => b.def))
+            {
+                try
+                {
+                    var bench = g.First();
+                    var names = new List<string>();
+                    foreach (var r in bench.def.AllRecipes)
+                    {
+                        if (!IsAvailable(r, bench)) continue;
+                        var n = r.ProducedThingDef != null ? Strip(r.ProducedThingDef.label) : Strip(r.label);
+                        if (string.IsNullOrEmpty(n) || names.Contains(n)) continue;
+                        names.Add(n);
+                    }
+                    if (names.Count == 0) continue;
+                    var line = string.Join(", ", names.Take(8)) + (names.Count > 8 ? " +" + (names.Count - 8) + " more" : "");
+                    var key = Label(bench.def);
+                    if (used + key.Length + line.Length + 6 > CanMakeBudget) { skipped++; continue; }
+                    used += key.Length + line.Length + 6;
+                    o.Set(key, line);
+                }
+                catch (Exception e) { LogOnce("bills can make", e); }
+            }
+            if (skipped > 0) o.Set("_more", skipped + " more bench type(s): use get_bills workbench=...");
+            return o.Count == 0 ? null : o;
         }
 
         static RecipeDef FindRecipe(Thing bench, string q, out string error)
