@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Rimling Zuweisen-/Tiere-Tab (set_policy-Extras, set_pawn_options, manage_animals). -->
+
+  <!-- set_policy -->
+  <Rimling.Colony.KindReading>Lesen</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>Ausrüstung (CE)</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>Richtlinien nachschauen: {0}</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>Neue Richtlinie „{1}“ ({0}) als Kopie von „{2}“ anlegen.</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>Neue Richtlinie „{1}“ ({0}, Kopie von „{2}“)</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>Alte Richtlinien zurück und die neue wieder löschen</Rimling.Colony.UndoPolicyCreated>
+
+  <!-- set_pawn_options -->
+  <Rimling.Colony.PreviewPawnOptionsReport>Verhalten bei Feinden und Medizin-Einstellungen nachschauen</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: bei Feinden „{1}“</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: Medizin „{1}“</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: darf sich selbst verarzten</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: verarztet sich nicht mehr selbst</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>Standard-Medizin für {0}: „{1}“</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>Nichts zu ändern</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: bei Feinden {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: Medizin {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: darf sich selbst verarzten</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: verarztet sich nicht mehr selbst</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>Standard-Medizin für {0}: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>Kolonist:innen</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>Gefangene</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>Sklav:innen</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>Kolonietiere</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>befreundete Fraktionen</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>neutrale Fraktionen</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>feindliche Fraktionen</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>Leute ohne Fraktion</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>Wildtiere</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>Entitäten</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>Ghule</Rimling.Colony.CareGroup_ghouls>
+
+  <!-- manage_animals -->
+  <Rimling.Colony.PreviewAnimalList>Die Tiere der Kolonie anschauen</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>Zum Schlachten markieren: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>In die Wildnis entlassen: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>Schlacht-/Freilass-Markierung entfernen: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>{1} trainieren: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>{1} nicht mehr trainieren: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>kein Meister</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>Meister von {0}: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>Ändern, wann sie ihrem Meister folgen: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>Zum Schlachten markiert: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>Zum Freilassen markiert: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>Markierungen entfernt: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: trainiert jetzt {1}</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: trainiert {1} nicht mehr</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: Meister ist jetzt {1}</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: Folgen-Einstellungen geändert</Rimling.Colony.ChangeAnimalFollow>
+
+</LanguageData>

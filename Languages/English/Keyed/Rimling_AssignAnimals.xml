@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Rimling Assign/Animals tab tools (set_policy extras, set_pawn_options, manage_animals): plan-card previews,
+       change lines and undo labels (player visible). Shares the Rimling.Colony.* namespace with Rimling_ToolsColony.xml. -->
+
+  <!-- set_policy -->
+  <Rimling.Colony.KindReading>reading</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>loadout</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>Look up the {0} policies</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>Create the {0} policy '{1}' as a copy of '{2}'.</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>New {0} policy '{1}' (copy of '{2}')</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>Restore the old policies and remove the new one</Rimling.Colony.UndoPolicyCreated>
+
+  <!-- set_pawn_options -->
+  <Rimling.Colony.PreviewPawnOptionsReport>Look up hostility and medical care settings</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: response to enemies '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: medical care '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: allow self-tending</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: no self-tending</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>Default medical care for {0}: '{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>Nothing to change</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: response to enemies {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: medical care {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: self-tending allowed</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: self-tending off</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>Default medical care for {0}: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>colonists</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>prisoners</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>slaves</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>colony animals</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>friendly factions</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>neutral factions</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>hostile factions</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>pawns without a faction</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>wild animals</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>entities</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>ghouls</Rimling.Colony.CareGroup_ghouls>
+
+  <!-- manage_animals -->
+  <Rimling.Colony.PreviewAnimalList>Look at the colony's animals</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>Mark for slaughter: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>Release into the wild: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>Remove slaughter/release marks: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>Train {1}: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>Stop training {1}: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>no master</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>Master of {0}: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>Change when they follow their master: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>Marked for slaughter: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>Marked for release: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>Marks removed: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: training {1}</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: no longer training {1}</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: master is now {1}</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: follow settings changed</Rimling.Colony.ChangeAnimalFollow>
+
+</LanguageData>
