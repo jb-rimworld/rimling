@@ -21,6 +21,29 @@ namespace Rimling.Core
         }
     }
 
+    // One wake-up the autopilot scheduled for itself (schedule_wakeup): a time, conditions, or both (whichever comes first).
+    public class SavedWakeup : IExposable
+    {
+        public int id;
+        public string reason = "";
+        public string conditionsJson = "";   // JSON array of {type, value, pawn, def}
+        public string mode = "any";          // any | all
+        public float secondsLeft = -1f;      // real seconds of unpaused play until it fires (-1 = none)
+        public int dueTick = -1;             // game tick when it fires (-1 = none)
+        public int createdTick;
+        public void ExposeData()
+        {
+            if (Scribe.mode == LoadSaveMode.Saving) { reason = XmlSafe.Clean(reason); conditionsJson = XmlSafe.Clean(conditionsJson); }
+            Scribe_Values.Look(ref id, "id");
+            Scribe_Values.Look(ref reason, "reason", "");
+            Scribe_Values.Look(ref conditionsJson, "conditions", "");
+            Scribe_Values.Look(ref mode, "mode", "any");
+            Scribe_Values.Look(ref secondsLeft, "secondsLeft", -1f);
+            Scribe_Values.Look(ref dueTick, "dueTick", -1);
+            Scribe_Values.Look(ref createdTick, "createdTick", 0);
+        }
+    }
+
     // Per-save companion state: conversation, long-term notes, curiosity bookkeeping.
     public class GameComponent_Rimling : GameComponent
     {
@@ -29,6 +52,14 @@ namespace Rimling.Core
         public int wakesToday = 0;
         public int wakesDay = -1;
         public int friendship = 0;            // grows with interactions; cosmetic
+        // Autopilot (round 4): its own hidden notebook for this colony, self-scheduled wake-ups, and when it last took
+        // stock of the colony (orientation) or reviewed its own plans critically.
+        public string notebook = "";
+        public List<SavedWakeup> wakeups = new List<SavedWakeup>();
+        public int wakeupSeq;
+        public int lastOrientationTick = -1;
+        public int lastReviewTick = -1;
+        public int autopilotCycles;
 
         public GameComponent_Rimling(Game game) { }
 
@@ -55,6 +86,15 @@ namespace Rimling.Core
             Scribe_Values.Look(ref wakesToday, "wakesToday", 0);
             Scribe_Values.Look(ref wakesDay, "wakesDay", -1);
             Scribe_Values.Look(ref friendship, "friendship", 0);
+            if (Scribe.mode == LoadSaveMode.Saving) { notebook = XmlSafe.Clean(notebook); wakeups?.RemoveAll(w => w == null); }
+            Scribe_Values.Look(ref notebook, "notebook", "");
+            Scribe_Collections.Look(ref wakeups, "wakeups", LookMode.Deep);
+            Scribe_Values.Look(ref wakeupSeq, "wakeupSeq", 0);
+            Scribe_Values.Look(ref lastOrientationTick, "lastOrientationTick", -1);
+            Scribe_Values.Look(ref lastReviewTick, "lastReviewTick", -1);
+            Scribe_Values.Look(ref autopilotCycles, "autopilotCycles", 0);
+            if (notebook == null) notebook = "";
+            if (wakeups == null) wakeups = new List<SavedWakeup>();
             if (history == null) history = new List<SavedTurn>();
             if (memory == null) memory = "";
             if (Scribe.mode == LoadSaveMode.LoadingVars) memory = XmlSafe.Clean(memory);

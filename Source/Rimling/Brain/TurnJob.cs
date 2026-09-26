@@ -68,6 +68,7 @@ namespace Rimling.Brain
         public HashSet<string> AllowedMutations;
         public ToolTier? TierCap;
         public string FlavorId;                // random wake flavor (Personality) or null
+        public BrainModes.Cycle Cycle;         // autopilot: normal / orientation / review / defence
         public bool IsOffer;                   // a turn the player started by saying yes to a help offer
         // In-process calls of this job carry this turn (never registered in AgentTurnContext, so MCP never binds to
         // it): ToolRegistry applies its policy, action budget and TierCap; tools can tell Rimling's own brain apart.

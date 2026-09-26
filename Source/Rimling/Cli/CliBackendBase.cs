@@ -10,7 +10,7 @@ namespace Rimling.Cli
     // timeouts (paused while a plan card waits for the player) and error mapping.
     public abstract class CliBackendBase : ILlmBackend
     {
-        public const int TurnTimeoutSeconds = 180;
+        public const int TurnTimeoutSeconds = 300;   // without any progress (see TurnClock)
 
         protected readonly CliKind Kind;
         readonly object turnGate = new object();
@@ -190,6 +190,9 @@ namespace Rimling.Cli
                     return Fail(startErr ?? CliText.T("Rimling.Cli.Err.StartFailed", Name, "?"));
                 }
                 resumed = mayResume;
+                // Info level on purpose: the player can check in Player.log which model really runs.
+                RLog.Msg("cli: " + Name + " session " + (resumed ? "resumed" : "started") + " (model " + (string.IsNullOrEmpty(spec.Model) ? "default" : spec.Model)
+                         + ", effort " + (string.IsNullOrEmpty(spec.Effort) ? "default" : spec.Effort) + ")");
                 lock (StateGate)
                 {
                     sessionSystem = system;
@@ -270,6 +273,8 @@ namespace Rimling.Cli
             {
                 lock (StateGate) ResumeId = r.SessionId;
             }
+            RLog.Msg("cli: " + Id + " turn " + (r.Ok ? "ok" : "failed") + " (model " + (r.Model ?? spec.Model ?? "?") + ")"
+                     + " in " + (int)clock.ElapsedMs + " ms, tools=" + r.ToolCalls);
             RLog.Debug("cli: " + Id + " turn " + (r.Ok ? "ok" : "failed") + " in " + (int)clock.ElapsedMs + " ms, tools=" + r.ToolCalls
                        + ", in=" + r.InputTokens + ", out=" + r.OutputTokens + (r.CostKnown ? ", $" + r.CostUsd.ToString("0.0000", System.Globalization.CultureInfo.InvariantCulture) : ""));
             return r;
@@ -441,10 +446,13 @@ namespace Rimling.Cli
 
         protected static LlmResponse Fail(string error) => new LlmResponse { Ok = false, Error = error, CostIsEstimate = true };
 
-        // Turn deadline that pauses while a plan card waits for the player's decision (MCP holds last up to 180 s).
+        // Turn deadline measured from the last sign of progress (turn start, or the last tool call the CLI made through
+        // Rimling's MCP server, AutopilotState.Touch): a big model that thinks long but keeps working is not cut off.
+        // It pauses while a plan card waits for the player's decision (MCP holds last up to 180 s); HardCapMs ends
+        // even a busy turn eventually.
         public sealed class TurnClock
         {
-            const double HardCapMs = 600000;
+            const double HardCapMs = 900000;
             readonly Stopwatch sw = Stopwatch.StartNew();
             readonly double limitMs;
             double pausedMs, lastCheckMs;
@@ -459,7 +467,9 @@ namespace Rimling.Cli
                     double now = sw.Elapsed.TotalMilliseconds;
                     if (PlanPending()) pausedMs += now - lastCheckMs;
                     lastCheckMs = now;
-                    return now - pausedMs > limitMs || now > HardCapMs;
+                    if (now > HardCapMs) return true;
+                    double idle = Math.Min(now - pausedMs, AutopilotState.MsSinceActivity);
+                    return idle > limitMs;
                 }
             }
 

@@ -99,6 +99,7 @@ namespace Rimling.Brain
             try
             {
                 queuedText = null;
+                AutopilotState.ReleaseDangerPause();   // the player takes over (the game stays paused as it is)
                 var job = active;
                 if (job != null)
                 {
@@ -302,17 +303,25 @@ namespace Rimling.Brain
             switch (reason)
             {
                 case WakeReason.Autopilot:
+                {
+                    var cycle = Modes.NextCycle(detail);
                     job = NewJob(TurnKind.Autopilot, backend, fallback);
                     job.Caller = ToolCaller.Autopilot;
                     job.Policy = ToolPolicy.Full;
-                    job.MaxActions = 8;
+                    job.Cycle = cycle;
+                    // Enough room to really play: a turn may make many changes (parallel tool calls), and taking stock or
+                    // reviewing needs many reads first. Big reasoning models also need output room for their thinking.
+                    job.MaxActions = cycle == BrainModes.Cycle.Orientation || cycle == BrainModes.Cycle.Review ? 45 : 30;
+                    job.MaxRounds = Math.Max(job.MaxRounds, cycle == BrainModes.Cycle.Orientation || cycle == BrainModes.Cycle.Review ? 30 : 20);
+                    job.MaxTokens = 8000;
                     job.Temperature = 0.4f;
                     job.Purpose = "autopilot";
                     prompt = Modes.TempActive
-                        ? PromptBuilder.AutopilotPrompt(detail, Modes.TempGoal, Modes.TempSecondsLeft)
-                        : PromptBuilder.AutopilotPrompt(detail);
+                        ? PromptBuilder.AutopilotPrompt(detail, Modes.TempGoal, Modes.TempSecondsLeft, cycle)
+                        : PromptBuilder.AutopilotPrompt(detail, cycle);
                     turns = Math.Min(turns, 6);
                     break;
+                }
                 case WakeReason.Random:
                 {
                     var f = flavor ?? Personality.FromText(detail);
@@ -346,7 +355,10 @@ namespace Rimling.Brain
                     break;
             }
             job.Trigger = detail;
-            job.HistoryUserText = job.Kind == TurnKind.Random ? "[RANDOM]" : "[OBSERVATION] " + BrainText.OneLine(detail, 300);
+            // Autopilot turns: the saved history carries the game time, so a later turn never mistakes an old raid for a new one.
+            job.HistoryUserText = job.Kind == TurnKind.Random ? "[RANDOM]"
+                : job.Kind == TurnKind.Autopilot ? "[AUTOPILOT " + PromptBuilder.GameTimeStamp() + (string.IsNullOrEmpty(detail) ? " regular check]" : "] " + BrainText.OneLine(detail, 300))
+                : "[OBSERVATION] " + BrainText.OneLine(detail, 300);
             BuildMessages(job, prompt, backend.DrivesToolsItself ? Math.Min(turns, 6) : turns);
             Launch(job);
         }
@@ -375,7 +387,7 @@ namespace Rimling.Brain
             job.LanguageName = PromptBuilder.LanguageName();
             var msgs = new List<LlmMessage> { LlmMessage.System(job.SystemPrompt) };
             msgs.AddRange(Store.BuildHistory(historyTurns, 12000));
-            string context = PromptBuilder.BuildContext(Store);
+            string context = PromptBuilder.BuildContext(Store, true, job.Kind == TurnKind.Autopilot);
             ConversationStore.Append(msgs, LlmMessage.User(PromptBuilder.WrapWithContext(promptText, context)));
             job.BaseMessages = msgs;
             job.Messages = AgentLoop.Clone(msgs);
@@ -498,6 +510,7 @@ namespace Rimling.Brain
                 if (policy == ToolPolicy.Full || policy == ToolPolicy.Closing) { res.Add(WithReservedSchema(d)); continue; }
                 if (d.Name == ToolRunner.BatchTool) continue;
                 if (d.Name == ToolRunner.RememberTool) continue;   // lasting notes only in conversations with the player
+                if (d.Name == AutopilotTools.NotebookTool || d.Name == AutopilotTools.WakeupTool) continue;
                 if (d.Name == BrainActionTools.StartTempTool || d.Name == BrainActionTools.StopTempTool) continue;
                 if (!d.Mutates
                     || (policy == ToolPolicy.ReadsPlusPact && d.Name == ToolRunner.PactTool)
@@ -563,6 +576,10 @@ namespace Rimling.Brain
         void OnJobFinished(TurnJob job, TurnOutcome o)
         {
             EndAgentTurn(job);   // also drops the "do all of it" trust of this turn only (never a newer turn's)
+            if (job.Kind == TurnKind.Autopilot && job.Cycle == BrainModes.Cycle.Defence && job == active)
+            {
+                try { Modes.DefenceTurnEnded(); } catch (Exception e) { BrainLog.Exception("defence end", e); }
+            }
             try
             {
                 AccountCost(job);

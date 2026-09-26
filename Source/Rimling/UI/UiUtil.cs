@@ -317,6 +317,7 @@ namespace Rimling.UI
         }
 
         public static void ClearFieldBuffers() { fieldBuffers.Clear(); }
+        public static void ForgetFieldBuffer(string id) { if (id != null) fieldBuffers.Remove(id); }
 
         // Masked secret entry with Show/Hide + Paste. Values are trimmed (keys never contain spaces).
         public static string SecretField(Rect r, string value, ref bool show)

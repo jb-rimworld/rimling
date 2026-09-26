@@ -193,6 +193,7 @@ namespace Rimling.Core
         // MAIN THREAD.
         public static ToolResult Invoke(string name, JsonValue args, ToolContext ctx)
         {
+            AutopilotState.Touch();
             ctx = ctx ?? new ToolContext();
             var prevCap = ambientCap;
             ambientCap = Stricter(prevCap, ctx.Turn?.TierCap);
@@ -259,6 +260,7 @@ namespace Rimling.Core
         // saving, generating a map) the call first waits a few seconds for it to end, then fails with 'unavailable'.
         public static ToolResult InvokeFromWorker(string name, JsonValue args, ToolContext ctx, int timeoutMs = 30000)
         {
+            AutopilotState.Touch();
             var def = Get(name);
             if (def != null && def.ExecuteWorker != null && !(ctx != null && ctx.DryRun && def.Mutates))
             {

@@ -40,6 +40,10 @@ namespace Rimling.Brain
         float saveAccum;                 // real seconds of autopilot since its last own save
         bool saveSlotB;
         float lastDefendNotice = -999f;
+        bool wasFight;                   // for the "fight is over" follow-up
+        string followUpTrigger;          // calm follow-up (fight over): a normal cycle as soon as the brain is free
+        bool orientedThisRun;            // the autopilot took stock since it was switched on (or the game changed)
+        float holdReleaseCheck;
         CompanionMode lastMode = (CompanionMode)(-1);
         readonly List<KeyValuePair<float, double>> autopilotSpend = new List<KeyValuePair<float, double>>();
         readonly Random rng = new Random();
@@ -69,6 +73,7 @@ namespace Rimling.Brain
             capNotified = false;
             autopilotAccum = 0f;
             tempKick = true;                    // first cycle as soon as the brain is free
+            orientedThisRun = false;            // take stock first (a short orientation)
             brain.Presenter.TempAutopilotStarted(minutes, string.IsNullOrWhiteSpace(displayGoal) ? tempGoal : displayGoal.Trim());
         }
 
@@ -104,6 +109,90 @@ namespace Rimling.Brain
             noBackendNotified = false;
             threatHold = false;
             urgentTrigger = null;
+            followUpTrigger = null;
+            orientedThisRun = false;
+            WakeupEngine.QuietUntil = false;
+            WakeupEngine.QuietSeconds = 0f;
+            AutopilotState.ReleaseDangerPause();
+        }
+
+        // ---------- cycle kinds (orientation / review / normal) ----------
+
+        internal enum Cycle { Normal, Orientation, Review, Defence }
+
+        // MAIN THREAD, when an autopilot turn starts: which kind of cycle this one is. Orientation: the first cycle after
+        // the autopilot was switched on (or a new game / other save), or when the colony notebook is still empty - the
+        // model takes stock and writes its notebook. Review: every ~1.5 game days or 12 cycles - it questions its own
+        // plans and changes or cancels what does not work.
+        internal Cycle NextCycle(string trigger)
+        {
+            if (trigger != null && trigger.StartsWith("DANGER")) return Cycle.Defence;
+            var comp = brain.Store.Component;
+            int now = 0;
+            try { now = Find.TickManager.TicksGame; } catch { }
+            if (comp != null) comp.autopilotCycles++;
+            if (!orientedThisRun || comp == null || string.IsNullOrWhiteSpace(comp.notebook))
+            {
+                if (CombatWatcher.AnyFight) return Cycle.Normal;   // take stock after the fight
+                orientedThisRun = true;
+                if (comp != null) { comp.lastOrientationTick = now; comp.lastReviewTick = now; comp.autopilotCycles = 0; }
+                return Cycle.Orientation;
+            }
+            if (!CombatWatcher.AnyFight && (comp.lastReviewTick < 0 || now - comp.lastReviewTick > 90000 || comp.autopilotCycles >= 12))
+            {
+                comp.lastReviewTick = now;
+                comp.autopilotCycles = 0;
+                return Cycle.Review;
+            }
+            return Cycle.Normal;
+        }
+
+        // Danger in autopilot: pause at once, whatever the game's or other mods' auto-pause does, so the model can think.
+        // The pause is held until the model picks a speed (set_time_speed) or the defence turn ends (BrainService).
+        void PauseForDefence()
+        {
+            try
+            {
+                var tm = Find.TickManager;
+                if (tm != null && !tm.Paused) tm.Pause();
+                AutopilotState.HoldForDanger();
+            }
+            catch (Exception e) { BrainLog.Exception("pause for defence", e); }
+        }
+
+        // MAIN THREAD, every slow update while an autopilot runs: keep the danger pause (mods or keys may unpause).
+        void EnforceDangerPause(float dt)
+        {
+            if (!AutopilotState.DangerPauseHold) return;
+            if (!AutopilotRunning) { AutopilotState.ReleaseDangerPause(); return; }
+            // No defence turn waiting or running any more (cancelled, failed, cap reached): let go.
+            if (!brain.Busy && urgentTrigger == null)
+            {
+                holdReleaseCheck += dt;
+                if (holdReleaseCheck > 3f) { AutopilotState.ReleaseDangerPause(); holdReleaseCheck = 0f; }
+                return;
+            }
+            holdReleaseCheck = 0f;
+            try
+            {
+                var tm = Find.TickManager;
+                if (tm != null && !tm.Paused) tm.Pause();
+            }
+            catch { }
+        }
+
+        // The defence turn is over (BrainService): end the hold; if the model forgot to resume, resume at normal speed.
+        internal void DefenceTurnEnded()
+        {
+            if (!AutopilotState.DangerPauseHold) return;
+            AutopilotState.ReleaseDangerPause();
+            holdReleaseCheck = 0f;
+            try
+            {
+                var tm = Find.TickManager;
+                if (tm != null && tm.Paused) tm.CurTimeSpeed = TimeSpeed.Normal;
+            }
+            catch { }
         }
 
         static bool InColony(out bool unpaused)
@@ -135,7 +224,7 @@ namespace Rimling.Brain
             if (s.mode != lastMode)
             {
                 lastMode = s.mode;
-                Reset();
+                Reset();   // also: take stock again when the autopilot is switched on
                 if (!brain.Busy) brain.Presenter.Rest();
             }
 
@@ -174,12 +263,36 @@ namespace Rimling.Brain
             if (s.mode == CompanionMode.Autopilot || tempActive)
             {
                 AutoSave(s, dt);
+                EnforceDangerPause(dt);
+                // A fight just ended: one calm follow-up cycle (undraft, rescue, tend, capture, allow loot, repair).
+                bool fightNow = CombatWatcher.AnyFight;
+                if (wasFight && !fightNow && !threatHold)
+                    followUpTrigger = "The fight is over: no active enemies are left on the map right now. Undraft everyone, rescue and tend the wounded, capture downed " +
+                                      "enemies worth recruiting (if there is a prison bed), allow the loot, repair and rebuild, and put everyone back to work.";
+                wasFight = fightNow;
+                // The model's own wake-ups (time or conditions).
+                string wake = null;
+                try { wake = WakeupEngine.Poll(brain.Store.Component, dt, unpaused); } catch (Exception e) { BrainLog.Exception("wakeups", e); }
+                if (wake != null)
+                {
+                    if (CanWakeNow() && urgentTrigger == null) { autopilotAccum = 0f; if (AutopilotCapReached(s)) OnAutopilotCapReached(); else brain.Wake(WakeReason.Autopilot, wake); return; }
+                    followUpTrigger = followUpTrigger == null ? wake : followUpTrigger + " Also: " + wake;
+                }
                 // A danger arrived while the brain was busy: handle it first.
                 if (urgentTrigger != null && threatHold) urgentTrigger = null;   // "pause on danger": the player takes over
                 if (urgentTrigger != null && CanWakeNow())
                 {
                     string trig = urgentTrigger;
                     urgentTrigger = null;
+                    autopilotAccum = 0f;
+                    if (AutopilotCapReached(s)) OnAutopilotCapReached();
+                    else brain.Wake(WakeReason.Autopilot, trig);
+                    return;
+                }
+                if (followUpTrigger != null && urgentTrigger == null && CanWakeNow())
+                {
+                    string trig = followUpTrigger;
+                    followUpTrigger = null;
                     autopilotAccum = 0f;
                     if (AutopilotCapReached(s)) OnAutopilotCapReached();
                     else brain.Wake(WakeReason.Autopilot, trig);
@@ -202,6 +315,14 @@ namespace Rimling.Brain
                     float interval = tempActive ? TempInterval(s) : Math.Max(20f, s.autopilotSeconds);
                     if (CombatWatcher.AnyFight) interval = Math.Min(interval, 25f);
                     else if (!unpaused) interval = Math.Max(60f, interval);
+                    // The model scheduled its own wake-ups and asked for quiet meanwhile (max 15 min, never in a fight).
+                    if (WakeupEngine.QuietUntil && !CombatWatcher.AnyFight)
+                    {
+                        WakeupEngine.QuietSeconds += dt;
+                        if (WakeupEngine.QuietSeconds < 900f) { autopilotAccum = 0f; return; }
+                        WakeupEngine.QuietUntil = false;
+                        WakeupEngine.QuietSeconds = 0f;
+                    }
                     autopilotAccum += dt;
                     if (autopilotAccum >= interval)
                     {
@@ -236,7 +357,14 @@ namespace Rimling.Brain
             if (tempActive)
             {
                 bool urgent = sig.Kind == SignalKind.ThreatArrived || sig.Kind == SignalKind.CombatStarted || sig.Kind == SignalKind.ColonistDowned;
-                if (!urgent && sig.Severity < 2) return;
+                if (urgent)
+                {
+                    urgentTrigger = "DANGER: " + BrainText.OneLine(sig.Text ?? sig.Kind.ToString(), 200);
+                    if (sig.Kind != SignalKind.ColonistDowned || CombatWatcher.AnyFight) PauseForDefence();
+                    brain.AbortCalmAutopilot();
+                    return;
+                }
+                if (sig.Severity < 2) return;
             }
             else
             {
@@ -250,6 +378,7 @@ namespace Rimling.Brain
                     (sig.Kind == SignalKind.ThreatArrived || sig.Kind == SignalKind.CombatStarted || sig.Kind == SignalKind.ColonistDowned))
                 {
                     urgentTrigger = "DANGER: " + BrainText.OneLine(sig.Text ?? sig.Kind.ToString(), 200);
+                    if (sig.Kind != SignalKind.ColonistDowned || CombatWatcher.AnyFight) PauseForDefence();
                     // A calm cycle still running would delay the defence by minutes: stop it (its finished actions stay).
                     brain.AbortCalmAutopilot();
                     float t = Now;

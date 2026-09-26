@@ -55,7 +55,7 @@
   <Rimling.Cli.Err.StartFailed>{0} ließ sich nicht starten ({1}).</Rimling.Cli.Err.StartFailed>
   <Rimling.Cli.Err.Crashed>{0} hat sich unerwartet beendet. Rimling startet es bei deiner nächsten Nachricht neu.</Rimling.Cli.Err.Crashed>
   <Rimling.Cli.Err.Backoff>{0} beendet sich immer wieder. Rimling probiert es in {1} Sekunden erneut.</Rimling.Cli.Err.Backoff>
-  <Rimling.Cli.Err.Timeout>{0} hat zu lange für die Antwort gebraucht (mehr als {1} Sekunden).</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.Timeout>{0} kam über {1} Sekunden nicht weiter (keine Antwort, kein Werkzeug), darum habe ich die Runde abgebrochen.</Rimling.Cli.Err.Timeout>
   <Rimling.Cli.Err.Cancelled>Abgebrochen.</Rimling.Cli.Err.Cancelled>
   <Rimling.Cli.Err.Busy>{0} ist noch mit der vorherigen Nachricht beschäftigt.</Rimling.Cli.Err.Busy>
   <Rimling.Cli.Err.NotSignedIn>{0} ist nicht angemeldet. Öffne Rimlings Einstellungen und klick auf „Anmelden“.</Rimling.Cli.Err.NotSignedIn>

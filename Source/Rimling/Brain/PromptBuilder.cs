@@ -91,6 +91,9 @@ namespace Rimling.Brain
               .Append("- Starting a new colony: scenario -> storyteller and difficulty -> world generation -> choose a landing site -> create or reroll starting pawns -> start. ")
               .Append("With Ideology the ideoligion editor comes before the world; with Biotech the xenotype editor is reachable from the pawn page.\n")
               .Append("- Time: 1 day = 60,000 ticks; a quadrum is 15 days; a year has 4 quadrums. Mood below the break threshold causes mental breaks.\n");
+            bool autopilot = false;
+            try { autopilot = (s != null && s.mode == CompanionMode.Autopilot) || (BrainModule.Service?.Modes?.TempActive ?? false); } catch { }
+            if (autopilot) sb.Append(AutopilotPlaybook.Text);
             return sb.ToString();
         }
 
@@ -104,7 +107,7 @@ namespace Rimling.Brain
                 case ApprovalMode.AlwaysAsk:
                     sb.Append("- Every change you make while talking with the player is first shown to them as an approval card; the game handles that. ")
                       .Append("Put related changes into ONE response so the player gets one card. If a card is declined, accept it kindly and do not retry.\n")
-                      .Append("- In [AUTOPILOT] turns you act on your own; set \"confirm\": true only on changes you are unsure the player would want.\n");
+                      .Append("- In [AUTOPILOT] turns you act on your own: nothing asks the player, \"confirm\" is ignored.\n");
                     break;
                 case ApprovalMode.AlwaysAllow:
                     sb.Append("- Your changes run right away without asking the player (\"confirm\" is ignored). So be careful: when a request is vague or ")
@@ -118,7 +121,7 @@ namespace Rimling.Brain
                       .Append("'draft everyone' is explicit: just do it. 'create a game for me' or 'build me a base' is vague and big: go step by step, ask about the ")
                       .Append("important choices in the chat, or set confirm on the big steps. Removing, dismantling or killing things, or spending most of the ")
                       .Append("colony's silver, when the player did not ask for exactly that: confirm.\n")
-                      .Append("- In [AUTOPILOT] turns you act on your own; set confirm only for changes you are unsure the player would want.\n")
+                      .Append("- In [AUTOPILOT] turns you act on your own: nothing asks the player, \"confirm\" is ignored.\n")
                       .Append("- If a card is declined, accept it kindly and do not retry.\n");
                     break;
             }
@@ -151,7 +154,7 @@ namespace Rimling.Brain
 
         // ---------- dynamic context (end of the newest user message) ----------
 
-        public static string BuildContext(ConversationStore store, bool includeMemory = true)
+        public static string BuildContext(ConversationStore store, bool includeMemory = true, bool autopilotTurn = false)
         {
             var sb = new StringBuilder(1024);
             try { AppendScreen(sb); } catch (Exception e) { BrainLog.Exception("ctx screen", e); }
@@ -173,6 +176,12 @@ namespace Rimling.Brain
                 double trust = PlanBroker.TrustSecondsLeft;
                 if (trust > 0 && s != null && s.approvalMode != ApprovalMode.AlwaysAllow)
                     sb.Append("The player approved all your changes for about ").Append(BrainText.Inv(trust / 60.0, "0.#")).Append(" more minutes (no approval cards until then).\n");
+                // Chat while an autopilot runs: the model knows its own plan (the player may ask about it).
+                if (!autopilotTurn && modes != null && modes.AutopilotRunning && store != null)
+                {
+                    string nb = (store.Component?.notebook ?? "").Trim();
+                    if (nb.Length > 0) sb.Append("Your autopilot notebook for this colony (your own notes; tell the player about your plan if asked):\n").Append(BrainText.Trunc(nb, 1500)).Append('\n');
+                }
                 string secrets = SecretReveals.ContextLine();
                 if (secrets != null) sb.Append(secrets).Append('\n');
             }
@@ -284,7 +293,7 @@ namespace Rimling.Brain
             if (!string.IsNullOrEmpty(line)) sb.Append(line).Append('\n');
         }
 
-        static float FoodDays(Map map)
+        internal static float FoodDays(Map map)
         {
             try
             {
@@ -372,50 +381,156 @@ namespace Rimling.Brain
             }
         }
 
-        public static string AutopilotPrompt(string trigger)
+        public static string AutopilotPrompt(string trigger, BrainModes.Cycle cycle = BrainModes.Cycle.Normal)
         {
             var sb = new StringBuilder();
-            sb.Append("[AUTOPILOT] You are playing this colony for the player. Check the situation with read tools, then make the most useful changes now ")
-              .Append("(max 8 actions) using tools, and report what you did in one short sentence. Respect the player's saved notes. ")
-              .Append("If nothing needs doing, reply exactly [silent].");
-            AppendAutopilotSituation(sb, trigger);
-            if (!string.IsNullOrEmpty(trigger)) sb.Append(" Trigger: ").Append(BrainText.OneLine(trigger, 300)).Append('.');
+            sb.Append("[AUTOPILOT] You are playing this colony for the player. ");
+            AppendCycleTask(sb, cycle);
+            AppendAutopilotSituation(sb, trigger, cycle);
+            if (!string.IsNullOrEmpty(trigger)) sb.Append("\nTrigger (new, just now): ").Append(BrainText.OneLine(trigger, 400)).Append('.');
             return sb.ToString();
         }
 
         // Temporary autopilot: the player asked Rimling to take over for a while, toward a goal.
-        public static string AutopilotPrompt(string trigger, string goal, float secondsLeft)
+        public static string AutopilotPrompt(string trigger, string goal, float secondsLeft, BrainModes.Cycle cycle = BrainModes.Cycle.Normal)
         {
             var sb = new StringBuilder();
             sb.Append("[AUTOPILOT] The player asked you to take over for a while (about ").Append(BrainText.Inv(Math.Max(0f, secondsLeft) / 60f, "0.#"))
               .Append(" minutes of play left). ");
             if (!string.IsNullOrEmpty(goal)) sb.Append("Goal: ").Append(BrainText.OneLine(goal, 300)).Append(". ");
             else sb.Append("Goal: look after the colony. ");
-            sb.Append("Check the situation with read tools, then make the most useful changes for this goal now (max 8 actions) using tools, and report what ")
-              .Append("you did in one short sentence. Respect the player's saved notes. When the goal is reached, call stop_temporary_autopilot with a short reason. ")
-              .Append("If nothing needs doing right now, reply exactly [silent].");
-            AppendAutopilotSituation(sb, trigger);
-            if (!string.IsNullOrEmpty(trigger)) sb.Append(" Trigger: ").Append(BrainText.OneLine(trigger, 300)).Append('.');
+            sb.Append("When the goal is reached, call stop_temporary_autopilot with a short reason. ");
+            AppendCycleTask(sb, cycle);
+            AppendAutopilotSituation(sb, trigger, cycle);
+            if (!string.IsNullOrEmpty(trigger)) sb.Append("\nTrigger (new, just now): ").Append(BrainText.OneLine(trigger, 400)).Append('.');
             return sb.ToString();
         }
 
-        // Fight and pause state for autopilot turns (main thread): the autopilot defends the colony itself and keeps
-        // the game running at a sensible speed.
-        static void AppendAutopilotSituation(StringBuilder sb, string trigger)
+        static void AppendCycleTask(StringBuilder sb, BrainModes.Cycle cycle)
+        {
+            switch (cycle)
+            {
+                case BrainModes.Cycle.Orientation:
+                    sb.Append("[ORIENTATION] The autopilot just started (or this colony is new to you). Take your time this turn: get to know the colony ")
+                      .Append("before acting - get_overview, get_colonists (skills, passions, traits), get_environment (map, season, growing days, storage), ")
+                      .Append("get_alerts, get_research, get_work_table, get_bills, list_areas, and list_mods / get_mod_info for the large or unknown mods that ")
+                      .Append("matter. Then WRITE your colony notebook (notebook write, scope colony): colonists and roles, map and season situation, useful ")
+                      .Append("mods and how you will use them, dangers, and a concrete plan for the next days (priorities, what to build where). If the notebook ")
+                      .Append("already has content, check it against reality and rewrite it. Then start the plan: make the most important changes now ")
+                      .Append("(many at once), set a wake-up if useful, and report in one or two short sentences.");
+                    break;
+                case BrainModes.Cycle.Review:
+                    sb.Append("[REVIEW] Time to question your own plans critically. Compare your notebook with the colony as it is now: what worked, ")
+                      .Append("what did not (stuck or unreachable blueprints, bills nobody does, idle or overworked colonists, bad moods, wrong zones or ")
+                      .Append("areas, animals, prisoners, missing storage/freezer/defenses, the season ahead)? Check all functions you have used and the ones ")
+                      .Append("you have not used yet (schedules, policies, animals, prisoners, floors, mining, bills). Fix the worst problems now - change, ")
+                      .Append("cancel or deconstruct what does not work - update the notebook, and if you learned something general, add one lesson ")
+                      .Append("(notebook append, scope lessons). Report in one or two short sentences.");
+                    break;
+                case BrainModes.Cycle.Defence:
+                    sb.Append("DANGER - the game is paused for you. Think, give all combat orders in this turn, then resume with set_time_speed normal. ")
+                      .Append("Report in one short sentence.");
+                    break;
+                default:
+                    sb.Append("Check the situation (cheap reads; your notebook and the alerts below), then make the most useful changes now - usually several ")
+                      .Append("at once - and report what you did in one short sentence. Follow up your plan. If truly nothing needs doing, reply exactly [silent].");
+                    break;
+            }
+            sb.Append(" Respect the player's saved notes. Never ask the player questions - decide.");
+        }
+
+        // Game date for history entries ("day 12, 14h").
+        public static string GameTimeStamp()
+        {
+            try
+            {
+                var map = Find.CurrentMap;
+                int ticks = Find.TickManager.TicksAbs;
+                float lon = map != null ? Find.WorldGrid.LongLatOf(map.Tile).x : 0f;
+                return "day " + (GenDate.DaysPassed + 1) + ", " + GenDate.HourOfDay(ticks, lon) + "h";
+            }
+            catch { return "earlier"; }
+        }
+
+        // Live situation for autopilot turns (main thread): fight state, pause, environment, notebook, lessons, wake-ups.
+        static void AppendAutopilotSituation(StringBuilder sb, string trigger, BrainModes.Cycle cycle)
         {
             bool fight = false, paused = false;
+            int hostiles = -1;
             try { fight = CombatWatcher.AnyFight; } catch { }
             try { paused = Find.TickManager != null && Find.TickManager.Paused; } catch { }
+            try
+            {
+                var map = Find.CurrentMap;
+                if (map != null)
+                {
+                    hostiles = 0;
+                    foreach (var p in map.mapPawns.AllPawnsSpawned)
+                        if (p != null && !p.Dead && !p.Downed && p.HostileTo(Faction.OfPlayer) && GenHostility.IsActiveThreatToPlayer(p)) hostiles++;
+                }
+            }
+            catch { hostiles = -1; }
+            sb.Append("\n[SITUATION]");
+            if (hostiles >= 0)
+                sb.Append("\n- Active enemies on this map right now: ").Append(hostiles)
+                  .Append(hostiles == 0 ? " (no fight now - raids mentioned earlier in the conversation are OVER)." : ".");
             if (fight || (trigger != null && trigger.StartsWith("DANGER")))
-                sb.Append(" DANGER: defend the colony now. get_combat_state first; draft_all who can fight (or draft the best fighters), then take_cover ")
-                  .Append("near the enemies' approach or attack the most dangerous enemy; keep non-fighters safe; rescue and tend downed colonists. ")
-                  .Append("Set the game to normal speed during the fight. When no enemies are left, undraft_all and send everyone back to work.");
-            else if (paused)
-                sb.Append(" The game is paused. If nothing needs the player's own decision (an open question or letter only they should answer), ")
-                  .Append("resume it with set_time_speed.");
-            sb.Append(" Zoning is your call: allowed areas (manage_area, set_allowed_area), the home area and play settings (set_play_settings) when they help the colony. ")
-              .Append(" Keep the game running at a sensible speed with set_time_speed (fast or superfast when calm, normal in fights). ")
-              .Append("Rimling saves the autopilot game automatically.");
+                sb.Append("\n- FIGHT: get_combat_state first; draft who can fight, take cover near the enemies' approach or attack the most dangerous enemy; ")
+                  .Append("keep non-fighters safe inside; rescue and tend downed colonists. Normal speed during the fight; pause whenever you need to think. ")
+                  .Append("When no enemies are left, undraft_all and send everyone back to work.");
+            else if (paused && !AutopilotState.DangerPauseHold)
+                sb.Append("\n- The game is paused. Unless an open question or letter needs the player's own decision, resume it with set_time_speed.");
+            try
+            {
+                if (ToolRegistry.Get("get_environment") != null)
+                {
+                    var r = ToolRegistry.Invoke("get_environment", JsonValue.NewObject().Set("brief", true), new ToolContext { Caller = ToolCaller.Autopilot });
+                    if (r != null && r.Ok && !string.IsNullOrWhiteSpace(r.Text)) sb.Append("\n- Environment: ").Append(BrainText.Trunc(r.Text.Trim(), 700));
+                }
+            }
+            catch (Exception e) { BrainLog.Exception("ctx environment", e); }
+            AppendAlertDetails(sb);
+            var comp = BrainModule.Service?.Store?.Component;
+            string wk = AutopilotTools.ContextLine(comp);
+            if (wk != null) sb.Append("\n- ").Append(BrainText.Trunc(wk, 600));
+            if (comp != null)
+            {
+                string nb = (comp.notebook ?? "").Trim();
+                sb.Append("\n[YOUR COLONY NOTEBOOK]\n").Append(nb.Length == 0 ? "(empty - write it with notebook)" : BrainText.Trunc(nb, AutopilotTools.ColonyNotebookCap));
+            }
+            string lessons = AutopilotTools.ReadLessons().Trim();
+            if (lessons.Length > 0)
+            {
+                if (lessons.Length > 2500) lessons = "..." + lessons.Substring(lessons.Length - 2500);
+                sb.Append("\n[LESSONS FROM EARLIER GAMES]\n").Append(lessons);
+            }
+        }
+
+        // All active alerts with their priority (the context line only lists a few labels).
+        static void AppendAlertDetails(StringBuilder sb)
+        {
+            try
+            {
+                if (!(Find.UIRoot is UIRoot_Play)) return;
+                var readout = Find.Alerts;
+                if (readout == null) return;
+                if (activeAlertsRef == null) activeAlertsRef = AccessTools.FieldRefAccess<AlertsReadout, List<Alert>>("activeAlerts");
+                var list = activeAlertsRef(readout);
+                if (list == null || list.Count == 0) { sb.Append("\n- Alerts: none."); return; }
+                var parts = new List<string>();
+                for (int i = 0; i < list.Count && parts.Count < 15; i++)
+                {
+                    var al = list[i];
+                    string l = null;
+                    try { l = al?.Label; } catch { }
+                    if (string.IsNullOrEmpty(l)) continue;
+                    string pri = "";
+                    try { if (al.Priority == AlertPriority.Critical) pri = " (critical)"; else if (al.Priority == AlertPriority.High) pri = " (high)"; } catch { }
+                    parts.Add(BrainText.OneLine(l.StripTags(), 60) + pri);
+                }
+                sb.Append("\n- Alerts (hints to check, fix what matters): ").Append(string.Join("; ", parts.ToArray())).Append('.');
+            }
+            catch (Exception e) { BrainLog.Exception("ctx alerts", e); }
         }
 
         // Used when a turn must end without further tool use (declined plan, round limit).

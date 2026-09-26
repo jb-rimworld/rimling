@@ -458,7 +458,19 @@ namespace Rimling.UI
             {
                 List<FloatMenuOption> opts = null;
                 try { opts = menu(); } catch (Exception e) { UiLog.Warn("cli choice menu", e); }
-                if (opts != null && opts.Count > 0) Find.WindowStack.Add(new FloatMenu(opts));
+                if (opts != null && opts.Count > 0)
+                {
+                    // A focused text field next to the button keeps its own edit buffer and would write the OLD value back
+                    // on the next frame (the choice seemed not to stick): drop the focus and the buffer when a choice is made.
+                    foreach (var opt in opts)
+                    {
+                        var act = opt.action;
+                        if (act == null) continue;
+                        opt.action = () => { try { GUI.FocusControl(null); GUIUtility.keyboardControl = 0; } catch { } ForgetFieldBuffer(fieldId); act(); };
+                    }
+                    GUI.FocusControl(null);
+                    Find.WindowStack.Add(new FloatMenu(opts));
+                }
             }
             var fR = new Rect(btnR.xMax + 8f, r.y, r.xMax - btnR.xMax - 8f, r.height);
             string v = value ?? "";

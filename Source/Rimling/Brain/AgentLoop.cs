@@ -98,6 +98,18 @@ namespace Rimling.Brain
                             "reply with the final short message for the player in " + job.LanguageName + " (you may repeat your last message)."));
                         continue;
                     }
+                    // Autopilot: a turn that changed only one or two things usually stopped too early (big models especially).
+                    if (job.Kind == TurnKind.Autopilot && job.Policy == ToolPolicy.Full && job.ActionsDone > 0 && job.ActionsDone < 3
+                        && job.ContinueNudges < 1 && job.RoundsUsed < maxRounds - 2 && job.Cycle != BrainModes.Cycle.Defence && !job.Token.IsCancellationRequested)
+                    {
+                        job.ContinueNudges++;
+                        job.Messages.Add(LlmMessage.Assistant(resp.Text ?? ""));
+                        job.Messages.Add(LlmMessage.User("[SELF-CHECK] You changed only " + job.ActionsDone + " thing(s) this turn. Look at the alerts, your notebook plan " +
+                            "and the colony once more: is there anything else that would clearly help now (work, bills, zones, building, research, animals, " +
+                            "prisoners, a wake-up, a notebook update)? If yes, do it NOW with several parallel tool calls. Otherwise reply with your final short " +
+                            "report in " + job.LanguageName + "."));
+                        continue;
+                    }
                     return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
                 }
 

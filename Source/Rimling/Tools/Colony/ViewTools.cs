@@ -102,6 +102,8 @@ namespace Rimling.Tools.Colony
         {
             var err = PlanSpeed(a, out var speed);
             if (err != null) return err;
+            // The autopilot's own danger pause ends as soon as someone (the model) chooses a running speed.
+            if (speed != TimeSpeed.Paused) AutopilotState.ReleaseDangerPause();
             var tm = Find.TickManager;
             var old = tm.CurTimeSpeed;
             if (old == speed)

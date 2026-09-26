@@ -27,7 +27,7 @@ namespace Rimling.Core
         //           AgentTurn: pass turn.Caller); ToolCaller.Mcp = external MCP client; User = the player (never asks).
         //   confirmRequested: the model set the reserved argument "confirm": true (ToolRegistry.StripReserved).
         // Rules: not mutating → no. AlwaysAllow → no. Own brain with active trust → no. Autopilot (an explicit opt-in to
-        // act) → only when the model itself asked (confirmRequested). AlwaysAsk → yes. Auto → only when confirmRequested.
+        // act on its own) → never: the player chose to let it play, so no approval cards interrupt it. AlwaysAsk → yes. Auto → only when confirmRequested.
         // apply_actions: callers check its inner items (it is Mutates=true only as a container).
         public static bool NeedsApproval(ToolDef def, ToolCaller caller, bool confirmRequested = false)
         {
@@ -38,7 +38,7 @@ namespace Rimling.Core
             var mode = s.approvalMode;
             if (mode == ApprovalMode.AlwaysAllow) return false;
             if (IsOwnBrain(caller) && TrustActive) return false;
-            if (caller == ToolCaller.Autopilot) return confirmRequested;
+            if (caller == ToolCaller.Autopilot) return false;
             if (mode == ApprovalMode.AlwaysAsk) return true;
             return confirmRequested;   // Auto
         }
