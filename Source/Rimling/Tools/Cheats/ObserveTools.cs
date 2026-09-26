@@ -19,7 +19,7 @@ namespace Rimling.Tools.Cheats
         static readonly string[] Categories =
         {
             "incident", "quest", "item", "weapon", "apparel", "pawn_kind", "xenotype", "gene", "weather",
-            "game_condition", "disease", "mental_state", "inspiration", "trait", "skill", "factor", "faction", "research", "building", "recipe", "any"
+            "game_condition", "disease", "mental_state", "inspiration", "trait", "skill", "factor", "faction", "research", "building", "storage", "recipe", "any"
         };
 
         public static void Register()
@@ -33,7 +33,7 @@ namespace Rimling.Tools.Cheats
                 Mutates = false,
                 Description = "List concrete, currently-loaded game content in one category (includes modded content), so you know exact defNames before calling a cheat tool. " +
                               "Supports paging via offset+limit for large categories. Optional mod = only content added by that mod (packageId or name, see list_mods); " +
-                              "with mod the category may be left out (= any: every def the mod adds, with its type). building = things you can place with place_blueprints, recipe = bills for add_bill. " +
+                              "with mod the category may be left out (= any: every def the mod adds, with its type). building = things you can place with place_blueprints, storage = storage buildings incl. mod storage (stacks capacity, whether researched), recipe = bills for add_bill. " +
                               "Categories: " + string.Join(", ", Categories) + ".",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{" +
                     "\"category\":{\"type\":\"string\",\"enum\":[" + string.Join(",", Categories.Select(c => "\"" + c + "\"")) + "]}," +
@@ -98,6 +98,11 @@ namespace Rimling.Tools.Cheats
                 case "building":
                     foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.category == ThingCategory.Building && t.designationCategory != null && !t.IsFrame && !t.IsBlueprint))
                         if (M(d) && (F(d.defName) || F(d.label))) res.Add(d.defName + " (" + d.label + ") [" + d.designationCategory.defName + "]");
+                    break;
+                case "storage":
+                    foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(t => t.designationCategory != null && Rimling.Tools.Colony.EnvironmentTools.IsStorageBuilding(t)))
+                        if (M(d) && (F(d.defName) || F(d.label)))
+                            res.Add(Rimling.Tools.Colony.EnvironmentTools.StorageDefLine(d) + (d.IsResearchFinished ? "" : " [needs research]"));
                     break;
                 case "recipe":
                     foreach (var d in DefDatabase<RecipeDef>.AllDefsListForReading)
