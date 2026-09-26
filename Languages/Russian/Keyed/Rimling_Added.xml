@@ -53,4 +53,66 @@
   <Rimling.Colony.PS_showLearningHelper>Помощник обучения</Rimling.Colony.PS_showLearningHelper>
   <Rimling.Colony.PS_lockNorthUp>Север всегда сверху</Rimling.Colony.PS_lockNorthUp>
   <Rimling.Colony.PS_showTerrainAffordanceOverlay>Отображение несущей способности</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+  <Rimling.Colony.KindReading>чтение</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>снаряжение (CE)</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>Посмотреть правила: {0}</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>Создать правило '{1}' ({0}) как копию '{2}'</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>Новое правило '{1}' ({0}, копия '{2}')</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>Вернуть старые правила и удалить новое</Rimling.Colony.UndoPolicyCreated>
+  <Rimling.Colony.PreviewPawnOptionsReport>Посмотреть реакцию на врагов и настройки лечения</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: при угрозе '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: лечение '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: разрешить самолечение</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: запретить самолечение</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>Лечение по умолчанию для {0}: '{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>Нечего менять</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: реакция на врагов {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: лечение {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: самолечение разрешено</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: самолечение выключено</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>Лечение по умолчанию для {0}: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>поселенцы</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>пленники</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>рабы</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>животные поселения</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>дружественные фракции</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>нейтральные фракции</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>враждебные фракции</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>люди без фракции</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>дикие животные</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>сущности</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>гули</Rimling.Colony.CareGroup_ghouls>
+  <Rimling.Colony.PreviewAnimalList>Посмотреть животных поселения</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>Пометить на убой: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>Отпустить на волю: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>Снять метки убоя/освобождения: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>Обучить {1}: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>Прекратить обучение {1}: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>нет хозяина</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>Хозяин {0}: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>Изменить, когда они следуют за хозяином: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>Помечено на убой: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>Помечено на освобождение: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>Метки сняты: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: обучение {1}</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: больше не обучается навыку {1}</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: хозяин теперь {1}</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: настройки следования изменены</Rimling.Colony.ChangeAnimalFollow>
+  <Rimling.Colony.PreviewPrisonersList>Посмотреть пленников</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>Режим содержания для {0}: {1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>Отключить '{1}' для {0}</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>Назначить кровати ({0}) {1}</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>для пленников</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>для поселенцев</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>для рабов</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>Захватить {0}</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>Режим содержания для {0}: {1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>'{1}' отключено для {0}</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>Кровати ({0}) теперь {1}</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>Приказ захватить: {0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>Отменить захват</Rimling.Colony.UndoCapture>
+  <Rimling.Colony.PreviewMineResource>Добыть {0} ({1} клеток)</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>Осторожно: часть находится под толщей горы (держи опоры для крыши, могут появиться жуки).</Rimling.Colony.WarnThickRoof>
+  <Rimling.UI.Behaviour.AutopilotCheats>Автопилот может читерить (спавнить предметы, лечить, вызывать события) — выкл = играет честно</Rimling.UI.Behaviour.AutopilotCheats>
+  <Rimling.UI.Behaviour.AutopilotCheatsTip>Имеет значение, только если уровень разрешений допускает читы. Выкл: автопилот играет как обычный игрок, даже если ты разрешил читы для своих запросов.</Rimling.UI.Behaviour.AutopilotCheatsTip>
 </LanguageData>

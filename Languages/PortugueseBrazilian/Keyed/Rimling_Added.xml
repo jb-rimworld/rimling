@@ -53,4 +53,66 @@
   <Rimling.Colony.PS_showLearningHelper>Auxiliar de aprendizado</Rimling.Colony.PS_showLearningHelper>
   <Rimling.Colony.PS_lockNorthUp>Travar norte para cima</Rimling.Colony.PS_lockNorthUp>
   <Rimling.Colony.PS_showTerrainAffordanceOverlay>Visão de suporte do terreno</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+  <Rimling.Colony.KindReading>leitura</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>equipamento</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>Conferir as políticas de {0}</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>Criar a política de {0} '{1}' como uma cópia de '{2}'.</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>Nova política de {0} '{1}' (cópia de '{2}')</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>Restaurar as políticas antigas e remover a nova</Rimling.Colony.UndoPolicyCreated>
+  <Rimling.Colony.PreviewPawnOptionsReport>Conferir configurações de hostilidade e cuidados médicos</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: resposta a inimigos '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: cuidados médicos '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: permitir autotratamento</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: sem autotratamento</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>Cuidados médicos padrão para {0}: '{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>Nada para alterar</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: resposta a inimigos {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: cuidados médicos {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: autotratamento permitido</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: autotratamento desativado</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>Cuidados médicos padrão para {0}: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>colonos</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>prisioneiros</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>escravos</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>animais da colônia</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>facções aliadas</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>facções neutras</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>facções hostis</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>pessoas sem facção</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>animais selvagens</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>entidades</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>carniçais</Rimling.Colony.CareGroup_ghouls>
+  <Rimling.Colony.PreviewAnimalList>Dar uma olhada nos animais da colônia</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>Marcar para abate: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>Soltar na natureza: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>Remover marcação de abate/soltura: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>Treinar {1}: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>Parar de treinar {1}: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>sem mestre</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>Mestre de {0}: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>Mudar quando seguem o mestre: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>Marcado para abate: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>Marcado para soltura: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>Marcações removidas: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: treinando {1}</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: parou de treinar {1}</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: o mestre agora é {1}</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: configurações de seguir alteradas</Rimling.Colony.ChangeAnimalFollow>
+  <Rimling.Colony.PreviewPrisonersList>Dar uma olhada nos prisioneiros</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>Modo de prisioneiro para {0}: {1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>Desativar '{1}' para {0}</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>Definir {0} cama(s) {1}</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>para prisioneiros</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>para colonos</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>para escravos</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>Capturar {0}</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>Modo de prisioneiro para {0}: {1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>'{1}' desativado para {0}</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>{0} cama(s) agora são {1}</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>Captura ordenada: {0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>Cancelar a captura</Rimling.Colony.UndoCapture>
+  <Rimling.Colony.PreviewMineResource>Minerar {0} ({1} células)</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>Cuidado: uma parte está sob teto de montanha (mantenha o teto bem sustentado; infestações podem surgir).</Rimling.Colony.WarnThickRoof>
+  <Rimling.UI.Behaviour.AutopilotCheats>O piloto automático pode trapacear (gerar itens, curar, eventos) – desativado = joga limpo</Rimling.UI.Behaviour.AutopilotCheats>
+  <Rimling.UI.Behaviour.AutopilotCheatsTip>Só faz diferença quando o nível de permissão permite trapaças. Desativado: o piloto automático joga como um jogador normal, mesmo se você tiver permitido trapaças para seus próprios pedidos.</Rimling.UI.Behaviour.AutopilotCheatsTip>
 </LanguageData>

@@ -53,4 +53,66 @@
   <Rimling.Colony.PS_showLearningHelper>學習助手</Rimling.Colony.PS_showLearningHelper>
   <Rimling.Colony.PS_lockNorthUp>鎖定北方朝上</Rimling.Colony.PS_lockNorthUp>
   <Rimling.Colony.PS_showTerrainAffordanceOverlay>顯示地形支撐力</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+  <Rimling.Colony.KindReading>閱讀</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>裝備配備</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>查看 {0} 方針</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>建立 {0} 方針 '{1}'（複製自 '{2}'）。</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>新增 {0} 方針 '{1}'（複製自 '{2}'）</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>恢復舊方針並移除新增的方針</Rimling.Colony.UndoPolicyCreated>
+  <Rimling.Colony.PreviewPawnOptionsReport>查看遇敵反應與醫療護理設定</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}：遇敵反應 '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}：醫療護理 '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}：允許自我照護</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}：禁止自我照護</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>{0} 的預設醫療護理：'{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>沒有需要更改的項目</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}：遇敵反應 {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}：醫療護理 {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}：已允許自我照護</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}：已關閉自我照護</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>{0} 的預設醫療護理：{1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>殖民者</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>囚犯</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>奴隸</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>殖民地動物</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>友好派系</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>中立派系</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>敵對派系</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>無派系人員</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>野生動物</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>實體</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>食屍鬼</Rimling.Colony.CareGroup_ghouls>
+  <Rimling.Colony.PreviewAnimalList>查看殖民地的動物</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>標記屠宰：{0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>野放回大自然：{0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>移除屠宰／野放標記：{0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>訓練 {1}：{0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>停止訓練 {1}：{0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>無主人</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>{0} 的主人：{1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>更改跟隨主人的時機：{0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>已標記屠宰：{0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>已標記野放：{0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>已移除標記：{0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}：開始訓練 {1}</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}：不再訓練 {1}</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}：主人現在是 {1}</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}：已更改跟隨設定</Rimling.Colony.ChangeAnimalFollow>
+  <Rimling.Colony.PreviewPrisonersList>查看囚犯</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>{0} 的囚犯模式：{1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>關閉 {0} 的 '{1}'</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>將 {0} 張床設為 {1}</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>囚犯專用</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>殖民者專用</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>奴隸專用</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>逮捕 {0}</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>{0} 的囚犯模式：{1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>已關閉 {0} 的 '{1}'</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>{0} 張床現已設為 {1}</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>已下達逮捕指令：{0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>取消逮捕</Rimling.Colony.UndoCapture>
+  <Rimling.Colony.PreviewMineResource>開採 {0}（{1} 格）</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>小心：部分區域位於厚岩頂下方（記得做好屋頂支撐，否則可能引發蟲襲）。</Rimling.Colony.WarnThickRoof>
+  <Rimling.UI.Behaviour.AutopilotCheats>Autopilot 可使用作弊功能（生成物品、治療、事件）——關閉時則公平遊玩</Rimling.UI.Behaviour.AutopilotCheats>
+  <Rimling.UI.Behaviour.AutopilotCheatsTip>僅在權限等級允許作弊時生效。關閉時：即使你自己的請求允許作弊，Autopilot 也會像一般玩家一樣正常遊玩。</Rimling.UI.Behaviour.AutopilotCheatsTip>
 </LanguageData>

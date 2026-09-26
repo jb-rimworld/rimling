@@ -53,4 +53,66 @@
   <Rimling.Colony.PS_showLearningHelper>학습 도우미</Rimling.Colony.PS_showLearningHelper>
   <Rimling.Colony.PS_lockNorthUp>북쪽 위로 고정</Rimling.Colony.PS_lockNorthUp>
   <Rimling.Colony.PS_showTerrainAffordanceOverlay>지형 지지력 오버레이</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+  <Rimling.Colony.KindReading>독서</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>장비 세팅 (CE)</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>{0} 정책 확인하기</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>'{2}' 복사본으로 새 {0} 정책 '{1}' 만들기</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>새 {0} 정책 '{1}' ('{2}' 복사본)</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>이전 정책으로 복원하고 새 정책 삭제하기</Rimling.Colony.UndoPolicyCreated>
+  <Rimling.Colony.PreviewPawnOptionsReport>적 대응 및 치료 설정 살펴보기</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: 적 대응 '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: 치료 수준 '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: 자가 치료 허용</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: 자가 치료 안 함</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>{0} 기본 치료 설정: '{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>변경할 내용 없음</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: 적 대응 {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: 치료 수준 {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: 자가 치료 허용됨</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: 자가 치료 해제됨</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>{0} 기본 치료 설정: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>정착민</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>수감자</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>노예</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>정착지 동물</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>우호 세력</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>중립 세력</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>적대 세력</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>무소속 인물</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>야생 동물</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>개체</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>구울</Rimling.Colony.CareGroup_ghouls>
+  <Rimling.Colony.PreviewAnimalSlaughter>도축 지정: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>야생으로 방사: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>도축/방사 지정 해제: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>{1} 훈련하기: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>{1} 훈련 중단하기: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>주인 없음</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>{0}의 주인: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>주인 동행 조건 변경하기: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>도축 지정됨: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>방사 지정됨: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>지정 해제됨: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: {1} 훈련 중</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: 더 이상 {1} 훈련하지 않음</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: 주인이 이제 {1}임</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: 동행 설정 변경됨</Rimling.Colony.ChangeAnimalFollow>
+  <Rimling.Colony.PreviewPrisonersList>수감자 살펴보기</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>{0}의 수감자 관리 방식: {1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>{0}에게 '{1}' 끄기</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>침대 {0}개를 {1}으로 지정하기</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>수감자용</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>정착민용</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>노예용</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>{0} 포획하기</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>{0}의 수감자 관리 방식: {1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>{0}에게 '{1}' 끔</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>침대 {0}개가 이제 {1}임</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>포획 지시함: {0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>포획 취소하기</Rimling.Colony.UndoCapture>
+  <Rimling.Colony.PreviewMineResource>{0} 채굴하기 ({1}칸)</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>주의: 일부가 두꺼운 산지붕 아래에 있어 (지붕을 잘 받쳐줘, 곤충 군락이 생길 수 있거든).</Rimling.Colony.WarnThickRoof>
+  <Rimling.UI.Behaviour.AutopilotCheats>Autopilot 치트 사용 허용 (아이템 생성, 치료, 이벤트) - 끔 = 정정당당하게 플레이함</Rimling.UI.Behaviour.AutopilotCheats>
+  <Rimling.UI.Behaviour.AutopilotCheatsTip>권한 수준에서 치트가 허용된 경우에만 적용돼. 끄면 네 요청에 치트 사용을 허용했더라도 Autopilot은 일반 플레이어처럼 정정당당하게 플레이해.</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.PreviewAnimalList>정착지 동물들 살펴보기</Rimling.Colony.PreviewAnimalList>
 </LanguageData>

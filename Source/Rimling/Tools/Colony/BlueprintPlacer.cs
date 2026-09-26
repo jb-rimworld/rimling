@@ -96,6 +96,14 @@ namespace Rimling.Tools.Colony
             try { return def.GetStatValueAbstract(StatDefOf.WorkToBuild, stuff) <= 0f; } catch { return false; }
         }
 
+        // A free "spot" (meditation spot, butcher spot, party spot, caravan spot...): no build work and no cost. The game's own
+        // build designator spawns these directly, and so do we.
+        public static bool IsFreeSpot(BuildableDef def, ThingDef stuff)
+        {
+            if (!(def is ThingDef td) || !IsInstant(def, stuff)) return false;
+            try { var cost = td.CostListAdjusted(stuff, false); return cost == null || cost.Count == 0; } catch { return false; }
+        }
+
         // How many existing things the blueprint would replace (other blueprints, replaceable frames...).
         public static int CountWipes(Item it, Map map)
         {
@@ -165,7 +173,15 @@ namespace Rimling.Tools.Colony
                     frame.Destroy(DestroyMode.Cancel);
 #endif
             GenSpawn.WipeExistingThings(c, it.rot, it.def.blueprintDef, map, DestroyMode.Deconstruct);
-            var bp = GenConstruct.PlaceBlueprintForBuild(it.def, c, map, it.rot, Faction.OfPlayer, it.stuff);
+            Thing bp;
+            if (IsFreeSpot(it.def, it.stuff))
+            {
+                // Like Designator_Build for zero-work things: spawn the spot itself.
+                var spot = ThingMaker.MakeThing((ThingDef)it.def, it.stuff);
+                spot.SetFactionDirect(Faction.OfPlayer);
+                bp = GenSpawn.Spawn(spot, c, map, it.rot);
+            }
+            else bp = GenConstruct.PlaceBlueprintForBuild(it.def, c, map, it.rot, Faction.OfPlayer, it.stuff);
             try { FleckMaker.ThrowMetaPuffs(GenAdj.OccupiedRect(c, it.rot, it.def.Size), map); } catch { }
             if (it.def.PlaceWorkers != null)
             {
@@ -198,6 +214,7 @@ namespace Rimling.Tools.Colony
                 {
                     if (t == null || t.Destroyed || t.Faction != Faction.OfPlayer || t.Position != p.cell) continue;
                     if ((t is Blueprint_Build || t is Frame) && t.def.entityDefToBuild == p.def) { t.Destroy(DestroyMode.Cancel); n++; }
+                    else if (t.def == p.def && IsFreeSpot(p.def, t.Stuff)) { t.Destroy(DestroyMode.Vanish); n++; }   // a spot we spawned
                 }
             }
             for (int i = list.Count - 1; i >= 0; i--)
@@ -236,6 +253,19 @@ namespace Rimling.Tools.Colony
             {
                 int have = 0;
                 try { have = map.resourceCounter.GetCount(kv.Key); } catch { }
+                if (have < kv.Value)
+                {
+                    // The resource counter only sees stored items; loose, allowed, reachable-looking items can be used too
+                    // (early game often has no stockpile yet).
+                    try
+                    {
+                        int loose = 0;
+                        foreach (var th in map.listerThings.ThingsOfDef(kv.Key))
+                            if (th.Spawned && !th.IsForbidden(Faction.OfPlayer) && !th.Position.Fogged(map)) loose += th.stackCount;
+                        have = Math.Max(have, loose);
+                    }
+                    catch { }
+                }
                 if (have >= kv.Value) continue;
                 modelLines?.Add("not enough " + kv.Key.label + " (need " + kv.Value + ", have " + have + ")");
                 playerLines?.Add(Tx("Shortage", Label(kv.Key), kv.Value, have));

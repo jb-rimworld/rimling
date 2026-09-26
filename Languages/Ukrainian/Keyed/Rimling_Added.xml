@@ -53,4 +53,66 @@
   <Rimling.Colony.PS_showLearningHelper>Помічник у навчанні</Rimling.Colony.PS_showLearningHelper>
   <Rimling.Colony.PS_lockNorthUp>Зафіксувати північ угорі</Rimling.Colony.PS_lockNorthUp>
   <Rimling.Colony.PS_showTerrainAffordanceOverlay>Накладання придатності ґрунту</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+  <Rimling.Colony.KindReading>читання</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>спорядження</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>Переглянути правила: {0}</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>Створити правило {0} '{1}' як копію '{2}'.</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>Нове правило {0} '{1}' (копія '{2}')</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>Відновити старі правила та видалити нове</Rimling.Colony.UndoPolicyCreated>
+  <Rimling.Colony.PreviewPawnOptionsReport>Переглянути поведінку з ворогами та налаштування лікування</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: реакція на ворогів '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: медична допомога '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: дозволити самолікування</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: заборонити самолікування</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>Типова медична допомога для {0}: '{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>Нічого змінювати</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: реакція на ворогів {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: медична допомога {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: самолікування дозволено</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: самолікування вимкнено</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>Типова медична допомога для {0}: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>поселенці</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>в'язні</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>раби</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>тварини поселення</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>дружні фракції</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>нейтральні фракції</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>ворожі фракції</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>персонажі без фракції</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>дикі тварини</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>сутності</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>гулі</Rimling.Colony.CareGroup_ghouls>
+  <Rimling.Colony.PreviewAnimalList>Подивитися на тварин поселення</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>Позначити на забій: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>Відпустити на волю: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>Зняти позначки забою/відпускання: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>Тренувати {1}: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>Припинити тренування {1}: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>немає господаря</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>Господар {0}: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>Змінити умови слідування за господарем: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>Позначено на забій: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>Позначено на відпускання: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>Позначки знято: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: тренування {1}</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: більше не тренує {1}</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: новий господар — {1}</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: налаштування слідування змінено</Rimling.Colony.ChangeAnimalFollow>
+  <Rimling.Colony.PreviewPrisonersList>Подивитися на в'язнів</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>Режим утримання для {0}: {1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>Вимкнути '{1}' для {0}</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>Призначити {0} ліж.(ок) {1}</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>для в'язнів</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>для поселенців</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>для рабів</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>Захопити {0}</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>Режим утримання для {0}: {1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>'{1}' вимкнено для {0}</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>{0} ліж.(ок) тепер {1}</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>Наказано захопити: {0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>Скасувати захоплення</Rimling.Colony.UndoCapture>
+  <Rimling.Colony.PreviewMineResource>Видобути {0} ({1} кл.)</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>Обережно: частина під товщею гори (добре підпирай дах; можуть з'явитися комахи).</Rimling.Colony.WarnThickRoof>
+  <Rimling.UI.Behaviour.AutopilotCheats>Автопілот може читерити (створювати предмети, лікувати, події) — вимкнено = грає чесно</Rimling.UI.Behaviour.AutopilotCheats>
+  <Rimling.UI.Behaviour.AutopilotCheatsTip>Має значення, лише якщо рівень доступу дозволяє чити. Вимкнено: автопілот грає як звичайний гравець, навіть якщо ти дозволив чити для власних запитів.</Rimling.UI.Behaviour.AutopilotCheatsTip>
 </LanguageData>

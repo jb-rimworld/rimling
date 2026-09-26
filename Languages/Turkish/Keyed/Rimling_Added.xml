@@ -53,4 +53,66 @@
   <Rimling.Colony.PS_showLearningHelper>Öğrenme yardımcısı</Rimling.Colony.PS_showLearningHelper>
   <Rimling.Colony.PS_lockNorthUp>Kuzeyi yukarıda kilitle</Rimling.Colony.PS_lockNorthUp>
   <Rimling.Colony.PS_showTerrainAffordanceOverlay>Zemin uygunluğu katmanı</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+  <Rimling.Colony.KindReading>okuma</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>teçhizat</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>{0} politikalarına göz at</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>'{2}' kopyası olarak '{1}' {0} politikasını oluştur.</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>Yeni {0} politikası '{1}' ('{2}' kopyası)</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>Eski politikaları geri yükle ve yenisini sil</Rimling.Colony.UndoPolicyCreated>
+  <Rimling.Colony.PreviewPawnOptionsReport>Düşman tepkisi ve tıbbi bakım ayarlarına göz at</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: düşmanlara tepki '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: tıbbi bakım '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: kendi kendini tedavi etmesine izin ver</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: kendi kendini tedavi etmesin</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>{0} için varsayılan tıbbi bakım: '{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>Değiştirilecek bir şey yok</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: düşmanlara tepki {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: tıbbi bakım {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: kendi kendini tedaviye izin verildi</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: kendi kendini tedavi kapalı</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>{0} için varsayılan tıbbi bakım: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>koloniciler</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>tutsaklar</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>köleler</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>koloni hayvanları</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>dost fraksiyonlar</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>tarafsız fraksiyonlar</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>düşman fraksiyonlar</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>fraksiyonsuz kişiler</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>vahşi hayvanlar</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>varlıklar</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>gulyabaniler</Rimling.Colony.CareGroup_ghouls>
+  <Rimling.Colony.PreviewAnimalList>Koloninin hayvanlarına göz at</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>Kesim için işaretle: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>Doğaya sal: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>Kesim/salma işaretlerini kaldır: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>{1} eğit: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>{1} eğitimini durdur: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>sahibi yok</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>{0} sahibi: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>Sahiplerini ne zaman takip edeceklerini değiştir: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>Kesim için işaretlendi: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>Doğaya salmak için işaretlendi: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>İşaretler kaldırıldı: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: {1} eğitiliyor</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: artık {1} eğitilmiyor</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: yeni sahibi {1}</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: takip ayarları değiştirildi</Rimling.Colony.ChangeAnimalFollow>
+  <Rimling.Colony.PreviewPrisonersList>Tutsaklara göz at</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>{0} için tutsak modu: {1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>{0} için '{1}' ayarını kapat</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>{0} yatağı {1} ayarla</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>tutsaklar için</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>koloniciler için</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>köleler için</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>{0} tutsak et</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>{0} için tutsak modu: {1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>{0} için '{1}' kapatıldı</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>{0} yatak artık {1}</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>Tutsak etme emri verildi: {0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>Tutsak etmeyi iptal et</Rimling.Colony.UndoCapture>
+  <Rimling.Colony.PreviewMineResource>{0} kaz ({1} kare)</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>Dikkat: Bir kısmı kalın dağ çatısının altında (çatıyı iyi destekle; böcek istilası çıkabilir).</Rimling.Colony.WarnThickRoof>
+  <Rimling.UI.Behaviour.AutopilotCheats>Otopilot hile güçlerini kullanabilir (eşya oluşturma, iyileştirme, olaylar) – kapalı = adil oynar</Rimling.UI.Behaviour.AutopilotCheats>
+  <Rimling.UI.Behaviour.AutopilotCheatsTip>Yalnızca izin seviyesi hilelere izin verdiğinde geçerlidir. Kapalıyken: Kendi isteklerin için hilelere izin vermiş olsan bile otopilot normal bir oyuncu gibi oynar.</Rimling.UI.Behaviour.AutopilotCheatsTip>
 </LanguageData>

@@ -74,7 +74,7 @@ namespace Rimling.Tools.Colony
                 if (!TryParseRot(e.GetString("rot"), Rot4.North, out var rot)) return Invalid("Item " + n + ": rot must be north, east, south or west.");
                 if (def is ThingDef td && !td.rotatable) rot = Rot4.North;
                 var it = new BlueprintPlacer.Item { def = def, stuff = stuff, cell = cell, rot = rot };
-                if (BlueprintPlacer.IsInstant(def, stuff)) return Invalid("Item " + n + ": " + Label(def) + " would appear instantly (no build work), which this tool doesn't do.");
+                if (BlueprintPlacer.IsInstant(def, stuff) && !BlueprintPlacer.IsFreeSpot(def, stuff)) return Invalid("Item " + n + ": " + Label(def) + " would appear instantly (no build work), which this tool doesn't do.");
                 var rep = BlueprintPlacer.Check(it, map);
                 if (!rep.Accepted) return Invalid("Item " + n + " (" + Label(def) + " at " + CellText(cell) + "): " + (string.IsNullOrEmpty(rep.Reason) ? "can't be placed there" : Strip(rep.Reason)) + ".");
                 var set = def is TerrainDef ? floorCells : thingCells;

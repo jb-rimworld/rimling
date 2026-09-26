@@ -55,4 +55,5 @@
   <Rimling.Colony.ChangeAnimalMaster>{0}: master is now {1}</Rimling.Colony.ChangeAnimalMaster>
   <Rimling.Colony.ChangeAnimalFollow>{0}: follow settings changed</Rimling.Colony.ChangeAnimalFollow>
 
+  <Rimling.Colony.ChangeIdeoRole>{0}: role {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

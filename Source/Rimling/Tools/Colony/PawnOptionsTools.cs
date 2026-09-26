@@ -27,7 +27,9 @@ namespace Rimling.Tools.Colony
                               "(colonist may tend own wounds, needs Doctor work). default_care sets the group defaults of the Medicine dialog (only for pawns " +
                               "arriving later; existing pawns keep theirs). pawns: ids/names, \"all\" (colonists), \"animals\", \"prisoners\". Without any " +
                               "option it only reports current settings. Tips: fighters usually attack, non-violent or weak pawns flee; herbal is plenty for " +
-                              "animals; best medicine for colonists with serious wounds or infections; industrial for prisoners you want to recruit.",
+                              "animals; best medicine for colonists with serious wounds or infections; industrial for prisoners you want to recruit. " +
+                              "ideo_role (Ideology): give ONE colonist (pawns) an ideoligion role like the Ideoligion tab (e.g. moralist, leader, a specialist " +
+                              "role), or \"none\" to remove their role; unfilled key roles cost mood, pick a colonist whose skills fit the role.",
                 ParametersSchema = Schema.Object()
                     .Prop("pawns", Schema.Array(Schema.Ref("Pawn, \"all\", \"animals\" or \"prisoners\""), "Who to change.", 80))
                     .Prop("hostility", Schema.Enum("Response to nearby enemies.", "attack", "flee", "ignore"))
@@ -37,12 +39,17 @@ namespace Rimling.Tools.Colony
                         .Prop("group", Schema.Enum("Pawn group.", Groups), true)
                         .Prop("care", Schema.Enum("Default medicine.", Cares), true)
                         .Build(), "Group defaults for new pawns.", 11))
+                    .Prop("ideo_role", Schema.String("Ideology: role name for ONE colonist, or \"none\"; used alone (other options are ignored)."))
                     .ToJson(),
                 Tier = ToolTier.Help,
                 Scope = ToolScope.InGame,
                 Mutates = true,
-                Preview = (ctx, a) => { var err = Plan(a, out var plan); return PreviewOrProblem(err, () => Describe(plan)); },
-                Execute = (ctx, a) => Apply(a)
+                Preview = (ctx, a) =>
+                {
+                    if (a.Has("ideo_role")) { var e = PlanRole(a, out var pawn, out var role, out _); return PreviewOrProblem(e, () => Label(pawn) + ": " + (role != null ? RoleName(role) : "-")); }
+                    var err = Plan(a, out var plan); return PreviewOrProblem(err, () => Describe(plan));
+                },
+                Execute = (ctx, a) => a.Has("ideo_role") ? AssignRole(a) : Apply(a)
             });
         }
 
@@ -298,6 +305,60 @@ namespace Rimling.Tools.Colony
                     foreach (var (g, c) in oldGroups)
                         if (GroupAccess(g, out _, out var set)) set(c);
                 }, Tx("UndoRestore"));
+            return r;
+        }
+    
+        // ---------- ideoligion roles ----------
+        static string RoleName(Precept_Role r) { string n = r?.LabelCap; return n ?? "?"; }
+        static ToolResult PlanRole(JsonValue a, out Pawn pawn, out Precept_Role role, out Precept_Role current)
+        {
+            pawn = null; role = null; current = null;
+            if (!ModsConfig.IdeologyActive) return ToolResult.Fail("unavailable", "Ideology is not active.");
+            if (!RequireMap(out var map, out var fail)) return fail;
+            var names = a.GetStringList("pawns");
+            if (names == null || names.Count != 1) return Invalid("ideo_role needs exactly one colonist in pawns.");
+            string q = names[0].Trim();
+            pawn = map.mapPawns.FreeColonists.FirstOrDefault(p => p.ThingID == q || string.Equals(p.LabelShort, q, StringComparison.OrdinalIgnoreCase)
+                || (p.Name != null && string.Equals(p.Name.ToStringFull, q, StringComparison.OrdinalIgnoreCase)));
+            if (pawn == null) return Invalid("No colonist called '" + q + "' on this map.");
+            var ideo = pawn.Ideo;
+            if (ideo == null) return Invalid(Label(pawn) + " has no ideoligion.");
+            var p0 = pawn;
+            var roles = ideo.PreceptsListForReading.OfType<Precept_Role>().ToList();
+            current = roles.FirstOrDefault(r => r.IsAssigned(p0));
+            string want = (a.GetString("ideo_role") ?? "").Trim();
+            if (want.Equals("none", StringComparison.OrdinalIgnoreCase)) { if (current == null) return Invalid(Label(pawn) + " has no role."); return null; }
+            role = roles.FirstOrDefault(r => string.Equals(RoleName(r), want, StringComparison.OrdinalIgnoreCase) || string.Equals(r.def.defName, want, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(r.def.label, want, StringComparison.OrdinalIgnoreCase));
+            if (role == null) return Invalid("Unknown role '" + want + "'. Roles of " + ideo.name + ": " + string.Join(", ", roles.Select(r => RoleName(r) + (r.ChosenPawnSingle() != null ? " (" + Label(r.ChosenPawnSingle()) + ")" : " (free)"))) + ".");
+            if (!role.RequirementsMet(pawn)) return Invalid(Label(pawn) + " does not meet the requirements of " + RoleName(role) + ".");
+            if (role == current) return Invalid(Label(pawn) + " already has that role.");
+            return null;
+        }
+
+        static ToolResult AssignRole(JsonValue a)
+        {
+            var err = PlanRole(a, out var pawn, out var role, out var current);
+            if (err != null) return err;
+            Pawn previousHolder = role?.ChosenPawnSingle();
+            if (current != null) current.Unassign(pawn, true);
+            if (role != null)
+            {
+                if (previousHolder != null && previousHolder != pawn) role.Unassign(previousHolder, true);
+                role.Assign(pawn, true);
+            }
+            var r = ToolResult.Success(role != null
+                ? Label(pawn) + " is now " + RoleName(role) + (previousHolder != null && previousHolder != pawn ? " (replacing " + Label(previousHolder) + ")" : "") + "."
+                : Label(pawn) + " no longer has the role " + RoleName(current) + ".");
+            r.WithChange(Tx("ChangeIdeoRole", Label(pawn), current != null ? RoleName(current) : "-", role != null ? RoleName(role) : "-"));
+            var cur = current; var rl = role; var prev = previousHolder; var pw = pawn;
+            r.WithUndo(() =>
+            {
+                if (pw == null || pw.Destroyed) return;
+                if (rl != null && rl.IsAssigned(pw)) rl.Unassign(pw, false);
+                if (cur != null && !cur.IsAssigned(pw)) cur.Assign(pw, false);
+                if (rl != null && prev != null && prev != pw && !prev.Destroyed) rl.Assign(prev, false);
+            }, Tx("UndoRestore"));
             return r;
         }
     }

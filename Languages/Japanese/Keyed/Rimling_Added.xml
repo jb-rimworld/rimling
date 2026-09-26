@@ -53,4 +53,66 @@
   <Rimling.Colony.PS_showLearningHelper>学習ヘルパーの表示</Rimling.Colony.PS_showLearningHelper>
   <Rimling.Colony.PS_lockNorthUp>北を上に固定</Rimling.Colony.PS_lockNorthUp>
   <Rimling.Colony.PS_showTerrainAffordanceOverlay>地形適性オーバーレイの表示</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+  <Rimling.Colony.KindReading>読書</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>ロードアウト</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>{0}のポリシーを確認</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>'{2}' のコピーとして新しい{0}ポリシー '{1}' を作成する</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>新しい{0}ポリシー '{1}' ('{2}' のコピー)</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>元のポリシーに戻して新しいポリシーを削除</Rimling.Colony.UndoPolicyCreated>
+  <Rimling.Colony.PreviewPawnOptionsReport>敵への反応と医療ケアの設定を確認</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: 敵への反応 '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: 医療ケア '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: 自己治療を許可</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: 自己治療なし</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.PreviewDefaultCare>{0}の標準医療ケア: '{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>変更点なし</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: 敵への反応 {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: 医療ケア {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: 自己治療を許可</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: 自己治療をオフ</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeDefaultCare>{0}の標準医療ケア: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>入植者</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>囚人</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>奴隷</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>コロニーの動物</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>友好派閥</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>中立派閥</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>敵対派閥</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>無所属の人</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>野生動物</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>エンティティ</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>グール</Rimling.Colony.CareGroup_ghouls>
+  <Rimling.Colony.PreviewAnimalList>コロニーの動物を確認</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>屠殺対象にマーク: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>野生に解放: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>屠殺/解放のマークを解除: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>{1}を訓練: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>{1}の訓練を中止: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>マスターなし</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>{0}のマスター: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>マスターへの追従設定を変更: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>屠殺対象にマーク: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>解放対象にマーク: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>マークを解除: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: {1}の訓練を開始</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: {1}の訓練を中止</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: マスターを{1}に設定</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: 追従設定を変更</Rimling.Colony.ChangeAnimalFollow>
+  <Rimling.Colony.PreviewPrisonersList>囚人を確認</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>{0}の囚人対応: {1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>{0}の '{1}' をオフにする</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>{0}台のベッドを{1}に設定</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>囚人用</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>入植者用</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>奴隷用</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>{0}を捕獲</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>{0}の囚人対応: {1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>{0}の '{1}' をオフに設定</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>{0}台のベッドを{1}に変更</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>捕獲を指示: {0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>捕獲をキャンセル</Rimling.Colony.UndoCapture>
+  <Rimling.Colony.PreviewMineResource>{0}を採掘 ({1}マス)</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>気をつけて：一部が厚い岩盤の下にあるよ（屋根が崩れないよう支えてね。虫が湧くかもしれないよ）。</Rimling.Colony.WarnThickRoof>
+  <Rimling.UI.Behaviour.AutopilotCheats>オートパイロットによるチート権限の使用（アイテム生成、治療、イベント）を許可 - オフ = フェアにプレイするよ</Rimling.UI.Behaviour.AutopilotCheats>
+  <Rimling.UI.Behaviour.AutopilotCheatsTip>権限レベルでチートが許可されている場合のみ有効だよ。オフなら、自分からの依頼でチートを許可していても、オートパイロットは通常のプレイヤーと同じようにプレイするよ。</Rimling.UI.Behaviour.AutopilotCheatsTip>
 </LanguageData>

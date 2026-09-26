@@ -53,4 +53,66 @@
   <Rimling.Colony.PS_showLearningHelper>Pomocnik nauki</Rimling.Colony.PS_showLearningHelper>
   <Rimling.Colony.PS_lockNorthUp>Zablokuj północ na górze</Rimling.Colony.PS_lockNorthUp>
   <Rimling.Colony.PS_showTerrainAffordanceOverlay>Nakładka nośności terenu</Rimling.Colony.PS_showTerrainAffordanceOverlay>
+  <Rimling.Colony.KindReading>czytanie</Rimling.Colony.KindReading>
+  <Rimling.Colony.KindLoadout>ekwipunek (CE)</Rimling.Colony.KindLoadout>
+  <Rimling.Colony.PreviewPolicyList>Sprawdź zasady: {0}</Rimling.Colony.PreviewPolicyList>
+  <Rimling.Colony.PreviewPolicyCreate>Stwórz nową zasadę '{1}' ({0}) jako kopię '{2}'.</Rimling.Colony.PreviewPolicyCreate>
+  <Rimling.Colony.ChangePolicyCreated>Nowa zasada '{1}' ({0}, kopia '{2}')</Rimling.Colony.ChangePolicyCreated>
+  <Rimling.Colony.UndoPolicyCreated>Przywróć stare zasady i usuń nową</Rimling.Colony.UndoPolicyCreated>
+  <Rimling.Colony.PreviewPawnOptionsReport>Sprawdź zachowanie wobec wrogów i ustawienia opieki medycznej</Rimling.Colony.PreviewPawnOptionsReport>
+  <Rimling.Colony.PreviewHostility>{0}: reakcja na wrogów '{1}'</Rimling.Colony.PreviewHostility>
+  <Rimling.Colony.PreviewMedCare>{0}: opieka medyczna '{1}'</Rimling.Colony.PreviewMedCare>
+  <Rimling.Colony.PreviewDefaultCare>Domyślna opieka medyczna dla {0}: '{1}'</Rimling.Colony.PreviewDefaultCare>
+  <Rimling.Colony.PreviewNothingToChange>Nic do zmiany</Rimling.Colony.PreviewNothingToChange>
+  <Rimling.Colony.ChangeHostility>{0}: reakcja na wrogów {1} → {2}</Rimling.Colony.ChangeHostility>
+  <Rimling.Colony.ChangeMedCare>{0}: opieka medyczna {1} → {2}</Rimling.Colony.ChangeMedCare>
+  <Rimling.Colony.ChangeDefaultCare>Domyślna opieka medyczna dla {0}: {1} → {2}</Rimling.Colony.ChangeDefaultCare>
+  <Rimling.Colony.CareGroup_colonists>koloniści</Rimling.Colony.CareGroup_colonists>
+  <Rimling.Colony.CareGroup_prisoners>więźniowie</Rimling.Colony.CareGroup_prisoners>
+  <Rimling.Colony.CareGroup_slaves>niewolnicy</Rimling.Colony.CareGroup_slaves>
+  <Rimling.Colony.CareGroup_animals>zwierzęta kolonii</Rimling.Colony.CareGroup_animals>
+  <Rimling.Colony.CareGroup_friendly>przyjazne frakcje</Rimling.Colony.CareGroup_friendly>
+  <Rimling.Colony.CareGroup_neutral>neutralne frakcje</Rimling.Colony.CareGroup_neutral>
+  <Rimling.Colony.CareGroup_hostile>wrogie frakcje</Rimling.Colony.CareGroup_hostile>
+  <Rimling.Colony.CareGroup_no_faction>postacie bez frakcji</Rimling.Colony.CareGroup_no_faction>
+  <Rimling.Colony.CareGroup_wildlife>dzikie zwierzęta</Rimling.Colony.CareGroup_wildlife>
+  <Rimling.Colony.CareGroup_entities>byty</Rimling.Colony.CareGroup_entities>
+  <Rimling.Colony.CareGroup_ghouls>ghule</Rimling.Colony.CareGroup_ghouls>
+  <Rimling.Colony.PreviewAnimalList>Zobacz zwierzęta kolonii</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.PreviewAnimalSlaughter>Oznacz do uboju: {0}</Rimling.Colony.PreviewAnimalSlaughter>
+  <Rimling.Colony.PreviewAnimalRelease>Wypuść na wolność: {0}</Rimling.Colony.PreviewAnimalRelease>
+  <Rimling.Colony.PreviewAnimalUnmark>Usuń oznaczenie uboju/wypuszczenia: {0}</Rimling.Colony.PreviewAnimalUnmark>
+  <Rimling.Colony.PreviewAnimalTrain>Trenuj {1}: {0}</Rimling.Colony.PreviewAnimalTrain>
+  <Rimling.Colony.PreviewAnimalUntrain>Przestań trenować {1}: {0}</Rimling.Colony.PreviewAnimalUntrain>
+  <Rimling.Colony.NoMaster>brak pana</Rimling.Colony.NoMaster>
+  <Rimling.Colony.PreviewAnimalMaster>Pan {0}: {1}</Rimling.Colony.PreviewAnimalMaster>
+  <Rimling.Colony.PreviewAnimalFollow>Zmień, kiedy podążają za swoim panem: {0}</Rimling.Colony.PreviewAnimalFollow>
+  <Rimling.Colony.ChangeAnimalSlaughter>Oznaczono do uboju: {0}</Rimling.Colony.ChangeAnimalSlaughter>
+  <Rimling.Colony.ChangeAnimalRelease>Oznaczono do wypuszczenia: {0}</Rimling.Colony.ChangeAnimalRelease>
+  <Rimling.Colony.ChangeAnimalUnmark>Usunięto oznaczenia: {0}</Rimling.Colony.ChangeAnimalUnmark>
+  <Rimling.Colony.ChangeAnimalTrain>{0}: trenuje teraz {1}</Rimling.Colony.ChangeAnimalTrain>
+  <Rimling.Colony.ChangeAnimalUntrain>{0}: nie trenuje już {1}</Rimling.Colony.ChangeAnimalUntrain>
+  <Rimling.Colony.ChangeAnimalMaster>{0}: nowym panem jest {1}</Rimling.Colony.ChangeAnimalMaster>
+  <Rimling.Colony.ChangeAnimalFollow>{0}: zmieniono ustawienia podążania</Rimling.Colony.ChangeAnimalFollow>
+  <Rimling.Colony.PreviewPrisonersList>Zobacz więźniów</Rimling.Colony.PreviewPrisonersList>
+  <Rimling.Colony.PreviewPrisonerMode>Tryb więźnia dla {0}: {1}</Rimling.Colony.PreviewPrisonerMode>
+  <Rimling.Colony.PreviewPrisonerModeOff>Wyłącz '{1}' dla {0}</Rimling.Colony.PreviewPrisonerModeOff>
+  <Rimling.Colony.PreviewPrisonBeds>Ustaw {0} łóżko(-a) {1}</Rimling.Colony.PreviewPrisonBeds>
+  <Rimling.Colony.BedFor_prisoners>dla więźniów</Rimling.Colony.BedFor_prisoners>
+  <Rimling.Colony.BedFor_colonists>dla kolonistów</Rimling.Colony.BedFor_colonists>
+  <Rimling.Colony.BedFor_slaves>dla niewolników</Rimling.Colony.BedFor_slaves>
+  <Rimling.Colony.PreviewCapture>Pojmaj {0}</Rimling.Colony.PreviewCapture>
+  <Rimling.Colony.ChangePrisonerMode>Tryb więźnia dla {0}: {1}</Rimling.Colony.ChangePrisonerMode>
+  <Rimling.Colony.ChangePrisonerModeOff>Wyłączono '{1}' dla {0}</Rimling.Colony.ChangePrisonerModeOff>
+  <Rimling.Colony.ChangePrisonBeds>{0} łóżko(-a) to teraz {1}</Rimling.Colony.ChangePrisonBeds>
+  <Rimling.Colony.ChangeCapture>Zlecono pojmanie: {0}</Rimling.Colony.ChangeCapture>
+  <Rimling.Colony.UndoCapture>Anuluj pojmanie</Rimling.Colony.UndoCapture>
+  <Rimling.Colony.PreviewMineResource>Wydobądź {0} ({1} pól)</Rimling.Colony.PreviewMineResource>
+  <Rimling.Colony.WarnThickRoof>Ostrożnie: część znajduje się pod grubą warstwą skał (pamiętaj o podparciu dachu; mogą pojawić się insekty).</Rimling.Colony.WarnThickRoof>
+  <Rimling.UI.Behaviour.AutopilotCheats>Autopilot może oszukiwać (spawnowanie przedmiotów, leczenie, wydarzenia) – wył. = gra uczciwie</Rimling.UI.Behaviour.AutopilotCheats>
+  <Rimling.UI.Behaviour.AutopilotCheatsTip>Ma znaczenie tylko wtedy, gdy poziom uprawnień pozwala na oszukiwanie. Wyłączone: autopilot gra jak zwykły gracz, nawet jeśli pozwolisz na oszukiwanie przy własnych prośbach.</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.PreviewSelfTendOn>{0}: zezwól na samoleczenie</Rimling.Colony.PreviewSelfTendOn>
+  <Rimling.Colony.PreviewSelfTendOff>{0}: brak samoleczenia</Rimling.Colony.PreviewSelfTendOff>
+  <Rimling.Colony.ChangeSelfTendOn>{0}: samoleczenie dozwolone</Rimling.Colony.ChangeSelfTendOn>
+  <Rimling.Colony.ChangeSelfTendOff>{0}: samoleczenie wyłączone</Rimling.Colony.ChangeSelfTendOff>
 </LanguageData>
