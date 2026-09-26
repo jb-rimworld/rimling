@@ -115,4 +115,5 @@
   <Rimling.UI.Behaviour.AutopilotCheats>Autopilot 치트 사용 허용 (아이템 생성, 치료, 이벤트) - 끔 = 정정당당하게 플레이함</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>권한 수준에서 치트가 허용된 경우에만 적용돼. 끄면 네 요청에 치트 사용을 허용했더라도 Autopilot은 일반 플레이어처럼 정정당당하게 플레이해.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.PreviewAnimalList>정착지 동물들 살펴보기</Rimling.Colony.PreviewAnimalList>
+  <Rimling.Colony.ChangeIdeoRole>{0}: 역할 {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

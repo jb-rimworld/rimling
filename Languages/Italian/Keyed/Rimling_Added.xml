@@ -115,4 +115,5 @@
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Rilevante solo se il livello di permessi consente i trucchi. Disattivato: l'autopilota gioca come un normale giocatore, anche se hai consentito i trucchi per le tue richieste.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.ChangeSelfTendOn>{0}: può autocurarsi</Rimling.Colony.ChangeSelfTendOn>
   <Rimling.Colony.ChangeSelfTendOff>{0}: non si autocura più</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeIdeoRole>{0}: ruolo {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

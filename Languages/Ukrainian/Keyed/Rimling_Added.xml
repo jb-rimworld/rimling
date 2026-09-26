@@ -115,4 +115,5 @@
   <Rimling.Colony.WarnThickRoof>Обережно: частина під товщею гори (добре підпирай дах; можуть з'явитися комахи).</Rimling.Colony.WarnThickRoof>
   <Rimling.UI.Behaviour.AutopilotCheats>Автопілот може читерити (створювати предмети, лікувати, події) — вимкнено = грає чесно</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Має значення, лише якщо рівень доступу дозволяє чити. Вимкнено: автопілот грає як звичайний гравець, навіть якщо ти дозволив чити для власних запитів.</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.ChangeIdeoRole>{0}: роль {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

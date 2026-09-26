@@ -115,4 +115,5 @@
   <Rimling.Colony.WarnThickRoof>Осторожно: часть находится под толщей горы (держи опоры для крыши, могут появиться жуки).</Rimling.Colony.WarnThickRoof>
   <Rimling.UI.Behaviour.AutopilotCheats>Автопилот может читерить (спавнить предметы, лечить, вызывать события) — выкл = играет честно</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Имеет значение, только если уровень разрешений допускает читы. Выкл: автопилот играет как обычный игрок, даже если ты разрешил читы для своих запросов.</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.ChangeIdeoRole>{0}: роль {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

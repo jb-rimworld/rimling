@@ -115,4 +115,5 @@
   <Rimling.Colony.PreviewSelfTendOff>{0}: brak samoleczenia</Rimling.Colony.PreviewSelfTendOff>
   <Rimling.Colony.ChangeSelfTendOn>{0}: samoleczenie dozwolone</Rimling.Colony.ChangeSelfTendOn>
   <Rimling.Colony.ChangeSelfTendOff>{0}: samoleczenie wyłączone</Rimling.Colony.ChangeSelfTendOff>
+  <Rimling.Colony.ChangeIdeoRole>{0}: rola {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

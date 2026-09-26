@@ -115,4 +115,5 @@
   <Rimling.Colony.WarnThickRoof>Attention : une partie se trouve sous un toit de montagne (pense à bien soutenir le toit, des infestations peuvent survenir).</Rimling.Colony.WarnThickRoof>
   <Rimling.UI.Behaviour.AutopilotCheats>L'autopilote peut tricher (apparition d'objets, soins, événements) – désactivé = jeu loyal</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Ne s'applique que si le niveau d'autorisation permet la triche. Désactivé : l'autopilote joue comme un joueur normal, même si tu as autorisé la triche pour tes propres demandes.</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.ChangeIdeoRole>{0} : rôle {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

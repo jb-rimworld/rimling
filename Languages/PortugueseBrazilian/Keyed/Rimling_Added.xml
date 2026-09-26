@@ -115,4 +115,5 @@
   <Rimling.Colony.WarnThickRoof>Cuidado: uma parte está sob teto de montanha (mantenha o teto bem sustentado; infestações podem surgir).</Rimling.Colony.WarnThickRoof>
   <Rimling.UI.Behaviour.AutopilotCheats>O piloto automático pode trapacear (gerar itens, curar, eventos) – desativado = joga limpo</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Só faz diferença quando o nível de permissão permite trapaças. Desativado: o piloto automático joga como um jogador normal, mesmo se você tiver permitido trapaças para seus próprios pedidos.</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.ChangeIdeoRole>{0}: papel {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

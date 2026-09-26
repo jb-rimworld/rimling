@@ -115,4 +115,5 @@
   <Rimling.Colony.WarnThickRoof>小心：部分區域位於厚岩頂下方（記得做好屋頂支撐，否則可能引發蟲襲）。</Rimling.Colony.WarnThickRoof>
   <Rimling.UI.Behaviour.AutopilotCheats>Autopilot 可使用作弊功能（生成物品、治療、事件）——關閉時則公平遊玩</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>僅在權限等級允許作弊時生效。關閉時：即使你自己的請求允許作弊，Autopilot 也會像一般玩家一樣正常遊玩。</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.ChangeIdeoRole>{0}：職位 {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

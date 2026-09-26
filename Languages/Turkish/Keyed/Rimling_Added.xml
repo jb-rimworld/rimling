@@ -115,4 +115,5 @@
   <Rimling.Colony.WarnThickRoof>Dikkat: Bir kısmı kalın dağ çatısının altında (çatıyı iyi destekle; böcek istilası çıkabilir).</Rimling.Colony.WarnThickRoof>
   <Rimling.UI.Behaviour.AutopilotCheats>Otopilot hile güçlerini kullanabilir (eşya oluşturma, iyileştirme, olaylar) – kapalı = adil oynar</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Yalnızca izin seviyesi hilelere izin verdiğinde geçerlidir. Kapalıyken: Kendi isteklerin için hilelere izin vermiş olsan bile otopilot normal bir oyuncu gibi oynar.</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.ChangeIdeoRole>{0}: rol {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>

@@ -115,4 +115,5 @@
   <Rimling.Colony.WarnThickRoof>気をつけて：一部が厚い岩盤の下にあるよ（屋根が崩れないよう支えてね。虫が湧くかもしれないよ）。</Rimling.Colony.WarnThickRoof>
   <Rimling.UI.Behaviour.AutopilotCheats>オートパイロットによるチート権限の使用（アイテム生成、治療、イベント）を許可 - オフ = フェアにプレイするよ</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>権限レベルでチートが許可されている場合のみ有効だよ。オフなら、自分からの依頼でチートを許可していても、オートパイロットは通常のプレイヤーと同じようにプレイするよ。</Rimling.UI.Behaviour.AutopilotCheatsTip>
+  <Rimling.Colony.ChangeIdeoRole>{0}: 役職 {1} → {2}</Rimling.Colony.ChangeIdeoRole>
 </LanguageData>
