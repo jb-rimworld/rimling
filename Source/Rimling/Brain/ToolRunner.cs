@@ -88,13 +88,13 @@ namespace Rimling.Brain
                     string tool = entry?.GetString("tool") ?? "";
                     var a = entry?["args"];
                     if (a == null || !a.IsObject) a = JsonValue.NewObject();
-                    u.Items.Add(new CallItem { Tool = tool, Args = a, Def = ToolRegistry.Get(tool) });
+                    u.Items.Add(new CallItem { Tool = tool, Args = a, Def = ToolRegistry.Get(tool)?.ForCall(a) });
                     if (confirm && tool == PrankTool) u.ParseError = SecretConfirmRefusal;
                 }
                 return u;
             }
 
-            u.Items.Add(new CallItem { Tool = name, Args = args, Def = ToolRegistry.Get(name) });
+            u.Items.Add(new CallItem { Tool = name, Args = args, Def = ToolRegistry.Get(name)?.ForCall(args) });
             if (confirm && name == PrankTool) u.ParseError = SecretConfirmRefusal;
             return u;
         }

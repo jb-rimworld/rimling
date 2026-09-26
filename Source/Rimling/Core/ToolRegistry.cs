@@ -205,7 +205,7 @@ namespace Rimling.Core
         {
             args = args ?? JsonValue.NewObject();
             StripReserved(args, out _);   // approval was decided by the caller; tools never see reserved arguments
-            var def = Get(name);
+            var def = Get(name)?.ForCall(args);
             if (def == null) return ToolResult.Fail("not_found", "Unknown tool '" + name + "'.");
             if (!TierAllowed(def.Tier, out var why)) return ToolResult.Fail("forbidden", why);
             if (GameBusy()) return BusyResult();   // also every apply_actions item and every preview
@@ -261,7 +261,7 @@ namespace Rimling.Core
         public static ToolResult InvokeFromWorker(string name, JsonValue args, ToolContext ctx, int timeoutMs = 30000)
         {
             AutopilotState.Touch();
-            var def = Get(name);
+            var def = Get(name)?.ForCall(args);
             if (def != null && def.ExecuteWorker != null && !(ctx != null && ctx.DryRun && def.Mutates))
             {
                 ctx = ctx ?? new ToolContext();

@@ -27,6 +27,23 @@ namespace Rimling.Core
         // themselves, e.g. RimBridgeServer calls). Called on a worker thread by ToolRegistry.InvokeFromWorker.
         public Func<ToolContext, JsonValue, ToolResult> ExecuteWorker;
         public Func<ToolContext, JsonValue, string> Preview;       // optional, MAIN THREAD, human-readable plan line
+        // Mutating tools with read-only actions (e.g. manage_animals action=list): such calls are treated as reads
+        // everywhere (no approval card, no action budget, no ActionLog entry). Values are lower case.
+        public HashSet<string> ReadActions;
+        ToolDef readView;
+
+        // The definition that applies to this concrete call (a read view for read-only actions). Any thread.
+        public ToolDef ForCall(JsonValue args)
+        {
+            if (!Mutates || ReadActions == null || args == null || !args.IsObject) return this;
+            string a = args.GetString("action");
+            if (a == null || !ReadActions.Contains(a.Trim().ToLowerInvariant())) return this;
+            return readView ?? (readView = new ToolDef
+            {
+                Name = Name, Description = Description, ParametersSchema = ParametersSchema, Tier = Tier, Scope = Scope, Mutates = false,
+                Category = Category, Execute = Execute, ExecuteWorker = ExecuteWorker, Preview = Preview
+            });
+        }
     }
 
     public sealed class ToolContext

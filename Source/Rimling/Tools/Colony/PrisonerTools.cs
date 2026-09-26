@@ -22,6 +22,7 @@ namespace Rimling.Tools.Colony
             ToolRegistry.Register(new ToolDef
             {
                 Name = "manage_prisoners",
+                ReadActions = new HashSet<string> { "list" },
                 Category = Category,
                 Description = "Prisoners on the current map. list: prisoners/slaves (resistance, will, recruitable, mode, bed, guilty, mood), prison beds, capturable downed enemies. " +
                               "set_mode: prisoner interaction mode (defName or label: AttemptRecruit, ReduceResistance, Enslave, Convert, ReduceWill, Release, MaintainOnly...; " +

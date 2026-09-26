@@ -170,6 +170,7 @@ namespace Rimling.Mcp
 
         static ToolResult Execute(ToolDef def, JsonValue args, bool agent, bool confirmRequested)
         {
+            def = def.ForCall(args);   // read-only actions of mutating tools count as reads
             var caller = Caller;                         // how the call is recorded (ActionLog, plan card)
             // The Brain's CLI turn this call belongs to: only calls of Rimling's own CLI session (AgentToken) are
             // bound to it; its policy, action budget, cancellation and "do all of it" trust apply. Calls with the
