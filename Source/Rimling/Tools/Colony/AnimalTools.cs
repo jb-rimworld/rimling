@@ -44,7 +44,7 @@ namespace Rimling.Tools.Colony
                 Tier = ToolTier.Help,
                 Scope = ToolScope.InGame,
                 Mutates = true,
-                // TODO ReadActions list: after merging main, add  ReadActions = new HashSet<string> { "list" },
+                ReadActions = new HashSet<string> { "list" },
                 Preview = (ctx, a) => { var err = Plan(a, out var plan); return PreviewOrProblem(err, () => Describe(plan)); },
                 Execute = (ctx, a) => Run(a)
             });
