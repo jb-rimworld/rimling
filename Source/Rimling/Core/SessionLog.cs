@@ -37,8 +37,21 @@ namespace Rimling.Core
                 if (buildHash != null) return buildHash;
                 try
                 {
+                    // RimWorld loads mod assemblies from bytes (Assembly.Location is empty): hash the Rimling.dll of the
+                    // running mod's active load folder instead.
+                    string file = null;
+                    string loc = typeof(SessionLog).Assembly.Location;
+                    if (!string.IsNullOrEmpty(loc) && File.Exists(loc)) file = loc;
+                    var mod = RimlingMod.Content;
+                    if (file == null && mod != null)
+                        foreach (var folder in mod.foldersToLoadDescendingOrder)
+                        {
+                            string f = Path.Combine(Path.Combine(folder, "Assemblies"), "Rimling.dll");
+                            if (File.Exists(f)) { file = f; break; }
+                        }
+                    if (file == null) { buildHash = "unknown"; return buildHash; }
                     using (var sha = System.Security.Cryptography.SHA256.Create())
-                        buildHash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(typeof(SessionLog).Assembly.Location))).Replace("-", "").ToLowerInvariant();
+                        buildHash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(file))).Replace("-", "").ToLowerInvariant();
                 }
                 catch { buildHash = "unknown"; }
                 return buildHash;
