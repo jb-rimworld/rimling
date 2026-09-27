@@ -31,10 +31,10 @@ namespace Rimling.Tools.Editors
                 Description = "Press 'Next' on the current new-game setup page (scenario → storyteller → world → landing site → ideoligion → colonists → start). " +
                               "On the world page this is the 'Generate' button (generates the world); on the colonist page it is 'Start' and STARTS the game. " +
                               "The page's own checks run first; if something is missing the reason is returned. " +
-                              "World generation takes a while: call get_setup_state afterwards.",
-                ParametersSchema = Kit.J("{'type':'object','properties':{}}"),
+                              "Progression Storytellers: category or storyteller selects the option listed by get_setup_state. World generation takes a while: call get_setup_state afterwards.",
+                ParametersSchema = Kit.J("{'type':'object','properties':{'category':{'type':'string'},'storyteller':{'type':'string'}}}"),
                 Tier = ToolTier.Help, Scope = ToolScope.PreGame, Mutates = true, Category = "editor",
-                Execute = (ctx, a) => Navigate(true),
+                Execute = (ctx, a) => { PreGame.Stage(out var page); var result = ProgressionSetup.Navigate(page, a); return result ?? Navigate(true); },
                 Preview = (ctx, a) => PreviewNav(true)
             });
             Kit.Reg(new ToolDef

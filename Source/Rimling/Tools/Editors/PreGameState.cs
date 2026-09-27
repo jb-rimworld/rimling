@@ -10,7 +10,7 @@ namespace Rimling.Tools.Editors
 {
     internal enum SetupStage
     {
-        MainMenu, SelectScenario, ScenarioEditor, Storyteller, WorldParams, WorldGenerating, StartingSite,
+        ProgressionCategory, ProgressionRoster, MainMenu, SelectScenario, ScenarioEditor, Storyteller, WorldParams, WorldGenerating, StartingSite,
         IdeoPreset, IdeoEditor, StartingPawns, OtherConfigPage, MapInitializing, Playing
     }
 
@@ -29,6 +29,8 @@ namespace Rimling.Tools.Editors
                 if (ws == null) return SetupStage.MainMenu;
                 var wins = ws.Windows;
                 for (int i = wins.Count - 1; i >= 0; i--) if (wins[i] is Page p) { top = p; break; }
+                if (ProgressionSetup.Category(top)) return SetupStage.ProgressionCategory;
+                if (ProgressionSetup.Roster(top)) return SetupStage.ProgressionRoster;
                 switch (top)
                 {
                     case null: return SetupStage.MainMenu;
@@ -57,13 +59,15 @@ namespace Rimling.Tools.Editors
 
         // Stages after the scenario pages, where Current.Game belongs to the setup in progress.
         public static bool InConfiguration(SetupStage s) =>
-            s == SetupStage.Storyteller || s == SetupStage.WorldParams || s == SetupStage.StartingSite || s == SetupStage.IdeoPreset ||
+            s == SetupStage.ProgressionCategory || s == SetupStage.ProgressionRoster || s == SetupStage.Storyteller || s == SetupStage.WorldParams || s == SetupStage.StartingSite || s == SetupStage.IdeoPreset ||
             s == SetupStage.IdeoEditor || s == SetupStage.StartingPawns || s == SetupStage.OtherConfigPage;
 
         public static string StageId(SetupStage s)
         {
             switch (s)
             {
+                case SetupStage.ProgressionCategory: return "progression_storyteller_category";
+                case SetupStage.ProgressionRoster: return "progression_storyteller_roster";
                 case SetupStage.MainMenu: return "main_menu";
                 case SetupStage.SelectScenario: return "choose_scenario";
                 case SetupStage.ScenarioEditor: return "scenario_editor";
@@ -84,6 +88,8 @@ namespace Rimling.Tools.Editors
         {
             switch (s)
             {
+                case SetupStage.ProgressionCategory: return "Choose a listed category using setup_next_page category=...; this mod inserts an extra page before the vanilla storyteller page.";
+                case SetupStage.ProgressionRoster: return "Choose a listed storyteller using setup_next_page storyteller=defName.";
                 case SetupStage.MainMenu: return "No new game is being set up. open_screen with screen=new_colony starts one.";
                 case SetupStage.SelectScenario: return "The scenario list is open. edit_scenario opens the scenario editor with an editable copy. Storyteller, ideoligion and colonists come on later pages.";
                 case SetupStage.ScenarioEditor: return "The scenario editor is open; edit_scenario changes it directly.";

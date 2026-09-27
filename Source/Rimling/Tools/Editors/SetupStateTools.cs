@@ -28,9 +28,10 @@ namespace Rimling.Tools.Editors
             Kit.Reg(new ToolDef
             {
                 Name = "open_screen",
-                Description = "Open a main-menu screen like the menu buttons do: new_colony (scenario selection, the start of a new game), load_game (saved games), options, mods (mod manager, main menu only).",
-                ParametersSchema = Kit.J("{'type':'object','properties':{'screen':{'type':'string','enum':['new_colony','load_game','options','mods']}},'required':['screen']}"),
-                Tier = ToolTier.Help, Scope = ToolScope.MainMenu | ToolScope.PreGame, Mutates = false,
+                Description = "Open a main-menu screen like the menu buttons do: new_colony (scenario selection, the start of a new game), load_game (saved games), options, mods (mod manager, main menu only), main_menu (discard unsaved progress, requires confirm_exit=true; never allowed for autopilot).",
+                ParametersSchema = Kit.J("{'type':'object','properties':{'screen':{'type':'string','enum':['new_colony','load_game','options','mods','main_menu']},'confirm_exit':{'type':'boolean'}},'required':['screen']}"),
+                Tier = ToolTier.Help, Scope = ToolScope.Any, Mutates = true,
+                Preview = (ctx, a) => Kit.Norm(a.GetString("screen")) == "mainmenu" ? "Rimling.Auto3.MainMenuPreview".Translate().Resolve() : Kit.T("Rimling.Editors.Nav.Next", a.GetString("screen", "")),
                 Execute = OpenScreen
             });
         }
@@ -40,6 +41,7 @@ namespace Rimling.Tools.Editors
         {
             var stage = PreGame.Stage(out var top);
             var o = JsonValue.NewObject().Set("screen", PreGame.StageId(stage)).Set("hint", PreGame.StageHint(stage));
+            if (ProgressionSetup.Category(top) || ProgressionSetup.Roster(top)) o["progression"] = ProgressionSetup.Describe(top);
             try { if (top != null && !string.IsNullOrEmpty(top.PageTitle)) o.Set("page_title", top.PageTitle); } catch { }
             var dlc = new List<string>();
             if (ModsConfig.RoyaltyActive) dlc.Add("Royalty");
@@ -193,6 +195,23 @@ namespace Rimling.Tools.Editors
         static ToolResult OpenScreen(ToolContext ctx, JsonValue a)
         {
             var screen = Kit.Norm(a.GetString("screen"));
+            if (screen == "mainmenu")
+            {
+                if (ctx.Caller == ToolCaller.Autopilot || ctx.Turn?.Caller == ToolCaller.Autopilot)
+                    return ToolResult.Fail("not_allowed", "Autopilot must not escape a game by returning to the menu.");
+                if (!a.GetBool("confirm_exit")) return ToolResult.Fail("invalid_args", "Set confirm_exit=true only after the player requested returning to the main menu and accepts losing unsaved progress.");
+                if (ToolRegistry.GameBusy()) return ToolResult.Fail("unavailable", "Wait until loading/saving finishes.");
+                RimlingMainThread.Enqueue(() =>
+                {
+                    RimlingMod.Settings.mode = CompanionMode.OnDemand;
+                    var brain = Rimling.Brain.BrainModule.Service;
+                    brain?.Modes.StopTemporary(Rimling.Brain.TempStop.Player, null); brain?.Cancel();
+                    GenScene.GoToMainMenu();
+                });
+                var result = ToolResult.Success("Return to main menu queued; unsaved progress will be discarded.")
+                    .WithChange("Rimling.Auto3.MainMenuChanged".Translate().Resolve());
+                result.Status = "accepted"; return result;
+            }
             if (Current.ProgramState != ProgramState.Entry) return ToolResult.Fail("unavailable", "open_screen works in the main menu; a game is running.");
             if (LongEventHandler.AnyEventNowOrWaiting) return ToolResult.Fail("unavailable", "The game is busy; try again in a moment.");
             var stage = PreGame.Stage();
