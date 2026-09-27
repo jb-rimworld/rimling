@@ -538,4 +538,6 @@
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Only matters when the permission level allows cheats. Off: the autopilot plays like a normal player, even if you allowed cheats for your own requests.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.UI.Behaviour.AutopilotSave>Autopilot saves every {0} min (its own two save slots)</Rimling.UI.Behaviour.AutopilotSave>
   <Rimling.UI.Behaviour.AutopilotSaveOff>Autopilot saves: off</Rimling.UI.Behaviour.AutopilotSaveOff>
+  <Rimling.UI.Adv.SessionLog>Detailed session log (every turn, prompt, tool call and result)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Writes one JSONL file per game session to {0} for analysing how Rimling plays. Contains game texts and the model's messages, never keys. Long sessions make large files (a new file starts after 50 MB).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

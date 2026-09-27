@@ -156,6 +156,7 @@ namespace Rimling.Brain
                 var tm = Find.TickManager;
                 if (tm != null && !tm.Paused) tm.Pause();
                 AutopilotState.HoldForDanger();
+                SessionLog.Write("danger_pause", o => o.Set("state", "hold"));
             }
             catch (Exception e) { BrainLog.Exception("pause for defence", e); }
         }
@@ -187,6 +188,7 @@ namespace Rimling.Brain
             if (!AutopilotState.DangerPauseHold) return;
             AutopilotState.ReleaseDangerPause();
             holdReleaseCheck = 0f;
+            SessionLog.Write("danger_pause", o => o.Set("state", "released at the end of the defence turn"));
             try
             {
                 var tm = Find.TickManager;

@@ -233,6 +233,8 @@ namespace Rimling.Core
                 if (stop != null) return stop;
             }
             ToolResult r;
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            string argText = SessionLog.Enabled ? args.ToJson() : null;
             try { r = def.Execute(ctx, args) ?? ToolResult.Fail("failed", "Tool returned nothing."); }
             catch (Exception e)
             {
@@ -253,6 +255,7 @@ namespace Rimling.Core
                 r.ActionLogId = entry.Id;
             }
             RLog.Debug("tool " + name + " -> " + (r.Ok ? "ok" : r.Error) + ": " + Trunc(r.Text, 200));
+            LogCall(name, argText, r, ctx, sw.ElapsedMilliseconds);
             return r;
         }
 
@@ -289,8 +292,11 @@ namespace Rimling.Core
                 catch { return ToolResult.Fail("unavailable", "Could not check the game state (the game did not respond in time)."); }
                 if (gateResult != null) return gateResult;
                 ToolResult wr;
+                var wsw = System.Diagnostics.Stopwatch.StartNew();
+                string wargs = SessionLog.Enabled ? args.ToJson() : null;
                 try { wr = def.ExecuteWorker(ctx, args) ?? ToolResult.Fail("failed", "Tool returned nothing."); }
                 catch (Exception e) { RLog.Exception("tool " + name, e); wr = ToolResult.Fail("failed", name + " failed: " + e.Message); }
+                LogCall(name, wargs, wr, ctx, wsw.ElapsedMilliseconds);
                 if (realMutation) ctx.Turn?.AfterMutation(def, wr);
                 if (def.Mutates && wr.Ok)
                 {
@@ -303,6 +309,20 @@ namespace Rimling.Core
             try { return RimlingMainThread.Run(() => Invoke(name, args, ctx), timeoutMs); }
             catch (TimeoutException) { return ToolResult.Fail("failed", "The game did not respond in time (is it frozen or loading?)."); }
             catch (Exception e) { return ToolResult.Fail("failed", e.Message); }
+        }
+
+        // Session protocol: every real tool call with its arguments and result (see SessionLog).
+        static void LogCall(string name, string args, ToolResult r, ToolContext ctx, long ms)
+        {
+            if (!SessionLog.Enabled || r == null) return;
+            SessionLog.Write("tool", o =>
+            {
+                o.Set("tool", name).Set("caller", ctx?.Caller.ToString() ?? "?").Set("ms", ms).Set("ok", r.Ok);
+                if (ctx?.Turn != null) o.Set("turnCaller", ctx.Turn.Caller.ToString());
+                if (!r.Ok) o.Set("error", r.Error ?? "");
+                o.Set("args", SessionLog.Cap(args ?? "", 4000)).Set("result", SessionLog.Cap(r.Text ?? "", 6000));
+                if (r.Changes != null && r.Changes.Count > 0) o.Set("changes", SessionLog.Cap(string.Join(" | ", r.Changes.ToArray()), 2000));
+            });
         }
 
         const int BusyGraceMs = 6000;

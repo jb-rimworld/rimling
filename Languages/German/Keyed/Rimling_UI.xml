@@ -538,4 +538,6 @@
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Wirkt nur, wenn die Befugnis Schummeln erlaubt. Aus: Der Autopilot spielt wie ein normaler Spieler, auch wenn du Schummeln für deine eigenen Wünsche erlaubt hast.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.UI.Behaviour.AutopilotSave>Autopilot speichert alle {0} Min. (zwei eigene Speicherplätze)</Rimling.UI.Behaviour.AutopilotSave>
   <Rimling.UI.Behaviour.AutopilotSaveOff>Autopilot speichert: aus</Rimling.UI.Behaviour.AutopilotSaveOff>
+  <Rimling.UI.Adv.SessionLog>Ausführliches Sitzungsprotokoll (jede Runde, jeder Prompt, jeder Werkzeugaufruf mit Ergebnis)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Schreibt pro Spielsitzung eine JSONL-Datei nach {0}, um auszuwerten, wie Rimling spielt. Enthält Spieltexte und die Nachrichten des Modells, nie Schlüssel. Lange Sitzungen ergeben große Dateien (ab 50 MB beginnt eine neue).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

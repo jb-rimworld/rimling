@@ -220,7 +220,8 @@ namespace Rimling.Cli
                             foreach (var b in content.Arr)
                             {
                                 string bt = b?.GetString("type");
-                                if (bt == "text") { string t = b.GetString("text"); if (!string.IsNullOrWhiteSpace(t)) lastText = t; }
+                                if (bt == "text") { string t = b.GetString("text"); if (!string.IsNullOrWhiteSpace(t)) { lastText = t; SessionLog.Write("cli_text", o => o.Set("cli", "claude").Set("text", SessionLog.Cap(t, 8000))); } }
+                                else if (bt == "thinking") { string th = b.GetString("thinking"); if (!string.IsNullOrWhiteSpace(th)) SessionLog.Write("cli_thinking", o => o.Set("cli", "claude").Set("text", SessionLog.Cap(th, 12000))); }
                                 else if (bt == "tool_use") { r.ToolCalls++; RLog.Debug("cli: claude uses " + b.GetString("name")); }
                             }
                         break;

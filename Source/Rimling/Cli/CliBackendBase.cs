@@ -273,6 +273,10 @@ namespace Rimling.Cli
             {
                 lock (StateGate) ResumeId = r.SessionId;
             }
+            SessionLog.Write("cli_turn", o => o.Set("cli", Id).Set("ok", r.Ok).Set("model", r.Model ?? spec.Model ?? "").Set("effort", spec.Effort ?? "")
+                .Set("ms", (long)clock.ElapsedMs).Set("toolCalls", r.ToolCalls).Set("inTokens", r.InputTokens).Set("outTokens", r.OutputTokens)
+                .Set("cachedTokens", r.CachedTokens).Set("costUsd", r.CostKnown ? r.CostUsd : -1).Set("timedOut", r.TimedOut).Set("cancelled", r.Cancelled)
+                .Set("error", SessionLog.Cap(r.Error ?? r.Detail ?? "", 1500)));
             RLog.Msg("cli: " + Id + " turn " + (r.Ok ? "ok" : "failed") + " (model " + (r.Model ?? spec.Model ?? "?") + ")"
                      + " in " + (int)clock.ElapsedMs + " ms, tools=" + r.ToolCalls);
             RLog.Debug("cli: " + Id + " turn " + (r.Ok ? "ok" : "failed") + " in " + (int)clock.ElapsedMs + " ms, tools=" + r.ToolCalls

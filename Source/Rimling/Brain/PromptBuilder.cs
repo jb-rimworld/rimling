@@ -506,6 +506,53 @@ namespace Rimling.Brain
             }
         }
 
+        // Compact game state for the session protocol (main thread).
+        internal static JsonValue Snapshot()
+        {
+            var o = JsonValue.NewObject();
+            try
+            {
+                var map = Find.CurrentMap;
+                var tm = Find.TickManager;
+                if (map == null || tm == null) return o;
+                o.Set("date", GenDate.DateFullStringWithHourAt(tm.TicksAbs, Find.WorldGrid.LongLatOf(map.Tile)));
+                o.Set("speed", tm.Paused ? "paused" : tm.CurTimeSpeed.ToString());
+                var cols = map.mapPawns.FreeColonistsSpawned;
+                o.Set("colonists", cols.Count).Set("wealth", Math.Round(map.wealthWatcher.WealthTotal)).Set("foodDays", Math.Round(FoodDays(map), 1));
+                double mood = 0; int n = 0; var low = new List<string>();
+                foreach (var p in cols)
+                {
+                    var m = p.needs?.mood; if (m == null) continue;
+                    mood += m.CurLevelPercentage; n++;
+                    if (m.CurLevelPercentage < 0.35f) low.Add(p.LabelShort + " " + Math.Round(m.CurLevelPercentage * 100) + "%");
+                }
+                if (n > 0) o.Set("moodAvg", Math.Round(mood / n * 100));
+                if (low.Count > 0) o.Set("lowMood", string.Join(", ", low.ToArray()));
+                int downed = 0; foreach (var p in cols) if (p.Downed) downed++;
+                if (downed > 0) o.Set("downed", downed);
+                int hostiles = 0;
+                foreach (var p in map.mapPawns.AllPawnsSpawned)
+                    if (p != null && !p.Dead && !p.Downed && p.HostileTo(Faction.OfPlayer) && GenHostility.IsActiveThreatToPlayer(p)) hostiles++;
+                o.Set("hostiles", hostiles);
+                int bp = 0; foreach (var t in map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint)) if (t.Faction == Faction.OfPlayer) bp++;
+                int fr = 0; foreach (var t in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame)) if (t.Faction == Faction.OfPlayer) fr++;
+                o.Set("blueprints", bp).Set("frames", fr);
+                if (Find.UIRoot is UIRoot_Play && Find.Alerts != null)
+                {
+                    if (activeAlertsRef == null) activeAlertsRef = AccessTools.FieldRefAccess<AlertsReadout, List<Alert>>("activeAlerts");
+                    var list = activeAlertsRef(Find.Alerts);
+                    var labels = new List<string>();
+                    if (list != null) foreach (var a in list) { try { if (!string.IsNullOrEmpty(a?.Label)) labels.Add(a.Label.StripTags()); } catch { } }
+                    o.Set("alerts", string.Join("; ", labels.ToArray()));
+                }
+                var comp = BrainModule.Service?.Store?.Component;
+                if (comp != null) o.Set("notebookChars", (comp.notebook ?? "").Length).Set("wakeups", comp.wakeups?.Count ?? 0);
+                o.Set("dangerPauseHold", AutopilotState.DangerPauseHold);
+            }
+            catch (Exception e) { o.Set("snapshotError", e.Message); }
+            return o;
+        }
+
         // All active alerts with their priority (the context line only lists a few labels).
         static void AppendAlertDetails(StringBuilder sb)
         {

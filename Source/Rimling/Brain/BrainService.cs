@@ -423,6 +423,7 @@ namespace Rimling.Brain
         void Launch(TurnJob job)
         {
             active = job;
+            LogTurnStart(job);
             // In-process tool calls carry the job's rules to ToolRegistry (policy, action budget, tier cap) and tell
             // Brain tools that Rimling's own brain is calling (start_temporary_autopilot, secret_prank).
             if (job.LocalTurn == null)
@@ -438,6 +439,67 @@ namespace Rimling.Brain
                 catch (Exception e) { BrainLog.Exception("agent loop", e); o = TurnOutcome.Of(OutcomeKind.Error, null, e.Message); }
                 RimlingMainThread.Enqueue(() => OnJobFinished(job, o));
             });
+        }
+
+        // ---------- session protocol (SessionLog) ----------
+
+        static string lastSystemHash;
+
+        static void LogTurnStart(TurnJob job)
+        {
+            if (!SessionLog.Enabled) return;
+            try
+            {
+                string sys = job.SystemPrompt ?? "";
+                string hash = sys.Length + ":" + sys.GetHashCode();
+                if (hash != lastSystemHash)
+                {
+                    lastSystemHash = hash;
+                    SessionLog.Write("system_prompt", o => o.Set("chars", sys.Length).Set("text", sys));
+                }
+                string user = null;
+                for (int i = job.BaseMessages.Count - 1; i >= 0; i--)
+                    if (job.BaseMessages[i]?.Role == "user") { user = job.BaseMessages[i].Content; break; }
+                var s = RimlingMod.Settings;
+                string model = "", effort = "";
+                try
+                {
+                    if (job.IsCli && s != null)
+                    {
+                        var kind = s.cliKind;
+                        model = s.CliModelFor(kind); effort = s.CliEffortFor(kind);
+                    }
+                }
+                catch { }
+                SessionLog.Write("turn_start", o =>
+                {
+                    o.Set("turn", job.Id).Set("kind", job.Kind.ToString()).Set("cycle", job.Cycle.ToString())
+                     .Set("backend", job.Backend?.Id ?? "?").Set("model", model ?? "").Set("effort", effort ?? "")
+                     .Set("maxActions", job.MaxActions).Set("maxRounds", job.MaxRounds)
+                     .Set("trigger", job.Trigger ?? "").Set("historyMessages", job.BaseMessages.Count)
+                     .Set("prompt", SessionLog.Cap(user ?? "", 30000));
+                    o["snapshot"] = PromptBuilder.Snapshot();
+                });
+            }
+            catch (Exception e) { BrainLog.Exception("session log start", e); }
+        }
+
+        static void LogTurnEnd(TurnJob job, TurnOutcome o)
+        {
+            if (!SessionLog.Enabled || job == null) return;
+            try
+            {
+                int actions;
+                lock (job.Actions) actions = job.Actions.Count;
+                double secs = PlanBroker.RealtimeApprox() - job.StartedAt;
+                SessionLog.Write("turn_end", x => x
+                    .Set("turn", job.Id).Set("kind", job.Kind.ToString()).Set("cycle", job.Cycle.ToString())
+                    .Set("outcome", o?.Kind.ToString() ?? "?").Set("seconds", Math.Round(secs, 1))
+                    .Set("rounds", job.RoundsUsed).Set("actions", actions).Set("costUsd", job.CostUsd)
+                    .Set("modelUsed", job.ModelUsed ?? "").Set("usedFallback", job.UsedFallback)
+                    .Set("text", SessionLog.Cap(o?.Text ?? "", 8000)).Set("error", o?.Error ?? ""));
+            }
+            catch (Exception e) { BrainLog.Exception("session log end", e); }
         }
 
         // ---------- worker callbacks ----------
@@ -577,6 +639,7 @@ namespace Rimling.Brain
 
         void OnJobFinished(TurnJob job, TurnOutcome o)
         {
+            LogTurnEnd(job, o);
             EndAgentTurn(job);   // also drops the "do all of it" trust of this turn only (never a newer turn's)
             if (job.Kind == TurnKind.Autopilot && job.Cycle == BrainModes.Cycle.Defence && job == active)
             {
