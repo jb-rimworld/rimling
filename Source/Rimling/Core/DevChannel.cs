@@ -125,6 +125,28 @@ namespace Rimling.Core
                             RimlingServices.Llm?.ResetSessions();
                             Out("[dev] billing=" + s.billingPath + " cli=" + s.cliKind); break;
                         }
+                    case "/set":
+                        {
+                            // /set <settings field> <value>  (test runs: model, effort, caps ... without a restart)
+                            var p3 = arg.Split(new[] { ' ' }, 2);
+                            var f = typeof(RimlingSettings).GetField(p3[0], System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+                            if (f == null) { Out("[dev] no settings field " + p3[0]); break; }
+                            string v = p3.Length > 1 ? p3[1].Trim() : "";
+                            object val;
+                            if (f.FieldType == typeof(string)) val = v;
+                            else if (f.FieldType == typeof(bool)) val = bool.Parse(v);
+                            else if (f.FieldType == typeof(int)) val = int.Parse(v, System.Globalization.CultureInfo.InvariantCulture);
+                            else if (f.FieldType == typeof(float)) val = float.Parse(v, System.Globalization.CultureInfo.InvariantCulture);
+                            else if (f.FieldType.IsEnum) val = Enum.Parse(f.FieldType, v, true);
+                            else { Out("[dev] unsupported type " + f.FieldType.Name); break; }
+                            f.SetValue(s, val);
+                            RimlingServices.Llm?.ResetSessions();
+                            bool secret = p3[0].IndexOf("key", StringComparison.OrdinalIgnoreCase) >= 0 || p3[0].IndexOf("token", StringComparison.OrdinalIgnoreCase) >= 0;
+                            Out("[dev] " + p3[0] + "=" + (secret ? "(hidden)" : v)); break;
+                        }
+                    case "/mark":
+                        SessionLog.Write("mark", o => o.Set("text", arg));
+                        Out("[dev] mark " + arg); break;
                     case "/wizard":
                         {
                             var t = typeof(DevChannel).Assembly.GetType("Rimling.UI.Dialog_RimlingSetup");

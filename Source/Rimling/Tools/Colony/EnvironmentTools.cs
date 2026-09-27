@@ -108,6 +108,7 @@ namespace Rimling.Tools.Colony
         // ============================ caching ============================
         sealed class Snapshot
         {
+            public Map Map;   // the cache belongs to this map object (another save can reuse the same map id and hour)
             public int MapId, Hour;
             public string MapLine, TimeLine, GrowLine, BestCrops;
             public SeasonInfo S;
@@ -117,13 +118,14 @@ namespace Rimling.Tools.Colony
 
         static Snapshot snap;
         static int trapTick = -99999, trapMap = -1;
+        static Map trapMapRef;
         static List<string> trapLines = new List<string>();
 
         static Snapshot Get(Map map)
         {
             int hour = Find.TickManager.TicksGame / 2500;
-            if (snap != null && snap.MapId == map.uniqueID && snap.Hour == hour) return snap;
-            var s = new Snapshot { MapId = map.uniqueID, Hour = hour };
+            if (snap != null && snap.MapId == map.uniqueID && snap.Hour == hour && ReferenceEquals(snap.Map, map)) return snap;
+            var s = new Snapshot { MapId = map.uniqueID, Hour = hour, Map = map };
             s.MapLine = Safe(() => MapLine(map), "map type unknown");
             s.S = Safe(() => ComputeSeason(map), new SeasonInfo());
             s.TimeLine = Safe(() => TimeLine(map), "date unknown");
@@ -143,11 +145,11 @@ namespace Rimling.Tools.Colony
         static List<string> Trapped(Map map)
         {
             int now = Find.TickManager.TicksGame;
-            if (trapMap == map.uniqueID && now - trapTick < 250 && now >= trapTick) return trapLines;
+            if (trapMap == map.uniqueID && ReferenceEquals(trapMapRef, map) && now - trapTick < 250 && now >= trapTick) return trapLines;
             var res = new List<string>();
             try { TrappedPawns(map, res); } catch (Exception e) { LogOnce("env trapped", e); }
             try { EnclosedByBlueprints(map, res); } catch (Exception e) { LogOnce("env enclose", e); }
-            trapLines = res; trapTick = now; trapMap = map.uniqueID;
+            trapLines = res; trapTick = now; trapMap = map.uniqueID; trapMapRef = map;
             return res;
         }
 
