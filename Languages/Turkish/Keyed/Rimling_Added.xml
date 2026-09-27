@@ -116,4 +116,6 @@
   <Rimling.UI.Behaviour.AutopilotCheats>Otopilot hile güçlerini kullanabilir (eşya oluşturma, iyileştirme, olaylar) – kapalı = adil oynar</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Yalnızca izin seviyesi hilelere izin verdiğinde geçerlidir. Kapalıyken: Kendi isteklerin için hilelere izin vermiş olsan bile otopilot normal bir oyuncu gibi oynar.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.ChangeIdeoRole>{0}: rol {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>Ayrıntılı oturum günlüğü (her tur, istem, araç çağrısı ve sonuç)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Rimling'in nasıl oynadığını analiz etmek için her oyun oturumu başına {0} konumuna bir JSONL dosyası yazar. Oyun metinlerini ve modelin mesajlarını içerir, asla anahtarları içermez. Uzun oturumlar büyük dosyalar oluşturur (50 MB'tan sonra yeni bir dosya başlar).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

@@ -116,4 +116,6 @@
   <Rimling.Colony.ChangeSelfTendOn>{0}: samoleczenie dozwolone</Rimling.Colony.ChangeSelfTendOn>
   <Rimling.Colony.ChangeSelfTendOff>{0}: samoleczenie wyłączone</Rimling.Colony.ChangeSelfTendOff>
   <Rimling.Colony.ChangeIdeoRole>{0}: rola {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>Szczegółowy dziennik sesji (każda tura, prompt, wywołanie narzędzia i wynik)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Zapisuje jeden plik JSONL na sesję gry do {0}, aby przeanalizować, jak gra Rimling. Zawiera teksty z gry i wiadomości modelu, nigdy klucze. Długie sesje tworzą duże pliki (nowy plik zaczyna się po 50 MB).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

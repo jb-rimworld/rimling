@@ -116,4 +116,6 @@
   <Rimling.UI.Behaviour.AutopilotCheats>Автопілот може читерити (створювати предмети, лікувати, події) — вимкнено = грає чесно</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Має значення, лише якщо рівень доступу дозволяє чити. Вимкнено: автопілот грає як звичайний гравець, навіть якщо ти дозволив чити для власних запитів.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.ChangeIdeoRole>{0}: роль {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>Детальний журнал сесії (кожен хід, промпт, виклик інструменту та результат)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Записує один файл JSONL за кожну ігрову сесію до {0}, щоб аналізувати, як грає Rimling. Містить ігрові тексти та повідомлення моделі, але ніколи — ключі. Тривалі сесії створюють великі файли (новий файл починається після 50 МБ).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

@@ -116,4 +116,6 @@
   <Rimling.UI.Behaviour.AutopilotCheats>Автопилот может читерить (спавнить предметы, лечить, вызывать события) — выкл = играет честно</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Имеет значение, только если уровень разрешений допускает читы. Выкл: автопилот играет как обычный игрок, даже если ты разрешил читы для своих запросов.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.ChangeIdeoRole>{0}: роль {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>Подробный журнал сессии (каждый ход, промпт, вызов инструмента и результат)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Записывает по одному JSONL-файлу за игровую сессию в {0}, чтобы анализировать, как играет Rimling. Содержит игровые тексты и сообщения модели, но никогда — ключи. Долгие сессии создают большие файлы (новый файл начинается после 50 МБ).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

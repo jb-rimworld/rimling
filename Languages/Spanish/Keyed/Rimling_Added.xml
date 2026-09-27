@@ -116,4 +116,6 @@
   <Rimling.UI.Behaviour.AutopilotCheats>El piloto automático puede usar trucos (crear objetos, curar, eventos) - desactivado = juega limpio</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Solo tiene efecto cuando el nivel de permisos permite trucos. Desactivado: el piloto automático juega como un jugador normal, aunque hayas permitido trucos para tus propias peticiones.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.ChangeIdeoRole>{0}: rol {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>Registro detallado de la sesión (cada turno, prompt, llamada a herramienta y resultado)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Escribe un archivo JSONL por sesión de juego en {0} para analizar cómo juega Rimling. Contiene textos del juego y los mensajes del modelo, nunca claves. Las sesiones largas generan archivos grandes (se crea uno nuevo a partir de 50 MB).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

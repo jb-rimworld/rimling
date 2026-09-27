@@ -116,4 +116,6 @@
   <Rimling.UI.Behaviour.AutopilotCheats>O piloto automático pode trapacear (gerar itens, curar, eventos) – desativado = joga limpo</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Só faz diferença quando o nível de permissão permite trapaças. Desativado: o piloto automático joga como um jogador normal, mesmo se você tiver permitido trapaças para seus próprios pedidos.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.ChangeIdeoRole>{0}: papel {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>Registro detalhado da sessão (cada turno, prompt, chamada de ferramenta e resultado)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Salva um arquivo JSONL por sessão de jogo em {0} para analisar como o Rimling joga. Contém textos do jogo e as mensagens do modelo, nunca chaves. Sessões longas geram arquivos grandes (um novo arquivo começa após 50 MB).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

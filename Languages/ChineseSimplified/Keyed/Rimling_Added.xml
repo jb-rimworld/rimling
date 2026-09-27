@@ -116,4 +116,6 @@
   <Rimling.UI.Behaviour.AutopilotCheats>自动驾驶可使用作弊能力（生成物品、治疗、触发事件）——关闭则公平游玩</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>仅在权限级别允许作弊时生效。关闭后：自动驾驶会像普通玩家一样遵守规则游玩，即使你在自己的请求中允许了作弊。</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.ChangeIdeoRole>{0}：职位 {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>详细会话日志（记录每回合、提示词、工具调用与结果）</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>每次游戏会话都会在 {0} 写入一个 JSONL 文件，用来分析 Rimling 的表现。内容包含游戏文本和模型消息，绝不会包含密钥。长时间游玩会产生较大的文件（超过 50 MB 时会自动开启新文件）。</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

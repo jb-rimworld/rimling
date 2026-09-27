@@ -116,4 +116,6 @@
   <Rimling.Colony.ChangeSelfTendOn>{0}: può autocurarsi</Rimling.Colony.ChangeSelfTendOn>
   <Rimling.Colony.ChangeSelfTendOff>{0}: non si autocura più</Rimling.Colony.ChangeSelfTendOff>
   <Rimling.Colony.ChangeIdeoRole>{0}: ruolo {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>Registro dettagliato della sessione (ogni turno, prompt, chiamata strumento e risultato)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Scrive un file JSONL per ogni sessione di gioco in {0} per analizzare come gioca Rimling. Contiene i testi di gioco e i messaggi del modello, mai le chiavi. Le sessioni lunghe generano file di grandi dimensioni (dopo 50 MB ne inizia uno nuovo).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

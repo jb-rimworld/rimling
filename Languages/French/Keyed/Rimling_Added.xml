@@ -116,4 +116,6 @@
   <Rimling.UI.Behaviour.AutopilotCheats>L'autopilote peut tricher (apparition d'objets, soins, événements) – désactivé = jeu loyal</Rimling.UI.Behaviour.AutopilotCheats>
   <Rimling.UI.Behaviour.AutopilotCheatsTip>Ne s'applique que si le niveau d'autorisation permet la triche. Désactivé : l'autopilote joue comme un joueur normal, même si tu as autorisé la triche pour tes propres demandes.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.ChangeIdeoRole>{0} : rôle {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>Journal de session détaillé (chaque tour, prompt, appel d'outil et résultat)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Écrit un fichier JSONL par session de jeu dans {0} pour analyser comment Rimling joue. Contient les textes du jeu et les messages du modèle, jamais les clés. Les sessions longues créent de gros fichiers (un nouveau commence après 50 Mo).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>

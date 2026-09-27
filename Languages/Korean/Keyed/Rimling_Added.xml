@@ -116,4 +116,6 @@
   <Rimling.UI.Behaviour.AutopilotCheatsTip>권한 수준에서 치트가 허용된 경우에만 적용돼. 끄면 네 요청에 치트 사용을 허용했더라도 Autopilot은 일반 플레이어처럼 정정당당하게 플레이해.</Rimling.UI.Behaviour.AutopilotCheatsTip>
   <Rimling.Colony.PreviewAnimalList>정착지 동물들 살펴보기</Rimling.Colony.PreviewAnimalList>
   <Rimling.Colony.ChangeIdeoRole>{0}: 역할 {1} → {2}</Rimling.Colony.ChangeIdeoRole>
+  <Rimling.UI.Adv.SessionLog>상세 세션 로그 (모든 턴, 프롬프트, 도구 호출과 결과)</Rimling.UI.Adv.SessionLog>
+  <Rimling.UI.Adv.SessionLogTip>Rimling이 어떻게 플레이하는지 분석할 수 있도록 게임 세션마다 {0}에 JSONL 파일을 하나씩 기록해. 게임 텍스트와 모델의 메시지가 포함되며, 키는 절대 포함되지 않아. 세션이 길어지면 파일이 커져 (50MB가 넘으면 새 파일이 시작돼).</Rimling.UI.Adv.SessionLogTip>
 </LanguageData>
