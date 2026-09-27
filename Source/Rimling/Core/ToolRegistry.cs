@@ -150,6 +150,8 @@ namespace Rimling.Core
             if (props == null || !props.IsObject) { props = JsonValue.NewObject(); schema["properties"] = props; }
             if (props[ConfirmArg] == null)
                 props[ConfirmArg] = JsonValue.NewObject().Set("type", "boolean").Set("description", ConfirmArgDescription);
+            foreach (string key in new[] { "expected_generation", "expected_map", "expected_revision" })
+                props[key] = JsonValue.NewObject().Set("type", "integer").Set("description", "Optional observation stamp: reject if it changed before execution.");
             return schema;
         }
 
@@ -197,7 +199,25 @@ namespace Rimling.Core
             ctx = ctx ?? new ToolContext();
             var prevCap = ambientCap;
             ambientCap = Stricter(prevCap, ctx.Turn?.TierCap);
-            try { return InvokeCore(name, args, ctx); }
+            if (IsFairAutopilot(ctx)) ambientCap = Stricter(ambientCap, ToolTier.Help);
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            try
+            {
+                args = NormalizeArgs(Get(name), args);
+                var result = FairBlock(name, args, ctx) ?? FreshnessBlock(args, ctx) ?? InvokeCore(name, args, ctx);
+                if (ctx.Turn != null)
+                {
+                    if (!result.Ok)
+                    {
+                        ctx.Turn.FailedCalls++;
+                        if (ctx.Turn.FailedCalls >= 2 && ctx.IsAutopilot)
+                            result.Text += " Outcome check: inspect the affected state once; change approach or record the blocker. Do not repeat unchanged failures or add unrelated tasks.";
+                    }
+                    if (!result.Ok || !result.Changed) ctx.Turn.NoProgressCalls++;
+                }
+                LogCall(name, args?.ToJson(), result, ctx, clock.ElapsedMilliseconds);
+                return result;
+            }
             finally { ambientCap = prevCap; }
         }
 
@@ -241,21 +261,23 @@ namespace Rimling.Core
                 RLog.Exception("tool " + name, e);
                 r = ToolResult.Fail("failed", name + " failed: " + e.Message);
             }
+            if (r.Ok && r.Changed && (name == "place_blueprints" || name == "build_room" || name == "plan_rooms" || name == "designate" || name == "move_to" || name == "take_cover" || name == "retreat_to"))
+                r.Status = "accepted"; // blueprint/designation exists; pawn work has not completed
             if (realMutation)
             {
                 ctx.Turn?.AfterMutation(def, r);
+                if (r.Ok && r.Changed) ColonyNutrition.Invalidate();
                 // A change that itself started/loaded/left a game counts before its result returns, so the caller's
                 // next call already captures the new generation.
                 AgentTurnContext.RefreshGameGeneration();
             }
             // Batch items record themselves; secret_prank's inner tool records itself as a hidden (secret) entry.
-            if (def.Mutates && r.Ok && def.Name != "apply_actions" && def.Name != AgentTurn.PrankTool)
+            if (def.Mutates && r.Ok && r.Changed && def.Name != "apply_actions" && def.Name != AgentTurn.PrankTool)
             {
                 var entry = ActionLog.Record(name, r, def.Tier, ctx.Caller, ctx.Turn);
                 r.ActionLogId = entry.Id;
             }
             RLog.Debug("tool " + name + " -> " + (r.Ok ? "ok" : r.Error) + ": " + Trunc(r.Text, 200));
-            LogCall(name, argText, r, ctx, sw.ElapsedMilliseconds);
             return r;
         }
 
@@ -270,6 +292,8 @@ namespace Rimling.Core
                 ctx = ctx ?? new ToolContext();
                 args = args ?? JsonValue.NewObject();
                 StripReserved(args, out _);
+                var fair = FairBlock(name, args, ctx);
+                if (fair != null) { LogCall(name, args.ToJson(), fair, ctx, 0); return fair; }
                 if (!TierAllowedFor(def.Tier, ctx, out var why)) return ToolResult.Fail("forbidden", why);
                 var wctx = ctx;
                 bool realMutation = def.Mutates && !ctx.DryRun;
@@ -298,7 +322,7 @@ namespace Rimling.Core
                 catch (Exception e) { RLog.Exception("tool " + name, e); wr = ToolResult.Fail("failed", name + " failed: " + e.Message); }
                 LogCall(name, wargs, wr, ctx, wsw.ElapsedMilliseconds);
                 if (realMutation) ctx.Turn?.AfterMutation(def, wr);
-                if (def.Mutates && wr.Ok)
+                if (def.Mutates && wr.Ok && wr.Changed)
                 {
                     var res = wr; var ca = ctx.Caller; var turn = ctx.Turn;
                     try { RimlingMainThread.Run(() => { res.ActionLogId = ActionLog.Record(name, res, def.Tier, ca, turn).Id; AgentTurnContext.RefreshGameGeneration(); return true; }, 5000); } catch { }
@@ -314,16 +338,58 @@ namespace Rimling.Core
         // Session protocol: every real tool call with its arguments and result (see SessionLog).
         static void LogCall(string name, string args, ToolResult r, ToolContext ctx, long ms)
         {
-            if (!SessionLog.Enabled || r == null) return;
+            if (r == null || r.Logged) return;
+            r.Logged = true;
+            if (!SessionLog.Enabled) return;
             SessionLog.Write("tool", o =>
             {
                 o.Set("tool", name).Set("caller", ctx?.Caller.ToString() ?? "?").Set("ms", ms).Set("ok", r.Ok);
-                if (ctx?.Turn != null) o.Set("turnCaller", ctx.Turn.Caller.ToString());
+                var def = Get(name)?.ForCall(JsonValue.ParseOrNull(args));
+                o.Set("callId", System.Threading.Interlocked.Increment(ref logSequence)).Set("batch", ctx?.BatchId ?? "")
+                    .Set("internal", ctx?.InternalCall ?? false).Set("dryRun", ctx?.DryRun ?? false)
+                    .Set("mutation", def?.Mutates ?? false).Set("changed", (def?.Mutates ?? false) && r.Ok && r.Changed)
+                    .Set("status", r.Status ?? (r.Ok ? "completed" : "blocked"));
+                if (ctx?.Turn != null) o.Set("turnCaller", ctx.Turn.Caller.ToString()).Set("turn", ctx.Turn.BrainTurnId).Set("agentTurn", ctx.Turn.TurnId);
+                if (r.Data != null) o.Set("data", SessionLog.Cap(RLog.Redact(r.Data.ToJson()), 16000));
+                if (!r.Ok) o.Set("errorClass", ToolResult.ErrorClass(r.Error));
                 if (!r.Ok) o.Set("error", r.Error ?? "");
-                o.Set("args", SessionLog.Cap(args ?? "", 4000)).Set("result", SessionLog.Cap(r.Text ?? "", 6000));
+                o.Set("args", SessionLog.Cap(RLog.Redact(args ?? ""), 4000)).Set("result", SessionLog.Cap(RLog.Redact(r.Text ?? ""), 6000));
                 if (r.Changes != null && r.Changes.Count > 0) o.Set("changes", SessionLog.Cap(string.Join(" | ", r.Changes.ToArray()), 2000));
             });
         }
+
+        public static void RecordRejected(string name, JsonValue args, ToolResult result, ToolContext ctx)
+            => LogCall(name, args?.ToJson(), result, ctx, 0);
+        static int logSequence;
+        public static bool IsFairAutopilot(ToolContext ctx) =>
+            (ctx?.Caller == ToolCaller.Autopilot || ctx?.Turn?.Caller == ToolCaller.Autopilot)
+            && !(RimlingMod.Settings?.autopilotAllowCheats ?? false);
+
+        // Generic mod settings / opaque UI commands have no verified gameplay-effect contract.
+        // Normal actions remain available through their typed, validated tools.
+        static ToolResult FairBlock(string name, JsonValue args, ToolContext ctx)
+        {
+            if (!IsFairAutopilot(ctx)) return null;
+            if (name == "set_mod_setting" || name == "ui_click")
+                return ToolResult.Fail("not_allowed", "Fair autopilot cannot change mod rules or execute opaque UI commands. Use a validated gameplay tool.");
+            if (Get(name)?.Tier > ToolTier.Help)
+                return ToolResult.Fail("forbidden", "Fair autopilot is limited to normal player actions (Help tier).");
+            return null;
+        }
+
+        static ToolResult FreshnessBlock(JsonValue a, ToolContext ctx)
+        {
+            if (a == null || ctx.DryRun) return null;
+            if (a.Has("expected_generation") && a.GetInt("expected_generation") != AgentTurnContext.GameGeneration)
+                return ToolResult.Fail("stale_state", "Game generation changed. Observe again.");
+            if (a.Has("expected_map") && a.GetInt("expected_map") != (Find.CurrentMap?.uniqueID ?? -1))
+                return ToolResult.Fail("stale_state", "Current map changed. Observe again.");
+            if (a.Has("expected_revision") && a.GetInt("expected_revision") != AutopilotState.DangerRevision)
+                return ToolResult.Fail("stale_state", "Combat situation changed. Observe again.");
+            return null;
+        }
+
+        public static JsonValue NormalizeArgs(ToolDef def, JsonValue args) => ToolArguments.Normalize(def, args);
 
         const int BusyGraceMs = 6000;
 
@@ -356,6 +422,13 @@ namespace Rimling.Core
             if (ctx.GameGeneration >= 0) AgentTurnContext.RefreshGameGeneration();
             if (ctx.GameGeneration >= 0 && ctx.GameGeneration != AgentTurnContext.GameGeneration)
                 return ToolResult.Fail("game_changed", "The game changed (another save was loaded, a new game started or it returned to the main menu) after this call began. Nothing was changed; look at the current state again first.");
+            if (ctx.Turn != null && ctx.Turn.GameGeneration >= 0 && ctx.Turn.GameGeneration != AgentTurnContext.GameGeneration)
+                return ToolResult.Fail("game_changed", "The turn belongs to another loaded game. Nothing changed; start a new turn.");
+            if (ctx.IsAutopilot && ctx.Turn != null && ctx.Turn.MapId >= 0 && ctx.Turn.MapId != (Find.CurrentMap?.uniqueID ?? -1))
+                return ToolResult.Fail("stale_state", "The selected map changed during this autopilot turn. Replan on the current map in a new turn.");
+            if (ctx.IsAutopilot && ctx.Turn != null && ctx.Turn.DangerRevision != AutopilotState.DangerRevision &&
+                new[] { "attack", "move_to", "take_cover", "retreat_to", "order_pawn", "set_time_speed" }.Contains(def.Name))
+                return ToolResult.Fail("stale_state", "Danger changed during this turn. Tactical orders must be replanned in the current defence turn.");
             return ctx.Turn?.BeforeMutation(def);
         }
 
@@ -375,8 +448,8 @@ namespace Rimling.Core
                 Name = "apply_actions",
                 Category = "meta",
                 Description = "Run several tool calls in order as ONE batch (e.g. set priorities for 5 colonists and queue 3 bills at once). " +
-                              "Each item: {\"tool\": <name>, \"args\": {...}}. Set dry_run=true to only preview what would change. Returns one result per action.",
-                ParametersSchema = "{\"type\":\"object\",\"properties\":{\"actions\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"tool\":{\"type\":\"string\"},\"args\":{\"type\":\"object\"}},\"required\":[\"tool\"]}},\"dry_run\":{\"type\":\"boolean\"}},\"required\":[\"actions\"]}",
+                              "Each item: {\"tool\": <name>, \"args\": {...}}. Set dry_run=true to only preview what would change. Returns one result per action. stop_on_failure=true (default for autopilot) skips remaining dependent actions after a failure.",
+                ParametersSchema = "{\"type\":\"object\",\"properties\":{\"actions\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"tool\":{\"type\":\"string\"},\"args\":{\"type\":\"object\"}},\"required\":[\"tool\"]}},\"stop_on_failure\":{\"type\":\"boolean\"},\"dry_run\":{\"type\":\"boolean\"}},\"required\":[\"actions\"]}",
                 Tier = ToolTier.Observe,   // each inner action is checked individually
                 Scope = ToolScope.Any,
                 Mutates = true,            // so Brain/MCP ask for approval; inner actions record themselves
@@ -403,24 +476,30 @@ namespace Rimling.Core
                     bool dry = a.GetBool("dry_run");
                     var results = JsonValue.NewArray();
                     int ok = 0, n = 0;
+                    bool stopped = false, stopOnFailure = a.GetBool("stop_on_failure", ctx.IsAutopilot);
                     var agg = ToolResult.Success("");
                     foreach (var item in list.Arr)
                     {
                         n++;
                         var tool = item.GetString("tool");
-                        if (tool == "apply_actions") { results.Add(JsonValue.NewObject().Set("tool", tool).Set("ok", false).Set("error", "nesting not allowed")); continue; }
+                        if (tool == "apply_actions") { results.Add(JsonValue.NewObject().Set("tool", tool).Set("ok", false).Set("error", "nesting not allowed")); if (stopOnFailure) stopped = true; continue; }
                         // Every item goes through Invoke's own checks (tier, scope, and for changes the turn's policy,
                         // action budget and cancellation) before it runs. The game was checked once for the whole
                         // batch (it runs in one go on the main thread): an item that starts a new game must not stop
                         // the items after it.
                         var sub = new ToolContext { Caller = ctx.Caller, DryRun = dry || ctx.DryRun, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel, Confirmed = ctx.Confirmed };
-                        var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), sub);
+                        sub.GameGeneration = ctx.GameGeneration;
+                        var r = stopped ? ToolResult.Fail("dependency_failed", "Skipped because an earlier action failed.")
+                            : Invoke(tool, item["args"] ?? JsonValue.NewObject(), sub);
+                        if (!r.Ok && stopOnFailure) stopped = true;
                         if (r.Ok) ok++;
                         agg.Changes.AddRange(r.Changes);
                         if (r.HasImages) foreach (var img in r.Images) agg.WithImage(img);
                         var o = JsonValue.NewObject().Set("tool", tool).Set("ok", r.Ok);
                         if (!r.Ok) o.Set("error", r.Error ?? "failed");
                         if (!string.IsNullOrEmpty(r.Text)) o.Set("result", r.Text);
+                        if (r.Data != null) o["data"] = r.Data;
+                        o.Set("changed", r.Changed).Set("status", r.Status ?? (r.Ok ? "completed" : "blocked"));
                         results.Add(o);
                     }
                     agg.Text = (dry ? "Preview of " : "") + ok + "/" + n + " actions succeeded.";

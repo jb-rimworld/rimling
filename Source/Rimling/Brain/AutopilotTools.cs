@@ -239,7 +239,7 @@ namespace Rimling.Brain
             };
             // Already true now? Then the model should act now, not later.
             if (hasConds && WakeupEngine.Check(w, out string met))
-                return ToolResult.Fail("already_true", "That condition is already true right now (" + met + "): act on it now instead of waiting.");
+                return ToolResult.NoChange("Condition already satisfied (" + met + "). No wake-up scheduled; act now instead of waiting.");
             comp.wakeups.Add(w);
             if (a != null && a.GetBool("quiet_until")) WakeupEngine.QuietUntil = true;
             return ToolResult.Success("Wake-up w" + w.id + " set: " + Describe(w) + (WakeupEngine.QuietUntil ? " Regular checks are paused until a wake-up fires (max 15 min)." : ""));
@@ -287,6 +287,7 @@ namespace Rimling.Brain
         public static bool QuietUntil;         // the model asked to skip regular cycles until a wake-up fires
         public static float QuietSeconds;      // how long the quiet phase already lasts (max 15 min)
         static float checkAccum;
+        public static void Reset() { checkAccum = 0; QuietUntil = false; QuietSeconds = 0; }
 
         // Returns the trigger text of the first due wake-up (and removes it), or null.
         public static string Poll(GameComponent_Rimling comp, float dt, bool unpaused)

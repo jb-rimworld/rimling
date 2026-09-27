@@ -110,7 +110,7 @@ namespace Rimling.Tools.Mods
                     .ToJson(),
                 Tier = ToolTier.Help, Scope = ToolScope.InGame, Mutates = true,
                 Preview = (ctx, a) => PreviewUseGizmo(a),
-                Execute = (ctx, a) => UseGizmo(a)
+                Execute = (ctx, a) => UseGizmo(ctx, a)
             });
             Reg(new ToolDef
             {
@@ -682,12 +682,22 @@ namespace Rimling.Tools.Mods
             return line + " " + Kit.T("Rimling.Mods.Preview.NoUndo");
         }
 
-        static ToolResult UseGizmo(JsonValue a)
+        static ToolResult UseGizmo(ToolContext ctx, JsonValue a)
         {
             var err = PlanGizmo(a, out var plan);
             if (err != null) return err;
             var thing = plan.Thing;
             var e = plan.Entry;
+            if (ToolRegistry.IsFairAutopilot(ctx))
+            {
+                var action = e.G is Command_Toggle toggle ? toggle.toggleAction : (e.G as Command_Action)?.action;
+                string owner = action?.Method?.DeclaringType?.FullName ?? "";
+                // Explicitly known ordinary vanilla toggles; mod callbacks/debug commands are opaque.
+                if (action?.Method?.Module.Assembly != typeof(CompFlickable).Assembly ||
+                    !(owner == typeof(CompFlickable).FullName || owner.StartsWith(typeof(CompFlickable).FullName + "+", StringComparison.Ordinal) ||
+                      owner == typeof(Pawn_DraftController).FullName || owner.StartsWith(typeof(Pawn_DraftController).FullName + "+", StringComparison.Ordinal)))
+                    return ToolResult.Fail("not_allowed", "This gizmo's effects are not verified for fair autopilot. Use a typed gameplay tool or let the player operate it.");
+            }
             string thingLabel = ColonyUtil.Label(thing);
 
             bool? before = null;
@@ -695,7 +705,7 @@ namespace Rimling.Tools.Mods
             {
                 try { before = (e.G as Command_Toggle).isActive?.Invoke(); } catch { }
                 if (plan.ToggleTo.HasValue && before.HasValue && before.Value == plan.ToggleTo.Value)
-                    return ToolResult.Success("'" + e.Label + "' on " + Refs.Describe(thing) + " is already " + (before.Value ? "on" : "off") + "; nothing changed.");
+                    return ToolResult.NoChange("'" + e.Label + "' on " + Refs.Describe(thing) + " is already " + (before.Value ? "on" : "off") + "; nothing changed.");
             }
 
             // Select the thing like the player's click would (some buttons act on the selection), then restore.

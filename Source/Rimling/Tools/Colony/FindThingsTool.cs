@@ -23,9 +23,10 @@ namespace Rimling.Tools.Colony
                 Category = ReadCategory,
                 Description = "Find things on the current map by thing def (defName or name, e.g. 'Steel', 'simple meal', 'Muffalo') or by category. " +
                               "Returns totals per kind plus the nearest matches with id, position [x,z], stack/label and flags (forbidden, stored). " +
-                              "Nearest to near_pawn, to x/z, or else to where the player's camera is. Use the ids with forbid, designate, highlight or camera_focus.",
+                              "Nearest to near_pawn, to x/z, or else to where the player's camera is. Use the ids with forbid, order_pawn or highlight. Examples: {category: weapons, near_pawn: 1163}; {def: Steel}. query is an alias for one category or an unambiguous def, never a free-text multi-filter.",
                 ParametersSchema = Schema.Object()
                     .Prop("def", Schema.String("defName or name of the thing to find."))
+                    .Prop("query", Schema.String("Alias for a single category or unambiguous def/name; omit when def/category is supplied."))
                     .Prop("category", Schema.Enum("Broad category (used when def is not given).", Categories))
                     .Prop("near_pawn", Schema.Ref("Optional pawn to sort by distance from"))
                     .Prop("x", Schema.Integer("Optional x of a cell to sort by distance from."))
@@ -70,6 +71,13 @@ namespace Rimling.Tools.Colony
             bool inclForbidden = a.GetBool("include_forbidden", true);
             string defQ = a.GetString("def");
             string cat = a.GetString("category")?.Trim().ToLowerInvariant();
+            string query = a.GetString("query")?.Trim();
+            if (!string.IsNullOrEmpty(query))
+            {
+                if (!string.IsNullOrEmpty(defQ) || !string.IsNullOrEmpty(cat)) return Invalid("Use either query or def/category. Example: {category: weapons}.");
+                if (Categories.Contains(query.ToLowerInvariant())) cat = query.ToLowerInvariant();
+                else defQ = query; // the existing resolver rejects ambiguous names and lists candidates
+            }
 
             IEnumerable<Thing> source;
             string what;

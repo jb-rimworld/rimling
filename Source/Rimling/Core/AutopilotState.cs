@@ -11,8 +11,34 @@ namespace Rimling.Core
         // settings do) and keeps it paused while its defence turn thinks. set_time_speed from the model releases it;
         // the Brain releases it when the defence turn ends. MAIN THREAD.
         public static bool DangerPauseHold { get; private set; }
-        public static void HoldForDanger() { DangerPauseHold = true; }
-        public static void ReleaseDangerPause() { DangerPauseHold = false; }
+        public static int DangerRevision { get; private set; }
+        public static double CombatWindowUntil { get; private set; }
+        public static bool PlayerPaused { get; private set; }
+        public static void PlayerTimeChanged(bool paused) { PlayerPaused = paused; OwnedPause = false; CombatWindowUntil = 0; if (!paused) DangerPauseHold = false; }
+        public static bool OwnedPause { get; private set; }
+        public static void HoldForDanger(bool newRevision = true, bool ownsPause = true)
+        {
+            if (newRevision) DangerRevision++;
+            DangerPauseHold = true;
+            OwnedPause = OwnedPause || ownsPause;
+            CombatWindowUntil = 0;
+        }
+        public static bool ReleaseDangerPause(int revision = -1)
+        {
+            if (revision >= 0 && revision != DangerRevision) return false;
+            DangerPauseHold = false;
+            return true;
+        }
+        public static void ResetDanger()
+        {
+            DangerRevision++; DangerPauseHold = false; OwnedPause = false; PlayerPaused = false; CombatWindowUntil = 0;
+        }
+        public static bool ResumeWindow(int revision)
+        {
+            if (PlayerPaused || !ReleaseDangerPause(revision)) return false;
+            CombatWindowUntil = PlanBroker.RealtimeApprox() + 4;
+            return true;
+        }
 
         // ---------- activity pulse ----------
         // Every tool call (in-process or through MCP) counts as progress of the running model turn: CLI turn deadlines

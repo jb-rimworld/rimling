@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <Rimling.Auto3.OrderPreview>Order {0}: {1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>Order for {0}: {1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>Cancel active order</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>Order for {0} cancelled</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>Return to the main menu (unsaved progress will be lost)</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>Return to the main menu requested</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>Create or update CE loadout {0}</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>Setup selection: {0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>Equip</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>Wear apparel</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>Rescue</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>Tend</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>Prioritize work</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>Take ammunition</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>Reload</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>Check order</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>Cancel order</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>Combat order for {0} stopped at its health or area limit.</Rimling.Auto3.CombatStopped>
+</LanguageData>

@@ -94,7 +94,7 @@ namespace Rimling.Tools.Colony
         {
             var err = PlanDraft(a, out var plan);
             if (err != null) return err;
-            if (plan.change.Count == 0) return ToolResult.Success("All of them are already " + (plan.drafted ? "drafted" : "undrafted") + "; nothing changed.");
+            if (plan.change.Count == 0) return ToolResult.NoChange("All of them are already " + (plan.drafted ? "drafted" : "undrafted") + "; nothing changed.");
             var done = new List<Pawn>();
             foreach (var p in plan.change)
             {

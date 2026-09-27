@@ -68,7 +68,7 @@ namespace Rimling.Tools.Colony
         }
 
         public static ToolResult Invalid(string msg) => ToolResult.Fail("invalid_args", msg);
-        public static ToolResult NotFound(string msg) => ToolResult.Fail("not_found", msg);
+        public static ToolResult NotFound(string msg) => ToolResult.Fail(msg?.IndexOf("ambiguous", StringComparison.OrdinalIgnoreCase) >= 0 ? "ambiguous" : "not_found", msg);
 
         // Wraps "validate → plan" into the preview text (plan card) used when confirmation is on.
         public static string PreviewOrProblem(ToolResult validationError, Func<string> describe)

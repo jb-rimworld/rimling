@@ -102,6 +102,8 @@ namespace Rimling.Mcp
             }
             else if (!args.IsObject) throw new McpRpcException(McpRpc.InvalidParams, "Invalid params: 'arguments' must be a JSON object.");
 
+            args = ToolRegistry.NormalizeArgs(def, args);
+            var requestTurn = agent ? AgentTurnContext.Current : null;
             // Reserved arguments never reach the tools: "confirm" decides the approval (approval mode Auto).
             ToolRegistry.StripReserved(args, out bool confirmRequested);
 
@@ -120,6 +122,7 @@ namespace Rimling.Mcp
                     r = ToolResult.Fail("failed", name + " failed: " + e.Message);
                 }
             }
+            if (!r.Logged) ToolRegistry.RecordRejected(name, args, r, new ToolContext { Caller = Caller, Turn = requestTurn });
             var content = JsonValue.NewArray();
             content.Add(JsonValue.NewObject().Set("type", "text").Set("text", r.ToModelString()));
             // Pictures a tool returned (e.g. a screenshot) as MCP image content; the CLI decides whether its model sees them.

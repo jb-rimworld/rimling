@@ -67,7 +67,7 @@ namespace Rimling.Tools.Adventure
         }
 
         public static ToolResult Invalid(string msg) => ToolResult.Fail("invalid_args", msg);
-        public static ToolResult NotFound(string msg) => ToolResult.Fail("not_found", msg);
+        public static ToolResult NotFound(string msg) => ToolResult.Fail(msg?.IndexOf("ambiguous", StringComparison.OrdinalIgnoreCase) >= 0 ? "ambiguous" : "not_found", msg);
         public static ToolResult Unavailable(string msg) => ToolResult.Fail("unavailable", msg);
 
         // Wraps "validate → plan" into the plan-card preview text.

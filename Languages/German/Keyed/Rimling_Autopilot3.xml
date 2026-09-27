@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <Rimling.Auto3.OrderPreview>Auftrag {0}: {1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>Auftrag für {0}: {1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>Aktiven Auftrag abbrechen</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>Auftrag für {0} abgebrochen</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>Zum Hauptmenü zurückkehren (ungespeicherter Fortschritt geht verloren)</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>Rückkehr zum Hauptmenü angefordert</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>CE-Ausrüstung {0} erstellen oder ändern</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>Auswahl im Neuspiel: {0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>Ausrüsten</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>Kleidung anlegen</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>Retten</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>Versorgen</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>Arbeit priorisieren</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>Munition aufnehmen</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>Nachladen</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>Auftrag prüfen</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>Auftrag abbrechen</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>Kampfauftrag für {0} wegen Gesundheits- oder Bereichsgrenze gestoppt.</Rimling.Auto3.CombatStopped>
+</LanguageData>

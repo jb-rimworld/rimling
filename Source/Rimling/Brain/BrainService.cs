@@ -99,10 +99,11 @@ namespace Rimling.Brain
             try
             {
                 queuedText = null;
-                AutopilotState.ReleaseDangerPause();   // the player takes over (the game stays paused as it is)
+                AutopilotState.ResetDanger();   // the player takes over (the game stays paused as it is)
                 var job = active;
                 if (job != null)
                 {
+                    job.CancelReason = "player_cancel";
                     try { job.Cts?.Cancel(); } catch { }
                     EndAgentTurn(job);   // declines its waiting MCP approval cards, refuses its queued changes
                     active = null;
@@ -131,7 +132,7 @@ namespace Rimling.Brain
         {
             var job = active;
             if (job == null || job.Kind != TurnKind.Autopilot) return;
-            if (job.Trigger != null && job.Trigger.StartsWith("DANGER")) return;
+            if (job.Cycle == BrainModes.Cycle.Defence) return;
             AbortActiveWake();
         }
 
@@ -153,6 +154,7 @@ namespace Rimling.Brain
         {
             var job = active;
             if (job == null || job.Kind == TurnKind.Chat) return;
+            job.CancelReason = job.CancelReason ?? "superseded_or_mode_changed";
             // Work already queued for the main thread must not change anything after the stop either.
             try { job.LocalTurn?.RevokeMutations(); job.AgentTurn?.RevokeMutations(); } catch { }
             try { job.Cts?.Cancel(); } catch { }
@@ -285,6 +287,8 @@ namespace Rimling.Brain
             catch (Exception e) { BrainLog.Exception("wake", e); }
         }
 
+        internal bool AutopilotBackendReady() => ResolveBackend(out _, out _) != null;
+
         void StartWake(WakeReason reason, string detail, WakeFlavor flavor = null)
         {
             SyncContext();
@@ -309,6 +313,10 @@ namespace Rimling.Brain
                     job.Caller = ToolCaller.Autopilot;
                     job.Policy = ToolPolicy.Full;
                     job.Cycle = cycle;
+                    if (cycle == BrainModes.Cycle.Defence) Modes.PrepareDefence();
+                    job.DangerRevision = AutopilotState.DangerRevision;
+                    job.ReasoningEffort = (s != null && !s.autopilotAdaptiveEffort) ? null : cycle == BrainModes.Cycle.Defence || cycle == BrainModes.Cycle.Orientation ? "low" : "medium";
+                    job.DeadlineSeconds = Math.Max(60, Math.Min(s?.autopilotTurnSeconds ?? 300, cycle == BrainModes.Cycle.Defence ? 180 : 600));
                     // Enough room to really play: a turn may make many changes (parallel tool calls), and taking stock or
                     // reviewing needs many reads first. Big reasoning models also need output room for their thinking.
                     job.MaxActions = cycle == BrainModes.Cycle.Orientation || cycle == BrainModes.Cycle.Review ? 45 : 30;
@@ -427,8 +435,12 @@ namespace Rimling.Brain
             // In-process tool calls carry the job's rules to ToolRegistry (policy, action budget, tier cap) and tell
             // Brain tools that Rimling's own brain is calling (start_temporary_autopilot, secret_prank).
             if (job.LocalTurn == null)
-                job.LocalTurn = new AgentTurn(job.Caller, ToAgentPolicy(job.Policy), job.MaxActions, job.AllowedMutations, job.TierCap);
+                job.LocalTurn = new AgentTurn(job.Caller, ToAgentPolicy(job.Policy), job.MaxActions, job.AllowedMutations, job.TierCap) { MapId = Find.CurrentMap?.uniqueID ?? -1, GameGeneration = AgentTurnContext.GameGeneration };
+            job.LocalTurn.BrainTurnId = job.Id;
+            job.LocalTurn.DangerRevision = job.DangerRevision;
             job.Cts = new CancellationTokenSource();
+            if (job.DeadlineSeconds > 0) job.Cts.CancelAfter(Math.Max(1, (int)((job.DeadlineSeconds - (PlanBroker.RealtimeApprox() - job.StartedAt)) * 1000)));
+            job.LocalTurn.CancelToken = job.Token;
             busyLabel = BusyText("Rimling.Brain.Busy.Thinking", 0);
             Presenter.OnTurnStart(job);
             RaiseChanged();
@@ -475,6 +487,8 @@ namespace Rimling.Brain
                 {
                     o.Set("turn", job.Id).Set("kind", job.Kind.ToString()).Set("cycle", job.Cycle.ToString())
                      .Set("backend", job.Backend?.Id ?? "?").Set("model", model ?? "").Set("effort", effort ?? "")
+                     .Set("buildHash", SessionLog.BuildHash).Set("dangerRevision", job.DangerRevision)
+                     .Set("requestedEffort", job.ReasoningEffort ?? effort ?? "").Set("deadlineSeconds", job.DeadlineSeconds)
                      .Set("maxActions", job.MaxActions).Set("maxRounds", job.MaxRounds)
                      .Set("trigger", job.Trigger ?? "").Set("historyMessages", job.BaseMessages.Count)
                      .Set("prompt", SessionLog.Cap(user ?? "", 30000));
@@ -497,7 +511,9 @@ namespace Rimling.Brain
                     .Set("outcome", o?.Kind.ToString() ?? "?").Set("seconds", Math.Round(secs, 1))
                     .Set("rounds", job.RoundsUsed).Set("actions", actions).Set("costUsd", job.CostUsd)
                     .Set("modelUsed", job.ModelUsed ?? "").Set("usedFallback", job.UsedFallback)
-                    .Set("text", SessionLog.Cap(o?.Text ?? "", 8000)).Set("error", o?.Error ?? ""));
+                    .Set("text", SessionLog.Cap(o?.Text ?? "", 8000)).Set("error", o?.Error ?? "")
+                    .Set("cancelReason", job.CancelReason ?? (job.Token.IsCancellationRequested ? "turn_deadline" : ""))
+                    .Set("snapshot", PromptBuilder.Snapshot()));
             }
             catch (Exception e) { BrainLog.Exception("session log end", e); }
         }
@@ -538,6 +554,11 @@ namespace Rimling.Brain
         {
             if (job.AgentTurn != null && !job.AgentTurn.Ended && ReferenceEquals(AgentTurnContext.Current, job.AgentTurn)) return;
             job.AgentTurn = AgentTurnContext.Begin(job.Caller, ToAgentPolicy(job.Policy), job.MaxActions, job.AllowedMutations, job.TierCap);
+            job.AgentTurn.GameGeneration = job.LocalTurn?.GameGeneration ?? AgentTurnContext.GameGeneration;
+            job.AgentTurn.MapId = job.LocalTurn?.MapId ?? (Find.CurrentMap?.uniqueID ?? -1);
+            job.AgentTurn.BrainTurnId = job.Id;
+            job.AgentTurn.DangerRevision = job.DangerRevision;
+            job.AgentTurn.CancelToken = job.Token;
         }
 
         static AgentTurnPolicy ToAgentPolicy(ToolPolicy p)
@@ -643,7 +664,7 @@ namespace Rimling.Brain
             EndAgentTurn(job);   // also drops the "do all of it" trust of this turn only (never a newer turn's)
             if (job.Kind == TurnKind.Autopilot && job.Cycle == BrainModes.Cycle.Defence && job == active)
             {
-                try { Modes.DefenceTurnEnded(); } catch (Exception e) { BrainLog.Exception("defence end", e); }
+                try { Modes.DefenceTurnEnded(job, o); } catch (Exception e) { BrainLog.Exception("defence end", e); }
             }
             try
             {
@@ -726,7 +747,11 @@ namespace Rimling.Brain
             else Presenter.SystemEntry(accepted ? "Rimling.Brain.PlanAccepted" : "Rimling.Brain.PlanDeclined");
             if (accepted) Presenter.React(CreatureMood.Happy, 2f);
             bool withModel = active == null && ReferenceEquals(job.ContextKey, Store.ContextKey);
+            job.LocalTurn.BrainTurnId = job.Id;
+            job.LocalTurn.DangerRevision = job.DangerRevision;
             job.Cts = new CancellationTokenSource();
+            if (job.DeadlineSeconds > 0) job.Cts.CancelAfter(Math.Max(1, (int)((job.DeadlineSeconds - (PlanBroker.RealtimeApprox() - job.StartedAt)) * 1000)));
+            job.LocalTurn.CancelToken = job.Token;
             if (withModel)
             {
                 active = job;
@@ -814,9 +839,16 @@ namespace Rimling.Brain
             BrainText.RefreshErrorSignatures();   // cheap unless the game language changed
             try { SyncContext(); } catch (Exception e) { BrainLog.Exception("sync", e); }
             try { Presenter.Update(); } catch (Exception e) { BrainLog.Exception("presenter", e); }
+            if (active?.Kind == TurnKind.Autopilot && !active.Token.IsCancellationRequested &&
+                (active.AgentTurn?.UsefulActions ?? active.LocalTurn?.UsefulActions ?? 0) == 0 &&
+                PlanBroker.RealtimeApprox() - active.StartedAt > Math.Max(30, RimlingMod.Settings?.autopilotFirstActionSeconds ?? 120))
+            {
+                active.CancelReason = "first_action_deadline";
+                active.LocalTurn?.RevokeMutations(); active.AgentTurn?.RevokeMutations(); active.Cts?.Cancel();
+            }
+            try { CombatWatcher.Poll(); } catch (Exception e) { BrainLog.Exception("combat watch", e); }
             try { Modes.SlowUpdate(); } catch (Exception e) { BrainLog.Exception("modes", e); }
             if (++slowTicks % 4 != 0) return;   // the rest every ~2 s
-            try { CombatWatcher.Poll(); } catch (Exception e) { BrainLog.Exception("combat watch", e); }
             try { Secrets.Poll(); } catch (Exception e) { BrainLog.Exception("secrets", e); }
             try { CheckTrustEnded(); } catch (Exception e) { BrainLog.Exception("trust", e); }
         }

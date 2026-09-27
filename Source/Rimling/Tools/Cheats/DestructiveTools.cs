@@ -29,8 +29,8 @@ namespace Rimling.Tools.Cheats
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Description = "Fire a hostile raid against the colony. All args optional; points defaults to the game's own wealth-scaled 'fair' value for the current colony " +
-                              "(a raw number is clamped to a sane band around fair; a small number under 10 is treated as a multiplier of fair). faction/strategy/arrival are defNames (see list_defs faction).",
-                ParametersSchema = "{\"type\":\"object\",\"properties\":{\"faction\":{\"type\":\"string\"},\"points\":{\"type\":\"number\"},\"strategy\":{\"type\":\"string\"},\"arrival\":{\"type\":\"string\"}},\"required\":[]}",
+                              "(a raw number is clamped to a sane band around fair; a small number under 10 is treated as a multiplier of fair). faction/strategy/arrival are defNames (see list_defs faction). Optional seed isolates incident RNG for development comparisons; normal gameplay RNG is restored afterwards.",
+                ParametersSchema = "{\"type\":\"object\",\"properties\":{\"faction\":{\"type\":\"string\"},\"points\":{\"type\":\"number\"},\"strategy\":{\"type\":\"string\"},\"arrival\":{\"type\":\"string\"},\"seed\":{\"type\":\"integer\"}},\"required\":[]}",
                 Preview = (ctx, a) =>
                 {
                     float fair = ctx.Map != null ? StorytellerUtility.DefaultThreatPointsNow(ctx.Map) : 0f;
@@ -43,6 +43,11 @@ namespace Rimling.Tools.Cheats
                 {
                     var map = ctx.Map;
                     if (map == null) return ToolResult.Fail("unavailable", "No active map.");
+                    var before = new System.Collections.Generic.HashSet<int>(map.mapPawns.AllPawnsSpawned.Select(p => p.thingIDNumber));
+                    string rngBefore = AutopilotTelemetry.RandomState();
+                    if (a.Has("seed")) Rand.PushState(a.GetInt("seed"));
+                    try
+                    {
                     var def = IncidentDefOf.RaidEnemy;
                     IncidentParms parms = StorytellerUtility.DefaultParmsNow(def.category, map);
 
@@ -60,10 +65,19 @@ namespace Rimling.Tools.Cheats
 
                     bool ok = def.Worker.TryExecute(parms);
                     if (!ok) return ToolResult.Fail("failed", "Raid could not execute (the game's own raid worker refused — try a different faction/strategy).");
+                    var spawned = JsonValue.NewArray();
+                    foreach (var pawn in map.mapPawns.AllPawnsSpawned.Where(p => !before.Contains(p.thingIDNumber)))
+                        spawned.Add(JsonValue.NewObject().Set("id", pawn.thingIDNumber).Set("kind", pawn.kindDef.defName)
+                            .Set("weapon", pawn.equipment?.Primary?.def.defName ?? "").Set("x", pawn.Position.x).Set("z", pawn.Position.z));
+                    var data = JsonValue.NewObject().Set("points", parms.points).Set("fairPoints", fair).Set("spawned", spawned)
+                        .Set("rngBefore", rngBefore).Set("rngAfterIncident", AutopilotTelemetry.RandomState()).Set("seed", a.Has("seed") ? a["seed"] : new JsonValue());
+                    SessionLog.Write("raid_spawn", o => o.Set("data", data));
                     var r = ToolResult.Success($"Raid fired: {fac?.Name ?? "?"} @ {(int)parms.points} pts (fair={(int)fair}, ×{(fair > 0f ? parms.points / fair : 1f):0.00}).",
-                        JsonValue.NewObject().Set("points", parms.points).Set("fairPoints", fair));
+                        data);
                     r.Changes.Add("Rimling.Cheats.Change.Raid".Translate().Formatted(fac?.Name ?? "?", (int)parms.points).ToString());
                     return r;
+                    }
+                    finally { if (a.Has("seed")) Rand.PopState(); }
                 }
             });
         }

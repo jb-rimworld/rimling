@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using HarmonyLib;
 using Rimling.Core;
@@ -94,21 +95,27 @@ namespace Rimling.Brain
 
     // A fight begins on one of the player's home maps -> CombatStarted: polled (MAIN THREAD, every ~2 s) with
     // GenHostility.AnyHostileActiveThreatToPlayer(map) (verified RW 1.6; ignores dormant pawns and hives). One signal
-    // per fight: a map counts as calm again only after 60 s without an active threat.
+    // per fight: a map counts as calm again only after 3 s without an active threat.
     internal static class CombatWatcher
     {
-        const float CalmSeconds = 60f;
+        const float CalmSeconds = 3f;
         static readonly System.Collections.Generic.Dictionary<int, float> lastThreatAt = new System.Collections.Generic.Dictionary<int, float>();
         static readonly System.Collections.Generic.HashSet<int> inFight = new System.Collections.Generic.HashSet<int>();
+        static readonly System.Collections.Generic.Dictionary<int, System.Collections.Generic.HashSet<int>> knownThreats = new System.Collections.Generic.Dictionary<int, System.Collections.Generic.HashSet<int>>();
         static Game seenGame;
+
+        internal static void RefreshGame()
+        {
+            if (ReferenceEquals(Current.Game, seenGame)) return;
+            seenGame = Current.Game; lastThreatAt.Clear(); inFight.Clear(); knownThreats.Clear();
+        }
 
         public static void Poll()
         {
             try
             {
                 if (!SignalRaiser.Playing || !SignalRaiser.GameReady || LongEventHandler.AnyEventNowOrWaiting) return;
-                var game = Current.Game;
-                if (!ReferenceEquals(game, seenGame)) { seenGame = game; lastThreatAt.Clear(); inFight.Clear(); }
+                RefreshGame();
                 var maps = Find.Maps;
                 if (maps == null) return;
                 float now = UnityEngine.Time.realtimeSinceStartup;
@@ -121,7 +128,10 @@ namespace Rimling.Brain
                     if (threat)
                     {
                         lastThreatAt[id] = now;
-                        if (inFight.Add(id))
+                        var visible = new System.Collections.Generic.HashSet<int>(map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && !p.Downed && !p.Position.Fogged(map) && p.HostileTo(Faction.OfPlayer) && GenHostility.IsActiveThreatToPlayer(p)).Select(p => p.thingIDNumber));
+                        bool added = knownThreats.TryGetValue(id, out var old) && visible.Except(old).Any();
+                        knownThreats[id] = visible;
+                        if (inFight.Add(id) || added)
                         {
                             string what = null;
                             try { what = first?.Thing?.LabelShort; } catch { }
@@ -137,13 +147,13 @@ namespace Rimling.Brain
                     }
                     else if (inFight.Contains(id) && (!lastThreatAt.TryGetValue(id, out var t) || now - t > CalmSeconds))
                     {
-                        inFight.Remove(id);
+                        inFight.Remove(id); knownThreats.Remove(id);
                     }
                 }
             }
             catch (Exception e) { BrainLog.Exception("combat watch", e); }
         }
 
-        public static bool AnyFight => inFight.Count > 0;
+        public static bool AnyFight { get { RefreshGame(); return inFight.Count > 0; } }
     }
 }

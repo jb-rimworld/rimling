@@ -43,7 +43,7 @@ namespace Rimling.Brain
             }
         }
 
-        public static void Raise(SignalKind kind, int severity, string text, GlobalTargetInfo target)
+        public static void Raise(SignalKind kind, int severity, string text, GlobalTargetInfo target, string displayText = null)
         {
             try
             {
@@ -52,6 +52,7 @@ namespace Rimling.Brain
                     Kind = kind,
                     Severity = Math.Max(0, Math.Min(3, severity)),
                     Text = string.IsNullOrEmpty(text) ? kind.ToString() : text,
+                    DisplayText = displayText,
                     Target = target
                 };
                 if (kind == SignalKind.PawnDied) lastDeathAt = clock.Elapsed.TotalSeconds;
@@ -82,6 +83,7 @@ namespace Rimling.Brain
         // Player-facing part of a signal text (drops the English prefixes added for the model).
         public static string DisplayLabel(GameSignal s)
         {
+            if (!string.IsNullOrEmpty(s?.DisplayText)) return s.DisplayText;
             string t = s?.Text ?? "";
             foreach (var prefix in new[] { "Threat letter: ", "Letter: " })
                 if (t.StartsWith(prefix, StringComparison.Ordinal)) return t.Substring(prefix.Length);

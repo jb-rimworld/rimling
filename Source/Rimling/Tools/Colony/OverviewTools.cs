@@ -108,28 +108,7 @@ namespace Rimling.Tools.Colony
         }
 
         // Majestas logic: all human-edible nutrition lying on the map (meals, raw food, paste...) / 1.6 per colonist-day.
-        public static JsonValue Food(Map map)
-        {
-            var o = JsonValue.NewObject();
-            try
-            {
-                float nut = 0f;
-                foreach (var t in map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree))
-                {
-                    if (t?.def == null || t.def.category != ThingCategory.Item || t.def.IsCorpse) continue;
-                    if (!t.def.IsNutritionGivingIngestible || t.def.ingestible == null || !t.def.ingestible.HumanEdible) continue;
-                    if (t.Spawned && t.Position.Fogged(map)) continue;
-                    nut += t.stackCount * t.GetStatValue(StatDefOf.Nutrition);
-                }
-                float colonistDays = nut / 1.6f;
-                int eaters = map.mapPawns.FreeColonistsSpawned.Count + map.mapPawns.PrisonersOfColonySpawned.Count;
-                o.Set("colonistDays", Math.Round(colonistDays, 1));
-                if (eaters > 0) o.Set("daysForEveryone", Math.Round(colonistDays / eaters, 1));
-                o.Set("stockpiledNutrition", Math.Round(map.resourceCounter.TotalHumanEdibleNutrition, 1));
-            }
-            catch (Exception e) { LogOnce("food", e); }
-            return o;
-        }
+        public static JsonValue Food(Map map) => ColonyNutrition.Read(map).Data();
 
         static JsonValue Power(Map map)
         {
@@ -205,6 +184,10 @@ namespace Rimling.Tools.Colony
 
             try { o.Set("wealth", (int)Math.Round(map.wealthWatcher.WealthTotal)); } catch { }
             o["food"] = Food(map);
+            o["workCapacity"] = WorkCapacity.Summary(map);
+            o["priorityGaps"] = Rimling.Brain.AutopilotAssessment.Gaps(map);
+            o["pawnStates"] = AutopilotTelemetry.Pawns();
+            o.Set("generation", AgentTurnContext.GameGeneration).Set("map", map.uniqueID).Set("revision", AutopilotState.DangerRevision);
             try
             {
                 o.Set("silver", map.resourceCounter.Silver);

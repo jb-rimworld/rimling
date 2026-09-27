@@ -65,7 +65,7 @@ namespace Rimling.Tools.Colony
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanDesignate(a, out var plan); return PreviewOrProblem(err, () => DescribeDesignate(plan)); },
-                Execute = (ctx, a) => Designate(a)
+                Execute = (ctx, a) => Designate(ctx, a)
             });
         }
 
@@ -163,7 +163,7 @@ namespace Rimling.Tools.Colony
         {
             var err = PlanForbid(a, out var plan);
             if (err != null) return err;
-            if (plan.targets.Count == 0) return ToolResult.Success("All " + plan.already + " things already were " + (plan.forbid ? "forbidden" : "allowed") + "; nothing changed.");
+            if (plan.targets.Count == 0) return ToolResult.NoChange("All " + plan.already + " things already were " + (plan.forbid ? "forbidden" : "allowed") + "; nothing changed.");
             var changed = new List<Thing>();
             foreach (var t in plan.targets)
             {
@@ -480,11 +480,19 @@ namespace Rimling.Tools.Colony
 
         sealed class BlueprintMemo { public BuildableDef def; public ThingDef stuff; public IntVec3 cell; public Rot4 rot; }
 
-        static ToolResult Designate(JsonValue a)
+        static ToolResult Designate(ToolContext ctx, JsonValue a)
         {
             var err = PlanDesignate(a, out var plan);
             if (err != null) return err;
             var map = plan.map;
+            if (ctx.IsAutopilot && plan.action != "cancel")
+            {
+                int workers = map.mapPawns.FreeColonistsSpawned.Count(p => !p.Downed && !p.InMentalState && !p.Drafted);
+                int existing = map.designationManager.AllDesignations.Count();
+                int limit = Math.Max(80, workers * 80);
+                if (existing + plan.Count > limit)
+                    return ToolResult.Fail("blocked", "Too much pending designation work (" + (existing + plan.Count) + "/" + limit + "). Stage a smaller nearby task and verify completion before expanding.");
+            }
             var dm = map.designationManager;
             var before = new HashSet<Designation>(dm.AllDesignations);
 

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text;
 using Verse;
 
@@ -105,6 +106,36 @@ namespace Rimling.Core
             {
                 switch (cmd)
                 {
+                    case "/autotest":
+                        {
+                            var service = Rimling.Brain.BrainModule.Service;
+                            if (arg == "config")
+                            {
+                                var values = JsonValue.NewObject();
+                                foreach (string field in new[] { "mode", "billingPath", "cliKind", "cliClaudeModel", "cliClaudeEffort", "cliCodexModel", "cliCodexEffort", "cliAgyModel", "cliAgyEffort", "orTextModel", "orTextFallback", "voiceOutput", "autopilotSeconds", "autopilotCapUsdPerHour", "autopilotAllowCheats", "autopilotWhilePaused", "autopilotPauseOnThreat", "autopilotSaveMinutes", "autopilotAdaptiveEffort", "autopilotFirstActionSeconds", "autopilotTurnSeconds", "autopilotPlanningScale", "orConnectSeconds", "orFirstProgressSeconds", "orStreamIdleSeconds", "orResponseSeconds", "customRequestSeconds", "approvalMode", "maxTier", "allowDestructive", "sessionLog" })
+                                {
+                                    var f = typeof(RimlingSettings).GetField(field);
+                                    if (f != null) values.Set(field, Convert.ToString(f.GetValue(s), System.Globalization.CultureInfo.InvariantCulture));
+                                }
+                                SessionLog.Write("test_config", o => o.Set("settings", values).Set("buildHash", SessionLog.BuildHash));
+                            }
+                            else if (arg.StartsWith("reset "))
+                            {
+                                s.mode = CompanionMode.OnDemand;
+                                service?.Cancel(); service?.Modes.Reset();
+                                var comp = Current.Game?.GetComponent<GameComponent_Rimling>();
+                                if (comp != null) { comp.notebook = ""; comp.wakeups.Clear(); comp.autopilotCycles = 0; comp.lastReviewTick = comp.lastOrientationTick = -1; }
+                                RimlingServices.Llm?.ResetSessions();
+                                AutopilotTelemetry.Reset(arg.Substring(6).Trim());
+                                SessionLog.Write("test_reset", o => o.Set("buildHash", SessionLog.BuildHash).Set("toolCount", ToolRegistry.All.Count())
+                                    .Set("environment", AutopilotTelemetry.EnvironmentFingerprint()).Set("allowCheats", s.autopilotAllowCheats).Set("snapshot", Rimling.Brain.PromptBuilder.Snapshot()));
+                                Out("[dev] autotest reset " + AutopilotTelemetry.RunId);
+                            }
+                            else if (arg == "snapshot") { AutopilotTelemetry.Capture("explicit"); Out("[dev] autotest snapshot"); }
+                            else if (arg == "stop") { AutopilotTelemetry.Capture("final"); AutopilotTelemetry.Reset(); Out("[dev] autotest stopped"); }
+                            else Out("[dev] /autotest reset <unique-id> | snapshot | stop");
+                            break;
+                        }
                     case "/speak": RimlingServices.Voice?.Speak(arg); Out("[dev] speaking"); break;
                     case "/voice": s.voiceOutput = (VoiceOutput)Enum.Parse(typeof(VoiceOutput), arg, true); Out("[dev] voiceOutput=" + s.voiceOutput); break;
                     case "/mode": s.mode = (CompanionMode)Enum.Parse(typeof(CompanionMode), arg, true); Out("[dev] mode=" + s.mode); break;

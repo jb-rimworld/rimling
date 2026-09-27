@@ -35,7 +35,7 @@ namespace Rimling.Tools.Colony
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = Plan(a, out var plan); return PreviewOrProblem(err, () => Describe(plan)); },
-                Execute = (ctx, a) => Place(a)
+                Execute = (ctx, a) => Place(ctx, a)
             });
         }
 
@@ -99,10 +99,12 @@ namespace Rimling.Tools.Colony
             return s;
         }
 
-        static ToolResult Place(JsonValue a)
+        static ToolResult Place(ToolContext ctx, JsonValue a)
         {
             var err = Plan(a, out var plan);
             if (err != null) return err;
+            var capacity = WorkCapacity.Check(ctx, plan.map, plan.items);
+            if (capacity != null) return capacity;
             var map = plan.map;
             var placed = new List<BlueprintPlacer.Placed>();
             var ours = new HashSet<Thing>();

@@ -284,6 +284,7 @@ namespace Rimling.Tools.Colony
         public static JsonValue Equipment(Pawn p)
         {
             var o = JsonValue.NewObject();
+            var ce = Rimling.Core.Compat.CombatExtendedAdapter.State(p); if (ce != null) o["combat_extended"] = ce;
             if (p.equipment?.Primary != null) o.Set("weapon", Strip(p.equipment.Primary.LabelCap));
             if (p.apparel != null && p.apparel.WornApparel.Count > 0)
                 o["apparel"] = StrArray(p.apparel.WornApparel.Take(8).Select(a => Strip(a.LabelCap)));

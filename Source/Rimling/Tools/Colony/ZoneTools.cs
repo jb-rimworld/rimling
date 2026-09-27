@@ -36,7 +36,7 @@ namespace Rimling.Tools.Colony
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanZone(a, out var plan); return PreviewOrProblem(err, () => DescribeZone(plan)); },
-                Execute = (ctx, a) => CreateZone(a)
+                Execute = (ctx, a) => CreateZone(ctx, a)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -185,10 +185,15 @@ namespace Rimling.Tools.Colony
             return Tx("PreviewStockpile", plan.CellCount, where);
         }
 
-        static ToolResult CreateZone(JsonValue a)
+        static ToolResult CreateZone(ToolContext ctx, JsonValue a)
         {
             var err = PlanZone(a, out var plan);
             if (err != null) return err;
+            if (plan.growing)
+            {
+                var capacity = WorkCapacity.CheckGrowing(ctx, plan.map, plan.patches.Sum(x => x.Count));
+                if (capacity != null) return capacity;
+            }
             var map = plan.map;
             var zm = map.zoneManager;
             var created = new List<Zone>();

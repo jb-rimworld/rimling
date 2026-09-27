@@ -22,6 +22,7 @@ namespace Rimling.Brain
         public LlmToolCall Call;
         public bool IsBatch;
         public bool DryRunBatch;
+        public bool? StopOnFailure;
         public string ParseError;
         public readonly List<CallItem> Items = new List<CallItem>();
         public string ModelResult;     // content of the tool message once resolved
@@ -73,6 +74,7 @@ namespace Rimling.Brain
                     return u;
                 }
             }
+            args = ToolRegistry.NormalizeArgs(ToolRegistry.Get(name), args);
             // Reserved arguments never reach the tools; "confirm" decides the approval (AgentLoop / PlanBroker).
             ToolRegistry.StripReserved(args, out bool confirm);
             u.ConfirmRequested = confirm;
@@ -81,6 +83,7 @@ namespace Rimling.Brain
             {
                 u.IsBatch = true;
                 u.DryRunBatch = args.GetBool("dry_run");
+                if (args.Has("stop_on_failure")) u.StopOnFailure = args.GetBool("stop_on_failure");
                 var list = args["actions"];
                 if (list == null || !list.IsArray || list.Count == 0) { u.ParseError = "actions must be a non-empty array of {\"tool\":..., \"args\":{...}}."; return u; }
                 foreach (var entry in list.Arr)
@@ -129,9 +132,15 @@ namespace Rimling.Brain
         public static void Execute(CallUnit u, TurnJob job)
         {
             if (u.ParseError != null) { Finish(u, job, ToolResult.Fail("invalid_args", u.ParseError)); return; }
+            bool blocked = false;
+            CallItem previousItem = null;
             foreach (var item in u.Items)
             {
-                if (item.Result != null) continue;
+                if (previousItem?.Result != null && !previousItem.Result.Ok) blocked = true;
+                previousItem = item;
+                if (item.Result != null) { if (!item.Result.Ok) blocked = true; continue; }
+                if (blocked && (u.StopOnFailure ?? job.Caller == ToolCaller.Autopilot))
+                { item.Result = ToolResult.Fail("dependency_failed", "Earlier batch action failed; skipped."); continue; }
                 if (job.Token.IsCancellationRequested) { item.Result = ToolResult.Fail("failed", "Cancelled by the player."); continue; }
                 if (item.Tool == BatchTool) { item.Result = ToolResult.Fail("invalid_args", "apply_actions cannot be nested."); continue; }
                 if (string.IsNullOrEmpty(item.Tool)) { item.Result = ToolResult.Fail("invalid_args", "Each action needs a \"tool\" name."); continue; }
@@ -153,9 +162,10 @@ namespace Rimling.Brain
                 try { r = ToolRegistry.InvokeFromWorker(item.Tool, item.Args, ctx, ToolTimeoutMs); }
                 catch (Exception e) { BrainLog.Exception("tool " + item.Tool, e); r = ToolResult.Fail("failed", e.Message); }
                 item.Result = r ?? ToolResult.Fail("failed", "Tool returned nothing.");
+                if (!item.Result.Ok) blocked = true;
                 if (item.Planned != null) item.Planned.Result = item.Result;
                 if (item.Result.HasImages) (u.Images ?? (u.Images = new List<LlmImage>())).AddRange(item.Result.Images);
-                if (item.Mutates && !dry && item.Result.Ok)
+                if (item.Mutates && !dry && item.Result.Ok && item.Result.Changed)
                 {
                     job.ActionsDone++;
                     if (item.Tool == PrankTool) continue;   // a secret: no chat line, no history note (revealed later)
@@ -214,6 +224,10 @@ namespace Rimling.Brain
                 else if (!u.IsBatch && u.Items.Count == 1) r = u.Items[0].Result ?? ToolResult.Fail("failed", "Not executed.");
                 else r = Aggregate(u);
             }
+            foreach (var item in u.Items)
+                if (item.Result != null && !item.Result.Logged)
+                    ToolRegistry.RecordRejected(item.Tool, item.Args, item.Result, new ToolContext { Caller = job.Caller, Turn = job.LocalTurn, BatchId = u.Call?.Id, DryRun = u.DryRunBatch });
+            if (u.Items.Count == 0) ToolRegistry.RecordRejected(u.Call?.Name ?? "?", JsonValue.NewObject(), r, new ToolContext { Caller = job.Caller, Turn = job.LocalTurn });
             u.ModelResult = r.ToModelString();
             job.Trace.Add(new ToolTrace { Tool = u.Call?.Name ?? "?", Args = BrainText.Trunc(u.Call?.ArgumentsJson ?? "{}", 300), Result = BrainText.Trunc(u.ModelResult, 1500) });
         }
@@ -230,7 +244,9 @@ namespace Rimling.Brain
                 if (r.Ok) ok++;
                 if (r.Changes != null) agg.Changes.AddRange(r.Changes);
                 var o = JsonValue.NewObject().Set("tool", item.Tool ?? "").Set("ok", r.Ok);
-                if (!r.Ok) o.Set("error", r.Error ?? "failed");
+                if (!r.Ok) o.Set("error", r.Error ?? "failed").Set("errorClass", ToolResult.ErrorClass(r.Error));
+                o.Set("changed", r.Ok && r.Changed).Set("status", r.Status ?? (r.Ok ? "completed" : "blocked"));
+                if (r.Data != null) o["data"] = r.Data;
                 if (!string.IsNullOrEmpty(r.Text)) o.Set("result", BrainText.Trunc(r.Text, 2000));
                 results.Add(o);
             }

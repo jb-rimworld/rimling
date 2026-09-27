@@ -17,6 +17,15 @@ namespace Rimling.Core.Compat
     // types and members older versions lack. On 1.6 every wrapper forwards to the game's own member.
     public static class GameCompat
     {
+        public static PawnPath PlayerOrderPath(Pawn pawn, IntVec3 from, LocalTargetInfo target, PathEndMode mode)
+        {
+#if RW16_OR_NEWER
+            return pawn.Map.pathFinder.FindPathNow(from, target, TraverseParms.For(pawn, Danger.Some), peMode: mode);
+#else
+            return pawn.Map.pathFinder.FindPath(from, target, TraverseParms.For(pawn, Danger.Some), mode);
+#endif
+        }
+
 #if RW16
         public const string GameVersion = "1.6";
 #elif RW15

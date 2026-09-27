@@ -58,6 +58,10 @@ namespace Rimling.Brain
     internal sealed class TurnJob
     {
         public int Id;
+        public int DangerRevision;
+        public string ReasoningEffort;
+        public string CancelReason;
+        public int DeadlineSeconds;
         public TurnKind Kind;
         public ToolCaller Caller = ToolCaller.Brain;
         public ToolPolicy Policy = ToolPolicy.Full;

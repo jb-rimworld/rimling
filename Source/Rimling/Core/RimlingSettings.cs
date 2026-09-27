@@ -94,6 +94,12 @@ namespace Rimling.Core
         public int curiousMinSeverity = 2;
         public float randomMinutes = 12f;
         public float autopilotSeconds = 90f;
+        public bool autopilotAdaptiveEffort = true;
+        public int autopilotFirstActionSeconds = 120;
+        public int autopilotTurnSeconds = 300;
+        public float autopilotPlanningScale = 1f;
+        public int orConnectSeconds = 30, orFirstProgressSeconds = 90, orStreamIdleSeconds = 45, orResponseSeconds = 300;
+        public int customRequestSeconds = 180;
         public bool autopilotPauseOnThreat = false;     // false: the autopilot defends the colony itself (draft, fight, rescue)
         public bool autopilotAllowCheats = false;       // false: the autopilot plays fair (normal player actions only, whatever the permission tier)
         public bool autopilotWhilePaused = true;        // autopilot cycles also run while the game is paused (it may resume it)
@@ -293,6 +299,16 @@ namespace Rimling.Core
             Scribe_Values.Look(ref curiousMinSeverity, "curiousMinSeverity", 2);
             Scribe_Values.Look(ref randomMinutes, "randomMinutes", 12f);
             Scribe_Values.Look(ref autopilotSeconds, "autopilotSeconds", 90f);
+            Scribe_Values.Look(ref autopilotAdaptiveEffort, "autopilotAdaptiveEffort", true);
+            Scribe_Values.Look(ref autopilotFirstActionSeconds, "autopilotFirstActionSeconds", 120);
+            Scribe_Values.Look(ref autopilotTurnSeconds, "autopilotTurnSeconds", 300);
+            Scribe_Values.Look(ref autopilotPlanningScale, "autopilotPlanningScale", 1f);
+            Scribe_Values.Look(ref orConnectSeconds, "orConnectSeconds", 30);
+            Scribe_Values.Look(ref orFirstProgressSeconds, "orFirstProgressSeconds", 90);
+            Scribe_Values.Look(ref orStreamIdleSeconds, "orStreamIdleSeconds", 45);
+            Scribe_Values.Look(ref orResponseSeconds, "orResponseSeconds", 300);
+            Scribe_Values.Look(ref customRequestSeconds, "customRequestSeconds", 180);
+
             Scribe_Values.Look(ref autopilotPauseOnThreat, "autopilotPauseOnThreat2", false);   // new key: old saved "true" defaults must not keep pausing
             Scribe_Values.Look(ref autopilotWhilePaused, "autopilotWhilePaused", true);
             Scribe_Values.Look(ref autopilotAllowCheats, "autopilotAllowCheats", false);

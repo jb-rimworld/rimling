@@ -31,7 +31,7 @@ namespace Rimling.Tools.Colony
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanSpeed(a, out var s); return PreviewOrProblem(err, () => Tx("PreviewSpeed", SpeedLabel(s))); },
-                Execute = (ctx, a) => SetSpeed(a)
+                Execute = (ctx, a) => SetSpeed(ctx, a)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -98,17 +98,32 @@ namespace Rimling.Tools.Colony
             return null;
         }
 
-        static ToolResult SetSpeed(JsonValue a)
+        static ToolResult SetSpeed(ToolContext ctx, JsonValue a)
         {
             var err = PlanSpeed(a, out var speed);
             if (err != null) return err;
             // The autopilot's own danger pause ends as soon as someone (the model) chooses a running speed.
-            if (speed != TimeSpeed.Paused) AutopilotState.ReleaseDangerPause();
+            if (speed != TimeSpeed.Paused)
+            {
+                if (ctx.IsAutopilot && AutopilotState.PlayerPaused) return ToolResult.Fail("blocked", "The player paused using the time controls. Leave it paused until the player resumes or restarts autopilot.");
+                if (ctx.IsAutopilot && Rimling.Brain.CombatWatcher.AnyFight)
+                {
+                    if (ctx.Turn != null && ctx.Turn.DangerRevision != AutopilotState.DangerRevision)
+                        return ToolResult.Fail("stale_state", "A newer danger owns the pause. Recheck combat next turn.");
+                    bool readyPosition = Find.CurrentMap?.mapPawns.FreeColonistsSpawned.Any(p => p.Drafted && !p.Downed && !p.InMentalState &&
+                        !p.WorkTagIsDisabled(WorkTags.Violent) && p.equipment?.Primary != null && Rimling.Core.Compat.CombatExtendedAdapter.Ready(p)) ?? false;
+                    if ((ctx.Turn?.CombatOrders ?? 0) == 0 && !readyPosition)
+                        return ToolResult.Fail("blocked", "No accepted tactical orders or ready drafted fighter. Equip, position or retreat/rescue before opening a combat window.");
+                    speed = TimeSpeed.Normal;
+                    AutopilotState.ResumeWindow(ctx.Turn?.DangerRevision ?? AutopilotState.DangerRevision);
+                }
+                else AutopilotState.ReleaseDangerPause();
+            }
             var tm = Find.TickManager;
             var old = tm.CurTimeSpeed;
             if (old == speed)
             {
-                var same = ToolResult.Success("The game speed already is " + ScreenTools.SpeedName(speed) + ".");
+                var same = ToolResult.NoChange("The game speed already is " + ScreenTools.SpeedName(speed) + ".");
                 if (GameCompat.ForcePaused(tm) && speed != TimeSpeed.Paused) same.Text += " Note: an open window is keeping the game paused.";
                 return same;
             }

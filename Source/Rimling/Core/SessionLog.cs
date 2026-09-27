@@ -29,6 +29,21 @@ namespace Rimling.Core
             try { dir = Path.Combine(Path.Combine(GenFilePaths.SaveDataFolderPath, "Rimling"), "logs"); } catch { dir = null; }
         }
 
+        static string buildHash;
+        public static string BuildHash
+        {
+            get
+            {
+                if (buildHash != null) return buildHash;
+                try
+                {
+                    using (var sha = System.Security.Cryptography.SHA256.Create())
+                        buildHash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(typeof(SessionLog).Assembly.Location))).Replace("-", "").ToLowerInvariant();
+                }
+                catch { buildHash = "unknown"; }
+                return buildHash;
+            }
+        }
         public static string Folder => dir;
 
         public static string Cap(string s, int max)
@@ -43,7 +58,7 @@ namespace Rimling.Core
             if (!Enabled || dir == null) return;
             try
             {
-                var o = JsonValue.NewObject().Set("t", DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fff")).Set("ev", ev);
+                var o = JsonValue.NewObject().Set("t", DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fff")).Set("ev", ev).Set("runId", AutopilotTelemetry.RunId ?? "").Set("protocol", 3).Set("generation", AgentTurnContext.GameGeneration);
                 if (RimlingMainThread.IsMainThread)
                 {
                     try

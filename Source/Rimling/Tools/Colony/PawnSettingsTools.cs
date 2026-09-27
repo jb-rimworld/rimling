@@ -42,13 +42,14 @@ namespace Rimling.Tools.Colony
                 Description = "Assign an apparel, food, drug or reading (1.5+) policy, or a Combat Extended loadout, to pawns (Assign tab). policy is the name as " +
                               "shown in the game; omit it (or \"?\") to list all policies of that kind with how many pawns use them (loadouts with their slots). " +
                               "Unknown names list the options. Policies are shared, so this does not edit a policy; create_from copies an existing policy under " +
-                              "the new name given in policy (1.5+, not for loadouts) and assigns it to pawns if given. Tips: Worker/Soldier apparel for " +
-                              "fighters, a food policy without lavish meals saves resources, 'No drugs' or social-only for addiction-prone pawns.",
+                              "the new name given in policy (1.5+, not for loadouts) and assigns it to pawns if given. " +
+                              "For CE loadouts supply slots [{def: Ammo_556x45mmNATO_FMJ, count: 60}] to create/replace a named loadout; actual items must still be picked up. Tips: Worker/Soldier apparel for fighters, a food policy without lavish meals saves resources, 'No drugs' or social-only for addiction-prone pawns.",
                 ParametersSchema = Schema.Object()
                     .Prop("pawns", Schema.Array(Schema.Ref("Pawn, or \"all\""), "Who gets the policy (needed to assign).", 60))
                     .Prop("kind", Schema.Enum("Which policy type. loadout = Combat Extended only.", "apparel", "food", "drug", "reading", "loadout"), true)
                     .Prop("policy", Schema.String("Policy name, e.g. 'Worker', 'Lavish', 'No drugs'. Omit or \"?\" to list."))
                     .Prop("create_from", Schema.String("Existing policy to copy; the copy is named after policy."))
+                    .Prop("slots", Schema.Array(Schema.Object().Prop("def", Schema.String("Exact item defName"), true).Prop("count", Schema.Integer("Desired count", 1, 200), true).Build(), "CE only: replace own slots; creates named loadout if absent.", 20))
                     .ToJson(),
                 Tier = ToolTier.Help,
                 Scope = ToolScope.InGame,
@@ -352,6 +353,8 @@ namespace Rimling.Tools.Colony
 
         static string PreviewPolicy(JsonValue a)
         {
+            if (NormalizeKind(a.GetString("kind")) == "loadout" && a.Has("slots"))
+                return "Rimling.Auto3.LoadoutChanged".Translate(a.GetString("policy", "")).Resolve();
             if (NormalizeKind(a.GetString("kind")) == "loadout")
             {
                 var lerr = PlanLoadout(a, out var lp);
@@ -395,7 +398,7 @@ namespace Rimling.Tools.Colony
 
         static ToolResult SetPolicy(JsonValue a)
         {
-            if (NormalizeKind(a.GetString("kind")) == "loadout") return SetLoadout(a);
+            if (NormalizeKind(a.GetString("kind")) == "loadout") return a.Has("slots") ? EditLoadout(a) : SetLoadout(a);
             var err = PlanPolicy(a, out var plan);
             if (err != null) return err;
             if (plan.list) return ListPolicies(plan.kind);
@@ -538,6 +541,63 @@ namespace Rimling.Tools.Colony
             return null;
         }
 
+        static ToolResult EditLoadout(JsonValue a)
+        {
+            if (!RequireMap(out var map, out var failure)) return failure;
+            if (!CELoadouts.Available) return ToolResult.Fail("unavailable", "CE loadouts unavailable.");
+            string name = a.GetString("policy", "").Trim();
+            var slots = a["slots"];
+            if (name.Length < 1 || name.Length > 80 || slots == null || !slots.IsArray || slots.Count > 20)
+                return Invalid("policy needs a name (1..80 chars) and slots an array of at most 20 {def,count} entries.");
+            var pawns = new List<Pawn>();
+            if (a.Has("pawns") && !new Refs(map).TryPawns(a["pawns"], pawns, out var why)) return NotFound(why);
+            if (pawns.Any(p => !SupportsLoadout(p))) return Invalid("Only human colonists support CE loadouts.");
+            var definitions = new List<(ThingDef def, int count)>();
+            foreach (var slot in slots.Arr)
+            {
+                var def = DefDatabase<ThingDef>.GetNamedSilentFail(slot.GetString("def", ""));
+                int count = slot.GetInt("count", 1);
+                if (def == null || def.category != ThingCategory.Item || count < 1 || count > 200) return Invalid("Each slot needs an existing item def and count 1..200.");
+                if (definitions.Any(x => x.def == def)) return Invalid("Duplicate item def in slots.");
+                definitions.Add((def, count));
+            }
+            var matches = CELoadouts.All().Where(x => string.Equals(CELoadouts.LabelOf(x), name, StringComparison.OrdinalIgnoreCase)).ToList();
+            if (matches.Count > 1) return ToolResult.Fail("ambiguous", "Multiple loadouts have this name.");
+            object loadout = matches.FirstOrDefault(); bool created = loadout == null;
+            var lt = GenTypes.GetTypeInAnyAssembly("CombatExtended.Loadout");
+            var st = GenTypes.GetTypeInAnyAssembly("CombatExtended.LoadoutSlot");
+            var mt = GenTypes.GetTypeInAnyAssembly("CombatExtended.LoadoutManager");
+            var ctor = lt?.GetConstructor(new[] { typeof(string) });
+            var slotCtor = st?.GetConstructor(new[] { typeof(ThingDef), typeof(int) });
+            var add = mt?.GetMethod("AddLoadout", BindingFlags.Public | BindingFlags.Static);
+            var remove = mt?.GetMethod("RemoveLoadout", BindingFlags.Public | BindingFlags.Static);
+            var own = lt?.GetProperty("OwnSlots") ?? lt?.GetProperty("Slots");
+            if (ctor == null || slotCtor == null || add == null || remove == null || own == null)
+                return ToolResult.Fail("unavailable", "CE loadout API differs; no change made.");
+            if (loadout != null && (bool?)lt.GetField("defaultLoadout")?.GetValue(loadout) == true) return Invalid("Do not edit CE's default loadout; give a new name.");
+            if (created) loadout = ctor.Invoke(new object[] { name });
+            var nativeSlots = own.GetValue(loadout) as IList;
+            if (nativeSlots == null || nativeSlots.IsReadOnly) return ToolResult.Fail("unavailable", "CE own slots are not editable.");
+            var oldSlots = nativeSlots.Cast<object>().ToList();
+            var newSlots = definitions.Select(x => slotCtor.Invoke(new object[] { x.def, x.count })).ToList();
+            var oldAssignments = pawns.Select(p => (p, l: CELoadouts.Get(p))).ToList();
+            void Restore()
+            {
+                nativeSlots.Clear(); foreach (var slot in oldSlots) nativeSlots.Add(slot);
+                foreach (var x in oldAssignments) if (!x.p.Destroyed && x.l != null) CELoadouts.Set(x.p, x.l);
+                if (created && CELoadouts.All().Contains(loadout)) remove.Invoke(null, new[] { loadout });
+            }
+            try
+            {
+                nativeSlots.Clear(); foreach (var slot in newSlots) nativeSlots.Add(slot);
+                if (created) add.Invoke(null, new[] { loadout });
+                foreach (var p in pawns) CELoadouts.Set(p, loadout);
+            }
+            catch (Exception e) { Restore(); return ToolResult.Fail("failed", "CE loadout edit rolled back: " + (e.InnerException ?? e).Message); }
+            return ToolResult.Success("Loadout configured. No items were created or moved: use normal loadout work or order_pawn take/reload and verify readiness.")
+                .WithChange("Rimling.Auto3.LoadoutChanged".Translate(name).Resolve()).WithUndo(Restore, Tx("UndoRestore"));
+        }
+
         static ToolResult SetLoadout(JsonValue a)
         {
             var err = PlanLoadout(a, out var plan);
@@ -570,6 +630,7 @@ namespace Rimling.Tools.Colony
                 old.Add((p, prev));
                 r.WithChange(Tx("ChangePolicy", Label(p), KindLabel("loadout"), CELoadouts.LabelOf(prev), name));
             }
+            r.Changed = old.Count > 0;
             r.Text = old.Count == 0 ? "They already use '" + name + "'; nothing changed." : "Loadout '" + name + "' assigned to " + string.Join(", ", old.Select(x => Label(x.p))) + ".";
             if (old.Count > 0)
                 r.WithUndo(() =>

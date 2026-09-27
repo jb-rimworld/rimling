@@ -20,6 +20,7 @@ namespace Rimling.Core
         public SignalKind Kind;
         public int Severity;        // 0 trivia, 1 notable, 2 important, 3 critical
         public string Text;         // short English description for the model
+        public string DisplayText;  // optional localized player-facing label
         public GlobalTargetInfo Target = GlobalTargetInfo.Invalid;
         public float RealTime;
     }

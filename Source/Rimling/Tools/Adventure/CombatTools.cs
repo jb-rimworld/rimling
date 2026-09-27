@@ -99,6 +99,11 @@ namespace Rimling.Tools.Adventure
                     .Prop("target", AdvSchema.Ref("Target"), true)
                     .Prop("mode", AdvSchema.Enum("auto (default) | ranged | melee", "auto", "ranged", "melee"))
                     .Prop("acknowledge_risk", AdvSchema.Boolean("Required to attack a target that is not hostile."))
+                    .Prop("max_approach", AdvSchema.Integer("Maximum walk from current position; autopilot default 12 cells.", 0, 80))
+                    .Prop("min_health_pct", AdvSchema.Integer("Abort a tracked attack and pause below this health percentage (autopilot default 60).", 1, 100))
+                    .Prop("hold_x", AdvSchema.Integer("Optional centre of allowed combat area x."))
+                    .Prop("hold_z", AdvSchema.Integer("Optional centre z (requires hold_x)."))
+                    .Prop("hold_radius", AdvSchema.Integer("Radius of allowed combat area, default 12.", 1, 80))
                     .ToJson(),
                 Tier = ToolTier.Help,
                 Scope = ToolScope.InGame,
@@ -297,7 +302,8 @@ namespace Rimling.Tools.Adventure
             if (!RequireMap(out var map, out var fail)) return fail;
             var threats = Threats(map);
             var ours = map.mapPawns.AllPawnsSpawned.Where(p => IsOurs(p, map)).ToList();
-            var data = JsonValue.NewObject().Set("map_size", map.Size.x + "x" + map.Size.z);
+            var data = JsonValue.NewObject().Set("map_size", map.Size.x + "x" + map.Size.z)
+                .Set("generation", AgentTurnContext.GameGeneration).Set("map", map.uniqueID).Set("tick", Find.TickManager.TicksGame).Set("revision", AutopilotState.DangerRevision).Set("paused", Find.TickManager.Paused);
             try { data.Set("danger", map.dangerWatcher.DangerRating.ToString()); } catch { }
 
             var hostiles = JsonValue.NewArray();
@@ -338,6 +344,10 @@ namespace Rimling.Tools.Adventure
             foreach (var p in ours.OrderBy(p => p.RaceProps.IsMechanoid).ThenBy(p => p.LabelShort))
             {
                 var o = JsonValue.NewObject().Set("id", p.thingIDNumber).Set("name", Label(p)).Set("pos", Pos(p.Position)).Set("drafted", p.Drafted);
+                o.Set("unarmed", p.equipment?.Primary == null).Set("violent_capable", !p.WorkTagIsDisabled(WorkTags.Violent))
+                    .Set("doctor_skill", p.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0)
+                    .Set("movement_pct", Math.Round(p.health.capacities.GetLevel(PawnCapacityDefOf.Moving) * 100));
+                var ce = CombatExtendedAdapter.State(p); if (ce != null) o["combat_extended"] = ce;
                 if (p.Drafted) o.Set("fire_at_will", p.drafter.FireAtWill);
                 if (p.RaceProps.IsMechanoid) o.Set("mech", true);
                 try { o.Set("health_pct", Pct(p.health.summaryHealth.SummaryHealthPercent)); } catch { }
@@ -374,10 +384,10 @@ namespace Rimling.Tools.Adventure
             {
                 if (!IsOurs(p, map) || p.Drafted) continue;
                 if (!(p.IsColonist || (mechs && p.RaceProps.IsMechanoid))) continue;
-                if (CantOrder(p) != null) continue;
+                if (CantOrder(p) != null || p.WorkTagIsDisabled(WorkTags.Violent)) continue;
                 list.Add(p);
             }
-            if (list.Count == 0) return Invalid("Nobody left to draft (everyone who can be drafted already is, or they are downed / in a mental break).");
+            if (list.Count == 0) return ToolResult.NoChange("No eligible undrafted fighters; nothing changed.");
             return null;
         }
 
@@ -403,7 +413,7 @@ namespace Rimling.Tools.Adventure
             list = new List<Pawn>();
             if (!RequireMap(out var map, out var fail)) return fail;
             list = map.mapPawns.AllPawnsSpawned.Where(p => p != null && p.Faction == Faction.OfPlayer && p.drafter != null && p.Drafted).ToList();
-            if (list.Count == 0) return Invalid("Nobody on this map is drafted.");
+            if (list.Count == 0) return ToolResult.NoChange("Nobody on this map is drafted.");
             return null;
         }
 
@@ -573,15 +583,35 @@ namespace Rimling.Tools.Adventure
             if (plan.friendly && !ctx.Confirmed && !a.GetBool("acknowledge_risk"))
                 return Invalid(Label(plan.target) + " is not hostile. Attacking can anger its faction or hurt your own people. Only do it if the player clearly wants it, then call again with acknowledge_risk=true.");
             var r = ToolResult.Success("");
-            var drafted = DraftNow(plan.squad, r);
             var target = plan.target;
+            bool autopilot = ctx.IsAutopilot;
+            int maxApproach = a.GetInt("max_approach", autopilot ? 12 : 80);
+            float healthFloor = a.GetInt("min_health_pct", autopilot ? 60 : 1) / 100f;
+            if (maxApproach < 0 || maxApproach > 80 || healthFloor <= 0 || healthFloor > 1)
+                return Invalid("max_approach must be 0..80; min_health_pct must be 1..100.");
+            if (a.Has("hold_x") != a.Has("hold_z")) return Invalid("hold_x and hold_z must be supplied together.");
+            IntVec3 hold = a.Has("hold_x") ? new IntVec3(a.GetInt("hold_x"), 0, a.GetInt("hold_z")) : IntVec3.Invalid;
+            int radius = a.GetInt("hold_radius", 12);
+            if (radius < 1 || radius > 80 || (hold.IsValid && !hold.InBounds(plan.map))) return Invalid("Invalid hold area.");
+            var drafted = DraftNow(plan.squad, r);
+            var ordered = new HashSet<Pawn>();
             var ok = new List<string>();
             var approach = new List<string>();
             var failed = new List<string>();
+            var unchanged = new List<string>();
             foreach (var p in plan.squad.pawns)
             {
                 if (!p.Drafted) { failed.Add(Label(p) + ": not drafted"); continue; }
+                if (p.health.summaryHealth.SummaryHealthPercent < healthFloor) { failed.Add(Label(p) + ": health below abort threshold; retreat/tend first"); continue; }
+                if (autopilot && p.equipment?.Primary == null && p.Position.DistanceTo(target.Position) > 1.5f)
+                { failed.Add(Label(p) + ": unarmed; equip or protect this pawn instead of charging"); continue; }
+                if (plan.mode != "melee" && HasRangedWeapon(p) && !CombatExtendedAdapter.Ready(p))
+                { failed.Add(Label(p) + ": weapon not ready; inspect ammunition and reload"); continue; }
                 bool ranged = plan.mode == "ranged" || (plan.mode == "auto" && HasRangedWeapon(p));
+                if (!ranged && (p.Position.DistanceTo(target.Position) > maxApproach || (hold.IsValid && target.Position.DistanceTo(hold) > radius)))
+                { failed.Add(Label(p) + ": melee target exceeds the approach/hold boundary"); continue; }
+                if (IsAttacking(p.CurJob, target) || (p.jobs.jobQueue?.Any(q => IsAttacking(q.job, target)) ?? false))
+                { ordered.Add(p); unchanged.Add(Label(p)); if (autopilot) CombatOrderGuard.Track(p, target, healthFloor, hold, radius); continue; }
                 string failStr = null;
                 Action act = null;
                 try
@@ -595,28 +625,46 @@ namespace Rimling.Tools.Adventure
                 }
                 catch (Exception e) { LogOnce("attack action", e); failStr = e.Message; }
 
+                // At contact distance auto may use the native melee action. Explicit ranged stays strict.
+                if (act == null && ranged && plan.mode == "auto" && p.Position.DistanceTo(target.Position) <= 1.5f && IsTooClose(failStr))
+                    act = FloatMenuUtility.GetMeleeAttackAction(p, target, out failStr);
                 if (act != null)
                 {
-                    try { act(); ok.Add(Label(p)); r.WithChange(Tx("ChangeAttack", Label(p), Label(target))); }
+                    try
+                    {
+                        act();
+                        if (!IsAttacking(p.CurJob, target) && !(p.jobs.jobQueue?.Any(q => IsAttacking(q.job, target)) ?? false))
+                        { failed.Add(Label(p) + ": native attack job was refused or ended immediately"); continue; }
+                        ordered.Add(p);
+                        if (autopilot || a.Has("min_health_pct") || hold.IsValid) CombatOrderGuard.Track(p, target, healthFloor, hold, radius);
+                        ok.Add(Label(p)); r.WithChange(Tx("ChangeAttack", Label(p), Label(target)));
+                    }
                     catch (Exception e) { LogOnce("attack order", e); failed.Add(Label(p) + ": " + e.Message); }
                     continue;
                 }
                 // A shooter that can't hit from here (out of range / no line of sight): walk to a firing position (with cover)
                 // and then attack, like a player would. Any other refusal (pacifist, ideoligion, same faction…) stands.
-                if (ranged && HasRangedWeapon(p) && IsRangeProblem(failStr) && TryApproach(p, target))
+                if (ranged && HasRangedWeapon(p) && (IsRangeProblem(failStr) || (plan.mode == "auto" && IsTooClose(failStr))) && TryApproach(p, target, maxApproach, hold, radius))
                 {
+                    ordered.Add(p);
+                    if (autopilot || a.Has("min_health_pct") || hold.IsValid) CombatOrderGuard.Track(p, target, healthFloor, hold, radius);
                     approach.Add(Label(p));
                     r.WithChange(Tx("ChangeApproach", Label(p), Label(target)));
                     continue;
                 }
                 failed.Add(Label(p) + ": " + (string.IsNullOrEmpty(failStr) ? "can't attack that" : Strip(failStr)));
             }
+            foreach (var p in drafted.Where(p => !ordered.Contains(p))) if (p.drafter != null) p.drafter.Drafted = false;
             if (ok.Count == 0 && approach.Count == 0)
             {
+                if (unchanged.Count > 0) return ToolResult.NoChange("Attack already active for " + string.Join(", ", unchanged) + "." + (failed.Count > 0 ? " Blocked: " + string.Join("; ", failed) : ""));
                 foreach (var p in drafted) if (!p.Destroyed && p.drafter != null) p.drafter.Drafted = false;
-                return ToolResult.Fail("failed", "Nobody could attack " + Describe(target) + ": " + string.Join("; ", failed) + ".");
+                return ToolResult.Fail("blocked", "Nobody could attack " + Describe(target) + ": " + string.Join("; ", failed) + ".")
+                    .WithData(JsonValue.NewObject().Set("reasons", JsonValue.ArrayOf(failed)).Set("mode", plan.mode).Set("max_approach", maxApproach)
+                        .Set("next", "Check ammunition and actual distance. Auto permits native melee only at contact or a bounded reposition; explicit ranged never falls back to melee. Retreat/take_cover or use another ready shooter if blocked."));
             }
-            r.Text = "Attacking " + Describe(target) + ": " + (ok.Count > 0 ? string.Join(", ", ok) : "") +
+            r.Status = "accepted";
+            r.Text = "Attack orders accepted for " + Describe(target) + ": " + (ok.Count > 0 ? string.Join(", ", ok) : "") +
                      (approach.Count > 0 ? (ok.Count > 0 ? "; " : "") + "moving into firing position first: " + string.Join(", ", approach) : "") + "." +
                      (failed.Count > 0 ? " Could not: " + string.Join("; ", failed) + "." : "") +
                      (plan.squad.skipped.Count > 0 ? " Skipped: " + string.Join(", ", plan.squad.skipped) + "." : "");
@@ -625,6 +673,10 @@ namespace Rimling.Tools.Adventure
         }
 
         // FloatMenuUtility.GetRangedAttackAction reports these (capitalized) when only range or line of sight is the problem.
+        static bool IsAttacking(Job job, Thing target) => job != null && job.targetA.Thing == target &&
+            (job.def == JobDefOf.AttackStatic || job.def == JobDefOf.AttackMelee);
+        static bool IsTooClose(string failStr) => failStr == ((string)"TooClose".Translate()).CapitalizeFirst();
+
         static bool IsRangeProblem(string failStr)
         {
             if (string.IsNullOrEmpty(failStr)) return false;
@@ -657,7 +709,7 @@ namespace Rimling.Tools.Adventure
             return true;
         }
 
-        static bool TryApproach(Pawn p, Thing target)
+        static bool TryApproach(Pawn p, Thing target, int maxApproach, IntVec3 hold, int radius)
         {
             try
             {
@@ -669,19 +721,21 @@ namespace Rimling.Tools.Adventure
                     caster = p,
                     target = target,
                     verb = verb,
+                    maxRangeFromCaster = maxApproach,
                     maxRangeFromTarget = Math.Max(1.5f, Range(verb) * 0.95f),
                     wantCoverFromTarget = true
                 };
                 if (!CastPositionFinder.TryFindCastPosition(req, out var dest) || !dest.IsValid) return false;
+                if (p.Position.DistanceTo(dest) > maxApproach || (hold.IsValid && dest.DistanceTo(hold) > radius)) return false;
                 if (!FloatMenuOptionProvider_DraftedMove.PawnCanGoto(p, dest).Accepted) return false;   // reachable, mechs: in command range
+                if (!CombatOrderGuard.SafeRoute(p, p.Position, dest, PathEndMode.OnCell, maxApproach)) return false;
                 if (dest != p.Position)
                 {
                     var go = JobMaker.MakeJob(JobDefOf.Goto, dest);
                     if (!p.jobs.TryTakeOrderedJob(go, JobTag.Misc)) return false;
-                    p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackStatic, target), JobTag.Misc, requestQueueing: true);
+                    return p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackStatic, target), JobTag.Misc, requestQueueing: true);
                 }
-                else p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackStatic, target), JobTag.Misc);
-                return true;
+                return p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.AttackStatic, target), JobTag.Misc);
             }
             catch (Exception e) { LogOnce("approach", e); return false; }
         }
@@ -806,7 +860,7 @@ namespace Rimling.Tools.Adventure
             }
             if (list.Count == 0)
                 return notDrafted.Count > 0 ? Invalid("Fire at will only exists for drafted pawns; not drafted: " + string.Join(", ", notDrafted) + ". Draft them first (drafting turns it on).")
-                                            : Invalid("Fire at will is already " + (on ? "on" : "off") + " for all of them.");
+                                            : ToolResult.NoChange("Fire at will is already " + (on ? "on" : "off") + " for all of them.");
             return null;
         }
 

@@ -293,23 +293,7 @@ namespace Rimling.Brain
             if (!string.IsNullOrEmpty(line)) sb.Append(line).Append('\n');
         }
 
-        internal static float FoodDays(Map map)
-        {
-            try
-            {
-                float nutrition = map.resourceCounter.TotalHumanEdibleNutrition;
-                float perDay = 0f;
-                var eaters = map.mapPawns.FreeColonistsAndPrisonersSpawned;
-                for (int i = 0; i < eaters.Count; i++)
-                {
-                    var food = eaters[i]?.needs?.food;
-                    if (food != null) perDay += food.FoodFallPerTickAssumingCategory(HungerCategory.Fed) * 60000f;
-                }
-                if (perDay <= 0f) return -1f;
-                return nutrition / perDay;
-            }
-            catch { return -1f; }
-        }
+        internal static float FoodDays(Map map) => ColonyNutrition.Read(map).Days;
 
         static void AppendAlerts(StringBuilder sb)
         {
@@ -411,24 +395,22 @@ namespace Rimling.Brain
             switch (cycle)
             {
                 case BrainModes.Cycle.Orientation:
-                    sb.Append("[ORIENTATION] The autopilot just started (or this colony is new to you). Take your time this turn: get to know the colony ")
-                      .Append("before acting - get_overview, get_colonists (skills, passions, traits), get_environment (map, season, growing days, storage), ")
-                      .Append("get_alerts, get_research, get_work_table, get_bills, list_areas, and list_mods / get_mod_info for the large or unknown mods that ")
-                      .Append("matter. Then WRITE your colony notebook (notebook write, scope colony): colonists and roles, map and season situation, useful ")
-                      .Append("mods and how you will use them, dangers, and a concrete plan for the next days (priorities, what to build where). If the notebook ")
-                      .Append("already has content, check it against reality and rewrite it. Then start the plan: make the most important changes now ")
-                      .Append("(many at once), set a wake-up if useful, and report in one or two short sentences.");
+                    sb.Append("[ORIENTATION] Act on urgent needs first. Read get_overview and get_colonists once; use targeted queries only. ")
+                      .Append("Allow starting items, order_pawn equip suitable existing weapons for fighters, assign a doctor and essential work, ")
+                      .Append("place a small shelter and nearby stockpile. Resume normal speed once immediate safety is handled. ")
+                      .Append("Fields, research and a short notebook come afterwards; do not delay first orders for a full audit. ")
+                      .Append("Check order status: accepted is not completed. Start only a workload your workers and resources can finish.");
                     break;
                 case BrainModes.Cycle.Review:
                     sb.Append("[REVIEW] Time to question your own plans critically. Compare your notebook with the colony as it is now: what worked, ")
                       .Append("what did not (stuck or unreachable blueprints, bills nobody does, idle or overworked colonists, bad moods, wrong zones or ")
                       .Append("areas, animals, prisoners, missing storage/freezer/defenses, the season ahead)? Check all functions you have used and the ones ")
-                      .Append("you have not used yet (schedules, policies, animals, prisoners, floors, mining, bills). Fix the worst problems now - change, ")
+                      .Append("whose expected outcome missed its deadline. Avoid adding work just to use more tools. Fix the worst problem now - change, ")
                       .Append("cancel or deconstruct what does not work - update the notebook, and if you learned something general, add one lesson ")
                       .Append("(notebook append, scope lessons). Report in one or two short sentences.");
                     break;
                 case BrainModes.Cycle.Defence:
-                    sb.Append("DANGER - the game is paused for you. Think, give all combat orders in this turn, then resume with set_time_speed normal. ")
+                    sb.Append("DANGER - check the actual pause state and current combat snapshot. Equip/reload fighters, protect non-fighters and a reserve medic. Give bounded orders then set_time_speed normal for a short simulation window; observe again. Never assume old targets or jobs are still valid. ")
                       .Append("Report in one short sentence.");
                     break;
                 default:
@@ -477,18 +459,24 @@ namespace Rimling.Brain
             if (fight || (trigger != null && trigger.StartsWith("DANGER")))
                 sb.Append("\n- FIGHT: get_combat_state first; draft who can fight, take cover near the enemies' approach or attack the most dangerous enemy; ")
                   .Append("keep non-fighters safe inside; rescue and tend downed colonists. Normal speed during the fight; pause whenever you need to think. ")
-                  .Append("When no enemies are left, undraft_all and send everyone back to work.");
+                  .Append("When enemies are gone, secure rescue/tending first, then release idle fighters to work.");
             else if (paused && !AutopilotState.DangerPauseHold)
                 sb.Append("\n- The game is paused. Unless an open question or letter needs the player's own decision, resume it with set_time_speed.");
             try
             {
                 if (ToolRegistry.Get("get_environment") != null)
                 {
-                    var r = ToolRegistry.Invoke("get_environment", JsonValue.NewObject().Set("brief", true), new ToolContext { Caller = ToolCaller.Autopilot });
+                    var r = ToolRegistry.Invoke("get_environment", JsonValue.NewObject().Set("brief", true), new ToolContext { Caller = ToolCaller.Autopilot, InternalCall = true });
                     if (r != null && r.Ok && !string.IsNullOrWhiteSpace(r.Text)) sb.Append("\n- Environment: ").Append(BrainText.Trunc(r.Text.Trim(), 700));
                 }
             }
             catch (Exception e) { BrainLog.Exception("ctx environment", e); }
+            if (Find.CurrentMap != null)
+            {
+                sb.Append("\n[PRIORITY GAPS] ").Append(AutopilotAssessment.Gaps(Find.CurrentMap).ToJson());
+                string check = AutopilotAssessment.OutcomeCheck(Find.CurrentMap);
+                if (check != null) sb.Append("\n[FOCUSED OUTCOME CHECK] ").Append(check);
+            }
             AppendAlertDetails(sb);
             var comp = BrainModule.Service?.Store?.Component;
             string wk = AutopilotTools.ContextLine(comp);
@@ -547,7 +535,8 @@ namespace Rimling.Brain
                 }
                 var comp = BrainModule.Service?.Store?.Component;
                 if (comp != null) o.Set("notebookChars", (comp.notebook ?? "").Length).Set("wakeups", comp.wakeups?.Count ?? 0);
-                o.Set("dangerPauseHold", AutopilotState.DangerPauseHold);
+                o.Set("dangerPauseHold", AutopilotState.DangerPauseHold).Set("generation", AgentTurnContext.GameGeneration)
+                    .Set("map", map.uniqueID).Set("revision", AutopilotState.DangerRevision).Set("pawnStates", AutopilotTelemetry.Pawns());
             }
             catch (Exception e) { o.Set("snapshotError", e.Message); }
             return o;

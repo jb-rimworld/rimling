@@ -30,6 +30,14 @@ namespace Rimling.Core
         static int seq;
 
         public readonly int TurnId;
+        public CancellationToken CancelToken;
+        public int BrainTurnId;
+        public int DangerRevision;
+        public int MapId = -1, GameGeneration = -1;
+        public int UsefulActions;
+        public int CombatOrders;
+        public int FailedCalls;
+        public int NoProgressCalls;
         public readonly ToolCaller Caller;          // Brain (chat) or Autopilot
         public readonly AgentTurnPolicy Policy;
         public readonly int MaxActions;
@@ -98,7 +106,7 @@ namespace Rimling.Core
         // the turn is still running, the policy and the action budget, and reserves one action. null = go ahead.
         public ToolResult BeforeMutation(ToolDef def)
         {
-            if (ended) return ToolResult.Fail("cancelled", EndedMessage);
+            if (ended || CancelToken.IsCancellationRequested) return ToolResult.Fail("cancelled", EndedMessage);
             if (def == null || !def.Mutates || def.Name == BatchTool) return null;
             var block = PolicyBlock(def);
             if (block != null) return block;
@@ -114,7 +122,11 @@ namespace Rimling.Core
         public void AfterMutation(ToolDef def, ToolResult result)
         {
             if (def == null || !def.Mutates || def.Name == BatchTool) return;
-            if (result == null || !result.Ok) Interlocked.Decrement(ref actionsDone);
+            if (result == null || !result.Ok || !result.Changed) Interlocked.Decrement(ref actionsDone);
+            else if (def.Name != "set_time_speed" && def.Name != "camera_focus" && def.Name != "highlight") Interlocked.Increment(ref UsefulActions);
+            if (result?.Ok == true && result.Changed && result.Status == "accepted" &&
+                (def.Name == "order_pawn" || def.Name == "attack" || def.Name == "move_to" || def.Name == "take_cover" || def.Name == "retreat_to"))
+                Interlocked.Increment(ref CombatOrders);
         }
     }
 

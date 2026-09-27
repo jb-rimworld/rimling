@@ -35,9 +35,12 @@ namespace Rimling.Core
         // The definition that applies to this concrete call (a read view for read-only actions). Any thread.
         public ToolDef ForCall(JsonValue args)
         {
-            if (!Mutates || ReadActions == null || args == null || !args.IsObject) return this;
+            if (!Mutates || args == null || !args.IsObject) return this;
+            bool policyRead = Name == "set_policy" && !args.Has("create_from") && !args.Has("slots") &&
+                (string.IsNullOrWhiteSpace(args.GetString("policy")) || args.GetString("policy") == "?");
+            if (ReadActions == null && !policyRead) return this;
             string a = args.GetString("action");
-            if (a == null || !ReadActions.Contains(a.Trim().ToLowerInvariant())) return this;
+            if (!policyRead && (a == null || !ReadActions.Contains(a.Trim().ToLowerInvariant()))) return this;
             return readView ?? (readView = new ToolDef
             {
                 Name = Name, Description = Description, ParametersSchema = ParametersSchema, Tier = Tier, Scope = Scope, Mutates = false,
@@ -51,6 +54,8 @@ namespace Rimling.Core
         public ToolCaller Caller = ToolCaller.Brain;
         public bool DryRun;
         public string BatchId;
+        public bool IsAutopilot => Caller == ToolCaller.Autopilot || Turn?.Caller == ToolCaller.Autopilot;
+        public bool InternalCall; // prompt/infrastructure observation, excluded from model read share
         // Checked by ToolRegistry on the main thread right before a real (non-dry-run) mutation runs, including
         // every mutating apply_actions item; a failed check returns an error and changes nothing.
         public AgentTurn Turn;                   // MCP call of a Brain CLI turn: policy, action budget, still running
@@ -65,6 +70,9 @@ namespace Rimling.Core
     public sealed class ToolResult
     {
         public bool Ok = true;
+        public bool Logged;
+        public bool Changed = true; // mutations set false for idempotent no-ops
+        public string Status; // accepted | in_progress | completed | blocked | superseded
         public string Error;                 // not_found | invalid_args | forbidden | unavailable | failed | declined_by_user | wrong_scope
                                              // | not_allowed | limit_reached | cancelled | game_changed (agent turn / request guards)
         public string Text;                  // concise result for model + log
@@ -80,17 +88,34 @@ namespace Rimling.Core
         public bool HasImages => Images != null && Images.Count > 0;
 
         public static ToolResult Success(string text, JsonValue data = null) => new ToolResult { Ok = true, Text = text, Data = data };
-        public static ToolResult Fail(string code, string message) => new ToolResult { Ok = false, Error = code, Text = message };
+        public static ToolResult Fail(string code, string message) => new ToolResult { Ok = false, Changed = false, Status = "blocked", Error = code, Text = message };
+        public static ToolResult NoChange(string text, JsonValue data = null) => new ToolResult { Text = text, Data = data, Changed = false, Status = "completed" };
 
+        public ToolResult WithData(JsonValue data) { Data = data; return this; }
         public ToolResult WithChange(string line) { Changes.Add(line); return this; }
         public ToolResult WithUndo(Action undo, string label = null) { Undo = undo; UndoLabel = label; return this; }
         public ToolResult WithImage(LlmImage image) { if (image != null) (Images ?? (Images = new List<LlmImage>())).Add(image); return this; }
+
+        public static string ErrorClass(string code)
+        {
+            switch (code)
+            {
+                case "invalid_args": return "schema";
+                case "ambiguous": return "ambiguous_target";
+                case "game_changed": case "stale_state": case "cancelled": return "stale_state";
+                case "forbidden": case "not_allowed": return "policy";
+                case "not_found": case "unavailable": case "blocked": return "blocked";
+                default: return "execution";
+            }
+        }
 
         // Compact JSON for the model (tool message content / MCP text content).
         public string ToModelString(int maxChars = 12000)
         {
             var o = JsonValue.NewObject();
-            o.Set("ok", Ok);
+            o.Set("ok", Ok).Set("changed", Changed);
+            if (Status != null) o.Set("status", Status);
+            if (!Ok) o.Set("errorClass", ErrorClass(Error));
             if (!Ok && Error != null) o.Set("error", Error);
             if (!string.IsNullOrEmpty(Text)) o.Set("result", Text);
             if (Data != null) o["data"] = Data;
