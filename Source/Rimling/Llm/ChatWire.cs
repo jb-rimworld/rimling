@@ -239,7 +239,16 @@ namespace Rimling.Llm
             if (http == null) { Fail(p, LlmText.Get("Rimling.Llm.Err.Unexpected", "no response"), false); return p; }
             if (http.Error != null)
             {
-                if (http.Error == "cancelled") Fail(p, LlmText.Get("Rimling.Llm.Err.Cancelled"), false);
+                // Streaming errors expose accounting only; never parse partial calls from a failed response.
+                var account = StrictJson.Parse(http.Body);
+                var failedUsage = account?["usage"];
+                r.ModelUsed = account?.GetString("model");
+                if (failedUsage?.IsObject == true)
+                {
+                    r.InputTokens = failedUsage.GetInt("prompt_tokens"); r.OutputTokens = failedUsage.GetInt("completion_tokens");
+                    if (failedUsage.Has("cost")) { r.CostUsd = Math.Max(0, failedUsage.GetDouble("cost")); p.HasCost = true; }
+                }
+                if (http.Error.StartsWith("cancelled", StringComparison.Ordinal)) Fail(p, LlmText.Get("Rimling.Llm.Err.Cancelled"), false);
                 else if (http.Error.StartsWith("timeout", StringComparison.Ordinal)) Fail(p, LlmText.Get("Rimling.Llm.Err.Timeout"), true);
                 else Fail(p, LlmText.Get("Rimling.Llm.Err.Network", LlmText.Trunc(RLog.Redact(http.Error), 120)), false);
                 return p;

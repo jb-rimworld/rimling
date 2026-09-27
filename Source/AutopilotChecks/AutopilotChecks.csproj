@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><NoWarn>SYSLIB0014</NoWarn><DefineConstants>RW16</DefineConstants></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Rimling/Core/Contracts/ToolTypes.cs" Link="ToolTypes.cs" />
+    <Compile Include="../Rimling/Core/Contracts/AgentTurn.cs" Link="AgentTurn.cs" />
+    <Compile Include="../Rimling/Core/ToolArguments.cs" Link="ToolArguments.cs" />
+    <Compile Include="../Rimling/Core/Http.cs" Link="Http.cs" />
+    <Compile Include="../Rimling/Core/Json.cs" Link="Json.cs" />
+    <Compile Include="../Rimling/Core/JsonExtras.cs" Link="JsonExtras.cs" />
+    <Compile Include="../Rimling/Core/StrictJson.cs" Link="StrictJson.cs" />
+    <Compile Include="../Rimling/Core/AutopilotState.cs" Link="AutopilotState.cs" />
+    <Compile Include="../Rimling/Core/StreamingHttp.cs" Link="StreamingHttp.cs" />
+    <Compile Include="../Rimling/Llm/ChatStream.cs" Link="ChatStream.cs" />
+  </ItemGroup>
+</Project>

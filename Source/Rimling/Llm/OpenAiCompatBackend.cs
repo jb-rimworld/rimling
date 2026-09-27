@@ -12,7 +12,7 @@ namespace Rimling.Llm
     // Custom: plain OpenAI-compatible request; adapts once to common parameter quirks.
     public sealed class OpenAiCompatBackend : ILlmBackend
     {
-        public const int TimeoutMs = 90000;
+        static int RequestMs(int seconds) => Math.Max(5, Math.Min(600, seconds)) * 1000;
 
         sealed class Quirks { public bool MaxCompletionTokens, NoTemperature, NoToolChoice; }
 
@@ -226,7 +226,8 @@ namespace Rimling.Llm
             int maxTokens = maxTokensOverride > 0 ? maxTokensOverride : Math.Max(16, req.MaxTokens);
             if (q != null && q.MaxCompletionTokens) body.Set("max_completion_tokens", maxTokens);
             else body.Set("max_tokens", maxTokens);
-            body.Set("stream", false);
+            body.Set("stream", IsOpenRouter);
+            if (IsOpenRouter) body["stream_options"] = JsonValue.NewObject().Set("include_usage", true);
             if (IsOpenRouter)
             {
                 body["usage"] = JsonValue.NewObject().Set("include", true);
@@ -252,9 +253,14 @@ namespace Rimling.Llm
             var toolArr = body["tools"];
             RLog.Debug("chat → " + RLog.Redact(url) + " model=" + model + " messages=" + (req.Messages?.Count ?? 0) + " tools=" + (toolArr != null && toolArr.IsArray ? toolArr.Count : 0) +
                        (VisionSupport.AnyImages(req.Messages) ? " images=" + (BodyHasImages(body) ? "sent" : "left out") : "") + " purpose=" + req.Purpose);
-            var http = Http.PostJson(url, body.ToJson(), headers, TimeoutMs, false, req.Cancel);
+            var s = RimlingMod.Settings;
+            var http = IsOpenRouter ? StreamingHttp.Post(url, body.ToJson(), headers, req.Cancel, RequestMs(s.orConnectSeconds), RequestMs(s.orFirstProgressSeconds), RequestMs(s.orStreamIdleSeconds), RequestMs(s.orResponseSeconds))
+                : Http.PostJson(url, body.ToJson(), headers, RequestMs(s.customRequestSeconds), false, req.Cancel);
             var p = ChatWire.Parse(http, IsOpenRouter);
             if (string.IsNullOrEmpty(p.Response.ModelUsed)) p.Response.ModelUsed = model;
+            SessionLog.Write("model_request", o => o.Set("backend", Id).Set("purpose", req.Purpose ?? "")
+                .Set("modelRequested", model).Set("modelUsed", p.Response.ModelUsed).Set("effortSent", body["reasoning"]?.GetString("effort") ?? "")
+                .Set("ms", http.LatencyMs).Set("ok", p.Response.Ok).Set("costUsd", p.Response.CostUsd));
             // Failed attempts that were still billed (e.g. cut off while thinking) count towards the caps.
             if (!p.Response.Ok && p.HasCost && p.Response.CostUsd > 0) LlmService.Instance?.RecordSpend(p.Response.CostUsd, req.Purpose);
             return p;

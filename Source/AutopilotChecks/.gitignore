@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+harness/runs/
+harness/results*.json
