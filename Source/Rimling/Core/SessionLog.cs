@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using System.Threading;
 using Verse;
 
@@ -24,7 +26,8 @@ namespace Rimling.Core
         }
         static AuditTraceWriter writer;
         static string dir, lineage = "_menu", session = Guid.NewGuid().ToString("N");
-        static long sequence;
+        // seq counts a session's events in queue/write order (per session, so a reader can spot holes without knowing which process wrote what).
+        static readonly Dictionary<string, long> sequences = new Dictionary<string, long>();
         static int wikiCalls;
         static int observedTick = -1, observedMap = -1;
         static string clockUtc;
@@ -55,10 +58,19 @@ namespace Rimling.Core
         {
             if (writer != null) return;
             string unused = BuildHash;
-            string primary = null, fallback = null;
+            string primary = null, fallback = null, custom = null;
+            // RIMLING_TRACE_ROOT: an absolute folder that replaces the mod's Debug/Saves for this game process, so parallel
+            // instances sharing one Mods/Rimling checkout can each keep their own trace. Unset = unchanged default.
+            try
+            {
+                custom = Environment.GetEnvironmentVariable("RIMLING_TRACE_ROOT")?.Trim();
+                if (string.IsNullOrEmpty(custom)) custom = null;
+                else if (!Path.IsPathRooted(custom)) { Warn("RIMLING_TRACE_ROOT must be an absolute path; ignored."); custom = null; }
+            }
+            catch { custom = null; }
             try { primary = Path.Combine(RimlingMod.Content.RootDir, "Debug", "Saves"); } catch { }
             try { fallback = Path.Combine(GenFilePaths.SaveDataFolderPath, "Rimling", "Debug", "Saves"); } catch { }
-            foreach (string candidate in new[] { primary, fallback })
+            foreach (string candidate in new[] { custom, primary, fallback })
             {
                 if (string.IsNullOrEmpty(candidate)) continue;
                 try
@@ -66,14 +78,14 @@ namespace Rimling.Core
                     Directory.CreateDirectory(candidate);
                     string probe = Path.Combine(candidate, ".write-probe-" + Guid.NewGuid().ToString("N"));
                     File.WriteAllText(probe, ""); File.Delete(probe);
-                    writer = new AuditTraceWriter(candidate, Warn); dir = candidate; StorageFallback = candidate != primary; break;
+                    writer = new AuditTraceWriter(candidate, Warn); dir = candidate; StorageFallback = candidate != primary && candidate != custom; break;
                 }
                 catch (Exception e) { Warn("Trace folder unavailable: " + e.GetType().Name + ": " + e.Message); }
             }
             if (writer == null) { Warn("Rimling audit logging is unavailable: no writable trace folder."); return; }
             RimlingRuntime.OnSlowUpdate += ObserveClock;
             RimlingRuntime.OnQuit += Shutdown;
-            RLog.Msg("Audit trace folder: " + dir + (StorageFallback ? " (SaveData fallback)" : ""));
+            RLog.Msg("Audit trace folder: " + dir + (StorageFallback ? " (SaveData fallback)" : dir == custom ? " (RIMLING_TRACE_ROOT)" : ""));
             StartSession(null, null);
         }
         static void ObserveClock()
@@ -194,12 +206,23 @@ namespace Rimling.Core
                 if (clean?["schemaOmittedFields"] != null) Warn("Audit schema omitted unsupported fields in " + ev + ": " + clean["schemaOmittedFields"].ToJson());
                 bool queued = true;
                 if (clean != null)
+                {
+                    // Serialize and encode before taking the gate (a model_input event can be ~1 MB): inside it only the sequence
+                    // number is assigned and the finished record enqueued, so seq stays the queue/write order without stalling
+                    // other producers. Strings were already redacted value by value in CleanEvent; a second pass over the
+                    // serialized JSON could cut an escape sequence (a backslash-quote after a token) and break the line.
+                    clean.Obj.Remove("seq");
+                    string json = clean.ToJson(), open = json.Substring(0, json.Length - 1);
+                    byte[] head = Encoding.UTF8.GetBytes(open);
                     lock (gate)
                     {
-                        // Sequence denotes queue/write order, even when producers sanitize at different speeds.
-                        clean.Set("seq", ++sequence);
-                        queued = writer != null && writer.Enqueue(save, sid, RLog.Redact(clean.ToJson()));
+                        long n; sequences.TryGetValue(sid, out n); sequences[sid] = ++n;
+                        string tail = ",\"seq\":" + n + "}";
+                        byte[] end = Encoding.UTF8.GetBytes(tail + "\n"), all = new byte[head.Length + end.Length];
+                        Buffer.BlockCopy(head, 0, all, 0, head.Length); Buffer.BlockCopy(end, 0, all, head.Length, end.Length);
+                        queued = writer != null && writer.Enqueue(save, sid, open + tail, all);
                     }
+                }
                 if (!queued) Warn(writer?.LastError ?? "Trace event could not be queued.");
             }
             catch (Exception e) { Warn("Audit event failed: " + e.GetType().Name + ": " + e.Message); }

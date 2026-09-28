@@ -54,3 +54,46 @@ class TraceDecoder:
     def incomplete(self):
         return {"ev": "trace_gap", "t": dt.datetime.now(dt.timezone.utc).isoformat(),
                 "reason": "incomplete rotated record", "droppedEvents": len(self.parts)} if self.parts else None
+
+def gap(reason, run_id="", **extra):
+    """Synthetic trace_gap made by a reader, never by the game. runId lets the run that lost events own the gap."""
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    return {"ev": "trace_gap", "t": now, "utc": now, "runId": run_id or "", "reason": reason, "synthetic": True, **extra}
+
+def decode_line(decoder, line, run_id="", where=""):
+    """Decode one physical JSONL line. A line that cannot be decoded (cut by a crash, corrupted, not an object) is a trace gap, not an exception."""
+    try:
+        event = json.loads(line.decode("utf-8") if isinstance(line, (bytes, bytearray)) else line)
+        return decoder.feed(event), None
+    except (ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
+        return [], gap("malformed trace line (" + type(exc).__name__ + ")", run_id, file=where)
+
+class SeqAudit:
+    """Finds events that never reached the reader. `seq` counts a session's events in queue/write order, so an interior hole
+    means an event was dropped, pruned or cut before it was read. Holes the writer already reported in its own trace_gap
+    (droppedEvents) are not reported again. A session whose first event (seq 1) is unknown is skipped: its early segments
+    were pruned, or an older build counted seq per process."""
+    def __init__(self): self.seqs, self.dropped, self.reported, self.dirty = {}, {}, {}, set()
+    def add(self, event):
+        sid, seq = event.get("sessionId"), event.get("seq")
+        if not isinstance(sid, str) or not sid: return
+        if event.get("ev") == "trace_gap" and not event.get("synthetic") and isinstance(event.get("droppedEvents"), (int, float)):
+            self.dropped[sid] = self.dropped.get(sid, 0) + int(event["droppedEvents"]); self.dirty.add(sid)
+        if isinstance(seq, int) and not isinstance(seq, bool) and seq > 0:
+            self.seqs.setdefault(sid, {})[seq] = event.get("runId") or ""; self.dirty.add(sid)
+    def gaps(self):
+        out = []
+        for sid in sorted(self.dirty):
+            seen = self.seqs.get(sid)
+            if not seen: continue
+            order = sorted(seen)
+            if order[0] != 1: continue
+            missing, last = 0, None
+            for a, b in zip(order, order[1:]):
+                if b - a > 1: missing += b - a - 1; last = (a, b)
+            new = missing - self.dropped.get(sid, 0) - self.reported.get(sid, 0)
+            if new > 0:
+                self.reported[sid] = self.reported.get(sid, 0) + new
+                out.append(gap("seq numbers missing in the session", seen[last[1]] or seen[last[0]], sessionId=sid, droppedEvents=new))
+        self.dirty.clear()
+        return out

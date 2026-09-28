@@ -3,10 +3,10 @@
 python3 run_test.py R1 "Rimling Dev A" 10 3.5 billingPath=Cli ...
 Raw observations use unique run IDs; previous runs and personal lessons are preserved.
 """
-import argparse, datetime as dt, hashlib, json, os, pathlib, re, shutil, subprocess, time, uuid, sys
+import argparse, datetime as dt, hashlib, json, os, pathlib, re, shutil, subprocess, sys, time, uuid
 HERE = pathlib.Path(__file__).resolve().parent
 if str(HERE) not in sys.path: sys.path.insert(0, str(HERE))
-from trace_io import TraceDecoder
+from trace_io import SeqAudit, TraceDecoder, decode_line, gap
 from analyze import fingerprint, fixture_issues
 RIM = pathlib.Path(os.environ.get("RIMLING_DATA", os.path.expanduser("~/Library/Application Support/RimWorld/Rimling")))
 WORKTREE = pathlib.Path(os.environ.get("RIMLING_WORKTREE", str(HERE.parents[2])))
@@ -18,32 +18,97 @@ BASELINE = dict(autopilotSeconds=90, autopilotAllowCheats=False, autopilotWhileP
 
 _log_offsets = {}
 _log_events = []
+_log_meta = {}      # per segment: run = last runId read from it, done = nothing more will be appended to it
 _decoder = TraceDecoder()
-def read_events():
-    """Incremental byte reads retain incomplete final lines and do not reparse growing session logs."""
-    fresh = []
-    paths = set((RIM / "logs").glob("*.jsonl"))
-    roots = [WORKTREE / "Debug" / "Saves", RIM / "Debug" / "Saves"]
-    if os.environ.get("RIMLING_TRACE_ROOT"): roots.append(pathlib.Path(os.environ["RIMLING_TRACE_ROOT"]))
-    for root in roots: paths.update(root.rglob("events-*.jsonl"))
-    for path in sorted(paths):
-        try: stat = path.stat()
-        except FileNotFoundError: continue
+_audit = SeqAudit()
+def reset_reader():
+    for state in (_log_offsets, _log_events, _log_meta): state.clear()
+    global _decoder, _audit
+    _decoder, _audit = TraceDecoder(), SeqAudit()
+
+def trace_roots():
+    """RIMLING_TRACE_ROOT names this instance's own trace folder (the game process needs the same variable); without it the
+    mod folder's Debug/Saves and the SaveData fallback are scanned, which parallel instances on one checkout share."""
+    custom = os.environ.get("RIMLING_TRACE_ROOT")
+    return [pathlib.Path(custom)] if custom else [WORKTREE / "Debug" / "Saves", RIM / "Debug" / "Saves"]
+
+def _event_key(e):
+    stamp = e.get("t", e.get("utc"))
+    return (dt.datetime.fromisoformat(stamp).timestamp() if stamp else 0, e.get("seq", 0))
+
+def _meta(path): return _log_meta.setdefault(path, {"run": "", "done": False})
+
+def _read_segment(path, fresh):
+    """Reads what was appended to one segment. Returns False when the file is gone. Incomplete final lines are kept for the next call."""
+    try:
+        stat = path.stat()
         inode, offset, tail = _log_offsets.get(path, (stat.st_ino, 0, b""))
         if inode != stat.st_ino or stat.st_size < offset: offset, tail = 0, b""
         with path.open("rb") as f:
             f.seek(offset); chunk = f.read(); offset = f.tell()
-        lines = (tail + chunk).split(b"\n"); tail = lines.pop()
-        for line in lines:
-            if line.strip(): fresh.extend(_decoder.feed(json.loads(line.decode("utf-8"))))
-        _log_offsets[path] = (stat.st_ino, offset, tail)
+    except FileNotFoundError: return False
+    except OSError as exc: print("[harness] trace segment unreadable for now: " + type(exc).__name__, file=sys.stderr); return True
+    meta = _meta(path)
+    lines = (tail + chunk).split(b"\n"); tail = lines.pop()
+    for line in lines:
+        if not line.strip(): continue
+        events, bad = decode_line(_decoder, line, meta["run"], path.parent.name + "/" + path.name)
+        if bad: fresh.append(bad)
+        for e in events:
+            meta["run"] = e.get("runId") or meta["run"]
+            _audit.add(e); fresh.append(e)
+    _log_offsets[path] = (stat.st_ino, offset, tail)
+    return True
+
+def read_events():
+    """Incremental byte reads retain incomplete final lines and do not reparse growing session logs.
+    Data that cannot be read is reported as a synthetic trace_gap event instead of being skipped silently: a malformed line,
+    a partial line at the end of a finished segment, a segment removed (retention) before it was fully read, or a hole in a
+    session's seq numbers. Call this regularly during a run so retention cannot remove a segment nobody has read yet."""
+    fresh = []
+    paths = set((RIM / "logs").glob("*.jsonl"))
+    for root in trace_roots(): paths.update(root.rglob("events-*.jsonl"))
+    for path in sorted(paths):
+        if not _read_segment(path, fresh) and path not in _log_offsets:
+            fresh.append(gap("segment removed before it was read", file=path.parent.name + "/" + path.name))
+    # A segment is final once a later one exists next to it or its session lease is gone. Read those once more: bytes written
+    # between the first read and the rotation must not be mistaken for a hole in the seq numbers.
+    newest = {}
+    for path in paths: newest[path.parent] = max(newest.get(path.parent, ""), path.name)
+    for path in sorted(paths):
+        if not path.name.startswith("events-") or (path.name == newest[path.parent] and (path.parent / ".active").exists()): continue
+        if _read_segment(path, fresh) and path in _log_offsets and not _meta(path)["done"]:
+            _meta(path)["done"] = True
+            inode, offset, tail = _log_offsets[path]
+            if tail.strip():
+                fresh.append(gap("partial trace line at the end of a finished segment", _meta(path)["run"], file=path.parent.name + "/" + path.name))
+                _log_offsets[path] = (inode, offset, b"")
+    for path in [p for p in _log_offsets if p not in paths and not p.exists()]:
+        meta = _log_meta.pop(path, {"run": "", "done": False}); del _log_offsets[path]
+        if not meta["done"]: fresh.append(gap("segment removed before it was fully read", meta["run"], file=path.parent.name + "/" + path.name))
+    fresh.extend(_audit.gaps())
     if fresh:
+        for e in fresh:
+            if e.get("synthetic"): print("[harness] trace gap: " + str(e.get("reason")) + " " + str(e.get("file", e.get("sessionId", ""))), file=sys.stderr)
         _log_events.extend(fresh)
-        _log_events.sort(key=lambda e: (dt.datetime.fromisoformat(e.get("t", e.get("utc"))).timestamp() if e.get("t") or e.get("utc") else 0, e.get("seq", 0)))
+        _log_events.sort(key=_event_key)
     return _log_events
 
+def latest(events, ack, name, **match):
+    """The newest `name` event the acknowledging game session wrote up to the ACK mark. Parallel instances share a trace root,
+    so an event counts only when its sessionId equals the ACK's (no sessionId on the ACK: legacy trace, no filtering)."""
+    session, upto = ack.get("sessionId"), ack.get("seq")
+    found = [e for e in events if e.get("ev") == name and all(e.get(k) == v for k, v in match.items())
+             and not (isinstance(upto, int) and isinstance(e.get("seq"), int) and e["seq"] > upto)]
+    mine = [e for e in found if not session or e.get("sessionId") == session]
+    # Lines without any sessionId predate the field and cannot belong to another instance's session.
+    mine = mine or [e for e in found if "sessionId" not in e]
+    if not mine: raise RuntimeError("No " + name + " event from the game session that acknowledged the command")
+    return mine[-1]
+
 def dev(lines, timeout=30):
-    """The unique marker is acknowledged only after all preceding commands ran on the game thread."""
+    """The unique marker is acknowledged only after all preceding commands ran on the game thread.
+    Returns (events, ack): the ACK mark identifies the game session (ack["sessionId"]) whose output belongs to this call."""
     if isinstance(lines, str): lines = [lines]
     ack = "ACK " + uuid.uuid4().hex
     with (RIM / "dev-inbox.txt").open("a", encoding="utf-8") as f:
@@ -51,9 +116,11 @@ def dev(lines, timeout=30):
     until = time.monotonic() + timeout
     while time.monotonic() < until:
         events = read_events()
-        if any(e.get("ev") == "mark" and e.get("text") == ack for e in events): return events
+        mark = next((e for e in events if e.get("ev") == "mark" and e.get("text") == ack), None)
+        if mark: return events, mark
         time.sleep(.25)
-    raise RuntimeError("Dev channel did not acknowledge commands; enable devChannelEnabled, debugLog and sessionLog.")
+    raise RuntimeError("Dev channel did not acknowledge commands; enable devChannelEnabled, debugLog and sessionLog"
+                       + " (trace folders read: " + ", ".join(str(r) for r in trace_roots()) + ").")
 
 def mcp(tool, args=None):
     helper = os.environ.get("RIMLING_RC")
@@ -145,8 +212,8 @@ def main(argv=None):
     lesson = RIM / "lessons.md"; backup = folder / "personal-lessons.backup"
     previous = None; isolated = False
     try:
-        ev = dev(["/autotest config"])
-        previous = next(e["settings"] for e in reversed(ev) if e.get("ev") == "test_config")
+        ev, ack = dev(["/autotest config"])
+        previous = latest(ev, ack, "test_config")["settings"]
         dev(["/mode OnDemand", "/tempauto off", "/newchat"])
         if lesson.exists(): shutil.copy2(lesson, backup); lesson.unlink()
         isolated = True
@@ -159,8 +226,8 @@ def main(argv=None):
             if screen.get("mapLoaded"): break
             if time.monotonic() > until: raise RuntimeError("No loaded map within 240 s")
         mcp("set_time_speed", {"speed": "paused"})
-        ev = dev(["/autotest reset " + run_id, "/newchat", "/autotest config"])
-        reset = next(e for e in reversed(ev) if e.get("ev") == "test_reset" and e.get("runId") == run_id)
+        ev, ack = dev(["/autotest reset " + run_id, "/newchat", "/autotest config"])
+        reset = latest(ev, ack, "test_reset", runId=run_id)
         rec["environment"] = reset.get("environment", {})
         mod_inventory = rec["environment"].get("modsInLoadOrder")
         rec["modFingerprint"] = fingerprint([m for m in mod_inventory if m.get("packageId", "").lower() != "juliusberger00.rimling"]) if mod_inventory else None
@@ -177,7 +244,7 @@ def main(argv=None):
         # Native capability count may exceed provider tool schema limits; discovery controls the exposed surface.
         rec["loadedBuildHash"] = reset["buildHash"]
         if rec["loadedBuildHash"] != rec["worktreeDllHash"]: raise RuntimeError("Loaded DLL differs from worktree DLL. Install/rebuild this worktree first.")
-        rec["effectiveSettings"] = next(e["settings"] for e in reversed(ev) if e.get("ev") == "test_config")
+        rec["effectiveSettings"] = latest(ev, ack, "test_config")["settings"]
         rec["startSnapshot"] = reset["snapshot"]
         rec["originalPawnIds"] = [p["id"] for p in reset["snapshot"].get("pawnStates", []) if not p["dead"] and p.get("kind", "colonist") == "colonist"]
         fixture_keys = ("colonists", "wealth", "foodDays", "moodAvg", "pawnStates", "blueprints", "frames", "hostiles")
@@ -187,8 +254,8 @@ def main(argv=None):
             if rec["comparisonIssues"]: raise RuntimeError("; ".join(rec["comparisonIssues"]))
         if not rec["originalPawnIds"]: raise RuntimeError("No initial colonists in snapshot")
         rec["start"] = mcp("get_overview")
-        ev = dev(["/mark RUN " + run_id + " START", "/mode Autopilot"])
-        rec["startAt"] = next(e["t"] for e in reversed(ev) if e.get("ev") == "mark" and e.get("text") == "RUN " + run_id + " START")
+        ev, ack = dev(["/mark RUN " + run_id + " START", "/mode Autopilot"])
+        rec["startAt"] = latest(ev, ack, "mark", text="RUN " + run_id + " START")["t"]
         rec["status"] = "running"; t0 = time.monotonic(); raided = False
         def game_hours():
             tick = mcp("get_overview").get("data", {}).get("food", {}).get("observed_tick")
@@ -197,7 +264,13 @@ def main(argv=None):
         start_hours = game_hours(); advanced = 0; last_check = 0
         extra = sorted(float(x) for x in args.extra_raid_game_hours.split(",") if x.strip()); rec["extraRaids"] = []
         rec["timeline"] = []; next_sample = 0.0; last_tick_wall = (start_hours, time.monotonic()); rec["maxStallSec"] = 0
+        last_read = time.monotonic()
         while time.monotonic() - t0 < args.minutes * 60:
+            if time.monotonic() - last_read >= 30:
+                # Consume every segment long before retention can prune it, and surface trace gaps while the run is still going.
+                last_read = time.monotonic()
+                try: read_events()
+                except Exception as exc: rec["traceReadErrors"] = rec.get("traceReadErrors", 0) + 1; print("[harness] trace read failed: " + repr(exc)[:200], file=sys.stderr)
             if time.monotonic() - last_check >= 10:
                 advanced = game_hours() - start_hours; last_check = time.monotonic()
                 if args.game_hours and advanced >= args.game_hours: rec["stoppedBy"] = "game_hours"; break
@@ -247,6 +320,8 @@ def main(argv=None):
                 if backup.exists(): shutil.copy2(backup, lesson)
             events = [e for e in read_events() if e.get("runId") == run_id or (e.get("ev") == "mark" and run_id in e.get("text", ""))]
             if _decoder.incomplete(): events.append(_decoder.incomplete())
+            started = _event_key({"t": rec["startAt"]})[0] if rec.get("startAt") else 0  # gaps found in older history are not this run's
+            rec["unattributedTraceGaps"] = sum(1 for e in _log_events if e.get("synthetic") and not e.get("runId") and _event_key(e)[0] >= started)
             (folder / "events.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in events), encoding="utf-8")
             if previous is not None:
                 try:

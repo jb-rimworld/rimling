@@ -4,6 +4,7 @@
     <Compile Include="../Rimling/Core/Json.cs" Link="Json.cs" />
     <Compile Include="../Rimling/Core/JsonExtras.cs" Link="JsonExtras.cs" />
     <Compile Include="../Rimling/Core/StrictJson.cs" Link="StrictJson.cs" />
+    <Compile Include="../Rimling/Core/RLog.cs" Link="RLog.cs" />
     <Compile Include="../Rimling/Core/TracePrivacy.cs" Link="TracePrivacy.cs" />
     <Compile Include="../Rimling/Core/AuditTraceWriter.cs" Link="AuditTraceWriter.cs" />
     <Compile Include="../Rimling/Core/SessionLog.cs" Link="SessionLog.cs" />

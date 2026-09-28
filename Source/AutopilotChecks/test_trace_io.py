@@ -43,4 +43,28 @@ class TraceTests(unittest.TestCase):
         self.assertEqual(decoder.incomplete()['droppedEvents'], 1)
         with self.assertRaises(ValueError): decoder.feed(dict(part, contentB64=base64.b64encode(b'[').decode()))
 
+class LossTests(unittest.TestCase):
+    def test_undecodable_lines_are_gaps_owned_by_the_last_known_run(self):
+        decoder = trace.TraceDecoder()
+        for raw in (b'{"ev":', b'[1]', b'\xff', b'{"ev":"trace_part","recordId":"x","part":5,"parts":2,"contentB64":""}'):
+            events, bad = trace.decode_line(decoder, raw, 'run-7', 'session/events-000001.jsonl')
+            self.assertEqual(events, [])
+            self.assertTrue(bad['synthetic'] and bad['ev'] == 'trace_gap' and bad['runId'] == 'run-7' and bad['file'] == 'session/events-000001.jsonl')
+        events, bad = trace.decode_line(decoder, b'{"ev":"mark","text":"ok"}')
+        self.assertEqual((events, bad), ([{'ev': 'mark', 'text': 'ok'}], None))
+
+    def test_seq_audit_reports_only_unexplained_interior_holes(self):
+        audit = trace.SeqAudit()
+        event = lambda sid, seq, run='': {'ev': 'tool', 'sessionId': sid, 'seq': seq, 'runId': run}
+        for seq in (1, 2, 3, 6, 7): audit.add(event('a', seq, 'run-1'))
+        for seq in (10, 12): audit.add(event('no-start', seq))           # start of the session unknown
+        for seq in (1, 2, 5): audit.add(event('explained', seq))
+        audit.add({'ev': 'trace_gap', 'sessionId': 'explained', 'droppedEvents': 2})
+        audit.add({'ev': 'tool'}); audit.add({'ev': 'tool', 'sessionId': 'a', 'seq': True})   # legacy lines / junk are ignored
+        gaps = audit.gaps()
+        self.assertEqual([(g['sessionId'], g['droppedEvents'], g['runId']) for g in gaps], [('a', 2, 'run-1')])
+        self.assertEqual(audit.gaps(), [])
+        audit.add(event('a', 9, 'run-1'))
+        self.assertEqual([g['droppedEvents'] for g in audit.gaps()], [1])
+
 if __name__ == '__main__': unittest.main()

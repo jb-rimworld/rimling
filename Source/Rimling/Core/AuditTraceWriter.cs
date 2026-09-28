@@ -8,6 +8,9 @@ using System.Threading;
 namespace Rimling.Core
 {
     // Owns only directories with our marker; old logs and unrelated user files are never pruned.
+    // Retention removes finished sessions and lineages first. A live session (any process) keeps every segment; only
+    // when this process's own session alone exceeds a quota are its oldest segments trimmed, after a trace_retention
+    // event in the stream has announced it.
     public sealed class AuditTraceWriter : IDisposable
     {
         public const int DefaultMaxSaves = 10;
@@ -25,7 +28,7 @@ namespace Rimling.Core
         readonly long segmentLimit, saveLimit, globalLimit, queueLimit;
         readonly int maxSaves;
         long queuedBytes, droppedEvents, droppedBytes, segmentBytes;
-        int segmentIndex;
+        int segmentIndex, pendingBytes;
         bool stopping, writing;
         string route, openPath, activeRun, leasePath;
         DateTime nextLease;
@@ -50,11 +53,12 @@ namespace Rimling.Core
             if (Guid.TryParse(value, out var id)) return id.ToString("N");
             throw new ArgumentException("Trace save ID must be a GUID.");
         }
-        public bool Enqueue(string save, string session, string json)
+        // `encoded` may carry json + "\n" as UTF-8 that the caller already produced outside its own locks.
+        public bool Enqueue(string save, string session, string json, byte[] encoded = null)
         {
             save = SafeSave(save);
             if (!Guid.TryParse(session, out var id)) throw new ArgumentException("Trace session ID must be a GUID.");
-            byte[] bytes = Encoding.UTF8.GetBytes(json + "\n");
+            byte[] bytes = encoded ?? Encoding.UTF8.GetBytes(json + "\n");
             lock (gate)
             {
                 if (stopping) return false;
@@ -165,7 +169,7 @@ namespace Rimling.Core
                 stream = new FileStream(openPath, FileMode.CreateNew, FileAccess.Write, FileShare.Read, 65536);
                 segmentBytes = 0;
                 File.WriteAllText(leasePath, Path.GetFileName(openPath)); nextLease = DateTime.MinValue;
-                Prune(route.Split(Path.DirectorySeparatorChar)[0]);
+                pendingBytes = bytes.Length; Prune(route.Split(Path.DirectorySeparatorChar)[0]); pendingBytes = 0;
             }
             stream.Write(bytes, 0, bytes.Length); segmentBytes += bytes.Length;
         }
@@ -188,16 +192,50 @@ namespace Rimling.Core
                 .OrderBy(f => f.LastWriteTimeUtc).ThenBy(f => f.Name).ToList();
             long total = files.Sum(f => f.FullName == protectedPath ? Math.Max(f.Length, segmentLimit) : f.Length);
             string activeManifest = route == null ? null : Path.Combine(Root, route, "manifest.json");
-            foreach (var file in files)
+            string own = route == null ? null : Path.GetFullPath(Path.Combine(Root, route));
+            bool removed = false;
+            try
             {
-                if (total <= max - 1024) break; // reserve bounded marker/retention metadata
-                if (file.FullName == protectedPath || file.FullName == activeManifest || file.Name == "retention.json" || ProtectedByLease(file)) continue;
-                total -= file.Length; file.Delete();
-                // Persistent marker states explicitly that the trace no longer contains complete history.
-                string marker = Path.Combine(folder, "retention.json");
-                File.WriteAllText(marker, JsonValue.NewObject().Set("schemaVersion", 4).Set("ev", "trace_retention")
-                    .Set("utc", DateTime.UtcNow.ToString("o")).Set("reason", reason).Set("historyIncomplete", true).ToJson());
+                // Finished sessions and lineages go first. Nothing of a live session (this process or another one) is
+                // touched here: cutting segments out of a running session would silently lose part of that run.
+                foreach (var file in files)
+                {
+                    if (total <= max - 1024) break; // reserve bounded marker/retention metadata
+                    if (file.FullName == protectedPath || file.FullName == activeManifest || file.Name == "retention.json" || file.DirectoryName == own || InLiveSession(file)) continue;
+                    total -= file.Length; file.Delete(); removed = true;
+                }
+                // Only this process's own session is left over the quota: the disk bound still wins, but the stream
+                // says so first, so readers can tell that the oldest part of this session is gone.
+                if (total > max - 1024 && stream != null && own != null && own.StartsWith(Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                {
+                    var victims = new List<FileInfo>(); long freed = 0;
+                    foreach (var file in files.Where(f => f.DirectoryName == own && f.Extension == ".jsonl" && f.FullName != protectedPath).OrderBy(f => f.Name))
+                    {
+                        if (total - freed <= max - 1024) break;
+                        victims.Add(file); freed += file.Length;
+                    }
+                    if (victims.Count > 0 && Announce(reason + " (live session)", victims.Count, freed))
+                        foreach (var file in victims) { file.Delete(); removed = true; }
+                }
             }
+            finally
+            {
+                // Persistent marker states explicitly that the trace no longer contains complete history.
+                if (removed)
+                    File.WriteAllText(Path.Combine(folder, "retention.json"), JsonValue.NewObject().Set("schemaVersion", 4).Set("ev", "trace_retention")
+                        .Set("utc", DateTime.UtcNow.ToString("o")).Set("reason", reason).Set("historyIncomplete", true).ToJson());
+            }
+        }
+        // Writes a trace_retention event into the open segment (it is fresh after a rotation) before segments are deleted.
+        bool Announce(string reason, int segments, long bytes)
+        {
+            byte[] line = Encoding.UTF8.GetBytes(JsonValue.NewObject().Set("ev", "trace_retention").Set("schemaVersion", 4)
+                .Set("utc", DateTime.UtcNow.ToString("o")).Set("runId", activeRun ?? "").Set("sessionId", route.Split(Path.DirectorySeparatorChar).Last())
+                .Set("saveLineageId", route.Split(Path.DirectorySeparatorChar)[0]).Set("reason", reason)
+                .Set("removedSegments", segments).Set("bytes", (double)bytes).Set("historyIncomplete", true).ToJson() + "\n");
+            if (stream == null || segmentBytes + line.Length + pendingBytes > segmentLimit) return false; // never push the record about to be written over the segment limit
+            stream.Write(line, 0, line.Length); segmentBytes += line.Length; stream.Flush();
+            return true;
         }
         bool IsOwnedFile(FileInfo file)
         {
@@ -208,12 +246,8 @@ namespace Rimling.Core
         }
         static bool LiveLease(string path) => File.Exists(path) && DateTime.UtcNow - File.GetLastWriteTimeUtc(path) < TimeSpan.FromSeconds(90);
         static bool HasActiveSession(string folder) => Directory.EnumerateFiles(folder, ".active", SearchOption.AllDirectories).Any(LiveLease);
-        static bool ProtectedByLease(FileInfo file)
-        {
-            string lease = Path.Combine(file.DirectoryName, ".active");
-            if (!LiveLease(lease)) return false;
-            return file.Name == "manifest.json" || File.ReadAllText(lease).Trim() == file.Name;
-        }
+        // Every file of a session whose lease is fresh belongs to a running process, not only its current segment.
+        static bool InLiveSession(FileInfo file) => LiveLease(Path.Combine(file.DirectoryName, ".active"));
         void TouchLease()
         {
             if (leasePath == null || DateTime.UtcNow < nextLease) return;
