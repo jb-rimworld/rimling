@@ -23,7 +23,7 @@ namespace Rimling.Core
             ToolRegistry.Register(new ToolDef { Name = "discover_tools", Category = "meta", Description = "Search available game actions by goal or domain. Returns compact names and availability. Read describe_tool before an unfamiliar action, then invoke_tool. All normal tools remain reachable, including installed mod content.",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"domain\":{\"type\":\"string\"},\"offset\":{\"type\":\"integer\",\"minimum\":0},\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":40}}}", Execute = Search });
             ToolRegistry.Register(new ToolDef { Name = "describe_tool", Category = "meta", Description = "Get the exact argument schema, permissions and availability of one named action before invoking it.",
-                ParametersSchema = "{\"type\":\"object\",\"properties\":{\"tool\":{\"type\":\"string\"}},\"required\":[\"tool\"]}", Execute = Describe });
+                ParametersSchema = "{\"type\":\"object\",\"properties\":{\"tool\":{\"type\":\"string\"},\"tools\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"Several actions at once (up to 8): saves round trips.\"}}}", Execute = Describe });
             ToolRegistry.Register(new ToolDef { Name = InvokeName, Category = "meta", Description = "Execute a discovered action with its exact arguments. The action's ordinary permissions, confirmation, map, cancellation and outcome checks apply. discover_tools and describe_tool provide names/schemas; do not invent them.",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{\"tool\":{\"type\":\"string\"},\"args\":{\"type\":\"object\"},\"confirm\":{\"type\":\"boolean\"},\"map_id\":{\"type\":\"integer\"}},\"required\":[\"tool\",\"args\"]}",
                 Execute = (ctx,a) => ToolResult.Fail("invalid_args", "Invocation must resolve to one concrete tool.") });
@@ -117,16 +117,72 @@ namespace Rimling.Core
             if (offset + rows.Count < candidates.Count) data.Set("next_offset", offset + rows.Count);
             return ToolResult.NoChange("Describe a matching tool to obtain its arguments, then invoke it. Availability is rechecked on execution.", data);
         }
-        static ToolResult Describe(ToolContext ctx, JsonValue a)
+        static JsonValue DescribeOne(ToolContext ctx, ToolDef d)
         {
-            var d = ToolRegistry.Get(a.GetString("tool"));
-            if (d == null) return ToolResult.Fail("not_found", "Unknown action; use discover_tools.");
             var data = JsonValue.NewObject().Set("tool", d.Name).Set("description", d.Description).Set("mutates", d.Mutates).Set("tier", d.Tier.ToString());
             data["inputSchema"] = JsonValue.ParseOrNull(ToolRegistry.SchemaWithReserved(d));
             string blocked = Blocked(d, ctx); data.Set("available", blocked == null); if (blocked != null) data.Set("blocked_reason", blocked);
-            return ToolResult.NoChange("Action contract.", data);
+            return data;
+        }
+        static ToolResult Describe(ToolContext ctx, JsonValue a)
+        {
+            // One name, a comma/space separated list, or a tools array: several contracts in one call.
+            var names = new List<string>();
+            if (a["tools"]?.IsArray == true) foreach (var t in a["tools"].Arr) names.Add(t?.AsString());
+            string single = a.GetString("tool");
+            if (!string.IsNullOrWhiteSpace(single)) names.AddRange(single.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries));
+            names = names.Where(n => !string.IsNullOrWhiteSpace(n)).Distinct().Take(8).ToList();
+            if (names.Count == 0) return ToolResult.Fail("invalid_args", "Give tool (one name) or tools (up to 8 names). Use discover_tools to find names.");
+            if (names.Count == 1)
+            {
+                var d = ToolRegistry.Get(names[0]);
+                if (d == null) return ToolResult.Fail("not_found", "Unknown action; use discover_tools.");
+                return ToolResult.NoChange("Action contract.", DescribeOne(ctx, d));
+            }
+            var rows = JsonValue.NewArray(); var unknown = new List<string>();
+            foreach (var n in names) { var d = ToolRegistry.Get(n); if (d == null) unknown.Add(n); else rows.Add(DescribeOne(ctx, d)); }
+            var data = JsonValue.NewObject(); data["tools"] = rows;
+            if (unknown.Count > 0) data["unknown"] = JsonValue.ArrayOf(unknown);
+            return ToolResult.NoChange("Action contracts.", data);
         }
         static string FirstSentence(string s) { if (string.IsNullOrEmpty(s)) return ""; int end = s.IndexOf(". ", StringComparison.Ordinal); if (end < 0) end = s.Length; return s.Substring(0, Math.Min(end, 200)); }
+
+        // ---- exact one-line signatures of the actions the autopilot uses all the time (generated from the live schemas, so they never drift) ----
+        static readonly string[] Core = { "get_pawn", "get_colonists", "get_combat_state", "find_things", "order_pawn", "set_time_speed", "place_blueprints", "build_room", "build_pen",
+            "plan_rooms", "set_schedule", "set_work_priorities", "add_bill", "modify_bill", "get_bills", "create_zone", "manage_animals", "designate", "draft", "draft_all", "undraft_all",
+            "move_to", "retreat_to", "attack", "take_cover", "dismiss_letters", "get_rooms", "set_research", "get_research", "forbid", "set_pawn_options", "get_alerts", "get_environment",
+            "get_info_wiki", "set_policy", "set_home_area", "manage_area", "manage_storage" };
+        static string Sig(JsonValue schema, int depth)
+        {
+            if (schema == null || !schema.IsObject) return "any";
+            var en = schema["enum"];
+            if (en?.IsArray == true && en.Count <= 10) return string.Join("|", en.Arr.Select(x => x?.AsString() ?? "?").ToArray());
+            string type = schema.GetString("type", "any");
+            if (type == "array") return "[" + (depth > 2 ? "..." : Sig(schema["items"], depth + 1)) + "]";
+            if (type == "object")
+            {
+                var props = schema["properties"];
+                if (props?.IsObject != true || depth > 2) return "object";
+                var req = new HashSet<string>(); if (schema["required"]?.IsArray == true) foreach (var r in schema["required"].Arr) req.Add(r?.AsString());
+                return "{" + string.Join(",", props.Obj.Select(kv => kv.Key + (req.Contains(kv.Key) ? "*" : "") + ":" + Sig(kv.Value, depth + 1)).ToArray()) + "}";
+            }
+            return type == "integer" ? "int" : type == "boolean" ? "bool" : type == "number" ? "num" : type;
+        }
+        public static string CoreSignatures()
+        {
+            var sb = new StringBuilder();
+            foreach (var name in Core)
+            {
+                var d = ToolRegistry.Get(name);
+                if (d == null) continue;
+                var schema = JsonValue.ParseOrNull(d.ParametersSchema);
+                var props = schema?["properties"];
+                var req = new HashSet<string>(); if (schema?["required"]?.IsArray == true) foreach (var r in schema["required"].Arr) req.Add(r?.AsString());
+                string args = props?.IsObject == true ? string.Join(", ", props.Obj.Select(kv => kv.Key + (req.Contains(kv.Key) ? "*" : "") + ":" + Sig(kv.Value, 1)).ToArray()) : "";
+                sb.Append("  ").Append(name).Append('(').Append(args).Append(")\n");
+            }
+            return sb.ToString();
+        }
         public static string PromptSummary(Map map)
         {
             var b = new StringBuilder("Use discover_tools by current goal; describe_tool gives exact schemas; invoke_tool reaches the complete action registry. ");

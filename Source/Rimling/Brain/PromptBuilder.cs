@@ -168,6 +168,9 @@ namespace Rimling.Brain
             try
             {
                 sb.Append(ToolCatalog.PromptSummary(Find.CurrentMap));
+                if (autopilotTurn)
+                    sb.Append("Exact signatures of the everyday actions (* = required; invoke them directly with invoke_tool, no describe_tool needed; describe_tool takes up to 8 names when you need another contract):\n")
+                      .Append(ToolCatalog.CoreSignatures());
                 sb.Append(ColonyOperations.Context(store?.Component, autopilotTurn));
             }
             catch (Exception e) { BrainLog.Exception("ctx capabilities/tasks", e); }
