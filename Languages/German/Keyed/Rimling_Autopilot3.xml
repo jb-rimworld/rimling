@@ -18,4 +18,8 @@
   <Rimling.Auto3.Action.status>Auftrag prüfen</Rimling.Auto3.Action.status>
   <Rimling.Auto3.Action.cancel>Auftrag abbrechen</Rimling.Auto3.Action.cancel>
   <Rimling.Auto3.CombatStopped>Kampfauftrag für {0} wegen Gesundheits- oder Bereichsgrenze gestoppt.</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>{0} dem Bett {1} zuweisen</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>Bettzuweisung für {0} aufheben</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>Bett für {0}: {1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>Bettzuweisung für {0} aufgehoben</Rimling.Auto3.BedUnassigned>
 </LanguageData>

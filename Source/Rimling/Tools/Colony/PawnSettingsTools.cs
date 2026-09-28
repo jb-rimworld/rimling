@@ -32,7 +32,7 @@ namespace Rimling.Tools.Colony
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanArea(a, out var plan); return PreviewOrProblem(err, () => Tx("PreviewArea", JoinLimited(plan.pawns.Select(p => Label(p)).ToList(), 6), AreaLabel(plan.area))); },
-                Execute = (ctx, a) => SetArea(a)
+                Execute = (ctx, a) => SetArea(ctx, a)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -55,7 +55,7 @@ namespace Rimling.Tools.Colony
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => PreviewPolicy(a),
-                Execute = (ctx, a) => SetPolicy(a)
+                Execute = (ctx, a) => SetPolicy(ctx, a)
             });
         }
 
@@ -112,7 +112,7 @@ namespace Rimling.Tools.Colony
         }
 
         // Sets the area for every pawn (already validated) and returns an undoable result.
-        internal static ToolResult ApplyArea(List<Pawn> pawns, Area area)
+        internal static ToolResult ApplyArea(List<Pawn> pawns, Area area, ToolContext ctx = null)
         {
             var old = new List<(Pawn p, Area area)>();
             var r = ToolResult.Success("");
@@ -122,6 +122,9 @@ namespace Rimling.Tools.Colony
                 if (prev == area) continue;
                 old.Add((p, prev));
                 AssignArea(p, area);
+                if (ToolRegistry.IsFairAutopilot(ctx) && Rimling.Brain.CombatWatcher.AnyFight)
+                    CombatRecoveryState.Note("area:" + p.thingIDNumber, AreaLabel(prev), AreaLabel(area),
+                        "set allowed area for " + Label(p) + " (id " + p.thingIDNumber + ") back to '" + AreaLabel(prev) + "'");
                 r.WithChange(Tx("ChangeArea", Label(p), AreaLabel(prev), AreaLabel(area)));
             }
             r.Text = old.Count == 0 ? "Everyone already had that area; nothing changed."
@@ -162,11 +165,11 @@ namespace Rimling.Tools.Colony
             return null;
         }
 
-        static ToolResult SetArea(JsonValue a)
+        static ToolResult SetArea(ToolContext ctx, JsonValue a)
         {
             var err = PlanArea(a, out var plan);
             if (err != null) return err;
-            return ApplyArea(plan.pawns, plan.area);
+            return ApplyArea(plan.pawns, plan.area, ctx);
         }
 
         // ================= policies =================
@@ -396,12 +399,28 @@ namespace Rimling.Tools.Colony
             return ToolResult.Success(all.Count + " " + kind + " policies (users on this map).", JsonValue.NewObject().Set("policies", arr));
         }
 
-        static ToolResult SetPolicy(JsonValue a)
+        static bool IsUnrestrictedDrugPolicy(Policy policy)
+        {
+#if RW15_OR_NEWER
+            var drug = policy as DrugPolicy;
+#else
+            var drug = policy?.value as DrugPolicy;
+#endif
+            string def = drug?.sourceDef?.defName ?? "";
+            string label = policy?.label ?? "";
+            return def.IndexOf("unrestricted", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   label.Equals("Unrestricted", StringComparison.OrdinalIgnoreCase) || label.Equals("Anything", StringComparison.OrdinalIgnoreCase) ||
+                   label.Equals("Unbeschränkt", StringComparison.OrdinalIgnoreCase) || label.Equals("Uneingeschränkt", StringComparison.OrdinalIgnoreCase);
+        }
+
+        static ToolResult SetPolicy(ToolContext ctx, JsonValue a)
         {
             if (NormalizeKind(a.GetString("kind")) == "loadout") return a.Has("slots") ? EditLoadout(a) : SetLoadout(a);
             var err = PlanPolicy(a, out var plan);
             if (err != null) return err;
             if (plan.list) return ListPolicies(plan.kind);
+            if (ToolRegistry.IsFairAutopilot(ctx) && plan.kind == "drug" && IsUnrestrictedDrugPolicy(plan.policy ?? plan.createFrom))
+                return ToolResult.Fail("not_allowed", "Fair autopilot will not assign or copy an unrestricted drug policy. Address the causal need first or choose a controlled social/medical policy.");
             string kind = plan.kind;
             Policy created = null;
             var r = ToolResult.Success("");

@@ -18,4 +18,8 @@
   <Rimling.Auto3.Action.status>Check order</Rimling.Auto3.Action.status>
   <Rimling.Auto3.Action.cancel>Cancel order</Rimling.Auto3.Action.cancel>
   <Rimling.Auto3.CombatStopped>Combat order for {0} stopped at its health or area limit.</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>Assign {0} to {1}</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>Remove the bed assignment for {0}</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>Bed for {0}: {1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>Bed assignment removed for {0}</Rimling.Auto3.BedUnassigned>
 </LanguageData>

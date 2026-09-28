@@ -102,6 +102,7 @@ namespace Rimling.Tools.Colony
         {
             var err = PlanSpeed(a, out var speed);
             if (err != null) return err;
+            AutopilotTelemetry.NoteRequestedSpeed(speed, ctx.IsAutopilot ? "autopilot_tool" : "tool");
             string combatWarning = "";
             // The autopilot's own danger pause ends as soon as someone (the model) chooses a running speed.
             if (speed != TimeSpeed.Paused)
@@ -114,7 +115,15 @@ namespace Rimling.Tools.Colony
                     // Advisory only: the autopilot decides (a hard refusal froze whole fights in test series I2).
                     if (!CombatOrderGuard.CanAdvance(Find.CurrentMap, out string why)) combatWarning = " Warning: " + why + " - you chose to continue anyway.";
                     speed = TimeSpeed.Normal;
-                    AutopilotState.ResumeWindow(ctx.Turn?.DangerRevision ?? AutopilotState.DangerRevision, Find.TickManager?.TicksGame ?? 0);
+                    if (AutopilotState.DangerPauseHold && !AutopilotState.ResumeWindow(ctx.Turn?.DangerRevision ?? AutopilotState.DangerRevision,
+                        Find.TickManager?.TicksGame ?? 0, "model_resumed"))
+                        return ToolResult.Fail("blocked", "This combat pause is not owned by the autopilot or belongs to a newer danger. Leave a player pause intact and recheck the current revision.");
+                }
+                else if (ctx.IsAutopilot && AutopilotState.DangerPauseHold)
+                {
+                    if (!AutopilotState.ResumeWindow(ctx.Turn?.DangerRevision ?? AutopilotState.DangerRevision,
+                        Find.TickManager?.TicksGame ?? 0, "model_resumed"))
+                        return ToolResult.Fail("blocked", "This pause is not owned by the autopilot. Leave it paused for the player.");
                 }
                 else AutopilotState.ReleaseDangerPause();
             }

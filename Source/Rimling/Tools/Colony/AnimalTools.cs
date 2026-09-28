@@ -46,7 +46,7 @@ namespace Rimling.Tools.Colony
                 Mutates = true,
                 ReadActions = new HashSet<string> { "list" },
                 Preview = (ctx, a) => { var err = Plan(a, out var plan); return PreviewOrProblem(err, () => Describe(plan)); },
-                Execute = (ctx, a) => Run(a)
+                Execute = (ctx, a) => Run(ctx, a)
             });
         }
 
@@ -317,7 +317,7 @@ namespace Rimling.Tools.Colony
         }
 
         // ================= execute =================
-        static ToolResult Run(JsonValue a)
+        static ToolResult Run(ToolContext ctx, JsonValue a)
         {
             var err = Plan(a, out var plan);
             if (err != null) return err;
@@ -325,7 +325,7 @@ namespace Rimling.Tools.Colony
             switch (plan.action)
             {
                 case "list": return List(plan);
-                case "set_area": r = PawnSettingsTools.ApplyArea(plan.animals, plan.area); break;
+                case "set_area": r = PawnSettingsTools.ApplyArea(plan.animals, plan.area, ctx); break;
                 case "slaughter": r = Mark(plan, DesignationDefOf.Slaughter, DesignationDefOf.ReleaseAnimalToWild); break;
                 case "release_to_wild": r = Mark(plan, DesignationDefOf.ReleaseAnimalToWild, DesignationDefOf.Slaughter); break;
                 case "cancel_slaughter": r = Unmark(plan); break;

@@ -119,6 +119,25 @@ namespace Rimling.Tools.Colony
             return o;
         }
 
+        public static JsonValue NeedsSummary(Pawn p)
+        {
+            var o = JsonValue.NewObject().Set("id", p.thingIDNumber).Set("name", Label(p)).Set("status", Status(p));
+            try
+            {
+                var mood = p.needs?.mood;
+                var breaker = p.mindState?.mentalBreaker;
+                if (mood != null) o.Set("mood", Pct(mood.CurLevelPercentage));
+                if (breaker != null) o.Set("minorBreakThreshold", Pct(breaker.BreakThresholdMinor));
+                var risk = BreakRisk(p); if (risk != null) o.Set("breakRisk", risk);
+                var thoughts = Thoughts(p, 4); if (thoughts != null) o["negativeThoughts"] = thoughts;
+                var needs = LowNeeds(p); if (needs != null) o["lowNeeds"] = needs;
+                var bed = p.ownership?.OwnedBed;
+                if (bed != null) o.Set("bed", bed.thingIDNumber).Set("bedName", Label(bed)); else o.Set("bed", "none");
+            }
+            catch { }
+            return o;
+        }
+
         static void AddDetails(Pawn p, JsonValue o)
         {
             try
@@ -153,6 +172,12 @@ namespace Rimling.Tools.Colony
 #else
                     o.Set("allowedArea", p.playerSettings.AreaRestriction?.Label ?? "unrestricted");
 #endif
+            }
+            catch { }
+            try
+            {
+                var bed = p.ownership?.OwnedBed;
+                if (bed != null) o.Set("bed", bed.thingIDNumber).Set("bedName", Label(bed));
             }
             catch { }
             try

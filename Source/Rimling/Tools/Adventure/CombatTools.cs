@@ -50,7 +50,7 @@ namespace Rimling.Tools.Adventure
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanDraftAll(a, out var list); return PreviewOrProblem(err, () => Tx("PreviewDraftAll", JoinLimited(list.Select(p => Label(p)).ToList(), 6))); },
-                Execute = (ctx, a) => DraftAll(a)
+                Execute = (ctx, a) => DraftAll(ctx, a)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -64,7 +64,7 @@ namespace Rimling.Tools.Adventure
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanUndraftAll(out var list); return PreviewOrProblem(err, () => Tx("PreviewUndraftAll", JoinLimited(list.Select(p => Label(p)).ToList(), 6))); },
-                Execute = (ctx, a) => UndraftAll()
+                Execute = (ctx, a) => UndraftAll(ctx)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -83,7 +83,7 @@ namespace Rimling.Tools.Adventure
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanMove(a, false, out var plan); return PreviewOrProblem(err, () => MovePreview(plan, "PreviewMoveTo")); },
-                Execute = (ctx, a) => Move(a, false)
+                Execute = (ctx, a) => Move(ctx, a, false)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -130,7 +130,7 @@ namespace Rimling.Tools.Adventure
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanCover(a, out var plan); return PreviewOrProblem(err, () => Tx("PreviewTakeCover", JoinLimited(plan.moves.Select(m => Label(m.pawn)).ToList(), 5))); },
-                Execute = (ctx, a) => Cover(a)
+                Execute = (ctx, a) => Cover(ctx, a)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -150,7 +150,7 @@ namespace Rimling.Tools.Adventure
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanMove(a, true, out var plan); return PreviewOrProblem(err, () => MovePreview(plan, plan.home ? "PreviewRetreatHome" : "PreviewRetreat")); },
-                Execute = (ctx, a) => Move(a, true)
+                Execute = (ctx, a) => Move(ctx, a, true)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -168,7 +168,7 @@ namespace Rimling.Tools.Adventure
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanFire(a, out var list, out bool on, out _); return PreviewOrProblem(err, () => Tx("PreviewFireAtWill", JoinLimited(list.Select(p => Label(p)).ToList(), 5), Tx(on ? "On" : "Off"))); },
-                Execute = (ctx, a) => Fire(a)
+                Execute = (ctx, a) => Fire(ctx, a)
             });
         }
 
@@ -237,6 +237,14 @@ namespace Rimling.Tools.Adventure
                 foreach (var p in drafted)
                     if (p != null && !p.Destroyed && p.Spawned && p.drafter != null && p.Drafted) p.drafter.Drafted = false;
             }, Tx("UndoUndraft"));
+        }
+
+        static bool TrackRecovery(ToolContext ctx) => ToolRegistry.IsFairAutopilot(ctx) && Rimling.Brain.CombatWatcher.AnyFight;
+        static void NoteDraft(ToolContext ctx, Pawn p, bool before, bool after)
+        {
+            if (!TrackRecovery(ctx) || p == null || before == after) return;
+            CombatRecoveryState.Note("draft:" + p.thingIDNumber, before ? "drafted" : "undrafted", after ? "drafted" : "undrafted",
+                (before ? "draft" : "undraft") + " " + Label(p) + " (id " + p.thingIDNumber + ") back to its pre-fight state");
         }
 
         // ---------------- threats ----------------
@@ -391,7 +399,7 @@ namespace Rimling.Tools.Adventure
             return null;
         }
 
-        static ToolResult DraftAll(JsonValue a)
+        static ToolResult DraftAll(ToolContext ctx, JsonValue a)
         {
             var err = PlanDraftAll(a, out var list);
             if (err != null) return err;
@@ -403,6 +411,7 @@ namespace Rimling.Tools.Adventure
                 if (p.Drafted) { done.Add(p); r.WithChange(Tx("ChangeDrafted", Label(p))); }
             }
             if (done.Count == 0) return ToolResult.Fail("failed", "Nobody could be drafted.");
+            foreach (var p in done) NoteDraft(ctx, p, false, true);
             r.Text = "Drafted: " + string.Join(", ", done.Select(p => Label(p) + " (id " + p.thingIDNumber + ")")) + ". Release them with undraft_all when the danger is over.";
             r.WithUndo(() => { foreach (var p in done) if (p != null && !p.Destroyed && p.Spawned && p.drafter != null && p.Drafted) p.drafter.Drafted = false; }, Tx("UndoUndraft"));
             return r;
@@ -417,7 +426,7 @@ namespace Rimling.Tools.Adventure
             return null;
         }
 
-        static ToolResult UndraftAll()
+        static ToolResult UndraftAll(ToolContext ctx)
         {
             var err = PlanUndraftAll(out var list);
             if (err != null) return err;
@@ -428,6 +437,7 @@ namespace Rimling.Tools.Adventure
                 p.drafter.Drafted = false;
                 if (!p.Drafted) { done.Add(p); r.WithChange(Tx("ChangeUndrafted", Label(p))); }
             }
+            foreach (var p in done) NoteDraft(ctx, p, true, false);
             r.Text = "Released from the draft: " + string.Join(", ", done.Select(p => Label(p))) + ". They go back to their work.";
             r.WithUndo(() =>
             {
@@ -516,7 +526,7 @@ namespace Rimling.Tools.Adventure
             return cell.IsValid;
         }
 
-        static ToolResult Move(JsonValue a, bool retreat)
+        static ToolResult Move(ToolContext ctx, JsonValue a, bool retreat)
         {
             var err = PlanMove(a, retreat, out var plan);
             if (err != null) return err;
@@ -545,6 +555,7 @@ namespace Rimling.Tools.Adventure
                      (plan.squad.skipped.Count > 0 ? " Skipped (downed or mental break): " + string.Join(", ", plan.squad.skipped) + "." : "") +
                      (plan.note != null ? " " + plan.note : "") +
                      (drafted.Count > 0 ? " Drafted first: " + string.Join(", ", drafted.Select(p => Label(p))) + " (they stay drafted until released)." : "");
+            foreach (var p in drafted.Where(p => p.Drafted)) NoteDraft(ctx, p, false, true);
             UndoDrafted(r, drafted);
             return r;
         }
@@ -668,6 +679,7 @@ namespace Rimling.Tools.Adventure
                      (approach.Count > 0 ? (ok.Count > 0 ? "; " : "") + "moving into firing position first: " + string.Join(", ", approach) : "") + "." +
                      (failed.Count > 0 ? " Could not: " + string.Join("; ", failed) + "." : "") +
                      (plan.squad.skipped.Count > 0 ? " Skipped: " + string.Join(", ", plan.squad.skipped) + "." : "");
+            foreach (var p in drafted.Where(p => p.Drafted)) NoteDraft(ctx, p, false, true);
             UndoDrafted(r, drafted);
             return r;
         }
@@ -813,7 +825,7 @@ namespace Rimling.Tools.Adventure
             return null;
         }
 
-        static ToolResult Cover(JsonValue a)
+        static ToolResult Cover(ToolContext ctx, JsonValue a)
         {
             var err = PlanCover(a, out var plan);
             if (err != null) return err;
@@ -836,6 +848,7 @@ namespace Rimling.Tools.Adventure
             r.Text = "Taking cover: " + string.Join("; ", lines) + "." +
                      (plan.squad.skipped.Count > 0 ? " Skipped: " + string.Join(", ", plan.squad.skipped) + "." : "") +
                      (drafted.Count > 0 ? " Drafted first: " + string.Join(", ", drafted.Select(p => Label(p))) + "." : "");
+            foreach (var p in drafted.Where(p => p.Drafted)) NoteDraft(ctx, p, false, true);
             UndoDrafted(r, drafted);
             return r;
         }
@@ -864,7 +877,7 @@ namespace Rimling.Tools.Adventure
             return null;
         }
 
-        static ToolResult Fire(JsonValue a)
+        static ToolResult Fire(ToolContext ctx, JsonValue a)
         {
             var err = PlanFire(a, out var list, out bool on, out var notDrafted);
             if (err != null) return err;
@@ -872,8 +885,12 @@ namespace Rimling.Tools.Adventure
             var changed = new List<Pawn>();
             foreach (var p in list)
             {
+                bool before = p.drafter.FireAtWill;
                 p.drafter.FireAtWill = on;
                 changed.Add(p);
+                if (TrackRecovery(ctx))
+                    CombatRecoveryState.Note("fire:" + p.thingIDNumber, before ? "on" : "off", on ? "on" : "off",
+                        "set fire at will " + (before ? "on" : "off") + " for " + Label(p) + " (id " + p.thingIDNumber + ")");
                 r.WithChange(Tx("ChangeFireAtWill", Label(p), Tx(on ? "On" : "Off")));
             }
             r.Text = "Fire at will " + (on ? "on" : "off (they only shoot when ordered)") + " for: " + string.Join(", ", changed.Select(p => Label(p))) + "." +

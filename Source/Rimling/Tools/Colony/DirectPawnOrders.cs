@@ -47,6 +47,8 @@ namespace Rimling.Tools.Colony
             string action = a.GetString("action", "").ToLowerInvariant();
             if (action == "status" || action == "cancel") return PawnOrderTracker.Query(a.GetInt("order_id"), action == "cancel");
             if (!RequireMap(out var map, out var fail)) return fail;
+            if (ToolRegistry.IsFairAutopilot(ctx) && (action == "equip" || action == "wear") && CriticalCareInProgress(map))
+                return Block("A rescue or urgent tend job is already in progress. Do not interrupt the emergency with routine equipment changes; finish or secure critical care first.");
             var refs = new Refs(map);
             if (!refs.TryPawn(a["pawn"], out var p, out var why)) return NotFound(why);
             if (p.Faction != Faction.OfPlayer || !p.IsColonistPlayerControlled || p.Dead || p.Downed || p.InMentalState || !p.Spawned)
@@ -154,8 +156,23 @@ namespace Rimling.Tools.Colony
             try { accepted = scanner == null ? p.jobs.TryTakeOrderedJob(job, JobTag.Misc) : p.jobs.TryTakeOrderedJobPrioritizedWork(job, scanner, target.Position); }
             catch { if (draftForTend && p.CurJob != job) p.drafter.Drafted = false; throw; }
             if (!accepted) { if (draftForTend) p.drafter.Drafted = false; return Block("Native job system refused the order; nothing completed."); }
+            if (draftForTend && ToolRegistry.IsFairAutopilot(ctx) && Rimling.Brain.CombatWatcher.AnyFight)
+                CombatRecoveryState.Note("draft:" + p.thingIDNumber, "undrafted", "drafted",
+                    "undraft " + Label(p) + " (id " + p.thingIDNumber + ") after field tending is secure");
             return PawnOrderTracker.Accept(p, job, action, target, draftForTend, action == "equip" && a.GetBool("with_ammo"), a.GetInt("ammo_count", 30))
                 .WithChange("Rimling.Auto3.OrderChanged".Translate(p.LabelShort, ActionLabel(action)).Resolve());
+        }
+
+        static bool CriticalCareInProgress(Map map)
+        {
+            foreach (var p in map.mapPawns.FreeColonistsSpawned)
+            {
+                var job = p.CurJob;
+                if (job == null || (job.def != JobDefOf.Rescue && job.def != JobDefOf.TendPatient)) continue;
+                var patient = job.targetA.Thing as Pawn;
+                if (patient != null && !patient.Dead && (patient.Downed || patient.health.hediffSet.BleedRateTotal > 0.01f)) return true;
+            }
+            return false;
         }
 
         static bool Exposed(Pawn p, Pawn patient) => p.Map.mapPawns.AllPawnsSpawned.Any(e =>

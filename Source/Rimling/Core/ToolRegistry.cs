@@ -213,9 +213,18 @@ namespace Rimling.Core
                 var result = FairBlock(name, args, ctx) ?? FreshnessBlock(args, ctx) ?? InvokeCore(name, args, ctx);
                 if (ctx.Turn != null)
                 {
+                    var called = Get(name)?.ForCall(args);
+                    if (called != null && !called.Mutates && result.Ok) ctx.Turn.NoteRead();
                     if (!result.Ok)
                     {
                         ctx.Turn.FailedCalls++;
+                        if (ctx.IsAutopilot && (result.Error == "not_allowed" || result.Error == "forbidden"))
+                        {
+                            string limitation = name + "|" + (args?.ToJson() ?? "{}");
+                            result.Text += AutopilotState.RememberKnownLimitation(limitation)
+                                ? " Known limitation: this identical capability was already refused in this run; do not retry it."
+                                : " This capability limitation is recorded for this run; do not retry the identical request.";
+                        }
                         if (ctx.Turn.FailedCalls >= 2 && ctx.IsAutopilot)
                             result.Text += " Outcome check: inspect the affected state once; change approach or record the blocker. Do not repeat unchanged failures or add unrelated tasks.";
                     }
@@ -327,6 +336,7 @@ namespace Rimling.Core
                 string wargs = SessionLog.Enabled ? args.ToJson() : null;
                 try { wr = def.ExecuteWorker(ctx, args) ?? ToolResult.Fail("failed", "Tool returned nothing."); }
                 catch (Exception e) { RLog.Exception("tool " + name, e); wr = ToolResult.Fail("failed", name + " failed: " + e.Message); }
+                if (!def.Mutates && wr.Ok) ctx.Turn?.NoteRead();
                 AppendPendingTurnHint(wr, ctx.Turn);
                 LogCall(name, wargs, wr, ctx, wsw.ElapsedMilliseconds);
                 if (realMutation) ctx.Turn?.AfterMutation(def, wr);

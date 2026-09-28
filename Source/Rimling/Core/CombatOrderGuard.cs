@@ -117,6 +117,7 @@ namespace Rimling.Core
                 if (Rimling.Brain.BrainModule.Service?.Modes.AutopilotRunning == true && Rimling.Brain.BrainModule.Service.AutopilotBackendReady())
                     AutopilotState.HoldForDanger(false, owned, "combat_order_health_or_boundary", 0, p.thingIDNumber, Find.TickManager?.TicksGame ?? 0);
                 Find.TickManager.Pause();
+                AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Paused, "combat_order_guard");
                 SessionLog.Write("combat_abort", o => o.Set("pawn", p.thingIDNumber).Set("reason", "health_or_hold_boundary"));
                 Rimling.Brain.SignalRaiser.Raise(SignalKind.CombatStarted, 3, "A bounded combat order stopped: health or hold-area limit. Recheck and retreat/tend.", new GlobalTargetInfo(p), "Rimling.Auto3.CombatStopped".Translate(p.LabelShort).Resolve());
             }

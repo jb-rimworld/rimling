@@ -290,6 +290,14 @@ namespace Rimling.Brain
 
         internal bool AutopilotBackendReady() => ResolveBackend(out _, out _) != null;
 
+        internal void RequestActiveAutopilotHint(string text)
+        {
+            var job = active;
+            if (job == null || job.Kind != TurnKind.Autopilot || string.IsNullOrEmpty(text)) return;
+            job.LocalTurn?.RequestHint(text);
+            job.AgentTurn?.RequestHint(text);
+        }
+
         void StartWake(WakeReason reason, string detail, WakeFlavor flavor = null)
         {
             SyncContext();
@@ -873,7 +881,7 @@ namespace Rimling.Brain
                 }
                 resumedForOrientation = true;
                 AutopilotState.FinishOrientationResume();
-                if (tm.Paused) tm.CurTimeSpeed = TimeSpeed.Normal;
+                if (tm.Paused) { tm.CurTimeSpeed = TimeSpeed.Normal; AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Normal, "orientation_resume"); }
                 SessionLog.Write("orientation_resume", o => o.Set("turn", job.Id).Set("reason", useful > 0 ? "useful_action_package" : "deadline")
                     .Set("usefulGameActions", useful).Set("seconds", Math.Round(now - AutopilotState.OrientationStartedAt, 1)));
             }
@@ -885,6 +893,20 @@ namespace Rimling.Brain
             BrainText.RefreshErrorSignatures();   // cheap unless the game language changed
             try { SyncContext(); } catch (Exception e) { BrainLog.Exception("sync", e); }
             try { Presenter.Update(); } catch (Exception e) { BrainLog.Exception("presenter", e); }
+            if (active?.Kind == TurnKind.Autopilot && active.Cycle != BrainModes.Cycle.Defence && active.Cycle != BrainModes.Cycle.Orientation && !active.SlowHintQueued &&
+                !active.Token.IsCancellationRequested && (active.AgentTurn?.UsefulActions ?? active.LocalTurn?.UsefulActions ?? 0) == 0 &&
+                (active.AgentTurn?.ReadCalls ?? active.LocalTurn?.ReadCalls ?? 0) > 0)
+            {
+                double firstAction = Math.Max(30, RimlingMod.Settings?.autopilotFirstActionSeconds ?? 120);
+                if (PlanBroker.RealtimeApprox() - active.StartedAt >= Math.Max(20, firstAction - 30))
+                {
+                    active.SlowHintQueued = true;
+                    const string hint = "[FOCUS CHECK] You have live observations but no useful action yet. Commit to the single best evidenced bottleneck, make at most three targeted follow-up reads, then act or record a concrete blocker/due tick. Do not restart the audit or mutate merely to beat the timer.";
+                    RequestActiveAutopilotHint(hint);
+                    SessionLog.Write("turn_hint_pending", o => o.Set("turn", active.Id).Set("cycle", active.Cycle.ToString())
+                        .Set("afterSeconds", Math.Round(PlanBroker.RealtimeApprox() - active.StartedAt, 1)).Set("reason", "reads_without_action"));
+                }
+            }
             if (active?.Kind == TurnKind.Autopilot && active.Cycle != BrainModes.Cycle.Defence && active.Cycle != BrainModes.Cycle.Orientation && !active.Token.IsCancellationRequested &&
                 (active.AgentTurn?.UsefulActions ?? active.LocalTurn?.UsefulActions ?? 0) == 0 &&
                 PlanBroker.RealtimeApprox() - active.StartedAt > Math.Max(30, RimlingMod.Settings?.autopilotFirstActionSeconds ?? 120))

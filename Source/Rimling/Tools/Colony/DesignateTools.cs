@@ -275,7 +275,8 @@ namespace Rimling.Tools.Colony
                 if (!t.Spawned || t.Map != map) return Invalid(Refs.Describe(t) + " is not on this map.");
                 var rep = plan.des.CanDesignateThing(t);
                 if (!rep.Accepted)
-                    return Invalid("Can't order '" + plan.action + "' on " + Refs.Describe(t) + (string.IsNullOrEmpty(rep.Reason) ? "" : ": " + Strip(rep.Reason)) + ".");
+                    return Invalid("Can't order '" + plan.action + "' on " + Refs.Describe(t) + (string.IsNullOrEmpty(rep.Reason) ? "" : ": " + Strip(rep.Reason)) + "." +
+                        (plan.action == "haul" ? " " + HaulGuidance(t, map) : ""));
                 AddThing(plan, t, allowInstant, seen);
             }
 
@@ -333,7 +334,8 @@ namespace Rimling.Tools.Colony
                 if (plan.resourceLabel != null) return NotFound("No reachable, visible " + plan.resourceLabel + " left to mine" + (hasRect ? " in that rect" : "") + ".");
                 string why = plan.skippedInstant > 0 ? plan.skippedInstant + " target(s) would be destroyed instantly (use cancel for unfinished frames, or allow_instant=true)."
                     : (plan.sampleReason ?? "no valid targets");
-                return NotFound("Nothing there can be ordered to " + plan.action.Replace('_', ' ') + ": " + why);
+                return NotFound("Nothing there can be ordered to " + plan.action.Replace('_', ' ') + ": " + why +
+                    (plan.action == "haul" ? ". Native next path: allow the target, provide reachable storage whose filter accepts it, keep Hauling enabled, then use designate haul once and order_pawn action=prioritize_work on that target" : ""));
             }
 
             if (plan.action == "hunt")
@@ -350,6 +352,26 @@ namespace Rimling.Tools.Colony
                 }
             }
             return null;
+        }
+
+        static string HaulGuidance(Thing t, Map map)
+        {
+            if (t == null || map == null) return "Check that the target is allowed, reachable, accepted by storage and that a pawn has Hauling enabled; then use order_pawn action=prioritize_work.";
+            if (t.IsForbidden(Faction.OfPlayer)) return "Native next path: allow this target with forbid forbidden=false, then ensure a reachable corpse/item stockpile accepts it and prioritize Hauling.";
+            var hauler = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p => !p.Downed && !p.InMentalState && !p.Drafted &&
+                !p.WorkTypeIsDisabled(WorkTypeDefOf.Hauling) && p.CanReach(t, Verse.AI.PathEndMode.ClosestTouch, Danger.Deadly));
+            if (hauler == null) return "Native next path: no free colonist with enabled Hauling can currently reach this target. Fix access/work assignment, then designate haul once and use order_pawn action=prioritize_work.";
+            try
+            {
+                if (!StoreUtility.TryFindBestBetterStorageFor(t, hauler, map, StoragePriority.Unstored, Faction.OfPlayer, out var cell, out var destination))
+                    return "Native next path: no reachable enabled storage currently accepts this target. Create/adjust a corpse or item stockpile, allow the target, then designate haul once and use order_pawn action=prioritize_work.";
+                string where = cell.IsValid ? CellText(cell) : destination is Thing dt ? Refs.Describe(dt) : "an accepting haul destination";
+                return "Native next path exists via " + Label(hauler) + " to " + where + ": allow the target if needed, keep Hauling enabled, designate haul once, then use order_pawn action=prioritize_work target=" + t.thingIDNumber + ".";
+            }
+            catch
+            {
+                return "Native next path: verify an allowed target, reachable accepting storage and enabled Hauling; then designate haul once and use order_pawn action=prioritize_work.";
+            }
         }
 
         static string DescribeDesignate(DesignatePlan plan)

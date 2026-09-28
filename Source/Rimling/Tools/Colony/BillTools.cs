@@ -19,7 +19,7 @@ namespace Rimling.Tools.Colony
             {
                 Name = "get_bills",
                 Category = ReadCategory,
-                Description = "Workbenches on the current map (id, name, position, usable) with their bills (index 1 = top, recipe, repeat mode, count, suspended) " +
+                Description = "Workbenches on the current map (id, name, position, usable) with their bills (index 1 = top, recipe, repeat mode, count, suspended, assigned worker and limits) " +
                               "and what each bench type can make; with a workbench given, the recipes it can do now (defNames for add_bill). Mods add benches and recipes, so check here. " +
                               "Tips: stove: simple/fine meals 'until you have X' (about colonists x 2-3 a day); butcher table: forever with a limit or 'until X meat'; " +
                               "stonecutter: blocks until X; tailor clothes when needed; drugs/medicine to match your policies; smelters and mod benches (RimFactory, VE...): " +
@@ -123,6 +123,9 @@ namespace Rimling.Tools.Colony
                 }
                 if (bp.paused) o.Set("pausedUntilBelow", bp.unpauseWhenYouHave);
             }
+            if (b.PawnRestriction != null) o.Set("worker", b.PawnRestriction.thingIDNumber + " " + Label(b.PawnRestriction));
+            if (b.allowedSkillRange.min > 0 || b.allowedSkillRange.max < 20) o.Set("skillRange", b.allowedSkillRange.min + "-" + b.allowedSkillRange.max);
+            if (b.ingredientSearchRadius < 998f) o.Set("ingredientRadius", Math.Round(b.ingredientSearchRadius, 1));
             if (b.suspended) o.Set("suspended", true);
             return o;
         }

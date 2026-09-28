@@ -8,7 +8,7 @@ using static Rimling.Tools.Colony.ColonyUtil;
 
 namespace Rimling.Tools.Colony
 {
-    // set_pawn_options: hostility response, medical care, self-tend per pawn, and the default medical care per group
+    // set_pawn_options: hostility response, medical care, self-tend and native bed ownership per pawn, and group care
     // (the game's "default medicine" dialog). Undoable. Without any change it reports the current settings.
     [RimlingToolProvider]
     public static class PawnOptionsTools
@@ -28,6 +28,8 @@ namespace Rimling.Tools.Colony
                               "arriving later; existing pawns keep theirs). pawns: ids/names, \"all\" (colonists), \"animals\", \"prisoners\". Without any " +
                               "option it only reports current settings. Tips: fighters usually attack, non-violent or weak pawns flee; herbal is plenty for " +
                               "animals; best medicine for colonists with serious wounds or infections; industrial for prisoners you want to recruit. " +
+                              "bed assigns ONE colonist to an existing non-medical colony bed by id (or \"none\" to unassign); native eligibility, ideology " +
+                              "and free sleeping-slot checks apply, and an occupied bed is never silently stolen. " +
                               "ideo_role (Ideology): give ONE colonist (pawns) an ideoligion role like the Ideoligion tab (e.g. moralist, leader, a specialist " +
                               "role), or \"none\" to remove their role; unfilled key roles cost mood, pick a colonist whose skills fit the role.",
                 ParametersSchema = Schema.Object()
@@ -35,6 +37,7 @@ namespace Rimling.Tools.Colony
                     .Prop("hostility", Schema.Enum("Response to nearby enemies.", "attack", "flee", "ignore"))
                     .Prop("medical_care", Schema.Enum("Best medicine allowed.", Cares))
                     .Prop("self_tend", Schema.Boolean("Allow self-tending (colonists only)."))
+                    .Prop("bed", Schema.Ref("Existing colony bed id, or \"none\" to unassign; exactly one pawn"))
                     .Prop("default_care", Schema.Array(Schema.Object()
                         .Prop("group", Schema.Enum("Pawn group.", Groups), true)
                         .Prop("care", Schema.Enum("Default medicine.", Cares), true)
@@ -122,7 +125,7 @@ namespace Rimling.Tools.Colony
         }
 
         // ---------- plan ----------
-        sealed class PawnChange { public Pawn pawn; public HostilityResponseMode? host; public MedicalCareCategory? care; public bool? selfTend; }
+        sealed class PawnChange { public Pawn pawn; public HostilityResponseMode? host; public MedicalCareCategory? care; public bool? selfTend; public bool bedSet; public Building_Bed bed; }
         sealed class GroupChange { public string group; public MedicalCareCategory care; }
 
         sealed class OptionsPlan
@@ -131,6 +134,8 @@ namespace Rimling.Tools.Colony
             public HostilityResponseMode? host;
             public MedicalCareCategory? care;
             public bool? selfTend;
+            public bool bedSpecified;
+            public Building_Bed bed;
             public List<GroupChange> groups = new List<GroupChange>();
             public List<PawnChange> changes = new List<PawnChange>();
             public List<string> skipped = new List<string>();
@@ -173,6 +178,18 @@ namespace Rimling.Tools.Colony
             if (a.Has("hostility")) { if (!TryHostility(a.GetString("hostility"), out var h)) return Invalid("hostility must be attack, flee or ignore."); plan.host = h; }
             if (a.Has("medical_care")) { if (!TryCare(a.GetString("medical_care"), out var c)) return Invalid("medical_care must be one of: " + string.Join(", ", Cares) + "."); plan.care = c; }
             if (a.Has("self_tend")) plan.selfTend = a.GetBool("self_tend");
+            if (a.Has("bed"))
+            {
+                plan.bedSpecified = true;
+                string q = a["bed"]?.AsString()?.Trim();
+                if (!string.Equals(q, "none", StringComparison.OrdinalIgnoreCase) && !string.Equals(q, "unassigned", StringComparison.OrdinalIgnoreCase))
+                {
+                    var refs = new Refs(map);
+                    if (!refs.TryThing(a["bed"], out var thing, out var berr)) return NotFound(berr);
+                    plan.bed = thing as Building_Bed;
+                    if (plan.bed == null) return Invalid(Refs.Describe(thing) + " is not a bed.");
+                }
+            }
             foreach (var g in Items(a["default_care"]))
             {
                 string group = g.GetString("group")?.Trim().ToLowerInvariant();
@@ -182,7 +199,7 @@ namespace Rimling.Tools.Colony
                 plan.groups.RemoveAll(x => x.group == group);
                 plan.groups.Add(new GroupChange { group = group, care = c });
             }
-            bool perPawn = plan.host.HasValue || plan.care.HasValue || plan.selfTend.HasValue;
+            bool perPawn = plan.host.HasValue || plan.care.HasValue || plan.selfTend.HasValue || plan.bedSpecified;
             var pawnArg = a["pawns"] ?? a["pawn"];
             if (!perPawn && plan.groups.Count == 0) plan.reportOnly = true;
             if (Items(pawnArg).Count == 0)
@@ -192,6 +209,7 @@ namespace Rimling.Tools.Colony
                 return null;
             }
             if (!ResolvePawns(map, pawnArg, plan.pawns, out var perr)) return NotFound(perr);
+            if (plan.bedSpecified && plan.pawns.Count != 1) return Invalid("bed needs exactly one pawn so ownership is unambiguous.");
             if (plan.reportOnly) return null;
             foreach (var p in plan.pawns)
             {
@@ -213,7 +231,33 @@ namespace Rimling.Tools.Colony
                     else if (plan.selfTend.Value && p.WorkTypeIsDisabled(WorkTypeDefOf.Doctor)) plan.skipped.Add(Label(p) + ": incapable of Doctor work, can't self-tend");
                     else if (p.playerSettings.selfTend != plan.selfTend.Value) ch.selfTend = plan.selfTend;
                 }
-                if (ch.host.HasValue || ch.care.HasValue || ch.selfTend.HasValue) plan.changes.Add(ch);
+                if (plan.bedSpecified)
+                {
+                    ch.bedSet = true;
+                    ch.bed = plan.bed;
+                    var current = p.ownership?.OwnedBed;
+                    if (current == plan.bed) ch.bedSet = false;
+                    else if (plan.bed == null)
+                    {
+                        if (current == null) ch.bedSet = false;
+                    }
+                    else
+                    {
+                        var bed = plan.bed;
+                        var comp = bed.CompAssignableToPawn;
+                        if (!p.IsColonist || p.Faction != Faction.OfPlayer || p.ownership == null) return Invalid(Label(p) + " cannot own a colony bed.");
+                        if (!bed.Spawned || bed.Map != map || bed.Faction != Faction.OfPlayer) return Invalid(Label(bed) + " is not an installed colony bed on this map.");
+                        if (!bed.def.building.bed_humanlike || bed.ForPrisoners || bed.Medical) return Invalid(Label(bed) + " is not an assignable non-medical colonist bed.");
+                        if (comp == null) return Invalid(Label(bed) + " has no native owner assignment component.");
+                        var report = comp.CanAssignTo(p);
+                        if (!report.Accepted) return Invalid(Label(p) + " cannot use " + Label(bed) + (string.IsNullOrEmpty(report.Reason) ? "." : ": " + Strip(report.Reason) + "."));
+                        if (comp.IdeoligionForbids(p)) return Invalid(Label(p) + "'s ideoligion forbids sharing " + Label(bed) + " with its current owners.");
+                        if (!RestUtility.CanUseBedEver(p, bed.def)) return Invalid(Label(p) + " cannot use this bed type.");
+                        if (!bed.OwnersForReading.Contains(p) && bed.OwnersForReading.Count >= bed.SleepingSlotsCount)
+                            return Invalid(Label(bed) + " has no free sleeping slot (owners: " + string.Join(", ", bed.OwnersForReading.Select(x => Label(x))) + "). Choose another bed; no owner was displaced.");
+                    }
+                }
+                if (ch.host.HasValue || ch.care.HasValue || ch.selfTend.HasValue || ch.bedSet) plan.changes.Add(ch);
             }
             if (plan.changes.Count == 0 && plan.groups.Count == 0 && plan.skipped.Count > 0)
                 return Invalid("Nothing to change: " + string.Join("; ", plan.skipped) + ".");
@@ -228,6 +272,11 @@ namespace Rimling.Tools.Colony
             if (plan.host.HasValue && plan.changes.Any(c => c.host.HasValue)) parts.Add(Tx("PreviewHostility", who, HostLabel(plan.host.Value)));
             if (plan.care.HasValue && plan.changes.Any(c => c.care.HasValue)) parts.Add(Tx("PreviewMedCare", who, CareLabel(plan.care.Value)));
             if (plan.selfTend.HasValue && plan.changes.Any(c => c.selfTend.HasValue)) parts.Add(Tx(plan.selfTend.Value ? "PreviewSelfTendOn" : "PreviewSelfTendOff", who));
+            if (plan.bedSpecified && plan.changes.Any(c => c.bedSet))
+            {
+                var ch = plan.changes.First(c => c.bedSet);
+                parts.Add((ch.bed != null ? "Rimling.Auto3.BedPreview" : "Rimling.Auto3.BedUnassignPreview").Translate(Label(ch.pawn), ch.bed != null ? Label(ch.bed) : "").Resolve());
+            }
             foreach (var g in plan.groups) parts.Add(Tx("PreviewDefaultCare", Tx("CareGroup_" + g.group), CareLabel(g.care)));
             return parts.Count == 0 ? Tx("PreviewNothingToChange") : string.Join("; ", parts);
         }
@@ -243,6 +292,8 @@ namespace Rimling.Tools.Colony
                 if (CanHost(p)) o.Set("hostility", HostName(p.playerSettings.hostilityResponse));
                 if (CanCare(p)) o.Set("medical_care", CareName(p.playerSettings.medCare));
                 if (CanSelfTend(p)) o.Set("self_tend", p.playerSettings.selfTend);
+                var bed = p.ownership?.OwnedBed;
+                if (bed != null) o.Set("bed", bed.thingIDNumber).Set("bedName", Label(bed));
                 if (!AddWithBudget(arr, o, ref used, DataBudget - 800)) break;
             }
             var defs = JsonValue.NewObject();
@@ -259,12 +310,24 @@ namespace Rimling.Tools.Colony
             if (err != null) return err;
             if (plan.reportOnly) return Report(plan);
             var r = ToolResult.Success("");
-            var oldPawn = new List<(Pawn p, PawnChange ch, HostilityResponseMode h, MedicalCareCategory c, bool st)>();
+            var oldPawn = new List<(Pawn p, PawnChange ch, HostilityResponseMode h, MedicalCareCategory c, bool st, Building_Bed bed)>();
             var lines = new List<string>();
             foreach (var ch in plan.changes)
             {
                 var ps = ch.pawn.playerSettings;
-                oldPawn.Add((ch.pawn, ch, ps.hostilityResponse, ps.medCare, ps.selfTend));
+                var oldBed = ch.pawn.ownership?.OwnedBed;
+                oldPawn.Add((ch.pawn, ch, ps.hostilityResponse, ps.medCare, ps.selfTend, oldBed));
+                if (ch.bedSet)
+                {
+                    if (ch.bed == null) oldBed?.CompAssignableToPawn?.TryUnassignPawn(ch.pawn);
+                    else ch.bed.CompAssignableToPawn.TryAssignPawn(ch.pawn);
+                    if (ch.pawn.ownership?.OwnedBed != ch.bed)
+                    {
+                        if (oldBed != null) oldBed.CompAssignableToPawn?.TryAssignPawn(ch.pawn);
+                        return ToolResult.Fail("failed", "The native bed assignment was refused; previous ownership was restored.");
+                    }
+                    r.WithChange((ch.bed != null ? "Rimling.Auto3.BedChanged" : "Rimling.Auto3.BedUnassigned").Translate(Label(ch.pawn), ch.bed != null ? Label(ch.bed) : "").Resolve());
+                }
                 if (ch.host.HasValue) { r.WithChange(Tx("ChangeHostility", Label(ch.pawn), HostLabel(ps.hostilityResponse), HostLabel(ch.host.Value))); ps.hostilityResponse = ch.host.Value; }
                 if (ch.care.HasValue) { r.WithChange(Tx("ChangeMedCare", Label(ch.pawn), CareLabel(ps.medCare), CareLabel(ch.care.Value))); ps.medCare = ch.care.Value; }
                 if (ch.selfTend.HasValue)
@@ -295,12 +358,17 @@ namespace Rimling.Tools.Colony
             if (oldPawn.Count > 0 || oldGroups.Count > 0)
                 r.WithUndo(() =>
                 {
-                    foreach (var (p, ch, h, c, st) in oldPawn)
+                    foreach (var (p, ch, h, c, st, bed) in oldPawn)
                     {
                         if (p == null || p.Destroyed || p.playerSettings == null) continue;
                         if (ch.host.HasValue) p.playerSettings.hostilityResponse = h;
                         if (ch.care.HasValue) p.playerSettings.medCare = c;
                         if (ch.selfTend.HasValue) p.playerSettings.selfTend = st;
+                        if (ch.bedSet && p.ownership != null)
+                        {
+                            p.ownership.OwnedBed?.CompAssignableToPawn?.TryUnassignPawn(p);
+                            if (bed != null && !bed.Destroyed) bed.CompAssignableToPawn?.TryAssignPawn(p);
+                        }
                     }
                     foreach (var (g, c) in oldGroups)
                         if (GroupAccess(g, out _, out var set)) set(c);

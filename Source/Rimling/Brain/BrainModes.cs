@@ -45,6 +45,7 @@ namespace Rimling.Brain
         string followUpTrigger;          // calm follow-up (fight over): a normal cycle as soon as the brain is free
         bool orientedThisRun;            // the autopilot took stock since it was switched on (or the game changed)
         float holdReleaseCheck;
+        int slowDangerHintRevision = -1;
         float lastDangerSignal = -999f;
         int incident;
         string dangerSignature;
@@ -124,6 +125,8 @@ namespace Rimling.Brain
             dangerSignature = null; downedSignals.Clear();
             lastDangerSignal = -999f;
             holdReleaseCheck = saveAccum = 0;
+            slowDangerHintRevision = -1;
+            lastHoldNudge = -999;
             lastSlow = -1f;
             tempKick = tempActive;
             lastDefendNotice = -999f;
@@ -187,10 +190,15 @@ namespace Rimling.Brain
             {
                 var tm = Find.TickManager;
                 bool owned = tm != null && !tm.Paused;
-                if (owned) tm.Pause();
+                if (owned) { tm.Pause(); AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Paused, "autopilot_danger_hold"); }
                 AutopilotState.HoldForDanger(newRevision, owned, reason, incident, targetId, tm?.TicksGame ?? 0);
+                if (newRevision)
+                {
+                    lastHoldNudge = AutopilotState.HoldStartedAt;
+                    slowDangerHintRevision = -1;
+                }
                 SessionLog.Write("danger_pause", o => o.Set("state", "hold").Set("reason", AutopilotState.PauseReason ?? "danger")
-                    .Set("owner", owned ? "autopilot" : "preexisting").Set("revision", AutopilotState.DangerRevision)
+                    .Set("owner", AutopilotState.PauseOwner).Set("revision", AutopilotState.DangerRevision)
                     .Set("incident", incident).Set("target", targetId).Set("turn", AutopilotState.ActiveTurnId));
             }
             catch (Exception e) { BrainLog.Exception("pause for defence", e); }
@@ -202,13 +210,14 @@ namespace Rimling.Brain
             if (!AutopilotState.DangerPauseHold) return;
             if (!AutopilotRunning) { AutopilotState.ReleaseDangerPause(); return; }
             // A finished/failed model turn is not evidence that the concrete halt reason disappeared. Keep the
-            // hold until a validated defence release or the 30-second local check below; after 120 seconds it is
-            // surfaced as blocked rather than silently cycling identical defence turns.
+            // hold until a validated release. The 120-second path is a best-effort progress release when the model
+            // is free, not a hard wall-clock guarantee: an active turn retains its configured absolute deadline.
             holdReleaseCheck = 0f;
             try
             {
                 var tm = Find.TickManager;
-                if (tm != null && !tm.Paused) tm.Pause();
+                if (AutopilotState.PlayerPaused) return;
+                if (tm != null && !tm.Paused) { tm.Pause(); AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Paused, "autopilot_hold_reasserted"); }
                 double held = AutopilotState.HoldStartedAt > 0 ? PlanBroker.RealtimeApprox() - AutopilotState.HoldStartedAt : 0;
                 if (held >= 30 && !AutopilotState.DangerBlocked)
                 {
@@ -216,29 +225,43 @@ namespace Rimling.Brain
                     if (CombatOrderGuard.CanAdvance(map, out string why))
                     {
                         int revision = AutopilotState.DangerRevision;
-                        if (AutopilotState.ResumeWindow(revision, tm?.TicksGame ?? 0))
+                        if (AutopilotState.ResumeWindow(revision, tm?.TicksGame ?? 0, "validated_local_release"))
                         {
-                            if (tm != null) tm.CurTimeSpeed = TimeSpeed.Normal;
+                            if (tm != null) { tm.CurTimeSpeed = TimeSpeed.Normal; AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Normal, "validated_local_release"); }
                             SessionLog.Write("danger_pause", o => o.Set("state", "local_release").Set("revision", revision)
                                 .Set("reason", "cause_resolved_and_formation_valid").Set("heldSeconds", Math.Round(held, 1)));
                         }
                         return;
                     }
-                    // No model turn is working on the paused danger: ask for a decision again (once per 45 s)...
-                    if (!brain.Busy && urgentTrigger == null && PlanBroker.RealtimeApprox() - lastHoldNudge > 45)
+                    // A busy turn may extend beyond hold age 120 s, but it receives one explicit progress hint and
+                    // still ends at its existing absolute turn deadline. The following idle update then releases.
+                    if (held >= 120 && brain.Busy && slowDangerHintRevision != AutopilotState.DangerRevision)
+                    {
+                        slowDangerHintRevision = AutopilotState.DangerRevision;
+                        brain.RequestActiveAutopilotHint("[DANGER PROGRESS] The hold is over 120 real seconds. Finish the current rescue/reload/movement decision within this turn's existing deadline; the scheduler will then resume for progress and recheck. Do not claim a hard 120-second safety guarantee.");
+                        SessionLog.Write("turn_hint_pending", o => o.Set("turn", AutopilotState.ActiveTurnId).Set("cycle", "Defence")
+                            .Set("afterHoldSeconds", Math.Round(held, 1)).Set("reason", why ?? "unresolved danger"));
+                        return;
+                    }
+                    // No model turn is working on the paused danger: release first at 120 s, otherwise ask once per
+                    // 45 s measured from this incident's hold start. Release and nudge never happen together.
+                    if (held >= 120 && !brain.Busy)
+                    {
+                        int rev = AutopilotState.DangerRevision;
+                        if (AutopilotState.ResumeWindow(rev, tm?.TicksGame ?? 0, "failsafe_resumed"))
+                        {
+                            if (tm != null) { tm.CurTimeSpeed = TimeSpeed.Normal; AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Normal, "failsafe_resumed"); }
+                            urgentTrigger = null;
+                            SessionLog.Write("danger_pause", o => o.Set("state", "failsafe_release").Set("revision", rev)
+                                .Set("incident", incident).Set("heldSeconds", Math.Round(held, 1)).Set("reason", why ?? "unresolved danger"));
+                        }
+                        return;
+                    }
+                    if (!brain.Busy && urgentTrigger == null && PlanBroker.RealtimeApprox() - lastHoldNudge >= 45)
                     {
                         lastHoldNudge = PlanBroker.RealtimeApprox();
                         urgentTrigger = "DANGER (the game is still paused for you: " + (why ?? "unresolved danger") + "). Decide now: give the missing orders, " +
                                         "or resume with set_time_speed normal if waiting is the better tactic.";
-                    }
-                    // ...and never freeze the game indefinitely: after 120 s without a running decision, resume at normal speed.
-                    if (held >= 120 && !brain.Busy)
-                    {
-                        int rev = AutopilotState.DangerRevision;
-                        AutopilotState.ReleaseDangerPause(rev);
-                        if (tm != null) tm.CurTimeSpeed = TimeSpeed.Normal;
-                        SessionLog.Write("danger_pause", o => o.Set("state", "failsafe_release").Set("revision", rev)
-                            .Set("incident", incident).Set("heldSeconds", Math.Round(held, 1)).Set("reason", why ?? "unresolved danger"));
                     }
                 }
             }
@@ -257,9 +280,12 @@ namespace Rimling.Brain
                     .Set("reason", why ?? outcome?.Kind.ToString() ?? "empty turn"));
                 return;
             }
-            if (!AutopilotState.DangerPauseHold || !AutopilotState.OwnedPause) return; // model selected speed or player owned pause
-            if (AutopilotState.ResumeWindow(job.DangerRevision, Find.TickManager?.TicksGame ?? 0))
+            if (!AutopilotState.DangerPauseHold) return; // model selected speed or player owned pause
+            if (AutopilotState.ResumeWindow(job.DangerRevision, Find.TickManager?.TicksGame ?? 0, "defence_turn_completed"))
+            {
                 Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
+                AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Normal, "defence_turn_completed");
+            }
         }
 
         bool QueueDanger(GameSignal sig)
@@ -279,7 +305,7 @@ namespace Rimling.Brain
             }
             bool duplicate = incidentOpen && !downed && sig.Severity < 3 && (signature == dangerSignature || (dangerSignature == (map?.uniqueID ?? -1) + ":" && Now - lastDangerSignal < 5f));
             if (duplicate) return true;
-            if (!incidentOpen) { incident++; incidentOpen = true; }
+            if (!incidentOpen) { incident++; incidentOpen = true; CombatRecoveryState.Reset(); }
             lastDangerSignal = Now; dangerSignature = signature;
             urgentTrigger = "DANGER incident " + incident + ": " + BrainText.OneLine(sig.Text ?? sig.Kind.ToString(), 200);
             int targetId = sig.Target.Thing?.thingIDNumber ?? -1;
@@ -367,15 +393,22 @@ namespace Rimling.Brain
                     && brain.AutopilotBackendReady())
                 {
                     // Tactical re-check while the game keeps running; only escalations pause (QueueDanger).
+                    string recheckReason = AutopilotState.CombatRecheckReason;
                     AutopilotState.EndCombatWindow();
                     if (urgentTrigger == null && followUpTrigger == null)
-                        followUpTrigger = "COMBAT RECHECK (game running): re-check jobs, wounds, ammunition and targets; keep valid orders and adjust only what changed.";
+                        followUpTrigger = (recheckReason == "failsafe_resumed" ? "FAILSAFE RESUMED RECHECK" : "COMBAT RECHECK") +
+                                          " (game running): re-check jobs, wounds, ammunition and targets; keep valid orders and adjust only what changed.";
                 }
                 // Orientation must not keep a calm game paused: once it has made a useful change, the game runs.
                 brain.ResumeAfterFirstOrientationAction();
                 if (wasFight && !fightNow && !threatHold)
+                {
+                    string restore = CombatRecoveryState.TakeRecoveryPrompt();
                     followUpTrigger = "The fight is over: no active enemies are left on the map right now. Secure rescue and urgent treatment, then undraft idle fighters, capture downed " +
-                                      "enemies worth recruiting (if there is a prison bed), allow the loot, repair and rebuild, and put everyone back to work.";
+                                      "enemies worth recruiting (if there is a prison bed), allow the loot, repair and rebuild, restore temporary combat settings, and put everyone back to work. " +
+                                      "Only after critical care and cleanup are secured, explicitly choose set_time_speed fast." +
+                                      (restore == null ? "" : "\n" + restore);
+                }
                 if (wasFight && !fightNow)
                 {
                     incidentOpen = false; dangerSignature = null; downedSignals.Clear();
@@ -553,7 +586,7 @@ namespace Rimling.Brain
             try
             {
                 var tm = Find.TickManager;
-                if (tm != null && !tm.Paused) tm.Pause();
+                if (tm != null && !tm.Paused) { tm.Pause(); AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Paused, "autopilot_threat_hold"); }
             }
             catch (Exception e) { BrainLog.Exception("pause on threat", e); }
             bool notify = !threatHold;

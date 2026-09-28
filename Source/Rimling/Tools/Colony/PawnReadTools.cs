@@ -32,11 +32,14 @@ namespace Rimling.Tools.Colony
             {
                 Name = "get_pawn",
                 Category = ReadCategory,
-                Description = "Everything about one pawn (colonist, prisoner, animal, visitor or enemy): full detail as in get_colonists plus schedule " +
+                Description = "Targeted pawn read. Give pawn for one pawn, or pawns for a compact needs/thoughts comparison of several affected pawns. Full detail includes schedule " +
                               "(24 letters for hours 0-23: A=anything, W=work, J=recreation, S=sleep, M=meditate), apparel/food/drug policies, allowed area, " +
-                              "backstory, ideoligion, inventory and work types the pawn is incapable of.",
+                              "owned bed, backstory, ideoligion, inventory and work types the pawn is incapable of. detail=needs returns only mood, individual break threshold/risk, " +
+                              "strongest negative thoughts and low needs; use it instead of repeating full reads during a mood incident.",
                 ParametersSchema = Schema.Object()
-                    .Prop("pawn", Schema.Ref("The pawn"), true)
+                    .Prop("pawn", Schema.Ref("One pawn"))
+                    .Prop("pawns", Schema.Array(Schema.Ref("Pawn"), "Several affected pawns (max 12).", 12))
+                    .Prop("detail", Schema.Enum("full (default) or needs.", "full", "needs"))
                     .ToJson(),
                 Tier = ToolTier.Observe,
                 Scope = ToolScope.InGame,
@@ -80,10 +83,22 @@ namespace Rimling.Tools.Colony
         {
             if (!RequireMap(out var map, out var fail)) return fail;
             var refs = new Refs(map);
-            if (!refs.TryPawn(a["pawn"], out var p, out var err, onMapOnly: false)) return NotFound(err);
-            var o = PawnInfo.Colonist(p, true, true);
-            if (p.MapHeld != map) o.Set("location", p.MapHeld != null ? "another map" : "away (caravan or travelling)");
-            return ToolResult.Success(Label(p) + " (" + PawnInfo.Status(p) + ").", o);
+            bool needs = string.Equals(a.GetString("detail", "full"), "needs", System.StringComparison.OrdinalIgnoreCase);
+            if (a.Has("pawns"))
+            {
+                if (!needs) return Invalid("Several pawns require detail=needs so the comparison stays compact; use pawn for one full snapshot.");
+                var pawns = new System.Collections.Generic.List<Pawn>();
+                if (!refs.TryPawns(a["pawns"], pawns, out var err)) return NotFound(err);
+                if (pawns.Count > 12) return Invalid("pawns accepts at most 12 targeted pawns.");
+                var arr = JsonValue.NewArray();
+                foreach (var p in pawns) arr.Add(PawnInfo.NeedsSummary(p));
+                return ToolResult.Success("Targeted needs/thoughts snapshot for " + pawns.Count + " pawn(s).", JsonValue.NewObject().Set("pawns", arr));
+            }
+            if (!a.Has("pawn")) return Invalid("Give pawn or pawns.");
+            if (!refs.TryPawn(a["pawn"], out var one, out var oneErr, onMapOnly: false)) return NotFound(oneErr);
+            var o = needs ? PawnInfo.NeedsSummary(one) : PawnInfo.Colonist(one, true, true);
+            if (one.MapHeld != map) o.Set("location", one.MapHeld != null ? "another map" : "away (caravan or travelling)");
+            return ToolResult.Success(Label(one) + " (" + PawnInfo.Status(one) + ").", o);
         }
 
         static ToolResult WorkTable()

@@ -685,7 +685,13 @@ namespace Rimling.Tools.Mods
         static ToolResult UseGizmo(ToolContext ctx, JsonValue a)
         {
             var err = PlanGizmo(a, out var plan);
-            if (err != null) return err;
+            if (err != null)
+            {
+                string label = (a.GetString("label", "") ?? "").ToLowerInvariant();
+                if (ToolRegistry.IsFairAutopilot(ctx) && (label.Contains("owner") || label.Contains("besitzer") || label.Contains("bett")))
+                    return ToolResult.Fail("not_allowed", "Owner-selection gizmos are not available to fair autopilot. For a bed use the typed, native action set_pawn_options pawns=[<pawn id>] bed=<bed id>; it checks eligibility/occupancy and supports undo. Do not retry the gizmo.");
+                return err;
+            }
             var thing = plan.Thing;
             var e = plan.Entry;
             if (ToolRegistry.IsFairAutopilot(ctx))

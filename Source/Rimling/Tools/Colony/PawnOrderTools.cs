@@ -29,7 +29,7 @@ namespace Rimling.Tools.Colony
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanDraft(a, out var plan); return PreviewOrProblem(err, () => Tx(plan.drafted ? "PreviewDraft" : "PreviewUndraft", JoinLimited(plan.change.Select(p => Label(p)).ToList(), 6))); },
-                Execute = (ctx, a) => Draft(a)
+                Execute = (ctx, a) => Draft(ctx, a)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -49,7 +49,7 @@ namespace Rimling.Tools.Colony
                 Scope = ToolScope.InGame,
                 Mutates = true,
                 Preview = (ctx, a) => { var err = PlanMove(a, out var plan); return PreviewOrProblem(err, () => Tx("PreviewMove", JoinLimited(plan.pawns.Select(p => Label(p)).ToList(), 6), CellText(plan.dest)) + (plan.toDraft.Count > 0 ? " " + Tx("PreviewMoveDraft") : "")); },
-                Execute = (ctx, a) => Move(a)
+                Execute = (ctx, a) => Move(ctx, a)
             });
         }
 
@@ -90,7 +90,15 @@ namespace Rimling.Tools.Colony
             return null;
         }
 
-        static ToolResult Draft(JsonValue a)
+        static bool TrackRecovery(ToolContext ctx) => ToolRegistry.IsFairAutopilot(ctx) && Rimling.Brain.CombatWatcher.AnyFight;
+        static void NoteDraft(ToolContext ctx, Pawn p, bool before, bool after)
+        {
+            if (!TrackRecovery(ctx) || before == after) return;
+            CombatRecoveryState.Note("draft:" + p.thingIDNumber, before ? "drafted" : "undrafted", after ? "drafted" : "undrafted",
+                (before ? "draft" : "undraft") + " " + Label(p) + " (id " + p.thingIDNumber + ") back to its pre-fight state");
+        }
+
+        static ToolResult Draft(ToolContext ctx, JsonValue a)
         {
             var err = PlanDraft(a, out var plan);
             if (err != null) return err;
@@ -105,6 +113,7 @@ namespace Rimling.Tools.Colony
                                        (plan.skipped.Count > 0 ? " Skipped (downed, in mental break or not draftable): " + string.Join(", ", plan.skipped) + "." : "") +
                                        (plan.drafted ? " Remember to release them when the danger is over." : ""));
             foreach (var p in done) r.WithChange(Tx(plan.drafted ? "ChangeDrafted" : "ChangeUndrafted", Label(p)));
+            foreach (var p in done) NoteDraft(ctx, p, !plan.drafted, plan.drafted);
             bool target = plan.drafted;
             r.WithUndo(() =>
             {
@@ -155,7 +164,7 @@ namespace Rimling.Tools.Colony
             return null;
         }
 
-        static ToolResult Move(JsonValue a)
+        static ToolResult Move(ToolContext ctx, JsonValue a)
         {
             var err = PlanMove(a, out var plan);
             if (err != null) return err;
@@ -180,6 +189,7 @@ namespace Rimling.Tools.Colony
                 r.WithChange(Tx("ChangeMove", Label(p), CellText(go)));
             }
             foreach (var p in drafted) r.Changes.Insert(0, Tx("ChangeDrafted", Label(p)));
+            foreach (var p in drafted.Where(p => p.Drafted)) NoteDraft(ctx, p, false, true);
             if (moved.Count == 0)
             {
                 foreach (var p in drafted) if (!p.Destroyed && p.drafter != null) p.drafter.Drafted = false;

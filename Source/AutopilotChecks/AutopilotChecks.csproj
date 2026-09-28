@@ -9,6 +9,7 @@
     <Compile Include="../Rimling/Core/JsonExtras.cs" Link="JsonExtras.cs" />
     <Compile Include="../Rimling/Core/StrictJson.cs" Link="StrictJson.cs" />
     <Compile Include="../Rimling/Core/AutopilotState.cs" Link="AutopilotState.cs" />
+    <Compile Include="../Rimling/Core/CombatRecoveryState.cs" Link="CombatRecoveryState.cs" />
     <Compile Include="../Rimling/Core/StreamingHttp.cs" Link="StreamingHttp.cs" />
     <Compile Include="../Rimling/Llm/ChatStream.cs" Link="ChatStream.cs" />
   </ItemGroup>

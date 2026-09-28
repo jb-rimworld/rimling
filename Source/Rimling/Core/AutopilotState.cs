@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 
@@ -18,6 +19,8 @@ namespace Rimling.Core
         public const int CombatRecheckTicks = 1800;
         public static int CombatRecheckAtTick { get; private set; }
         public static bool PlayerPaused { get; private set; }
+        public static bool EventPause { get; private set; }
+        public static string PauseOwner => PlayerPaused ? "player" : EventPause ? "event" : OwnedPause ? "autopilot" : "none";
         public static string PauseReason { get; private set; }
         public static int PauseIncident { get; private set; }
         public static int PauseTargetId { get; private set; } = -1;
@@ -29,6 +32,11 @@ namespace Rimling.Core
         public static string DangerBlockReason { get; private set; }
         public static int ActiveTurnId { get; private set; }
         public static string ActiveCycle { get; private set; }
+        public static string CombatRecheckReason { get; private set; }
+
+        static double eventPauseObservedAt;
+        static readonly object limitationGate = new object();
+        static readonly HashSet<string> knownLimitations = new HashSet<string>(StringComparer.Ordinal);
 
         public static bool OrientationOwnsPause { get; private set; }
         public static double OrientationStartedAt { get; private set; }
@@ -38,10 +46,26 @@ namespace Rimling.Core
         public static void PlayerTimeChanged(bool paused)
         {
             PlayerPaused = paused;
+            EventPause = false;
+            eventPauseObservedAt = 0;
             OrientationOwnsPause = false; // a later time-control action always belongs to the player
             OwnedPause = false;
             CombatRecheckAtTick = 0;
             if (!paused) ReleaseDangerPause();
+        }
+        // Letter auto-pause is not a player time-control action. QueueDanger may adopt it for this incident,
+        // but only briefly after the letter actually changed the speed.
+        public static void NoteEventPause()
+        {
+            if (PlayerPaused) return;
+            eventPauseObservedAt = PlanBroker.RealtimeApprox();
+        }
+        static bool TryAdoptEventPause()
+        {
+            if (PlayerPaused || eventPauseObservedAt <= 0 || PlanBroker.RealtimeApprox() - eventPauseObservedAt > 5) return false;
+            EventPause = true;
+            eventPauseObservedAt = 0;
+            return true;
         }
         public static bool OwnedPause { get; private set; }
         public static void HoldForDanger(bool newRevision = true, bool ownsPause = true, string reason = null,
@@ -55,6 +79,7 @@ namespace Rimling.Core
             }
             DangerPauseHold = true;
             OwnedPause = OwnedPause || ownsPause;
+            if (!ownsPause && !OwnedPause) TryAdoptEventPause();
             CombatRecheckAtTick = 0;
             PauseReason = string.IsNullOrEmpty(reason) ? "danger" : reason;
             PauseIncident = incident;
@@ -70,13 +95,14 @@ namespace Rimling.Core
             int oldIncident = PauseIncident;
             int oldTarget = PauseTargetId;
             double heldSeconds = HoldStartedAt > 0 ? Math.Max(0, PlanBroker.RealtimeApprox() - HoldStartedAt) : 0;
-            if (DangerPauseHold && OwnedPause && HoldStartedAt > 0)
+            if (DangerPauseHold && (OwnedPause || EventPause) && HoldStartedAt > 0)
             {
                 TotalOwnedHoldSeconds += heldSeconds;
                 LongestOwnedHoldSeconds = Math.Max(LongestOwnedHoldSeconds, heldSeconds);
             }
             DangerPauseHold = false;
             OwnedPause = false;
+            EventPause = false;
             DangerBlocked = false;
             DangerBlockReason = null;
             HoldStartedAt = 0;
@@ -94,17 +120,20 @@ namespace Rimling.Core
         }
         public static void ResetDanger()
         {
-            DangerRevision++; DangerPauseHold = false; OwnedPause = false; PlayerPaused = false; CombatRecheckAtTick = 0;
+            DangerRevision++; DangerPauseHold = false; OwnedPause = false; PlayerPaused = false; EventPause = false; CombatRecheckAtTick = 0;
             PauseReason = null; PauseIncident = 0; PauseTargetId = -1; HoldStartedAt = 0; HoldStartedTick = 0;
-            DangerBlocked = false; DangerBlockReason = null; ActiveTurnId = 0; ActiveCycle = null;
+            DangerBlocked = false; DangerBlockReason = null; ActiveTurnId = 0; ActiveCycle = null; CombatRecheckReason = null;
             OrientationOwnsPause = false; OrientationStartedAt = 0; OrientationResumeDeadline = 0; OrientationBlockReason = null;
             LongestOwnedHoldSeconds = 0; TotalOwnedHoldSeconds = 0;
+            eventPauseObservedAt = 0;
+            lock (limitationGate) knownLimitations.Clear();
         }
-        public static void EndCombatWindow() { CombatRecheckAtTick = 0; }
-        public static bool ResumeWindow(int revision, int currentTick = 0)
+        public static void EndCombatWindow() { CombatRecheckAtTick = 0; CombatRecheckReason = null; }
+        public static bool ResumeWindow(int revision, int currentTick = 0, string reason = "resumed")
         {
-            if (PlayerPaused || !ReleaseDangerPause(revision)) return false;
+            if (PlayerPaused || (!OwnedPause && !EventPause) || !ReleaseDangerPause(revision)) return false;
             CombatRecheckAtTick = Math.Max(1, currentTick + CombatRecheckTicks);
+            CombatRecheckReason = string.IsNullOrEmpty(reason) ? "resumed" : reason;
             return true;
         }
         public static bool CombatRecheckDue(int currentTick) => CombatRecheckAtTick > 0 && currentTick >= CombatRecheckAtTick;
@@ -124,6 +153,18 @@ namespace Rimling.Core
         }
         public static void SetActiveTurn(int id, string cycle) { ActiveTurnId = id; ActiveCycle = cycle; }
         public static void ClearActiveTurn(int id) { if (ActiveTurnId == id) { ActiveTurnId = 0; ActiveCycle = null; } }
+
+        // Returns true after this exact forbidden capability was already seen in the current autopilot run/mode.
+        public static bool RememberKnownLimitation(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return false;
+            lock (limitationGate)
+            {
+                if (knownLimitations.Contains(key)) return true;
+                knownLimitations.Add(key);
+                return false;
+            }
+        }
 
         // ---------- activity pulse ----------
         // Every tool call (in-process or through MCP) counts as progress of the running model turn: CLI turn deadlines

@@ -50,7 +50,7 @@ namespace Rimling.Tools.Mods
                                    "\"query\":{\"type\":\"string\",\"description\":\"Page name or keywords, e.g. 'Defense tactics', 'freezer temperature', 'siege'.\"}," +
                                    "\"section\":{\"type\":\"string\",\"description\":\"Optional section name of that page to read.\"}," +
                                    "\"list\":{\"type\":\"boolean\",\"description\":\"Only list matching page names.\"}," +
-                                   "\"max_chars\":{\"type\":\"integer\",\"minimum\":500,\"maximum\":4000,\"description\":\"Text budget (default 3000, about 1000 tokens maximum).\"}}," +
+                                   "\"max_chars\":{\"type\":\"integer\",\"minimum\":500,\"maximum\":4000,\"description\":\"Text budget (default 1800; request more only when needed).\"}}," +
                                    "\"required\":[\"query\"]}",
                 Tier = ToolTier.Observe,
                 Scope = ToolScope.Any,
@@ -137,7 +137,7 @@ namespace Rimling.Tools.Mods
             string scope = !string.IsNullOrEmpty(AutopilotTelemetry.RunId) ? "run:" + AutopilotTelemetry.RunId
                 : ctx?.Turn != null ? "turn:" + ctx.Turn.BrainTurnId : "session";
             string key = scope + "|" + (a?.GetString("query") ?? "").Trim().ToLowerInvariant() + "|" +
-                         (a?.GetString("section") ?? "").Trim().ToLowerInvariant() + "|" + (a?.GetBool("list") ?? false) + "|" + (a?.GetInt("max_chars", 3000) ?? 3000);
+                         (a?.GetString("section") ?? "").Trim().ToLowerInvariant() + "|" + (a?.GetBool("list") ?? false) + "|" + (a?.GetInt("max_chars", 1800) ?? 1800);
             CacheEntry hit;
             lock (gate) cache.TryGetValue(key, out hit);
             if (hit != null)
@@ -175,7 +175,7 @@ namespace Rimling.Tools.Mods
             if (!EnsureLoaded()) return ToolResult.Fail("unavailable", loadError ?? "Wiki not available.");
             var hits = Search(q);
             if (hits.Count == 0) return ToolResult.Fail("not_found", "No wiki page matches '" + q + "'. Try other words or a page name like 'Defense tactics'.");
-            int budget = Math.Max(500, Math.Min(4000, a.GetInt("max_chars", 3000)));
+            int budget = Math.Max(500, Math.Min(4000, a.GetInt("max_chars", 1800)));
             if (a.GetBool("list"))
                 return ToolResult.Success("Wiki pages for '" + q + "': " + string.Join("; ", hits.Take(3).Select(h => h.Key.Title).ToArray()));
             var p = hits[0].Key;

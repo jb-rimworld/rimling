@@ -18,10 +18,11 @@ namespace Rimling.Brain
 #endif
     internal static class Patch_LetterSignals
     {
+        static void Prefix(out TimeSpeed __state) => __state = Find.TickManager?.CurTimeSpeed ?? TimeSpeed.Paused;
 #if RW15_OR_NEWER
-        static void Postfix(LetterStack __instance, Letter let, int delayTicks)
+        static void Postfix(LetterStack __instance, Letter let, int delayTicks, TimeSpeed __state)
 #else
-        static void Postfix(LetterStack __instance, Letter let)
+        static void Postfix(LetterStack __instance, Letter let, TimeSpeed __state)
 #endif
         {
 #if !RW15_OR_NEWER
@@ -47,6 +48,13 @@ namespace Rimling.Brain
                     severity = 3;
                 }
                 else if (def == LetterDefOf.PositiveEvent || def == LetterDefOf.NeutralEvent) severity = 1;
+
+                var tm = Find.TickManager;
+                if (kind == SignalKind.ThreatArrived && tm != null && __state != TimeSpeed.Paused && tm.CurTimeSpeed == TimeSpeed.Paused)
+                {
+                    AutopilotState.NoteEventPause();
+                    AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Paused, "game_event");
+                }
 
                 string label = SignalRaiser.Clean(let.Label, 160);
                 if (string.IsNullOrEmpty(label)) label = def.label ?? "letter";

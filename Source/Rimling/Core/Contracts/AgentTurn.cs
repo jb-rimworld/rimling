@@ -39,6 +39,7 @@ namespace Rimling.Core
         public int CombatOrders;
         public int FailedCalls;
         public int NoProgressCalls;
+        public int ReadCalls;
         public readonly ToolCaller Caller;          // Brain (chat) or Autopilot
         public readonly AgentTurnPolicy Policy;
         public readonly int MaxActions;
@@ -78,6 +79,7 @@ namespace Rimling.Core
             if (!string.IsNullOrEmpty(text)) Interlocked.CompareExchange(ref pendingHint, text, null);
         }
         public string TakeHint() => Interlocked.Exchange(ref pendingHint, null);
+        public void NoteRead() => Interlocked.Increment(ref ReadCalls);
 
         // Any thread. Would the turn's policy allow a real (non-dry-run) change with this tool at all? null = yes.
         // apply_actions itself is only a container: its items are checked one by one.
