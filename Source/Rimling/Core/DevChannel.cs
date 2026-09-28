@@ -178,6 +178,13 @@ namespace Rimling.Core
                         }
                     case "/finishrooms": Out("[dev] " + DevScenario.FinishRooms(arg)); break;
                     case "/conduitwalls": Out("[dev] " + DevScenario.ConduitWalls()); break;
+                    case "/tab":
+                        {
+                            var def = DefDatabase<RimWorld.MainButtonDef>.AllDefsListForReading.FirstOrDefault(d => string.Equals(d.defName, arg, StringComparison.OrdinalIgnoreCase));
+                            if (def == null) { Out("[dev] no main button " + arg); break; }
+                            Find.MainTabsRoot.SetCurrentTab(def);
+                            Out("[dev] opened " + def.defName); break;
+                        }
                     case "/finishresearch":
                         {
                             // Finishes the current project exactly like natural completion (with the completion dialog flag).
