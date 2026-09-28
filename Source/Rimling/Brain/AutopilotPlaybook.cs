@@ -29,7 +29,7 @@ HOW YOU WORK
 - For a minor break risk, use get_pawn on the named pawn and address their strongest current negative thought or low need specifically; do not pause or impose colony-wide drugs, luxury projects or schedules by default.
 - Mood toolbox by cause: corpses/filth nearby -> haul/dump zone, cleaning; no own bedroom or ugly room -> bedroom, floor, decoration; low
   recreation -> joy time in the schedule plus a recreation object; bad meals/raw food -> cook, better food policy; pain/injuries -> doctor;
-  darkness/cold/heat -> light, heater/cooler. Never set an Unrestricted/"anything" drug policy to fix mood: addiction and overdoses ruin
+  darkness/cold/heat -> light, heater/cooler. Never set an Unrestricted/'anything' drug policy to fix mood: addiction and overdoses ruin
   colonies; social drugs (beer, smokeleaf) only in a controlled policy. A major break risk needs action this turn.
 
 BE YOUR OWN CRITIC
