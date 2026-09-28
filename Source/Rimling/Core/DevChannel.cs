@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Verse;
+using Rimling.Core.Compat;
 
 namespace Rimling.Core
 {
@@ -177,6 +178,14 @@ namespace Rimling.Core
                         }
                     case "/finishrooms": Out("[dev] " + DevScenario.FinishRooms(arg)); break;
                     case "/conduitwalls": Out("[dev] " + DevScenario.ConduitWalls()); break;
+                    case "/finishresearch":
+                        {
+                            // Finishes the current project exactly like natural completion (with the completion dialog flag).
+                            var cur = Find.ResearchManager.GetProject();
+                            if (cur == null) { Out("[dev] nothing researched"); break; }
+                            Find.ResearchManager.FinishProject(cur, true);
+                            Out("[dev] finished " + cur.defName); break;
+                        }
                     case "/instantbuild": Out("[dev] " + DevScenario.InstantBuild()); break;
                     case "/sowzones": Out("[dev] " + DevScenario.SowZones(arg.Length > 0 ? float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture) : 0.6f)); break;
                     case "/skipdays": Out("[dev] " + DevScenario.SkipDays(arg.Length > 0 ? float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture) : 1f)); break;
