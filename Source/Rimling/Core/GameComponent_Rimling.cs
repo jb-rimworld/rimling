@@ -60,6 +60,7 @@ namespace Rimling.Core
         public int lastOrientationTick = -1;
         public int lastReviewTick = -1;
         public int autopilotCycles;
+        public List<string> researchQueue = new List<string>();   // ResearchAssist: up to 5 project defNames
 
         public GameComponent_Rimling(Game game) { }
 
@@ -93,6 +94,8 @@ namespace Rimling.Core
             Scribe_Values.Look(ref lastOrientationTick, "lastOrientationTick", -1);
             Scribe_Values.Look(ref lastReviewTick, "lastReviewTick", -1);
             Scribe_Values.Look(ref autopilotCycles, "autopilotCycles", 0);
+            Scribe_Collections.Look(ref researchQueue, "researchQueue", LookMode.Value);
+            if (researchQueue == null) researchQueue = new List<string>();
             if (notebook == null) notebook = "";
             if (wakeups == null) wakeups = new List<SavedWakeup>();
             if (history == null) history = new List<SavedTurn>();

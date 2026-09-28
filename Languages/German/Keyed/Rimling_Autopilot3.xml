@@ -18,4 +18,14 @@
   <Rimling.Auto3.Action.status>Auftrag prüfen</Rimling.Auto3.Action.status>
   <Rimling.Auto3.Action.cancel>Auftrag abbrechen</Rimling.Auto3.Action.cancel>
   <Rimling.Auto3.CombatStopped>Kampfauftrag für {0} wegen Gesundheits- oder Bereichsgrenze gestoppt.</Rimling.Auto3.CombatStopped>
+  <Rimling.Research.NextQueued>Als Nächstes in Rimlings Forschungsliste: {0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>Forschungsliste (Umschalt+Klick auf ein Projekt, max. {0}):</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>(leer)</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>Forschungsliste: {0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>Forschungsliste festlegen</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>{0} Brief(e) geschlossen</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>Forschung (immer aktiv, auch ohne Autopilot)</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>Forschung fertig: Brief statt Fenster, das pausiert</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>Wird nichts erforscht: automatisch das günstigste Projekt starten</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>Forschungsliste mit Umschalt+Klick im Forschungsfenster (bis zu 5)</Rimling.UI.Behaviour.ResearchQueueUi>
 </LanguageData>
