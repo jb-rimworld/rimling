@@ -22,7 +22,7 @@
   <Rimling.Auto3.BedUnassignPreview>Bettzuweisung für {0} aufheben</Rimling.Auto3.BedUnassignPreview>
   <Rimling.Auto3.BedChanged>Bett für {0}: {1}</Rimling.Auto3.BedChanged>
   <Rimling.Auto3.BedUnassigned>Bettzuweisung für {0} aufgehoben</Rimling.Auto3.BedUnassigned>
-</LanguageData>
+
   <Rimling.Research.NextQueued>Als Nächstes in Rimlings Forschungsliste: {0}</Rimling.Research.NextQueued>
   <Rimling.Research.QueueTitle>Forschungsliste (Umschalt+Klick auf ein Projekt, max. {0}):</Rimling.Research.QueueTitle>
   <Rimling.Research.QueueEmpty>(leer)</Rimling.Research.QueueEmpty>

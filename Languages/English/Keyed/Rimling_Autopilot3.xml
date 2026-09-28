@@ -22,7 +22,7 @@
   <Rimling.Auto3.BedUnassignPreview>Remove the bed assignment for {0}</Rimling.Auto3.BedUnassignPreview>
   <Rimling.Auto3.BedChanged>Bed for {0}: {1}</Rimling.Auto3.BedChanged>
   <Rimling.Auto3.BedUnassigned>Bed assignment removed for {0}</Rimling.Auto3.BedUnassigned>
-</LanguageData>
+
   <Rimling.Research.NextQueued>Next in Rimling's research queue: {0}</Rimling.Research.NextQueued>
   <Rimling.Research.QueueTitle>Research queue (Shift+click a project, max {0}):</Rimling.Research.QueueTitle>
   <Rimling.Research.QueueEmpty>(empty)</Rimling.Research.QueueEmpty>
