@@ -277,6 +277,7 @@ namespace Rimling.Brain
                         int startTick = raidStartedTick.TryGetValue(id, out int st) ? st : tick;
                         float startReal = raidStartedReal.TryGetValue(id, out float sr) ? sr : now;
                         int number = raidNumber.TryGetValue(id, out int rn) ? rn : 0;
+                        LastRaidEndReal = now;
                         SessionLog.Write("raid_end", o => o.Set("map", id).Set("raid", number).Set("quietTicks", CalmTicksForRaidEnd)
                             .Set("durationTicks", tick - startTick).Set("durationSeconds", Math.Round(now - startReal, 1))
                             .Set("threatIds", JsonValue.ArrayOf((endedIds ?? new System.Collections.Generic.HashSet<int>()).Select(x => x.ToString()))));
@@ -286,6 +287,7 @@ namespace Rimling.Brain
             catch (Exception e) { BrainLog.Exception("combat watch", e); }
         }
 
+        public static float LastRaidEndReal = -9999f;
         public static bool AnyFight { get { RefreshGame(); return inFight.Count > 0; } }
     }
 }

@@ -333,6 +333,34 @@ namespace Rimling.Brain
         double lastHoldNudge = -999;
         double lastAutoSpeed = -999;
 
+        double lastUndraftCheck = -999;
+
+        // After a fight the autopilot sometimes forgets drafted colonists (they then neither work nor eat). 60 s after the raid
+        // ended, idle drafted colonists are released. MAIN THREAD.
+        void UndraftAfterFight()
+        {
+            double now = PlanBroker.RealtimeApprox();
+            if (now - lastUndraftCheck < 10) return;
+            lastUndraftCheck = now;
+            try
+            {
+                float since = UnityEngine.Time.realtimeSinceStartup - CombatWatcher.LastRaidEndReal;
+                if (since < 60f || since > 900f || CombatWatcher.AnyFight || Find.Maps == null) return;
+                var names = new System.Collections.Generic.List<string>();
+                foreach (var map in Find.Maps)
+                    foreach (var p in map.mapPawns.FreeColonistsSpawned.ToList())
+                        if (p.Drafted && (p.CurJob == null || p.CurJobDef == JobDefOf.Wait_Combat || p.CurJobDef == JobDefOf.Wait))
+                        { p.drafter.Drafted = false; names.Add(p.LabelShort); }
+                if (names.Count > 0)
+                {
+                    SessionLog.Write("auto_undraft", o => o.Set("pawns", string.Join(", ", names.ToArray())));
+                    if (urgentTrigger == null) urgentTrigger = "The fight is over; Rimling released the drafted colonists " + string.Join(", ", names.ToArray()) +
+                        ". Check wounds now (bleeding needs a doctor/bed rest) and put the colony back to work.";
+                }
+            }
+            catch (System.Exception e) { RLog.Debug("undraft after fight: " + e.Message); }
+        }
+
         // Speed is part of playing: calm -> fast, fight -> normal. The model's own choice wins for 3 minutes. Never unpauses.
         void AutoSpeed(RimlingSettings s)
         {
@@ -414,6 +442,7 @@ namespace Rimling.Brain
                 AutoSave(s, dt);
                 EnforceDangerPause(dt);
                 AutoSpeed(s);
+                UndraftAfterFight();
                 // A fight just ended: one calm follow-up cycle (undraft, rescue, tend, capture, allow loot, repair).
                 bool fightNow = CombatWatcher.AnyFight;
                 int gameTick = Find.TickManager?.TicksGame ?? 0;
