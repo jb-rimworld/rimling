@@ -59,7 +59,8 @@ namespace Rimling.Cli
         // Player-facing product name (translated).
         public static string DisplayName(CliKind k) => CliText.T("Rimling.Cli.Name." + k);
 
-        // Model used when the player did not choose one ("" = the CLI's own default, --model is left out).
+        // Static FALLBACK for the model used when the player did not choose one; the real default is the NEWEST model
+        // the installed program offers (CliModelCatalog.ResolveModel, asked live). ("" = the CLI's own default.)
         // Full ids (aliases depend on the CLI version, see research/cli-motors.md A.5-2). Claude/Codex verified live
         // on 24.09.2026. Antigravity: the model family; the level (low/medium/high) is added from the effort
         // (CliModelCatalog.AgyModelId, `agy models` + `--effort` resolution checked live on 24.09.2026 with 1.2.10).
@@ -69,8 +70,8 @@ namespace Rimling.Cli
         {
             switch (k)
             {
-                case CliKind.ClaudeCode: return "claude-sonnet-5";
-                case CliKind.Codex: return "gpt-5.6-luna";
+                case CliKind.ClaudeCode: return "claude-sonnet-5-5";
+                case CliKind.Codex: return "gpt-6-astra";
                 case CliKind.Antigravity: return "gemini-3.8-flash";
                 case CliKind.ClaudeCompatible: return CliCompat.DefaultModel(RimlingMod.Settings);
                 default: return "";

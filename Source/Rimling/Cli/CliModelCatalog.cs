@@ -42,8 +42,32 @@ namespace Rimling.Cli
             public Dictionary<string, List<string>> ModelEfforts = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
             // agy: model family → levels it offers (as suffixes)
             public Dictionary<string, List<string>> Variants = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            // Claude: model id → (family, version) parsed from the id / display name (newest-model choice, ResolveModel)
+            public Dictionary<string, ModelVer> Versions = new Dictionary<string, ModelVer>(StringComparer.OrdinalIgnoreCase);
             public DateTime ExpiresUtc, FetchedUtc;
             public string Exe;
+        }
+
+        struct ModelVer
+        {
+            public string Family; public int Major, Minor;
+            public int CompareTo(ModelVer o) => Major != o.Major ? Major.CompareTo(o.Major) : Minor.CompareTo(o.Minor);
+        }
+
+        static readonly System.Text.RegularExpressions.Regex VerRx = new System.Text.RegularExpressions.Regex(
+            @"(opus|sonnet|fable|haiku)[\s\-]+(\d+)(?:[.\-](\d{1,2})(?!\d))?", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+        // "claude-opus-5-5" / "Opus 5.5" → opus 5.5; "claude-sonnet-5" → sonnet 5.0; "opus" alone has no version.
+        static bool TryParseVer(string idOrName, out ModelVer v)
+        {
+            v = default(ModelVer);
+            if (string.IsNullOrEmpty(idOrName)) return false;
+            var m = VerRx.Match(idOrName);
+            if (!m.Success) return false;
+            v.Family = m.Groups[1].Value.ToLowerInvariant();
+            v.Major = int.Parse(m.Groups[2].Value);
+            v.Minor = m.Groups[3].Success ? int.Parse(m.Groups[3].Value) : 0;
+            return true;
         }
 
         static readonly object gate = new object();
@@ -214,7 +238,9 @@ namespace Rimling.Cli
                 }
                 if (!e.Options.Models.Contains(id)) e.Options.Models.Add(id);
                 e.ModelEfforts[id] = levels;
+                if (TryParseVer(m.GetString("displayName"), out var ver) || TryParseVer(id, out ver)) e.Versions[id] = ver;
             }
+            WarnIfCliBehind(e);
             // Exact current model ids first: the short aliases below can point to OLDER models depending on the CLI
             // version (tested 28.09.2026: CLI 2.1.173 "sonnet" -> claude-sonnet-4-6, "opus" -> claude-opus-4-8).
             foreach (var exact in CurrentClaudeIds)
@@ -275,7 +301,8 @@ namespace Rimling.Cli
             }
             foreach (var eff in CodexEfforts) if (union.Contains(eff)) e.Options.Efforts.Add(eff);
             string def = CliKinds.DefaultModel(CliKind.Codex);
-            e.Options.DefaultModel = e.Options.Models.Contains(def) ? def : e.Options.Models[0];
+            // Newest = the program's own top-priority listed model (gpt-6-astra on 28.09.2026), not a fixed name.
+            e.Options.DefaultModel = e.Options.Models[0];
             e.Options.DefaultEffort = e.Options.Efforts.Contains("low") ? "low" : (e.Options.Efforts.FirstOrDefault() ?? "");
             return e;
         }
@@ -319,10 +346,27 @@ namespace Rimling.Cli
             // Plain ids (e.g. claude-sonnet-4-6) have no level switch.
             foreach (var m in e.Options.Models) if (!e.ModelEfforts.ContainsKey(m)) e.ModelEfforts[m] = new List<string>();
             e.Options.Efforts.AddRange(AgyLevels);
-            string def = CliKinds.DefaultModel(CliKind.Antigravity);
+            string def = NewestGeminiFlash(e.Options.Models) ?? CliKinds.DefaultModel(CliKind.Antigravity);
             e.Options.DefaultModel = e.Options.Models.Contains(def) ? def : e.Options.Models[0];
             e.Options.DefaultEffort = CliKinds.DefaultEffort(CliKind.Antigravity);
             return e;
+        }
+
+        static readonly System.Text.RegularExpressions.Regex FlashRx = new System.Text.RegularExpressions.Regex(
+            @"^gemini-(\d+)\.(\d+)-flash$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+        // The highest gemini-N.M-flash family in the list (the fast everyday tier), null when none.
+        static string NewestGeminiFlash(IEnumerable<string> families)
+        {
+            string best = null; int bMaj = -1, bMin = -1;
+            foreach (var f in families)
+            {
+                var m = FlashRx.Match(f ?? "");
+                if (!m.Success) continue;
+                int maj = int.Parse(m.Groups[1].Value), min = int.Parse(m.Groups[2].Value);
+                if (maj > bMaj || (maj == bMaj && min > bMin)) { best = f; bMaj = maj; bMin = min; }
+            }
+            return best;
         }
 
         // "gemini-3.8-flash-low" → "gemini-3.8-flash" + "low"; ids without a level suffix are returned unchanged.
@@ -396,7 +440,7 @@ namespace Rimling.Cli
         static CliModelOptions NewOptions(CliKind kind) => new CliModelOptions { Kind = kind, Live = false };
 
         // Newest Claude models by exact id (newest CLIs needed: Opus 5.5 requires Claude Code 2.1.280+).
-        static readonly string[] CurrentClaudeIds = { "claude-fable-5-1", "claude-sonnet-5", "claude-opus-5-5" };
+        static readonly string[] CurrentClaudeIds = { "claude-fable-5-1", "claude-sonnet-5-5", "claude-opus-5-5" };
 
         static Entry BuiltIn(CliKind kind)
         {
@@ -405,7 +449,12 @@ namespace Rimling.Cli
             {
                 case CliKind.ClaudeCode:
                     e.Options.Models.AddRange(new[] { CliKinds.DefaultModel(kind) });
-                    foreach (var exact in CurrentClaudeIds) if (!e.Options.Models.Contains(exact)) { e.Options.Models.Add(exact); e.ModelEfforts[exact] = new List<string>(ClaudeEfforts); }
+                    foreach (var exact in CurrentClaudeIds)
+                        if (!e.Options.Models.Contains(exact))
+                        {
+                            e.Options.Models.Add(exact); e.ModelEfforts[exact] = new List<string>(ClaudeEfforts);
+                            if (TryParseVer(exact, out var bv)) e.Versions[exact] = bv;
+                        }
                     e.Options.Models.AddRange(new[] { "sonnet", "opus", "fable", "haiku" });
                     e.Options.Efforts.AddRange(ClaudeEfforts);
                     e.ModelEfforts["sonnet"] = new List<string> { "low", "medium", "high", "max" };
@@ -429,6 +478,89 @@ namespace Rimling.Cli
             e.Options.DefaultModel = CliKinds.DefaultModel(kind);
             e.Options.DefaultEffort = CliKinds.DefaultEffort(kind);
             return e;
+        }
+
+        // ---------------- newest model (automatic default) ----------------
+
+        // What to start the program with. Nothing chosen ("" / default / auto / latest) or a family alias
+        // (Claude: opus / sonnet / fable) means "the NEWEST model of that family the installed program offers"
+        // (asked live; Claude Code's own alias can lag behind, so the highest listed version wins). An exact id or a
+        // model the player picked in the list is kept as chosen, so an older model is always one deliberate click away.
+        // WORKER THREAD (a cold cache asks the program once, no tokens).
+        public static string ResolveModel(CliKind kind, string chosen)
+        {
+            chosen = (chosen ?? "").Trim();
+            string fallback = chosen.Length > 0 ? chosen : (CliKinds.DefaultModel(kind) ?? "");
+            try
+            {
+                if (kind == CliKind.ClaudeCompatible || kind == CliKind.QwenCode) return fallback;
+                string low = chosen.ToLowerInvariant();
+                bool auto = low.Length == 0 || low == "default" || low == "auto" || low == "latest";
+                Entry e = EntryFor(kind);
+                if (e == null) return fallback;
+                switch (kind)
+                {
+                    case CliKind.ClaudeCode:
+                    {
+                        string fam = auto ? "sonnet" : low;
+                        if (fam != "opus" && fam != "sonnet" && fam != "fable") return fallback;
+                        string best = NewestClaude(e, fam);
+                        return best ?? fallback;
+                    }
+                    case CliKind.Codex:
+                        return auto && !string.IsNullOrEmpty(e.Options.DefaultModel) ? e.Options.DefaultModel : fallback;
+                    case CliKind.Antigravity:
+                        return auto && !string.IsNullOrEmpty(e.Options.DefaultModel) ? e.Options.DefaultModel : fallback;
+                }
+            }
+            catch (Exception ex) { RLog.Exception("cli: resolve model", ex); }
+            return fallback;
+        }
+
+        // The cached answer of the program (asked once when nothing is cached), else the built-in list.
+        static Entry EntryFor(CliKind kind)
+        {
+            Entry e;
+            lock (gate) cache.TryGetValue(kind, out e);
+            if (e == null)
+            {
+                try { List(kind, LiveTtl); } catch (Exception ex) { RLog.Exception("cli: ask models", ex); }
+                lock (gate) cache.TryGetValue(kind, out e);
+            }
+            return e ?? BuiltIn(kind);
+        }
+
+        // Highest version of the family among the models the program lists; on a tie the alias wins (the program keeps
+        // it current itself). Null when nothing of that family has a known version.
+        static string NewestClaude(Entry e, string family)
+        {
+            string best = null; ModelVer bv = default(ModelVer);
+            foreach (var m in e.Options.Models)
+            {
+                if (!e.Versions.TryGetValue(m, out var v) || v.Family != family) continue;
+                bool alias = string.Equals(m, family, StringComparison.OrdinalIgnoreCase);
+                if (best == null) { best = m; bv = v; continue; }
+                int c = v.CompareTo(bv);
+                if (c > 0 || (c == 0 && alias)) { best = m; bv = v; }
+            }
+            return best;
+        }
+
+        // The newest models Rimling knows are newer than what this Claude Code lists → it needs `claude update`.
+        static void WarnIfCliBehind(Entry e)
+        {
+            try
+            {
+                foreach (var known in CurrentClaudeIds)
+                {
+                    if (!TryParseVer(known, out var kv)) continue;
+                    string best = NewestClaude(e, kv.Family);
+                    if (best == null || !e.Versions.TryGetValue(best, out var lv)) continue;
+                    if (lv.CompareTo(kv) < 0)
+                        RLog.Warn("cli: this Claude Code lists " + kv.Family + " " + lv.Major + "." + lv.Minor + " as its newest, but " + known + " exists - run `claude update` to use it");
+                }
+            }
+            catch (Exception) { }
         }
 
         // ---------------- effort rules ----------------

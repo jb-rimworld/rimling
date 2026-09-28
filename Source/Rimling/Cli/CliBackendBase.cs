@@ -343,7 +343,8 @@ namespace Rimling.Cli
                 string chosen = s.CliModelFor(Kind);
                 if (!string.IsNullOrWhiteSpace(chosen)) model = chosen.Trim();
             }
-            if (model == null) model = CliKinds.DefaultModel(Kind) ?? "";
+            // Nothing chosen, or a family alias (opus/sonnet/fable): the newest model the program offers. An exact id stays.
+            model = CliModelCatalog.ResolveModel(Kind, model ?? "");
 
             string effort = CliModelCatalog.Normalize(req.ReasoningEffort);
             if (effort.Length == 0 && s != null) effort = CliModelCatalog.Normalize(s.CliEffortFor(Kind));
