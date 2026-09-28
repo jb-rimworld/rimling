@@ -215,6 +215,13 @@ namespace Rimling.Cli
                 if (!e.Options.Models.Contains(id)) e.Options.Models.Add(id);
                 e.ModelEfforts[id] = levels;
             }
+            // Exact current model ids first: the short aliases below can point to OLDER models depending on the CLI
+            // version (tested 28.09.2026: CLI 2.1.173 "sonnet" -> claude-sonnet-4-6, "opus" -> claude-opus-4-8).
+            foreach (var exact in CurrentClaudeIds)
+            {
+                if (!e.Options.Models.Contains(exact)) e.Options.Models.Insert(0, exact);
+                if (!e.ModelEfforts.ContainsKey(exact)) e.ModelEfforts[exact] = new List<string>(ClaudeEfforts);
+            }
             // The CLI documents the aliases fable / opus / sonnet (and haiku). "opus" is hidden behind "default" on
             // plans where Opus is the default model.
             foreach (var alias in new[] { "sonnet", "opus", "fable", "haiku" })
@@ -388,13 +395,18 @@ namespace Rimling.Cli
 
         static CliModelOptions NewOptions(CliKind kind) => new CliModelOptions { Kind = kind, Live = false };
 
+        // Newest Claude models by exact id (newest CLIs needed: Opus 5.5 requires Claude Code 2.1.280+).
+        static readonly string[] CurrentClaudeIds = { "claude-fable-5-1", "claude-sonnet-5", "claude-opus-5-5" };
+
         static Entry BuiltIn(CliKind kind)
         {
             var e = new Entry { Options = NewOptions(kind) };
             switch (kind)
             {
                 case CliKind.ClaudeCode:
-                    e.Options.Models.AddRange(new[] { CliKinds.DefaultModel(kind), "sonnet", "opus", "fable", "haiku" });
+                    e.Options.Models.AddRange(new[] { CliKinds.DefaultModel(kind) });
+                    foreach (var exact in CurrentClaudeIds) if (!e.Options.Models.Contains(exact)) { e.Options.Models.Add(exact); e.ModelEfforts[exact] = new List<string>(ClaudeEfforts); }
+                    e.Options.Models.AddRange(new[] { "sonnet", "opus", "fable", "haiku" });
                     e.Options.Efforts.AddRange(ClaudeEfforts);
                     e.ModelEfforts["sonnet"] = new List<string> { "low", "medium", "high", "max" };
                     e.ModelEfforts["haiku"] = new List<string>();

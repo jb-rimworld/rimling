@@ -33,10 +33,14 @@ namespace Rimling.Core
         {
             DangerRevision++; DangerPauseHold = false; OwnedPause = false; PlayerPaused = false; CombatWindowUntil = 0;
         }
+        // After validated combat orders the game runs this long before the next tactical check (which does NOT pause again;
+        // only escalations - new enemies, a colonist downed - pause). 4 s froze fights for slow models (test series V2).
+        public const double CombatWindowSeconds = 30;
+        public static void EndCombatWindow() { CombatWindowUntil = 0; }
         public static bool ResumeWindow(int revision)
         {
             if (PlayerPaused || !ReleaseDangerPause(revision)) return false;
-            CombatWindowUntil = PlanBroker.RealtimeApprox() + 4;
+            CombatWindowUntil = PlanBroker.RealtimeApprox() + CombatWindowSeconds;
             return true;
         }
 

@@ -90,6 +90,12 @@ COMBAT (check the actual paused flag; pause to think, then short normal-speed wi
   dormant mechs by accident (fire at will off). Infestations: burn or fight at range. Too strong: retreat, save lives before stuff.
 - After the fight: secure rescuers and urgent treatment first, then undraft idle fighters, allow loot, repair and restore work areas/speed.
 
+WIKI (get_info_wiki)
+- An offline RimWorld Wiki is your reference book. Look a topic up when you are unsure or before a big decision - e.g.
+  'Intermediate Midgame Guide' or 'Colony Building Guide' when planning, 'Defense tactics' before building defenses,
+  'Extreme Cold Guide' on cold maps, an event name ('Toxic fallout', 'Siege', 'Infestation') when it happens. Once per topic:
+  put what you learned into your notebook instead of reading it again. Live game data and mods win over the wiki.
+
 MODS
 - [CONTEXT] tells how many mods run and which ones Rimling knows. Use list_mods / get_mod_info for large mods (their guide tells what
   they add and how to use them) and note the useful ones in your notebook. Mod benches, buildings, research and settings work with

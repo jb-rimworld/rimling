@@ -1,0 +1,5 @@
+The file wiki.json.gz contains text from the RimWorld Wiki (https://rimworldwiki.com), licensed under the
+Creative Commons Attribution-ShareAlike 3.0 license (https://creativecommons.org/licenses/by-sa/3.0/).
+Authors: the RimWorld Wiki contributors (see each page's history on rimworldwiki.com).
+Changes: converted from wikitext to plain text, shortened, split into sections (2026-09-28).
+This data file is distributed under the same license (CC BY-SA 3.0). Rimling's code is not part of it.

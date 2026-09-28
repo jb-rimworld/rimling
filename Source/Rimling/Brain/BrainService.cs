@@ -834,12 +834,30 @@ namespace Rimling.Brain
             RaiseChanged();
         }
 
+        bool resumedForOrientation;
+        // MAIN THREAD: the orientation turn made its first useful change -> resume a calm game that nobody paused on purpose.
+        internal void ResumeAfterFirstOrientationAction()
+        {
+            var job = active;
+            if (job == null || job.Kind != TurnKind.Autopilot || job.Cycle != BrainModes.Cycle.Orientation) { resumedForOrientation = false; return; }
+            if (resumedForOrientation) return;
+            if ((job.AgentTurn?.UsefulActions ?? job.LocalTurn?.UsefulActions ?? 0) == 0) return;
+            if (AutopilotState.PlayerPaused || AutopilotState.DangerPauseHold || CombatWatcher.AnyFight) return;
+            resumedForOrientation = true;
+            try
+            {
+                var tm = Find.TickManager;
+                if (tm != null && tm.Paused) { tm.CurTimeSpeed = TimeSpeed.Normal; SessionLog.Write("orientation_resume", o => o.Set("turn", job.Id)); }
+            }
+            catch { }
+        }
+
         internal void SlowUpdate()
         {
             BrainText.RefreshErrorSignatures();   // cheap unless the game language changed
             try { SyncContext(); } catch (Exception e) { BrainLog.Exception("sync", e); }
             try { Presenter.Update(); } catch (Exception e) { BrainLog.Exception("presenter", e); }
-            if (active?.Kind == TurnKind.Autopilot && !active.Token.IsCancellationRequested &&
+            if (active?.Kind == TurnKind.Autopilot && active.Cycle != BrainModes.Cycle.Defence && active.Cycle != BrainModes.Cycle.Orientation && !active.Token.IsCancellationRequested &&
                 (active.AgentTurn?.UsefulActions ?? active.LocalTurn?.UsefulActions ?? 0) == 0 &&
                 PlanBroker.RealtimeApprox() - active.StartedAt > Math.Max(30, RimlingMod.Settings?.autopilotFirstActionSeconds ?? 120))
             {

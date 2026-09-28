@@ -318,10 +318,13 @@ namespace Rimling.Brain
                 if (fightNow && AutopilotState.CombatWindowUntil > 0 && PlanBroker.RealtimeApprox() >= AutopilotState.CombatWindowUntil
                     && brain.AutopilotBackendReady())
                 {
-                    PauseForDefence();
-                    brain.AbortActiveAutopilot();
-                    urgentTrigger = "DANGER: simulation window ended. Recheck jobs, wounds, ammunition and targets before continuing.";
+                    // Tactical re-check while the game keeps running; only escalations pause (QueueDanger).
+                    AutopilotState.EndCombatWindow();
+                    if (!brain.Busy && urgentTrigger == null)
+                        followUpTrigger = "DANGER (ongoing fight, game running): re-check the fight - jobs, wounds, ammunition, targets - and adjust orders if needed.";
                 }
+                // Orientation must not keep a calm game paused: once it has made a useful change, the game runs.
+                brain.ResumeAfterFirstOrientationAction();
                 if (wasFight && !fightNow && !threatHold)
                     followUpTrigger = "The fight is over: no active enemies are left on the map right now. Secure rescue and urgent treatment, then undraft idle fighters, capture downed " +
                                       "enemies worth recruiting (if there is a prison bed), allow the loot, repair and rebuild, and put everyone back to work.";
