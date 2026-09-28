@@ -16,6 +16,8 @@ namespace Rimling.Core
         static GameComponent_Rimling component;
         static int generation = -1;
         static int Tick => Find.TickManager?.TicksGame ?? 0;
+        // Order outcomes enter the saved event inbox only for a running autopilot; chat turns query order status themselves.
+        static bool Inbox => component != null && Rimling.Brain.BrainModule.Service?.Modes.AutopilotRunning == true;
 
         static void Refresh()
         {
@@ -71,7 +73,7 @@ namespace Rimling.Core
             string old = o.Status;
             o.Status = status; o.Reason = reason; o.UpdatedTick = Tick;
             SessionLog.Write("pawn_order_status", x => x.Set("oldStatus", old).Set("newStatus", status).Set("data", Data(o)));
-            if (component != null)
+            if (Inbox)
                 Rimling.Brain.ColonyOperations.Enqueue(component, "native-order:" + o.Id,
                     "Order " + o.Id + " " + o.Action + ": " + status + ". " + reason, o.MapId, status == "blocked" || status == "unknown" ? 2 : 1);
         }
@@ -149,7 +151,7 @@ namespace Rimling.Core
         {
             parent.UpdatedTick = Tick;
             SessionLog.Write("pawn_order_followup", x => x.Set("parent", parent.Id).Set("child", parent.FollowUpOrderId).Set("status", parent.FollowUpState));
-            if (component != null && parent.FollowUpState != "pending after successful equip")
+            if (Inbox && parent.FollowUpState != "pending after successful equip")
                 Rimling.Brain.ColonyOperations.Enqueue(component, "native-order-followup:" + parent.Id,
                     "Order " + parent.Id + " follow-up: " + parent.FollowUpState, parent.MapId, parent.FollowUpState?.StartsWith("blocked") == true ? 2 : 1);
         }

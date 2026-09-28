@@ -34,15 +34,26 @@ namespace Rimling.Tools.Colony
             }
             return result;
         }
-        public static JsonValue Summary(Map map)
+        // Counts per kind plus at most 5 working non-human actors; colonists are listed by get_overview itself.
+        // detail lists every actor (get_overview workforce_detail) - one row each would push the overview past model limits.
+        public static JsonValue Summary(Map map, bool detail = false)
         {
-            var actors = JsonValue.NewArray();
-            foreach (var p in map.mapPawns.AllPawnsSpawned.Where(p => p.Faction == Faction.OfPlayer && !p.Dead))
-                actors.Add(JsonValue.NewObject().Set("id", p.ThingID).Set("def", p.def.defName).Set("humanlike", p.RaceProps.Humanlike)
-                    .Set("mechanoid", p.RaceProps.IsMechanoid).Set("downed", p.Downed).Set("drafted", p.Drafted)
-                    .Set("observed_work", p.CurJob?.workGiverDef?.workType?.defName ?? "unknown")
-                    .Set("priority_settings", p.workSettings != null));
-            return JsonValue.NewObject().Set("actors", actors).Set("registered_adapters", JsonValue.ArrayOf(providers.Keys))
+            var pawns = map.mapPawns.AllPawnsSpawned.Where(p => p.Faction == Faction.OfPlayer && !p.Dead).ToList();
+            JsonValue Row(Pawn p) => JsonValue.NewObject().Set("id", p.ThingID).Set("def", p.def.defName).Set("humanlike", p.RaceProps.Humanlike)
+                .Set("mechanoid", p.RaceProps.IsMechanoid).Set("downed", p.Downed).Set("drafted", p.Drafted)
+                .Set("observed_work", p.CurJob?.workGiverDef?.workType?.defName ?? "unknown")
+                .Set("priority_settings", p.workSettings != null);
+            var o = JsonValue.NewObject()
+                .Set("humanlike", pawns.Count(p => p.RaceProps.Humanlike)).Set("mechanoids", pawns.Count(p => p.RaceProps.IsMechanoid))
+                .Set("animals", pawns.Count(p => p.RaceProps.Animal))
+                .Set("with_priorities", pawns.Count(p => p.workSettings != null))
+                .Set("observed_working", pawns.Count(p => p.CurJob?.workGiverDef?.workType != null));
+            var working = pawns.Where(p => !p.RaceProps.Humanlike && p.CurJob?.workGiverDef?.workType != null).ToList();
+            var rows = JsonValue.NewArray();
+            foreach (var p in detail ? pawns : working.Take(5)) rows.Add(Row(p));
+            o.Set(detail ? "actors" : "nonhuman_working", rows);
+            if (!detail && working.Count > 5) o.Set("nonhuman_working_not_listed", working.Count - 5);
+            return o.Set("registered_adapters", JsonValue.ArrayOf(providers.Keys))
                 .Set("uncertainty", "Unconfigured robot work modes, hauling animals and autonomous buildings may add capacity. Estimates are advice, not hard placement limits. Inspect native jobs and actual production.");
         }
     }

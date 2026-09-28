@@ -278,12 +278,14 @@ namespace Rimling.Brain
         public static bool QuietUntil;         // the model asked to skip regular cycles until a wake-up fires
         public static float QuietSeconds;      // how long the quiet phase already lasts (max 15 min)
         static float checkAccum;
-        public static void Reset() { checkAccum = 0; QuietUntil = false; QuietSeconds = 0; }
+        static bool legacyBound;
+        public static void Reset() { checkAccum = 0; QuietUntil = false; QuietSeconds = 0; legacyBound = false; }
 
         // Returns the trigger text of the first due wake-up (and removes it), or null.
         public static string Poll(GameComponent_Rimling comp, float dt, bool unpaused)
         {
             if (comp == null || comp.wakeups == null || comp.wakeups.Count == 0) { QuietUntil = false; return null; }
+            if (!legacyBound) { legacyBound = true; BindLegacy(comp); }
             if (unpaused)
                 foreach (var w in comp.wakeups) if (w.secondsLeft > 0) w.secondsLeft = Math.Max(0.01f, w.secondsLeft - dt);
             checkAccum += dt;
@@ -299,7 +301,8 @@ namespace Rimling.Brain
                 else if (!string.IsNullOrEmpty(w.conditionsJson) && Check(w, out string met)) why = met;
                 if (why == null) continue;
                 comp.wakeups.Remove(w);
-                ColonyOperations.Enqueue(comp, "wakeup:" + w.id, (w.reason ?? "") + " (" + why + ")", w.mapId, 1);
+                // The WAKEUP trigger itself delivers this; the inbox only keeps it listed for that turn.
+                ColonyOperations.MarkDelivered(ColonyOperations.Enqueue(comp, "wakeup:" + w.id, (w.reason ?? "") + " (" + why + ")", w.mapId, 1), "wakeup_trigger");
                 QuietUntil = false;
                 QuietSeconds = 0f;
                 return "WAKEUP w" + w.id + " (" + why + ")" + (string.IsNullOrEmpty(w.reason) ? "" : ": you wanted to " + w.reason);
@@ -330,6 +333,32 @@ namespace Rimling.Brain
                     break;
             }
             return null;
+        }
+
+        // Saves from before bound conditions hold construction_done without sites or research_done without def; those
+        // never fire now. Bind them once to the current project/sites of their map. Nothing left to bind means the
+        // old condition (no pending construction / no current project) already holds, so it fires as it used to.
+        static void BindLegacy(GameComponent_Rimling comp)
+        {
+            foreach (var w in comp.wakeups)
+            {
+                var arr = JsonValue.ParseOrNull(w.conditionsJson);
+                if (arr == null || !arr.IsArray) continue;
+                var map = w.mapId < 0 ? Find.CurrentMap : Find.Maps.FirstOrDefault(m => m.uniqueID == w.mapId);
+                bool changed = false;
+                foreach (var c in arr.Arr)
+                {
+                    string type = c?.GetString("type");
+                    if (!(type == "construction_done" && c["sites"]?.IsArray != true) && !(type == "research_done" && string.IsNullOrEmpty(c.GetString("def")))) continue;
+                    changed = true;
+                    string err = null;
+                    try { err = Bind(c, map); } catch (Exception e) { err = e.GetType().Name; }
+                    if (err != null) c.Set("legacy_done", true);
+                }
+                if (!changed) continue;
+                w.conditionsJson = arr.ToJson();
+                if (w.mapId < 0 && map != null) w.mapId = map.uniqueID;
+            }
         }
 
         // Bind a condition to the actual project/map/build sites NOW. A later auto-selected research
@@ -428,6 +457,7 @@ namespace Rimling.Brain
                     return Colonists(map).Any(p => Matches(p, pawn) && !p.Drafted && p.mindState != null && p.mindState.IsIdle);
                 case "construction_done":
                 {
+                    if (c.GetBool("legacy_done")) return true; // see BindLegacy
                     var sites = c["sites"];
                     if (sites?.IsArray != true || sites.Arr.Count == 0) return false; // legacy unbound outcome is unknown
                     return sites.Arr.All(site =>
@@ -439,6 +469,7 @@ namespace Rimling.Brain
                 case "research_done":
                 {
                     var rm = Find.ResearchManager;
+                    if (c.GetBool("legacy_done")) return true; // see BindLegacy
                     if (!string.IsNullOrEmpty(def)) { var p = FindResearch(def); return p != null && p.IsFinished; }
                     return false; // legacy unbound research is unknown, never infer completion from an empty queue
                 }

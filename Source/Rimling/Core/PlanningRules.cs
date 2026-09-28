@@ -29,7 +29,7 @@ namespace Rimling.Core
                 bool changed = existing.text != text || severity > existing.severity;
                 existing.count++; existing.lastTick = tick; existing.text = text;
                 existing.severity = System.Math.Max(existing.severity, severity);
-                if (changed) existing.deliveredTick = -1; // only new evidence re-wakes, not recurring identical telemetry
+                if (changed) { existing.deliveredTick = -1; existing.shownTurns = 0; } // only new evidence re-wakes, not recurring identical telemetry
                 return existing;
             }
             if (events.Count >= 512) events.RemoveAll(e => e.acknowledged);
@@ -42,6 +42,34 @@ namespace Rimling.Core
             var item = new SavedAgentEvent { id = ++sequence, key = key, text = text, mapId = map, severity = severity, firstTick = tick, lastTick = tick };
             events.Add(item);
             return item;
+        }
+
+        // Prompt and list order: most severe first, newest first within a severity.
+        public static IEnumerable<SavedAgentEvent> Open(IEnumerable<SavedAgentEvent> events) =>
+            (events ?? Enumerable.Empty<SavedAgentEvent>()).Where(e => !e.acknowledged)
+                .OrderByDescending(e => e.severity).ThenByDescending(e => e.lastTick).ThenByDescending(e => e.id);
+
+        // Highest severity no autopilot turn has received yet (-1 = nothing new).
+        public static int PendingSeverity(IEnumerable<SavedAgentEvent> events) =>
+            (events ?? Enumerable.Empty<SavedAgentEvent>()).Where(e => !e.acknowledged && e.deliveredTick < 0).Select(e => e.severity).DefaultIfEmpty(-1).Max();
+
+        // Every autopilot turn lists open events in its context. Only important news (severity >= 2) wakes a turn
+        // before the regular cycle, and only after a settle window, at most once per cycle interval and, unless
+        // critical, not during a quiet period the model requested.
+        public const float InboxSettleSeconds = 1.5f;
+        public static bool InboxWakeDue(int pendingSeverity, float idleSeconds, float sinceLastInboxWake, float cycleSeconds, bool quiet) =>
+            pendingSeverity >= 2 && idleSeconds >= InboxSettleSeconds && sinceLastInboxWake >= cycleSeconds && (!quiet || pendingSeverity >= 3);
+
+        // Delivered events are reports, not live state. After an autopilot turn listed one and that turn ended, it is
+        // acknowledged once game time moved on by a recheck period, or when a second turn listed it (paused game).
+        public static List<SavedAgentEvent> AutoAcknowledge(List<SavedAgentEvent> events, int tick, int recheckTicks, bool turnActive)
+        {
+            var done = new List<SavedAgentEvent>();
+            if (turnActive || events == null) return done;
+            foreach (var e in events)
+                if (!e.acknowledged && e.deliveredTick >= 0 && e.shownTurns > 0 && (e.shownTurns >= 2 || tick - e.deliveredTick >= recheckTicks))
+                { e.acknowledged = true; done.Add(e); }
+            return done;
         }
     }
 }

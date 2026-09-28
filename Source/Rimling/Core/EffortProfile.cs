@@ -17,6 +17,8 @@ namespace Rimling.Core
         public int HistoryCharacters { get; private set; }
         public int HistoryTurns => Math.Min(120, HistoryCharacters / 1000);
         public float WakeIntervalSeconds { get; private set; }
+        // Faster periodic cycles mostly multiplied review turns and cost; urgent events wake Rimling sooner anyway.
+        public const float MinWakeIntervalSeconds = 20f;
         public int PlannedRecheckTicks { get; private set; }
         // Largest single tool result handed to the model before it is turned into a cursor stub (about a quarter of the context in tokens).
         public int ResultChars => Math.Max(12000, Math.Min(80000, ContextTokens / 2));
@@ -50,7 +52,7 @@ namespace Rimling.Core
                 IdleSeconds = new[] { 180, 300, 600, 900 }[rank],
                 RepeatedRoundTolerance = new[] { 3, 5, 8, 12 }[rank],
                 HistoryCharacters = new[] { 16000, 32000, 64000, 96000 }[rank],
-                WakeIntervalSeconds = new[] { 60f, 30f, 12f, 5f }[rank],
+                WakeIntervalSeconds = new[] { 60f, 30f, 20f, 20f }[rank],
                 PlannedRecheckTicks = new[] { 5000, 2500, 1250, 600 }[rank]
             };
         }

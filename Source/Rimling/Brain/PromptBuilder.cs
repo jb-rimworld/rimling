@@ -168,7 +168,7 @@ namespace Rimling.Brain
             try
             {
                 sb.Append(ToolCatalog.PromptSummary(Find.CurrentMap));
-                sb.Append(ColonyOperations.Context(store?.Component));
+                sb.Append(ColonyOperations.Context(store?.Component, autopilotTurn));
             }
             catch (Exception e) { BrainLog.Exception("ctx capabilities/tasks", e); }
             var s = RimlingMod.Settings;

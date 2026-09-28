@@ -308,7 +308,9 @@ namespace Rimling.Core
             Scribe_Values.Look(ref randomMinutes, "randomMinutes", 12f);
             Scribe_Values.Look(ref autopilotSeconds, "autopilotSeconds", 90f);
             Scribe_Values.Look(ref agentEffort, "agentEffort", "medium");
-            Scribe_Values.Look(ref autopilotEffortCadence, "autopilotEffortCadence", true);
+            // A file without this key predates the effort cadence: keep the player's own autopilotSeconds. Fresh installs
+            // start from the field default (true); forceSave keeps "true" in the file from now on.
+            Scribe_Values.Look(ref autopilotEffortCadence, "autopilotEffortCadence", false, forceSave: true);
             Scribe_Values.Look(ref customContextTokens, "customContextTokens", 65536);
             Scribe_Values.Look(ref customMaxOutputTokens, "customMaxOutputTokens", 16384);
             Scribe_Values.Look(ref customReasoningParameter, "customReasoningParameter", "");
