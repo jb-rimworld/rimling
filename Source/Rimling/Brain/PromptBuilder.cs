@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using HarmonyLib;
 using Rimling.Core;
@@ -478,6 +479,14 @@ namespace Rimling.Brain
                 if (check != null) sb.Append("\n[FOCUSED OUTCOME CHECK] ").Append(check);
             }
             AppendAlertDetails(sb);
+            try
+            {
+                var live = Find.LetterStack?.LettersListForReading;
+                if (live != null && live.Count > 0)
+                    sb.Append("\n- Open letters (close the ones you handled with dismiss_letters): ")
+                      .Append(string.Join("; ", live.Where(l => l != null).Take(10).Select(l => l.ID + " " + BrainText.OneLine(l.Label.Resolve().StripTags(), 50)).ToArray())).Append('.');
+            }
+            catch { }
             var comp = BrainModule.Service?.Store?.Component;
             string wk = AutopilotTools.ContextLine(comp);
             if (wk != null) sb.Append("\n- ").Append(BrainText.Trunc(wk, 600));

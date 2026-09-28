@@ -219,6 +219,13 @@ namespace Rimling.UI
             bool cheats = s.autopilotAllowCheats;
             l.CheckboxLabeled(T("Rimling.UI.Behaviour.AutopilotCheats"), ref cheats, T("Rimling.UI.Behaviour.AutopilotCheatsTip"));
             if (cheats != s.autopilotAllowCheats) { s.autopilotAllowCheats = cheats; SettingsApplier.MarkSave(); }
+            SubHeader(l, T("Rimling.UI.Behaviour.ResearchTitle"));
+            bool rp = s.researchPopupToLetter; l.CheckboxLabeled(T("Rimling.UI.Behaviour.ResearchPopup"), ref rp);
+            if (rp != s.researchPopupToLetter) { s.researchPopupToLetter = rp; SettingsApplier.MarkSave(); }
+            bool ra = s.researchAutoPick; l.CheckboxLabeled(T("Rimling.UI.Behaviour.ResearchAutoPick"), ref ra);
+            if (ra != s.researchAutoPick) { s.researchAutoPick = ra; SettingsApplier.MarkSave(); }
+            bool rq = s.researchQueueUi; l.CheckboxLabeled(T("Rimling.UI.Behaviour.ResearchQueueUi"), ref rq);
+            if (rq != s.researchQueueUi) { s.researchQueueUi = rq; SettingsApplier.MarkSave(); }
             s.autopilotSaveMinutes = FloatSlider(l, s.autopilotSaveMinutes <= 0f ? T("Rimling.UI.Behaviour.AutopilotSaveOff") : T("Rimling.UI.Behaviour.AutopilotSave", Mathf.RoundToInt(s.autopilotSaveMinutes)), s.autopilotSaveMinutes, 0f, 120f, 5f);
             s.autopilotCapUsdPerHour = FloatSlider(l, T("Rimling.UI.Behaviour.AutopilotCap", FormatDollars(s.autopilotCapUsdPerHour)), s.autopilotCapUsdPerHour, 0.05f, 5f, 0.05f);
             Note(l, T("Rimling.UI.Behaviour.AutopilotNote"));

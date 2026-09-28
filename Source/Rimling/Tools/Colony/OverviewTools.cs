@@ -59,6 +59,22 @@ namespace Rimling.Tools.Colony
                 Mutates = false,
                 Execute = (ctx, a) => Letters(a)
             });
+
+            ToolRegistry.Register(new ToolDef
+            {
+                Name = "dismiss_letters",
+                Category = Category,
+                Description = "Close letters (envelopes on the right) you have read and handled, like right-clicking them, so they are not handled twice. " +
+                              "ids from get_letters, or \"all\" for every dismissable letter. Letters that still need a choice (some quests, requests) " +
+                              "cannot be dismissed and are skipped; closed letters stay readable in the archive (get_letters include_archive).",
+                ParametersSchema = Schema.Object()
+                    .Prop("letters", Schema.Array(Schema.String("Letter id from get_letters, or \"all\"."), "Letters to close.", 40), true)
+                    .ToJson(),
+                Tier = ToolTier.Help,
+                Scope = ToolScope.InGame,
+                Mutates = true,
+                Execute = (ctx, a) => Dismiss(a)
+            });
         }
 
         // ---------------- shared bits (also used by get_screen/overview) ----------------
@@ -262,6 +278,31 @@ namespace Rimling.Tools.Colony
         }
 
         // ---------------- get_letters ----------------
+        static ToolResult Dismiss(JsonValue a)
+        {
+            var want = a.GetStringList("letters") ?? new List<string>();
+            if (want.Count == 0) return ToolResult.Fail("invalid_args", "letters is required (ids or \"all\").");
+            bool all = want.Any(w => string.Equals(w.Trim(), "all", StringComparison.OrdinalIgnoreCase));
+            var live = Find.LetterStack.LettersListForReading.ToList();
+            int closed = 0; var skipped = new List<string>(); var labels = new List<string>();
+            foreach (var l in live)
+            {
+                if (l == null) continue;
+                if (!all && !want.Any(w => w.Trim() == l.ID.ToString())) continue;
+                bool can = true;
+                try { can = l.CanDismissWithRightClick; } catch { }
+                if (!can) { skipped.Add(Strip(l.Label.Resolve())); continue; }
+                Find.LetterStack.RemoveLetter(l);
+                labels.Add(Strip(l.Label.Resolve()));
+                closed++;
+            }
+            var r = closed == 0 && skipped.Count == 0
+                ? ToolResult.Success("No matching open letters.")
+                : ToolResult.Success("Closed " + closed + " letter(s)" + (skipped.Count > 0 ? "; still need a decision: " + string.Join(", ", skipped.ToArray()) : "") + ".");
+            if (closed > 0) r.WithChange(Tx("ChangeLettersClosed", closed));
+            return r;
+        }
+
         static ToolResult Letters(JsonValue a)
         {
             if (!RequireMap(out var map, out var fail)) return fail;

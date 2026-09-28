@@ -23,3 +23,14 @@
   <Rimling.Auto3.BedChanged>Bed for {0}: {1}</Rimling.Auto3.BedChanged>
   <Rimling.Auto3.BedUnassigned>Bed assignment removed for {0}</Rimling.Auto3.BedUnassigned>
 </LanguageData>
+  <Rimling.Research.NextQueued>Next in Rimling's research queue: {0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>Research queue (Shift+click a project, max {0}):</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>(empty)</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>Research queue: {0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>Set the research queue</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>Closed {0} letter(s)</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>Research (always on, also without autopilot)</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>Research finished: letter instead of a pausing window</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>Nothing being researched: start the cheapest project automatically</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>Research queue with Shift+click in the Research tab (up to 5)</Rimling.UI.Behaviour.ResearchQueueUi>
+</LanguageData>

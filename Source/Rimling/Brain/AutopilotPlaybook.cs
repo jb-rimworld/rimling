@@ -103,6 +103,10 @@ WIKI (get_info_wiki)
 - The offline wiki is optional: only after simulation is running and no acute danger/major break needs action, ask one precise question about the largest observed bottleneck. Keep one short applicable finding and one resulting decision; live colony/CE/mod state wins. Never delay a first useful action, combat or medical care for reading.
 - Default to at most one lookup in a calm turn and four per run; reuse cached results and keep at most one short verified finding in the notebook.
 
+LETTERS AND RESEARCH
+- Read new letters (get_letters), act on them once, then close them with dismiss_letters so the same event is not handled twice.
+- Keep research running: set_research with a queue of up to 5 projects in a sensible order (the next one starts automatically).
+
 MODS
 - [CONTEXT] tells how many mods run and which ones Rimling knows. Use list_mods / get_mod_info for large mods (their guide tells what
   they add and how to use them) and note the useful ones in your notebook. Mod benches, buildings, research and settings work with

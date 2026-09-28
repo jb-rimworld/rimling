@@ -39,14 +39,21 @@ namespace Rimling.Tools.Colony
                 Name = "set_research",
                 Category = Category,
                 Description = "Start researching a project (like pressing 'Research' in the Research tab). Only projects that can start now are accepted; " +
-                              "the error explains what is missing otherwise. Progress on the previous project is kept.",
+                              "the error explains what is missing otherwise. Progress on the previous project is kept. queue: up to 5 projects that start one after " +
+                              "another when the current one finishes (replaces the queue; [] clears it; a queued project may wait for its prerequisites). " +
+                              "Plan a sensible order so research never stalls.",
                 ParametersSchema = Schema.Object()
-                    .Prop("project", Schema.String("defName (preferred, from get_research) or name of the research project."), true)
+                    .Prop("project", Schema.String("defName (preferred, from get_research) or name of the research project to start now."))
+                    .Prop("queue", Schema.Array(Schema.String("Project defName or name."), "Projects to research next, in order (max 5).", 5))
                     .ToJson(),
                 Tier = ToolTier.Help,
                 Scope = ToolScope.InGame,
                 Mutates = true,
-                Preview = (ctx, a) => { var err = Plan(a, out var proj, out _); return PreviewOrProblem(err, () => Tx("PreviewResearch", Strip(proj.LabelCap))); },
+                Preview = (ctx, a) =>
+                {
+                    if (string.IsNullOrEmpty(a.GetString("project"))) return Tx("PreviewResearchQueue");
+                    var err = Plan(a, out var proj, out _); return PreviewOrProblem(err, () => Tx("PreviewResearch", Strip(proj.LabelCap)));
+                },
                 Execute = (ctx, a) => SetResearch(a)
             });
         }
@@ -150,7 +157,7 @@ namespace Rimling.Tools.Colony
                 data["blocked"] = bl;
             }
             string text = (cur != null ? "Researching " + Strip(cur.LabelCap) + " (" + Pct(cur.ProgressPercent) + "%). " : "Nothing is being researched. ") +
-                          available.Count + " projects can be started" + (string.IsNullOrEmpty(filter) ? "" : " matching '" + filter + "'") + ".";
+                          available.Count + " projects can be started" + (string.IsNullOrEmpty(filter) ? "" : " matching '" + filter + "'") + ". Queue: " + Rimling.Core.ResearchAssist.Describe() + ".";
             return ToolResult.Success(text, data);
         }
 
@@ -169,7 +176,43 @@ namespace Rimling.Tools.Colony
             return null;
         }
 
+        static ToolResult SetQueue(JsonValue a, out string text)
+        {
+            text = null;
+            var list = a?["queue"];
+            if (list == null || !list.IsArray) return null;
+            var q = Rimling.Core.ResearchAssist.Queue;
+            if (q == null) return ToolResult.Fail("unavailable", "Needs a loaded game.");
+            var names = new List<string>();
+            foreach (var v in list.Arr)
+            {
+                var p = Refs.FindDef<ResearchProjectDef>(v.AsString(""), r => r.baseCost > 0f, out var err, "research project");
+                if (p == null) return NotFound(err + " Use get_research to see project defNames.");
+                if (p.IsFinished) continue;
+                if (!names.Contains(p.defName)) names.Add(p.defName);
+                if (names.Count >= Rimling.Core.ResearchAssist.MaxQueue) break;
+            }
+            var old = new List<string>(q);
+            q.Clear(); q.AddRange(names);
+            text = "Research queue: " + Rimling.Core.ResearchAssist.Describe() + ".";
+            var r = ToolResult.Success(text);
+            r.WithChange(Tx("ChangeResearchQueue", Rimling.Core.ResearchAssist.Describe()));
+            r.WithUndo(() => { var qq = Rimling.Core.ResearchAssist.Queue; if (qq != null) { qq.Clear(); qq.AddRange(old); } }, Tx("UndoRestore"));
+            return r;
+        }
+
         static ToolResult SetResearch(JsonValue a)
+        {
+            bool hasProject = !string.IsNullOrEmpty(a?.GetString("project"));
+            var qr = SetQueue(a, out _);
+            if (qr != null && (!qr.Ok || !hasProject)) return qr;
+            if (!hasProject) return Invalid("Give project and/or queue.");
+            var res = SetResearchNow(a);
+            if (qr != null && res.Ok) { res.Text += " " + qr.Text; foreach (var c in qr.Changes) res.WithChange(c); }
+            return res;
+        }
+
+        static ToolResult SetResearchNow(JsonValue a)
         {
             var err = Plan(a, out var proj, out _);
             if (err != null) return err;
