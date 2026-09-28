@@ -217,7 +217,7 @@ namespace Rimling.UI
             var profile = EffortProfile.ForSettings(s);
             Note(l, T("Rimling.UI.Behaviour.EffectiveEffort", profile.Level, profile.WakeIntervalSeconds));
             if (!s.autopilotEffortCadence)
-                s.autopilotSeconds = FloatSlider(l, T("Rimling.UI.Behaviour.AutopilotSeconds", Mathf.RoundToInt(s.autopilotSeconds)), s.autopilotSeconds, 5f, 900f, 5f);
+                s.autopilotSeconds = FloatSlider(l, T("Rimling.UI.Behaviour.AutopilotSeconds", Mathf.RoundToInt(s.autopilotSeconds)), s.autopilotSeconds, EffortProfile.MinWakeIntervalSeconds, 900f, 5f);
             bool pause = s.autopilotPauseOnThreat;
             l.CheckboxLabeled(T("Rimling.UI.Behaviour.AutopilotPause"), ref pause);
             if (pause != s.autopilotPauseOnThreat) { s.autopilotPauseOnThreat = pause; SettingsApplier.MarkSave(); }

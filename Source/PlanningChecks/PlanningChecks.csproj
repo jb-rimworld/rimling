@@ -3,5 +3,6 @@
   <ItemGroup>
     <Compile Include="../Rimling/Core/PlanningRules.cs" Link="PlanningRules.cs" />
     <Compile Include="../Rimling/Core/SavedOperation.cs" Link="SavedOperation.cs" />
+    <Compile Include="../Rimling/Core/XmlSafe.cs" Link="XmlSafe.cs" />
   </ItemGroup>
 </Project>

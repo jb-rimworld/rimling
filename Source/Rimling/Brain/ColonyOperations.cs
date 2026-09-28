@@ -55,7 +55,7 @@ namespace Rimling.Brain
             }
             if (action == "events")
             {
-                var all = c.agentEvents.Where(e => !e.acknowledged).OrderByDescending(e => e.severity).ThenBy(e => e.id).ToList();
+                var all = PlanningRules.Open(c.agentEvents).ToList();
                 return ToolResult.NoChange("Pending events (delivered is not acknowledged).", Page(all.Skip(offset).Take(limit).Select(EventJson), all.Count, offset, limit));
             }
             if (action == "ack")
@@ -75,7 +75,7 @@ namespace Rimling.Brain
             }
             if (action == "add")
             {
-                string title = BrainText.OneLine(a.GetString("title"), 300);
+                string title = XmlSafe.Clean(BrainText.OneLine(a.GetString("title"), 300));
                 if (string.IsNullOrWhiteSpace(title)) return ToolResult.Fail("invalid_args", "title is required.");
                 var map = ctx?.Map ?? Find.CurrentMap;
                 if (a.Has("map_id")) map = Find.Maps.FirstOrDefault(m => m.uniqueID == a.GetInt("map_id"));
@@ -91,7 +91,7 @@ namespace Rimling.Brain
                 err = ValidateReservations(c, reservations, map);
                 if (err != null) return ToolResult.Fail("blocked", err);
                 var task = new SavedOperation { id = "task-" + (++c.operationSeq), title = title, mapId = map.uniqueID,
-                    predicates = predicates.ToJson(), reservations = reservations.ToJson(), dependencies = deps,
+                    predicates = XmlSafe.Clean(predicates.ToJson()), reservations = XmlSafe.Clean(reservations.ToJson()), dependencies = deps,
                     createdTick = Tick, updatedTick = Tick, nextCheckTick = Tick + RecheckTicks,
                     dueTick = a.GetInt("due_tick", -1), provenance = (ctx?.Caller.ToString() ?? "unknown") + ":turn-" + (ctx?.Turn?.TurnId ?? 0) };
                 c.operations.Add(task);
@@ -111,7 +111,7 @@ namespace Rimling.Brain
             string state = a.GetString("status") ?? t.status;
             if (!new[] { "planned", "ready", "running", "waiting", "blocked", "superseded" }.Contains(state))
                 return ToolResult.Fail("invalid_args", "Completion requires check with observed success predicates.");
-            if (a.Has("blocker")) t.blocker = BrainText.OneLine(a.GetString("blocker"), 500);
+            if (a.Has("blocker")) t.blocker = XmlSafe.Clean(BrainText.OneLine(a.GetString("blocker"), 500));
             t.status = state; t.updatedTick = Tick;
             if (a.Has("due_tick")) t.dueTick = a.GetInt("due_tick", -1);
             Log(t, "updated");
@@ -152,13 +152,17 @@ namespace Rimling.Brain
                         if (DefDatabase<ResearchProjectDef>.GetNamedSilentFail(p.GetString("def") ?? "") == null) return "research_done needs a real research def.";
                         break;
                     case "item_count":
-                        if (DefDatabase<ThingDef>.GetNamedSilentFail(p.GetString("def") ?? "") == null || p.GetDouble("value", -1) < 0) return "item_count needs a real def and non-negative value.";
+                        if (DefDatabase<ThingDef>.GetNamedSilentFail(p.GetString("def") ?? "") == null || p.GetDouble("value", 0) <= 0) return "item_count needs a real def and a positive value.";
                         break;
                     case "pawn_safe": case "pawn_tended":
                         if (!map.mapPawns.AllPawnsSpawned.Any(x => x.ThingID == p.GetString("pawn"))) return kind + " needs a spawned pawn ThingID on this map.";
-                        break;
+                        continue;
                     default: return "Unsupported success predicate: " + kind;
                 }
+                // An outcome that already holds proves no work; the next check would complete the task at once.
+                bool already = false; string now = "";
+                try { already = Eval(p, map, out now, out _); } catch { }
+                if (already) return kind + " is already satisfied (" + now + "). Drop it or choose an outcome that still needs work.";
             }
             return null;
         }
@@ -190,10 +194,13 @@ namespace Rimling.Brain
         public static void Poll(GameComponent_Rimling c)
         {
             if (c == null) return;
+            foreach (var e in PlanningRules.AutoAcknowledge(c.agentEvents, Tick, RecheckTicks, AutopilotState.ActiveTurnId != 0))
+                SessionLog.Write("agent_event_ack", o => o.Set("event", e.id).Set("turn", 0).Set("reason", "listed_to_ended_turn"));
             foreach (var t in c.operations.Where(x => !x.Terminal && x.nextCheckTick <= Tick).ToList())
             {
-                string before = t.status + "|" + t.evidence + "|" + t.blocker; Check(c, t);
-                if (before != t.status + "|" + t.evidence + "|" + t.blocker)
+                // Status or blocker changes are news; changing counts in the evidence show in the task list instead.
+                string before = t.status + "|" + t.blocker; Check(c, t);
+                if (before != t.status + "|" + t.blocker)
                     Enqueue(c, "operation:" + t.id, t.title + ": " + t.status + ". " + t.evidence, t.mapId, t.status == "blocked" ? 2 : 1);
             }
         }
@@ -209,51 +216,73 @@ namespace Rimling.Brain
             var predicates = JsonValue.ParseOrNull(t.predicates);
             if (predicates?.IsArray != true || predicates.Arr.Count == 0)
             { t.evidence = "No automatic success predicate. Inspect the outcome; accepted orders are not completion."; Log(t, "checked"); return; }
-            var states = new List<string>(); var satisfied = new List<bool?>();
+            var states = new List<string>(); var satisfied = new List<bool?>(); bool unreachable = false;
             foreach (var p in predicates.Arr)
             {
-                bool ok = false; string kind = p.GetString("type"), detail = "";
-                try
-                {
-                    switch (kind)
-                    {
-                        case "building_at":
-                            var cell = new IntVec3(p.GetInt("x"), 0, p.GetInt("z"));
-                            ok = cell.InBounds(map) && cell.GetThingList(map).Any(x => x is Building && x.Faction == Faction.OfPlayer && x.def.defName == p.GetString("def"));
-                            detail = p.GetString("def") + " at " + cell; break;
-                        case "research_done": ok = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(p.GetString("def"))?.IsFinished == true; detail = p.GetString("def"); break;
-                        case "item_count":
-                            var def = DefDatabase<ThingDef>.GetNamedSilentFail(p.GetString("def"));
-                            int n = def == null ? 0 : map.listerThings.ThingsOfDef(def).Where(x => !x.IsForbidden(Faction.OfPlayer) && !x.Position.Fogged(map)).Sum(x => x.stackCount);
-                            ok = def != null && n >= p.GetDouble("value"); detail = n + "/" + p.GetDouble("value") + " " + p.GetString("def"); break;
-                        case "pawn_safe": case "pawn_tended":
-                            var pawn = map.mapPawns.AllPawnsSpawned.FirstOrDefault(x => x.ThingID == p.GetString("pawn"));
-                            ok = pawn != null && !pawn.Dead && !pawn.Downed && !pawn.InMentalState && !pawn.IsBurning()
-                                && pawn.health != null && pawn.health.hediffSet.BleedRateTotal <= 0
-                                && !GenHostility.AnyHostileActiveThreatTo(map, Faction.OfPlayer, out _);
-                            if (kind == "pawn_tended") ok = pawn != null && !pawn.Dead && pawn.health != null && !pawn.health.HasHediffsNeedingTend() && pawn.health.hediffSet.BleedRateTotal <= 0;
-                            detail = p.GetString("pawn") + (pawn == null ? " missing (unknown)" : pawn.Dead ? " dead (failure)" : " observed"); break;
-                    }
-                }
+                bool ok = false, failed = false; string kind = p.GetString("type"), detail = "";
+                try { ok = Eval(p, map, out detail, out failed); }
                 catch (Exception e) { detail = "unknown: " + e.GetType().Name; }
+                unreachable |= failed;
                 satisfied.Add(ok); states.Add(kind + ": " + (ok ? "satisfied " : "pending ") + detail);
             }
-            t.evidence = string.Join("; ", states);
+            t.evidence = XmlSafe.Clean(string.Join("; ", states));
             t.status = PlanningRules.Outcome(t.status, satisfied, true, true, Tick, t.dueTick);
             if (t.status == "completed") t.blocker = "";
+            else if (unreachable) { t.status = "blocked"; t.blocker = "A required pawn died; this outcome can no longer be reached. Cancel or replace the task."; }
             else if (t.status == "blocked" && t.dueTick >= 0 && Tick >= t.dueTick) t.blocker = "Due tick passed without verified completion; revise plan or due tick.";
             Log(t, "checked");
         }
 
-        public static void Enqueue(GameComponent_Rimling c, string key, string message, int mapId, int severity)
+        // One success predicate against live state. failed: the outcome can no longer be reached (the pawn died).
+        static bool Eval(JsonValue p, Map map, out string detail, out bool failed)
         {
-            if (c == null) return;
-            var e = PlanningRules.Enqueue(c.agentEvents, ref c.agentEventSeq, key, BrainText.OneLine(message, 1200), mapId, severity, Tick, out var overflow);
-            if (overflow != null) SessionLog.Write("agent_event_overflow", o => o.Set("event", EventJson(overflow)).Set("incoming_kind", key));
-            SessionLog.Write("agent_event", o => o.Set("event", EventJson(e)));
+            bool ok = false; failed = false; detail = "";
+            string kind = p.GetString("type");
+            switch (kind)
+            {
+                case "building_at":
+                    var cell = new IntVec3(p.GetInt("x"), 0, p.GetInt("z"));
+                    ok = cell.InBounds(map) && cell.GetThingList(map).Any(x => x is Building && x.Faction == Faction.OfPlayer && x.def.defName == p.GetString("def"));
+                    detail = p.GetString("def") + " at " + cell; break;
+                case "research_done": ok = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(p.GetString("def"))?.IsFinished == true; detail = p.GetString("def"); break;
+                case "item_count":
+                    var def = DefDatabase<ThingDef>.GetNamedSilentFail(p.GetString("def"));
+                    int n = def == null ? 0 : map.listerThings.ThingsOfDef(def).Where(x => !x.IsForbidden(Faction.OfPlayer) && !x.Position.Fogged(map)).Sum(x => x.stackCount);
+                    ok = def != null && n >= p.GetDouble("value"); detail = n + "/" + p.GetDouble("value") + " " + p.GetString("def"); break;
+                case "pawn_safe": case "pawn_tended":
+                    string id = p.GetString("pawn");
+                    var pawn = map.mapPawns.AllPawnsSpawned.FirstOrDefault(x => x.ThingID == id);
+                    // A dead pawn is no longer spawned: look among all pawns so a death fails the task instead of waiting forever.
+                    failed = pawn == null && PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead.Any(x => x != null && x.Dead && x.ThingID == id);
+                    ok = pawn != null && !pawn.Dead && !pawn.Downed && !pawn.InMentalState && !pawn.IsBurning()
+                        && pawn.health != null && pawn.health.hediffSet.BleedRateTotal <= 0
+                        && !GenHostility.AnyHostileActiveThreatTo(map, Faction.OfPlayer, out _);
+                    if (kind == "pawn_tended") ok = pawn != null && !pawn.Dead && pawn.health != null && !pawn.health.HasHediffsNeedingTend() && pawn.health.hediffSet.BleedRateTotal <= 0;
+                    detail = id + (failed ? " dead (failure)" : pawn == null ? " missing (unknown)" : " observed"); break;
+            }
+            return ok;
         }
 
-        public static string Context(GameComponent_Rimling c)
+        public static SavedAgentEvent Enqueue(GameComponent_Rimling c, string key, string message, int mapId, int severity)
+        {
+            if (c == null) return null;
+            key = XmlSafe.Clean(key);
+            var e = PlanningRules.Enqueue(c.agentEvents, ref c.agentEventSeq, key, XmlSafe.Clean(BrainText.OneLine(message, 1200)), mapId, severity, Tick, out var overflow);
+            if (overflow != null) SessionLog.Write("agent_event_overflow", o => o.Set("event", EventJson(overflow)).Set("incoming_kind", key));
+            SessionLog.Write("agent_event", o => o.Set("event", EventJson(e)));
+            return e;
+        }
+
+        // Received by the autopilot: listed in a turn's context, or carried by a danger/wake-up trigger (no extra inbox wake).
+        public static void MarkDelivered(SavedAgentEvent e, string reason)
+        {
+            if (e == null || e.acknowledged || e.deliveredTick >= 0) return;
+            e.deliveredTick = Tick;
+            SessionLog.Write("agent_event_delivered", o => o.Set("event", e.id).Set("turn", AutopilotState.ActiveTurnId).Set("reason", reason));
+        }
+
+        // autopilotTurn: the listed events count as delivered to (and later auto-acknowledged after) that turn.
+        public static string Context(GameComponent_Rimling c, bool autopilotTurn = false)
         {
             if (c == null) return "";
             var sb = new StringBuilder();
@@ -263,11 +292,19 @@ namespace Rimling.Brain
                 sb.AppendLine("Saved tasks (colony_tasks lists all, check verifies outcomes): " + tasks.Count);
                 foreach (var t in tasks.Take(12)) sb.AppendLine(t.id + " [" + t.status + ", map " + t.mapId + "] " + t.title + "; next check " + t.nextCheckTick + "; " + BrainText.OneLine(t.evidence, 200));
             }
-            var events = c.agentEvents.Where(e => !e.acknowledged).OrderByDescending(e => e.severity).ThenBy(e => e.id).ToList();
+            var events = PlanningRules.Open(c.agentEvents).ToList();
             if (events.Count > 0)
             {
-                sb.AppendLine("Unacknowledged events: " + events.Count + ". Inspect, handle and ack event_ids with colony_tasks; historical reports are not live state.");
-                foreach (var e in events.Take(10)) sb.AppendLine("event " + e.id + " map " + e.mapId + " tick " + e.lastTick + " x" + e.count + ": " + BrainText.OneLine(e.text, 250));
+                sb.AppendLine("Unacknowledged events: " + events.Count + (autopilotTurn
+                    ? ". Handle what matters; listed events are acknowledged automatically soon after this turn (ack event_ids with colony_tasks to drop them now)."
+                    : ". Inspect, handle and ack event_ids with colony_tasks.") + " Historical reports are not live state.");
+                foreach (var e in events.Take(10))
+                {
+                    sb.AppendLine("event " + e.id + " map " + e.mapId + " tick " + e.lastTick + " x" + e.count + ": " + BrainText.OneLine(e.text, 250));
+                    if (!autopilotTurn) continue;
+                    MarkDelivered(e, "autopilot_context");
+                    e.shownTurns++;
+                }
             }
             return sb.ToString();
         }

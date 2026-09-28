@@ -16,6 +16,7 @@ static class Tests
         Check(EffortProfile.ForSettings(settings).Level == "max", "explicit CLI effort preserved");
         Check(EffortProfile.For("max").ContextTokens > EffortProfile.For("low").ContextTokens, "effort scales context");
         Check(EffortProfile.For("max").HistoryTurns > EffortProfile.For("low").HistoryTurns && EffortProfile.For("max").HistoryTurns <= 120, "history depth follows effort and save retention");
+        Check(new[] { "low", "medium", "high", "max", "ultra" }.All(l => EffortProfile.For(l).WakeIntervalSeconds >= EffortProfile.MinWakeIntervalSeconds), "periodic cadence never below 20 s");
         Check(ContextBudget.OutputAllowance(32768, 8192, 65536) == 8192, "provider output limit respected");
         Check(ContextBudget.OutputAllowance(32768, 0, 16000) == 8000, "shared context retains input room");
         var codexLow = new CliSessionSpec { Exe = "codex", Model = "model", Effort = "low", SessionEffort = "", McpUrl = "local", McpToken = "token" };

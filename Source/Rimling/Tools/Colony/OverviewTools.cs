@@ -24,11 +24,13 @@ namespace Rimling.Tools.Colony
                 Description = "One-call summary of the current colony map: date/season/weather/temperature, colonists (id, name, mood %, health %, job), prisoners, animals, " +
                               "wealth, food in colonist-days, silver/medicine, active threats, alert labels, the last letters, current research and power. " +
                               "Use it to get your bearings before giving advice; drill down with get_colonists, get_alerts, get_research etc.",
-                ParametersSchema = Schema.Object().ToJson(),
+                ParametersSchema = Schema.Object()
+                    .Prop("workforce_detail", Schema.Boolean("List every player-faction actor (colonists, mechs, animals) with observed work in workCapacity.workforce (default false: counts only)."))
+                    .ToJson(),
                 Tier = ToolTier.Observe,
                 Scope = ToolScope.InGame,
                 Mutates = false,
-                Execute = (ctx, a) => Overview()
+                Execute = (ctx, a) => Overview(a?.GetBool("workforce_detail") == true)
             });
 
             ToolRegistry.Register(new ToolDef
@@ -149,7 +151,7 @@ namespace Rimling.Tools.Colony
         }
 
         // ---------------- get_overview ----------------
-        static ToolResult Overview()
+        static ToolResult Overview(bool workforceDetail = false)
         {
             if (!RequireMap(out var map, out var fail)) return fail;
             var o = JsonValue.NewObject();
@@ -200,7 +202,7 @@ namespace Rimling.Tools.Colony
 
             try { o.Set("wealth", (int)Math.Round(map.wealthWatcher.WealthTotal)); } catch { }
             o["food"] = Food(map);
-            o["workCapacity"] = WorkCapacity.Summary(map);
+            o["workCapacity"] = WorkCapacity.Summary(map, null, workforceDetail);
             o["priorityGaps"] = Rimling.Brain.AutopilotAssessment.Gaps(map);
             o["pawnStates"] = AutopilotTelemetry.Pawns();
             o.Set("generation", AgentTurnContext.GameGeneration).Set("map", map.uniqueID).Set("revision", AutopilotState.DangerRevision);

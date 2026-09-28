@@ -50,17 +50,52 @@ Check(loaded.dueTick == 7000 && loaded.nextCheckTick == 6500 && loaded.checks ==
 Check(loaded.evidence == task.evidence && loaded.blocker == task.blocker && loaded.provenance == task.provenance, "Observation and provenance must survive serialization.");
 Verse.Scribe.Begin(false); urgent.ExposeData(); Verse.Scribe.Begin(true); var restored = new SavedAgentEvent(); restored.ExposeData();
 Check(restored.id == urgent.id && restored.mapId == urgent.mapId && !restored.acknowledged, "An unhandled event must survive save/load.");
+
+// Model text is cleaned before Scribe writes it: one control character or lone surrogate would break every later save.
+bool XmlClean(string v) => v != null && !v.Any(ch => (ch < ' ' && ch != '\t' && ch != '\n' && ch != '\r') || char.IsSurrogate(ch));
+var dirty = new SavedOperation { id = "task-8", title = "Build\u0001 freezer", blocker = "no\u0002 steel", evidence = "pawn Bob\u0003 missing",
+    predicates = "[{\"pawn\":\"Bob\ud800\"}]", reservations = "[]", provenance = "Autopilot:turn-1" };
+Verse.Scribe.Begin(false); dirty.ExposeData();
+Check(new[] { "title", "blocker", "evidence", "predicates" }.All(k => XmlClean((string)Verse.Scribe.Fields[k])), "Saved task text must already be XML-safe when written.");
+var dirtyEvent = new SavedAgentEvent { id = 99, key = "LetterReceived:global:x\u0001", text = "raid\u0001 incoming" };
+Verse.Scribe.Begin(false); dirtyEvent.ExposeData();
+Check(XmlClean((string)Verse.Scribe.Fields["key"]) && XmlClean((string)Verse.Scribe.Fields["text"]), "Saved event key and text must already be XML-safe when written.");
+
+// Inbox delivery: lower severity rides along with the next regular cycle; important news wakes early but settled,
+// rate-limited by the cycle interval and, unless critical, not during a requested quiet period.
+Check(!PlanningRules.InboxWakeDue(1, 99, 999, 30, false), "Severity 0/1 news never wakes a turn by itself.");
+Check(!PlanningRules.InboxWakeDue(2, 0.5f, 999, 30, false), "Bursts settle before an inbox wake.");
+Check(!PlanningRules.InboxWakeDue(2, 5, 10, 30, false), "Inbox wakes keep at least the cycle interval apart.");
+Check(!PlanningRules.InboxWakeDue(2, 5, 999, 30, true) && PlanningRules.InboxWakeDue(3, 5, 999, 30, true), "Quiet periods hold important but not critical news.");
+Check(PlanningRules.InboxWakeDue(2, 5, 999, 30, false), "Settled important news wakes after the interval.");
+var inbox = new List<SavedAgentEvent>(); int inboxSeq = 0;
+SavedAgentEvent Put(string key, int severity, int tick) => PlanningRules.Enqueue(inbox, ref inboxSeq, key, key + " text", 1, severity, tick, out _);
+var older = Put("older", 2, 100); var newer = Put("newer", 2, 200); var minor = Put("minor", 1, 300);
+Check(PlanningRules.Open(inbox).First() == newer && PlanningRules.Open(inbox).Last() == minor, "Events list newest first within a severity.");
+Check(PlanningRules.PendingSeverity(inbox) == 2, "Pending severity covers undelivered events.");
+older.deliveredTick = newer.deliveredTick = 400; minor.deliveredTick = 400;
+Check(PlanningRules.PendingSeverity(inbox) == -1, "Delivered events are no longer news.");
+Check(PlanningRules.AutoAcknowledge(inbox, 5000, 2500, false).Count == 0, "A trigger delivery alone is not acknowledgement; a turn must list the event.");
+older.shownTurns = newer.shownTurns = 1; minor.shownTurns = 2;
+Check(PlanningRules.AutoAcknowledge(inbox, 5000, 2500, true).Count == 0, "Nothing is acknowledged under a running turn.");
+var acked = PlanningRules.AutoAcknowledge(inbox, 1000, 2500, false);
+Check(acked.Count == 1 && acked[0] == minor, "A second listing acknowledges even while game time stands still.");
+Put("newer", 3, 1200);
+Check(newer.deliveredTick == -1 && newer.shownTurns == 0, "New evidence is news again and restarts acknowledgement.");
+acked = PlanningRules.AutoAcknowledge(inbox, 2900, 2500, false);
+Check(acked.Count == 1 && acked[0] == older && !newer.acknowledged, "Listed events expire after the recheck period once the turn ended.");
 Console.WriteLine($"{passed} planning checks passed.");
 
-namespace Rimling.Core { public static class XmlSafe { public static string Clean(string s) => s; } }
 namespace Verse
 {
     public interface IExposable { void ExposeData(); }
     public enum LookMode { Value }
+    public enum LoadSaveMode { Inactive, Saving, LoadingVars }
     public static class Scribe
     {
-        public static bool Loading; public static Dictionary<string, object> Fields = new();
-        public static void Begin(bool loading) { Loading = loading; if (!loading) Fields.Clear(); }
+        public static LoadSaveMode mode; public static bool Loading => mode == LoadSaveMode.LoadingVars;
+        public static Dictionary<string, object> Fields = new();
+        public static void Begin(bool loading) { mode = loading ? LoadSaveMode.LoadingVars : LoadSaveMode.Saving; if (!loading) Fields.Clear(); }
     }
     public static class Scribe_Values
     {

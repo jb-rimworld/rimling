@@ -13,6 +13,13 @@ namespace Rimling.Core
         public bool Terminal => PlanningRules.IsTerminal(status);
         public void ExposeData()
         {
+            // Model text (title, blocker, pawn ids in predicates/evidence) may hold characters XML cannot store;
+            // cleaning after the Look calls would already have written them and every later save would fail.
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                title = XmlSafe.Clean(title); blocker = XmlSafe.Clean(blocker); evidence = XmlSafe.Clean(evidence);
+                predicates = XmlSafe.Clean(predicates); reservations = XmlSafe.Clean(reservations); provenance = XmlSafe.Clean(provenance);
+            }
             Scribe_Values.Look(ref id, "id");
             Scribe_Values.Look(ref title, "title");
             Scribe_Values.Look(ref status, "status", "planned");
@@ -29,7 +36,6 @@ namespace Rimling.Core
             Scribe_Values.Look(ref checks, "checks");
             Scribe_Values.Look(ref dueTick, "dueTick", -1);
             if (dependencies == null) dependencies = new List<string>();
-            title = XmlSafe.Clean(title); blocker = XmlSafe.Clean(blocker); evidence = XmlSafe.Clean(evidence);
         }
     }
 
@@ -38,8 +44,10 @@ namespace Rimling.Core
         public int id, mapId = -1, severity, firstTick, lastTick, count = 1, deliveredTick = -1;
         public string key, text;
         public bool acknowledged;
+        public int shownTurns;   // not saved: autopilot turns whose context listed this content (a reload shows it again once)
         public void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.Saving) { key = XmlSafe.Clean(key); text = XmlSafe.Clean(text); }
             Scribe_Values.Look(ref id, "id");
             Scribe_Values.Look(ref mapId, "mapId", -1);
             Scribe_Values.Look(ref severity, "severity");
@@ -50,7 +58,6 @@ namespace Rimling.Core
             Scribe_Values.Look(ref key, "key");
             Scribe_Values.Look(ref text, "text");
             Scribe_Values.Look(ref acknowledged, "acknowledged", false);
-            text = XmlSafe.Clean(text);
         }
     }
 }

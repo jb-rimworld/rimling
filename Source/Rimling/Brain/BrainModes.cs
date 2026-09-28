@@ -104,8 +104,15 @@ namespace Rimling.Brain
             if (!brain.Busy) brain.Presenter.Rest();
         }
 
-        static float CycleInterval(RimlingSettings s) => s == null || s.autopilotEffortCadence
-            ? EffortProfile.ForSettings(s).WakeIntervalSeconds : Math.Max(5f, s.autopilotSeconds);
+        // Periodic cadence: effort-derived or the player's own seconds, never below 20 s (60 s while the game is paused).
+        static float CycleInterval(RimlingSettings s)
+        {
+            float interval = Math.Max(EffortProfile.MinWakeIntervalSeconds, s == null || s.autopilotEffortCadence
+                ? EffortProfile.ForSettings(s).WakeIntervalSeconds : s.autopilotSeconds);
+            bool paused = false;
+            try { paused = Find.TickManager?.Paused == true; } catch { }
+            return paused ? Math.Max(60f, interval) : interval;
+        }
 
         static RimlingSettings S => RimlingMod.Settings;
         static float Now { get { try { return UnityEngine.Time.realtimeSinceStartup; } catch { return 0f; } } }
@@ -575,9 +582,13 @@ namespace Rimling.Brain
             var s = S;
             if (s == null || sig == null) return;
             if (!InColony(out _)) return;
+            // An autopilot keeps every signal in its saved inbox. Offers (trade/quest/caravan windows, fight start) are
+            // context for the next regular cycle, never news that wakes it; the danger paths below carry their signal.
+            SavedAgentEvent inbox = null;
             if (AutopilotRunning)
-                ColonyOperations.Enqueue(brain.Store.Component, sig.Kind + ":" + (sig.Target.Thing?.ThingID ?? "global") + ":" + BrainText.OneLine(sig.Text, 180),
-                    sig.Text ?? sig.Kind.ToString(), sig.Target.Thing?.MapHeld?.uniqueID ?? Find.CurrentMap?.uniqueID ?? -1, sig.Severity);
+                inbox = ColonyOperations.Enqueue(brain.Store.Component, sig.Kind + ":" + (sig.Target.Thing?.ThingID ?? "global") + ":" + BrainText.OneLine(sig.Text, 180),
+                    sig.Text ?? sig.Kind.ToString(), sig.Target.Thing?.MapHeld?.uniqueID ?? Find.CurrentMap?.uniqueID ?? -1,
+                    IsOfferSignal(sig.Kind) ? Math.Min(1, sig.Severity) : sig.Severity);
 
             // A temporary autopilot was asked to handle things (often: a fight): it reacts right away instead of pausing.
             if (tempActive)
@@ -586,6 +597,7 @@ namespace Rimling.Brain
                 if (urgent)
                 {
                     if (!QueueDanger(sig)) return;
+                    ColonyOperations.MarkDelivered(inbox, "danger_trigger");
                     brain.AbortCalmAutopilot();
                     return;
                 }
@@ -596,6 +608,7 @@ namespace Rimling.Brain
                 if (s.mode == CompanionMode.Autopilot && s.autopilotPauseOnThreat && sig.Kind == SignalKind.ThreatArrived)
                 {
                     PauseForThreat(sig);
+                    ColonyOperations.MarkDelivered(inbox, "threat_hold");   // the player takes over; no inbox wake afterwards
                     return;
                 }
                 // Full autopilot defends the colony itself: a danger starts a cycle right away (after the current one).
@@ -603,6 +616,7 @@ namespace Rimling.Brain
                     (sig.Kind == SignalKind.ThreatArrived || sig.Kind == SignalKind.CombatStarted || sig.Kind == SignalKind.ColonistDowned))
                 {
                     if (!QueueDanger(sig)) return;
+                    ColonyOperations.MarkDelivered(inbox, "danger_trigger");
                     // A calm cycle still running would delay the defence by minutes: stop it (its finished actions stay).
                     brain.AbortCalmAutopilot();
                     float t = Now;
@@ -676,32 +690,32 @@ namespace Rimling.Brain
             if (notify) brain.Presenter.AutopilotThreat(BrainText.OneLine(SignalRaiser.DisplayLabel(sig), 120));
         }
 
+        float inboxIdleSince = -1f;      // real time since the brain is free with new important inbox news
+        float lastInboxWake = -99999f;
+
         void FlushSignals(float now, RimlingSettings s)
         {
             if (AutopilotRunning)
             {
-                // Ordinary inbox delivery observes the same pause preference as periodic cycles.
-                // Danger and explicit startup are handled by their own higher-priority paths below.
-                if (Find.TickManager?.Paused == true && (tempActive || !s.autopilotWhilePaused)) return;
+                // The saved inbox replaces the burst buffer. Every autopilot turn lists open events in its context (they
+                // count as delivered there), so lower-severity news simply rides along with the next regular cycle.
+                // Only new important news wakes a turn early: settled, at most once per cycle interval, not in a quiet
+                // period unless critical. Danger, startup and wake-ups have their own higher-priority paths below.
+                buffer.Clear();
                 var c = brain.Store.Component;
-                var pending = c?.agentEvents.Where(e => !e.acknowledged && e.deliveredTick < 0)
-                    .OrderByDescending(e => e.severity).ThenBy(e => e.id).Take(12).ToList();
-                if (pending == null || pending.Count == 0 || !CanWakeNow() || threatHold || urgentTrigger != null || followUpTrigger != null) return;
+                int pending = PlanningRules.PendingSeverity(c?.agentEvents);
+                if (pending < 2 || !CanWakeNow() || threatHold || AutopilotState.DangerPauseHold || urgentTrigger != null || followUpTrigger != null
+                    || (Find.TickManager?.Paused == true && (tempActive || !s.autopilotWhilePaused)))
+                { inboxIdleSince = -1f; return; }
+                if (inboxIdleSince < 0f) inboxIdleSince = now;
+                if (!PlanningRules.InboxWakeDue(pending, now - inboxIdleSince, now - lastInboxWake, CycleInterval(s),
+                        WakeupEngine.QuietUntil && !CombatWatcher.AnyFight)) return;
                 if (!brain.AutopilotBackendReady()) return;
                 if (AutopilotCapReached(s)) { OnAutopilotCapReached(); return; }
-                string text = "Pending saved events (verify current state): " + string.Join("; ", pending.Select(e =>
-                    "event " + e.id + " map " + e.mapId + ": " + BrainText.OneLine(e.text, 180)));
-                brain.Wake(WakeReason.Autopilot, text);
-                if (brain.Busy)
-                {
-                    int tick = Find.TickManager?.TicksGame ?? 0;
-                    foreach (var e in pending)
-                    {
-                        e.deliveredTick = tick;
-                        SessionLog.Write("agent_event_delivered", o => o.Set("event", e.id).Set("turn", AutopilotState.ActiveTurnId));
-                    }
-                    buffer.Clear(); autopilotAccum = 0;
-                }
+                var news = PlanningRules.Open(c.agentEvents).Where(e => e.deliveredTick < 0 && e.severity >= 2).Take(6).ToList();
+                brain.Wake(WakeReason.Autopilot, "Pending saved events (important; listed in context, verify current state): " + string.Join("; ", news.Select(e =>
+                    "event " + e.id + " map " + e.mapId + ": " + BrainText.OneLine(e.text, 160))));
+                if (brain.Busy) { lastInboxWake = now; inboxIdleSince = -1f; autopilotAccum = 0f; }
                 return;
             }
             if (buffer.Count == 0) return;

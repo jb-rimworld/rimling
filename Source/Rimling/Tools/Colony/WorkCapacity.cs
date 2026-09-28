@@ -25,7 +25,7 @@ namespace Rimling.Tools.Colony
                 need[c.thingDef] = (need.TryGetValue(c.thingDef, out int old) ? old : 0) + count;
             }
         }
-        public static JsonValue Summary(Map map, IEnumerable<BlueprintPlacer.Item> proposed = null)
+        public static JsonValue Summary(Map map, IEnumerable<BlueprintPlacer.Item> proposed = null, bool workforceDetail = false)
         {
             var open = Open(map).ToList();
             var next = proposed?.Where(i => !i.reuse).ToList() ?? new List<BlueprintPlacer.Item>();
@@ -49,7 +49,7 @@ namespace Rimling.Tools.Colony
                 .Set("planningLimit", (int)(Math.Max(40, builders * 35) * Scale))
                 .Set("constructionWork", Math.Round(work)).Set("workDaysLow", speed > 0 ? Math.Round(work * 1.5 / (30000 * speed), 2) : -1)
                 .Set("workDaysHigh", speed > 0 ? Math.Round(work * 3 / (15000 * speed), 2) : -1)
-                .Set("workforce", WorkforceCatalog.Summary(map))
+                .Set("workforce", WorkforceCatalog.Summary(map, workforceDetail))
                 .Set("estimate", "Advisory band: 6-12 work hours/day at observed actor speed, 1.5-3x hauling/interruptions. -1 means unknown/no observed builders, not zero possible mod capacity. Player pawns with priorities and observed nonhuman jobs plus registered adapters contribute. Existing plans consume materials; verify actual progress before expanding.");
         }
         public static ToolResult Check(ToolContext ctx, Map map, IEnumerable<BlueprintPlacer.Item> next)
