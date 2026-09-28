@@ -104,6 +104,7 @@ namespace Rimling.Core
         public bool researchPopupToLetter = true;   // research-finished window -> letter (no pause)
         public bool researchAutoPick = true;        // nothing researched and nothing queued -> cheapest project
         public bool researchQueueUi = true;         // Shift+click queue in the Research tab
+        public bool autopilotAutoSpeed = true;          // autopilot keeps fast speed when calm and normal in fights
         public bool autopilotAllowCheats = false;       // false: the autopilot plays fair (normal player actions only, whatever the permission tier)
         public bool autopilotWhilePaused = true;        // autopilot cycles also run while the game is paused (it may resume it)
         public float autopilotSaveMinutes = 20f;        // the autopilot saves to its own two slots every N real minutes (0 = off)
@@ -315,6 +316,7 @@ namespace Rimling.Core
             Scribe_Values.Look(ref autopilotPauseOnThreat, "autopilotPauseOnThreat2", false);   // new key: old saved "true" defaults must not keep pausing
             Scribe_Values.Look(ref autopilotWhilePaused, "autopilotWhilePaused", true);
             Scribe_Values.Look(ref autopilotAllowCheats, "autopilotAllowCheats", false);
+            Scribe_Values.Look(ref autopilotAutoSpeed, "autopilotAutoSpeed", true);
             Scribe_Values.Look(ref researchPopupToLetter, "researchPopupToLetter", true);
             Scribe_Values.Look(ref researchAutoPick, "researchAutoPick", true);
             Scribe_Values.Look(ref researchQueueUi, "researchQueueUi", true);

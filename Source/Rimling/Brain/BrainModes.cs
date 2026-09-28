@@ -331,6 +331,33 @@ namespace Rimling.Brain
         }
 
         double lastHoldNudge = -999;
+        double lastAutoSpeed = -999;
+
+        // Speed is part of playing: calm -> fast, fight -> normal. The model's own choice wins for 3 minutes. Never unpauses.
+        void AutoSpeed(RimlingSettings s)
+        {
+            if (s == null || !s.autopilotAutoSpeed) return;
+            double now = PlanBroker.RealtimeApprox();
+            if (now - lastAutoSpeed < 5) return;
+            try
+            {
+                var tm = Find.TickManager;
+                if (tm == null || tm.Paused || AutopilotState.DangerPauseHold || AutopilotState.PlayerPaused) return;
+                bool fight = CombatWatcher.AnyFight;
+                if (fight && (int)tm.CurTimeSpeed > (int)TimeSpeed.Normal)
+                {
+                    tm.CurTimeSpeed = TimeSpeed.Normal; lastAutoSpeed = now;
+                    SessionLog.Write("auto_speed", o => o.Set("speed", "normal").Set("why", "fight"));
+                    return;
+                }
+                if (!fight && tm.CurTimeSpeed == TimeSpeed.Normal && now - AutopilotState.ModelSpeedAt > 180 && brain.Store.InGame)
+                {
+                    tm.CurTimeSpeed = TimeSpeed.Fast; lastAutoSpeed = now;
+                    SessionLog.Write("auto_speed", o => o.Set("speed", "fast").Set("why", "calm"));
+                }
+            }
+            catch { }
+        }
         bool CanWakeNow() => !brain.Busy && !brain.HasOwnPlanPending && brain.CurrentPlan == null;
 
         // ---------- periodic ----------
@@ -386,6 +413,7 @@ namespace Rimling.Brain
             {
                 AutoSave(s, dt);
                 EnforceDangerPause(dt);
+                AutoSpeed(s);
                 // A fight just ended: one calm follow-up cycle (undraft, rescue, tend, capture, allow loot, repair).
                 bool fightNow = CombatWatcher.AnyFight;
                 int gameTick = Find.TickManager?.TicksGame ?? 0;

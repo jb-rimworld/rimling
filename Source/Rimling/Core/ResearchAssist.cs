@@ -171,7 +171,7 @@ namespace Rimling.Core
                     lines.Add((i + 1) + ". " + (d != null ? d.LabelCap.ToString() : q[i]));
                 }
                 if (q.Count == 0) lines.Add("Rimling.Research.QueueEmpty".Translate().Resolve());
-                float h = 8f + lines.Count * 20f, w = 300f;
+                float h = 8f + lines.Count * 20f, w = 420f;
                 var box = new UnityEngine.Rect(inRect.xMax - w - 6f, inRect.yMax - h - 6f, w, h);
                 Widgets.DrawBoxSolid(box, new UnityEngine.Color(0.08f, 0.08f, 0.1f, 0.85f));
                 var old = Text.Font; Text.Font = GameFont.Small;

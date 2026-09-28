@@ -104,6 +104,7 @@ namespace Rimling.Tools.Colony
             if (err != null) return err;
             AutopilotTelemetry.NoteRequestedSpeed(speed, ctx.IsAutopilot ? "autopilot_tool" : "tool");
             string combatWarning = "";
+            if (ctx.IsAutopilot) AutopilotState.ModelSpeedAt = PlanBroker.RealtimeApprox();
             // The autopilot's own danger pause ends as soon as someone (the model) chooses a running speed.
             if (speed != TimeSpeed.Paused)
             {

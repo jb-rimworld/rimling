@@ -216,6 +216,8 @@ namespace Rimling.UI
             bool whilePaused = s.autopilotWhilePaused;
             l.CheckboxLabeled(T("Rimling.UI.Behaviour.AutopilotWhilePaused"), ref whilePaused);
             if (whilePaused != s.autopilotWhilePaused) { s.autopilotWhilePaused = whilePaused; SettingsApplier.MarkSave(); }
+            bool asp = s.autopilotAutoSpeed; l.CheckboxLabeled(T("Rimling.UI.Behaviour.AutopilotAutoSpeed"), ref asp);
+            if (asp != s.autopilotAutoSpeed) { s.autopilotAutoSpeed = asp; SettingsApplier.MarkSave(); }
             bool cheats = s.autopilotAllowCheats;
             l.CheckboxLabeled(T("Rimling.UI.Behaviour.AutopilotCheats"), ref cheats, T("Rimling.UI.Behaviour.AutopilotCheatsTip"));
             if (cheats != s.autopilotAllowCheats) { s.autopilotAllowCheats = cheats; SettingsApplier.MarkSave(); }

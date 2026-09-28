@@ -68,6 +68,8 @@ namespace Rimling.Core
             return true;
         }
         public static bool OwnedPause { get; private set; }
+        // Real time when the model last chose a game speed itself (set_time_speed): automatic speed control waits a while after that.
+        public static double ModelSpeedAt { get; set; } = -9999;
         public static void HoldForDanger(bool newRevision = true, bool ownsPause = true, string reason = null,
             int incident = 0, int targetId = -1, int tick = 0)
         {

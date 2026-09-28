@@ -33,4 +33,5 @@
   <Rimling.UI.Behaviour.ResearchPopup>Forschung fertig: Brief statt Fenster, das pausiert</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>Wird nichts erforscht: automatisch das günstigste Projekt starten</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>Forschungsliste mit Umschalt+Klick im Forschungsfenster (bis zu 5)</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.UI.Behaviour.AutopilotAutoSpeed>Autopilot steuert das Spieltempo (schnell wenn ruhig, normal im Kampf)</Rimling.UI.Behaviour.AutopilotAutoSpeed>
 </LanguageData>
