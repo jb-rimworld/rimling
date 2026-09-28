@@ -316,8 +316,22 @@ namespace Rimling.Tools.Colony
                     return null;
                 }
             }
+            // Separator-insensitive fallback: models often write Table_Machining for TableMachining or "machining table".
+            string norm = Squash(q);
+            if (norm.Length >= 3)
+            {
+                var squashed = all.Where(d => (filter == null || filter(d)) && (Squash(d.defName) == norm || (d.label != null && Squash(d.label) == norm))).ToList();
+                if (squashed.Count == 1) return squashed[0];
+            }
             error = "Unknown " + what + " '" + q + "'.";
             return null;
+        }
+
+        static string Squash(string s)
+        {
+            var sb = new System.Text.StringBuilder(s.Length);
+            foreach (char c in s) if (char.IsLetterOrDigit(c)) sb.Append(char.ToLowerInvariant(c));
+            return sb.ToString();
         }
     }
 }

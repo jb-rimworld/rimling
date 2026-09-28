@@ -28,7 +28,13 @@ namespace Rimling.Core
 
         // Snapshot (thread-safe).
         public static IEnumerable<ToolDef> All { get { lock (toolsGate) return new List<ToolDef>(tools.Values); } }
-        public static ToolDef Get(string name) { if (name == null) return null; lock (toolsGate) return tools.TryGetValue(name, out var d) ? d : null; }
+        public static ToolDef Get(string name)
+        {
+            if (name == null) return null;
+            // CLIs expose our tools as mcp__rimling__<name>; models sometimes reuse that full name (e.g. inside apply_actions).
+            if (name.StartsWith("mcp__", StringComparison.Ordinal)) { int i = name.LastIndexOf("__", StringComparison.Ordinal); if (i > 4) name = name.Substring(i + 2); }
+            lock (toolsGate) return tools.TryGetValue(name, out var d) ? d : null;
+        }
 
         public static ToolScope CurrentScope()
         {
