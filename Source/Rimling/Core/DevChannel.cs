@@ -175,6 +175,11 @@ namespace Rimling.Core
                             bool secret = p3[0].IndexOf("key", StringComparison.OrdinalIgnoreCase) >= 0 || p3[0].IndexOf("token", StringComparison.OrdinalIgnoreCase) >= 0;
                             Out("[dev] " + p3[0] + "=" + (secret ? "(hidden)" : v)); break;
                         }
+                    case "/finishrooms": Out("[dev] " + DevScenario.FinishRooms(arg)); break;
+                    case "/conduitwalls": Out("[dev] " + DevScenario.ConduitWalls()); break;
+                    case "/instantbuild": Out("[dev] " + DevScenario.InstantBuild()); break;
+                    case "/sowzones": Out("[dev] " + DevScenario.SowZones(arg.Length > 0 ? float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture) : 0.6f)); break;
+                    case "/skipdays": Out("[dev] " + DevScenario.SkipDays(arg.Length > 0 ? float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture) : 1f)); break;
                     case "/mark":
                         SessionLog.Write("mark", o => o.Set("text", arg));
                         Out("[dev] mark " + arg); break;
