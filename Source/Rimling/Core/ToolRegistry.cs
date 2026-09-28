@@ -214,7 +214,7 @@ namespace Rimling.Core
                 if (r != null) return r;
                 args = NormalizeArgs(Get(name), args);
                 if (args != null && args.Has("map_id")) ctx.MapId = args.GetInt("map_id");
-                string schemaError = Get(name) == null ? null : ToolArguments.Validate(Get(name), args);
+                string schemaError = Get(name) == null ? null : name == "apply_actions" && ToolCatalog.HasUnresolvedItem(args) ? ToolCatalog.UnresolvedItemText : ToolArguments.Validate(Get(name), args);
                 if (schemaError != null) return r = ToolResult.Fail("invalid_args", schemaError);
                 using (MapContext.Enter(args, ctx, out var mapError))
                 {
@@ -341,7 +341,7 @@ namespace Rimling.Core
                 EnsureStarted(name, args, ctx);
                 if (r != null) return r;
                 args = NormalizeArgs(Get(name), args);
-                string schemaError = Get(name) == null ? null : ToolArguments.Validate(Get(name), args);
+                string schemaError = Get(name) == null ? null : name == "apply_actions" && ToolCatalog.HasUnresolvedItem(args) ? ToolCatalog.UnresolvedItemText : ToolArguments.Validate(Get(name), args);
                 if (schemaError != null) return r = ToolResult.Fail("invalid_args", schemaError);
                 if (args != null && args.Has("map_id")) ctx.MapId = args.GetInt("map_id");
                 return r = InvokeFromWorkerResolved(name, args, ctx, timeoutMs);
@@ -474,6 +474,7 @@ namespace Rimling.Core
         static ToolResult FairBlock(string name, JsonValue args, ToolContext ctx)
         {
             if (!IsFairAutopilot(ctx)) return null;
+            name = Get(name)?.Name ?? name;   // an alias (mcp__rimling__x) must not slip past the name check
             if (name == "set_mod_setting" || name == "ui_click")
                 return ToolResult.Fail("not_allowed", "Fair autopilot cannot change mod rules or execute opaque UI commands. Use a validated gameplay tool.");
             if (Get(name)?.Tier > ToolTier.Help)
@@ -528,7 +529,9 @@ namespace Rimling.Core
                 return ToolResult.Fail("game_changed", "The game changed (another save was loaded, a new game started or it returned to the main menu) after this call began. Nothing was changed; look at the current state again first.");
             if (ctx.Turn != null && ctx.Turn.GameGeneration >= 0 && ctx.Turn.GameGeneration != AgentTurnContext.GameGeneration)
                 return ToolResult.Fail("game_changed", "The turn belongs to another loaded game. Nothing changed; start a new turn.");
-            if (ctx.IsAutopilot && ctx.Turn != null && ctx.Turn.MapId >= 0 && ctx.Turn.MapId != (MapContext.Current?.uniqueID ?? -1))
+            // A call that names a loaded map (map_id) targets it on purpose; only implicit calls must stay on the turn's map.
+            bool namedMap = ctx.MapId.HasValue && MapContext.Resolve(ctx.MapId.Value) != null;
+            if (ctx.IsAutopilot && ctx.Turn != null && ctx.Turn.MapId >= 0 && !namedMap && ctx.Turn.MapId != (MapContext.Current?.uniqueID ?? -1))
                 return ToolResult.Fail("stale_state", "The selected map changed during this autopilot turn. Replan on the current map in a new turn.");
             if (ctx.IsAutopilot && ctx.Turn != null && ctx.Turn.DangerRevision != AutopilotState.DangerRevision &&
                 new[] { "attack", "move_to", "take_cover", "retreat_to", "order_pawn", "set_time_speed" }.Contains(def.Name))

@@ -88,6 +88,8 @@ namespace Rimling.Brain
                 if (args.Has("stop_on_failure")) u.StopOnFailure = args.GetBool("stop_on_failure");
                 var list = args["actions"];
                 if (list == null || !list.IsArray || list.Count == 0) { u.ParseError = "actions must be a non-empty array of {\"tool\":..., \"args\":{...}}."; return u; }
+                // An unresolved facade item would be classified as a read and skip approval.
+                if (ToolCatalog.HasUnresolvedItem(args)) { u.ParseError = ToolCatalog.UnresolvedItemText; return u; }
                 foreach (var entry in list.Arr)
                 {
                     string tool = entry?.GetString("tool") ?? "";

@@ -37,15 +37,24 @@ namespace Rimling.Core
             var d = ToolRegistry.Get(name);
             if (d?.Name != InvokeName)
             {
-                if (d?.Name == "apply_actions" && args?["actions"]?.IsArray == true)
-                    foreach (var item in args["actions"].Arr)
-                    {
-                        if (item?.IsObject != true) continue;
-                        string innerName = item.GetString("tool"); var innerArgs = item["args"] ?? JsonValue.NewObject();
-                        if (ToolRegistry.Get(innerName)?.Name != InvokeName) continue;
-                        var error = Resolve(ref innerName, ref innerArgs); if (error != null) return error;
-                        item.Set("tool", innerName); item["args"] = innerArgs;
-                    }
+                // Checks compare names: a CLI alias (mcp__rimling__x) always becomes the canonical name.
+                if (d != null) name = d.Name;
+                if (d?.Name == "apply_actions" && args?.IsObject == true)
+                {
+                    // A single item object is read as a one-element batch (as NormalizeArgs would), so unwrap it first.
+                    if (args["actions"]?.IsObject == true) { var one = JsonValue.NewArray(); one.Add(args["actions"]); args["actions"] = one; }
+                    if (args["actions"]?.IsArray == true)
+                        foreach (var item in args["actions"].Arr)
+                        {
+                            if (item?.IsObject != true) continue;
+                            string innerName = item.GetString("tool"); var innerArgs = item["args"] ?? JsonValue.NewObject();
+                            var innerDef = ToolRegistry.Get(innerName);
+                            if (innerDef == null) continue;
+                            if (innerDef.Name != InvokeName) { item.Set("tool", innerDef.Name); continue; }
+                            var error = Resolve(ref innerName, ref innerArgs); if (error != null) return error;
+                            item.Set("tool", innerName); item["args"] = innerArgs;
+                        }
+                }
                 return null;
             }
             string target = args?.GetString("tool");
@@ -66,6 +75,16 @@ namespace Rimling.Core
             // planner sees it, so a mutating action can never masquerade as an Observe facade.
             return Resolve(ref name, ref args);
         }
+        // Safety net for approval classification: after Resolve no batch item may still name the facade.
+        public static bool HasUnresolvedItem(JsonValue args)
+        {
+            var list = args?["actions"];
+            if (list?.IsArray != true) return false;
+            foreach (var item in list.Arr)
+                if (item?.IsObject == true && ToolRegistry.Get(item.GetString("tool"))?.Name == InvokeName) return true;
+            return false;
+        }
+        public const string UnresolvedItemText = "A batch item still names invoke_tool; give each item its concrete tool and args.";
         static string Blocked(ToolDef d, ToolContext ctx)
         {
             if ((d.Scope & ToolRegistry.CurrentScope()) == 0) return "wrong_scope";
@@ -74,13 +93,21 @@ namespace Rimling.Core
             if (ToolRegistry.IsFairAutopilot(ctx) && (d.Name == "ui_click" || d.Name == "set_mod_setting" || d.Tier > ToolTier.Help)) return "not verified for fair autopilot";
             return null;
         }
+        static readonly HashSet<string> StopWords = new HashSet<string> {
+            "the", "and", "for", "with", "from", "into", "onto", "that", "this", "these", "those", "all", "any", "some",
+            "how", "what", "which", "who", "can", "could", "should", "would", "you", "your", "our", "are", "was", "were",
+            "has", "have", "not", "but", "its", "their", "them", "please", "want", "need"
+        };
         static ToolResult Search(ToolContext ctx, JsonValue a)
         {
             string query = a.GetString("query", "").ToLowerInvariant(), domain = a.GetString("domain", "").ToLowerInvariant();
-            var words = query.Split(new[] { ' ', ',', '-', '_' }, StringSplitOptions.RemoveEmptyEntries);
+            var raw = query.Split(new[] { ' ', ',', '-', '_', '.', '?', '/' }, StringSplitOptions.RemoveEmptyEntries).Distinct().ToArray();
+            // Short and filler words match inside almost every name; a query of only such words still filters by them.
+            var words = raw.Where(w => w.Length >= 3 && !StopWords.Contains(w)).ToArray();
+            if (words.Length == 0) words = raw;
             var candidates = ToolRegistry.All.Where(d => !FrontDoor.Contains(d.Name) || d.Name == "colony_tasks")
                 .Where(d => domain.Length == 0 || (d.Category ?? "").ToLowerInvariant().Contains(domain) || d.Name.Contains(domain))
-                .Select(d => new { Def = d, Score = words.Sum(w => d.Name.Contains(w) ? 4 : (d.Description ?? "").ToLowerInvariant().Contains(w) ? 1 : 0) })
+                .Select(d => new { Def = d, Score = words.Sum(w => Array.IndexOf(d.Name.Split('_'), w) >= 0 ? 6 : d.Name.Contains(w) ? 3 : (d.Description ?? "").ToLowerInvariant().Contains(w) ? 1 : 0) })
                 .Where(x => words.Length == 0 || x.Score > 0).OrderByDescending(x => x.Score).ThenBy(x => x.Def.Name).ToList();
             int offset = Math.Max(0, a.GetInt("offset")), limit = Math.Max(1, Math.Min(40, a.GetInt("limit", 12)));
             var rows = JsonValue.NewArray();

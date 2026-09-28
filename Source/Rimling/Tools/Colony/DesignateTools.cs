@@ -242,6 +242,9 @@ namespace Rimling.Tools.Colony
         {
             plan = new DesignatePlan();
             if (!RequireMap(out var map, out var fail)) return fail;
+            // Native designators always act on Find.CurrentMap, whatever map_id selected: refuse rather than order on the wrong map.
+            if (map != Find.CurrentMap)
+                return ToolResult.Fail("wrong_scope", "designate uses the game's native order tools, which only act on the map the player is viewing. Omit map_id to act on the visible map; map " + map.uniqueID + " needs the player to switch to it first.");
             plan.map = map;
             plan.action = a.GetString("action")?.Trim().ToLowerInvariant();
             if (plan.action == "chop" || plan.action == "chop_trees" || plan.action == "harvest_wood") plan.action = "chop_wood";
