@@ -224,12 +224,20 @@ namespace Rimling.Brain
                         }
                         return;
                     }
-                    if (held >= 120)
+                    // No model turn is working on the paused danger: ask for a decision again (once per 45 s)...
+                    if (!brain.Busy && urgentTrigger == null && PlanBroker.RealtimeApprox() - lastHoldNudge > 45)
                     {
-                        AutopilotState.MarkDangerBlocked(why);
-                        urgentTrigger = null;
-                        followUpTrigger = null;
-                        SessionLog.Write("danger_blocked", o => o.Set("revision", AutopilotState.DangerRevision)
+                        lastHoldNudge = PlanBroker.RealtimeApprox();
+                        urgentTrigger = "DANGER (the game is still paused for you: " + (why ?? "unresolved danger") + "). Decide now: give the missing orders, " +
+                                        "or resume with set_time_speed normal if waiting is the better tactic.";
+                    }
+                    // ...and never freeze the game indefinitely: after 120 s without a running decision, resume at normal speed.
+                    if (held >= 120 && !brain.Busy)
+                    {
+                        int rev = AutopilotState.DangerRevision;
+                        AutopilotState.ReleaseDangerPause(rev);
+                        if (tm != null) tm.CurTimeSpeed = TimeSpeed.Normal;
+                        SessionLog.Write("danger_pause", o => o.Set("state", "failsafe_release").Set("revision", rev)
                             .Set("incident", incident).Set("heldSeconds", Math.Round(held, 1)).Set("reason", why ?? "unresolved danger"));
                     }
                 }
@@ -296,6 +304,7 @@ namespace Rimling.Brain
             catch { return false; }
         }
 
+        double lastHoldNudge = -999;
         bool CanWakeNow() => !brain.Busy && !brain.HasOwnPlanPending && brain.CurrentPlan == null;
 
         // ---------- periodic ----------

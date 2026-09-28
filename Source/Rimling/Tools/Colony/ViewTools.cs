@@ -102,6 +102,7 @@ namespace Rimling.Tools.Colony
         {
             var err = PlanSpeed(a, out var speed);
             if (err != null) return err;
+            string combatWarning = "";
             // The autopilot's own danger pause ends as soon as someone (the model) chooses a running speed.
             if (speed != TimeSpeed.Paused)
             {
@@ -110,8 +111,8 @@ namespace Rimling.Tools.Colony
                 {
                     if (ctx.Turn != null && ctx.Turn.DangerRevision != AutopilotState.DangerRevision)
                         return ToolResult.Fail("stale_state", "A newer danger owns the pause. Recheck combat next turn.");
-                    if (!CombatOrderGuard.CanAdvance(Find.CurrentMap, out string why))
-                        return ToolResult.Fail("blocked", "Combat cannot advance safely yet: " + why);
+                    // Advisory only: the autopilot decides (a hard refusal froze whole fights in test series I2).
+                    if (!CombatOrderGuard.CanAdvance(Find.CurrentMap, out string why)) combatWarning = " Warning: " + why + " - you chose to continue anyway.";
                     speed = TimeSpeed.Normal;
                     AutopilotState.ResumeWindow(ctx.Turn?.DangerRevision ?? AutopilotState.DangerRevision, Find.TickManager?.TicksGame ?? 0);
                 }
@@ -127,7 +128,7 @@ namespace Rimling.Tools.Colony
             }
             tm.CurTimeSpeed = speed;
             if (tm.CurTimeSpeed != speed) return ToolResult.Fail("unavailable", "The game does not allow changing the speed right now (e.g. during a cutscene or landing).");
-            var r = ToolResult.Success("Game speed: " + ScreenTools.SpeedName(old) + " -> " + ScreenTools.SpeedName(speed) + ".");
+            var r = ToolResult.Success("Game speed: " + ScreenTools.SpeedName(old) + " -> " + ScreenTools.SpeedName(speed) + "." + combatWarning);
             if (GameCompat.ForcePaused(tm) && speed != TimeSpeed.Paused) r.Text += " Note: an open window is still keeping the game paused.";
             r.WithChange(Tx("ChangeSpeed", SpeedLabel(old), SpeedLabel(speed)));
             r.WithUndo(() => { var t = Find.TickManager; if (t != null) t.CurTimeSpeed = old; }, Tx("UndoRestore"));
