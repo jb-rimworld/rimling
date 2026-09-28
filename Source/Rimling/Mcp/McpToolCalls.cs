@@ -9,6 +9,8 @@ namespace Rimling.Mcp
     // registry filtering and previews are marshalled to the main thread, approvals block only this thread.
     internal static class McpToolCalls
     {
+        // Coding CLIs have large context windows: a mid-game get_overview (12k+ chars) must arrive whole, not as a cursor stub.
+        const int McpResultChars = 48000;
         const int ListTimeoutMs = 10000;
         const int PreviewTimeoutMs = 15000;
         const int CallTimeoutMs = 60000;
@@ -118,7 +120,7 @@ namespace Rimling.Mcp
             if (resolveError != null)
             {
                 ToolRegistry.RecordRejected(name, args, resolveError, new ToolContext { Caller = Caller, Turn = agent ? AgentTurnContext.Current : null, OriginalTool = originalTool, OriginalArgs = originalArgs });
-                var rejectedContent = JsonValue.NewArray(); rejectedContent.Add(JsonValue.NewObject().Set("type", "text").Set("text", resolveError.ToModelString()));
+                var rejectedContent = JsonValue.NewArray(); rejectedContent.Add(JsonValue.NewObject().Set("type", "text").Set("text", resolveError.ToModelString(McpResultChars)));
                 return JsonValue.NewObject().Set("isError", true).Set("content", rejectedContent);
             }
             def = ToolRegistry.Get(name);
@@ -144,7 +146,7 @@ namespace Rimling.Mcp
             }
             if (!r.Logged) ToolRegistry.RecordRejected(name, args, r, new ToolContext { Caller = Caller, Turn = requestTurn, OriginalTool = originalTool, OriginalArgs = originalArgs });
             var content = JsonValue.NewArray();
-            content.Add(JsonValue.NewObject().Set("type", "text").Set("text", r.ToModelString()));
+            content.Add(JsonValue.NewObject().Set("type", "text").Set("text", r.ToModelString(McpResultChars)));
             // Pictures a tool returned (e.g. a screenshot) as MCP image content; the CLI decides whether its model sees them.
             if (r.HasImages)
             {

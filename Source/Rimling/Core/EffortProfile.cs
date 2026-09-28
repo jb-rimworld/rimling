@@ -15,6 +15,8 @@ namespace Rimling.Core
         public int HistoryTurns => Math.Min(120, HistoryCharacters / 1000);
         public float WakeIntervalSeconds { get; private set; }
         public int PlannedRecheckTicks { get; private set; }
+        // Largest single tool result handed to the model before it is turned into a cursor stub (about a quarter of the context in tokens).
+        public int ResultChars => Math.Max(12000, Math.Min(80000, ContextTokens / 2));
 
         public static EffortProfile ForSettings(RimlingSettings s)
         {

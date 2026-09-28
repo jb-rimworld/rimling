@@ -118,18 +118,20 @@ def main(argv=None):
     ap.add_argument("--fixture-root", action="append", default=[], help="Optional package.id=/mod/root, repeat for each loaded package except Rimling; required for verified full-content comparison.")
     ap.add_argument("--game-hours", type=float, default=18, help="Simulation-time target (0 disables).")
     ap.add_argument("--raid-game-hour", type=float, default=6, help="Simulation-time raid point, real-time fallback retained.")
+    ap.add_argument("--extra-raid-game-hours", default="", help="Comma list of further scripted raids (game hours after start) for long runs; same seed offset per raid.")
+    ap.add_argument("--timeline-every", type=float, default=0, help="Game hours between overview/alert timeline samples stored in run.json (long runs).")
     ap.add_argument("--fixed-effort", action="store_true", help="Honor configured effort instead of adaptive low/medium; use for R1/R3 effort comparison.")
     args = ap.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run): ap.error("run must be a simple label")
     if not 0 <= args.raid_minute < args.minutes: ap.error("raid minute must fall inside the run")
     if not os.environ.get("RIMLING_RC"): ap.error("Set RIMLING_RC first")
     run_id = args.run + "-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6]
-    folder = HERE / "runs" / run_id; folder.mkdir(parents=True)
+    folder = pathlib.Path(os.environ.get("RIMLING_RUNS_DIR", str(HERE / "runs"))) / run_id; folder.mkdir(parents=True)
     settings = dict(BASELINE)
     if args.fixed_effort: settings["autopilotAdaptiveEffort"] = False
     for item in args.settings:
         k, v = item.split("=", 1)
-        if k not in BASELINE and k not in {"billingPath", "cliKind", "cliClaudeModel", "cliClaudeEffort", "cliCodexModel", "cliCodexEffort", "cliAgyModel", "cliAgyEffort"}: ap.error("Unsupported test setting " + k)
+        if k not in BASELINE and k not in {"billingPath", "cliKind", "cliClaudeModel", "cliClaudeEffort", "cliCodexModel", "cliCodexEffort", "cliAgyModel", "cliAgyEffort", "agentEffort", "autopilotEffortCadence"}: ap.error("Unsupported test setting " + k)
         settings[k] = v
     rec = dict(protocol=4, targetGameHours=args.game_hours, run=args.run, runId=run_id, save=args.save, minutes=args.minutes,
                raidMinute=args.raid_minute, raidSeed=args.raid_seed, requestedSettings=settings, status="preparing")
@@ -193,10 +195,26 @@ def main(argv=None):
             if tick is None: raise RuntimeError("No exact simulation tick in overview")
             return float(tick) / 2500
         start_hours = game_hours(); advanced = 0; last_check = 0
+        extra = sorted(float(x) for x in args.extra_raid_game_hours.split(",") if x.strip()); rec["extraRaids"] = []
+        rec["timeline"] = []; next_sample = 0.0; last_tick_wall = (start_hours, time.monotonic()); rec["maxStallSec"] = 0
         while time.monotonic() - t0 < args.minutes * 60:
             if time.monotonic() - last_check >= 10:
                 advanced = game_hours() - start_hours; last_check = time.monotonic()
                 if args.game_hours and advanced >= args.game_hours: rec["stoppedBy"] = "game_hours"; break
+            if extra and raided and advanced >= extra[0]:
+                due = extra.pop(0)
+                try:
+                    dev("/mark RUN " + run_id + " RAID_REQUEST_EXTRA")
+                    r2 = mcp("fire_raid", {"faction": "Pirate", "points": 1.0, "strategy": "ImmediateAttack", "arrival": "EdgeWalkIn", "seed": args.raid_seed + len(rec["extraRaids"]) + 1})
+                    rec["extraRaids"].append(dict(atGameHours=round(advanced, 2), ok=r2.get("ok", False), points=r2.get("data", {}).get("points")))
+                except Exception as exc: rec["extraRaids"].append(dict(atGameHours=round(advanced, 2), ok=False, error=str(exc)[:200]))
+            if args.timeline_every and advanced >= next_sample:
+                next_sample = advanced + args.timeline_every
+                try:
+                    rec["timeline"].append(dict(gameHours=round(advanced, 2), realSec=round(time.monotonic() - t0), overview=mcp("get_overview").get("data"), alerts=mcp("get_alerts").get("data")))
+                except Exception as exc: rec["timeline"].append(dict(gameHours=round(advanced, 2), error=str(exc)[:200]))
+            if advanced > last_tick_wall[0] + 0.05: last_tick_wall = (advanced, time.monotonic())
+            rec["maxStallSec"] = max(rec["maxStallSec"], round(time.monotonic() - last_tick_wall[1]))
             if not raided and ((args.raid_game_hour and advanced >= args.raid_game_hour) or time.monotonic() - t0 >= args.raid_minute * 60):
                 dev("/mark RUN " + run_id + " RAID_REQUEST")
                 rec["raid"] = mcp("fire_raid", {"faction": "Pirate", "points": 1.0, "strategy": "ImmediateAttack", "arrival": "EdgeWalkIn", "seed": args.raid_seed})

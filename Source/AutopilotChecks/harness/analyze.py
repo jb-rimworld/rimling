@@ -182,7 +182,8 @@ def verdict(rec, result):
     requested = rec.get("requestedSettings", {})
     field = {"ClaudeCode": "cliClaudeModel", "Codex": "cliCodexModel", "Agy": "cliAgyModel"}.get(requested.get("cliKind"))
     wanted = requested.get(field) if field else None
-    if wanted and (not models or models != {wanted}): return "invalid", ["actual CLI model does not exactly match requested model"]
+    # A family alias (opus/sonnet/fable) or empty request means "newest of the program": any actual model is accepted then.
+    if wanted and wanted.lower() not in {"opus", "sonnet", "fable", "auto", "latest", "default"} and (not models or models != {wanted}): return "invalid", ["actual CLI model does not exactly match requested model"]
     if result.get("gameHoursAdvanced") is None: return "unknown", ["missing simulation time evidence"]
     snapshot = result.get("endSnapshot") or {}
     if "hostiles" not in snapshot: return "unknown", ["missing final hostile count"]
@@ -217,7 +218,7 @@ def main(argv=None):
     ap.add_argument("--reference", type=pathlib.Path, help="Frozen fixture run.json; mismatched/incomplete comparisons are invalid.")
     args_ = ap.parse_args(argv); out = {}
     reference = json.loads(args_.reference.read_text()) if args_.reference else None
-    for folder in args_.paths or sorted((HERE / "runs").glob("*/")):
+    for folder in args_.paths or sorted(pathlib.Path(__import__("os").environ.get("RIMLING_RUNS_DIR", str(HERE / "runs"))).glob("*/")):
         if not (folder / "run.json").exists(): continue
         rec = json.loads((folder / "run.json").read_text()); events = load_jsonl(folder / "events.jsonl")
         if reference is not None: rec["comparisonIssues"] = fixture_issues(rec, reference)

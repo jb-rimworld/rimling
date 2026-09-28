@@ -230,7 +230,7 @@ namespace Rimling.Brain
                 if (item.Result != null && !item.Result.Logged)
                     ToolRegistry.RecordRejected(item.Tool, item.Args, item.Result, new ToolContext { OriginalTool = u.Call?.Name, OriginalArgs = StrictJson.Parse(u.Call?.ArgumentsJson) ?? JsonValue.Of(u.Call?.ArgumentsJson), Caller = job.Caller, Turn = job.LocalTurn, BatchId = u.Call?.Id, DryRun = u.DryRunBatch });
             if (u.Items.Count == 0) ToolRegistry.RecordRejected(u.Call?.Name ?? "?", JsonValue.NewObject(), r, new ToolContext { OriginalTool = u.Call?.Name, OriginalArgs = StrictJson.Parse(u.Call?.ArgumentsJson) ?? JsonValue.Of(u.Call?.ArgumentsJson), Caller = job.Caller, Turn = job.LocalTurn });
-            u.ModelResult = r.ToModelString();
+            u.ModelResult = r.ToModelString(EffortProfile.ForSettings(RimlingMod.Settings).ResultChars);
             job.Trace.Add(new ToolTrace { Tool = u.Call?.Name ?? "?", Args = BrainText.Trunc(u.Call?.ArgumentsJson ?? "{}", 300), Result = BrainText.Trunc(u.ModelResult, 1500) });
         }
 
