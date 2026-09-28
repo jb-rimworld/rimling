@@ -42,23 +42,20 @@ namespace Rimling.Core
                 if (s == null) return;
                 var rm = Find.ResearchManager;
                 if (rm.GetProject() != null) return;
-                // queued projects first
+                // queued projects first: the first one that can start; a blocked head gets its startable prerequisite first
                 var q = Queue;
                 if (q != null)
                 {
-                    while (q.Count > 0)
+                    q.RemoveAll(d => { var p = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(d); return p == null || p.IsFinished; });
+                    foreach (var d in q.ToList())
                     {
-                        var next = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(q[0]);
-                        if (next == null || next.IsFinished) { q.RemoveAt(0); continue; }
-                        if (!CanStart(next)) break;   // waits for a prerequisite/bench: keep it, try auto-pick meanwhile? no: keep order
-                        q.RemoveAt(0);
-                        rm.SetCurrentProject(next);
-                        RLog.Debug("research queue: started " + next.defName);
-                        return;
+                        var next = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(d);
+                        if (CanStart(next)) { q.Remove(d); rm.SetCurrentProject(next); RLog.Debug("research queue: started " + d); return; }
+                        var pre = StartablePrerequisite(next, 0);
+                        if (pre != null) { rm.SetCurrentProject(pre); RLog.Debug("research queue: prerequisite " + pre.defName + " for " + d); return; }
                     }
                 }
                 if (!s.researchAutoPick) return;
-                if (q != null && q.Count > 0) return;   // queue head blocked: do not jump ahead of the player's order
                 var cheapest = DefDatabase<ResearchProjectDef>.AllDefsListForReading
                     .Where(CanStart)
                     .OrderBy(p => p.CostApparent).ThenBy(p => p.defName)
@@ -66,6 +63,19 @@ namespace Rimling.Core
                 if (cheapest != null) { rm.SetCurrentProject(cheapest); RLog.Debug("research auto-pick: " + cheapest.defName); }
             }
             catch (Exception e) { RLog.Debug("research assist: " + e.Message); }
+        }
+
+        static ResearchProjectDef StartablePrerequisite(ResearchProjectDef p, int depth)
+        {
+            if (p?.prerequisites == null || depth > 6) return null;
+            foreach (var pre in p.prerequisites)
+            {
+                if (pre == null || pre.IsFinished) continue;
+                if (CanStart(pre)) return pre;
+                var deeper = StartablePrerequisite(pre, depth + 1);
+                if (deeper != null) return deeper;
+            }
+            return null;
         }
 
         public static bool CanStart(ResearchProjectDef p)
