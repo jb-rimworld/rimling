@@ -19,6 +19,7 @@ namespace Rimling.Tools.Colony
                 Name = "order_pawn", Category = Category, Tier = ToolTier.Help, Scope = ToolScope.InGame, Mutates = true,
                 ReadActions = new HashSet<string> { "status" },
                 Description = "Give one pawn a native player job: equip/wear an existing item, rescue a downed friend to a bed, tend, prioritize_work, take ammunition, or CE reload. " +
+                    "For equip, with_ammo=true appends a compatible CE ammunition pickup only after equip succeeds; it never creates ammo or edits inventory directly. " +
                     "Accepted means queued, NOT completed. Query status with order_id. No items are created. Examples: {action: equip, pawn: 1163, target: 420}; " +
                     "{action: prioritize_work, pawn: 1163, target: 421, work_type: Construction}; {action: status, order_id: 12}. Cancel only cancels this tracked job; it cannot undo completed work.",
                 ParametersSchema = Schema.Object()
@@ -27,6 +28,8 @@ namespace Rimling.Tools.Colony
                     .Prop("target", Schema.Ref("Existing visible item or patient id"))
                     .Prop("work_type", Schema.String("Exact work type defName, e.g. Construction or Hauling."))
                     .Prop("count", Schema.Integer("Items to take, default 1.", 1, 200))
+                    .Prop("with_ammo", Schema.Boolean("equip: after successful equip, queue pickup of compatible existing CE ammo."))
+                    .Prop("ammo_count", Schema.Integer("with_ammo: desired pickup count (default 30, bounded by stack/carry capacity).", 1, 200))
                     .Prop("order_id", Schema.Integer("Id returned by this tool."))
                     .Prop("allow_exposed", Schema.Boolean("Allow an exposed rescue/medical route; default false."))
                     .ToJson(),
@@ -151,7 +154,7 @@ namespace Rimling.Tools.Colony
             try { accepted = scanner == null ? p.jobs.TryTakeOrderedJob(job, JobTag.Misc) : p.jobs.TryTakeOrderedJobPrioritizedWork(job, scanner, target.Position); }
             catch { if (draftForTend && p.CurJob != job) p.drafter.Drafted = false; throw; }
             if (!accepted) { if (draftForTend) p.drafter.Drafted = false; return Block("Native job system refused the order; nothing completed."); }
-            return PawnOrderTracker.Accept(p, job, action, target, draftForTend)
+            return PawnOrderTracker.Accept(p, job, action, target, draftForTend, action == "equip" && a.GetBool("with_ammo"), a.GetInt("ammo_count", 30))
                 .WithChange("Rimling.Auto3.OrderChanged".Translate(p.LabelShort, ActionLabel(action)).Resolve());
         }
 

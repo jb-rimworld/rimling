@@ -551,9 +551,15 @@ namespace Rimling.Tools.Colony
             {
                 if (AnimalPenUtility.NeedsToBeManagedByRope(p))
                 {
+                    o.Set("penRequired", true);
                     var pen = AnimalPenUtility.GetCurrentPenOf(p, false);
-                    o.Set("pen", pen != null ? Strip(pen.label ?? "pen") : "not in a pen");
+                    o.Set("currentPen", pen != null ? Strip(pen.label ?? "pen") : "none");
+                    if (pen != null)
+                    {
+                        try { o.Set("penEnclosed", !(pen.PenState?.Unenclosed ?? true)).Set("penOutsideAccess", pen.PenState?.HasOutsideAccess ?? false); } catch { }
+                    }
                 }
+                else o.Set("penRequired", false);
                 if (p.roping != null && p.roping.IsRoped) o.Set("roped", true);
             }
             catch { }

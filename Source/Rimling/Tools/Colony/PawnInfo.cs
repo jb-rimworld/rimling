@@ -110,7 +110,7 @@ namespace Rimling.Tools.Colony
 
             try { if (p.story?.traits != null) o["traits"] = StrArray(p.story.traits.allTraits.Select(t => Strip(t.LabelCap))); } catch { }
             try { var w = Work(p); if (w != null) o["work"] = w; } catch (Exception e) { LogOnce("pawn work", e); }
-            try { var th = Thoughts(p, 3); if (th != null) o["thoughts"] = th; } catch (Exception e) { LogOnce("pawn thoughts", e); }
+            try { var th = Thoughts(p, 3); if (th != null) o["negativeThoughts"] = th; } catch (Exception e) { LogOnce("pawn thoughts", e); }
             try { var h = Hediffs(p, 6); if (h != null) o["conditions"] = h; } catch (Exception e) { LogOnce("pawn hediffs", e); }
             try { var n = LowNeeds(p); if (n != null) o["lowNeeds"] = n; } catch { }
             try { var r = BreakRisk(p); if (r != null) o.Set("breakRisk", r); } catch { }
@@ -223,7 +223,7 @@ namespace Rimling.Tools.Colony
             th.GetDistinctMoodThoughtGroups(groups);
             var list = groups
                 .Select(g => new { g, off = th.MoodOffsetOfGroup(g) })
-                .Where(x => Math.Abs(x.off) >= 0.5f)
+                .Where(x => x.off <= -0.5f)
                 .OrderBy(x => x.off)
                 .Take(n)
                 .Select(x => Strip(x.g.LabelCap) + " " + (x.off > 0 ? "+" : "") + Math.Round(x.off));
