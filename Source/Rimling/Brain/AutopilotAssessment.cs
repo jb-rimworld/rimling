@@ -178,5 +178,15 @@ namespace Rimling.Brain
         }
         static JsonValue Gap(string need, string state, string evidence, string next) => JsonValue.NewObject()
             .Set("need", need).Set("status", state).Set("evidence", evidence).Set("next", next);
+
+        static string LowestNeed(Pawn p)
+        {
+            try
+            {
+                var n = p.needs?.AllNeeds?.Where(x => x != null && !(x is Need_Mood) && x.ShowOnNeedList).OrderBy(x => x.CurLevelPercentage).FirstOrDefault();
+                return n == null ? "" : ", lowest need " + n.LabelCap + " " + Math.Round(n.CurLevelPercentage * 100) + "%";
+            }
+            catch { return ""; }
+        }
     }
 }

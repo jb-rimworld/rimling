@@ -126,7 +126,7 @@ namespace Rimling.Core
             PauseReason = null; PauseIncident = 0; PauseTargetId = -1; HoldStartedAt = 0; HoldStartedTick = 0;
             DangerBlocked = false; DangerBlockReason = null; ActiveTurnId = 0; ActiveCycle = null; CombatRecheckReason = null;
             OrientationOwnsPause = false; OrientationStartedAt = 0; OrientationResumeDeadline = 0; OrientationBlockReason = null;
-            LongestOwnedHoldSeconds = 0; TotalOwnedHoldSeconds = 0;
+            LongestOwnedHoldSeconds = 0; TotalOwnedHoldSeconds = 0; ModelSpeedAt = -9999;
             eventPauseObservedAt = 0;
             lock (limitationGate) knownLimitations.Clear();
         }

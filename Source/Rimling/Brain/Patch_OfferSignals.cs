@@ -118,7 +118,7 @@ namespace Rimling.Brain
         internal static void RefreshGame()
         {
             if (ReferenceEquals(Current.Game, seenGame)) return;
-            seenGame = Current.Game; lastThreatAt.Clear(); inFight.Clear(); knownThreats.Clear(); incidentThreats.Clear(); completedThreats.Clear();
+            seenGame = Current.Game; LastRaidEndReal = -9999f; DraftedAtRaidEnd.Clear(); lastThreatAt.Clear(); inFight.Clear(); knownThreats.Clear(); incidentThreats.Clear(); completedThreats.Clear();
             calmSinceTick.Clear(); raidStartedTick.Clear(); raidStartedReal.Clear(); raidNumber.Clear(); escalationKeys.Clear(); weaponRangeKeys.Clear(); contactLogged.Clear(); healthWindow.Clear();
         }
 
@@ -278,6 +278,7 @@ namespace Rimling.Brain
                         float startReal = raidStartedReal.TryGetValue(id, out float sr) ? sr : now;
                         int number = raidNumber.TryGetValue(id, out int rn) ? rn : 0;
                         LastRaidEndReal = now;
+                        try { foreach (var p in map.mapPawns.FreeColonistsSpawned) if (p.Drafted) DraftedAtRaidEnd.Add(p.thingIDNumber); } catch { }
                         SessionLog.Write("raid_end", o => o.Set("map", id).Set("raid", number).Set("quietTicks", CalmTicksForRaidEnd)
                             .Set("durationTicks", tick - startTick).Set("durationSeconds", Math.Round(now - startReal, 1))
                             .Set("threatIds", JsonValue.ArrayOf((endedIds ?? new System.Collections.Generic.HashSet<int>()).Select(x => x.ToString()))));
@@ -288,6 +289,20 @@ namespace Rimling.Brain
         }
 
         public static float LastRaidEndReal = -9999f;
+        // Colonists that were still drafted when the last home fight ended (auto-undraft only touches these, never later guards).
+        public static readonly System.Collections.Generic.HashSet<int> DraftedAtRaidEnd = new System.Collections.Generic.HashSet<int>();
+        // Any hostile active threat on any player map (home, encounter, quest or pocket map), not only the watched home maps.
+        public static bool AnyThreatAnywhere()
+        {
+            try
+            {
+                if (AnyFight) return true;
+                foreach (var m in Find.Maps)
+                    if (m != null && m.mapPawns.AnyColonistSpawned && GenHostility.AnyHostileActiveThreatTo(m, Faction.OfPlayer, out _)) return true;
+            }
+            catch { }
+            return false;
+        }
         public static bool AnyFight { get { RefreshGame(); return inFight.Count > 0; } }
     }
 }

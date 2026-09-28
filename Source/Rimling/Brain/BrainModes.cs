@@ -344,21 +344,38 @@ namespace Rimling.Brain
             lastUndraftCheck = now;
             try
             {
+                if (pendingWoundCheck != null && urgentTrigger == null && !brain.Busy) { urgentTrigger = pendingWoundCheck; pendingWoundCheck = null; }
+                var ids = CombatWatcher.DraftedAtRaidEnd;
                 float since = UnityEngine.Time.realtimeSinceStartup - CombatWatcher.LastRaidEndReal;
-                if (since < 60f || since > 900f || CombatWatcher.AnyFight || Find.Maps == null) return;
+                if (since < 60f || since > 900f) return;
+                if (AutopilotState.PlayerPaused || AutopilotState.DangerPauseHold || CombatWatcher.AnyThreatAnywhere()) return;
+                CombatWatcher.LastRaidEndReal = -9999f;   // once per fight
                 var names = new System.Collections.Generic.List<string>();
+                var bleeding = new System.Collections.Generic.List<string>();
                 foreach (var map in Find.Maps)
-                    foreach (var p in map.mapPawns.FreeColonistsSpawned.ToList())
-                        if (p.Drafted && (p.CurJob == null || p.CurJobDef == JobDefOf.Wait_Combat || p.CurJobDef == JobDefOf.Wait))
-                        { p.drafter.Drafted = false; names.Add(p.LabelShort); }
-                if (names.Count > 0)
                 {
-                    SessionLog.Write("auto_undraft", o => o.Set("pawns", string.Join(", ", names.ToArray())));
-                    if (urgentTrigger == null) urgentTrigger = "The fight is over; Rimling released the drafted colonists " + string.Join(", ", names.ToArray()) +
-                        ". Check wounds now (bleeding needs a doctor/bed rest) and put the colony back to work.";
+                    if (map == null || !map.IsPlayerHome) continue;
+                    foreach (var p in map.mapPawns.FreeColonistsSpawned.ToList())
+                    {
+                        if (ids.Contains(p.thingIDNumber) && p.Drafted && (p.CurJob == null || p.CurJobDef == JobDefOf.Wait_Combat || p.CurJobDef == JobDefOf.Wait))
+                        { p.drafter.Drafted = false; names.Add(p.LabelShort); }
+                        if (NeedsUrgentCare(p)) bleeding.Add(p.LabelShort);
+                    }
                 }
+                ids.Clear();
+                if (names.Count > 0) SessionLog.Write("auto_undraft", o => o.Set("pawns", string.Join(", ", names.ToArray())));
+                if (names.Count == 0 && bleeding.Count == 0) return;
+                string msg = "The fight is over." + (names.Count > 0 ? " Rimling released the idle drafted colonists " + string.Join(", ", names.ToArray()) + "." : "") +
+                    (bleeding.Count > 0 ? " Untended bleeding: " + string.Join(", ", bleeding.ToArray()) + " - make sure a doctor tends them now (medical bed, medicine)." : " Check wounds and put the colony back to work.");
+                if (urgentTrigger == null && !brain.Busy) urgentTrigger = msg; else pendingWoundCheck = msg;
             }
             catch (System.Exception e) { RLog.Debug("undraft after fight: " + e.Message); }
+        }
+        string pendingWoundCheck;
+
+        static bool NeedsUrgentCare(Pawn p)
+        {
+            try { return p.health != null && p.health.hediffSet.BleedRateTotal > 0.1f && p.health.HasHediffsNeedingTend(); } catch { return false; }
         }
 
         // Speed is part of playing: calm -> fast, fight -> normal. The model's own choice wins for 3 minutes. Never unpauses.
@@ -371,11 +388,13 @@ namespace Rimling.Brain
             {
                 var tm = Find.TickManager;
                 if (tm == null || tm.Paused || AutopilotState.DangerPauseHold || AutopilotState.PlayerPaused) return;
-                bool fight = CombatWatcher.AnyFight;
+                bool fight = CombatWatcher.AnyThreatAnywhere();
+                // an untended bleeding colonist is an emergency too: no fast-forwarding while someone bleeds out
+                if (!fight) try { fight = Find.Maps.Any(m => m.IsPlayerHome && m.mapPawns.FreeColonistsSpawned.Any(NeedsUrgentCare)); } catch { }
                 if (fight && (int)tm.CurTimeSpeed > (int)TimeSpeed.Normal)
                 {
                     tm.CurTimeSpeed = TimeSpeed.Normal; lastAutoSpeed = now;
-                    SessionLog.Write("auto_speed", o => o.Set("speed", "normal").Set("why", "fight"));
+                    SessionLog.Write("auto_speed", o => o.Set("speed", "normal").Set("why", "fight_or_bleeding"));
                     return;
                 }
                 if (!fight && tm.CurTimeSpeed == TimeSpeed.Normal && now - AutopilotState.ModelSpeedAt > 180 && brain.Store.InGame)

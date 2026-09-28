@@ -171,12 +171,12 @@ namespace Rimling.Core
                     lines.Add((i + 1) + ". " + (d != null ? d.LabelCap.ToString() : q[i]));
                 }
                 if (q.Count == 0) lines.Add("Rimling.Research.QueueEmpty".Translate().Resolve());
-                float h = 8f + lines.Count * 20f, w = 420f;
+                float h = 8f + lines.Count * 20f, w = UnityEngine.Mathf.Min(420f, inRect.width * 0.4f);
                 var box = new UnityEngine.Rect(inRect.xMax - w - 6f, inRect.yMax - h - 6f, w, h);
                 Widgets.DrawBoxSolid(box, new UnityEngine.Color(0.08f, 0.08f, 0.1f, 0.85f));
                 var old = Text.Font; Text.Font = GameFont.Small;
                 float y = box.y + 4f;
-                foreach (var l in lines) { Widgets.Label(new UnityEngine.Rect(box.x + 8f, y, w - 12f, 22f), l); y += 20f; }
+                foreach (var l in lines) { Widgets.Label(new UnityEngine.Rect(box.x + 8f, y, w - 12f, 22f), l.Truncate(w - 12f)); y += 20f; }
                 Text.Font = old;
             }
             catch (Exception ex) { RLog.Debug("research queue ui: " + ex.Message); }

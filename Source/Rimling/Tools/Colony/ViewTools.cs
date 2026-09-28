@@ -104,7 +104,6 @@ namespace Rimling.Tools.Colony
             if (err != null) return err;
             AutopilotTelemetry.NoteRequestedSpeed(speed, ctx.IsAutopilot ? "autopilot_tool" : "tool");
             string combatWarning = "";
-            if (ctx.IsAutopilot) AutopilotState.ModelSpeedAt = PlanBroker.RealtimeApprox();
             // The autopilot's own danger pause ends as soon as someone (the model) chooses a running speed.
             if (speed != TimeSpeed.Paused)
             {
@@ -138,6 +137,7 @@ namespace Rimling.Tools.Colony
             }
             tm.CurTimeSpeed = speed;
             if (tm.CurTimeSpeed != speed) return ToolResult.Fail("unavailable", "The game does not allow changing the speed right now (e.g. during a cutscene or landing).");
+            if (ctx.IsAutopilot && speed != TimeSpeed.Paused) AutopilotState.ModelSpeedAt = PlanBroker.RealtimeApprox();
             var r = ToolResult.Success("Game speed: " + ScreenTools.SpeedName(old) + " -> " + ScreenTools.SpeedName(speed) + "." + combatWarning);
             if (GameCompat.ForcePaused(tm) && speed != TimeSpeed.Paused) r.Text += " Note: an open window is still keeping the game paused.";
             r.WithChange(Tx("ChangeSpeed", SpeedLabel(old), SpeedLabel(speed)));
