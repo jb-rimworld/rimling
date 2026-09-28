@@ -67,10 +67,10 @@ namespace Rimling.Tools.Colony
                 Name = "dismiss_letters",
                 Category = Category,
                 Description = "Close letters (envelopes on the right) you have read and handled, like right-clicking them, so they are not handled twice. " +
-                              "ids from get_letters, or \"all\" for every dismissable letter. Letters that still need a choice (some quests, requests) " +
+                              "ids from get_letters, or \"all\" (also the default when you give no letters) for every dismissable letter. Letters that still need a choice (some quests, requests) " +
                               "cannot be dismissed and are skipped; closed letters stay readable in the archive (get_letters include_archive).",
                 ParametersSchema = Schema.Object()
-                    .Prop("letters", Schema.Array(Schema.String("Letter id from get_letters, or \"all\"."), "Letters to close.", 40), true)
+                    .Prop("letters", Schema.Array(Schema.String("Letter id from get_letters, or \"all\"."), "Letters to close (default: all dismissable ones).", 40))
                     .ToJson(),
                 Tier = ToolTier.Help,
                 Scope = ToolScope.InGame,
@@ -283,8 +283,7 @@ namespace Rimling.Tools.Colony
         static ToolResult Dismiss(JsonValue a)
         {
             var want = a.GetStringList("letters") ?? new List<string>();
-            if (want.Count == 0) return ToolResult.Fail("invalid_args", "letters is required (ids or \"all\").");
-            bool all = want.Any(w => string.Equals(w.Trim(), "all", StringComparison.OrdinalIgnoreCase));
+            bool all = want.Count == 0 || want.Any(w => string.Equals(w.Trim(), "all", StringComparison.OrdinalIgnoreCase));
             var live = Find.LetterStack.LettersListForReading.ToList();
             int closed = 0; var skipped = new List<string>(); var labels = new List<string>();
             foreach (var l in live)
