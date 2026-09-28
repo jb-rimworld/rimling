@@ -93,7 +93,7 @@ namespace Rimling.Tools.Mods
                     .Prop("target", Schema.Ref("Thing, building or pawn"), true)
                     .ToJson(),
                 Tier = ToolTier.Observe, Scope = ToolScope.InGame, Mutates = false,
-                Execute = (ctx, a) => ListGizmos(a)
+                Execute = (ctx, a) => ListGizmos(ctx, a)
             });
             Reg(new ToolDef
             {
@@ -249,7 +249,8 @@ namespace Rimling.Tools.Mods
             string text = sb.ToString().TrimEnd();
             if (text.Length > TextBudget + 900) text = text.Substring(0, TextBudget + 900) + "... (cut; ask for one section)";
             var data = JsonValue.NewObject().Set("packageId", m.PackageIdPlayerFacing).Set("known", m.Knowledge != null).Set("outdated", m.Outdated).Set("size", m.Size);
-            return ToolResult.Success(text, data);
+            if (m.Knowledge != null) data["knowledge_validation"] = ModKnowledgeLinter.Inspect(m.Knowledge);
+            return ToolResult.NoChange(text, data);
         }
 
         static void AppendHeader(StringBuilder sb, ModInfo m)
@@ -282,6 +283,7 @@ namespace Rimling.Tools.Mods
             if (meta.Count > 0) sb.Append(" (").Append(string.Join(", ", meta)).Append(')');
             sb.AppendLine(":");
             if (m.Outdated && m.OutdatedNote != null) sb.AppendLine("WARNING: " + m.OutdatedNote);
+            sb.AppendLine("Knowledge and load compatibility are not proof that gameplay actions work. Validate exact tools via describe_tool and live native contracts. Fair autopilot cannot use opaque UI/settings callbacks; typed storage, abilities, ritual and mech tools expose their actual runtime support.");
             if (k.Summary != null) sb.AppendLine("Summary: " + k.Summary);
             if (k.Guide != null) sb.AppendLine("Guide: " + (full ? Short(k.Guide, 9000) : Short(k.Guide, 4500) + (k.Guide.Length > 4500 ? " (more with section=guide)" : "")));
             if (k.Rimling != null) sb.AppendLine("Tips for your tools: " + k.Rimling);
@@ -494,7 +496,7 @@ namespace Rimling.Tools.Mods
             {
                 foreach (var g in thing.GetGizmos())
                 {
-                    if (g == null) continue;
+                    if (g == null || g is Command_Ability devAbility && AbilityTools.IsDeveloperGizmo(devAbility)) continue;
                     bool visible = true;
                     try { visible = g.Visible; } catch { }
                     if (!visible) continue;
@@ -582,7 +584,7 @@ namespace Rimling.Tools.Mods
             catch { return null; }
         }
 
-        static ToolResult ListGizmos(JsonValue a)
+        static ToolResult ListGizmos(ToolContext ctx, JsonValue a)
         {
             if (!ColonyUtil.RequireMap(out var map, out var fail)) return fail;
             var refs = new Refs(map);
@@ -608,9 +610,25 @@ namespace Rimling.Tools.Mods
             }
             if (warn != null) sb.AppendLine(warn);
             if (!ours) sb.AppendLine(why + " Rimling can't press these buttons.");
-            else if (list.Count > 0) sb.AppendLine("use_gizmo presses [action] and [toggle] buttons (target + label or index); [other] buttons open a menu or need a target: ask the player or use the UI tools.");
+            else if (list.Count > 0) sb.AppendLine("Use the typed adapter shown below when available. use_gizmo permits only validated ordinary toggles in fair autopilot. Other menu/target commands need their own adapter; UI/settings access is not a gameplay bypass.");
             var data = JsonValue.NewObject().Set("id", thing.thingIDNumber).Set("count", list.Count).Set("controllable", ours);
-            return ToolResult.Success(sb.ToString().TrimEnd(), data);
+            var rows = JsonValue.NewArray();
+            foreach (var e in list)
+            {
+                var row = JsonValue.NewObject().Set("index",e.Index).Set("label",e.Label).Set("kind",e.Kind).Set("disabled",e.Disabled).Set("reason",e.Reason ?? "");
+                string adapter = null;
+                if (e.G is Command_Ability ability && !AbilityTools.IsDeveloperGizmo(ability))
+                { adapter = "pawn_abilities"; row.Set("ability",ability.Ability?.Id ?? -1); }
+                else if (e.G is Command_Ritual) adapter = "manage_rituals";
+                else if (e.G is MechanitorControlGroupGizmo) adapter = "manage_mechs";
+                else if (FairNativeToggle(e)) adapter = "use_gizmo";
+                row.Set("status",!ours || e.Disabled ? "blocked" : adapter != null ? "available_via_adapter" : "unsupported_in_fair_autopilot");
+                if (adapter != null) row.Set("tool",adapter);
+                rows.Add(row);
+            }
+            data["gizmos"] = rows;
+            if (thing is IStoreSettingsParent) data.Set("storage_tool","manage_storage");
+            return ToolResult.NoChange(sb.ToString().TrimEnd(), data);
         }
 
         sealed class GizmoPlan
@@ -682,6 +700,15 @@ namespace Rimling.Tools.Mods
             return line + " " + Kit.T("Rimling.Mods.Preview.NoUndo");
         }
 
+        static bool FairNativeToggle(GizmoEntry entry)
+        {
+            var action = entry.G is Command_Toggle toggle ? toggle.toggleAction : (entry.G as Command_Action)?.action;
+            string owner = action?.Method?.DeclaringType?.FullName ?? "";
+            return action?.Method?.Module.Assembly == typeof(CompFlickable).Assembly &&
+                (owner == typeof(CompFlickable).FullName || owner.StartsWith(typeof(CompFlickable).FullName + "+",StringComparison.Ordinal) ||
+                 owner == typeof(Pawn_DraftController).FullName || owner.StartsWith(typeof(Pawn_DraftController).FullName + "+",StringComparison.Ordinal));
+        }
+
         static ToolResult UseGizmo(ToolContext ctx, JsonValue a)
         {
             var err = PlanGizmo(a, out var plan);
@@ -696,12 +723,7 @@ namespace Rimling.Tools.Mods
             var e = plan.Entry;
             if (ToolRegistry.IsFairAutopilot(ctx))
             {
-                var action = e.G is Command_Toggle toggle ? toggle.toggleAction : (e.G as Command_Action)?.action;
-                string owner = action?.Method?.DeclaringType?.FullName ?? "";
-                // Explicitly known ordinary vanilla toggles; mod callbacks/debug commands are opaque.
-                if (action?.Method?.Module.Assembly != typeof(CompFlickable).Assembly ||
-                    !(owner == typeof(CompFlickable).FullName || owner.StartsWith(typeof(CompFlickable).FullName + "+", StringComparison.Ordinal) ||
-                      owner == typeof(Pawn_DraftController).FullName || owner.StartsWith(typeof(Pawn_DraftController).FullName + "+", StringComparison.Ordinal)))
+                if (!FairNativeToggle(e))
                     return ToolResult.Fail("not_allowed", "This gizmo's effects are not verified for fair autopilot. Use a typed gameplay tool or let the player operate it.");
             }
             string thingLabel = ColonyUtil.Label(thing);

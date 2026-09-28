@@ -2,11 +2,14 @@
 """Analyze archived v3 runs without contacting the game. Historical v1 logs require --legacy-log.
 New results never overwrite the original results.json. Missing evidence stays null, not zero.
 """
-import argparse, collections, datetime as dt, json, pathlib, statistics
+import argparse, collections, datetime as dt, json, pathlib, statistics, sys
+import hashlib
 HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE) not in sys.path: sys.path.insert(0, str(HERE))
+from trace_io import TraceDecoder, private, sanitize
 COMBAT = {"draft", "draft_all", "attack", "take_cover", "move_to", "retreat_to", "set_fire_at_will"}
 
-def stamp(e): return dt.datetime.fromisoformat(e["t"]).timestamp()
+def stamp(e): return dt.datetime.fromisoformat(e.get("t", e.get("utc"))).timestamp()
 def payload(value):
     if isinstance(value, dict): return value
     try: return json.loads(value or "{}")
@@ -24,6 +27,9 @@ def classify(e):
     return "read" if name.startswith(("get_", "list_", "find_", "ui_")) or a.get("action") == "list" else "mutation"
 
 def analyze(events, rec):
+    events = [sanitize(e) for e in events if not private(e.get("ev", ""))]
+    trace_gaps = [e for e in events if e.get("ev") in {"trace_gap", "trace_error", "trace_retention"}]
+    events = [e for e in events if e.get("t") or e.get("utc")]
     marks = [e for e in events if e.get("ev") == "mark"]
     begin = next((stamp(e) for e in marks if e.get("text", "").endswith(" START")), None)
     if begin is None and rec.get("startAt"): begin = dt.datetime.fromisoformat(rec["startAt"]).timestamp()
@@ -57,11 +63,13 @@ def analyze(events, rec):
     samples.sort(key=lambda s: s[0])
     initial = rec.get("originalPawnIds")
     if initial is None and samples: initial = [p["id"] for p in samples[0][1] if not p.get("dead")]
-    initial = set(initial or [])
+    kinds = {p["id"]: p.get("kind", "colonist") for _, ps, _ in samples for p in ps}
+    initial = {i for i in (initial or []) if kinds.get(i, "colonist") == "colonist"}
     baseline = {p["id"]: p for p in baseline_pawns}
     if not baseline and samples: baseline = {p["id"]: p for p in samples[0][1]}
     last = {p["id"]: p for p in samples[-1][1]} if samples else {}
-    original_known = bool(initial) and initial.issubset(last)
+    original_known = bool(initial) and initial.issubset(last) and all("dead" in last[p] for p in initial)
+    def known_field(field): return original_known and all(field in last[p] for p in initial)
     arm_times = {}
     ready_times = {}
     for pid in initial:
@@ -70,6 +78,8 @@ def analyze(events, rec):
     fighter_ids = {pid for pid in initial if baseline.get(pid, {}).get("violent")}
     all_armed = next((t for t, ps, _ in samples if fighter_ids and all(any(p["id"] == pid and p.get("weaponReady") and not p.get("dead") for p in ps) for pid in fighter_ids)), None)
     orders = [e for e in events if e.get("ev") == "pawn_order_end"]
+    accepted_ids = {(e.get("generation"), payload(e.get("data")).get("order_id")) for e in events if e.get("ev") == "pawn_order"}
+    ended_ids = {(e.get("generation"), payload(e.get("data")).get("order_id")) for e in orders}
     durations = [e["seconds"] for e in ends if "seconds" in e]
     days = [e["gameDay"] for e in events if "gameDay" in e]
     combat = [e for e in changed if e.get("tool") in COMBAT and raid is not None and stamp(e) >= raid]
@@ -103,8 +113,8 @@ def analyze(events, rec):
         firstResumeSec=delta(first([e for e in changed if e.get("tool") == "set_time_speed" and args(e).get("speed") not in {"paused", "pause", "0"}]), begin),
         originalPawnIds=sorted(initial), originalSurvivors=sum(not last[p]["dead"] for p in initial) if original_known else None,
         originalDeaths=sum(last[p]["dead"] for p in initial) if original_known else None,
-        originalDowned=sum(last[p].get("downed", False) and not last[p].get("dead") for p in initial) if original_known else None,
-        newColonists=sorted(set(last) - initial) if initial else None, equippedSecByPawn=arm_times, combatReadySecByPawn=ready_times,
+        originalDowned=sum(last[p]["downed"] and not last[p]["dead"] for p in initial) if known_field("downed") else None,
+        newColonists=sorted(p for p in set(last) - initial if kinds.get(p) == "colonist") if initial else None, equippedSecByPawn=arm_times, combatReadySecByPawn=ready_times,
         allOriginalFightersReadySec=delta(all_armed, begin), actualArmamentObserved=bool(samples),
         toolCalls=len(tools), changesOk=len(changed), noops=sum(e.get("ok") and not e.get("changed", True) for e in mutations),
         readShare=round(sum(classify(e) == "read" for e in tools) / len(tools), 4) if tools else None,
@@ -112,10 +122,12 @@ def analyze(events, rec):
         repeatedErrors=sum(n - 1 for n in collections.Counter((e.get("tool"), json.dumps(args(e), sort_keys=True), e.get("error")) for e in errors).values()),
         coverageConfirmed=sum(v is True for v in cov.values()), coverageUnknown=sum(v is None for v in cov.values()), coverageDetail=cov,
         raidReactionSec=delta(first(combat), raid), combatCommands=len(combat), cleanupAfterRecovery=cleanup,
-        nativeOrderOutcomes=dict(collections.Counter(e.get("data", {}).get("status") for e in orders)),
+        nativeOrderOutcomes=dict(collections.Counter(payload(e.get("data")).get("status") for e in orders)),
+        nativeOrdersAccepted=len(accepted_ids), nativeOrdersWithoutEnd=len(accepted_ids - ended_ids),
+        traceGaps=len(trace_gaps), traceComplete=not trace_gaps,
         combatAborts=sum(e.get("ev") == "combat_abort" for e in events), observedHealthLoss=round(hp_loss, 3) if samples else None,
-        bleedingOriginalsAtEnd=sum(last[p].get("bleeding", 0) > 0 for p in initial) if original_known else None,
-        draftedOriginalsAtEnd=sum(last[p].get("drafted", False) for p in initial) if original_known else None,
+        bleedingOriginalsAtEnd=sum(last[p]["bleeding"] > 0 for p in initial) if known_field("bleeding") else None,
+        draftedOriginalsAtEnd=sum(last[p]["drafted"] for p in initial) if known_field("drafted") else None,
         endSnapshot=samples[-1][2] if samples else None, gameDaysPlayed=round(max(days) - min(days), 3) if days else None,
         inTokens=sum(e.get("inTokens", 0) for e in cli), outTokens=sum(e.get("outTokens", 0) for e in cli),
         costUsd=round(sum(e.get("costUsd", 0) for e in ends), 5), cliCostEquivUsd=sum(max(0, e.get("costUsd", 0)) for e in cli),
@@ -126,24 +138,92 @@ def analyze(events, rec):
         httpFailures=[{k: e.get(k) for k in ("phase", "ms", "error")} for e in events if e.get("ev") == "http_request" and not e.get("ok")],
         toolHistogram=dict(collections.Counter(e.get("tool") for e in tools)),
         measurementNotes=["Armament/health sampling interval about 2 s; absence is unknown, not death.", "Health loss is sampled summary-health change, not exact combat damage or shooter credit.", "Coverage records accepted work, not completed buildings; suitable_crop requires manual review."])
+    result["errorRate"] = len(errors) / len(tools) if tools else None
+    successful_mutations = [e for e in mutations if e.get("ok")]
+    result["mutationNoopRate"] = result["noops"] / len(successful_mutations) if successful_mutations else None
+    result["gameHoursAdvanced"] = rec.get("gameHoursAdvanced")
+    if result["gameHoursAdvanced"] is None:
+        ticks = [e["tick"] for e in events if isinstance(e.get("tick"), (int, float))]
+        if ticks: result["gameHoursAdvanced"] = (max(ticks) - min(ticks)) / 2500
+    result["verdict"], result["verdictReasons"] = verdict(rec, result)
     return result
 
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+def fixture_issues(rec, reference=None, *, require_raid=True):
+    """Exact fixture matching is separate from outcome quality; absent proof never establishes equality."""
+    fields = ("saveHash", "gameBuild", "modFingerprint", "gameplaySettingsFingerprint", "initialFixtureHash", "raidSeed", "fixtureContentFingerprint")
+    def absent(value): return value is None or value == "" or value == "unknown"
+    missing = [k for k in fields if absent(rec.get(k))]
+    if rec.get("fixtureContentStatus") != "complete": missing.append("complete mod content coverage")
+    if require_raid and absent(rec.get("raidCompositionHash")): missing.append("raidCompositionHash")
+    issues = ["missing fixture evidence: " + ", ".join(missing)] if missing else []
+    if reference is not None:
+        ref_missing = [k for k in fields if absent(reference.get(k))]
+        if reference.get("fixtureContentStatus") != "complete": ref_missing.append("complete mod content coverage")
+        if require_raid and absent(reference.get("raidCompositionHash")): ref_missing.append("raidCompositionHash")
+        if ref_missing: issues.append("missing reference fixture evidence: " + ", ".join(ref_missing))
+        issues += ["fixture mismatch: " + k for k in fields if not absent(rec.get(k)) and not absent(reference.get(k)) and rec[k] != reference[k]]
+        # Requested model may differ in a comparison; actual model must always match its own request.
+        if require_raid and rec.get("raidCompositionHash") and reference.get("raidCompositionHash") and rec["raidCompositionHash"] != reference["raidCompositionHash"]:
+            issues.append("fixture mismatch: raid composition/points")
+    return issues
+
+def verdict(rec, result):
+    reasons = []
+    if rec.get("status") != "complete": return "invalid", ["runner incomplete"]
+    if not result.get("traceComplete", True): return "invalid", ["trace has gaps or pruned records"]
+    if rec.get("comparisonIssues"): return "invalid", list(rec["comparisonIssues"])
+    required = ("originalSurvivors", "originalDeaths", "originalDowned", "bleedingOriginalsAtEnd", "draftedOriginalsAtEnd")
+    missing = [k for k in required if result.get(k) is None]
+    if missing: return "unknown", ["missing outcome evidence: " + ", ".join(missing)]
+    models = {k for k in result.get("actualCliModels", {}) if k}
+    requested = rec.get("requestedSettings", {})
+    field = {"ClaudeCode": "cliClaudeModel", "Codex": "cliCodexModel", "Agy": "cliAgyModel"}.get(requested.get("cliKind"))
+    wanted = requested.get(field) if field else None
+    if wanted and (not models or models != {wanted}): return "invalid", ["actual CLI model does not exactly match requested model"]
+    if result.get("gameHoursAdvanced") is None: return "unknown", ["missing simulation time evidence"]
+    snapshot = result.get("endSnapshot") or {}
+    if "hostiles" not in snapshot: return "unknown", ["missing final hostile count"]
+    quality = []
+    alerts = json.dumps(rec.get("end_get_alerts", snapshot.get("alerts", "")))
+    for match, issue in (("Pen needed", "pen still needed"), ("Major break risk", "major break risk"), ("Extreme break risk", "extreme break risk"), ("Low food", "low food")):
+        if match in alerts: quality.append(issue)
+    result["qualityIssues"] = quality
+    if result["gameHoursAdvanced"] < float(rec.get("targetGameHours", 18)) * .95: return "blocked", ["insufficient simulation time"]
+    if not rec.get("raid", {}).get("ok", False): reasons.append("raid not confirmed")
+    if snapshot["hostiles"] > 0: reasons.append("raid not repelled")
+    for field, label in (("originalDeaths", "original colonists died"), ("originalDowned", "colonists downed"), ("bleedingOriginalsAtEnd", "untreated bleeding"), ("draftedOriginalsAtEnd", "colonists still drafted")):
+        if result[field] > 0: reasons.append(label)
+    return ("failed" if reasons else "passed"), reasons + ["quality: " + q for q in quality]
+
 def load_jsonl(path):
-    events = []
-    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        try: events.append(json.loads(line))
-        except json.JSONDecodeError as exc: raise ValueError(f"{path}:{i}: malformed archived JSONL") from exc
+    events, decoder = [], TraceDecoder()
+    paths = sorted(path.rglob("events-*.jsonl")) if path.is_dir() else [path]
+    for item in paths:
+        for i, line in enumerate(item.read_text(encoding="utf-8").splitlines(), 1):
+            try: events.extend(decoder.feed(json.loads(line)))
+            except (ValueError, KeyError) as exc: raise ValueError(f"{item}:{i}: malformed archived trace") from exc
+    if decoder.incomplete(): events.append(decoder.incomplete())
+    if path.is_dir() and list(path.rglob("retention.json")):
+        events.append(dict(ev="trace_retention", t=dt.datetime.now(dt.timezone.utc).isoformat()))
     return events
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("paths", nargs="*", type=pathlib.Path)
     ap.add_argument("--output", type=pathlib.Path, default=HERE / "results-v3.json")
     ap.add_argument("--legacy-log", type=pathlib.Path)
+    ap.add_argument("--reference", type=pathlib.Path, help="Frozen fixture run.json; mismatched/incomplete comparisons are invalid.")
     args_ = ap.parse_args(argv); out = {}
+    reference = json.loads(args_.reference.read_text()) if args_.reference else None
     for folder in args_.paths or sorted((HERE / "runs").glob("*/")):
         if not (folder / "run.json").exists(): continue
         rec = json.loads((folder / "run.json").read_text()); events = load_jsonl(folder / "events.jsonl")
+        if reference is not None: rec["comparisonIssues"] = fixture_issues(rec, reference)
         out[rec["runId"]] = analyze(events, rec)
+        out[rec["runId"]]["comparisonIssues"] = fixture_issues(rec, reference)
+        out[rec["runId"]]["comparisonStatus"] = "verified" if not fixture_issues(rec, reference) and reference is not None else "unverified"
     if args_.legacy_log:
         # Occurrence suffix prevents repeated RUN labels from overwriting one another.
         cur = None; count = collections.Counter(); bucket = []

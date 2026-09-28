@@ -13,10 +13,6 @@ namespace Rimling.Cli
     // A "material" system prompt change (persona/language/rules, i.e. the stable prefix) restarts the session.
     public static class CliPrompt
     {
-        const int HistoryMessages = 12;
-        const int HistoryCharsEach = 500;
-        const int HistoryCharsTotal = 4000;
-
         public static string SystemOf(LlmRequest req)
         {
             if (req?.Messages == null) return "";
@@ -90,9 +86,10 @@ namespace Rimling.Cli
             return p >= current.Length ? "" : current.Substring(p).Trim();
         }
 
-        public static string ComposeTurn(string userText, string instructions, List<LlmMessage> history, string contextTail)
+        public static string ComposeTurn(string userText, string instructions, List<LlmMessage> history, string contextTail, EffortProfile profile = null)
         {
             var sb = new StringBuilder();
+            int historyBudget = (profile ?? EffortProfile.For("medium")).HistoryCharacters;
             if (!string.IsNullOrWhiteSpace(instructions))
             {
                 sb.Append("[Your instructions for this whole conversation — follow them in every reply]\n");
@@ -102,15 +99,22 @@ namespace Rimling.Cli
             {
                 var lines = new List<string>();
                 int total = 0;
-                for (int i = history.Count - 1; i >= 0 && lines.Count < HistoryMessages; i--)
+                bool omitted = false;
+                for (int i = history.Count - 1; i >= 0; i--)
                 {
                     var m = history[i];
                     string c = (m.Content ?? "").Trim().Replace("\r", "");
-                    if (c.Length > HistoryCharsEach) c = c.Substring(0, HistoryCharsEach) + "…";
                     string line = (m.Role == "user" ? "Player: " : "You (Rimling): ") + c;
-                    if (total + line.Length > HistoryCharsTotal) break;
+                    if (total + line.Length > historyBudget) { omitted = true; break; }
                     total += line.Length;
                     lines.Insert(0, line);
+                }
+                if (omitted)
+                {
+                    var archive = JsonValue.NewArray();
+                    foreach (var m in history) archive.Add(ContextBudget.PublicMessage(m));
+                    sb.Append("[Saved conversation exceeded the effort history budget; exact public messages are available through get_tool_result with result_id=")
+                        .Append(ToolResultPages.Store(archive)).Append(". Reobserve game facts if the archive expires.]\n");
                 }
                 if (lines.Count > 0)
                 {

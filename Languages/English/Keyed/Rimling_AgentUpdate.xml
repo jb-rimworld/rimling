@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Rimling.UI.Behaviour.AgentEffortNote>Effort controls Rimling's context, response depth, persistence and automatic check frequency. An explicit CLI effort choice takes priority. Useful tool steps have no fixed round or action cap; spending limits and Stop remain active.</Rimling.UI.Behaviour.AgentEffortNote>
+  <Rimling.UI.Behaviour.AgentEffort.low>Low — lighter context, checks about every 60 seconds</Rimling.UI.Behaviour.AgentEffort.low>
+  <Rimling.UI.Behaviour.AgentEffort.medium>Medium — balanced context, checks about every 30 seconds</Rimling.UI.Behaviour.AgentEffort.medium>
+  <Rimling.UI.Behaviour.AgentEffort.high>High — deeper work, checks about every 12 seconds</Rimling.UI.Behaviour.AgentEffort.high>
+  <Rimling.UI.Behaviour.AgentEffort.max>Maximum — sustained work, checks about every 5 seconds</Rimling.UI.Behaviour.AgentEffort.max>
+  <Rimling.UI.Behaviour.EffortCadence>Derive autopilot check frequency from effort</Rimling.UI.Behaviour.EffortCadence>
+  <Rimling.UI.Behaviour.EffectiveEffort>Effective profile: {0}; periodic checks about every {1} seconds while available. Urgent events can wake Rimling sooner.</Rimling.UI.Behaviour.EffectiveEffort>
+  <Rimling.UI.Behaviour.AgentLoopNote>Rimling continues useful tool/result steps until the task is done, waiting, blocked or stopped. Effort sets context and stall tolerance. A fixed round slider is no longer needed.</Rimling.UI.Behaviour.AgentLoopNote>
+  <Rimling.UI.Custom.ContextTokens>Provider context window (tokens)</Rimling.UI.Custom.ContextTokens>
+  <Rimling.UI.Custom.OutputTokens>Provider maximum output (tokens)</Rimling.UI.Custom.OutputTokens>
+  <Rimling.UI.Custom.ReasoningParameter>Reasoning parameter supported by this provider (choose only according to its documentation):</Rimling.UI.Custom.ReasoningParameter>
+  <Rimling.UI.Custom.NoReasoningParameter>Do not send a reasoning parameter</Rimling.UI.Custom.NoReasoningParameter>
+  <Rimling.UI.Adv.AuditNote>Public inputs, tool calls, validation errors and outcomes are recorded without model reasoning. Retention: up to 10 save lineages, 250 MB each. Current folder: {0}</Rimling.UI.Adv.AuditNote>
+  <Rimling.UI.Adv.AuditError>Audit recording issue: {0}</Rimling.UI.Adv.AuditError>
+</LanguageData>

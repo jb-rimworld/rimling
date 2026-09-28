@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Verse;
 
@@ -31,6 +32,7 @@ namespace Rimling.Core
         public float secondsLeft = -1f;      // real seconds of unpaused play until it fires (-1 = none)
         public int dueTick = -1;             // game tick when it fires (-1 = none)
         public int createdTick;
+        public int mapId = -1;
         public void ExposeData()
         {
             if (Scribe.mode == LoadSaveMode.Saving) { reason = XmlSafe.Clean(reason); conditionsJson = XmlSafe.Clean(conditionsJson); }
@@ -41,6 +43,7 @@ namespace Rimling.Core
             Scribe_Values.Look(ref secondsLeft, "secondsLeft", -1f);
             Scribe_Values.Look(ref dueTick, "dueTick", -1);
             Scribe_Values.Look(ref createdTick, "createdTick", 0);
+            Scribe_Values.Look(ref mapId, "mapId", -1);
         }
     }
 
@@ -49,6 +52,12 @@ namespace Rimling.Core
     {
         public List<SavedTurn> history = new List<SavedTurn>();
         public string memory = "";            // model-written notes (remember tool), <= 2000 chars
+        public string auditLineageId = Guid.NewGuid().ToString("N");
+        public List<SavedOperation> operations = new List<SavedOperation>();
+        public List<SavedAgentEvent> agentEvents = new List<SavedAgentEvent>();
+        public int operationSeq, agentEventSeq;
+        public List<SavedNativeOrder> nativeOrders = new List<SavedNativeOrder>();
+        public int nativeOrderSeq;
         public int wakesToday = 0;
         public int wakesDay = -1;
         public int friendship = 0;            // grows with interactions; cosmetic
@@ -65,6 +74,16 @@ namespace Rimling.Core
         public GameComponent_Rimling(Game game) { }
 
         public static GameComponent_Rimling Get() => Current.Game?.GetComponent<GameComponent_Rimling>();
+
+        public override void FinalizeInit()
+        {
+            base.FinalizeInit();
+            PawnOrderTracker.Bind(this);
+        }
+        public override void GameComponentTick()
+        {
+            if ((Find.TickManager?.TicksGame ?? 0) % 250 == 0) PawnOrderTracker.Poll();
+        }
 
         public void AddTurn(string role, string text)
         {
@@ -84,6 +103,13 @@ namespace Rimling.Core
             }
             Scribe_Collections.Look(ref history, "history", LookMode.Deep);
             Scribe_Values.Look(ref memory, "memory", "");
+            Scribe_Values.Look(ref auditLineageId, "auditLineageId", "");
+            Scribe_Collections.Look(ref operations, "operations", LookMode.Deep);
+            Scribe_Collections.Look(ref agentEvents, "agentEvents", LookMode.Deep);
+            Scribe_Values.Look(ref operationSeq, "operationSeq", 0);
+            Scribe_Values.Look(ref agentEventSeq, "agentEventSeq", 0);
+            Scribe_Collections.Look(ref nativeOrders, "nativeOrders", LookMode.Deep);
+            Scribe_Values.Look(ref nativeOrderSeq, "nativeOrderSeq", 0);
             Scribe_Values.Look(ref wakesToday, "wakesToday", 0);
             Scribe_Values.Look(ref wakesDay, "wakesDay", -1);
             Scribe_Values.Look(ref friendship, "friendship", 0);
@@ -100,6 +126,14 @@ namespace Rimling.Core
             if (wakeups == null) wakeups = new List<SavedWakeup>();
             if (history == null) history = new List<SavedTurn>();
             if (memory == null) memory = "";
+            if (string.IsNullOrEmpty(auditLineageId)) auditLineageId = Guid.NewGuid().ToString("N");
+            if (nativeOrders == null) nativeOrders = new List<SavedNativeOrder>();
+            nativeOrders.RemoveAll(o => o == null);
+            if (nativeOrders.Count > 256) nativeOrders.RemoveRange(0, nativeOrders.Count - 256);
+            if (operations == null) operations = new List<SavedOperation>();
+            if (agentEvents == null) agentEvents = new List<SavedAgentEvent>();
+            operations.RemoveAll(o => o == null);
+            agentEvents.RemoveAll(e => e == null);
             if (Scribe.mode == LoadSaveMode.LoadingVars) memory = XmlSafe.Clean(memory);
         }
     }

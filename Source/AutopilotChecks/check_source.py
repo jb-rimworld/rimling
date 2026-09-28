@@ -18,8 +18,15 @@ for path in (root / 'Source/Rimling').rglob('*.cs'):
                 assert const, (path, value)
                 value = const[1]
         names.append(value.strip('"'))
-assert len(names) == len(set(names)) == 127, (len(names), len(set(names)))
-assert len(names) <= 128
+assert len(names) == len(set(names)), (len(names), len(set(names)))
+catalog = (root / 'Source/Rimling/Core/ToolCatalog.cs').read_text()
+front = re.search(r'FrontDoor = new HashSet<string> \{(.*?)\};', catalog, re.S)[1]
+compact = set(re.findall(r'"([a-z_]+)"', front)) | {'invoke_tool'}
+assert compact <= set(names), compact - set(names)
+assert len(compact) <= 16, len(compact)  # provider budget applies to exports, not internal actions
+assert {'discover_tools','describe_tool','invoke_tool','get_tool_result'} <= compact
+assert 'ToolCatalog.Compact' in (root / 'Source/Rimling/Mcp/McpToolCalls.cs').read_text()
+assert 'ToolCatalog.Compact' in (root / 'Source/Rimling/Brain/BrainService.cs').read_text()
 keys = []
 for language in ('English', 'German'):
     tree = ET.parse(root / 'Languages' / language / 'Keyed/Rimling_Autopilot3.xml')
@@ -31,4 +38,4 @@ planning = root.parent / '_Planung_KI-Companion_2026-09-24/autopilot-tests'
 if planning.exists():
     for name in ('run_test.py', 'analyze.py'):
         assert (planning / name).is_file() and (root / 'Source/AutopilotChecks/harness' / name).is_file(), name
-print(f'PASS: {len(names)} unique tool definitions; {len(keys[0])} matching EN/DE keys; external acceptance driver remains independently managed.')
+print(f'PASS: {len(names)} unique internal tools, {len(compact)} maximum compact exports; {len(keys[0])} matching EN/DE keys; external acceptance driver remains independently managed.')

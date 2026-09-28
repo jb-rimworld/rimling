@@ -13,10 +13,9 @@ namespace Rimling.Brain
     // action entry after a reload and gives the model a compact memory of what it did.
     internal sealed class ConversationStore
     {
-        public const int MemoryCap = 2000;
+        public const int MemoryCap = 12000;
         const int MaxEntries = 250;
         const int MaxMenuTurns = 120;
-        const int MaxTurnChars = 1500;
 
         // Set by the StartedNewGame patch (possibly from the long-event thread) so the menu conversation
         // can move into the colony that was just founded.
@@ -68,7 +67,8 @@ namespace Rimling.Brain
 
             boundGame = g;
             comp = c;
-            if (g == null) return true;
+            if (g == null) { SessionLog.UnbindSave(); return true; }
+            SessionLog.BindSave(c.auditLineageId, Find.World?.info?.name);
 
             gameEntries.Clear();
             if (ReferenceEquals(NewGameMarker, g))
@@ -160,24 +160,11 @@ namespace Rimling.Brain
             get { return (InGame ? comp.memory : menuMemory) ?? ""; }
             set
             {
-                string v = CapMemory(XmlSafe.Clean(value ?? ""));
+                string v = XmlSafe.Clean(value ?? "");
+                // Player preferences must never disappear because a newer note was appended.
+                if (v.Length > MemoryCap) throw new ArgumentException("Memory is full; explicitly consolidate existing notes first.");
                 if (InGame) comp.memory = v; else menuMemory = v;
             }
-        }
-
-        // Keeps the newest notes: drops whole lines from the top until the text fits.
-        public static string CapMemory(string text)
-        {
-            text = XmlSafe.Clean(text ?? "");
-            if (text.Length <= MemoryCap) return text;
-            var lines = new List<string>(text.Replace("\r", "").Split('\n'));
-            int len = text.Length;
-            while (lines.Count > 1 && len > MemoryCap) { len -= lines[0].Length + 1; lines.RemoveAt(0); }
-            string res = string.Join("\n", lines);
-            if (res.Length <= MemoryCap) return res;
-            int start = res.Length - MemoryCap;
-            if (char.IsLowSurrogate(res[start])) start++;   // never keep half an emoji
-            return res.Substring(start);
         }
 
         // Curious-mode bookkeeping lives in the save (in-game day based).
@@ -195,7 +182,7 @@ namespace Rimling.Brain
                 {
                     var t = turns[i];
                     if (t == null || string.IsNullOrEmpty(t.text)) continue;
-                    int len = Math.Min(t.text.Length, MaxTurnChars);
+                    int len = Math.Min(t.text.Length, maxChars);
                     if (chars + len > maxChars && picked.Count > 0) break;
                     chars += len;
                     picked.Add(t);
@@ -205,7 +192,13 @@ namespace Rimling.Brain
             var msgs = new List<LlmMessage>();
             foreach (var t in picked)
             {
-                string text = BrainText.Trunc(t.text, MaxTurnChars);
+                string text = t.text;
+                if (text.Length > maxChars)
+                {
+                    string id = ToolResultPages.Store(JsonValue.NewObject().Set("role", t.role).Set("tick", t.tick).Set("text", text));
+                    int visible = Math.Max(0, maxChars - 350);
+                    text = BrainText.Trunc(text, visible) + "\n[History entry compacted; full public text: get_tool_result result_id=" + id + " path=/text. Do not assume omitted instructions. Player preferences are pinned separately.]";
+                }
                 if (t.role == "user" || t.role == "event") Append(msgs, LlmMessage.User(text));
                 else if (t.role == "assistant" || t.role == "action") Append(msgs, LlmMessage.Assistant(text));
             }

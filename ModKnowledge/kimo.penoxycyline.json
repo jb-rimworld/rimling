@@ -12,7 +12,7 @@
  "category": "qol",
  "size": "small",
  "summary": "Improves Penoxycyline by extending its protection duration by two days and adding protection against the flu.",
- "rimling": "Rimling can use set_policy to adjust colonist penoxycyline scheduling to account for the extended duration, or add_bill to produce it at drug labs.",
+ "rimling": "Use set_policy kind=drug to assign an existing drug policy. This tool does not edit drug scheduling intervals; a policy editor adapter or the player must adjust intervals for the extended duration. Use add_bill to produce penoxycyline at a drug lab with the live recipe def.",
  "compat": {
   "status": "ok",
   "tested": "2026-09-24 (RimWorld 1.6.4871): used all evening in a 152-mod list together with Rimling, no Rimling errors"

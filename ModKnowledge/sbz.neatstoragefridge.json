@@ -3,7 +3,7 @@
  "packageId": "sbz.neatstoragefridge",
  "name": "[sbz] Fridge",
  "workshopId": "3486264784",
- "knowledgeDate": "2026-09-24",
+ "knowledgeDate": "2026-09-28",
  "modUpdated": "2026-09-04",
  "gameVersions": [
   "1.5",
@@ -15,12 +15,42 @@
  "category": "content",
  "size": "small",
  "summary": "Adds dedicated refrigerated storage units, including corpse fridges, to cleanly preserve food and bodies without massive freezers.",
- "rimling": "Place cold storage blueprints using place_blueprints with defs like sbz_CorpseFridge. Monitor stored nutrition and corpses using find_things, and manage storage settings through standard zone or gizmo commands.",
+ "rimling": "Inspect currently loaded storage definitions with list_defs category=storage mod=sbz.neatstoragefridge. Build an available researched unit with place_blueprints, then manage_storage action=list/inspect to find its native storage id and restrictions. manage_storage action=configure edits allowed items/categories, priority, quality, hitpoints and special filters; copy/link reuse compatible settings. Only containers exposing IStoreSettingsParent are supported. Declared stack capacity and ambient room temperature do not prove dynamic capacity or internal refrigeration; verify observed contents and hauling. Unrecognized custom controls require a dedicated adapter, not a fair-autopilot UI/settings fallback.",
  "keyDefs": [
   "sbz_CorpseFridge"
  ],
  "compat": {
   "status": "ok",
   "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~108 other mods, save loaded, Rimling tools ran without errors"
- }
+ },
+ "recipes": [
+  {
+   "tool": "list_defs",
+   "args": {
+    "category": "storage",
+    "mod": "sbz.neatstoragefridge"
+   }
+  },
+  {
+   "tool": "manage_storage",
+   "args": {
+    "action": "list"
+   }
+  },
+  {
+   "tool": "manage_storage",
+   "args": {
+    "action": "inspect",
+    "target": "$storage_id"
+   }
+  },
+  {
+   "tool": "manage_storage",
+   "args": {
+    "action": "configure",
+    "target": "$storage_id",
+    "priority": "important"
+   }
+  }
+ ]
 }

@@ -10,7 +10,7 @@ namespace Rimling.Llm
     {
         public string Id, Name;
         public long Created;
-        public int Context;
+        public int Context, MaxOutputTokens;
         public double? Prompt, Completion, CacheRead;
         public List<string> Params = new List<string>();
         public List<string> OutModalities = new List<string>();
@@ -45,6 +45,7 @@ namespace Rimling.Llm
                     Name = m.GetString("name", id),
                     Created = (long)m.GetDouble("created", 0),
                     Context = m.GetInt("context_length", 0),
+                    MaxOutputTokens = m["top_provider"]?.GetInt("max_completion_tokens", 0) ?? 0,
                 };
                 var pr = m["pricing"];
                 r.Prompt = Price(pr?["prompt"]);
@@ -72,6 +73,8 @@ namespace Rimling.Llm
                     r.Efforts = rs.GetBool("mandatory")
                         ? new List<string> { "minimal", "low", "medium", "high" }
                         : new List<string> { "none", "minimal", "low", "medium", "high" };
+                if (r.Efforts.Count == 0 && (r.Params.Contains("reasoning") || r.Params.Contains("reasoning_effort")))
+                    r.Efforts = new List<string> { "low", "medium", "high" }; // OpenRouter maps standard levels; no unsupported off/max guess
                 res.Add(r);
             }
             return res;
@@ -156,6 +159,7 @@ namespace Rimling.Llm
                 CostPerUse = cost,
                 CostUnitLabel = LlmText.UnitLabel(kind),
                 ContextLength = r.Context,
+                MaxOutputTokens = r.MaxOutputTokens,
                 SupportsTools = r.Params.Contains("tools"),
                 SupportsImages = AcceptsImages(r),
                 IsFree = IsFree(r),

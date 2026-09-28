@@ -14,7 +14,7 @@ namespace Rimling.Cli
     //   → turn/start per message → stream until turn/completed; interrupt = turn/interrupt.
     // Rimling's MCP server is configured per process with -c overrides (token via bearer_token_env_var);
     // shell/web/plugins/... are disabled with --disable. The player's config.toml is never written.
-    public sealed class CodexBackend : CliBackendBase
+    public sealed class CodexBackend : CliBackendBase, ILlmSteerable
     {
         static readonly string[] DisabledFeatures =
         {
@@ -31,14 +31,14 @@ namespace Rimling.Cli
         readonly Dictionary<long, Pending> pending = new Dictionary<long, Pending>();
         readonly HashSet<string> extraDisabled = new HashSet<string>(StringComparer.Ordinal);
         long nextId;
-        string threadId, threadModel;
+        string threadId, threadModel, activeTurnId;
         long totIn, totCached, totOut;   // thread-cumulative token usage
 
         public CodexBackend() : base(CliKind.Codex) { }
 
         protected override void OnSessionStopped()
         {
-            threadId = null;
+            threadId = null; activeTurnId = null;
             lock (pending)
             {
                 foreach (var p in pending.Values) p.Done.Set();
@@ -325,6 +325,7 @@ namespace Rimling.Cli
                 return r;
             }
 
+            activeTurnId = turnId;
             var finalParts = new List<string>();
             string lastMsg = null, errMsg = null;
             bool interrupted = false;
@@ -357,10 +358,11 @@ namespace Rimling.Cli
                     return r;
                 }
                 if (ev == null) continue;
-                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
+                string method = ev.GetString("method", "");
                 var prm = ev["params"];
                 string evTurn = prm?.GetString("turnId") ?? CliJson.Path(prm, "turn")?.GetString("id");
                 if (evTurn != null && evTurn != turnId) continue;
+                if (method.StartsWith("item/", StringComparison.Ordinal) || method == "turn/completed") clock.Touch();
 
                 switch (ev.GetString("method"))
                 {
@@ -370,10 +372,14 @@ namespace Rimling.Cli
                         string type = item?.GetString("type");
                         if (type == "agentMessage")
                         {
+                            string phase = item.GetString("phase", "");
+                            if (phase == "analysis" || phase == "reasoning" || phase == "thinking") break;
                             string t = item.GetString("text");
                             if (!string.IsNullOrWhiteSpace(t))
                             {
+                                t = Rimling.Llm.ChatWire.StripThinking(t);
                                 lastMsg = t;
+                                SessionLog.Write("cli_text", o => o.Set("cli", Id).Set("text", t).Set("phase", item.GetString("phase", "")));
                                 if (item.GetString("phase") == "final_answer") finalParts.Add(t);
                             }
                         }
@@ -430,10 +436,24 @@ namespace Rimling.Cli
                         {
                             r.Error = CliJson.Str(CliJson.Path(turn, "error"), "message") ?? errMsg ?? status ?? "failed";
                         }
+                        activeTurnId = null;
                         return r;
                     }
                 }
             }
+        }
+
+        public bool TrySteer(string text)
+        {
+            CliProcess p; string tid, turn;
+            lock (StateGate) { p = Proc; tid = threadId; turn = activeTurnId; }
+            if (p == null || p.Exited || tid == null || turn == null || string.IsNullOrWhiteSpace(text)) return false;
+            SendNoWait(p, "turn/steer", CliJson.Obj("threadId", tid, "expectedTurnId", turn,
+                "input", CliJson.Arr(CliJson.Obj("type", "text", "text", text))));
+            var context = AgentTurnContext.Current;
+            using (SessionLog.BeginContext(context?.BrainTurnId ?? 0, context?.ModelRound ?? 0, context?.RequestId))
+                SessionLog.Write("cli_input", o => o.Set("cli", Id).Set("phase", "steer_submitted").Set("text", text));
+            return true; // submission only; stale-turn rejection is harmless; MCP hint remains queued
         }
 
         static string ModVersion()

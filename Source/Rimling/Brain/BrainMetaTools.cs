@@ -6,7 +6,7 @@ namespace Rimling.Brain
 {
     // Meta tools owned by the Brain: long-term notes the model keeps for the player.
     // Notes live in the save (GameComponent_Rimling.memory) in a colony, or in memory in the main menu,
-    // capped at 2000 characters (the newest notes are kept).
+    // Pinned notes are never evicted by an append; a full store requires explicit consolidation.
     [RimlingToolProvider]
     public static class BrainMetaTools
     {
@@ -60,14 +60,14 @@ namespace Rimling.Brain
             string note = BrainText.StripControl(XmlSafe.Clean(args?.GetString("note") ?? "")).Replace("\r", "").Trim();
             bool replace = args != null && args.GetBool("replace");
             bool autopilot = (ctx != null && ctx.Caller == ToolCaller.Autopilot) || (ctx?.Turn != null && ctx.Turn.Caller == ToolCaller.Autopilot);
-            if (replace && autopilot)
-                return ToolResult.Fail("not_allowed", "The autopilot may add notes but not replace the player's notes. Add a single note instead.");
+            if (autopilot)
+                return ToolResult.Fail("not_allowed", "Player preferences are pinned. Use colony_tasks or notebook for autonomous colony facts; remember is for wishes the player explicitly states in chat.");
             if (note.Length == 0 && !replace) return ToolResult.Fail("invalid_args", "note must not be empty.");
 
             string result;
             if (replace)
             {
-                result = ConversationStore.CapMemory(note);
+                result = note;
             }
             else
             {
@@ -79,8 +79,10 @@ namespace Rimling.Brain
                     if (string.Equals(l.Trim(), line, StringComparison.OrdinalIgnoreCase))
                         return ToolResult.Success("Already saved.", Notes(current));
                 lines.Add(line);
-                result = ConversationStore.CapMemory(string.Join("\n", lines.ToArray()));
+                result = string.Join("\n", lines.ToArray());
             }
+            if (result.Length > ConversationStore.MemoryCap)
+                return ToolResult.Fail("limit_reached", "Pinned memory is full. Explicitly consolidate the existing notes with replace=true; no old preference has been dropped.");
             store.Memory = result;
             string final = store.Memory;
             return ToolResult.Success(replace ? "Notes replaced (" + final.Length + " chars)." : "Saved. Notes now " + final.Length + "/" + ConversationStore.MemoryCap + " chars.", Notes(final));

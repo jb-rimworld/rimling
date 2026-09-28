@@ -44,7 +44,7 @@ namespace Rimling.Tools.Mods
                     "('Colony Building Guide', 'Intermediate Midgame Guide', 'Defense tactics', 'Events Guide', 'Extreme Cold Guide', 'Advanced Endgame Guide'), " +
                     "events and threats (e.g. 'Toxic fallout', 'Mechanoid', 'Siege'), animals, plants, items and buildings. query: a page name or keywords. " +
                     "Returns at most three matching pages; the chosen page includes facts, lead, at most 20 section names and matching text. section reads one named section. " +
-                    "Use only when a missing mechanic blocks the next decision, at most once per calm turn and normally four times per run. Inspect live state first; " +
+                    "Use only when a missing mechanic blocks the next decision, reuse known findings and use the current effort budget. Inspect live state first; " +
                     "never delay urgent combat/medical work, never pause for a lookup, and prefer live defs/get_mod_info for mods. Cached identical queries are reused.",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{" +
                                    "\"query\":{\"type\":\"string\",\"description\":\"Page name or keywords, e.g. 'Defense tactics', 'freezer temperature', 'siege'.\"}," +

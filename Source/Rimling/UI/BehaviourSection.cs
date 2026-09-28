@@ -209,7 +209,15 @@ namespace Rimling.UI
             s.randomMinutes = FloatSlider(l, T("Rimling.UI.Behaviour.RandomMinutes", Mathf.RoundToInt(s.randomMinutes)), s.randomMinutes, 2f, 90f, 1f);
 
             SubHeader(l, T("Rimling.UI.Behaviour.AutopilotTitle"));
-            s.autopilotSeconds = FloatSlider(l, T("Rimling.UI.Behaviour.AutopilotSeconds", Mathf.RoundToInt(s.autopilotSeconds)), s.autopilotSeconds, 20f, 900f, 10f);
+            Note(l, T("Rimling.UI.Behaviour.AgentEffortNote"));
+            foreach (string level in new[] { "low", "medium", "high", "max" })
+                if (l.RadioButton(T("Rimling.UI.Behaviour.AgentEffort." + level), s.agentEffort == level) && s.agentEffort != level)
+                { s.agentEffort = level; SettingsApplier.MarkSave(); }
+            Toggle(l, T("Rimling.UI.Behaviour.EffortCadence"), ref s.autopilotEffortCadence, null);
+            var profile = EffortProfile.ForSettings(s);
+            Note(l, T("Rimling.UI.Behaviour.EffectiveEffort", profile.Level, profile.WakeIntervalSeconds));
+            if (!s.autopilotEffortCadence)
+                s.autopilotSeconds = FloatSlider(l, T("Rimling.UI.Behaviour.AutopilotSeconds", Mathf.RoundToInt(s.autopilotSeconds)), s.autopilotSeconds, 5f, 900f, 5f);
             bool pause = s.autopilotPauseOnThreat;
             l.CheckboxLabeled(T("Rimling.UI.Behaviour.AutopilotPause"), ref pause);
             if (pause != s.autopilotPauseOnThreat) { s.autopilotPauseOnThreat = pause; SettingsApplier.MarkSave(); }
@@ -246,11 +254,7 @@ namespace Rimling.UI
             l.Gap(4f);
 
             SubHeader(l, T("Rimling.UI.Behaviour.TalkTitle"));
-            // Same range the Brain accepts (2..20, default 14); a value outside is kept until the player drags.
-            s.maxRounds = IntSlider(l, T("Rimling.UI.Behaviour.MaxRounds", s.maxRounds), s.maxRounds, 2, 20);
-            Note(l, T("Rimling.UI.Behaviour.MaxRoundsNote"));
-            s.historyTurns = IntSlider(l, T("Rimling.UI.Behaviour.History", s.historyTurns), s.historyTurns, 2, 40);
-            Note(l, T("Rimling.UI.Behaviour.HistoryNote"));
+            Note(l, T("Rimling.UI.Behaviour.AgentLoopNote"));
         }
 
         public static void ResetBuffers() { personaBuffer = null; }

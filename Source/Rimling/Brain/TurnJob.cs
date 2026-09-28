@@ -60,6 +60,9 @@ namespace Rimling.Brain
         public int Id;
         public int DangerRevision;
         public string ReasoningEffort;
+        public EffortProfile Effort;
+        public int RepeatedRounds;
+        public readonly Dictionary<string, string> RecentObservations = new Dictionary<string, string>();
         public string CancelReason;
         public bool SlowHintQueued;
         public int DeadlineSeconds;
@@ -95,12 +98,12 @@ namespace Rimling.Brain
         public List<LlmMessage> Messages = new List<LlmMessage>();       // BaseMessages + tool traffic of this turn
         public string LanguageName = "English";
 
-        public int MaxRounds = 6;
+        public int MaxRounds; // zero = no total round quota
         public int RoundsUsed;
         public int MaxActions = int.MaxValue;
         public int ActionsDone;
         public float Temperature = 0.7f;
-        public int MaxTokens = 1200;
+        public int MaxTokens; // set by the selected effort profile
         public string Purpose = "chat";
 
         // Real money spent by this turn: only calls to paid (tool-driving) backends are added - CLI

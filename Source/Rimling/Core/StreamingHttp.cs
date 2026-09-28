@@ -21,14 +21,15 @@ namespace Rimling.Core
             {
                 var request = (HttpWebRequest)WebRequest.Create(url);
                 request.Method = "POST"; request.ContentType = "application/json"; request.Accept = "text/event-stream";
-                request.Timeout = connectMs; request.ReadWriteTimeout = responseMs;
+                request.Timeout = connectMs; request.ReadWriteTimeout = responseMs > 0 ? responseMs : Math.Max(firstProgressMs, idleMs);
                 if (headers != null) foreach (var h in headers) request.Headers[h.Key] = h.Value;
                 using (var absolute = CancellationTokenSource.CreateLinkedTokenSource(cancel))
                 using (var phaseTimer = new CancellationTokenSource())
                 using (var linked = CancellationTokenSource.CreateLinkedTokenSource(absolute.Token, phaseTimer.Token))
                 using (linked.Token.Register(() => { timeoutPhase = cancel.IsCancellationRequested ? "cancelled" : phaseTimer.IsCancellationRequested ? phase : "response_deadline"; request.Abort(); }))
                 {
-                    absolute.CancelAfter(responseMs); phaseTimer.CancelAfter(connectMs);
+                    if (responseMs > 0) absolute.CancelAfter(responseMs);
+                    phaseTimer.CancelAfter(connectMs);
                     var bytes = Encoding.UTF8.GetBytes(json); request.ContentLength = bytes.Length;
                     using (var output = request.GetRequestStream()) output.Write(bytes, 0, bytes.Length);
                     phase = "first_progress"; phaseTimer.CancelAfter(firstProgressMs); request.Timeout = firstProgressMs;

@@ -69,7 +69,8 @@ namespace Rimling.Brain
 
         TurnOutcome RunToolLoop(TurnJob job)
         {
-            int maxRounds = Math.Max(2, job.MaxRounds);
+            int maxRounds = job.MaxRounds > 0 ? Math.Max(2, job.MaxRounds) : int.MaxValue;
+            string continuedText = "";
             while (true)
             {
                 if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
@@ -83,6 +84,19 @@ namespace Rimling.Brain
                 var resp = Call(job, MakeRequest(job, job.Messages, pre.Tools));
                 if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
                 if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
+                if (resp.ContinuationRequired && (resp.ToolCalls == null || resp.ToolCalls.Count == 0))
+                {
+                    // A length-limited answer is not task completion. This is a new continuation, not
+                    // a blind replay of the same potentially billed request or already executed actions.
+                    continuedText += resp.Text ?? "";
+                    job.Messages.Add(LlmMessage.Assistant(resp.Text ?? ""));
+                    job.Messages.Add(LlmMessage.User("[OUTPUT CONTINUATION] Your previous answer reached the provider's output limit. Continue the unfinished work from the available results. For text-only output, continue exactly where the text ended; the public parts will be joined. Do not repeat successful game changes. Use tools when needed; finish only when the task is complete or a concrete blocker/wait condition is recorded."));
+                    if (!NoteObservation(job, "output_continuation", resp.Text ?? "")) job.RepeatedRounds++;
+                    else job.RepeatedRounds = 0;
+                    if (job.RepeatedRounds >= (job.Effort ?? EffortProfile.For("medium")).RepeatedRoundTolerance)
+                        return TurnOutcome.Of(OutcomeKind.Error, null, "output_limit: repeated continuation made no progress; task remains unfinished");
+                    continue;
+                }
                 if (resp.ToolCalls == null || resp.ToolCalls.Count == 0)
                 {
                     // Self-check for multi-step requests: models (esp. fast ones) often stop halfway and announce
@@ -92,6 +106,7 @@ namespace Rimling.Brain
                         && job.RoundsUsed < maxRounds - 2 && !job.Token.IsCancellationRequested)
                     {
                         job.ContinueNudges++;
+                        continuedText = ""; // self-check may replace the provisional final answer
                         job.Messages.Add(LlmMessage.Assistant(resp.Text ?? ""));
                         job.Messages.Add(LlmMessage.User("[SELF-CHECK] Re-read the player's LATEST message (older ones are done). If ANY part of it is not done yet and you are able to do it, " +
                             "continue NOW by calling the next tools (do not ask for permission, do not announce it). If everything is done or you are blocked, " +
@@ -103,13 +118,15 @@ namespace Rimling.Brain
                         && job.ContinueNudges < 1 && job.RoundsUsed < maxRounds - 2 && job.Cycle != BrainModes.Cycle.Defence)
                     {
                         job.ContinueNudges++;
+                        continuedText = ""; // self-check may replace the provisional final answer
                         job.Messages.Add(LlmMessage.Assistant(resp.Text ?? ""));
                         job.Messages.Add(LlmMessage.User("[OUTCOME CHECK] Two or more calls failed. Inspect the affected state once, change the plan or record the blocker and a follow-up. Do not repeat unchanged failing calls. Queued jobs are not completed work. [silent] is valid when nothing useful remains."));
                         continue;
                     }
-                    return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
+                    return TurnOutcome.Of(OutcomeKind.Done, continuedText + (resp.Text ?? ""));
                 }
 
+                continuedText = ""; // earlier partial text became working commentary when tool work continued
                 foreach (var c in resp.ToolCalls)
                 {
                     if (string.IsNullOrEmpty(c.Id)) c.Id = "call_" + job.Id + "_" + (++callSeq);
@@ -169,6 +186,12 @@ namespace Rimling.Brain
 
                 AppendToolMessages(job, units);
                 PostNewActions(job);
+                bool progress = false;
+                foreach (var unit in units)
+                    progress |= NoteObservation(job, (unit.Call?.Name ?? "") + "\n" + ObservationFingerprint.Content(unit.Call?.ArgumentsJson ?? ""), unit.ModelResult ?? "");
+                job.RepeatedRounds = progress ? 0 : job.RepeatedRounds + 1;
+                if (job.RepeatedRounds >= (job.Effort ?? EffortProfile.For("medium")).RepeatedRoundTolerance)
+                    return FinalWithoutTools(job, "Repeated identical tool calls returned unchanged results. Stop this unproductive loop. Record the concrete blocker or wait condition; do not claim that unfinished work is complete.");
             }
         }
 
@@ -224,6 +247,8 @@ namespace Rimling.Brain
                 BrainLog.Debug("closing call after plan asked for " + resp.ToolCalls.Count + " tool call(s); not executed");
             // Models often answer an accepted plan with more tool calls and no text: ask once more, tool-free,
             // so the player gets a real sentence in the right language instead of a generic "Done!".
+            if (resp.ContinuationRequired)
+                return FinalWithoutTools(job, "Your previous response reached its output limit. Finish a concise public result based only on the observed tool outcomes; do not claim queued work is completed.");
             if (string.IsNullOrWhiteSpace(resp.Text))
                 return FinalWithoutTools(job, "The player accepted your plan and it has been carried out (results above). Tell them in one or two short, in-character sentences what changed.");
             return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
@@ -238,10 +263,20 @@ namespace Rimling.Brain
             string text = PromptBuilder.ToolLogSummary(job, instruction + " Reply in " + job.LanguageName + ". Do not call tools.");
             ConversationStore.Append(msgs, LlmMessage.User(text));
             host.PostStatus(job, "Rimling.Brain.Busy.Thinking", 0);
-            var resp = Call(job, MakeRequest(job, msgs, new List<ToolDef>()));
-            if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
-            if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
-            return TurnOutcome.Of(OutcomeKind.Done, resp.Text);
+            string publicText = "", previous = null; int repeated = 0;
+            while (true)
+            {
+                var resp = Call(job, MakeRequest(job, msgs, new List<ToolDef>()));
+                if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
+                if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
+                publicText += resp.Text ?? "";
+                if (!resp.ContinuationRequired) return TurnOutcome.Of(OutcomeKind.Done, publicText);
+                repeated = previous == resp.Text ? repeated + 1 : 0; previous = resp.Text;
+                if (repeated >= (job.Effort ?? EffortProfile.For("medium")).RepeatedRoundTolerance)
+                    return TurnOutcome.Of(OutcomeKind.Error, null, "output_limit: repeated closing continuation made no progress");
+                msgs.Add(LlmMessage.Assistant(resp.Text ?? ""));
+                msgs.Add(LlmMessage.User("[OUTPUT CONTINUATION] Continue the public response exactly where it ended. The parts will be joined. Do not call tools or repeat successful changes; distinguish observed results from pending work."));
+            }
         }
 
         // ---------- helpers ----------
@@ -255,6 +290,17 @@ namespace Rimling.Brain
                 case TurnKind.Random: return "Rimling.Brain.Busy.Observing";
                 default: return "Rimling.Brain.Busy.Thinking";
             }
+        }
+
+        // Meaningful new evidence can be progress even without mutation. Transport heartbeats do
+        // not reach this counter. Retain recent observations only; this is not long-term memory.
+        static bool NoteObservation(TurnJob job, string key, string value)
+        {
+            string digest = ObservationFingerprint.Content(value);
+            bool fresh = !job.RecentObservations.TryGetValue(key, out var previous) || previous != digest;
+            if (job.RecentObservations.Count > 4096) job.RecentObservations.Clear();
+            job.RecentObservations[key] = digest;
+            return fresh;
         }
 
         // settings.approvalMode via PlanBroker: AlwaysAsk = every change; Auto = only calls the model marked with
@@ -318,14 +364,16 @@ namespace Rimling.Brain
         {
             return new LlmRequest
             {
-                Model = null,
+                Model = job.Backend?.Id == "openrouter" && !string.IsNullOrEmpty(job.ModelUsed) ? job.ModelUsed : null,
                 Messages = messages,
                 Tools = tools ?? new List<ToolDef>(),
                 Temperature = job.Temperature,
                 MaxTokens = job.MaxTokens,
                 Purpose = job.Purpose,
                 ReasoningEffort = job.ReasoningEffort,
-                Cancel = job.Token
+                Cancel = job.Token,
+                ProtectedMessageCount = job.BaseMessages.Count,
+                RequestId = Guid.NewGuid().ToString("N")
             };
         }
 
@@ -333,7 +381,11 @@ namespace Rimling.Brain
         LlmResponse Call(TurnJob job, LlmRequest req)
         {
             job.RoundsUsed++;
-            var r = SafeComplete(job.Backend, req);
+            foreach (var turn in new[] { job.LocalTurn, job.AgentTurn })
+                if (turn != null) { turn.ModelRound = job.RoundsUsed; turn.RequestId = req.RequestId; }
+            LlmResponse r;
+            using (SessionLog.BeginContext(job.Id, job.RoundsUsed, req.RequestId))
+                r = SafeComplete(job.Backend, req);
             Account(job, job.Backend, r);
             if (!r.Ok && !job.Token.IsCancellationRequested && job.Fallback != null && job.Fallback != job.Backend
                 && job.Fallback.DrivesToolsItself == job.Backend.DrivesToolsItself && BrainText.Classify(r.Error) != ErrorKind.Cancelled)
@@ -343,7 +395,9 @@ namespace Rimling.Brain
                 if (ready)
                 {
                     BrainLog.Warn("fallback", "Chat backend failed (" + BrainText.Trunc(r.Error, 200) + "); trying the fallback " + job.Fallback.Id + ".");
-                    var r2 = SafeComplete(job.Fallback, req);
+                    LlmResponse r2;
+                    using (SessionLog.BeginContext(job.Id, job.RoundsUsed, req.RequestId))
+                        r2 = SafeComplete(job.Fallback, req);
                     Account(job, job.Fallback, r2);
                     if (r2.Ok)
                     {

@@ -86,6 +86,7 @@ namespace Rimling.Cli
             }
 
             var deltas = new StringBuilder();
+            var publicStep = new StringBuilder();
             string model = null;
             while (true)
             {
@@ -107,7 +108,7 @@ namespace Rimling.Cli
                     return r;
                 }
                 if (ev == null) continue;
-                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
+                if (ev.GetString("event") == "step_update" || ev.GetString("event") == "result") clock.Touch();
 
                 switch (ev.GetString("event"))
                 {
@@ -129,7 +130,13 @@ namespace Rimling.Cli
                         if (stepType == "agent_response")
                         {
                             string d = su.GetString("text_delta");
-                            if (!string.IsNullOrEmpty(d)) deltas.Append(d);
+                            if (!string.IsNullOrEmpty(d)) { deltas.Append(d); publicStep.Append(d); }
+                            if (state == "DONE" && publicStep.Length > 0)
+                            {
+                                string visible = Rimling.Llm.ChatWire.StripThinking(publicStep.ToString());
+                                SessionLog.Write("cli_text", o => o.Set("cli", Id).Set("text", visible));
+                                publicStep.Clear();
+                            }
                             var u = su["usage"];
                             if (state == "DONE" && u != null && u.IsObject)
                             {

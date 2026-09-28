@@ -1,0 +1,63 @@
+{
+  "version": "0.2.0",
+  "assemblyVersion": "0.2.0.0",
+  "date": "2026-09-28",
+  "baseCommit": "2cfe8da2c596ef126b241a766d790f0492734ab0",
+  "tests": {
+    "planning": 28,
+    "runtime": 38,
+    "toolContracts": 26,
+    "trace": 46,
+    "autopilot": 42,
+    "python": 19
+  },
+  "totalExecutableChecks": 199,
+  "staticChecks": {
+    "internalTools": 139,
+    "maximumExportedTools": 11,
+    "knowledgeFiles": 975,
+    "structuredRecipes": 16,
+    "newMatchingEnDeKeys": 14,
+    "diffCheck": "passed"
+  },
+  "builds": [
+    {
+      "rimWorld": "1.6",
+      "configuration": "Release",
+      "errors": 0,
+      "bytes": 2325504,
+      "sha256": "0c75e038393890c751c5bc798c4ae91e31a2b77256049c2ec94458106b58a376"
+    },
+    {
+      "rimWorld": "1.5",
+      "configuration": "Release",
+      "errors": 0,
+      "bytes": 2312192,
+      "sha256": "9a0a963348d16b54c705b4e5e782e2cc4a2b959ceb8e614b93cbfceb7224194d"
+    },
+    {
+      "rimWorld": "1.4",
+      "configuration": "Release",
+      "errors": 0,
+      "bytes": 2307072,
+      "sha256": "62ef506717e6521bb07a774b72674eea20f7b7a98ac01c9c0902e49ac8d48cb5"
+    }
+  ],
+  "warnings": [
+    "Existing CS0618 and CS0162 warnings",
+    "NU1900: NuGet vulnerability index unavailable in restricted network"
+  ],
+  "evidenceLimits": [
+    "No live RimWorld acceptance run",
+    "No paid or real model benchmark",
+    "Game API compilation is not proof of gameplay outcomes",
+    "Unit checks use targeted game/provider stand-ins"
+  ],
+  "unsupportedSpecialFlows": [
+    "Anomaly entity-specific study/psychic rituals",
+    "Odyssey gravship flight",
+    "Arbitrary custom mod dialogs",
+    "Native ritual execution on RimWorld 1.4/1.5"
+  ],
+  "runtimeInstall": "pending integration; running game assembly not replaced"
+}

@@ -99,6 +99,8 @@ static class Checks
 
 namespace Rimling.Core
 {
+    public static class MapContext { public static Verse.Map Current => Verse.Find.CurrentMap; public static Verse.Map Resolve(int id) => Current; }
+    public static class ToolRegistry { public static string SchemaWithReserved(ToolDef def) => def.ParametersSchema; }
     public static class RLog { public static string Redact(string value) => value; public static void Exception(string context, Exception e) { } }
     public static class SessionLog { public static void Write(string name, Action<JsonValue> fill) { } }
     public static class PlanBroker { public static double RealtimeApprox() => Environment.TickCount64 / 1000d; public static void ReleaseTurn(AgentTurn t) { } }

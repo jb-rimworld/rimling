@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
+using System.Reflection;
+using System.Security.Cryptography;
 using Rimling.Core.Compat;
 using RimWorld;
 using Verse;
@@ -13,6 +16,7 @@ namespace Rimling.Core
         static readonly Dictionary<int, Pawn> tracked = new Dictionary<int, Pawn>();
         static readonly Dictionary<int, bool> ready = new Dictionary<int, bool>();
         static readonly Dictionary<int, int> patientSinceTick = new Dictionary<int, int>();
+        static readonly Dictionary<int, string> patientStatus = new Dictionary<int, string>();
         static int generation = -1;
         static double next;
         static double runStartedReal, firstTickMovementReal, observedReal;
@@ -24,7 +28,7 @@ namespace Rimling.Core
         public static void Init() => RimlingRuntime.OnSlowUpdate += Poll;
         public static void Reset(string runId = null)
         {
-            tracked.Clear(); ready.Clear(); patientSinceTick.Clear(); generation = AgentTurnContext.GameGeneration; RunId = runId; next = 0;
+            tracked.Clear(); ready.Clear(); patientSinceTick.Clear(); patientStatus.Clear(); generation = AgentTurnContext.GameGeneration; RunId = runId; next = 0;
             runStartedReal = PlanBroker.RealtimeApprox(); firstTickMovementReal = 0; observedReal = 0;
             try { runStartedTick = lastTick = Find.TickManager?.TicksGame ?? 0; } catch { runStartedTick = lastTick = 0; }
             lastRateReal = runStartedReal; lastRateTick = lastTick; currentTps = 0;
@@ -51,10 +55,51 @@ namespace Rimling.Core
                 var assemblies = JsonValue.NewArray();
                 if (pack.assemblies?.loadedAssemblies != null)
                     foreach (var assembly in pack.assemblies.loadedAssemblies)
-                        assemblies.Add(JsonValue.NewObject().Set("name", assembly.GetName().Name).Set("mvid", assembly.ManifestModule.ModuleVersionId.ToString()));
-                mods.Add(JsonValue.NewObject().Set("packageId", pack.PackageId).Set("assemblies", assemblies));
+                        assemblies.Add(JsonValue.NewObject().Set("name", assembly.GetName().Name).Set("version", assembly.GetName().Version?.ToString())
+                            .Set("mvid", assembly.ManifestModule.ModuleVersionId.ToString()));
+                mods.Add(JsonValue.NewObject().Set("packageId", pack.PackageId).Set("declaredVersion", DeclaredVersion(pack))
+                    .Set("assemblies", assemblies));
             }
-            return JsonValue.NewObject().Set("modsInLoadOrder", mods).Set("rngState", RandomState());
+            var environment = JsonValue.NewObject().Set("modsInLoadOrder", mods).Set("rngState", RandomState())
+                .Set("contentFingerprintStatus", "not_collected_runtime");
+            var configs = JsonValue.NewObject();
+            try
+            {
+                // Hash only: settings may contain credentials. No file content or absolute path enters the trace.
+                string folder = GenFilePaths.ConfigFolderPath;
+                if (!Directory.Exists(folder)) environment.Set("configStatus", "missing_directory");
+                else
+                {
+                    foreach (string path in Directory.GetFiles(folder, "Mod_*.xml").OrderBy(p => p, StringComparer.Ordinal))
+                        using (var sha = SHA256.Create())
+                        using (var stream = File.OpenRead(path))
+                            configs.Set(Path.GetFileName(path), BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant());
+                    environment.Set("configStatus", "complete");
+                }
+            }
+            catch (Exception e) { environment.Set("configStatus", "unavailable").Set("configError", e.GetType().Name); }
+            environment["modSettingsHashes"] = configs;
+            return environment;
+        }
+        static string DeclaredVersion(ModContentPack pack)
+        {
+            // RimWorld has no universal mod release version. Read an advertised metadata property if present;
+            // absence stays null. Assembly versions and MVIDs above identify actual loaded code independently.
+            try
+            {
+                var metadata = pack.ModMetaData;
+                foreach (string name in new[] { "ModVersion", "Version" })
+                {
+                    var prop = metadata?.GetType().GetProperty(name, BindingFlags.Instance | BindingFlags.Public);
+                    if (prop != null && prop.GetIndexParameters().Length == 0)
+                    {
+                        var value = prop.GetValue(metadata, null);
+                        if (value is string || value is Version) return value.ToString();
+                    }
+                }
+            }
+            catch { }
+            return null;
         }
         public static JsonValue Pawns()
         {
@@ -148,21 +193,29 @@ namespace Rimling.Core
             {
                 foreach (var p in map.mapPawns.FreeColonists)
                 {
+                    tracked[p.thingIDNumber] = p;
                     bool isReady = !p.Dead && p.equipment?.Primary != null && CombatExtendedAdapter.Ready(p);
                     if (isReady && (!ready.TryGetValue(p.thingIDNumber, out bool wasReady) || !wasReady))
                         SessionLog.Write("combat_ready", o => o.Set("pawn", p.thingIDNumber).Set("name", p.LabelShort)
                             .Set("sinceRunSeconds", Math.Round(now - runStartedReal, 1)).Set("sinceRunTicks", tick - runStartedTick));
                     ready[p.thingIDNumber] = isReady;
-                    bool critical = !p.Dead && (p.Downed || p.health.hediffSet.BleedRateTotal >= 0.15f);
-                    if (critical && !patientSinceTick.ContainsKey(p.thingIDNumber)) patientSinceTick[p.thingIDNumber] = tick;
-                    if (patientSinceTick.TryGetValue(p.thingIDNumber, out int since) && (p.Dead || p.InBed() || !critical))
-                    {
-                        SessionLog.Write("patient_secured", o => o.Set("pawn", p.thingIDNumber).Set("name", p.LabelShort)
-                            .Set("status", p.Dead ? "dead" : p.InBed() ? "in_bed" : "stabilized")
-                            .Set("runningTicks", Math.Max(0, tick - since)).Set("bleeding", Math.Round(p.health.hediffSet.BleedRateTotal, 3)));
-                        patientSinceTick.Remove(p.thingIDNumber);
-                    }
                 }
+            }
+            // Keep observing known patients after death or transfer; FreeColonists no longer contains the dead.
+            foreach (var p in tracked.Values.Where(p => p.RaceProps?.Animal != true))
+            {
+                float bleeding = p.health?.hediffSet?.BleedRateTotal ?? 0;
+                bool needsTend = p.health?.HasHediffsNeedingTend() == true;
+                bool critical = !p.Dead && (p.Downed || bleeding >= 0.15f);
+                if (critical && !patientSinceTick.ContainsKey(p.thingIDNumber)) patientSinceTick[p.thingIDNumber] = tick;
+                if (!patientSinceTick.TryGetValue(p.thingIDNumber, out int since)) continue;
+                bool secured = !p.Dead && p.health != null && bleeding <= 0 && !needsTend;
+                string status = p.Dead ? "failed_dead" : secured ? "stabilized_and_tended" : p.InBed() ? "in_bed_needs_care" : "needs_care";
+                if (!patientStatus.TryGetValue(p.thingIDNumber, out var previous) || previous != status)
+                    SessionLog.Write(secured ? "patient_secured" : "patient_status", o => o.Set("pawn", p.thingIDNumber).Set("name", p.LabelShort)
+                        .Set("status", status).Set("runningTicks", Math.Max(0, tick - since)).Set("bleeding", Math.Round(bleeding, 3)).Set("needsTend", needsTend));
+                patientStatus[p.thingIDNumber] = status;
+                if (p.Dead || secured) patientSinceTick.Remove(p.thingIDNumber);
             }
             Capture("sample");
         }

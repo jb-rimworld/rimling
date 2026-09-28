@@ -438,7 +438,8 @@ namespace Rimling.UI
             v = (v ?? "").Trim();
             if (v == s.CliEffortFor(k)) return;
             s.SetCliEffort(k, v);
-            SettingsApplier.MarkCli();
+            // Effort is a per-turn preference, not a request to discard the native conversation.
+            SettingsApplier.MarkSave();
         }
 
         // caption | dropdown with the known choices | free text (any name the program understands)

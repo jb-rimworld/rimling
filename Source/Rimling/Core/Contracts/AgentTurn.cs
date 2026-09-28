@@ -32,6 +32,8 @@ namespace Rimling.Core
         public readonly int TurnId;
         public CancellationToken CancelToken;
         public int BrainTurnId;
+        public int ModelRound;
+        public string RequestId;
         public int DangerRevision;
         public int MapId = -1, GameGeneration = -1;
         public int UsefulActions;
@@ -40,6 +42,27 @@ namespace Rimling.Core
         public int FailedCalls;
         public int NoProgressCalls;
         public int ReadCalls;
+        readonly object observationGate = new object();
+        readonly Dictionary<string, string> observations = new Dictionary<string, string>();
+        int repeatedCalls;
+        public int ConsecutiveRepeatedCalls => Volatile.Read(ref repeatedCalls);
+
+        // A read returning new facts is useful progress. Failed/no-op calls are stagnant only when
+        // both their arguments and public outcome repeat. Even accepted commands must eventually
+        // produce observable new state; a changed flag alone cannot keep repeating commands alive.
+        // No raw observations or reasoning retained.
+        public void RecordObservation(string tool, string argsJson, ToolResult result)
+        {
+            string key = ObservationFingerprint.Hash((tool ?? "") + "\n" + ObservationFingerprint.Content(argsJson));
+            string value = ObservationFingerprint.Result(result);
+            lock (observationGate)
+            {
+                bool same = observations.TryGetValue(key, out var old) && old == value;
+                repeatedCalls = same ? repeatedCalls + 1 : 0;
+                if (observations.Count >= 1024 && !observations.ContainsKey(key)) observations.Clear();
+                observations[key] = value;
+            }
+        }
         public readonly ToolCaller Caller;          // Brain (chat) or Autopilot
         public readonly AgentTurnPolicy Policy;
         public readonly int MaxActions;

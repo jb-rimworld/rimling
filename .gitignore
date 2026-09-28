@@ -3,3 +3,6 @@ Source/**/bin/
 Source/Check/
 .DS_Store
 .claude/
+Debug/
+Source/**/__pycache__/
+Source/AutopilotChecks/harness/runs/

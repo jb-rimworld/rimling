@@ -80,4 +80,49 @@ class AnalysisTests(unittest.TestCase):
         self.assertIsNone(result['coverageDetail']['suitable_crop'])
         self.assertNotIn('cleanup_after_fight', result['coverageDetail'])
 
+    def test_animals_never_become_new_colonists(self):
+        events = [event(0, 'state_sample', pawns=[pawn(1), pawn(2, kind='animal')], snapshot={}),
+                  event(1, 'state_sample', pawns=[pawn(1), pawn(2, kind='animal'), pawn(3, kind='animal'), pawn(4, kind='colonist')], snapshot={})]
+        result = analysis.analyze(events, {'originalPawnIds': [1, 2]})
+        self.assertEqual(result['originalPawnIds'], [1])
+        self.assertEqual(result['newColonists'], [4])
+
+    def test_missing_outcome_never_passes(self):
+        result = analysis.analyze([], {'status': 'complete', 'gameHoursAdvanced': 18, 'raid': {'ok': True}})
+        self.assertEqual(result['verdict'], 'unknown')
+        self.assertTrue(any('missing outcome' in r for r in result['verdictReasons']))
+
+    def test_trace_gap_invalidates_even_complete_survival(self):
+        events = [event(0, 'state_sample', pawns=[pawn(1, downed=False, drafted=False, bleeding=0)], snapshot={'hostiles': 0}), event(1, 'trace_gap', droppedEvents=1)]
+        result = analysis.analyze(events, {'status': 'complete', 'gameHoursAdvanced': 18, 'raid': {'ok': True}})
+        self.assertEqual(result['verdict'], 'invalid')
+
+    def test_comparison_requires_identical_fixture_and_raid(self):
+        baseline = {k: 'same' for k in ('saveHash', 'gameBuild', 'modFingerprint', 'gameplaySettingsFingerprint', 'initialFixtureHash', 'raidSeed', 'raidCompositionHash', 'fixtureContentFingerprint')}
+        baseline['fixtureContentStatus'] = 'complete'
+        self.assertEqual(analysis.fixture_issues(baseline, baseline), [])
+        other = dict(baseline, initialFixtureHash='different_wealth', raidCompositionHash='different_guns')
+        self.assertIn('fixture mismatch: initialFixtureHash', analysis.fixture_issues(other, baseline))
+        self.assertIn('fixture mismatch: raid composition/points', analysis.fixture_issues(other, baseline))
+        self.assertTrue(analysis.fixture_issues({}))
+        absent = dict(baseline, fixtureContentFingerprint=None, fixtureContentStatus='unknown')
+        self.assertTrue(any('missing fixture' in i for i in analysis.fixture_issues(absent, absent)))
+        no_raid = {k: v for k, v in baseline.items() if k != 'raidCompositionHash'}
+        self.assertTrue(analysis.fixture_issues(no_raid, no_raid))
+        self.assertEqual(analysis.fixture_issues(no_raid, no_raid, require_raid=False), [])
+
+    def test_requested_model_must_match_all_observed_models(self):
+        rec = dict(status='complete', gameHoursAdvanced=18, raid={'ok': True}, requestedSettings={'cliKind': 'Codex', 'cliCodexModel': 'expected'})
+        events = [event(0, 'state_sample', pawns=[pawn(1, downed=False, drafted=False, bleeding=0)], snapshot={'hostiles': 0}),
+                  event(1, 'cli_turn', model='other')]
+        self.assertEqual(analysis.analyze(events, rec)['verdict'], 'invalid')
+
+    def test_native_order_without_end_is_unknown_not_failure(self):
+        events = [event(0, 'pawn_order', data={'order_id': 1, 'status': 'accepted'}),
+                  event(1, 'pawn_order', data={'order_id': 2, 'status': 'accepted'}),
+                  event(2, 'pawn_order_end', data={'order_id': 1, 'status': 'completed'})]
+        r = analysis.analyze(events, {})
+        self.assertEqual(r['nativeOrdersWithoutEnd'], 1)
+        self.assertEqual(r['nativeOrderOutcomes'], {'completed': 1})
+
 if __name__ == '__main__': unittest.main()

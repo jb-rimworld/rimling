@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Rimling/Core/Json.cs" Link="Json.cs" />
+    <Compile Include="../Rimling/Core/JsonExtras.cs" Link="JsonExtras.cs" />
+    <Compile Include="../Rimling/Core/StrictJson.cs" Link="StrictJson.cs" />
+    <Compile Include="../Rimling/Core/Contracts/LlmTypes.cs" Link="LlmTypes.cs" />
+    <Compile Include="../Rimling/Core/Contracts/ToolTypes.cs" Link="ToolTypes.cs" />
+    <Compile Include="../Rimling/Core/Contracts/AgentTurn.cs" Link="AgentTurn.cs" />
+    <Compile Include="../Rimling/Core/EffortProfile.cs" Link="EffortProfile.cs" />
+    <Compile Include="../Rimling/Core/ContextBudget.cs" Link="ContextBudget.cs" />
+    <Compile Include="../Rimling/Core/NativeOrderRules.cs" Link="NativeOrderRules.cs" />
+    <Compile Include="../Rimling/Core/ObservationFingerprint.cs" Link="ObservationFingerprint.cs" />
+    <Compile Include="../Rimling/Core/ToolResultPages.cs" Link="ToolResultPages.cs" />
+    <Compile Include="../Rimling/Llm/ChatWire.cs" Link="ChatWire.cs" />
+    <Compile Include="../Rimling/Llm/ChatStream.cs" Link="ChatStream.cs" />
+    <Compile Include="../Rimling/Cli/CliPrompt.cs" Link="CliPrompt.cs" />
+    <Compile Include="../Rimling/Cli/CliSessionSpec.cs" Link="CliSessionSpec.cs" />
+  </ItemGroup>
+</Project>

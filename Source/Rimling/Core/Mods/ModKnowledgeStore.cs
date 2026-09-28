@@ -31,6 +31,7 @@ namespace Rimling.Core.Mods
         public string CompatTested;
         public string CompatNotes;
         public string SourceFile;
+        public List<JsonValue> Recipes = new List<JsonValue>();
 
         public bool HasGuide => !string.IsNullOrWhiteSpace(Guide);
         public DateTime? ModUpdatedDate => ModKnowledgeStore.ParseDate(ModUpdated);
@@ -176,6 +177,7 @@ namespace Rimling.Core.Mods
                 Tabs = List(o, "tabs"),
                 Settings = Text(o, "settings"),
             };
+            if (o["recipes"]?.IsArray == true) foreach (var recipe in o["recipes"].Arr) if (recipe?.IsObject == true) e2.Recipes.Add(recipe);
             var compat = o["compat"];
             if (compat != null && compat.IsObject)
             {

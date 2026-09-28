@@ -3,7 +3,7 @@
  "packageId": "reel.expanded.storage",
  "name": "Reel's Expanded Storage",
  "workshopId": "3237638097",
- "knowledgeDate": "2026-09-24",
+ "knowledgeDate": "2026-09-28",
  "modUpdated": "2026-01-23",
  "gameVersions": [
   "1.5",
@@ -17,7 +17,7 @@
  "size": "medium",
  "summary": "Expands storage options by turning decorative props and linkables into functional, higher-capacity storage buildings via Adaptive Storage Framework.",
  "guide": "Reel's Expanded Storage adds balanced, multi-tier storage furniture utilizing the Adaptive Storage Framework and Vanilla Expanded art assets.\n\nProgression:\n- Progress through four tech tiers of storage research: Neolithic storage (ReelNeolithicStorage), Medieval storage (ReelMedievalStorage), Industrial storage (ReelIndustrialStorage), and Spacer storage (ReelSpacerStorage).\n- Place storage buildings, dressers, and patched linkable benches to store items inside workshops and bedrooms without cluttering floor tiles.\n- Configure storage settings like vanilla stockpiles, filtering allowed item categories and priorities.\n\nNote that it depends on Adaptive Storage Framework and Vanilla Furniture Expanded: Props and Decor to operate.",
- "rimling": "Check unlocked research tiers with get_research and queue them via set_research (ReelNeolithicStorage, ReelMedievalStorage, ReelIndustrialStorage, ReelSpacerStorage). Inspect buildable containers with list_defs (category='building', mod='reel.expanded.storage') and build them using place_blueprints.",
+ "rimling": "Inspect currently loaded storage definitions with list_defs category=storage mod=reel.expanded.storage. Build an available researched unit with place_blueprints, then manage_storage action=list/inspect to find its native storage id and restrictions. manage_storage action=configure edits allowed items/categories, priority, quality, hitpoints and special filters; copy/link reuse compatible settings. Only containers exposing IStoreSettingsParent are supported. Declared stack capacity and ambient room temperature do not prove dynamic capacity or internal refrigeration; verify observed contents and hauling. Unrecognized custom controls require a dedicated adapter, not a fair-autopilot UI/settings fallback.",
  "keyDefs": [
   "ReelNeolithicStorage",
   "ReelMedievalStorage",
@@ -27,5 +27,35 @@
  "compat": {
   "status": "ok",
   "tested": "load test 2026-09-24 (RimWorld 1.6.4871): loaded together with Rimling and ~109 other mods, save loaded, Rimling tools ran without errors"
- }
+ },
+ "recipes": [
+  {
+   "tool": "list_defs",
+   "args": {
+    "category": "storage",
+    "mod": "reel.expanded.storage"
+   }
+  },
+  {
+   "tool": "manage_storage",
+   "args": {
+    "action": "list"
+   }
+  },
+  {
+   "tool": "manage_storage",
+   "args": {
+    "action": "inspect",
+    "target": "$storage_id"
+   }
+  },
+  {
+   "tool": "manage_storage",
+   "args": {
+    "action": "configure",
+    "target": "$storage_id",
+    "priority": "important"
+   }
+  }
+ ]
 }

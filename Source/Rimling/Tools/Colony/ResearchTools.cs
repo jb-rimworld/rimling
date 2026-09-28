@@ -229,7 +229,7 @@ namespace Rimling.Tools.Colony
             var r = ToolResult.Success("Now researching " + Strip(proj.LabelCap) + " (" + Pct(proj.ProgressPercent) + "% done, cost " + (int)proj.CostApparent + ").");
             r.WithChange(Tx("ChangeResearch", oldLabel, Strip(proj.LabelCap)));
             bool noBench = false;
-            try { noBench = !Find.CurrentMap.listerBuildings.allBuildingsColonist.Any(b => b is Building_ResearchBench); } catch { }
+            try { noBench = !MapContext.Current.listerBuildings.allBuildingsColonist.Any(b => b is Building_ResearchBench); } catch { }
             if (noBench) r.Text += " Warning: the colony has no research bench, so nobody can research yet.";
 #if RW15_OR_NEWER
             var cat = proj.knowledgeCategory;

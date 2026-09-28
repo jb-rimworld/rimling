@@ -144,6 +144,8 @@ namespace Rimling.Core
             if (schema == null || !schema.IsObject) schema = JsonValue.NewObject().Set("type", "object");
             if (def.Mutates) AddReservedToSchema(schema);
             else if (schema["properties"] == null || !schema["properties"].IsObject) schema["properties"] = JsonValue.NewObject();
+            if ((def.Scope & ToolScope.InGame) != 0)
+                schema["properties"]["map_id"] = JsonValue.NewObject().Set("type", "integer").Set("description", "Loaded map id from list_maps; omit to inherit the current action map.");
             return schema.ToJson();
         }
 
@@ -201,6 +203,33 @@ namespace Rimling.Core
         // MAIN THREAD.
         public static ToolResult Invoke(string name, JsonValue args, ToolContext ctx)
         {
+            ctx = ctx ?? new ToolContext();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            ToolResult r = null;
+            try
+            {
+                if (ctx.OriginalTool == null) { ctx.OriginalTool = name; ctx.OriginalArgs = StrictJson.Parse(args?.ToJson()) ?? args; }
+                r = ToolCatalog.Resolve(ref name, ref args);
+                EnsureStarted(name, args, ctx);
+                if (r != null) return r;
+                args = NormalizeArgs(Get(name), args);
+                if (args != null && args.Has("map_id")) ctx.MapId = args.GetInt("map_id");
+                string schemaError = Get(name) == null ? null : ToolArguments.Validate(Get(name), args);
+                if (schemaError != null) return r = ToolResult.Fail("invalid_args", schemaError);
+                using (MapContext.Enter(args, ctx, out var mapError))
+                {
+                    if (mapError != null) return r = mapError;
+                    if (MapContext.Current != Find.CurrentMap && (name == "camera_focus" || name == "highlight" || name == "use_gizmo"))
+                        return r = ToolResult.Fail("wrong_scope", "This selection/UI action requires the visible map. Use typed map-native gameplay actions for other maps.");
+                    return r = InvokeResolved(name, args, ctx);
+                }
+            }
+            catch (Exception e) { return r = ToolResult.Fail("failed", name + " failed: " + e.Message); }
+            finally { if (r != null) LogCall(name, args?.ToJson(), r, ctx, clock.ElapsedMilliseconds); }
+        }
+
+        static ToolResult InvokeResolved(string name, JsonValue args, ToolContext ctx)
+        {
             AutopilotState.Touch();
             ctx = ctx ?? new ToolContext();
             var prevCap = ambientCap;
@@ -211,6 +240,7 @@ namespace Rimling.Core
             {
                 args = NormalizeArgs(Get(name), args);
                 var result = FairBlock(name, args, ctx) ?? FreshnessBlock(args, ctx) ?? InvokeCore(name, args, ctx);
+                if (ctx.DryRun || !(Get(name)?.ForCall(args)?.Mutates ?? false)) result.Changed = false;
                 if (ctx.Turn != null)
                 {
                     var called = Get(name)?.ForCall(args);
@@ -301,6 +331,27 @@ namespace Rimling.Core
         // saving, generating a map) the call first waits a few seconds for it to end, then fails with 'unavailable'.
         public static ToolResult InvokeFromWorker(string name, JsonValue args, ToolContext ctx, int timeoutMs = 30000)
         {
+            ctx = ctx ?? new ToolContext();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            ToolResult r = null;
+            try
+            {
+                if (ctx.OriginalTool == null) { ctx.OriginalTool = name; ctx.OriginalArgs = StrictJson.Parse(args?.ToJson()) ?? args; }
+                r = ToolCatalog.Resolve(ref name, ref args);
+                EnsureStarted(name, args, ctx);
+                if (r != null) return r;
+                args = NormalizeArgs(Get(name), args);
+                string schemaError = Get(name) == null ? null : ToolArguments.Validate(Get(name), args);
+                if (schemaError != null) return r = ToolResult.Fail("invalid_args", schemaError);
+                if (args != null && args.Has("map_id")) ctx.MapId = args.GetInt("map_id");
+                return r = InvokeFromWorkerResolved(name, args, ctx, timeoutMs);
+            }
+            catch (Exception e) { return r = ToolResult.Fail("failed", name + " failed: " + e.Message); }
+            finally { if (r != null) LogCall(name, args?.ToJson(), r, ctx, clock.ElapsedMilliseconds); }
+        }
+
+        static ToolResult InvokeFromWorkerResolved(string name, JsonValue args, ToolContext ctx, int timeoutMs)
+        {
             AutopilotState.Touch();
             var def = Get(name)?.ForCall(args);
             if (def != null && def.ExecuteWorker != null && !(ctx != null && ctx.DryRun && def.Mutates))
@@ -323,6 +374,9 @@ namespace Rimling.Core
                     gateResult = RimlingMainThread.Run(() =>
                     {
                         if (realMutation && GameBusy()) return BusyResult();
+                        if (wctx.MapId.HasValue && (MapContext.Current?.uniqueID ?? -1) != wctx.MapId.Value)
+                            return ToolResult.Fail("wrong_scope", "This UI/worker action requires the visible map. Use a typed native tool for an off-screen map.");
+                        var stampError = FreshnessBlock(args, wctx); if (stampError != null) return stampError;
                         var sc = CurrentScope();
                         if ((def.Scope & sc) == 0) return ToolResult.Fail("wrong_scope", "Tool '" + name + "' is not available on the current screen (" + sc + ").");
                         if (!realMutation && wctx.Turn != null && !wctx.DryRun) return wctx.Turn.PolicyBlock(def);
@@ -336,6 +390,7 @@ namespace Rimling.Core
                 string wargs = SessionLog.Enabled ? args.ToJson() : null;
                 try { wr = def.ExecuteWorker(ctx, args) ?? ToolResult.Fail("failed", "Tool returned nothing."); }
                 catch (Exception e) { RLog.Exception("tool " + name, e); wr = ToolResult.Fail("failed", name + " failed: " + e.Message); }
+                if (!def.Mutates || ctx.DryRun) wr.Changed = false;
                 if (!def.Mutates && wr.Ok) ctx.Turn?.NoteRead();
                 AppendPendingTurnHint(wr, ctx.Turn);
                 LogCall(name, wargs, wr, ctx, wsw.ElapsedMilliseconds);
@@ -353,26 +408,48 @@ namespace Rimling.Core
             catch (Exception e) { return ToolResult.Fail("failed", e.Message); }
         }
 
-        // Session protocol: every real tool call with its arguments and result (see SessionLog).
+        static void EnsureStarted(string name, JsonValue args, ToolContext ctx)
+        {
+            if (ctx == null || ctx.Started) return;
+            ctx.Started = true;
+            if (ctx.CallId == 0) ctx.CallId = System.Threading.Interlocked.Increment(ref logSequence);
+            SessionLog.Write("tool_started", o =>
+            {
+                o.Set("tool", name).Set("callId", ctx.CallId).Set("caller", ctx.Caller.ToString()).Set("batch", ctx.BatchId ?? "").Set("internal", ctx.InternalCall).Set("dryRun", ctx.DryRun);
+                if (args != null) o["args"] = args;
+                if (ctx.MapId.HasValue) o.Set("map_id",ctx.MapId.Value);
+                o.Set("originalTool",ctx.OriginalTool ?? name); if (ctx.OriginalArgs != null) o["originalArgs"] = ctx.OriginalArgs;
+                if (ctx.Turn != null) o.Set("turn", ctx.Turn.BrainTurnId).Set("agentTurn", ctx.Turn.TurnId).Set("round",ctx.Turn.ModelRound).Set("requestId",ctx.Turn.RequestId ?? "");
+            });
+        }
+
+        // Session protocol: every tool entry, including validation, policy and worker-gate failures.
         static void LogCall(string name, string args, ToolResult r, ToolContext ctx, long ms)
         {
             if (r == null || r.Logged) return;
+            ctx = ctx ?? new ToolContext();
+            EnsureStarted(name, JsonValue.ParseOrNull(args), ctx);
+            if (ctx.DryRun || !(Get(name)?.ForCall(JsonValue.ParseOrNull(args))?.Mutates ?? false)) r.Changed = false;
             r.Logged = true;
+            if (!ctx.DryRun && name != "apply_actions") ctx.Turn?.RecordObservation(name,args,r);
             if (!SessionLog.Enabled) return;
             SessionLog.Write("tool", o =>
             {
                 o.Set("tool", name).Set("caller", ctx?.Caller.ToString() ?? "?").Set("ms", ms).Set("ok", r.Ok);
                 var def = Get(name)?.ForCall(JsonValue.ParseOrNull(args));
-                o.Set("callId", System.Threading.Interlocked.Increment(ref logSequence)).Set("batch", ctx?.BatchId ?? "")
+                o.Set("callId", ctx.CallId).Set("batch", ctx?.BatchId ?? "")
                     .Set("internal", ctx?.InternalCall ?? false).Set("dryRun", ctx?.DryRun ?? false)
                     .Set("mutation", def?.Mutates ?? false).Set("changed", (def?.Mutates ?? false) && r.Ok && r.Changed)
                     .Set("status", r.Status ?? (r.Ok ? "completed" : "blocked"));
-                if (ctx?.Turn != null) o.Set("turnCaller", ctx.Turn.Caller.ToString()).Set("turn", ctx.Turn.BrainTurnId).Set("agentTurn", ctx.Turn.TurnId);
-                if (r.Data != null) o.Set("data", SessionLog.Cap(RLog.Redact(r.Data.ToJson()), 16000));
+                if (ctx?.Turn != null) o.Set("turnCaller", ctx.Turn.Caller.ToString()).Set("turn", ctx.Turn.BrainTurnId).Set("agentTurn", ctx.Turn.TurnId).Set("round",ctx.Turn.ModelRound).Set("requestId",ctx.Turn.RequestId ?? "");
+                o.Set("originalTool",ctx.OriginalTool ?? name); if (ctx.OriginalArgs != null) o["originalArgs"] = ctx.OriginalArgs;
+                if (ctx.MapId.HasValue) o.Set("map_id",ctx.MapId.Value);
+                if (r.Data != null) o["data"] = r.Data;
                 if (!r.Ok) o.Set("errorClass", ToolResult.ErrorClass(r.Error));
                 if (!r.Ok) o.Set("error", r.Error ?? "");
-                o.Set("args", SessionLog.Cap(RLog.Redact(args ?? ""), 4000)).Set("result", SessionLog.Cap(RLog.Redact(r.Text ?? ""), 6000));
-                if (r.Changes != null && r.Changes.Count > 0) o.Set("changes", SessionLog.Cap(string.Join(" | ", r.Changes.ToArray()), 2000));
+                o["args"] = JsonValue.ParseOrNull(args) ?? JsonValue.Of(args ?? "");
+                o.Set("result", r.Text ?? "");
+                if (r.Changes != null && r.Changes.Count > 0) o["changes"] = JsonValue.ArrayOf(r.Changes);
             });
         }
 
@@ -409,7 +486,7 @@ namespace Rimling.Core
             if (a == null || ctx.DryRun) return null;
             if (a.Has("expected_generation") && a.GetInt("expected_generation") != AgentTurnContext.GameGeneration)
                 return ToolResult.Fail("stale_state", "Game generation changed. Observe again.");
-            if (a.Has("expected_map") && a.GetInt("expected_map") != (Find.CurrentMap?.uniqueID ?? -1))
+            if (a.Has("expected_map") && a.GetInt("expected_map") != (MapContext.Current?.uniqueID ?? -1))
                 return ToolResult.Fail("stale_state", "Current map changed. Observe again.");
             if (a.Has("expected_revision") && a.GetInt("expected_revision") != AutopilotState.DangerRevision)
                 return ToolResult.Fail("stale_state", "Combat situation changed. Observe again.");
@@ -451,7 +528,7 @@ namespace Rimling.Core
                 return ToolResult.Fail("game_changed", "The game changed (another save was loaded, a new game started or it returned to the main menu) after this call began. Nothing was changed; look at the current state again first.");
             if (ctx.Turn != null && ctx.Turn.GameGeneration >= 0 && ctx.Turn.GameGeneration != AgentTurnContext.GameGeneration)
                 return ToolResult.Fail("game_changed", "The turn belongs to another loaded game. Nothing changed; start a new turn.");
-            if (ctx.IsAutopilot && ctx.Turn != null && ctx.Turn.MapId >= 0 && ctx.Turn.MapId != (Find.CurrentMap?.uniqueID ?? -1))
+            if (ctx.IsAutopilot && ctx.Turn != null && ctx.Turn.MapId >= 0 && ctx.Turn.MapId != (MapContext.Current?.uniqueID ?? -1))
                 return ToolResult.Fail("stale_state", "The selected map changed during this autopilot turn. Replan on the current map in a new turn.");
             if (ctx.IsAutopilot && ctx.Turn != null && ctx.Turn.DangerRevision != AutopilotState.DangerRevision &&
                 new[] { "attack", "move_to", "take_cover", "retreat_to", "order_pawn", "set_time_speed" }.Contains(def.Name))
@@ -488,10 +565,13 @@ namespace Rimling.Core
                     foreach (var item in list.Arr)
                     {
                         var tool = item.GetString("tool");
-                        var d = Get(tool);
+                        var itemArgs = item["args"] ?? JsonValue.NewObject();
+                        var resolveError = ToolCatalog.Resolve(ref tool, ref itemArgs);
+                        if (resolveError != null) { lines.Add(resolveError.Text); continue; }
+                        var d = Get(tool)?.ForCall(itemArgs);
                         if (d == null) { lines.Add("? unknown tool " + tool); continue; }
                         if (!d.Mutates) continue;
-                        var r = Invoke(tool, item["args"] ?? JsonValue.NewObject(), new ToolContext { Caller = ctx.Caller, DryRun = true, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel, Confirmed = ctx.Confirmed });
+                        var r = Invoke(tool, itemArgs, new ToolContext { Caller = ctx.Caller, DryRun = true, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel, Confirmed = ctx.Confirmed });
                         lines.Add(r.Ok ? r.Text : ("(" + tool + ": " + r.Text + ")"));
                     }
                     return lines.Count == 0 ? "Only reads." : string.Join("\n", lines);
@@ -504,11 +584,13 @@ namespace Rimling.Core
                     var results = JsonValue.NewArray();
                     int ok = 0, n = 0;
                     bool stopped = false, stopOnFailure = a.GetBool("stop_on_failure", ctx.IsAutopilot);
-                    var agg = ToolResult.Success("");
+                    var agg = ToolResult.NoChange("");
                     foreach (var item in list.Arr)
                     {
                         n++;
                         var tool = item.GetString("tool");
+                        var itemArgs = item["args"] ?? JsonValue.NewObject();
+                        var resolveError = ToolCatalog.Resolve(ref tool, ref itemArgs);
                         if (tool == "apply_actions") { results.Add(JsonValue.NewObject().Set("tool", tool).Set("ok", false).Set("error", "nesting not allowed")); if (stopOnFailure) stopped = true; continue; }
                         // Every item goes through Invoke's own checks (tier, scope, and for changes the turn's policy,
                         // action budget and cancellation) before it runs. The game was checked once for the whole
@@ -516,11 +598,14 @@ namespace Rimling.Core
                         // the items after it.
                         var sub = new ToolContext { Caller = ctx.Caller, DryRun = dry || ctx.DryRun, BatchId = ctx.BatchId, Turn = ctx.Turn, Cancel = ctx.Cancel, Confirmed = ctx.Confirmed };
                         sub.GameGeneration = ctx.GameGeneration;
+                        sub.MapId = ctx.MapId;
                         var r = stopped ? ToolResult.Fail("dependency_failed", "Skipped because an earlier action failed.")
-                            : Invoke(tool, item["args"] ?? JsonValue.NewObject(), sub);
+                            : resolveError ?? Invoke(tool, itemArgs, sub);
+                        if (!r.Logged) RecordRejected(tool,itemArgs,r,sub);
                         if (!r.Ok && stopOnFailure) stopped = true;
                         if (r.Ok) ok++;
                         agg.Changes.AddRange(r.Changes);
+                        agg.Changed |= r.Ok && r.Changed;
                         if (r.HasImages) foreach (var img in r.Images) agg.WithImage(img);
                         var o = JsonValue.NewObject().Set("tool", tool).Set("ok", r.Ok);
                         if (!r.Ok) o.Set("error", r.Error ?? "failed");

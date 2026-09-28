@@ -32,7 +32,7 @@ namespace Rimling.Mcp
             var s = RimlingMod.Settings;
             var mode = s != null ? s.approvalMode : ApprovalMode.Auto;
             var tools = JsonValue.NewArray();
-            if (defs != null) foreach (var d in defs) if (d != null) tools.Add(Describe(d, mode));
+            if (defs != null) foreach (var d in ToolCatalog.Compact(defs)) if (d != null) tools.Add(Describe(d, mode));
             return JsonValue.NewObject().Set("tools", tools);
         }
 
@@ -45,7 +45,7 @@ namespace Rimling.Mcp
             if (!schema.Has("type")) schema.Set("type", "object");
             if (schema["properties"] == null || !schema["properties"].IsObject) schema["properties"] = JsonValue.NewObject();
 
-            bool mayChange = d.Mutates || d.Name == BatchTool;
+            bool mayChange = d.Mutates || d.Name == BatchTool || d.Name == ToolCatalog.InvokeName;
             string desc = d.Description ?? "";
             string where = ScopeNote(d.Scope);
             if (where != null) desc += " [" + where + "]";
@@ -60,7 +60,7 @@ namespace Rimling.Mcp
             }
             var annotations = JsonValue.NewObject()
                 .Set("readOnlyHint", !mayChange)
-                .Set("destructiveHint", d.Tier == ToolTier.Destructive)
+                .Set("destructiveHint", d.Tier == ToolTier.Destructive || d.Name == ToolCatalog.InvokeName)
                 .Set("idempotentHint", !mayChange)
                 .Set("openWorldHint", false);
             return JsonValue.NewObject()
@@ -86,6 +86,17 @@ namespace Rimling.Mcp
         // agent: authenticated with the AgentToken, i.e. Rimling's own CLI brain session.
         public static JsonValue CallTool(JsonValue prms, bool agent = false)
         {
+            try { return CallToolCore(prms, agent); }
+            catch (McpRpcException e)
+            {
+                ToolRegistry.RecordRejected(prms?.GetString("name") ?? "?", prms?["arguments"], ToolResult.Fail("invalid_args", e.Message),
+                    new ToolContext { Caller = Caller, Turn = agent ? AgentTurnContext.Current : null });
+                throw;
+            }
+        }
+
+        static JsonValue CallToolCore(JsonValue prms, bool agent)
+        {
             if (prms == null || !prms.IsObject) throw new McpRpcException(McpRpc.InvalidParams, "Invalid params: expected {\"name\": ..., \"arguments\": {...}}.");
             string name = prms.GetString("name");
             if (string.IsNullOrEmpty(name)) throw new McpRpcException(McpRpc.InvalidParams, "Invalid params: 'name' is required.");
@@ -96,12 +107,21 @@ namespace Rimling.Mcp
             if (args == null || args.IsNull) args = JsonValue.NewObject();
             else if (args.IsString)
             {
-                var parsed = JsonValue.ParseOrNull(args.Str);
+                var parsed = StrictJson.Parse(args.Str);
                 if (parsed == null || !parsed.IsObject) throw new McpRpcException(McpRpc.InvalidParams, "Invalid params: 'arguments' must be a JSON object.");
                 args = parsed;
             }
             else if (!args.IsObject) throw new McpRpcException(McpRpc.InvalidParams, "Invalid params: 'arguments' must be a JSON object.");
 
+            string originalTool = name; var originalArgs = StrictJson.Parse(args.ToJson());
+            var resolveError = ToolCatalog.Resolve(ref name, ref args);
+            if (resolveError != null)
+            {
+                ToolRegistry.RecordRejected(name, args, resolveError, new ToolContext { Caller = Caller, Turn = agent ? AgentTurnContext.Current : null, OriginalTool = originalTool, OriginalArgs = originalArgs });
+                var rejectedContent = JsonValue.NewArray(); rejectedContent.Add(JsonValue.NewObject().Set("type", "text").Set("text", resolveError.ToModelString()));
+                return JsonValue.NewObject().Set("isError", true).Set("content", rejectedContent);
+            }
+            def = ToolRegistry.Get(name);
             args = ToolRegistry.NormalizeArgs(def, args);
             var requestTurn = agent ? AgentTurnContext.Current : null;
             // Reserved arguments never reach the tools: "confirm" decides the approval (approval mode Auto).
@@ -114,7 +134,7 @@ namespace Rimling.Mcp
             else if (missing != null) r = ToolResult.Fail("invalid_args", "Missing required argument(s): " + missing + ". See the tool's inputSchema.");
             else
             {
-                try { r = Execute(def, args, agent, confirmRequested) ?? ToolResult.Fail("failed", "The tool returned nothing."); }
+                try { r = Execute(def, args, agent, confirmRequested, originalTool, originalArgs) ?? ToolResult.Fail("failed", "The tool returned nothing."); }
                 catch (TimeoutException) { r = ToolResult.Fail("failed", GameBusyMessage); }
                 catch (Exception e)
                 {
@@ -122,7 +142,7 @@ namespace Rimling.Mcp
                     r = ToolResult.Fail("failed", name + " failed: " + e.Message);
                 }
             }
-            if (!r.Logged) ToolRegistry.RecordRejected(name, args, r, new ToolContext { Caller = Caller, Turn = requestTurn });
+            if (!r.Logged) ToolRegistry.RecordRejected(name, args, r, new ToolContext { Caller = Caller, Turn = requestTurn, OriginalTool = originalTool, OriginalArgs = originalArgs });
             var content = JsonValue.NewArray();
             content.Add(JsonValue.NewObject().Set("type", "text").Set("text", r.ToModelString()));
             // Pictures a tool returned (e.g. a screenshot) as MCP image content; the CLI decides whether its model sees them.
@@ -171,7 +191,7 @@ namespace Rimling.Mcp
             return missing == null ? null : string.Join(", ", missing);
         }
 
-        static ToolResult Execute(ToolDef def, JsonValue args, bool agent, bool confirmRequested)
+        static ToolResult Execute(ToolDef def, JsonValue args, bool agent, bool confirmRequested, string originalTool, JsonValue originalArgs)
         {
             def = def.ForCall(args);   // read-only actions of mutating tools count as reads
             var caller = Caller;                         // how the call is recorded (ActionLog, plan card)
@@ -212,7 +232,7 @@ namespace Rimling.Mcp
             {
                 // Preview first (also enforces tier + scope, so a forbidden call never bothers the player).
                 // For apply_actions the registry's preview lists every inner change on its own line.
-                var preview = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { Caller = caller, DryRun = true, BatchId = batchId, Turn = turn, GameGeneration = gameGen }, PreviewTimeoutMs);
+                var preview = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { OriginalTool = originalTool, OriginalArgs = originalArgs, Caller = caller, DryRun = true, BatchId = batchId, Turn = turn, GameGeneration = gameGen }, PreviewTimeoutMs);
                 if (!preview.Ok) return preview;
                 held = new PlannedCall
                 {
@@ -233,7 +253,7 @@ namespace Rimling.Mcp
             }
 
             // ToolRegistry re-checks turn, cancellation and game on the main thread right before anything changes.
-            var result = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { Caller = caller, BatchId = batchId, Turn = turn, GameGeneration = gameGen, Confirmed = held != null }, CallTimeoutMs);
+            var result = ToolRegistry.InvokeFromWorker(def.Name, args, new ToolContext { OriginalTool = originalTool, OriginalArgs = originalArgs, Caller = caller, BatchId = batchId, Turn = turn, GameGeneration = gameGen, Confirmed = held != null }, CallTimeoutMs);
             if (held != null) held.Result = result;
             return result;
         }

@@ -199,7 +199,7 @@ namespace Rimling.Cli
                     return r;
                 }
                 if (ev == null) continue;
-                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
+                if (ModelProgress(ev)) clock.Touch();
 
                 switch (ev.GetString("type"))
                 {
@@ -220,8 +220,8 @@ namespace Rimling.Cli
                             foreach (var b in content.Arr)
                             {
                                 string bt = b?.GetString("type");
-                                if (bt == "text") { string t = b.GetString("text"); if (!string.IsNullOrWhiteSpace(t)) { lastText = t; SessionLog.Write("cli_text", o => o.Set("cli", "claude").Set("text", SessionLog.Cap(t, 8000))); } }
-                                else if (bt == "thinking") { string th = b.GetString("thinking"); if (!string.IsNullOrWhiteSpace(th)) SessionLog.Write("cli_thinking", o => o.Set("cli", "claude").Set("text", SessionLog.Cap(th, 12000))); }
+                                if (bt == "text") { string t = b.GetString("text"); if (!string.IsNullOrWhiteSpace(t)) { lastText = t; SessionLog.Write("cli_text", o => o.Set("cli", "claude").Set("text", Rimling.Llm.ChatWire.StripThinking(t))); } }
+                                // Thinking blocks are transport activity only; never audit or display their contents.
                                 else if (bt == "tool_use") { r.ToolCalls++; RLog.Debug("cli: claude uses " + b.GetString("name")); }
                             }
                         break;
@@ -239,6 +239,15 @@ namespace Rimling.Cli
                         return r;
                 }
             }
+        }
+
+        internal static bool ModelProgress(JsonValue ev)
+        {
+            string type = ev.GetString("type");
+            if (type == "assistant" || type == "result") return true;
+            if (type != "stream_event") return false;
+            string eventType = ev["event"]?.GetString("type");
+            return eventType == "content_block_delta" || eventType == "content_block_start" || eventType == "message_delta";
         }
 
         void ParseResult(JsonValue ev, CliTurnResult r, string lastText, string model, bool interrupted)
@@ -274,7 +283,7 @@ namespace Rimling.Cli
             {
                 r.Ok = true;
                 r.Cancelled = r.TimedOut = false;
-                r.Text = !string.IsNullOrWhiteSpace(result) ? result : lastText ?? "";
+                r.Text = Rimling.Llm.ChatWire.StripThinking(!string.IsNullOrWhiteSpace(result) ? result : lastText ?? "");
                 return;
             }
             if (interrupted) return; // Cancelled/TimedOut already set

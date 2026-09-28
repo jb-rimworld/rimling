@@ -107,7 +107,7 @@ namespace Rimling.Cli
                 var ev = q.Take(250, out bool eof);
                 if (eof) { error = Died(p); return false; }
                 if (ev == null) continue;
-                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
+
                 string type = ev.GetString("type");
                 if (type == "control_request") { AnswerControl(p, ev); continue; }
                 if (type != "control_response") continue;
@@ -231,8 +231,9 @@ namespace Rimling.Cli
                     return r;
                 }
                 if (ev == null) continue;
-                AutopilotState.Touch();   // any output of the CLI is progress (TurnClock)
 
+
+                if (ClaudeCodeBackend.ModelProgress(ev)) clock.Touch();
                 switch (ev.GetString("type"))
                 {
                     case "system":
@@ -256,10 +257,14 @@ namespace Rimling.Cli
                             foreach (var b in content.Arr)
                             {
                                 string bt = b?.GetString("type");
-                                if (bt == "text") { string t = b.GetString("text"); if (!string.IsNullOrWhiteSpace(t)) lastText = t; }
+                                if (bt == "text") { string t = b.GetString("text"); if (!string.IsNullOrWhiteSpace(t)) { lastText = Rimling.Llm.ChatWire.StripThinking(t); SessionLog.Write("cli_text", o => o.Set("cli", Id).Set("text", lastText)); } }
                                 else if (bt == "tool_use") { r.ToolCalls++; RLog.Debug("cli: qwen uses " + b.GetString("name")); }
                             }
-                        else if (content != null && content.IsString && !string.IsNullOrWhiteSpace(content.AsString())) lastText = content.AsString();
+                        else if (content != null && content.IsString && !string.IsNullOrWhiteSpace(content.AsString()))
+                        {
+                            lastText = Rimling.Llm.ChatWire.StripThinking(content.AsString());
+                            SessionLog.Write("cli_text", o => o.Set("cli", Id).Set("text", lastText));
+                        }
                         break;
                     }
                     case "control_request":

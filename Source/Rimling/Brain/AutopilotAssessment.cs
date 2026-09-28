@@ -80,7 +80,7 @@ namespace Rimling.Brain
             else { now.StalledSince = now.Tick; now.ProductionStalledSince = now.Tick; }
             previous[map.uniqueID] = now;
             if (reasons.Count == 0) return null;
-            string text = string.Join(" ", reasons.Take(3)) + " Correct at most three failed assumptions. Keep notebook outcomes, due tick, last observation and blocker current; verify completion, do not rebuild working plans reflexively.";
+            string text = string.Join(" ", reasons) + " Correct the evidenced failed assumptions in urgency order. Keep colony_tasks and notebook outcomes, due tick, last observation and blocker current; verify completion, do not rebuild working plans reflexively.";
             SessionLog.Write("outcome_check", o => o.Set("map", map.uniqueID).Set("text", text));
             return text;
         }

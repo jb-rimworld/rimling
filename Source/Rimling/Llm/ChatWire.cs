@@ -11,8 +11,8 @@ namespace Rimling.Llm
     {
         const string EmptySchema = "{\"type\":\"object\",\"properties\":{}}";
         static readonly Dictionary<string, JsonValue> schemaCache = new Dictionary<string, JsonValue>();
-        static readonly Regex ThinkBlock = new Regex(@"<\s*(think|thinking|reasoning)\s*>[\s\S]*?<\s*/\s*\1\s*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-        static readonly Regex ThinkClose = new Regex(@"<\s*/\s*(think|thinking|reasoning)\s*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        static readonly Regex ThinkBlock = new Regex(@"<\s*(think|thinking|reasoning|analysis)\s*>[\s\S]*?<\s*/\s*\1\s*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        static readonly Regex ThinkClose = new Regex(@"<\s*/\s*(think|thinking|reasoning|analysis)\s*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         // ---------- request ----------
         // At most this many messages keep their images when the request is built (the newest ones). Older images
@@ -256,7 +256,7 @@ namespace Rimling.Llm
             var j = JsonValue.Parse(http.Body);
             if (!http.Ok)
             {
-                MapError(p, http.Status, ErrorMessage(j) ?? LlmText.Trunc(http.Body, 160), openRouter);
+                MapError(p, http.Status, ErrorMessage(j) ?? ("HTTP " + http.Status + ": provider supplied no public error message"), openRouter);
                 return p;
             }
             if (j == null || !j.IsObject) { Fail(p, LlmText.Get("Rimling.Llm.Err.Unreadable"), true); return p; }
@@ -275,6 +275,8 @@ namespace Rimling.Llm
             }
             var msg = c0["message"] ?? c0["delta"];
             p.FinishReason = c0.GetString("finish_reason");
+            r.FinishReason = p.FinishReason;
+            r.ContinuationRequired = p.FinishReason == "length";
             r.Text = StripThinking(ContentText(msg?["content"]));
             ParseToolCalls(msg, r.ToolCalls);
             r.ModelUsed = j.GetString("model");
@@ -294,6 +296,12 @@ namespace Rimling.Llm
             {
                 bool cut = p.FinishReason == "length";
                 Fail(p, LlmText.Get(cut ? "Rimling.Llm.Err.CutOff" : "Rimling.Llm.Err.Empty"), true);
+                return p;
+            }
+            if (r.ContinuationRequired && r.ToolCalls.Count > 0)
+            {
+                r.ToolCalls.Clear(); // never execute output-truncated calls, even for non-streaming providers
+                Fail(p, "output_limit: tool arguments may be incomplete; no tools executed", true);
                 return p;
             }
             r.Ok = true;
@@ -360,6 +368,8 @@ namespace Rimling.Llm
             Match last = null;
             while (m.Success) { last = m; m = m.NextMatch(); }
             if (last != null) s = s.Substring(last.Index + last.Length);
+            var open = Regex.Match(s, @"<\s*(think|thinking|reasoning|analysis)\s*>", RegexOptions.IgnoreCase);
+            if (open.Success) s = s.Substring(0, open.Index); // incomplete private block must never leak
             return s.Trim();
         }
 
@@ -373,8 +383,11 @@ namespace Rimling.Llm
             var raw = e["metadata"]?["raw"];
             if (raw != null && !raw.IsNull)
             {
-                string rs = raw.IsString ? raw.Str : raw.ToJson();
-                if (!string.IsNullOrEmpty(rs) && (msg == null || msg.Length < 40)) msg = (msg ?? "") + " " + rs;
+                // Provider raw envelopes may contain private reasoning or signatures. Only
+                // extract their explicit public error message; never expose the raw envelope.
+                var nested = raw.IsString ? StrictJson.Parse(raw.Str) : raw;
+                string detail = nested?["error"]?.GetString("message") ?? nested?.GetString("message");
+                if (!string.IsNullOrEmpty(detail) && (msg == null || msg.Length < 40)) msg = (msg ?? "") + " " + detail;
             }
             return msg;
         }
@@ -390,6 +403,7 @@ namespace Rimling.Llm
         public static void MapError(Parsed p, int status, string providerMsg, bool openRouter)
         {
             p.Status = status;
+            providerMsg = StripThinking(providerMsg);
             p.ProviderMessage = providerMsg ?? "";
             string m = (providerMsg ?? "").ToLowerInvariant();
             string detail = LlmText.Trunc(RLog.Redact(providerMsg ?? ""), 140);

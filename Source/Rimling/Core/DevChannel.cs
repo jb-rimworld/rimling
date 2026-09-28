@@ -129,6 +129,7 @@ namespace Rimling.Core
                                 RimlingServices.Llm?.ResetSessions();
                                 AutopilotTelemetry.Reset(arg.Substring(6).Trim());
                                 SessionLog.Write("test_reset", o => o.Set("buildHash", SessionLog.BuildHash).Set("toolCount", ToolRegistry.All.Count())
+                                    .Set("loadedMvid", SessionLog.LoadedMvid).Set("gameBuild", SessionLog.GameBuild)
                                     .Set("environment", AutopilotTelemetry.EnvironmentFingerprint()).Set("allowCheats", s.autopilotAllowCheats).Set("snapshot", Rimling.Brain.PromptBuilder.Snapshot()));
                                 Out("[dev] autotest reset " + AutopilotTelemetry.RunId);
                             }
@@ -172,7 +173,7 @@ namespace Rimling.Core
                             else if (f.FieldType.IsEnum) val = Enum.Parse(f.FieldType, v, true);
                             else { Out("[dev] unsupported type " + f.FieldType.Name); break; }
                             f.SetValue(s, val);
-                            RimlingServices.Llm?.ResetSessions();
+                            if (!p3[0].EndsWith("Effort", StringComparison.OrdinalIgnoreCase)) RimlingServices.Llm?.ResetSessions();
                             bool secret = p3[0].IndexOf("key", StringComparison.OrdinalIgnoreCase) >= 0 || p3[0].IndexOf("token", StringComparison.OrdinalIgnoreCase) >= 0;
                             Out("[dev] " + p3[0] + "=" + (secret ? "(hidden)" : v)); break;
                         }

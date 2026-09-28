@@ -60,6 +60,8 @@ namespace Rimling.Core
         public List<ToolDef> Tools = new List<ToolDef>();
         public float Temperature = 0.7f;
         public int MaxTokens = 1200;
+        public int ProtectedMessageCount;     // system + original task/context; compaction never removes these
+        public string RequestId;
         public string ReasoningEffort;       // null | low | medium | high
         public string Purpose = "chat";      // chat | wake | autopilot | probe (for logs/caps)
         public CancellationToken Cancel;
@@ -76,7 +78,14 @@ namespace Rimling.Core
         public bool CostIsEstimate;
         public string ModelUsed;
         public double LatencyMs;
+        public string FinishReason;
+        public bool ContinuationRequired;    // complete public text, but provider stopped at output limit
         public string SessionId;             // CLI backends
+    }
+
+    public interface ILlmSteerable
+    {
+        bool TrySteer(string text);  // nonblocking submission; never starts a second turn
     }
 
     public interface ILlmBackend

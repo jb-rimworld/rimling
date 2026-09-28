@@ -57,7 +57,7 @@ namespace Rimling.Tools.Adventure
         {
             map = null;
             if (!RequireGame(out fail)) return false;
-            map = Find.CurrentMap;
+            map = MapContext.Current;
             if (map == null)
             {
                 fail = ToolResult.Fail("unavailable", "No map is open (the player is on the world map). Ask them to open a colony map first.");

@@ -239,8 +239,7 @@ namespace Rimling.Brain
             else job.Policy = ToolPolicy.ReadsOnly;
             string shortText = BrainText.OneLine(prompt, 160);
             job.HistoryUserText = shortText;
-            int turns = s != null ? Math.Max(0, s.historyTurns) : 16;
-            BuildMessages(job, prompt, backend.DrivesToolsItself ? Math.Min(turns, 8) : turns);
+            BuildMessages(job, prompt);
             Store.AddTurn("event", shortText);
             Launch(job);
         }
@@ -275,8 +274,7 @@ namespace Rimling.Brain
             var job = NewJob(TurnKind.Chat, backend, fallback);
             job.Source = source;
             job.HistoryUserText = text;
-            int turns = s != null ? Math.Max(0, s.historyTurns) : 16;
-            BuildMessages(job, text, backend.DrivesToolsItself ? Math.Min(turns, 8) : turns);
+            BuildMessages(job, text);
             Store.AddTurn("user", text);
             Launch(job);
         }
@@ -296,6 +294,7 @@ namespace Rimling.Brain
             if (job == null || job.Kind != TurnKind.Autopilot || string.IsNullOrEmpty(text)) return;
             job.LocalTurn?.RequestHint(text);
             job.AgentTurn?.RequestHint(text);
+            if (job.Backend is ILlmSteerable steerable) steerable.TrySteer(text);
         }
 
         void StartWake(WakeReason reason, string detail, WakeFlavor flavor = null)
@@ -310,7 +309,6 @@ namespace Rimling.Brain
                 return;
             }
             var s = RimlingMod.Settings;
-            int turns = s != null ? Math.Max(0, s.historyTurns) : 16;
             TurnJob job;
             string prompt;
             switch (reason)
@@ -324,13 +322,14 @@ namespace Rimling.Brain
                     job.Cycle = cycle;
                     if (cycle == BrainModes.Cycle.Defence && AutopilotState.DangerPauseHold) Modes.PrepareDefence();
                     job.DangerRevision = AutopilotState.DangerRevision;
-                    job.ReasoningEffort = (s != null && !s.autopilotAdaptiveEffort) ? null : cycle == BrainModes.Cycle.Defence || cycle == BrainModes.Cycle.Orientation ? "low" : "medium";
-                    job.DeadlineSeconds = Math.Max(60, Math.Min(s?.autopilotTurnSeconds ?? 300, 300));
+                    // Urgency affects scheduling and instructions, never the player's reasoning preference.
+                    job.ReasoningEffort = job.Effort.Level;
+                    job.DeadlineSeconds = 0; // a healthy turn continues; idle/progress watchdogs remain
                     // Enough room to really play: a turn may make many changes (parallel tool calls), and taking stock or
                     // reviewing needs many reads first. Big reasoning models also need output room for their thinking.
-                    job.MaxActions = cycle == BrainModes.Cycle.Orientation || cycle == BrainModes.Cycle.Review ? 45 : 30;
-                    job.MaxRounds = Math.Max(job.MaxRounds, cycle == BrainModes.Cycle.Orientation || cycle == BrainModes.Cycle.Review ? 30 : 20);
-                    job.MaxTokens = 8000;
+                    job.MaxActions = int.MaxValue;
+                    job.MaxRounds = 0; // no total round quota
+                    job.MaxTokens = job.Effort.OutputTokens;
                     // Fair play: unless the player allowed it, the autopilot only uses normal player actions (no spawning, healing, events).
                     if (s == null || !s.autopilotAllowCheats) job.TierCap = ToolTier.Help;
                     job.Temperature = 0.4f;
@@ -338,7 +337,6 @@ namespace Rimling.Brain
                     prompt = Modes.TempActive
                         ? PromptBuilder.AutopilotPrompt(detail, Modes.TempGoal, Modes.TempSecondsLeft, cycle)
                         : PromptBuilder.AutopilotPrompt(detail, cycle);
-                    turns = Math.Min(turns, 6);
                     break;
                 }
                 case WakeReason.Random:
@@ -348,7 +346,7 @@ namespace Rimling.Brain
                     job.FlavorId = f.Id;
                     job.Policy = f.Policy;
                     job.Purpose = "wake";
-                    job.MaxRounds = Math.Min(job.MaxRounds, 4);
+                    job.MaxRounds = job.Effort.RepeatedRoundTolerance + 2;
                     job.Temperature = 0.9f;
                     // Unrequested moments: never above Cheat, and at most one change.
                     job.TierCap = ToolTier.Cheat;
@@ -356,21 +354,19 @@ namespace Rimling.Brain
                     {
                         job.AllowedMutations = Personality.UsableTools(f, s);
                         job.MaxActions = 1;
-                        job.MaxRounds = 5;   // look (a def name, the colony), act once, reply
+                        job.MaxRounds = job.Effort.RepeatedRoundTolerance + 3;   // look (a def name, the colony), act once, reply
                     }
                     else if (f.Policy == ToolPolicy.ReadsPlusPact) job.MaxActions = 1;
                     prompt = PromptBuilder.RandomPrompt(f, job.AllowedMutations);
-                    turns = Math.Min(turns, 8);
                     break;
                 }
                 default:
                     job = NewJob(TurnKind.Observe, backend, fallback);
                     job.Policy = ToolPolicy.ReadsOnly;
                     job.Purpose = "wake";
-                    job.MaxRounds = Math.Min(job.MaxRounds, 3);
+                    job.MaxRounds = job.Effort.RepeatedRoundTolerance + 1;
                     job.TierCap = ToolTier.Cheat;
                     prompt = PromptBuilder.ObservationPrompt(detail ?? "something happened") + Personality.ObservationTone(Personality.Current());
-                    turns = Math.Min(turns, 8);
                     break;
             }
             job.Trigger = detail;
@@ -378,7 +374,7 @@ namespace Rimling.Brain
             job.HistoryUserText = job.Kind == TurnKind.Random ? "[RANDOM]"
                 : job.Kind == TurnKind.Autopilot ? "[AUTOPILOT " + PromptBuilder.GameTimeStamp() + (string.IsNullOrEmpty(detail) ? " regular check]" : "] " + BrainText.OneLine(detail, 300))
                 : "[OBSERVATION] " + BrainText.OneLine(detail, 300);
-            BuildMessages(job, prompt, backend.DrivesToolsItself ? Math.Min(turns, 6) : turns);
+            BuildMessages(job, prompt);
             Launch(job);
         }
 
@@ -387,25 +383,30 @@ namespace Rimling.Brain
         TurnJob NewJob(TurnKind kind, ILlmBackend backend, ILlmBackend fallback)
         {
             var s = RimlingMod.Settings;
+            var effort = EffortProfile.ForSettings(s);
             return new TurnJob
             {
                 Id = ++jobSeq,
                 Kind = kind,
                 Backend = backend,
                 Fallback = fallback,
-                MaxRounds = Math.Max(2, Math.Min(20, s != null ? s.maxRounds : 6)),
+                MaxRounds = 0,
+                Effort = effort,
+                ReasoningEffort = effort.Level,
+                MaxTokens = effort.OutputTokens,
                 ContextKey = Store.ContextKey,
                 StartedAt = PlanBroker.RealtimeApprox(),
                 PreGame = SafePreGame()
             };
         }
 
-        void BuildMessages(TurnJob job, string promptText, int historyTurns)
+        void BuildMessages(TurnJob job, string promptText)
         {
             job.SystemPrompt = PromptBuilder.BuildSystemPrompt();
             job.LanguageName = PromptBuilder.LanguageName();
             var msgs = new List<LlmMessage> { LlmMessage.System(job.SystemPrompt) };
-            msgs.AddRange(Store.BuildHistory(historyTurns, 12000));
+            var effort = job.Effort ?? EffortProfile.ForSettings(RimlingMod.Settings);
+            msgs.AddRange(Store.BuildHistory(effort.HistoryTurns, effort.HistoryCharacters));
             string context = PromptBuilder.BuildContext(Store, true, job.Kind == TurnKind.Autopilot);
             ConversationStore.Append(msgs, LlmMessage.User(PromptBuilder.WrapWithContext(promptText, context)));
             job.BaseMessages = msgs;
@@ -501,7 +502,7 @@ namespace Rimling.Brain
                      .Set("requestedEffort", job.ReasoningEffort ?? effort ?? "").Set("deadlineSeconds", job.DeadlineSeconds)
                      .Set("maxActions", job.MaxActions).Set("maxRounds", job.MaxRounds)
                      .Set("trigger", job.Trigger ?? "").Set("historyMessages", job.BaseMessages.Count)
-                     .Set("prompt", SessionLog.Cap(user ?? "", 30000));
+                     .Set("prompt", user ?? "");
                     o["snapshot"] = PromptBuilder.Snapshot();
                 });
             }
@@ -521,7 +522,7 @@ namespace Rimling.Brain
                     .Set("outcome", o?.Kind.ToString() ?? "?").Set("seconds", Math.Round(secs, 1))
                     .Set("rounds", job.RoundsUsed).Set("actions", actions).Set("costUsd", job.CostUsd)
                     .Set("modelUsed", job.ModelUsed ?? "").Set("usedFallback", job.UsedFallback)
-                    .Set("text", SessionLog.Cap(o?.Text ?? "", 8000)).Set("error", o?.Error ?? "")
+                    .Set("text", o?.Text ?? "").Set("error", o?.Error ?? "")
                     .Set("cancelReason", job.CancelReason ?? (job.Token.IsCancellationRequested ? "turn_deadline" : ""))
                     .Set("snapshot", PromptBuilder.Snapshot()));
             }
@@ -612,7 +613,7 @@ namespace Rimling.Brain
                     || (policy == ToolPolicy.ReadsPlusListed && job.AllowedMutations != null && job.AllowedMutations.Contains(d.Name)))
                     res.Add(WithReservedSchema(d));
             }
-            return res;
+            return ToolCatalog.Compact(res);
         }
 
         // Copies of the registered tools whose schema carries the reserved arguments (cached per tool and schema).
@@ -620,7 +621,7 @@ namespace Rimling.Brain
 
         static ToolDef WithReservedSchema(ToolDef d)
         {
-            if (d == null || !d.Mutates) return d;
+            if (d == null) return d;
             if (reservedCache.TryGetValue(d, out var kv) && ReferenceEquals(kv.Key, d.ParametersSchema) && kv.Value.Description == d.Description) return kv.Value;
             ToolDef copy;
             try
@@ -897,23 +898,17 @@ namespace Rimling.Brain
                 !active.Token.IsCancellationRequested && (active.AgentTurn?.UsefulActions ?? active.LocalTurn?.UsefulActions ?? 0) == 0 &&
                 (active.AgentTurn?.ReadCalls ?? active.LocalTurn?.ReadCalls ?? 0) > 0)
             {
-                double firstAction = Math.Max(30, RimlingMod.Settings?.autopilotFirstActionSeconds ?? 120);
+                double firstAction = (active.Effort ?? EffortProfile.ForSettings(RimlingMod.Settings)).IdleSeconds;
                 if (PlanBroker.RealtimeApprox() - active.StartedAt >= Math.Max(20, firstAction - 30))
                 {
                     active.SlowHintQueued = true;
-                    const string hint = "[FOCUS CHECK] You have live observations but no useful action yet. Commit to the single best evidenced bottleneck, make at most three targeted follow-up reads, then act or record a concrete blocker/due tick. Do not restart the audit or mutate merely to beat the timer.";
+                    const string hint = "[FOCUS CHECK] You have live observations but no useful action yet. Use new evidence to resolve the best evidenced bottleneck, or record a concrete blocker and recheck condition. Do not restart the audit or mutate merely to beat the timer.";
                     RequestActiveAutopilotHint(hint);
                     SessionLog.Write("turn_hint_pending", o => o.Set("turn", active.Id).Set("cycle", active.Cycle.ToString())
                         .Set("afterSeconds", Math.Round(PlanBroker.RealtimeApprox() - active.StartedAt, 1)).Set("reason", "reads_without_action"));
                 }
             }
-            if (active?.Kind == TurnKind.Autopilot && active.Cycle != BrainModes.Cycle.Defence && active.Cycle != BrainModes.Cycle.Orientation && !active.Token.IsCancellationRequested &&
-                (active.AgentTurn?.UsefulActions ?? active.LocalTurn?.UsefulActions ?? 0) == 0 &&
-                PlanBroker.RealtimeApprox() - active.StartedAt > Math.Max(30, RimlingMod.Settings?.autopilotFirstActionSeconds ?? 120))
-            {
-                active.CancelReason = "first_action_deadline";
-                active.LocalTurn?.RevokeMutations(); active.AgentTurn?.RevokeMutations(); active.Cts?.Cancel();
-            }
+            // Reading/diagnosis is legitimate progress; never force a mutation to beat a timer.
             if (active?.Kind == TurnKind.Autopilot && active.Cycle == BrainModes.Cycle.Defence && !active.SlowHintQueued &&
                 !active.Token.IsCancellationRequested && (active.AgentTurn?.UsefulGameActions ?? active.LocalTurn?.UsefulGameActions ?? 0) == 0 &&
                 PlanBroker.RealtimeApprox() - active.StartedAt >= 120)

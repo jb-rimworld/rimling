@@ -50,7 +50,7 @@ namespace Rimling.Tools.Colony
                 fail = ToolResult.Fail("unavailable", "No colony is loaded right now (main menu or loading screen).");
                 return false;
             }
-            map = Find.CurrentMap;
+            map = MapContext.Current;
             if (map == null)
             {
                 fail = ToolResult.Fail("unavailable", "No map is open (the player may be on the world map). Ask them to open a colony map first.");

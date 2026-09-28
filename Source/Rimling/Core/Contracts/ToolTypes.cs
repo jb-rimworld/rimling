@@ -64,14 +64,19 @@ namespace Rimling.Core
         // The player approved this call (plan card / creature bubble) before it ran. Informational for tools (e.g.
         // skip an extra "are you sure" step); approval itself is decided by PlanBroker.NeedsApproval before Invoke.
         public bool Confirmed;
-        public Map Map => Find.CurrentMap;
+        public int? MapId;
+        public long CallId;
+        public string OriginalTool;
+        public JsonValue OriginalArgs;
+        public bool Started;
+        public Map Map => MapId.HasValue ? MapContext.Resolve(MapId.Value) : MapContext.Current;
     }
 
     public sealed class ToolResult
     {
         public bool Ok = true;
         public bool Logged;
-        public bool Changed = true; // mutations set false for idempotent no-ops
+        public bool Changed = true; // legacy mutators; registry always normalizes read and preview results to false
         public string Status; // accepted | in_progress | completed | blocked | superseded
         public string Error;                 // not_found | invalid_args | forbidden | unavailable | failed | declined_by_user | wrong_scope
                                              // | not_allowed | limit_reached | cancelled | game_changed (agent turn / request guards)
@@ -121,7 +126,7 @@ namespace Rimling.Core
             if (Data != null) o["data"] = Data;
             if (Changes.Count > 0) o["changes"] = JsonValue.ArrayOf(Changes);
             var s = o.ToJson();
-            if (s.Length > maxChars) s = s.Substring(0, maxChars) + "…(truncated; narrow your query)";
+            if (s.Length > maxChars) return ToolResultPages.Compact(o, maxChars);
             return s;
         }
     }

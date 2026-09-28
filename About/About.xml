@@ -3,7 +3,7 @@
   <name>Rimling — AI Companion</name>
   <author>juliusberger00</author>
   <packageId>juliusberger00.rimling</packageId>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.2.0</modVersion>
   <supportedVersions>
     <li>1.4</li>
     <li>1.5</li>

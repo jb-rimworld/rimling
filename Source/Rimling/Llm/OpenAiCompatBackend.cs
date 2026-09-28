@@ -8,20 +8,19 @@ namespace Rimling.Llm
 
     // Chat backend for any OpenAI-compatible /chat/completions endpoint.
     // OpenRouter: attribution headers, usage accounting, server-side model fallback ("models") plus a
-    // manual retry with the backup model, optional zero-data-retention routing and low reasoning effort.
+    // manual retry with the backup model, optional zero-data-retention routing and capability-aware reasoning effort.
     // Custom: plain OpenAI-compatible request; adapts once to common parameter quirks.
     public sealed class OpenAiCompatBackend : ILlmBackend
     {
         static int RequestMs(int seconds) => Math.Max(5, Math.Min(600, seconds)) * 1000;
 
-        sealed class Quirks { public bool MaxCompletionTokens, NoTemperature, NoToolChoice; }
+        sealed class Quirks { public bool MaxCompletionTokens, NoTemperature, NoToolChoice, NoReasoningEffort; }
 
         readonly CompatFlavor flavor;
         readonly object gate = new object();
         // reasoning_details must be sent back with the assistant tool-call message for some reasoning
         // models (e.g. Anthropic). Keyed by the first tool-call id; only replayed to the same model.
         readonly Dictionary<string, KeyValuePair<string, JsonValue>> replay = new Dictionary<string, KeyValuePair<string, JsonValue>>();
-        readonly Queue<string> replayOrder = new Queue<string>();
         readonly Dictionary<string, Quirks> quirks = new Dictionary<string, Quirks>();
         DateTime lastWarn = DateTime.MinValue;
         DateTime lastCatalogKick = DateTime.MinValue;
@@ -34,7 +33,7 @@ namespace Rimling.Llm
         public bool DrivesToolsItself => false;
         public bool BillsPerUse => true;
 
-        public void Reset() { lock (gate) { replay.Clear(); replayOrder.Clear(); } }
+        public void Reset() { lock (gate) { replay.Clear(); } }
         public void Shutdown() => Reset();
 
         // ---------- readiness ----------
@@ -131,6 +130,10 @@ namespace Rimling.Llm
             string main = ResolveModels(s, req.Model, out var fb);
             // The server-side backup would get the same images: leave it out when it is known not to take them
             // (the manual retry below builds its own request for it, without images).
+            // An opaque reasoning continuation belongs to its producing model. Never send that
+            // signed state through server-side fallback to a different provider/model.
+            bool boundContinuation = HasReplay(req.Messages);
+            if (boundContinuation) fb = null;
             string serverFb = fb;
             if (fb != null && VisionSupport.AnyImages(req.Messages) && ImagesFor(s, main) != false && ImagesFor(s, fb) == false) serverFb = null;
             var first = SendWithRoom(OpenRouterApi.ChatUrl, headers, req, s, main, serverFb, null);
@@ -173,6 +176,7 @@ namespace Rimling.Llm
             if (!q.MaxCompletionTokens && m.Contains("max_completion_tokens")) { q.MaxCompletionTokens = true; return true; }
             if (!q.NoTemperature && m.Contains("temperature")) { q.NoTemperature = true; return true; }
             if (!q.NoToolChoice && m.Contains("tool_choice")) { q.NoToolChoice = true; return true; }
+            if (!q.NoReasoningEffort && (m.Contains("reasoning_effort") || m.Contains("reasoning effort"))) { q.NoReasoningEffort = true; return true; }
             return false;
         }
 
@@ -182,6 +186,12 @@ namespace Rimling.Llm
         // same request once more without images and is remembered for this session.
         ChatWire.Parsed SendWithRoom(string url, Dictionary<string, string> headers, LlmRequest req, RimlingSettings s, string model, string serverFallback, Quirks q)
         {
+            var info = CapabilitiesFor(s, model);
+            int contextLimit = IsOpenRouter ? info?.ContextLength ?? 0 : s.customContextTokens;
+            int outputLimit = IsOpenRouter ? info?.MaxOutputTokens ?? 0 : s.customMaxOutputTokens;
+            int output = ContextBudget.OutputAllowance(req.MaxTokens, outputLimit, contextLimit);
+            if (!ContextBudget.Prepare(req, contextLimit, output, out string contextError))
+                return new ChatWire.Parsed { Response = Fail(contextError) };
             bool images = VisionSupport.AnyImages(req.Messages) && ImagesFor(s, model) != false;
             var p = Send(url, headers, BuildBody(req, s, model, serverFallback, q, 0, images), req, model);
             var svc = LlmService.Instance;
@@ -193,11 +203,36 @@ namespace Rimling.Llm
                 images = false;
                 p = Send(url, headers, BuildBody(req, s, model, serverFallback, q, 0, false), req, model);
             }
+            if (!p.Response.Ok && IsContextError(p) && !req.Cancel.IsCancellationRequested &&
+                (svc == null || svc.CheckBudget(req.Purpose, out _)) && ContextBudget.Prepare(req, contextLimit, output, out _, true))
+                p = Send(url, headers, BuildBody(req, s, model, serverFallback, q, 0, images), req, model);
             if (p.Response.Ok || p.FinishReason != "length" || req.Cancel.IsCancellationRequested) return p;
             if (svc != null && !svc.CheckBudget(req.Purpose, out _)) return p;
-            int more = Math.Min(8000, Math.Max(2000, req.MaxTokens * 3));
+            int more = ContextBudget.OutputAllowance((int)Math.Min(int.MaxValue, (long)output * 2), outputLimit, contextLimit);
+            if (more <= output) return p; // never pay for an identical insufficient budget
+            if (!ContextBudget.Prepare(req, contextLimit, more, out _)) return p;
             RLog.Debug("answer cut off while thinking; retrying " + model + " with " + more + " output tokens");
             return Send(url, headers, BuildBody(req, s, model, serverFallback, q, more, images), req, model);
+        }
+
+        ModelInfo CapabilitiesFor(RimlingSettings s, string model)
+        {
+            if (!IsOpenRouter) return null;
+            var catalog = ModelCatalog.Instance;
+            var exact = catalog?.Find(model);
+            if (exact != null) return exact;
+            string main = ResolveModels(s, null, out string backup);
+            foreach (string configured in new[] { main, backup })
+                if (!string.IsNullOrEmpty(configured) && model != null && model.StartsWith(configured + "-", StringComparison.Ordinal))
+                    return catalog?.Find(configured);
+            return null;
+        }
+
+        static bool IsContextError(ChatWire.Parsed p)
+        {
+            string m = (p.ProviderMessage ?? "").ToLowerInvariant();
+            return (p.Status == 400 || p.Status == 413 || p.Status == 422) &&
+                (m.Contains("context") || m.Contains("too many tokens") || m.Contains("maximum token"));
         }
 
         // The provider refused the request because of its images (no image input, or the request got too large).
@@ -215,7 +250,8 @@ namespace Rimling.Llm
             var body = JsonValue.NewObject().Set("model", model);
             if (IsOpenRouter && !string.IsNullOrEmpty(serverFallback))
                 body["models"] = JsonValue.ArrayOf(new[] { model, serverFallback });
-            body["messages"] = ChatWire.BuildMessages(req.Messages, IsOpenRouter ? (Func<string, JsonValue>)(id => ReplayFor(id, model)) : null, images);
+            PruneReplay(req.Messages);
+            body["messages"] = ChatWire.BuildMessages(req.Messages, id => ReplayFor(id, model), images);
             var tools = OfferedTools(req.Tools, ImagesFor(s, model) == false);
             if (tools.Count > 0)
             {
@@ -223,7 +259,8 @@ namespace Rimling.Llm
                 if (q == null || !q.NoToolChoice) body.Set("tool_choice", "auto");   // never "required": many providers reject it
             }
             if (q == null || !q.NoTemperature) body.Set("temperature", Math.Round((double)req.Temperature, 2));
-            int maxTokens = maxTokensOverride > 0 ? maxTokensOverride : Math.Max(16, req.MaxTokens);
+            var info = CapabilitiesFor(s, model);
+            int maxTokens = ContextBudget.OutputAllowance(maxTokensOverride > 0 ? maxTokensOverride : req.MaxTokens, IsOpenRouter ? info?.MaxOutputTokens ?? 0 : s.customMaxOutputTokens, IsOpenRouter ? info?.ContextLength ?? 0 : s.customContextTokens);
             if (q != null && q.MaxCompletionTokens) body.Set("max_completion_tokens", maxTokens);
             else body.Set("max_tokens", maxTokens);
             body.Set("stream", IsOpenRouter);
@@ -232,8 +269,14 @@ namespace Rimling.Llm
             {
                 body["usage"] = JsonValue.NewObject().Set("include", true);
                 if (s.privacyZdr) body["provider"] = JsonValue.NewObject().Set("zdr", true);
-                string effort = ModelCatalog.PickEffort(model, string.IsNullOrEmpty(req.ReasoningEffort) ? "low" : req.ReasoningEffort);
+                string effort = ModelCatalog.PickEffort(info?.Id ?? model, string.IsNullOrEmpty(req.ReasoningEffort) ? EffortProfile.ForSettings(s).Level : req.ReasoningEffort);
                 if (effort != null) body["reasoning"] = JsonValue.NewObject().Set("effort", effort);
+            }
+            else if ((q == null || !q.NoReasoningEffort) && !string.IsNullOrWhiteSpace(s.customReasoningParameter))
+            {
+                string effort = string.IsNullOrEmpty(req.ReasoningEffort) ? EffortProfile.ForSettings(s).Level : req.ReasoningEffort;
+                if (s.customReasoningParameter == "reasoning_effort") body.Set("reasoning_effort", effort);
+                else if (s.customReasoningParameter == "reasoning") body["reasoning"] = JsonValue.NewObject().Set("effort", effort);
             }
             return body;
         }
@@ -250,17 +293,43 @@ namespace Rimling.Llm
 
         ChatWire.Parsed Send(string url, Dictionary<string, string> headers, JsonValue body, LlmRequest req, string model)
         {
+            var budgetService = LlmService.Instance;
+            if (budgetService != null && !budgetService.CheckBudget(req.Purpose, out string capError))
+                return new ChatWire.Parsed { Response = Fail(capError) };
             var toolArr = body["tools"];
             RLog.Debug("chat → " + RLog.Redact(url) + " model=" + model + " messages=" + (req.Messages?.Count ?? 0) + " tools=" + (toolArr != null && toolArr.IsArray ? toolArr.Count : 0) +
                        (VisionSupport.AnyImages(req.Messages) ? " images=" + (BodyHasImages(body) ? "sent" : "left out") : "") + " purpose=" + req.Purpose);
             var s = RimlingMod.Settings;
-            var http = IsOpenRouter ? StreamingHttp.Post(url, body.ToJson(), headers, req.Cancel, RequestMs(s.orConnectSeconds), RequestMs(s.orFirstProgressSeconds), RequestMs(s.orStreamIdleSeconds), RequestMs(s.orResponseSeconds))
-                : Http.PostJson(url, body.ToJson(), headers, RequestMs(s.customRequestSeconds), false, req.Cancel);
+            var effortProfile = EffortProfile.For(req.ReasoningEffort);
+            string attemptId = Guid.NewGuid().ToString("N");
+            // Audit only public inputs. reasoning_details/signatures are deliberately omitted.
+            SessionLog.Write("model_input", o =>
+            {
+                o.Set("backend", Id).Set("requestId", req.RequestId ?? "").Set("attempt", attemptId).Set("modelRequested", model)
+                    .Set("requestedEffort", req.ReasoningEffort ?? "").Set("effort", body["reasoning"]?.GetString("effort") ?? body.GetString("reasoning_effort", ""));
+                var messages = JsonValue.NewArray();
+                foreach (var m in body["messages"].Arr)
+                {
+                    var visible = JsonValue.NewObject();
+                    foreach (string key in new[] { "role", "content", "tool_calls", "tool_call_id", "name" }) if (m.Has(key)) visible[key] = m[key];
+                    messages.Add(visible);
+                }
+                o["messages"] = messages; o["tools"] = body["tools"] ?? JsonValue.NewArray();
+            });
+            var http = IsOpenRouter ? StreamingHttp.Post(url, body.ToJson(), headers, req.Cancel, RequestMs(s.orConnectSeconds), effortProfile.IdleSeconds * 1000, effortProfile.IdleSeconds * 1000, 0)
+                : Http.PostJson(url, body.ToJson(), headers, effortProfile.IdleSeconds * 1000, false, req.Cancel);
             var p = ChatWire.Parse(http, IsOpenRouter);
             if (string.IsNullOrEmpty(p.Response.ModelUsed)) p.Response.ModelUsed = model;
             SessionLog.Write("model_request", o => o.Set("backend", Id).Set("purpose", req.Purpose ?? "")
-                .Set("modelRequested", model).Set("modelUsed", p.Response.ModelUsed).Set("effortSent", body["reasoning"]?.GetString("effort") ?? "")
+                .Set("modelRequested", model).Set("modelUsed", p.Response.ModelUsed).Set("effortSent", body["reasoning"]?.GetString("effort") ?? body.GetString("reasoning_effort", ""))
                 .Set("ms", http.LatencyMs).Set("ok", p.Response.Ok).Set("costUsd", p.Response.CostUsd));
+            SessionLog.Write("model_output", o =>
+            {
+                o.Set("backend", Id).Set("requestId", req.RequestId ?? "").Set("attempt", attemptId).Set("modelUsed", p.Response.ModelUsed)
+                    .Set("ok", p.Response.Ok).Set("text", p.Response.Text ?? "").Set("error", p.Response.Error ?? "")
+                    .Set("phase", p.FinishReason ?? "").Set("inputTokens", p.Response.InputTokens).Set("outputTokens", p.Response.OutputTokens);
+                var messages = JsonValue.NewArray(); messages.Add(ContextBudget.PublicMessage(LlmMessage.Assistant(p.Response.Text, p.Response.ToolCalls))); o["messages"] = messages;
+            });
             // Failed attempts that were still billed (e.g. cut off while thinking) count towards the caps.
             if (!p.Response.Ok && p.HasCost && p.Response.CostUsd > 0) LlmService.Instance?.RecordSpend(p.Response.CostUsd, req.Purpose);
             return p;
@@ -288,9 +357,9 @@ namespace Rimling.Llm
                 r.CostIsEstimate = r.CostUsd > 0;
             }
             if (r.CostUsd > 0) LlmService.Instance?.RecordSpend(r.CostUsd, req.Purpose);
-            if (IsOpenRouter && p.ReasoningDetails != null && r.ToolCalls.Count > 0)
+            if (p.ReasoningDetails != null && r.ToolCalls.Count > 0)
             {
-                string producer = !string.IsNullOrEmpty(r.ModelUsed) && !r.ModelUsed.StartsWith(model, StringComparison.Ordinal) ? r.ModelUsed : model;
+                string producer = !string.IsNullOrEmpty(r.ModelUsed) ? r.ModelUsed : model;
                 StoreReplay(r.ToolCalls[0].Id, producer, p.ReasoningDetails);
             }
             RLog.Debug("chat ← " + r.ModelUsed + " " + (int)r.LatencyMs + " ms, in " + r.InputTokens + " (cached " + r.CachedTokens + "), out " + r.OutputTokens +
@@ -312,10 +381,24 @@ namespace Rimling.Llm
             if (string.IsNullOrEmpty(callId)) return;
             lock (gate)
             {
-                if (!replay.ContainsKey(callId)) replayOrder.Enqueue(callId);
                 replay[callId] = new KeyValuePair<string, JsonValue>(model, details);
-                while (replayOrder.Count > 64) replay.Remove(replayOrder.Dequeue());
             }
+        }
+
+        bool HasReplay(List<LlmMessage> messages)
+        {
+            lock (gate)
+                foreach (var m in messages) if (m.ToolCalls != null) foreach (var c in m.ToolCalls)
+                    if (c.Id != null && replay.ContainsKey(c.Id)) return true;
+            return false;
+        }
+
+        void PruneReplay(List<LlmMessage> messages)
+        {
+            var live = new HashSet<string>();
+            foreach (var m in messages) if (m.ToolCalls != null) foreach (var c in m.ToolCalls) if (c.Id != null) live.Add(c.Id);
+            lock (gate)
+                foreach (string key in new List<string>(replay.Keys)) if (!live.Contains(key)) replay.Remove(key);
         }
 
         JsonValue ReplayFor(string callId, string model)

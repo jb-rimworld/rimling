@@ -72,6 +72,8 @@ namespace Rimling.UI
             bool slog = s.sessionLog;
             l.CheckboxLabeled(T("Rimling.UI.Adv.SessionLog"), ref slog, T("Rimling.UI.Adv.SessionLogTip", SessionLog.Folder ?? "?"));
             if (slog != s.sessionLog) { s.sessionLog = slog; SettingsApplier.MarkSave(); }
+            Note(l, T("Rimling.UI.Adv.AuditNote", SessionLog.Folder ?? "?"));
+            if (!string.IsNullOrEmpty(SessionLog.LastError)) Note(l, T("Rimling.UI.Adv.AuditError", SessionLog.LastError), Warn);
             bool tps = s.hideBridgeTpsCounter;
             l.CheckboxLabeled(T("Rimling.UI.Adv.HideTps"), ref tps, T("Rimling.UI.Adv.HideTpsTip"));
             if (tps != s.hideBridgeTpsCounter) { s.hideBridgeTpsCounter = tps; SettingsApplier.MarkSave(); }

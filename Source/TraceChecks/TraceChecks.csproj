@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Rimling/Core/Json.cs" Link="Json.cs" />
+    <Compile Include="../Rimling/Core/JsonExtras.cs" Link="JsonExtras.cs" />
+    <Compile Include="../Rimling/Core/StrictJson.cs" Link="StrictJson.cs" />
+    <Compile Include="../Rimling/Core/TracePrivacy.cs" Link="TracePrivacy.cs" />
+    <Compile Include="../Rimling/Core/AuditTraceWriter.cs" Link="AuditTraceWriter.cs" />
+    <Compile Include="../Rimling/Core/SessionLog.cs" Link="SessionLog.cs" />
+  </ItemGroup>
+</Project>

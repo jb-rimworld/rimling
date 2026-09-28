@@ -72,7 +72,7 @@ namespace Rimling.Tools.Cheats
         {
             if (plan == null || plan.Decision != true) return;
             string what = CheatCommon.Trunc(offer.Pitch, 60);
-            var map = Find.CurrentMap;
+            var map = MapContext.Current;
             if (map == null || map.uniqueID != mapId)
             {
                 CheatCommon.Note("Rimling.Cheats.Msg.PactWrongPlace".Translate().Formatted(what));
@@ -404,7 +404,7 @@ namespace Rimling.Tools.Cheats
             if (map == null) { Drop(e, "Rimling.Cheats.Msg.PactPlaceGone"); return; }
             // Cheat tools act on the map the player is looking at; the price belongs to the colony that made the
             // deal, so it waits until the player is back there.
-            if (Find.CurrentMap != map)
+            if (MapContext.Current != map)
             {
                 if (now - e.dueTick > MaxOverdueTicks) Drop(e, "Rimling.Cheats.Msg.PactPriceWaived");
                 return;

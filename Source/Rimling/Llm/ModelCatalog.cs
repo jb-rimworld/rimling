@@ -10,7 +10,7 @@ namespace Rimling.Llm
     public sealed class ModelCatalog : IModelCatalog
     {
         public static ModelCatalog Instance { get; private set; }
-        static readonly string[] EffortOrder = { "none", "minimal", "low", "medium", "high", "xhigh", "max" };
+        static readonly string[] EffortOrder = { "none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra" };
 
         readonly object gate = new object();
         readonly List<Action<bool>> waiting = new List<Action<bool>>();
@@ -127,8 +127,8 @@ namespace Rimling.Llm
             var inst = Instance;
             if (inst == null || string.IsNullOrEmpty(modelId)) return null;
             if (!inst.snap.Efforts.TryGetValue(modelId.Trim(), out var list) || list == null || list.Count == 0) return null;
-            int w = Array.IndexOf(EffortOrder, (wanted ?? "low").ToLowerInvariant());
-            if (w < 0) w = 2;
+            int w = Array.IndexOf(EffortOrder, (wanted ?? "medium").ToLowerInvariant());
+            if (w < 0) w = 3;
             for (int d = 0; d < EffortOrder.Length; d++)
             {
                 int lower = w - d, higher = w + d;

@@ -93,6 +93,12 @@ namespace Rimling.Llm
             if (!Done || string.IsNullOrEmpty(finish)) throw new InvalidOperationException("Incomplete stream; no tools will execute.");
             if (finish == "error") throw new InvalidOperationException("Provider ended stream with an error.");
             var message = JsonValue.NewObject().Set("role", "assistant").Set("content", content.ToString());
+            if (calls.Count > 0 && finish == "length")
+            {
+                // Preserve finish_reason and accounting for a larger-budget retry, but release no
+                // partial arguments or prose that could be mistaken for completed work.
+                calls.Clear(); message.Set("content", "");
+            }
             if (calls.Count > 0)
             {
                 if (finish != "tool_calls" && finish != "stop") throw new InvalidOperationException("Tool stream truncated; no tools will execute.");

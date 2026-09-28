@@ -93,7 +93,11 @@ namespace Rimling.Core
         public float curiousMinGapSeconds = 120f;     // real seconds
         public int curiousMinSeverity = 2;
         public float randomMinutes = 12f;
-        public float autopilotSeconds = 90f;
+        public string agentEffort = "medium";
+        public bool autopilotEffortCadence = true;
+        public float autopilotSeconds = 90f; // optional manual cadence when profile cadence is off
+        public int customContextTokens = 65536, customMaxOutputTokens = 16384;
+        public string customReasoningParameter = "";
         public bool autopilotAdaptiveEffort = true;
         public int autopilotFirstActionSeconds = 120;
         public int autopilotTurnSeconds = 300;
@@ -303,6 +307,11 @@ namespace Rimling.Core
             Scribe_Values.Look(ref curiousMinSeverity, "curiousMinSeverity", 2);
             Scribe_Values.Look(ref randomMinutes, "randomMinutes", 12f);
             Scribe_Values.Look(ref autopilotSeconds, "autopilotSeconds", 90f);
+            Scribe_Values.Look(ref agentEffort, "agentEffort", "medium");
+            Scribe_Values.Look(ref autopilotEffortCadence, "autopilotEffortCadence", true);
+            Scribe_Values.Look(ref customContextTokens, "customContextTokens", 65536);
+            Scribe_Values.Look(ref customMaxOutputTokens, "customMaxOutputTokens", 16384);
+            Scribe_Values.Look(ref customReasoningParameter, "customReasoningParameter", "");
             Scribe_Values.Look(ref autopilotAdaptiveEffort, "autopilotAdaptiveEffort", true);
             Scribe_Values.Look(ref autopilotFirstActionSeconds, "autopilotFirstActionSeconds", 120);
             Scribe_Values.Look(ref autopilotTurnSeconds, "autopilotTurnSeconds", 300);

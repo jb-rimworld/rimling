@@ -67,13 +67,15 @@ namespace Rimling.Brain
             if (string.IsNullOrWhiteSpace(raw)) args = JsonValue.NewObject();
             else
             {
-                args = JsonValue.Parse(raw);
+                args = StrictJson.Parse(raw);
                 if (args == null || !args.IsObject)
                 {
                     u.ParseError = "Arguments must be a JSON object, got: " + BrainText.Trunc(raw, 120);
                     return u;
                 }
             }
+            var resolveError = ToolCatalog.Resolve(ref name, ref args);
+            if (resolveError != null) { u.ParseError = resolveError.Text; return u; }
             args = ToolRegistry.NormalizeArgs(ToolRegistry.Get(name), args);
             // Reserved arguments never reach the tools; "confirm" decides the approval (AgentLoop / PlanBroker).
             ToolRegistry.StripReserved(args, out bool confirm);
@@ -157,7 +159,7 @@ namespace Rimling.Brain
                     continue;
                 }
                 // Re-checked on the main thread right before the change: not after a cancel, not in another game.
-                var ctx = new ToolContext { Caller = job.Caller, DryRun = dry, BatchId = u.Call?.Id, Cancel = job.Token, GameGeneration = AgentTurnContext.GameGeneration, Turn = job.LocalTurn, Confirmed = item.Planned != null };
+                var ctx = new ToolContext { OriginalTool = u.Call?.Name, OriginalArgs = StrictJson.Parse(u.Call?.ArgumentsJson) ?? JsonValue.Of(u.Call?.ArgumentsJson), Caller = job.Caller, DryRun = dry, BatchId = u.Call?.Id, Cancel = job.Token, GameGeneration = AgentTurnContext.GameGeneration, Turn = job.LocalTurn, Confirmed = item.Planned != null };
                 ToolResult r;
                 try { r = ToolRegistry.InvokeFromWorker(item.Tool, item.Args, ctx, ToolTimeoutMs); }
                 catch (Exception e) { BrainLog.Exception("tool " + item.Tool, e); r = ToolResult.Fail("failed", e.Message); }
@@ -196,7 +198,7 @@ namespace Rimling.Brain
                 {
                     if (item.Result != null || !item.Mutates) continue;
                     ToolResult preview;
-                    try { preview = ToolRegistry.InvokeFromWorker(item.Tool, item.Args, new ToolContext { Caller = job.Caller, DryRun = true, BatchId = u.Call?.Id, Turn = job.LocalTurn }, ToolTimeoutMs); }
+                    try { preview = ToolRegistry.InvokeFromWorker(item.Tool, item.Args, new ToolContext { OriginalTool = u.Call?.Name, OriginalArgs = StrictJson.Parse(u.Call?.ArgumentsJson) ?? JsonValue.Of(u.Call?.ArgumentsJson), Caller = job.Caller, DryRun = true, BatchId = u.Call?.Id, Turn = job.LocalTurn }, ToolTimeoutMs); }
                     catch (Exception e) { preview = ToolResult.Fail("failed", e.Message); }
                     if (preview == null || !preview.Ok) { item.Result = preview ?? ToolResult.Fail("failed", "Preview failed."); continue; }
                     item.Planned = new PlannedCall
@@ -226,8 +228,8 @@ namespace Rimling.Brain
             }
             foreach (var item in u.Items)
                 if (item.Result != null && !item.Result.Logged)
-                    ToolRegistry.RecordRejected(item.Tool, item.Args, item.Result, new ToolContext { Caller = job.Caller, Turn = job.LocalTurn, BatchId = u.Call?.Id, DryRun = u.DryRunBatch });
-            if (u.Items.Count == 0) ToolRegistry.RecordRejected(u.Call?.Name ?? "?", JsonValue.NewObject(), r, new ToolContext { Caller = job.Caller, Turn = job.LocalTurn });
+                    ToolRegistry.RecordRejected(item.Tool, item.Args, item.Result, new ToolContext { OriginalTool = u.Call?.Name, OriginalArgs = StrictJson.Parse(u.Call?.ArgumentsJson) ?? JsonValue.Of(u.Call?.ArgumentsJson), Caller = job.Caller, Turn = job.LocalTurn, BatchId = u.Call?.Id, DryRun = u.DryRunBatch });
+            if (u.Items.Count == 0) ToolRegistry.RecordRejected(u.Call?.Name ?? "?", JsonValue.NewObject(), r, new ToolContext { OriginalTool = u.Call?.Name, OriginalArgs = StrictJson.Parse(u.Call?.ArgumentsJson) ?? JsonValue.Of(u.Call?.ArgumentsJson), Caller = job.Caller, Turn = job.LocalTurn });
             u.ModelResult = r.ToModelString();
             job.Trace.Add(new ToolTrace { Tool = u.Call?.Name ?? "?", Args = BrainText.Trunc(u.Call?.ArgumentsJson ?? "{}", 300), Result = BrainText.Trunc(u.ModelResult, 1500) });
         }
@@ -235,13 +237,14 @@ namespace Rimling.Brain
         static ToolResult Aggregate(CallUnit u)
         {
             var results = JsonValue.NewArray();
-            var agg = ToolResult.Success("");
+            var agg = ToolResult.NoChange("");
             int ok = 0, n = 0;
             foreach (var item in u.Items)
             {
                 n++;
                 var r = item.Result ?? ToolResult.Fail("failed", "Not executed.");
                 if (r.Ok) ok++;
+                agg.Changed |= r.Ok && r.Changed;
                 if (r.Changes != null) agg.Changes.AddRange(r.Changes);
                 var o = JsonValue.NewObject().Set("tool", item.Tool ?? "").Set("ok", r.Ok);
                 if (!r.Ok) o.Set("error", r.Error ?? "failed").Set("errorClass", ToolResult.ErrorClass(r.Error));

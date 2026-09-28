@@ -81,7 +81,7 @@ namespace Rimling.Tools.Colony
             var maps = Find.Maps;
             if (string.IsNullOrEmpty(q) || q.Equals("current", StringComparison.OrdinalIgnoreCase))
             {
-                var m = Find.CurrentMap;
+                var m = MapContext.Current;
                 if (m == null) error = "No map is open (the player may be on the world map). Give map = an index or name.";
                 return m;
             }

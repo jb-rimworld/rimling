@@ -104,7 +104,8 @@ namespace Rimling.Brain
             if (!brain.Busy) brain.Presenter.Rest();
         }
 
-        static float TempInterval(RimlingSettings s) => Math.Max(20f, Math.Min(s != null ? s.autopilotSeconds : 45f, 45f));
+        static float CycleInterval(RimlingSettings s) => s == null || s.autopilotEffortCadence
+            ? EffortProfile.ForSettings(s).WakeIntervalSeconds : Math.Max(5f, s.autopilotSeconds);
 
         static RimlingSettings S => RimlingMod.Settings;
         static float Now { get { try { return UnityEngine.Time.realtimeSinceStartup; } catch { return 0f; } } }
@@ -238,7 +239,7 @@ namespace Rimling.Brain
                     if (held >= 120 && brain.Busy && slowDangerHintRevision != AutopilotState.DangerRevision)
                     {
                         slowDangerHintRevision = AutopilotState.DangerRevision;
-                        brain.RequestActiveAutopilotHint("[DANGER PROGRESS] The hold is over 120 real seconds. Finish the current rescue/reload/movement decision within this turn's existing deadline; the scheduler will then resume for progress and recheck. Do not claim a hard 120-second safety guarantee.");
+                        brain.RequestActiveAutopilotHint("[DANGER PROGRESS] The hold is over 120 real seconds. Complete the current rescue/reload/movement decision from live evidence; resume when the halt reason is resolved and recheck the result. Do not claim a hard 120-second safety guarantee.");
                         SessionLog.Write("turn_hint_pending", o => o.Set("turn", AutopilotState.ActiveTurnId).Set("cycle", "Defence")
                             .Set("afterHoldSeconds", Math.Round(held, 1)).Set("reason", why ?? "unresolved danger"));
                         return;
@@ -430,6 +431,7 @@ namespace Rimling.Brain
                 if (!brain.Store.InGame) buffer.Clear();   // keep signals across short long-events (autosave)
                 return;
             }
+            if (AutopilotRunning) ColonyOperations.Poll(brain.Store.Component);
             if (unpaused) threatHold = false;
 
             if (tempActive && unpaused)
@@ -533,16 +535,14 @@ namespace Rimling.Brain
                 }
                 else if (unpaused || (!tempActive && !threatHold && s.autopilotWhilePaused))
                 {
-                    // During a fight the autopilot looks more often; while paused (full autopilot only) it still wakes,
-                    // more slowly, and decides itself whether to resume the game.
-                    float interval = tempActive ? TempInterval(s) : Math.Max(20f, s.autopilotSeconds);
+                    // Full autopilot can wake while paused at the same effort-derived cadence.
+                    float interval = CycleInterval(s);
                     if (CombatWatcher.AnyFight) interval = Math.Min(interval, 25f);
-                    else if (!unpaused) interval = Math.Max(60f, interval);
-                    // The model scheduled its own wake-ups and asked for quiet meanwhile (max 15 min, never in a fight).
+                    // A requested quiet period ends for a profile-derived review, never suppressing combat.
                     if (WakeupEngine.QuietUntil && !CombatWatcher.AnyFight)
                     {
                         WakeupEngine.QuietSeconds += dt;
-                        if (WakeupEngine.QuietSeconds < 900f) { autopilotAccum = 0f; return; }
+                        if (WakeupEngine.QuietSeconds < EffortProfile.ForSettings(s).IdleSeconds) { autopilotAccum = 0f; return; }
                         WakeupEngine.QuietUntil = false;
                         WakeupEngine.QuietSeconds = 0f;
                     }
@@ -575,6 +575,9 @@ namespace Rimling.Brain
             var s = S;
             if (s == null || sig == null) return;
             if (!InColony(out _)) return;
+            if (AutopilotRunning)
+                ColonyOperations.Enqueue(brain.Store.Component, sig.Kind + ":" + (sig.Target.Thing?.ThingID ?? "global") + ":" + BrainText.OneLine(sig.Text, 180),
+                    sig.Text ?? sig.Kind.ToString(), sig.Target.Thing?.MapHeld?.uniqueID ?? Find.CurrentMap?.uniqueID ?? -1, sig.Severity);
 
             // A temporary autopilot was asked to handle things (often: a fight): it reacts right away instead of pausing.
             if (tempActive)
@@ -675,6 +678,32 @@ namespace Rimling.Brain
 
         void FlushSignals(float now, RimlingSettings s)
         {
+            if (AutopilotRunning)
+            {
+                // Ordinary inbox delivery observes the same pause preference as periodic cycles.
+                // Danger and explicit startup are handled by their own higher-priority paths below.
+                if (Find.TickManager?.Paused == true && (tempActive || !s.autopilotWhilePaused)) return;
+                var c = brain.Store.Component;
+                var pending = c?.agentEvents.Where(e => !e.acknowledged && e.deliveredTick < 0)
+                    .OrderByDescending(e => e.severity).ThenBy(e => e.id).Take(12).ToList();
+                if (pending == null || pending.Count == 0 || !CanWakeNow() || threatHold || urgentTrigger != null || followUpTrigger != null) return;
+                if (!brain.AutopilotBackendReady()) return;
+                if (AutopilotCapReached(s)) { OnAutopilotCapReached(); return; }
+                string text = "Pending saved events (verify current state): " + string.Join("; ", pending.Select(e =>
+                    "event " + e.id + " map " + e.mapId + ": " + BrainText.OneLine(e.text, 180)));
+                brain.Wake(WakeReason.Autopilot, text);
+                if (brain.Busy)
+                {
+                    int tick = Find.TickManager?.TicksGame ?? 0;
+                    foreach (var e in pending)
+                    {
+                        e.deliveredTick = tick;
+                        SessionLog.Write("agent_event_delivered", o => o.Set("event", e.id).Set("turn", AutopilotState.ActiveTurnId));
+                    }
+                    buffer.Clear(); autopilotAccum = 0;
+                }
+                return;
+            }
             if (buffer.Count == 0) return;
             if (now - bufferStart < SignalSettleSeconds) return;
             if (now - bufferStart > SignalMaxAgeSeconds || (threatHold && s.mode == CompanionMode.Autopilot && !tempActive)) { buffer.Clear(); return; }

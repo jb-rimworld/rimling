@@ -10,8 +10,6 @@ namespace Rimling.Cli
     // timeouts (paused while a plan card waits for the player) and error mapping.
     public abstract class CliBackendBase : ILlmBackend
     {
-        public const int TurnTimeoutSeconds = 300;   // without any progress (see TurnClock)
-
         protected readonly CliKind Kind;
         readonly object turnGate = new object();
         protected readonly object StateGate = new object();
@@ -249,9 +247,12 @@ namespace Rimling.Cli
                 instructions = InstructionsInFirstTurn && sessionTurns == 0 && !resumed ? sessionSystem : null;
                 sendTail = tail == lastSentTail ? "" : tail;
             }
-            string text = CliPrompt.ComposeTurn(user, instructions, replay ? history : null, sendTail);
+            string text = CliPrompt.ComposeTurn(user, instructions, replay ? history : null, sendTail, spec.Profile);
+            SessionLog.Write("cli_input", o => o.Set("cli", Id).Set("model", spec.Model ?? "").Set("effort", spec.Effort ?? "")
+                .Set("text", text).Set("system", system ?? "").Set("phase", "cli_boundary")
+                .Set("context", "Actual Rimling-to-CLI input; the CLI's internal provider messages, compaction and private reasoning are not observed."));
 
-            var clock = new TurnClock(TurnTimeoutSeconds);
+            var clock = new TurnClock(spec.Profile.IdleSeconds, spec.Profile.RepeatedRoundTolerance * 4);
             var r = RunTurn(spec, text, ct, clock) ?? new CliTurnResult { ProcessDied = true };
 
             if (r.Ok)
@@ -298,7 +299,7 @@ namespace Rimling.Cli
             var resp = new LlmResponse
             {
                 Ok = r.Ok,
-                Text = r.Ok ? (r.Text ?? "").Trim() : null,
+                Text = r.Ok ? Rimling.Llm.ChatWire.StripThinking(r.Text ?? "") : null,
                 InputTokens = r.InputTokens,
                 OutputTokens = r.OutputTokens,
                 CachedTokens = r.CachedTokens,
@@ -310,7 +311,7 @@ namespace Rimling.Cli
             if (!r.Ok)
             {
                 if (r.Cancelled) resp.Error = CliText.T("Rimling.Cli.Err.Cancelled");
-                else if (r.TimedOut) resp.Error = CliText.T("Rimling.Cli.Err.Timeout", Name, TurnTimeoutSeconds);
+                else if (r.TimedOut) resp.Error = CliText.T("Rimling.Cli.Err.Timeout", Name, spec.Profile.IdleSeconds);
                 else if (r.ProcessDied)
                 {
                     resp.Error = CliText.T("Rimling.Cli.Err.Crashed", Name);
@@ -330,7 +331,8 @@ namespace Rimling.Cli
         // program (settings.CliModelFor/CliEffortFor), then Rimling's default. The effort is checked against what the
         // chosen model supports (CliModelCatalog; e.g. Claude's haiku has no effort switch, Codex gpt-5.5 stops at
         // xhigh) and left out where the program has none. Model/effort/provider are part of the session signature,
-        // so a changed choice starts a new session with the next message.
+        // so a model/provider change starts a new conversation. Effort can change per Codex turn,
+        // or restart-and-resume other CLIs without discarding their native history.
         protected CliSessionSpec BuildSpec(string exe, LlmRequest req, string url, string token, string system)
         {
             var s = RimlingMod.Settings;
@@ -359,6 +361,8 @@ namespace Rimling.Cli
                 WorkDir = CliPaths.WorkDir(Kind),
                 Model = model,
                 Effort = effort,
+                SessionEffort = Kind == CliKind.Codex ? "" : effort,
+                Profile = EffortProfile.For(req.ReasoningEffort),
                 McpUrl = url,
                 McpToken = token,
                 SystemPrompt = system ?? "",
@@ -452,16 +456,18 @@ namespace Rimling.Cli
 
         // Turn deadline measured from the last sign of progress (turn start, or the last tool call the CLI made through
         // Rimling's MCP server, AutopilotState.Touch): a big model that thinks long but keeps working is not cut off.
-        // It pauses while a plan card waits for the player's decision (MCP holds last up to 180 s); HardCapMs ends
-        // even a busy turn eventually.
+        // It pauses for player approval. Healthy work has no absolute lifetime; repeated unchanged
+        // tool results are detected separately from transport liveness.
         public sealed class TurnClock
         {
-            const double HardCapMs = 900000;
             readonly Stopwatch sw = Stopwatch.StartNew();
             readonly double limitMs;
-            double pausedMs, lastCheckMs;
+            double lastProgressMs, lastCheckMs;
+            readonly int repeatedLimit;
+            bool stagnationHint;
 
-            public TurnClock(int seconds) { limitMs = seconds * 1000.0; }
+            public TurnClock(int seconds, int repeated = 20) { limitMs = seconds * 1000.0; repeatedLimit = repeated; }
+            public void Touch() { lastProgressMs = sw.Elapsed.TotalMilliseconds; AutopilotState.Touch(); }
             public double ElapsedMs => sw.Elapsed.TotalMilliseconds;
 
             public bool Expired
@@ -469,10 +475,20 @@ namespace Rimling.Cli
                 get
                 {
                     double now = sw.Elapsed.TotalMilliseconds;
-                    if (PlanPending()) pausedMs += now - lastCheckMs;
+                    bool waitingForPlayer = PlanPending();
+                    if (waitingForPlayer) lastProgressMs += now - lastCheckMs;
                     lastCheckMs = now;
-                    if (now > HardCapMs) return true;
-                    double idle = Math.Min(now - pausedMs, AutopilotState.MsSinceActivity);
+                    if (waitingForPlayer) return false;
+                    var turn = AgentTurnContext.Current;
+                    int repeats = turn?.ConsecutiveRepeatedCalls ?? 0;
+                    if (repeats >= repeatedLimit && !stagnationHint)
+                    {
+                        stagnationHint = true;
+                        turn.RequestHint("[NO NEW EVIDENCE] Identical tool calls returned unchanged results repeatedly. Change the approach, record a blocker/wait condition in colony_tasks, or finish. Do not mutate merely to keep the turn alive.");
+                    }
+                    if (repeats == 0) stagnationHint = false;
+                    if (repeats >= repeatedLimit * 2) return true;
+                    double idle = Math.Min(now - lastProgressMs, AutopilotState.MsSinceActivity);
                     return idle > limitMs;
                 }
             }
@@ -483,23 +499,6 @@ namespace Rimling.Cli
                 catch (Exception) { return false; }
             }
         }
-    }
-
-    public sealed class CliSessionSpec
-    {
-        public string Exe, WorkDir, Model, Effort, McpUrl, McpToken, SystemPrompt;
-        public string EnvKey = "";      // provider settings fingerprint (no secrets in clear)
-        // Changing any of these needs a new process. (In memory only; contains the MCP token.)
-        // The permission level is part of the signature: CLIs fetch the tool list once per session,
-        // so a changed tier restarts the session and the CLI sees the new tools.
-        public string Signature => ConversationKey + "\n" + McpUrl + "\n" + McpToken + "\n" + TierKey();
-        static string TierKey()
-        {
-            var st = RimlingMod.Settings;
-            return st == null ? "" : ((int)st.maxTier) + (st.allowDestructive ? "d" : "");
-        }
-        // Changing these starts a new CLI conversation (no resume).
-        public string ConversationKey => Exe + "\n" + Model + "\n" + Effort + "\n" + EnvKey;
     }
 
     public sealed class CliTurnResult

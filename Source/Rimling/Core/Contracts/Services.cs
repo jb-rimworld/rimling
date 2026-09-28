@@ -128,6 +128,7 @@ namespace Rimling.Core
         public double CostPerUse;         // USD per standard use: text turn / 300-char reply / 8 s utterance
         public string CostUnitLabel;      // e.g. "per reply", human readable
         public int ContextLength;
+        public int MaxOutputTokens;          // 0 = provider did not advertise a limit
         public bool SupportsTools;
         public bool SupportsImages;       // text models: accepts image input (OpenRouter input_modalities contains "image")
         public bool IsFree;

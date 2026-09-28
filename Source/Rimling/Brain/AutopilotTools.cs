@@ -21,9 +21,9 @@ namespace Rimling.Brain
     {
         public const string NotebookTool = "notebook";
         public const string WakeupTool = "schedule_wakeup";
-        public const int ColonyNotebookCap = 6000;
-        public const int LessonsCap = 8000;
-        public const int MaxWakeups = 8;
+        public const int ColonyNotebookCap = 32000; // save storage guard; never silently evict notes
+        public const int LessonsCap = 48000;
+        public const int MaxWakeups = 128; // storage protection, not a reasoning/action budget
 
         internal static readonly string[] ConditionTypes =
         {
@@ -40,9 +40,9 @@ namespace Rimling.Brain
                 Description =
                     "Your own notebook (the player does not see it in the chat). scope \"colony\" (default): notes for THIS colony, saved with the game - " +
                     "keep your picture of the colony and your plan here: colonists and their roles, the map and season plan, which mods matter and how you use " +
-                    "them, open projects, decisions and why, what went wrong. scope \"lessons\": ONE shared file for ALL games - short, general lessons you learned " +
+                    "them, observed facts and public plans; track open projects with colony_tasks. Do not store private model reasoning. scope \"lessons\": ONE shared file for ALL games - short, general lessons you learned " +
                     "(e.g. 'check that walls never enclose animals', 'with Combat Extended set loadouts early'); write one only when you truly learned " +
-                    "something and keep it general, never colony details. action: read | append (add lines) | write (replace the whole notebook of that scope; " +
+                    "something from an observed outcome, include relevant mod/game prerequisites, and keep it general, never colony details. Check applicability before reusing an old lesson. action: read | append (add lines) | write (replace the whole notebook of that scope; " +
                     "use it to tidy up: keep it current, remove what is done or wrong) | remove (lines containing the given text). The colony notebook is shown to you " +
                     "in [CONTEXT] of autopilot turns; lessons too (the newest part).",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{" +
@@ -70,7 +70,7 @@ namespace Rimling.Brain
                     "{value = how many}; construction_done {optional def: that building}; research_done {optional def: that project, default the current one}; " +
                     "food_days_below {value}; item_below / item_above {def, value}; colonist_downed; mental_break; enemies_gone; enemies_present; hour_is {value 0-23}; " +
                     "outdoor_temp_below / outdoor_temp_above {value °C}; pawn_idle {pawn}. With conditions AND a time, it fires on whichever comes first. " +
-                    "quiet_until: true = skip the regular autopilot checks until one of your wake-ups fires (at most 15 min) - saves money when you know what you wait for.",
+                    "quiet_until: true = skip regular autopilot checks until a wake-up or effort-derived review; danger and new important events still wake you.",
                 ParametersSchema = "{\"type\":\"object\",\"properties\":{" +
                                    "\"action\":{\"type\":\"string\",\"enum\":[\"add\",\"list\",\"cancel\"]}," +
                                    "\"reason\":{\"type\":\"string\",\"description\":\"What you want to do when woken (shown back to you then).\"}," +
@@ -130,18 +130,6 @@ namespace Rimling.Brain
             File.WriteAllText(p, text ?? "");
         }
 
-        // Keeps the newest lines within the cap.
-        static string Cap(string text, int cap)
-        {
-            text = (text ?? "").Replace("\r", "");
-            if (text.Length <= cap) return text;
-            var lines = new List<string>(text.Split('\n'));
-            int len = text.Length;
-            while (lines.Count > 1 && len > cap) { len -= lines[0].Length + 1; lines.RemoveAt(0); }
-            string r = string.Join("\n", lines.ToArray());
-            return r.Length > cap ? r.Substring(r.Length - cap) : r;
-        }
-
         static ToolResult Notebook(ToolContext ctx, JsonValue a)
         {
             if (!AllowedHere(ctx, out var block)) return block;
@@ -178,7 +166,7 @@ namespace Rimling.Brain
                 default:
                     return ToolResult.Fail("invalid_args", "action must be read, append, write or remove.");
             }
-            next = Cap(next, cap);
+            if (next.Length > cap) return ToolResult.Fail("storage_full", "Notebook would exceed " + cap + " characters; no notes were removed. Read and explicitly consolidate it, preserving user requirements and open colony_tasks.");
             try
             {
                 if (lessons) WriteLessons(next);
@@ -205,13 +193,13 @@ namespace Rimling.Brain
                     ? comp.wakeups.RemoveAll(w => true)
                     : comp.wakeups.RemoveAll(w => ("w" + w.id).Equals(id, StringComparison.OrdinalIgnoreCase) || w.id.ToString() == id);
                 if (comp.wakeups.Count == 0) WakeupEngine.QuietUntil = false;
-                return n > 0 ? ToolResult.Success("Cancelled " + n + " wake-up(s).") : ToolResult.Fail("not_found", "No such wake-up. " + ListText(comp));
+                return n > 0 ? ToolResult.Success("Cancelled " + n + " wake-up(s).") : ToolResult.NoChange("Wake-up already absent. " + ListText(comp));
             }
             if (action != "add") return ToolResult.Fail("invalid_args", "action must be add, list or cancel.");
 
             float secs = (float)(a?.GetDouble("after_seconds", -1) ?? -1);
             float hours = (float)(a?.GetDouble("after_game_hours", -1) ?? -1);
-            var conds = a?["conditions"];
+            var conds = a?["conditions"] == null ? null : JsonValue.ParseOrNull(a["conditions"].ToJson());
             bool hasConds = conds != null && conds.IsArray && conds.Arr != null && conds.Arr.Count > 0;
             if (secs <= 0 && hours <= 0 && !hasConds) return ToolResult.Fail("invalid_args", "Give after_seconds, after_game_hours and/or conditions.");
             if (hasConds)
@@ -221,6 +209,8 @@ namespace Rimling.Brain
                     string t = c?.GetString("type");
                     if (t == null || !ConditionTypes.Contains(t)) return ToolResult.Fail("invalid_args", "Unknown condition type '" + t + "'. Known: " + string.Join(", ", ConditionTypes));
                     string err = WakeupEngine.Validate(c);
+                    if (err != null) return ToolResult.Fail("invalid_args", err);
+                    err = WakeupEngine.Bind(c, ctx?.Map ?? Find.CurrentMap);
                     if (err != null) return ToolResult.Fail("invalid_args", err);
                 }
             }
@@ -235,7 +225,8 @@ namespace Rimling.Brain
                 mode = string.Equals(a?.GetString("mode"), "all", StringComparison.OrdinalIgnoreCase) ? "all" : "any",
                 secondsLeft = secs > 0 ? Math.Max(10f, Math.Min(3600f, secs)) : -1f,
                 dueTick = hours > 0 ? now + (int)(Math.Max(0.1f, Math.Min(240f, hours)) * 2500f) : -1,
-                createdTick = now
+                createdTick = now,
+                mapId = (ctx?.Map ?? Find.CurrentMap)?.uniqueID ?? -1
             };
             // Already true now? Then the model should act now, not later.
             if (hasConds && WakeupEngine.Check(w, out string met))
@@ -308,6 +299,7 @@ namespace Rimling.Brain
                 else if (!string.IsNullOrEmpty(w.conditionsJson) && Check(w, out string met)) why = met;
                 if (why == null) continue;
                 comp.wakeups.Remove(w);
+                ColonyOperations.Enqueue(comp, "wakeup:" + w.id, (w.reason ?? "") + " (" + why + ")", w.mapId, 1);
                 QuietUntil = false;
                 QuietSeconds = 0f;
                 return "WAKEUP w" + w.id + " (" + why + ")" + (string.IsNullOrEmpty(w.reason) ? "" : ": you wanted to " + w.reason);
@@ -340,6 +332,35 @@ namespace Rimling.Brain
             return null;
         }
 
+        // Bind a condition to the actual project/map/build sites NOW. A later auto-selected research
+        // project or a cancelled blueprint must not masquerade as the completion we wanted to see.
+        public static string Bind(JsonValue c, Map map)
+        {
+            if (map == null) return "Condition needs a loaded map.";
+            string type = c.GetString("type");
+            if (type == "research_done" && string.IsNullOrEmpty(c.GetString("def")))
+            {
+                var project = Find.ResearchManager?.GetProject();
+                if (project == null) return "No current research project; supply a specific def.";
+                c.Set("def", project.defName);
+            }
+            if (type == "construction_done")
+            {
+                string def = c.GetString("def");
+                var target = string.IsNullOrEmpty(def) ? null : FindBuildable(def);
+                var sites = map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint)
+                    .Concat(map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame))
+                    .Where(t => t.Faction == Faction.OfPlayer && t.def.entityDefToBuild is ThingDef &&
+                        (target == null || t.def.entityDefToBuild == target)).ToList();
+                if (sites.Count == 0) return "No matching construction sites to track. Check the building itself or use colony_tasks building_at.";
+                var bound = JsonValue.NewArray();
+                foreach (var site in sites) bound.Add(JsonValue.NewObject().Set("def", site.def.entityDefToBuild.defName)
+                    .Set("x", site.Position.x).Set("z", site.Position.z));
+                c.Set("sites", bound);
+            }
+            return null;
+        }
+
         public static string CondText(JsonValue c)
         {
             if (c == null) return "?";
@@ -356,7 +377,8 @@ namespace Rimling.Brain
             met = null;
             var arr = JsonValue.ParseOrNull(w.conditionsJson);
             if (arr == null || !arr.IsArray || arr.Arr.Count == 0) return false;
-            var map = Find.CurrentMap;
+            // Old unscoped wake-ups remain on the current map; new ones are never silently retargeted.
+            var map = w.mapId < 0 ? Find.CurrentMap : Find.Maps.FirstOrDefault(m => m.uniqueID == w.mapId);
             if (map == null) return false;
             bool all = w.mode == "all";
             var mets = new List<string>();
@@ -406,16 +428,19 @@ namespace Rimling.Brain
                     return Colonists(map).Any(p => Matches(p, pawn) && !p.Drafted && p.mindState != null && p.mindState.IsIdle);
                 case "construction_done":
                 {
-                    ThingDef target = string.IsNullOrEmpty(def) ? null : FindBuildable(def);
-                    bool Pending(Thing th) => th.Faction == Faction.OfPlayer && (target == null || th.def.entityDefToBuild == target);
-                    return !map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint).Any(Pending)
-                        && !map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame).Any(Pending);
+                    var sites = c["sites"];
+                    if (sites?.IsArray != true || sites.Arr.Count == 0) return false; // legacy unbound outcome is unknown
+                    return sites.Arr.All(site =>
+                    {
+                        var pos = new IntVec3(site.GetInt("x"), 0, site.GetInt("z"));
+                        return pos.InBounds(map) && pos.GetThingList(map).Any(th => th is Building && th.Faction == Faction.OfPlayer && th.def.defName == site.GetString("def"));
+                    });
                 }
                 case "research_done":
                 {
                     var rm = Find.ResearchManager;
                     if (!string.IsNullOrEmpty(def)) { var p = FindResearch(def); return p != null && p.IsFinished; }
-                    return rm.GetProject() == null;
+                    return false; // legacy unbound research is unknown, never infer completion from an empty queue
                 }
                 case "food_days_below":
                 {

@@ -10,8 +10,7 @@ namespace Rimling.Tools.Colony
     // Conservative planning estimate, not a simulation of pawn labor. Checks happen before placing any blueprint.
     internal static class WorkCapacity
     {
-        static int Workers(Map map, WorkTypeDef wt) => map.mapPawns.FreeColonistsSpawned.Count(p =>
-            !p.Downed && !p.InMentalState && !p.Drafted && !p.WorkTypeIsDisabled(wt) && p.workSettings?.GetPriority(wt) > 0);
+        static int Workers(Map map, WorkTypeDef wt) => (int)Math.Ceiling(WorkforceCatalog.Estimate(map, wt));
         static float Scale => Math.Max(0.5f, Math.Min(4f, RimlingMod.Settings?.autopilotPlanningScale ?? 1f));
         static IEnumerable<Thing> Open(Map map) => map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint)
             .Concat(map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame)).Where(t => t.Faction == Faction.OfPlayer);
@@ -42,7 +41,7 @@ namespace Rimling.Tools.Colony
             int growers = Workers(map, WorkTypeDefOf.Growing), builders = Workers(map, WorkTypeDefOf.Construction);
             float work = open.Sum(t => t is Frame f ? f.WorkLeft : t.def.entityDefToBuild.GetStatValueAbstract(StatDefOf.WorkToBuild, t is Blueprint_Build bp ? bp.stuffToUse : t.Stuff));
             work += next.Sum(i => i.def.GetStatValueAbstract(StatDefOf.WorkToBuild, i.stuff));
-            float speed = map.mapPawns.FreeColonistsSpawned.Where(p => !p.Downed && !p.Drafted && !p.InMentalState && !p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) && p.workSettings?.GetPriority(WorkTypeDefOf.Construction) > 0)
+            float speed = WorkforceCatalog.Available(map, WorkTypeDefOf.Construction)
                 .Sum(p => p.GetStatValue(StatDefOf.ConstructionSpeed));
             int cells = map.zoneManager.AllZones.OfType<Zone_Growing>().Sum(z => z.CellCount);
             return JsonValue.NewObject().Set("openConstruction", open.Count).Set("proposed", next.Count).Set("buildersAvailable", builders)
@@ -50,15 +49,17 @@ namespace Rimling.Tools.Colony
                 .Set("planningLimit", (int)(Math.Max(40, builders * 35) * Scale))
                 .Set("constructionWork", Math.Round(work)).Set("workDaysLow", speed > 0 ? Math.Round(work * 1.5 / (30000 * speed), 2) : -1)
                 .Set("workDaysHigh", speed > 0 ? Math.Round(work * 3 / (15000 * speed), 2) : -1)
-                .Set("estimate", "Construction band assumes 6-12 work hours/day at current pawn speed and 1.5-3x hauling/interruptions; -1 means no available builders. Not a path simulation; mod machines excluded. Existing plans reserve materials. Planning scale is configurable; up to 3 essential placements can exceed the task limit.");
+                .Set("workforce", WorkforceCatalog.Summary(map))
+                .Set("estimate", "Advisory band: 6-12 work hours/day at observed actor speed, 1.5-3x hauling/interruptions. -1 means unknown/no observed builders, not zero possible mod capacity. Player pawns with priorities and observed nonhuman jobs plus registered adapters contribute. Existing plans consume materials; verify actual progress before expanding.");
         }
         public static ToolResult Check(ToolContext ctx, Map map, IEnumerable<BlueprintPlacer.Item> next)
         {
             if (!ctx.IsAutopilot) return null;
             var data = Summary(map, next);
             int added = data.GetInt("proposed"), total = data.GetInt("openConstruction") + added;
-            if (added > 3 && (total > data.GetInt("planningLimit") || (added > 20 && data["materialDebt"].Count > 0)))
-                return ToolResult.Fail("blocked", "Workload exceeds the current planning band or large expansion lacks materials. Stage a smaller essential block, complete/cancel pending work, then reassess.").WithData(data);
+            if (added > 3 && (total > data.GetInt("planningLimit") || data["materialDebt"].Count > 0))
+                SessionLog.Write("planning_advisory", o => o.Set("map", map.uniqueID).Set("summary", data)
+                    .Set("reason", "workload_or_material_debt; verify actors, reservations and staged progress"));
             return null;
         }
         public static ToolResult CheckGrowing(ToolContext ctx, Map map, int added)
@@ -66,7 +67,10 @@ namespace Rimling.Tools.Colony
             if (!ctx.IsAutopilot) return null;
             int current = map.zoneManager.AllZones.OfType<Zone_Growing>().Sum(z => z.CellCount);
             int limit = (int)(Math.Max(75, Workers(map, WorkTypeDefOf.Growing) * 100) * Scale);
-            return current + added > limit ? ToolResult.Fail("blocked", "Growing workload " + (current + added) + " cells exceeds current planning band " + limit + ". Start smaller, assign growers and expand after observing work.") : null;
+            if (current + added > limit)
+                SessionLog.Write("planning_advisory", o => o.Set("map", map.uniqueID).Set("growingCells", current + added)
+                    .Set("planningLimit", limit).Set("reason", "growing workload exceeds advisory band; inspect nonhuman/mod workers and harvest progress"));
+            return null;
         }
     }
 }

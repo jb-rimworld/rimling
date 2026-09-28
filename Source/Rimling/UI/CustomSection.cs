@@ -9,6 +9,7 @@ namespace Rimling.UI
     public static class CustomSection
     {
         static bool showTextKey, showSttKey, showTtsKey;
+        static string contextBuffer, outputBuffer;
 
         public static void Draw(Listing_Standard l, RimlingSettings s, bool wizard)
         {
@@ -20,6 +21,15 @@ namespace Rimling.UI
             Field(l, "custom.text.url", T("Rimling.UI.Custom.BaseUrl"), ref s.customTextBaseUrl, "https://api.openai.com/v1", false);
             Secret(l, ref s.customTextKey, ref showTextKey, false);
             Field(l, "custom.text.model", T("Rimling.UI.Custom.Model"), ref s.customTextModel, T("Rimling.UI.Custom.TextModelHint"), false);
+            int context = s.customContextTokens, output = s.customMaxOutputTokens;
+            l.TextFieldNumericLabeled(T("Rimling.UI.Custom.ContextTokens"), ref context, ref contextBuffer, 4096, 4000000);
+            l.TextFieldNumericLabeled(T("Rimling.UI.Custom.OutputTokens"), ref output, ref outputBuffer, 256, 1000000);
+            if (context != s.customContextTokens || output != s.customMaxOutputTokens)
+            { s.customContextTokens = context; s.customMaxOutputTokens = output; SettingsApplier.MarkApi(); }
+            Note(l, T("Rimling.UI.Custom.ReasoningParameter"));
+            foreach (string parameter in new[] { "", "reasoning_effort", "reasoning" })
+                if (l.RadioButton(parameter.Length == 0 ? T("Rimling.UI.Custom.NoReasoningParameter") : parameter, s.customReasoningParameter == parameter) && s.customReasoningParameter != parameter)
+                { s.customReasoningParameter = parameter; SettingsApplier.MarkApi(); }
             if (string.IsNullOrEmpty(s.customTextBaseUrl) || string.IsNullOrEmpty(s.customTextModel))
                 Note(l, T("Rimling.UI.Custom.TextMissing"), Warn);
 

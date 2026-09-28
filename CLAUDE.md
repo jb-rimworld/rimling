@@ -1,0 +1,80 @@
+# Rimling architecture and verification
+
+This is its own Git repository. Build with `Source/build-all.sh` for RimWorld 1.6,
+1.5 and 1.4. The normal checkout is Steam-symlinked: updating its versioned DLLs
+affects the next game start, not the assembly already loaded by a running game.
+Never overwrite a running user's save or launch RimWorld outside Steam to test.
+
+## Agent runtime
+
+- `Core/EffortProfile.cs` is the shared operating profile. User-selected CLI effort
+  takes precedence when present. API provider context/output limits are real limits,
+  not values to guess from a model's display name.
+- `Brain/AgentLoop.cs` owns iterative API calls; CLI adapters own native sessions.
+  Healthy Autopilot turns have no fixed total action/round/wall-time quota. Cancellation,
+  financial caps, provider ceilings, inactivity and observed repetition still stop work.
+- `ContextBudget` keeps the original task and complete open call/result pairs; large
+  old public results are archived through `ToolResultPages`. Never silently truncate JSON.
+- `GameComponent_Rimling` persists save lineage, operation/event ledgers and native
+  order receipts. `ColonyOperations` only completes tasks from observed predicates.
+  Disappearance of a job/blueprint after reload is not completion evidence.
+
+## Tools and mods
+
+- `ToolCatalog` exports at most 11 entry points to API and MCP. The full registry is
+  discoverable. `invoke_tool` and nested batches resolve before policy/approval checks.
+  Never classify the facade's Observe tier as the concrete action's permission.
+- `ToolArguments` validates supplied argument types and known schemas. Registry logs
+  original/resolved calls, rejects stale generations and normalizes read results to
+  `changed=false`. Keep per-call `ReadActions` accurate.
+- `MapContext` scopes supported map operations without changing the camera. UI and
+  native targeting workflows may require the visible map; reject an unsupported scope.
+- `CapabilityRegistry` advertises individual supported/blocked/unsupported operations.
+  Mod authors can register typed tools, capabilities and `WorkforceCatalog` adapters.
+  Native storage interfaces cover many storage mods but do not prove dynamic limits
+  or custom refrigeration behavior. Avoid inventing capacity or bypassing mod rules.
+- Learned abilities, Royalty permits, mech modes and rituals use native checks and
+  actions. Ritual execution currently supports normal native dialogs on 1.6. Custom
+  dialogs, world abilities, specialized Anomaly rituals and gravship flights need adapters.
+- `ModKnowledgeLinter` supplies live validation and provenance; curated notes are
+  guidance, not an authority over actual loaded defs/recipes/capabilities.
+
+## Audit and evaluation
+
+- `SessionLog` is the sole normalized public-event boundary. Use `BeginContext` to
+  bind async work to the originating save/session/run/turn/round/request. Never log
+  raw provider envelopes, private reasoning/thinking/signatures or secret values.
+- Add new event names and fields to `TracePrivacy`; unknown fields are explicitly
+  omitted. Tagged/structured private content is excluded recursively, including
+  serialized JSON strings. Do not relabel internal thinking as public assistant text.
+- `AuditTraceWriter` uses bounded async I/O and marked directories under mod
+  `Debug/Saves`, falling back to SaveData `Rimling/Debug/Saves`. Defaults: 10 save
+  lineages, 25 MiB segments, 250 MiB per lineage, 2.5 GiB globally. Active writer leases
+  protect open files. Overflow/failure/retention emits gaps instead of pretending full coverage.
+- Schema-4 large events use `trace_part`; use the versioned harness `trace_io.py` to
+  reconstruct them. SaveAs/autosaves share a lineage; each load has a new session.
+- Evaluation needs identical saves, exact model IDs, config/content fingerprints and
+  actual raid composition. Missing evidence is unknown; mismatches/gaps invalidate
+  comparisons. `--fixture-root package.id=/path` hashes full mod files outside Unity.
+
+## Focused checks
+
+Run these from the repository root with the installed .NET SDK:
+
+```sh
+dotnet run --project Source/PlanningChecks -c Release
+dotnet run --project Source/RuntimeChecks -c Release
+dotnet run --project Source/ToolChecks -c Release
+dotnet run --project Source/TraceChecks -c Release
+dotnet run --project Source/AutopilotChecks -c Release
+python3 -m unittest discover -s Source/AutopilotChecks -p 'test_*.py'
+python3 Source/AutopilotChecks/check_source.py
+Source/build-all.sh
+git diff --check
+```
+
+These exercise production pure logic and selected services with test stand-ins;
+they are not a Unity/Mono save-load or gameplay simulation. All three DLL builds
+are required. Live acceptance separately covers a reload mid-order, two-map routing,
+storage filters/groups, ability costs, permit warnings, ritual roles, pause ownership
+and trace rotation. Report whether those in-game checks actually ran.
