@@ -82,6 +82,37 @@ static class TraceChecks
                 Check(Lines(Path.Combine(root, firstSave)).Any(l => l.Contains("first process active")), "another writer's open segment remains readable after retention");
             }
             Directory.Delete(root, true); Directory.CreateDirectory(root);
+            string lineage = Id(), finished = Id(), running = Id();
+            string Session(string id) => Path.Combine(root, lineage, "sessions", id);
+            IEnumerable<JsonValue> Events(string id) => Directory.GetFiles(Session(id), "events-*.jsonl").Order().SelectMany(File.ReadAllLines).Select(StrictJson.Parse);
+            JsonValue Record(int i) => JsonValue.NewObject().Set("text", new string('ä', 900)).Set("callId", i);
+            using (var writer = new AuditTraceWriter(root, _ => { }, segmentBytes: 4096, saveBytes: 18000, globalBytes: 200000))
+            {
+                for (int i = 0; i < 6; i++) writer.Enqueue(lineage, finished, Clean("tool", Record(i)));
+                for (int i = 100; i < 104; i++) writer.Enqueue(lineage, running, Clean("tool", Record(i)));
+                Check(writer.Flush(5000), "finished and running session flushed");
+                Check(Events(running).Select(e => e.GetInt("callId")).SequenceEqual(new[] { 100, 101, 102, 103 }) && !Events(running).Any(e => e.GetString("ev") == "trace_retention"), "retention takes the finished session first and leaves the running session whole");
+                Check(File.Exists(Path.Combine(root, lineage, "retention.json")) && Directory.GetFiles(Session(finished), "events-*.jsonl").Length < 3, "finished session was pruned and the pruning marked");
+                for (int i = 200; i < 230; i++) writer.Enqueue(lineage, running, Clean("tool", Record(i)));
+                Check(writer.Flush(5000), "running session overflow flushed");
+                var announced = Events(running).Where(e => e.GetString("ev") == "trace_retention").ToList();
+                Check(announced.Count > 0 && announced.All(e => e.GetString("sessionId") == running && e.GetInt("removedSegments") >= 1), "trimming a running session announces trace_retention inside its own stream");
+                Check(Directory.GetFiles(Path.Combine(root, lineage), "*", SearchOption.AllDirectories).Sum(p => new FileInfo(p).Length) <= 18000 && Events(running).Select(e => e.GetInt("callId")).Contains(229), "running session stays bounded and keeps its newest events");
+            }
+            Directory.Delete(root, true); Directory.CreateDirectory(root);
+            lineage = Id(); string other = Id();
+            using (var first = new AuditTraceWriter(root, _ => { }, segmentBytes: 4096, saveBytes: 16000, globalBytes: 200000))
+            using (var second = new AuditTraceWriter(root, _ => { }, segmentBytes: 4096, saveBytes: 16000, globalBytes: 200000))
+            {
+                for (int i = 0; i < 6; i++) first.Enqueue(lineage, running, Clean("tool", Record(i)));
+                first.Flush(5000);
+                int before = Directory.GetFiles(Session(running), "events-*.jsonl").Length;
+                for (int i = 0; i < 30; i++) second.Enqueue(lineage, other, Clean("tool", Record(i)));
+                second.Flush(5000);
+                Check(before == 3 && Directory.GetFiles(Session(running), "events-*.jsonl").Length == before && Events(running).Count() == 6, "another process's live session keeps every segment even when the lineage is over quota");
+                Check(Events(other).Any(e => e.GetString("ev") == "trace_retention") && Events(other).Select(e => e.GetInt("callId")).Contains(29), "only the writer's own session is trimmed");
+            }
+            Directory.Delete(root, true); Directory.CreateDirectory(root);
             using (var writer = new AuditTraceWriter(root, _ => { }, segmentBytes: 4096, queueBytes: 4096))
             {
                 writer.Enqueue(save, session, Clean("mark", JsonValue.NewObject().Set("text", "start"))); writer.Flush();

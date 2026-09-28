@@ -1,6 +1,8 @@
 """Offline regression tests for the actual archived-run evaluator; no game/tool calls."""
 import importlib.util
+import json
 import pathlib
+import tempfile
 import unittest
 
 source = pathlib.Path(__file__).parent / 'harness' / 'analyze.py'
@@ -12,6 +14,27 @@ def event(second, ev, **kw):
     return dict(t=f'2026-09-27T20:00:{second:02d}.000', ev=ev, **kw)
 def pawn(pid, dead=False, weapon=-1, ready=False, **kw):
     return dict(id=pid, dead=dead, weaponId=weapon, weaponReady=ready, violent=True, health=0 if dead else 1, **kw)
+
+class LoadTests(unittest.TestCase):
+    def line(self, seq, ev='tool', **kw): return json.dumps(dict(t=f'2026-09-27T20:00:{seq:02d}.000', ev=ev, sessionId='s' * 32, seq=seq, runId='run-1', **kw)) + '\n'
+    def test_undecodable_lines_and_seq_holes_make_the_trace_incomplete_instead_of_raising(self):
+        with tempfile.TemporaryDirectory() as folder:
+            segments = pathlib.Path(folder) / 'lineage' / 'sessions' / ('s' * 32); segments.mkdir(parents=True)
+            (segments / 'events-000001.jsonl').write_bytes((self.line(1) + self.line(2)).encode() + b'{"ev":"cut\n\xff\n')
+            (segments / 'events-000002.jsonl').write_text(self.line(5))
+            events = analysis.load_jsonl(pathlib.Path(folder))
+            gaps = [e for e in events if e['ev'] == 'trace_gap']
+            self.assertEqual(sorted(g['reason'].split(' (')[0] for g in gaps), ['malformed trace line', 'malformed trace line', 'seq numbers missing in the session'])
+            self.assertEqual({g['runId'] for g in gaps}, {'run-1'})
+            self.assertFalse(analysis.analyze(events, {})['traceComplete'])
+
+    def test_a_filtered_archive_is_not_checked_for_seq_holes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = pathlib.Path(folder) / 'events.jsonl'
+            archive.write_text(self.line(1) + self.line(5))
+            self.assertEqual([e for e in analysis.load_jsonl(archive) if e['ev'] == 'trace_gap'], [])
+            archive.write_bytes(archive.read_bytes() + b'garbage')
+            self.assertEqual(len([e for e in analysis.load_jsonl(archive) if e['ev'] == 'trace_gap']), 1)
 
 class AnalysisTests(unittest.TestCase):
     def test_original_survivors_and_real_equipping(self):

@@ -50,7 +50,12 @@ Never overwrite a running user's save or launch RimWorld outside Steam to test.
 - `AuditTraceWriter` uses bounded async I/O and marked directories under mod
   `Debug/Saves`, falling back to SaveData `Rimling/Debug/Saves`. Defaults: 10 save
   lineages, 25 MiB segments, 250 MiB per lineage, 2.5 GiB globally. Active writer leases
-  protect open files. Overflow/failure/retention emits gaps instead of pretending full coverage.
+  protect every segment of a live session; retention removes finished sessions first and
+  trims only the writer's own session when that alone exceeds a quota, after a
+  `trace_retention` event in its stream. Overflow/failure/retention emits gaps instead of
+  pretending full coverage. `seq` counts a session's events; readers report holes as gaps.
+  `RIMLING_TRACE_ROOT` (absolute path) gives one game process its own trace root, needed
+  when parallel instances share a checkout; harness readers must use the same variable.
 - Schema-4 large events use `trace_part`; use the versioned harness `trace_io.py` to
   reconstruct them. SaveAs/autosaves share a lineage; each load has a new session.
 - Evaluation needs identical saves, exact model IDs, config/content fingerprints and

@@ -38,7 +38,7 @@ namespace Rimling.Core
             @"|(?<![A-Za-z0-9])(AIza[0-9A-Za-z_\-]{4})[0-9A-Za-z_\-]{8,}" +
             @"|(?<![A-Za-z0-9])(gsk_[A-Za-z0-9]{4})[A-Za-z0-9]{8,}" +
             @"|(?<![A-Za-z0-9])(xai-[A-Za-z0-9]{4})[A-Za-z0-9]{8,}" +
-            @"|([?&](?i:key|api_key|apikey|api-key|token|access_token|auth)=)[^&\s""'<>]+",
+            @"|([?&](?i:key|api_key|apikey|api-key|token|access_token|auth)=)[^&\s""'<>\\]+",
             RegexOptions.Compiled);
 
         // Redacts the secrets Rimling knows (configured keys, the MCP tokens) exactly, plus anything that looks

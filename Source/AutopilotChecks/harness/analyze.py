@@ -6,7 +6,7 @@ import argparse, collections, datetime as dt, json, pathlib, statistics, sys
 import hashlib
 HERE = pathlib.Path(__file__).resolve().parent
 if str(HERE) not in sys.path: sys.path.insert(0, str(HERE))
-from trace_io import TraceDecoder, private, sanitize
+from trace_io import SeqAudit, TraceDecoder, decode_line, private, sanitize
 COMBAT = {"draft", "draft_all", "attack", "take_cover", "move_to", "retreat_to", "set_fire_at_will"}
 
 def stamp(e): return dt.datetime.fromisoformat(e.get("t", e.get("utc"))).timestamp()
@@ -200,15 +200,24 @@ def verdict(rec, result):
     return ("failed" if reasons else "passed"), reasons + ["quality: " + q for q in quality]
 
 def load_jsonl(path):
-    events, decoder = [], TraceDecoder()
+    """A line that cannot be decoded, or (for a folder of raw segments) a hole in a session's seq numbers, becomes a synthetic
+    trace_gap event, so the run is judged invalid instead of the load aborting. A harness archive (one events.jsonl) is already
+    filtered by runId and is not checked for holes."""
+    events, decoder, audit = [], TraceDecoder(), SeqAudit()
     paths = sorted(path.rglob("events-*.jsonl")) if path.is_dir() else [path]
     for item in paths:
-        for i, line in enumerate(item.read_text(encoding="utf-8").splitlines(), 1):
-            try: events.extend(decoder.feed(json.loads(line)))
-            except (ValueError, KeyError) as exc: raise ValueError(f"{item}:{i}: malformed archived trace") from exc
+        run = ""
+        for line in item.read_bytes().split(b"\n"):
+            if not line.strip(): continue
+            decoded, bad = decode_line(decoder, line, run, item.name)
+            if bad: events.append(bad)
+            for e in decoded: run = e.get("runId") or run; audit.add(e)
+            events.extend(decoded)
     if decoder.incomplete(): events.append(decoder.incomplete())
-    if path.is_dir() and list(path.rglob("retention.json")):
-        events.append(dict(ev="trace_retention", t=dt.datetime.now(dt.timezone.utc).isoformat()))
+    if path.is_dir():
+        events.extend(audit.gaps())
+        if list(path.rglob("retention.json")):
+            events.append(dict(ev="trace_retention", t=dt.datetime.now(dt.timezone.utc).isoformat()))
     return events
 
 def main(argv=None):
