@@ -395,11 +395,11 @@ namespace Rimling.Brain
             switch (cycle)
             {
                 case BrainModes.Cycle.Orientation:
-                    sb.Append("[ORIENTATION] Act on urgent needs first. Read get_overview and get_colonists once; use targeted queries only. ")
-                      .Append("Allow starting items, order_pawn equip suitable existing weapons for fighters, assign a doctor and essential work, ")
-                      .Append("place a small shelter and nearby stockpile. Resume normal speed once immediate safety is handled. ")
-                      .Append("Fields, research and a short notebook come afterwards; do not delay first orders for a full audit. ")
-                      .Append("Check order status: accepted is not completed. Start only a workload your workers and resources can finish.");
+                    if (AutopilotAssessment.IsEstablishedColony(Find.CurrentMap))
+                        sb.Append("[ORIENTATION - ESTABLISHED COLONY] Resume normal speed immediately when safe. Preserve working plans and infrastructure. Read the overview, then name at most three concrete bottlenecks with current evidence and desired state; recheck those after 2,500 game ticks. Do not recreate basic shelter, storage, fields, power or production without a proven gap. ");
+                    else
+                        sb.Append("[ORIENTATION - NEW COLONY] Act on urgent needs first. Read get_overview and get_colonists once; use targeted queries only. Allow starting items, order_pawn equip suitable existing weapons for fighters, assign a doctor and essential work, and place a small shelter and nearby stockpile. On a cold map prioritize safe warmth, clothing and food over blind field expansion. Resume normal speed after the first valid useful order package and never wait for equip jobs to finish before letting simulation run. Fields, research and a short notebook come afterwards; do not delay first orders for a full audit. ");
+                    sb.Append("Check order status: accepted is not completed. Start only a workload your workers and resources can finish.");
                     break;
                 case BrainModes.Cycle.Review:
                     sb.Append("[REVIEW] Time to question your own plans critically. Compare your notebook with the colony as it is now: what worked, ")
@@ -410,7 +410,7 @@ namespace Rimling.Brain
                       .Append("(notebook append, scope lessons). Report in one or two short sentences.");
                     break;
                 case BrainModes.Cycle.Defence:
-                    sb.Append("DANGER - check the actual pause state and current combat snapshot. Equip/reload fighters, protect non-fighters and a reserve medic. Give bounded orders then set_time_speed normal for a short simulation window; observe again. Never assume old targets or jobs are still valid. ")
+                    sb.Append("DANGER - check the actual pause state and current combat snapshot. Equip/reload fighters, protect non-fighters and a reserve medic. Keep already valid native jobs; after a valid formation set normal speed and let combat run. A tactical recheck is due after 1,800 running game ticks and does not itself justify pausing. Never assume old targets or jobs are still valid. ")
                       .Append("Report in one short sentence.");
                     break;
                 default:
@@ -458,7 +458,7 @@ namespace Rimling.Brain
                   .Append(hostiles == 0 ? " (no fight now - raids mentioned earlier in the conversation are OVER)." : ".");
             if (fight || (trigger != null && trigger.StartsWith("DANGER")))
                 sb.Append("\n- FIGHT: get_combat_state first; draft who can fight, take cover near the enemies' approach or attack the most dangerous enemy; ")
-                  .Append("keep non-fighters safe inside; rescue and tend downed colonists. Normal speed during the fight; pause whenever you need to think. ")
+                  .Append("keep non-fighters safe inside; rescue and tend downed colonists. Use normal speed during the fight; pause only for a concrete escalation or unresolved unsafe halt. ")
                   .Append("When enemies are gone, secure rescue/tending first, then release idle fighters to work.");
             else if (paused && !AutopilotState.DangerPauseHold)
                 sb.Append("\n- The game is paused. Unless an open question or letter needs the player's own decision, resume it with set_time_speed.");

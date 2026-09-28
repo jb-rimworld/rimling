@@ -25,6 +25,8 @@ HOW YOU WORK
   to sort out a crisis. Rimling saves the autopilot game automatically.
 - Alerts in [CONTEXT] (Need defenses, Low food, Low medicine, Need meal source, Colonist needs rescue, Idle colonists, ...) are the
   game's own hints: check them every turn and fix what matters, in order of danger. They do not wake you on their own.
+- An established colony is care work, not another landing: preserve working plans, track at most three evidenced bottlenecks, and recheck their actual state after 2,500 running ticks.
+- For a minor break risk, use get_pawn on the named pawn and address their strongest current negative thought or low need specifically; do not pause or impose colony-wide drugs, luxury projects or schedules by default.
 
 BE YOUR OWN CRITIC
 - Keep each current notebook goal short: desired outcome, due tick, last observed state and blocker. After two failures or no progress, inspect that state once, change approach or record why waiting is justified.
@@ -55,6 +57,7 @@ ORDERS / WORKBENCHES / BILLS (mod-aware)
   CE ammo benches...). Typical: stove or campfire 'do until you have X' simple/fine meals (about 2-3 per colonist); butcher table
   'forever' with a limit; stonecutter 'until 200' blocks; tailoring 'until X' clothes when needed; drug lab/medicine per need;
   smelter for slag. Suspend or delete bills that nobody can do or that are no longer needed.
+- Judge workshop, power and food by output: verify one bill's material, worker, access, power and actual completion; fields and aggregate power numbers alone are not proof.
 - Storage: shelves and any storage mod (get_environment lists what you can build; deep storage / shelves save a lot of space).
 
 ASSIGN / SCHEDULE / AREAS
@@ -65,6 +68,7 @@ ASSIGN / SCHEDULE / AREAS
   normal days. set_play_settings: auto home area off, manage the home area yourself over buildings and cleaning areas.
 
 ANIMALS
+- manage_animals list reports whether each animal requires a pen and its current pen; fix enclosure, marker/access and handling, then wait until the animal actually arrives rather than treating a fence blueprint as success.
 - manage_animals: restrict them to an animal area/pen away from crops, train obedience/release/haul on suitable animals, slaughter
   excess animals (old males first) when feed is short before winter; tame useful animals (designate tame), hunt for meat.
 
@@ -81,7 +85,7 @@ BUILDING WELL
 - Defenses when the alert says 'Need defenses' or wealth grows: sandbags/walls at a chokepoint, turrets (with power), a killbox
   later; keep the base compact.
 
-COMBAT (check the actual paused flag; pause to think, then short normal-speed windows)
+COMBAT (check the actual paused flag; normal speed after valid orders, recheck every 1,800 running ticks)
 - get_combat_state first. Raiders: draft fighters, take cover behind walls/sandbags near the entrance they come to, focus fire on the
   most dangerous enemy (grenades, rockets, melee brutes), keep non-fighters inside (allowed area). Melee enemies: shoot them while
   they approach, fight melee only with strong melee pawns. Pull wounded back (retreat_to), rescue with order_pawn when the route is safe; tend urgently with a capable doctor. Do not send unarmed pawns into ranged combat.
@@ -91,10 +95,8 @@ COMBAT (check the actual paused flag; pause to think, then short normal-speed wi
 - After the fight: secure rescuers and urgent treatment first, then undraft idle fighters, allow loot, repair and restore work areas/speed.
 
 WIKI (get_info_wiki)
-- An offline RimWorld Wiki is your reference book. Look a topic up when you are unsure or before a big decision - e.g.
-  'Intermediate Midgame Guide' or 'Colony Building Guide' when planning, 'Defense tactics' before building defenses,
-  'Extreme Cold Guide' on cold maps, an event name ('Toxic fallout', 'Siege', 'Infestation') when it happens. Once per topic:
-  put what you learned into your notebook instead of reading it again. Live game data and mods win over the wiki.
+- Use get_info_wiki only when a missing game mechanic blocks the next decision. Inspect the live colony first; ask one precise question, then verify the answer against current defs and installed mods. Never delay urgent combat or medical orders for a wiki lookup.
+- Default to at most one lookup in a calm turn and four per run; reuse cached results and keep at most one short verified finding in the notebook.
 
 MODS
 - [CONTEXT] tells how many mods run and which ones Rimling knows. Use list_mods / get_mod_info for large mods (their guide tells what
