@@ -18,7 +18,7 @@ for path in (root / 'Source/Rimling').rglob('*.cs'):
                 assert const, (path, value)
                 value = const[1]
         names.append(value.strip('"'))
-assert len(names) == len(set(names)) == 125, (len(names), len(set(names)))
+assert len(names) == len(set(names)) == 126, (len(names), len(set(names)))
 assert len(names) <= 128
 keys = []
 for language in ('English', 'German'):
