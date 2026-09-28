@@ -277,7 +277,7 @@ namespace Rimling.Core
                 RLog.Exception("tool " + name, e);
                 r = ToolResult.Fail("failed", name + " failed: " + e.Message);
             }
-            if (r.Ok && r.Changed && (name == "place_blueprints" || name == "build_room" || name == "plan_rooms" || name == "designate" || name == "move_to" || name == "take_cover" || name == "retreat_to"))
+            if (r.Ok && r.Changed && (name == "place_blueprints" || name == "build_room" || name == "build_pen" || name == "plan_rooms" || name == "designate" || name == "move_to" || name == "take_cover" || name == "retreat_to"))
                 r.Status = "accepted"; // blueprint/designation exists; pawn work has not completed
             if (realMutation)
             {

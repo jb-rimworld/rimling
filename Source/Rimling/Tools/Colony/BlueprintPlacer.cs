@@ -10,7 +10,7 @@ namespace Rimling.Tools.Colony
 {
     // Places construction blueprints exactly the way a player's click with an Architect build tool does
     // (Designator_Build.DesignateSingleCell, non-god-mode path), plus validation helpers used by
-    // place_blueprints and build_room. MAIN THREAD.
+    // place_blueprints, build_room and build_pen. MAIN THREAD.
     internal static class BlueprintPlacer
     {
         public sealed class Item

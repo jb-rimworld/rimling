@@ -102,6 +102,9 @@
   <Rimling.Colony.PreviewRoom>Einen Raum ({0}x{1}) bei {2} bauen: Wände aus {3}, Tür nach {4}.</Rimling.Colony.PreviewRoom>
   <Rimling.Colony.PreviewRoomFurniture>Möbel: {0}.</Rimling.Colony.PreviewRoomFurniture>
   <Rimling.Colony.ChangeRoom>Raum ({0}x{1}) bei {2} geplant ({3} Baupläne)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewPen>Einen Tierpferch ({0}x{1}) bei {2} bauen: Zaun aus {3}, Tor nach {4} bei {5}, Markierung bei {6}. Material: {7}.</Rimling.Colony.PreviewPen>
+  <Rimling.Colony.ChangePen>Tierpferch ({0}x{1}) bei {2} geplant ({3} Baupläne)</Rimling.Colony.ChangePen>
+  <Rimling.Colony.MaterialNeedAvailable>{0}: {1} benötigt, {2} verfügbar</Rimling.Colony.MaterialNeedAvailable>
   <Rimling.Colony.PreviewSpotShown>(Rimling hat den Platz ausgesucht. Er ist auf der Karte markiert.)</Rimling.Colony.PreviewSpotShown>
   <Rimling.Colony.PreviewRoomBlock>{0} Räume als ein Gebäude ({1}x{2} Felder) bei {3} bauen: {4}. Wände aus {5}.</Rimling.Colony.PreviewRoomBlock>
   <Rimling.Colony.PreviewRoomBlockSingle>Einen Raum ({0}x{1} Felder) bei {2} bauen: {3}. Wände aus {4}.</Rimling.Colony.PreviewRoomBlockSingle>

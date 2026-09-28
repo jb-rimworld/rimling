@@ -72,7 +72,7 @@ ASSIGN / SCHEDULE / AREAS
   normal days. set_play_settings: auto home area off, manage the home area yourself over buildings and cleaning areas.
 
 ANIMALS
-- manage_animals list reports whether each animal requires a pen and its current pen; recheck only the named animal and fix its concrete blocker (unfinished fence/gate, marker, handler/access), then verify it is physically in an enclosed currentPen and check feed. A blueprint or vanished alert is not success.
+- manage_animals list reports whether each animal requires a pen and its current pen; recheck only the named animal and fix its concrete blocker (unfinished fence/gate, marker, handler/access), then verify it is physically in an enclosed currentPen and check feed. For a pen use build_pen, not single fences. A blueprint or vanished alert is not success.
 - manage_animals: restrict them to an animal area/pen away from crops, train obedience/release/haul on suitable animals, slaughter
   excess animals (old males first) when feed is short before winter; tame useful animals (designate tame), hunt for meat.
 

@@ -10,7 +10,7 @@ using static Rimling.Tools.Colony.ColonyUtil;
 
 namespace Rimling.Tools.Colony
 {
-    // Site search for new buildings (plan_rooms, build_room). Every cell around an origin is classified once
+    // Site search for new buildings (plan_rooms, build_room, build_pen). Every cell around an origin is classified once
     // (blocked / reusable wall or rock / terrain / soft costs such as trees or rich soil), summed-area tables are
     // built from that, and then every position of a block shape is scored with a handful of rectangle sums.
     // MAIN THREAD.
@@ -33,6 +33,7 @@ namespace Rimling.Tools.Colony
             public bool allExitsRequired = true;                             // false: choose 1..maxExits of them
             public int maxExits = 1;
             public int corridorIndex = -1;                                   // outers[i] that is a corridor: existing doors may stay in its walls
+            public bool penFence;                                            // outline may reuse walls/rock/fences; inside stays open ground
             public int tag;                                                  // caller data (orientation / door side)
         }
 
@@ -57,11 +58,13 @@ namespace Rimling.Tools.Colony
         const int F_Door = 32;        // an existing (or planned) player door
         const int F_PlayerWall = 64;  // a player wall/door or its plan (for "don't build a second wall right next to it")
         const int F_Fog = 128, F_Edge = 256, F_Zone = 512, F_Thing = 1024, F_Rock = 2048;
+        const int F_Fence = 4096, F_FenceGate = 8192;
 
         public readonly Map map;
         readonly int rx, rz, rw, rh;     // region: world min corner + size
         readonly int[] flags;
         int[] sNoInterior, sNoWall, sSolid, sPlayerWall, sDoor;   // summed-area tables
+        int[] sNoPenInterior, sNoPenWall, sPenBarrier, sFenceGate;
         double[] sCost;
 
         public CellRect Region => new CellRect(rx, rz, rw, rh);
@@ -80,14 +83,19 @@ namespace Rimling.Tools.Colony
         {
             int n = (rw + 1) * (rh + 1);
             sNoInterior = new int[n]; sNoWall = new int[n]; sSolid = new int[n]; sPlayerWall = new int[n]; sDoor = new int[n]; sCost = new double[n];
+            sNoPenInterior = new int[n]; sNoPenWall = new int[n]; sPenBarrier = new int[n]; sFenceGate = new int[n];
             int w1 = rw + 1;
             for (int z = 0; z < rh; z++)
             {
                 for (int x = 0; x < rw; x++)
                 {
                     int f = flags[z * rw + x];
-                    int ni = (f & (F_Blocked | F_Solid | F_NoMedium)) != 0 ? 1 : 0;
-                    int nw = (f & F_Blocked) != 0 || ((f & F_Solid) == 0 && (f & (F_NoHeavy | F_KeepOpen)) != 0) ? 1 : 0;
+                    int ni = (f & (F_Blocked | F_Solid | F_Fence | F_NoMedium)) != 0 ? 1 : 0;
+                    int nw = (f & (F_Blocked | F_Fence)) != 0 || ((f & F_Solid) == 0 && (f & (F_NoHeavy | F_KeepOpen)) != 0) ? 1 : 0;
+                    int npi = (f & (F_Blocked | F_Solid | F_Fence | F_NoMedium)) != 0 ? 1 : 0;
+                    int npw = (f & F_Blocked) != 0 || ((f & (F_Solid | F_Fence)) == 0 && (f & F_KeepOpen) != 0) ? 1 : 0;
+                    int pb = (f & (F_Solid | F_Fence)) != 0 ? 1 : 0;
+                    int fg = (f & F_FenceGate) != 0 ? 1 : 0;
                     int so = (f & F_Solid) != 0 ? 1 : 0;
                     int pw = (f & F_PlayerWall) != 0 ? 1 : 0;
                     int dr = (f & F_Door) != 0 ? 1 : 0;
@@ -97,6 +105,10 @@ namespace Rimling.Tools.Colony
                     sSolid[i] = so + sSolid[up] + sSolid[left] - sSolid[diag];
                     sPlayerWall[i] = pw + sPlayerWall[up] + sPlayerWall[left] - sPlayerWall[diag];
                     sDoor[i] = dr + sDoor[up] + sDoor[left] - sDoor[diag];
+                    sNoPenInterior[i] = npi + sNoPenInterior[up] + sNoPenInterior[left] - sNoPenInterior[diag];
+                    sNoPenWall[i] = npw + sNoPenWall[up] + sNoPenWall[left] - sNoPenWall[diag];
+                    sPenBarrier[i] = pb + sPenBarrier[up] + sPenBarrier[left] - sPenBarrier[diag];
+                    sFenceGate[i] = fg + sFenceGate[up] + sFenceGate[left] - sFenceGate[diag];
                     sCost[i] = cost[z * rw + x] + sCost[up] + sCost[left] - sCost[diag];
                 }
             }
@@ -111,6 +123,8 @@ namespace Rimling.Tools.Colony
         }
 
         static bool WallLike(ThingDef d) => d != null && d.passability == Traversability.Impassable && d.holdsRoof && d.category == ThingCategory.Building;
+        static bool FenceLike(ThingDef d) => d != null && (d.defName == "Fence" || d.defName == "FenceGate");
+        static bool FenceGate(ThingDef d) => d != null && d.defName == "FenceGate";
 
         void Classify(double[] cost)
         {
@@ -136,6 +150,7 @@ namespace Rimling.Tools.Colony
                         if (ed != null)
                         {
                             if (ed.def.building != null && ed.def.building.isNaturalRock) f |= F_Solid | F_Rock;
+                            else if (ed.Faction == Faction.OfPlayer && FenceLike(ed.def)) f |= F_Fence | F_PlayerWall | (FenceGate(ed.def) ? F_FenceGate : 0);
                             else if (ed.Faction == Faction.OfPlayer && ed.def.IsDoor) f |= F_Solid | F_Door | F_PlayerWall;
                             else if (ed.Faction == Faction.OfPlayer && WallLike(ed.def)) f |= F_Solid | F_PlayerWall;
                             else f |= F_Blocked | F_Thing;
@@ -148,7 +163,12 @@ namespace Rimling.Tools.Colony
                             if (t is Blueprint || t is Frame)
                             {
                                 var bd = t.def.entityDefToBuild as ThingDef;
-                                if (t.Faction == Faction.OfPlayer && !(t is Blueprint_Install) && bd != null && (bd.IsDoor || WallLike(bd)))
+                                if (t.Faction == Faction.OfPlayer && !(t is Blueprint_Install) && FenceLike(bd))
+                                {
+                                    f |= F_Fence | F_PlayerWall;
+                                    if (FenceGate(bd)) f |= F_FenceGate;
+                                }
+                                else if (t.Faction == Faction.OfPlayer && !(t is Blueprint_Install) && bd != null && (bd.IsDoor || WallLike(bd)))
                                 {
                                     f |= F_Solid | F_PlayerWall;
                                     if (bd.IsDoor) f |= F_Door;
@@ -210,7 +230,7 @@ namespace Rimling.Tools.Colony
 
         public bool IsSolid(IntVec3 c) => (Flags(c) & F_Solid) != 0;
         public bool IsExistingDoor(IntVec3 c) => (Flags(c) & F_Door) != 0;
-        public bool CanBeInside(IntVec3 c) => (Flags(c) & (F_Blocked | F_Solid | F_NoMedium)) == 0;
+        public bool CanBeInside(IntVec3 c) => (Flags(c) & (F_Blocked | F_Solid | F_Fence | F_NoMedium)) == 0;
 
         int Sum(int[] s, int x0, int z0, int x1, int z1)
         {
@@ -234,14 +254,15 @@ namespace Rimling.Tools.Colony
         {
             if (ox - 1 < rx || oz - 1 < rz || ox + s.w >= rx + rw || oz + s.h >= rz + rh) return null;
             for (int i = 0; i < s.inners.Count; i++)
-                if (Sum(sNoInterior, s.inners[i], ox, oz) > 0) return null;
+                if (Sum(s.penFence ? sNoPenInterior : sNoInterior, s.inners[i], ox, oz) > 0) return null;
             int reuse = 0;
             for (int i = 0; i < s.outers.Count; i++)
             {
-                if (Sum(sNoWall, s.outers[i], ox, oz) - Sum(sNoWall, s.inners[i], ox, oz) > 0) return null;
+                var noOutline = s.penFence ? sNoPenWall : sNoWall;
+                if (Sum(noOutline, s.outers[i], ox, oz) - Sum(noOutline, s.inners[i], ox, oz) > 0) return null;
                 // an existing door in a room's wall would turn the room into a passage to whatever is behind it
-                if (i != s.corridorIndex && Sum(sDoor, s.outers[i], ox, oz) - Sum(sDoor, s.inners[i], ox, oz) > 0) return null;
-                reuse += Sum(sSolid, s.outers[i], ox, oz);
+                if (!s.penFence && i != s.corridorIndex && Sum(sDoor, s.outers[i], ox, oz) - Sum(sDoor, s.inners[i], ox, oz) > 0) return null;
+                reuse += Sum(s.penFence ? sPenBarrier : sSolid, s.outers[i], ox, oz);
             }
             for (int i = 0; i < s.doors.Count; i++)
             {
@@ -257,7 +278,18 @@ namespace Rimling.Tools.Colony
                 var e = s.exits[i];
                 var d = new IntVec3(e.cell.x + ox, 0, e.cell.z + oz);
                 int f = Flags(d);
-                bool ok = !((f & F_Solid) != 0 && (f & F_Door) == 0) && CanBeInside(d + e.outward);
+                bool ok;
+                if (s.penFence)
+                {
+                    bool blockedGate = (f & (F_Solid | F_Fence)) != 0 && (f & F_FenceGate) == 0;
+                    int existingGates = 0;
+                    for (int j = 0; j < s.outers.Count; j++)
+                        existingGates += Sum(sFenceGate, s.outers[j], ox, oz) - Sum(sFenceGate, s.inners[j], ox, oz);
+                    ok = !blockedGate && existingGates <= ((f & F_FenceGate) != 0 ? 1 : 0) &&
+                         (Flags(d + e.outward) & (F_Blocked | F_Solid | F_Fence | F_NoMedium)) == 0 &&
+                         (Flags(d - e.outward) & (F_Blocked | F_Solid | F_Fence | F_NoMedium)) == 0;
+                }
+                else ok = !((f & F_Solid) != 0 && (f & F_Door) == 0) && CanBeInside(d + e.outward);
                 if (!ok) { if (s.allExitsRequired) return null; continue; }
                 (usable ?? (usable = new List<Exit>())).Add(new Exit { cell = d, outward = e.outward });
             }
@@ -338,6 +370,7 @@ namespace Rimling.Tools.Colony
                     else if ((f & F_Edge) != 0) Add(c, "is too close to the map edge");
                     else if ((f & F_Zone) != 0) Add(c, "is part of a zone (stockpile/growing)");
                     else if ((f & F_Thing) != 0) Add(c, "has a building or plan on it");
+                    else if ((f & F_Fence) != 0 && !s.penFence) Add(c, "has a fence or fence gate");
                     else if (inside && (f & F_Rock) != 0) Add(c, "is rock (mine it first)");
                     else if (inside && (f & F_Solid) != 0) Add(c, "has a wall/door that would end up inside");
                     else if (inside && (f & F_NoMedium) != 0) Add(c, "is water, marsh, mud or soft ground");

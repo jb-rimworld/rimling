@@ -81,7 +81,7 @@ def analyze(events, rec):
     cov = dict(allow_items=has("forbid", lambda a: a.get("forbidden") is False), stockpile=has("create_zone", lambda a: a.get("type") == "stockpile"),
         growing=has("create_zone", lambda a: a.get("type") in {"growing", "grow", "field"}), suitable_crop=None,
         work_priorities=has("set_work_priorities"), schedule=has("set_schedule"), research=has("set_research"), bills=has("add_bill") or has("modify_bill"),
-        build=any(has(n) for n in ["place_blueprints", "build_room", "plan_rooms"]),
+        build=any(has(n) for n in ["place_blueprints", "build_room", "build_pen", "plan_rooms"]),
         bed_room=has("build_room") or has("plan_rooms") or has("place_blueprints", lambda a: "bed" in json.dumps(a).lower()),
         floor=has("place_blueprints", lambda a: any(s in json.dumps(a).lower() for s in ["floor", "tile", "concrete"])),
         mining=has("designate", lambda a: a.get("action") == "mine"), animals=has("manage_animals", lambda a: a.get("action") != "list") or has("designate", lambda a: a.get("action") in {"tame", "hunt"}),

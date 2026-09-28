@@ -102,6 +102,9 @@
   <Rimling.Colony.PreviewRoom>Build a {0}x{1} room at {2}: walls of {3}, door facing {4}.</Rimling.Colony.PreviewRoom>
   <Rimling.Colony.PreviewRoomFurniture>Furniture: {0}.</Rimling.Colony.PreviewRoomFurniture>
   <Rimling.Colony.ChangeRoom>Planned a {0}x{1} room at {2} ({3} blueprints)</Rimling.Colony.ChangeRoom>
+  <Rimling.Colony.PreviewPen>Build a {0}x{1} animal pen at {2}: {3} fence, gate facing {4} at {5}, marker at {6}. Materials: {7}.</Rimling.Colony.PreviewPen>
+  <Rimling.Colony.ChangePen>Planned a {0}x{1} animal pen at {2} ({3} blueprints)</Rimling.Colony.ChangePen>
+  <Rimling.Colony.MaterialNeedAvailable>{0}: {1} needed, {2} available</Rimling.Colony.MaterialNeedAvailable>
   <Rimling.Colony.PreviewSpotShown>(Rimling picked the spot. It is outlined on the map.)</Rimling.Colony.PreviewSpotShown>
   <Rimling.Colony.PreviewRoomBlock>Build {0} rooms as one building ({1}x{2} cells) at {3}: {4}. Walls of {5}.</Rimling.Colony.PreviewRoomBlock>
   <Rimling.Colony.PreviewRoomBlockSingle>Build a room ({0}x{1} cells) at {2}: {3}. Walls of {4}.</Rimling.Colony.PreviewRoomBlockSingle>
