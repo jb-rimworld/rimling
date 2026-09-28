@@ -109,6 +109,7 @@ namespace Rimling.Brain
         static readonly System.Collections.Generic.Dictionary<int, float> raidStartedReal = new System.Collections.Generic.Dictionary<int, float>();
         static readonly System.Collections.Generic.Dictionary<int, int> raidNumber = new System.Collections.Generic.Dictionary<int, int>();
         static readonly System.Collections.Generic.HashSet<string> escalationKeys = new System.Collections.Generic.HashSet<string>();
+        static readonly System.Collections.Generic.HashSet<string> weaponRangeKeys = new System.Collections.Generic.HashSet<string>();
         static readonly System.Collections.Generic.HashSet<int> contactLogged = new System.Collections.Generic.HashSet<int>();
         sealed class HealthPoint { public int Tick; public float Value; }
         static readonly System.Collections.Generic.Dictionary<int, HealthPoint> healthWindow = new System.Collections.Generic.Dictionary<int, HealthPoint>();
@@ -118,7 +119,7 @@ namespace Rimling.Brain
         {
             if (ReferenceEquals(Current.Game, seenGame)) return;
             seenGame = Current.Game; lastThreatAt.Clear(); inFight.Clear(); knownThreats.Clear(); incidentThreats.Clear(); completedThreats.Clear();
-            calmSinceTick.Clear(); raidStartedTick.Clear(); raidStartedReal.Clear(); raidNumber.Clear(); escalationKeys.Clear(); contactLogged.Clear(); healthWindow.Clear();
+            calmSinceTick.Clear(); raidStartedTick.Clear(); raidStartedReal.Clear(); raidNumber.Clear(); escalationKeys.Clear(); weaponRangeKeys.Clear(); contactLogged.Clear(); healthWindow.Clear();
         }
 
         static bool Prepared(Map map)
@@ -140,7 +141,7 @@ namespace Rimling.Brain
                 .Set("pawn", pawn?.thingIDNumber ?? -1).Set("text", text));
         }
 
-        static void InspectEscalations(Map map, System.Collections.Generic.List<Pawn> visible, System.Collections.Generic.IEnumerable<int> newlyVisible)
+        static void InspectEscalations(Map map, System.Collections.Generic.List<Pawn> visible, System.Collections.Generic.IEnumerable<int> newlyVisible, bool allowRangeEscalation)
         {
             int tick = Find.TickManager?.TicksGame ?? 0;
             var colonists = map.mapPawns.FreeColonistsSpawned.Where(p => !p.Dead).ToList();
@@ -175,6 +176,29 @@ namespace Rimling.Brain
                         RaiseEscalation(map, pawn, "melee_contact:" + pawn.thingIDNumber + ":" + enemy.thingIDNumber,
                             enemy.LabelShort + " reached unprotected " + pawn.LabelShort + (doctor ? " (doctor)" : "") + ".");
                 }
+            }
+
+            // Crossing into an enemy's actual ranged-weapon envelope is a one-shot transition. It is an emergency
+            // only when the current formation is not ready; a prepared firing line may let an expected approach run.
+            string rangePrefix = map.uniqueID + ":";
+            var currentRanges = new System.Collections.Generic.HashSet<string>();
+            foreach (var enemy in visible)
+            {
+                float range = WeaponRange(enemy);
+                if (range <= 2.5f) continue;
+                foreach (var pawn in colonists.Where(p => !p.Downed && enemy.Position.DistanceTo(p.Position) <= range && GenSight.LineOfSight(enemy.Position, p.Position, map)))
+                {
+                    string transition = rangePrefix + enemy.thingIDNumber + ":" + pawn.thingIDNumber;
+                    currentRanges.Add(transition);
+                    if (weaponRangeKeys.Add(transition) && allowRangeEscalation && !prepared)
+                        RaiseEscalation(map, pawn, "weapon_range:" + enemy.thingIDNumber + ":" + pawn.thingIDNumber,
+                            pawn.LabelShort + " entered " + enemy.LabelShort + "'s weapon range without a ready formation.");
+                }
+            }
+            foreach (var oldRange in weaponRangeKeys.Where(k => k.StartsWith(rangePrefix, StringComparison.Ordinal) && !currentRanges.Contains(k)).ToList())
+            {
+                weaponRangeKeys.Remove(oldRange);
+                escalationKeys.Remove(map.uniqueID + ":weapon_range:" + oldRange.Substring(rangePrefix.Length));
             }
 
             if (!contactLogged.Contains(map.uniqueID))
@@ -242,7 +266,7 @@ namespace Rimling.Brain
                             SignalRaiser.Raise(SignalKind.CombatStarted, 1, text, target);
                         }
                         InspectEscalations(map, map.mapPawns.AllPawnsSpawned.Where(p => visible.Contains(p.thingIDNumber)).ToList(),
-                            firstFight ? new int[0] : newlyVisible);
+                            firstFight ? new int[0] : newlyVisible, !firstFight);
                     }
                     else if (inFight.Contains(id))
                     {
