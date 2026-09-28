@@ -123,19 +123,23 @@ namespace Rimling.Llm
         // Caps for paid API calls (OpenRouter/custom and their voice engines; CLI subscriptions are not capped).
         // A negative cap means "no limit"; 0 means "no spending allowed".
         // Returns false with a plain-language error that starts with "budget_reached: ".
-        public bool CheckBudget(string purpose, out string error)
+        public bool CheckBudget(string purpose, out string error) => CheckBudget(purpose, 0, out error);
+
+        // pendingUsd: money a still running request has (probably) spent but not recorded yet (metered CLI turns).
+        public bool CheckBudget(string purpose, double pendingUsd, out string error)
         {
             error = null;
             var s = RimlingMod.Settings;
             if (s == null) return true;
-            double hour = SpentLastHourUsd, day = SpentTodayUsd;
+            double pending = Math.Max(0, pendingUsd);
+            double hour = SpentLastHourUsd + pending, day = SpentTodayUsd + pending;
             if (s.capUsdPerHour >= 0 && hour >= s.capUsdPerHour - 1e-9)
                 error = LlmText.Get("Rimling.Llm.Err.BudgetHour", LlmText.Usd(hour), LlmText.Usd(s.capUsdPerHour));
             else if (s.capUsdPerDay >= 0 && day >= s.capUsdPerDay - 1e-9)
                 error = LlmText.Get("Rimling.Llm.Err.BudgetDay", LlmText.Usd(day), LlmText.Usd(s.capUsdPerDay));
             else if (purpose == "autopilot" && s.autopilotCapUsdPerHour >= 0)
             {
-                double ap = ledger.LastHourFor("autopilot");
+                double ap = ledger.LastHourFor("autopilot") + pending;
                 if (ap >= s.autopilotCapUsdPerHour - 1e-9)
                     error = LlmText.Get("Rimling.Llm.Err.BudgetAutopilot", LlmText.Usd(ap), LlmText.Usd(s.autopilotCapUsdPerHour));
             }

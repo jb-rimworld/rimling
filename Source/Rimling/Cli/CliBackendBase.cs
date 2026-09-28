@@ -91,6 +91,8 @@ namespace Rimling.Cli
                 }
                 var r = CompleteLocked(req, ct);
                 r.LatencyMs = sw.Elapsed.TotalMilliseconds;
+                // Metered CLIs count toward the same hourly/daily (and autopilot) caps as paid API calls.
+                if (r.CostUsd > 0 && BillsPerUse) RimlingServices.Llm?.RecordSpend(r.CostUsd, req.Purpose);
                 return r;
             }
             catch (Exception e)
@@ -208,7 +210,7 @@ namespace Rimling.Cli
                 }
             }
 
-            var result = SendTurn(spec, user, history, system, resumed, ct);
+            var result = SendTurn(spec, user, history, system, resumed, req.Purpose, ct);
 
             // Stale --resume id that the CLI only rejects when the first message arrives (agy): retry fresh once.
             if (result.ResumeFailed && resumed && !ct.IsCancellationRequested && !ResetSince(gen))
@@ -224,7 +226,7 @@ namespace Rimling.Cli
                     return Fail(err2);
                 }
                 lock (StateGate) { sessionSystem = system; sessionSignature = spec.Signature; sessionConversationKey = spec.ConversationKey; lastSentTail = ""; needsReplay = true; sessionTurns = 0; }
-                result = SendTurn(spec, user, history, system, false, ct);
+                result = SendTurn(spec, user, history, system, false, req.Purpose, ct);
             }
 
             if (ResetSince(gen)) return Fail(CliText.T("Rimling.Cli.Err.Cancelled"));
@@ -236,7 +238,7 @@ namespace Rimling.Cli
             lock (StateGate) return gen != generation;
         }
 
-        CliTurnResult SendTurn(CliSessionSpec spec, string user, System.Collections.Generic.List<LlmMessage> history, string system, bool resumed, CancellationToken ct)
+        CliTurnResult SendTurn(CliSessionSpec spec, string user, System.Collections.Generic.List<LlmMessage> history, string system, bool resumed, string purpose, CancellationToken ct)
         {
             string tail, instructions, sendTail;
             bool replay;
@@ -252,8 +254,13 @@ namespace Rimling.Cli
                 .Set("text", text).Set("system", system ?? "").Set("phase", "cli_boundary")
                 .Set("context", "Actual Rimling-to-CLI input; the CLI's internal provider messages, compaction and private reasoning are not observed."));
 
-            var clock = new TurnClock(spec.Profile.IdleSeconds, spec.Profile.RepeatedRoundTolerance * 4);
+            var clock = new TurnClock(spec.Profile, BillsPerUse ? purpose ?? "chat" : null);
             var r = RunTurn(spec, text, ct, clock) ?? new CliTurnResult { ProcessDied = true };
+            if (!r.Ok && r.TimedOut && r.FriendlyError == null)
+            {
+                if (clock.BudgetError != null) r.FriendlyError = clock.BudgetError;
+                else if (clock.BackstopReached) r.FriendlyError = CliText.T("Rimling.Cli.Err.TurnLimit", Name, spec.Profile.TurnBackstopSeconds / 60);
+            }
 
             if (r.Ok)
             {
@@ -277,6 +284,7 @@ namespace Rimling.Cli
             SessionLog.Write("cli_turn", o => o.Set("cli", Id).Set("ok", r.Ok).Set("model", r.Model ?? spec.Model ?? "").Set("effort", spec.Effort ?? "")
                 .Set("ms", (long)clock.ElapsedMs).Set("toolCalls", r.ToolCalls).Set("inTokens", r.InputTokens).Set("outTokens", r.OutputTokens)
                 .Set("cachedTokens", r.CachedTokens).Set("costUsd", r.CostKnown ? r.CostUsd : -1).Set("timedOut", r.TimedOut).Set("cancelled", r.Cancelled)
+                .Set("stopReason", r.TimedOut ? clock.StopReason ?? "" : "")
                 .Set("error", SessionLog.Cap(r.Error ?? r.Detail ?? "", 1500)));
             RLog.Msg("cli: " + Id + " turn " + (r.Ok ? "ok" : "failed") + " (model " + (r.Model ?? spec.Model ?? "?") + ")"
                      + " in " + (int)clock.ElapsedMs + " ms, tools=" + r.ToolCalls);
@@ -288,11 +296,10 @@ namespace Rimling.Cli
         // Pay-per-use providers without a reported price: a deliberately high estimate (1 $ per million input tokens,
         // 0.10 $ cached, 4 $ output; above the listed prices of MiniMax, GLM, Kimi, DeepSeek and Qwen in 09/2026), so
         // the spending caps stop too early rather than too late.
-        static double EstimateCost(CliTurnResult r)
-        {
-            double cached = Math.Max(0, r.CachedTokens), input = Math.Max(0, r.InputTokens - r.CachedTokens), output = Math.Max(0, r.OutputTokens);
-            return Math.Round((input * 1.0 + cached * 0.1 + output * 4.0) / 1000000.0, 6);
-        }
+        static double EstimateCost(CliTurnResult r) => EstimateUsd(r.InputTokens - r.CachedTokens, r.CachedTokens, r.OutputTokens);
+
+        static double EstimateUsd(double input, double cached, double output)
+            => Math.Round((Math.Max(0, input) * 1.0 + Math.Max(0, cached) * 0.1 + Math.Max(0, output) * 4.0) / 1000000.0, 6);
 
         LlmResponse ToResponse(CliTurnResult r, CliSessionSpec spec)
         {
@@ -311,7 +318,7 @@ namespace Rimling.Cli
             if (!r.Ok)
             {
                 if (r.Cancelled) resp.Error = CliText.T("Rimling.Cli.Err.Cancelled");
-                else if (r.TimedOut) resp.Error = CliText.T("Rimling.Cli.Err.Timeout", Name, spec.Profile.IdleSeconds);
+                else if (r.TimedOut) resp.Error = r.FriendlyError ?? CliText.T("Rimling.Cli.Err.Timeout", Name, spec.Profile.IdleSeconds);
                 else if (r.ProcessDied)
                 {
                     resp.Error = CliText.T("Rimling.Cli.Err.Crashed", Name);
@@ -455,21 +462,50 @@ namespace Rimling.Cli
 
         protected static LlmResponse Fail(string error) => new LlmResponse { Ok = false, Error = error, CostIsEstimate = true };
 
-        // Turn deadline measured from the last sign of progress (turn start, or the last tool call the CLI made through
-        // Rimling's MCP server, AutopilotState.Touch): a big model that thinks long but keeps working is not cut off.
-        // It pauses for player approval. Healthy work has no absolute lifetime; repeated unchanged
-        // tool results are detected separately from transport liveness.
+        // Turn watchdog. Liveness comes only from this turn's own signals: model progress on the CLI's stream (Touch)
+        // and tool calls bound to this turn's AgentTurn (AgentTurn.NoteActivity; calls from external MCP clients never
+        // count). A big model that thinks long but keeps working is not cut off by the idle limit, and repeated
+        // unchanged tool results are detected separately; the absolute backstop (EffortProfile.TurnBackstopSeconds)
+        // still ends a turn that never finishes. Time while a plan card waits for the player counts toward neither.
+        // Metered CLIs also re-check the spending caps during the turn, including an estimate of its own usage so far.
         public sealed class TurnClock
         {
+            const double BudgetCheckMs = 15000;
             readonly Stopwatch sw = Stopwatch.StartNew();
-            readonly double limitMs;
-            double lastProgressMs, lastCheckMs;
+            readonly double limitMs, backstopMs;
             readonly int repeatedLimit;
+            readonly AgentTurn turn;             // the Brain turn this CLI turn serves (null: not a Brain turn)
+            readonly string budgetPurpose;       // metered CLIs only; null = flat subscription (not capped)
+            readonly System.Collections.Generic.Dictionary<string, double> usageUsd = new System.Collections.Generic.Dictionary<string, double>();
+            double lastProgressMs, lastCheckMs, pausedMs, lastBudgetCheckMs, runningUsd;
             bool stagnationHint;
 
-            public TurnClock(int seconds, int repeated = 20) { limitMs = seconds * 1000.0; repeatedLimit = repeated; }
-            public void Touch() { lastProgressMs = sw.Elapsed.TotalMilliseconds; AutopilotState.Touch(); }
+            public TurnClock(EffortProfile profile, string budgetPurpose = null)
+            {
+                limitMs = profile.IdleSeconds * 1000.0;
+                backstopMs = profile.TurnBackstopSeconds * 1000.0;
+                repeatedLimit = profile.RepeatedRoundTolerance * 4;
+                turn = AgentTurnContext.Current;
+                this.budgetPurpose = budgetPurpose;
+            }
+            public void Touch() { lastProgressMs = sw.Elapsed.TotalMilliseconds; }
             public double ElapsedMs => sw.Elapsed.TotalMilliseconds;
+            public bool BackstopReached => StopReason == "backstop";
+            public string BudgetError { get; private set; }   // "budget_reached: …" when a cap ended the turn
+            public string StopReason { get; private set; }     // backstop | budget | repeated | idle (null: not expired)
+
+            // Metered CLIs: running cost estimate from the usage each streamed model message reports (per message id,
+            // so the repeated blocks of one message count once), at the same deliberately high rates as EstimateCost.
+            public void NoteUsage(JsonValue message)
+            {
+                var u = message?["usage"];
+                if (budgetPurpose == null || u == null || !u.IsObject) return;
+                string id = message.GetString("id") ?? ("#" + usageUsd.Count);
+                usageUsd[id] = EstimateUsd(u.GetInt("input_tokens") + u.GetInt("cache_creation_input_tokens"), u.GetInt("cache_read_input_tokens"), u.GetInt("output_tokens"));
+                double sum = 0;
+                foreach (var v in usageUsd.Values) sum += v;
+                runningUsd = sum;
+            }
 
             public bool Expired
             {
@@ -477,10 +513,16 @@ namespace Rimling.Cli
                 {
                     double now = sw.Elapsed.TotalMilliseconds;
                     bool waitingForPlayer = PlanPending();
-                    if (waitingForPlayer) lastProgressMs += now - lastCheckMs;
+                    if (waitingForPlayer) { lastProgressMs += now - lastCheckMs; pausedMs += now - lastCheckMs; }
                     lastCheckMs = now;
                     if (waitingForPlayer) return false;
-                    var turn = AgentTurnContext.Current;
+                    if (now - pausedMs > backstopMs) { StopReason = "backstop"; return true; }
+                    if (budgetPurpose != null && now - lastBudgetCheckMs >= BudgetCheckMs)
+                    {
+                        lastBudgetCheckMs = now;
+                        var llm = Rimling.Llm.LlmService.Instance;
+                        if (llm != null && !llm.CheckBudget(budgetPurpose, runningUsd, out string budget)) { BudgetError = budget; StopReason = "budget"; return true; }
+                    }
                     int repeats = turn?.ConsecutiveRepeatedCalls ?? 0;
                     if (repeats >= repeatedLimit && !stagnationHint)
                     {
@@ -488,9 +530,12 @@ namespace Rimling.Cli
                         turn.RequestHint("[NO NEW EVIDENCE] Identical tool calls returned unchanged results repeatedly. Change the approach, record a blocker/wait condition in colony_tasks, or finish. Do not mutate merely to keep the turn alive.");
                     }
                     if (repeats == 0) stagnationHint = false;
-                    if (repeats >= repeatedLimit * 2) return true;
-                    double idle = Math.Min(now - lastProgressMs, AutopilotState.MsSinceActivity);
-                    return idle > limitMs;
+                    if (repeats >= repeatedLimit * 2) { StopReason = "repeated"; return true; }
+                    double idle = now - lastProgressMs;
+                    if (turn != null) idle = Math.Min(idle, turn.MsSinceActivity);
+                    if (idle <= limitMs) return false;
+                    StopReason = "idle";
+                    return true;
                 }
             }
 

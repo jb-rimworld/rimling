@@ -11,8 +11,11 @@ Never overwrite a running user's save or launch RimWorld outside Steam to test.
   takes precedence when present. API provider context/output limits are real limits,
   not values to guess from a model's display name.
 - `Brain/AgentLoop.cs` owns iterative API calls; CLI adapters own native sessions.
-  Healthy Autopilot turns have no fixed total action/round/wall-time quota. Cancellation,
-  financial caps, provider ceilings, inactivity and observed repetition still stop work.
+  Healthy Autopilot turns have no fixed total action/round quota. Cancellation,
+  financial caps (metered CLIs re-check them mid-turn), provider ceilings, inactivity of the
+  turn itself (never global MCP traffic) and observed repetition still stop work; every CLI
+  turn has a generous backstop (`EffortProfile.TurnBackstopSeconds`) and Defence turns keep
+  a short deadline, so a danger hold cannot outlive `DangerHoldTurnLimitSeconds`.
 - `ContextBudget` keeps the original task and complete open call/result pairs; large
   old public results are archived through `ToolResultPages`. Never silently truncate JSON.
 - `GameComponent_Rimling` persists save lineage, operation/event ledgers and native

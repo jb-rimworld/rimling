@@ -10,6 +10,9 @@ namespace Rimling.Core
         public int OutputTokens { get; private set; }
         public int ContextTokens { get; private set; }
         public int IdleSeconds { get; private set; }
+        // Absolute backstop for one CLI turn (time a plan card waits for the player does not count). Generous on
+        // purpose: it only ends turns that stay busy without finishing, e.g. a stream that keeps ticking forever.
+        public int TurnBackstopSeconds => Math.Max(900, 4 * IdleSeconds);
         public int RepeatedRoundTolerance { get; private set; }
         public int HistoryCharacters { get; private set; }
         public int HistoryTurns => Math.Min(120, HistoryCharacters / 1000);

@@ -76,6 +76,17 @@ static class Tests
         Check(calls == results, "no orphaned tool call/result pairs after compaction");
         var tooBig = new LlmRequest { ProtectedMessageCount = 2, Messages = new List<LlmMessage> { LlmMessage.System("rules"), LlmMessage.User(new string('z', 100000)) } };
         Check(!ContextBudget.Prepare(tooBig, 8000, 2000, out var error) && error.StartsWith("context_limit") && tooBig.Messages[1].Content.Length == 100000, "oversized protected input fails explicitly without silent deletion");
+        var softTarget = new LlmRequest { ReasoningEffort = "low", ProtectedMessageCount = 2, Messages = new List<LlmMessage> { LlmMessage.System("rules"), LlmMessage.User(new string('z', 100000)) } };
+        Check(ContextBudget.Prepare(softTarget, 200000, 4096, out var softError) && softError == null && softTarget.Messages[1].Content.Length == 100000, "effort context target is soft: protected input above it still fits the real window");
+        Check(ContextBudget.Prepare(softTarget, 0, 4096, out _), "unknown provider window adds no Rimling-side hard ceiling");
+        Check(EffortProfile.For("low").TurnBackstopSeconds == 900 && EffortProfile.For("max").TurnBackstopSeconds == 4 * EffortProfile.For("max").IdleSeconds, "CLI turn backstop is max(900 s, 4x idle)");
+        foreach (var level in new[] { "low", "medium", "high", "max" })
+            Check(EffortProfile.For(level).TurnBackstopSeconds > EffortProfile.For(level).IdleSeconds, "backstop exceeds idle limit at " + level);
+        var busyTurn = new AgentTurn(ToolCaller.Autopilot, AgentTurnPolicy.Full, 5);
+        var silentTurn = new AgentTurn(ToolCaller.Autopilot, AgentTurnPolicy.Full, 5);
+        Thread.Sleep(80);
+        busyTurn.NoteActivity();
+        Check(busyTurn.MsSinceActivity < 60 && silentTurn.MsSinceActivity >= 70, "turn liveness is per turn: another turn's (or client's) tool calls never refresh a silent turn");
         string replay = CliPrompt.ComposeTurn("new", null, new List<LlmMessage> { LlmMessage.User(new string('a', 3000)), LlmMessage.Assistant(new string('b', 3000)) }, "", EffortProfile.For("high"));
         Check(replay.Contains(new string('a', 3000)) && replay.Contains(new string('b', 3000)), "fresh CLI replay no longer clips every message to 500 chars");
         string oversizeReplay = CliPrompt.ComposeTurn("Latest request stays intact", null, new List<LlmMessage> { LlmMessage.User(new string('z', 20000)) }, "", EffortProfile.For("low"));

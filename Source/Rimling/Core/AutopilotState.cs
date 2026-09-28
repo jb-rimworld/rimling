@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Threading;
 
 namespace Rimling.Core
 {
@@ -167,14 +165,6 @@ namespace Rimling.Core
                 return false;
             }
         }
-
-        // ---------- activity pulse ----------
-        // Every tool call (in-process or through MCP) counts as progress of the running model turn: CLI turn deadlines
-        // are measured from the last activity instead of the turn start, so a big model working through many tool calls
-        // is not cut off after a fixed time. Any thread.
-        static readonly Stopwatch clock = Stopwatch.StartNew();
-        static long lastActivityMs;
-        public static void Touch() => Interlocked.Exchange(ref lastActivityMs, clock.ElapsedMilliseconds);
-        public static double MsSinceActivity => clock.ElapsedMilliseconds - Interlocked.Read(ref lastActivityMs);
+        // Turn liveness is per turn (AgentTurn.NoteActivity), never a global pulse that any MCP client could keep fresh.
     }
 }

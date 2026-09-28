@@ -56,6 +56,7 @@
   <Rimling.Cli.Err.Crashed>{0} stopped unexpectedly. Rimling will restart it with your next message.</Rimling.Cli.Err.Crashed>
   <Rimling.Cli.Err.Backoff>{0} keeps stopping. Rimling will try again in {1} seconds.</Rimling.Cli.Err.Backoff>
   <Rimling.Cli.Err.Timeout>{0} made no progress for more than {1} seconds (no answer and no tool call), so the turn was stopped.</Rimling.Cli.Err.Timeout>
+  <Rimling.Cli.Err.TurnLimit>{0} worked on this turn for more than {1} minutes without finishing, so the turn was stopped.</Rimling.Cli.Err.TurnLimit>
   <Rimling.Cli.Err.Cancelled>Cancelled.</Rimling.Cli.Err.Cancelled>
   <Rimling.Cli.Err.Busy>{0} is still busy with the previous message.</Rimling.Cli.Err.Busy>
   <Rimling.Cli.Err.NotSignedIn>{0} isn't signed in. Open Rimling's settings and click “Log in”.</Rimling.Cli.Err.NotSignedIn>

@@ -83,7 +83,15 @@ namespace Rimling.Core
             MaxActions = maxActions <= 0 ? int.MaxValue : maxActions;
             if (allowedMutations != null) AllowedMutations = new HashSet<string>(allowedMutations, StringComparer.Ordinal);
             TierCap = tierCap;
+            NoteActivity();
         }
+
+        // Liveness of THIS turn only (start, and every tool call bound to it); calls from external MCP clients never
+        // count, so a driver polling get_overview cannot keep a silent CLI turn alive. Any thread.
+        static readonly System.Diagnostics.Stopwatch activityClock = System.Diagnostics.Stopwatch.StartNew();
+        long lastActivityMs;
+        public void NoteActivity() => Interlocked.Exchange(ref lastActivityMs, activityClock.ElapsedMilliseconds);
+        public double MsSinceActivity => activityClock.ElapsedMilliseconds - Interlocked.Read(ref lastActivityMs);
 
         public bool AllowsMutation(string tool) => AllowedMutations != null && tool != null && AllowedMutations.Contains(tool);
 

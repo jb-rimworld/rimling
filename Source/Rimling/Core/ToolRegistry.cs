@@ -230,7 +230,7 @@ namespace Rimling.Core
 
         static ToolResult InvokeResolved(string name, JsonValue args, ToolContext ctx)
         {
-            AutopilotState.Touch();
+            ctx?.Turn?.NoteActivity();   // liveness of the calling turn only (CLI turn watchdog)
             ctx = ctx ?? new ToolContext();
             var prevCap = ambientCap;
             ambientCap = Stricter(prevCap, ctx.Turn?.TierCap);
@@ -352,7 +352,7 @@ namespace Rimling.Core
 
         static ToolResult InvokeFromWorkerResolved(string name, JsonValue args, ToolContext ctx, int timeoutMs)
         {
-            AutopilotState.Touch();
+            ctx?.Turn?.NoteActivity();
             var def = Get(name)?.ForCall(args);
             if (def != null && def.ExecuteWorker != null && !(ctx != null && ctx.DryRun && def.Mutates))
             {

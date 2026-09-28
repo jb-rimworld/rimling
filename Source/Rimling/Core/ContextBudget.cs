@@ -40,14 +40,18 @@ namespace Rimling.Core
             return n;
         }
 
+        // The effort profile's ContextTokens is a soft target: older exchanges are compacted toward it, but input
+        // that cannot shrink further (protected task/history plus the newest exchanges) is only refused when it
+        // exceeds the model's real input window (hard limit; unknown window = no Rimling-side ceiling). aggressive:
+        // the provider reported an overflow, so half the current input becomes the hard limit as well.
         public static bool Prepare(LlmRequest req, int contextLength, int outputTokens, out string error, bool aggressive = false)
         {
             error = null;
             var profile = EffortProfile.For(req.ReasoningEffort);
-            int target = profile.ContextTokens;
-            if (contextLength > 0) target = Math.Min(target, Math.Max(512, contextLength - outputTokens - Math.Max(2048, contextLength / 10)));
-            target -= ToolTokens(req.Tools);
-            if (aggressive) target = Math.Min(target, EstimateMessages(req.Messages) / 2);
+            int tools = ToolTokens(req.Tools);
+            int hard = contextLength > 0 ? Math.Max(512, contextLength - outputTokens - Math.Max(2048, contextLength / 10)) - tools : int.MaxValue;
+            int target = Math.Min(profile.ContextTokens - tools, hard);
+            if (aggressive) hard = target = Math.Min(target, EstimateMessages(req.Messages) / 2);
             if (EstimateMessages(req.Messages) <= target) return true;
             var messages = req.Messages;
             int first = Math.Max(1, Math.Min(req.ProtectedMessageCount, messages.Count));
@@ -57,6 +61,7 @@ namespace Rimling.Core
                 if (messages[i].Role != "tool" && !UnansweredAt(messages, i)) cut = i;
             if (cut <= first)
             {
+                if (EstimateMessages(messages) <= hard) return true;
                 error = "context_limit: protected task and recent evidence exceed this model's input window; narrow the query or use a larger-context model. No task or pending tool result was discarded.";
                 return false;
             }
@@ -101,7 +106,7 @@ namespace Rimling.Core
                 summary.Set("omittedReceipts", Math.Max(0, receipts.Count - 8));
                 compact.Content = summary.ToJson();
             }
-            if (EstimateMessages(messages) <= target) return true;
+            if (EstimateMessages(messages) <= hard) return true;
             error = "context_limit: protected input and newest complete exchanges remain too large after evidence compaction; use narrower paginated results or a larger-context model.";
             return false;
         }

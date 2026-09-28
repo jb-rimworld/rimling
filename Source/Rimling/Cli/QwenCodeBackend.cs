@@ -252,6 +252,7 @@ namespace Rimling.Cli
                     {
                         var m = ev["message"];
                         model = m?.GetString("model") ?? model;
+                        clock.NoteUsage(m);
                         var content = m?["content"];
                         if (content != null && content.IsArray)
                             foreach (var b in content.Arr)

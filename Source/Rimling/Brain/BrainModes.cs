@@ -205,14 +205,17 @@ namespace Rimling.Brain
             catch (Exception e) { BrainLog.Exception("pause for defence", e); }
         }
 
+        // Hold age at which a still busy autopilot turn is stopped so the failsafe can release the paused game.
+        const double DangerHoldTurnLimitSeconds = 240;
+
         // MAIN THREAD, every slow update while an autopilot runs: keep the danger pause (mods or keys may unpause).
         void EnforceDangerPause(float dt)
         {
             if (!AutopilotState.DangerPauseHold) return;
             if (!AutopilotRunning) { AutopilotState.ReleaseDangerPause(); return; }
             // A finished/failed model turn is not evidence that the concrete halt reason disappeared. Keep the
-            // hold until a validated release. The 120-second path is a best-effort progress release when the model
-            // is free, not a hard wall-clock guarantee: an active turn retains its configured absolute deadline.
+            // hold until a validated release. The 120-second path is a progress release when the model is free; a
+            // busy turn gets one hint at 120 s and is stopped at DangerHoldTurnLimitSeconds, then the failsafe releases.
             holdReleaseCheck = 0f;
             try
             {
@@ -234,9 +237,12 @@ namespace Rimling.Brain
                         }
                         return;
                     }
-                    // A busy turn may extend beyond hold age 120 s, but it receives one explicit progress hint and
-                    // still ends at its existing absolute turn deadline. The following idle update then releases.
-                    if (held >= 120 && brain.Busy && slowDangerHintRevision != AutopilotState.DangerRevision)
+                    // A busy turn may extend beyond hold age 120 s, but it receives one explicit progress hint. It usually
+                    // ends at its own absolute deadline (Defence turns); at DangerHoldTurnLimitSeconds it is stopped here.
+                    // Only a hold Rimling can release itself (owned/event pause) stops the turn; otherwise every new turn
+                    // would be stopped while the pre-existing pause stays.
+                    bool overdue = held >= DangerHoldTurnLimitSeconds && (AutopilotState.OwnedPause || AutopilotState.EventPause);
+                    if (held >= 120 && brain.Busy && !overdue && slowDangerHintRevision != AutopilotState.DangerRevision)
                     {
                         slowDangerHintRevision = AutopilotState.DangerRevision;
                         brain.RequestActiveAutopilotHint("[DANGER PROGRESS] The hold is over 120 real seconds. Complete the current rescue/reload/movement decision from live evidence; resume when the halt reason is resolved and recheck the result. Do not claim a hard 120-second safety guarantee.");
@@ -244,9 +250,14 @@ namespace Rimling.Brain
                             .Set("afterHoldSeconds", Math.Round(held, 1)).Set("reason", why ?? "unresolved danger"));
                         return;
                     }
-                    // No model turn is working on the paused danger: release first at 120 s, otherwise ask once per
-                    // 45 s measured from this incident's hold start. Release and nudge never happen together.
-                    if (held >= 120 && !brain.Busy)
+                    int busyTurn = AutopilotState.ActiveTurnId;
+                    if (overdue && brain.Busy && brain.AbortActiveAutopilot("danger_hold_limit"))
+                        SessionLog.Write("danger_pause", o => o.Set("state", "turn_stopped").Set("revision", AutopilotState.DangerRevision)
+                            .Set("turn", busyTurn).Set("heldSeconds", Math.Round(held, 1)).Set("reason", why ?? "unresolved danger"));
+                    // No model turn is working on the paused danger (or it ran past the limit): release first at 120 s,
+                    // otherwise ask once per 45 s measured from this incident's hold start. Release and nudge never happen
+                    // together. Past the limit the release does not wait for a busy chat turn either.
+                    if (held >= 120 && (!brain.Busy || overdue))
                     {
                         int rev = AutopilotState.DangerRevision;
                         if (AutopilotState.ResumeWindow(rev, tm?.TicksGame ?? 0, "failsafe_resumed"))

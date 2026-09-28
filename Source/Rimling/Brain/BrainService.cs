@@ -145,9 +145,12 @@ namespace Rimling.Brain
             try { job.LocalTurn?.RevokeMutations(); job.AgentTurn?.RevokeMutations(); } catch { }
         }
 
-        internal void AbortActiveAutopilot()
+        internal bool AbortActiveAutopilot(string reason = null)
         {
-            if (active != null && active.Kind == TurnKind.Autopilot) AbortActiveWake();
+            if (active == null || active.Kind != TurnKind.Autopilot) return false;
+            if (reason != null) active.CancelReason = active.CancelReason ?? reason;
+            AbortActiveWake();
+            return true;
         }
 
         // Silently stops a running observation/random/autopilot turn (no chat entry).
@@ -322,9 +325,13 @@ namespace Rimling.Brain
                     job.Cycle = cycle;
                     if (cycle == BrainModes.Cycle.Defence && AutopilotState.DangerPauseHold) Modes.PrepareDefence();
                     job.DangerRevision = AutopilotState.DangerRevision;
-                    // Urgency affects scheduling and instructions, never the player's reasoning preference.
-                    job.ReasoningEffort = job.Effort.Level;
-                    job.DeadlineSeconds = 0; // a healthy turn continues; idle/progress watchdogs remain
+                    // Urgency affects scheduling and instructions, not the player's reasoning preference - except the tuned
+                    // quick (low effort) Defence answer while autopilotAdaptiveEffort is on (the default).
+                    bool defence = cycle == BrainModes.Cycle.Defence;
+                    job.ReasoningEffort = defence && (s == null || s.autopilotAdaptiveEffort) ? "low" : job.Effort.Level;
+                    // A healthy calm turn continues (idle/progress watchdogs and the CLI backstop remain). A Defence turn
+                    // keeps its short absolute deadline: the game stays paused while it thinks (EnforceDangerPause).
+                    job.DeadlineSeconds = defence ? Math.Max(60, Math.Min(s?.autopilotTurnSeconds ?? 300, 300)) : 0;
                     // Enough room to really play: a turn may make many changes (parallel tool calls), and taking stock or
                     // reviewing needs many reads first. Big reasoning models also need output room for their thinking.
                     job.MaxActions = int.MaxValue;

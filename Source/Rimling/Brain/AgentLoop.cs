@@ -191,7 +191,7 @@ namespace Rimling.Brain
                     progress |= NoteObservation(job, (unit.Call?.Name ?? "") + "\n" + ObservationFingerprint.Content(unit.Call?.ArgumentsJson ?? ""), unit.ModelResult ?? "");
                 job.RepeatedRounds = progress ? 0 : job.RepeatedRounds + 1;
                 if (job.RepeatedRounds >= (job.Effort ?? EffortProfile.For("medium")).RepeatedRoundTolerance)
-                    return FinalWithoutTools(job, "Repeated identical tool calls returned unchanged results. Stop this unproductive loop. Record the concrete blocker or wait condition; do not claim that unfinished work is complete.");
+                    return FinalWithoutTools(job, "Repeated identical tool calls returned unchanged results. Stop this unproductive loop. No tools are available now: name the concrete blocker or wait condition in your reply so a later turn can record it in colony_tasks; do not claim it is recorded, and do not claim that unfinished work is complete.");
             }
         }
 

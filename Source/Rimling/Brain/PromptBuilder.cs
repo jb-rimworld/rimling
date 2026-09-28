@@ -586,21 +586,27 @@ namespace Rimling.Brain
             catch (Exception e) { BrainLog.Exception("ctx alerts", e); }
         }
 
-        // Used when a turn must end without further tool use (declined plan, round limit).
+        // Used when a turn must end without further tool use (declined plan, round limit, stagnation). Long turns keep
+        // their newest calls: the budget is filled from the end, older calls are summarised as a count.
         public static string ToolLogSummary(TurnJob job, string instruction)
         {
             var sb = new StringBuilder();
             if (job.Trace.Count > 0)
             {
                 sb.Append("[TOOL LOG of this turn]\n");
-                int budget = 9000;
-                foreach (var t in job.Trace)
+                int budget = 9000, first = job.Trace.Count;
+                var lines = new List<string>();
+                while (first > 0)
                 {
+                    var t = job.Trace[first - 1];
                     string line = "- " + t.Tool + " " + t.Args + " -> " + t.Result + "\n";
-                    if (line.Length > budget) { sb.Append("- ...\n"); break; }
+                    if (line.Length > budget) break;
                     budget -= line.Length;
-                    sb.Append(line);
+                    lines.Add(line);
+                    first--;
                 }
+                if (first > 0) sb.Append("- ... (" + first + " earlier call(s) omitted)\n");
+                for (int i = lines.Count - 1; i >= 0; i--) sb.Append(lines[i]);
                 sb.Append("[/TOOL LOG]\n");
             }
             sb.Append(instruction);
