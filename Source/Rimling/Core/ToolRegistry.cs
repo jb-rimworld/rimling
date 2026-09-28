@@ -214,6 +214,7 @@ namespace Rimling.Core
                             result.Text += " Outcome check: inspect the affected state once; change approach or record the blocker. Do not repeat unchanged failures or add unrelated tasks.";
                     }
                     if (!result.Ok || !result.Changed) ctx.Turn.NoProgressCalls++;
+                    AppendPendingTurnHint(result, ctx.Turn);
                 }
                 LogCall(name, args?.ToJson(), result, ctx, clock.ElapsedMilliseconds);
                 return result;
@@ -320,6 +321,7 @@ namespace Rimling.Core
                 string wargs = SessionLog.Enabled ? args.ToJson() : null;
                 try { wr = def.ExecuteWorker(ctx, args) ?? ToolResult.Fail("failed", "Tool returned nothing."); }
                 catch (Exception e) { RLog.Exception("tool " + name, e); wr = ToolResult.Fail("failed", name + " failed: " + e.Message); }
+                AppendPendingTurnHint(wr, ctx.Turn);
                 LogCall(name, wargs, wr, ctx, wsw.ElapsedMilliseconds);
                 if (realMutation) ctx.Turn?.AfterMutation(def, wr);
                 if (def.Mutates && wr.Ok && wr.Changed)
@@ -356,6 +358,15 @@ namespace Rimling.Core
                 o.Set("args", SessionLog.Cap(RLog.Redact(args ?? ""), 4000)).Set("result", SessionLog.Cap(RLog.Redact(r.Text ?? ""), 6000));
                 if (r.Changes != null && r.Changes.Count > 0) o.Set("changes", SessionLog.Cap(string.Join(" | ", r.Changes.ToArray()), 2000));
             });
+        }
+
+        static void AppendPendingTurnHint(ToolResult result, AgentTurn turn)
+        {
+            if (result == null || turn == null) return;
+            string hint = turn.TakeHint();
+            if (string.IsNullOrEmpty(hint)) return;
+            result.Text = (result.Text ?? "") + " " + hint;
+            SessionLog.Write("turn_hint_delivered", o => o.Set("turn", turn.BrainTurnId).Set("hint", hint));
         }
 
         public static void RecordRejected(string name, JsonValue args, ToolResult result, ToolContext ctx)

@@ -61,6 +61,7 @@ namespace Rimling.Brain
         public int DangerRevision;
         public string ReasoningEffort;
         public string CancelReason;
+        public bool SlowHintQueued;
         public int DeadlineSeconds;
         public TurnKind Kind;
         public ToolCaller Caller = ToolCaller.Brain;

@@ -110,12 +110,10 @@ namespace Rimling.Tools.Colony
                 {
                     if (ctx.Turn != null && ctx.Turn.DangerRevision != AutopilotState.DangerRevision)
                         return ToolResult.Fail("stale_state", "A newer danger owns the pause. Recheck combat next turn.");
-                    bool readyPosition = Find.CurrentMap?.mapPawns.FreeColonistsSpawned.Any(p => p.Drafted && !p.Downed && !p.InMentalState &&
-                        !p.WorkTagIsDisabled(WorkTags.Violent) && p.equipment?.Primary != null && Rimling.Core.Compat.CombatExtendedAdapter.Ready(p)) ?? false;
-                    if ((ctx.Turn?.CombatOrders ?? 0) == 0 && !readyPosition)
-                        return ToolResult.Fail("blocked", "No accepted tactical orders or ready drafted fighter. Equip, position or retreat/rescue before opening a combat window.");
+                    if (!CombatOrderGuard.CanAdvance(Find.CurrentMap, out string why))
+                        return ToolResult.Fail("blocked", "Combat cannot advance safely yet: " + why);
                     speed = TimeSpeed.Normal;
-                    AutopilotState.ResumeWindow(ctx.Turn?.DangerRevision ?? AutopilotState.DangerRevision);
+                    AutopilotState.ResumeWindow(ctx.Turn?.DangerRevision ?? AutopilotState.DangerRevision, Find.TickManager?.TicksGame ?? 0);
                 }
                 else AutopilotState.ReleaseDangerPause();
             }

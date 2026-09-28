@@ -68,11 +68,11 @@ static class Checks
         AutopilotState.ResetDanger(); AutopilotState.HoldForDanger(); int old = AutopilotState.DangerRevision; AutopilotState.HoldForDanger();
         Check(!AutopilotState.ReleaseDangerPause(old) && AutopilotState.DangerPauseHold, "old defence cannot release newer pause");
         Check(!AutopilotState.ResumeWindow(old), "old defence cannot open a simulation window");
-        Check(AutopilotState.ResumeWindow(AutopilotState.DangerRevision) && !AutopilotState.DangerPauseHold && AutopilotState.CombatWindowUntil > 0, "current owner opens bounded window");
+        Check(AutopilotState.ResumeWindow(AutopilotState.DangerRevision, 100) && !AutopilotState.DangerPauseHold && AutopilotState.CombatRecheckAtTick == 1900, "current owner opens tick-bounded recheck window");
         AutopilotState.ResetDanger(); AutopilotState.HoldForDanger(true, false); Check(!AutopilotState.OwnedPause, "preexisting player pause not claimed");
         AutopilotState.PlayerTimeChanged(true); Check(!AutopilotState.ResumeWindow(AutopilotState.DangerRevision), "player pause blocks automatic resume");
         AutopilotState.PlayerTimeChanged(false); Check(!AutopilotState.PlayerPaused, "player resume restores autonomy");
-        AutopilotState.ResetDanger(); Check(!AutopilotState.DangerPauseHold && AutopilotState.CombatWindowUntil == 0, "reset clears hold and window");
+        AutopilotState.ResetDanger(); Check(!AutopilotState.DangerPauseHold && AutopilotState.CombatRecheckAtTick == 0, "reset clears hold and window");
         var good = await Wire(async r => { await Send(r, "data: " + Chunk("{\"content\":\"hello\"}", "\"stop\"") + "\n\ndata: [DONE]\n\n"); });
         Check(good.Ok && StrictJson.Parse(good.Body) != null, "real loopback HTTP SSE success");
         var heartbeat = await Wire(async r => { await Send(r, ": processing\n\n"); await Task.Delay(300); }, first: 100);

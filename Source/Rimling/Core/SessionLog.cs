@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text;
+using System.Threading;
 using Verse;
 
 namespace Rimling.Core
@@ -17,6 +18,10 @@ namespace Rimling.Core
         static readonly object gate = new object();
         static string dir, path;
         static long written;
+        static int wikiCalls;
+        public static int WikiCalls => Volatile.Read(ref wikiCalls);
+        public static int CountWikiCall() => Interlocked.Increment(ref wikiCalls);
+        public static void ResetRunCounters() => Interlocked.Exchange(ref wikiCalls, 0);
 
         public static bool Enabled
         {

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using Verse;
 
 namespace Rimling.Brain
@@ -313,10 +314,10 @@ namespace Rimling.Brain
                     job.Caller = ToolCaller.Autopilot;
                     job.Policy = ToolPolicy.Full;
                     job.Cycle = cycle;
-                    if (cycle == BrainModes.Cycle.Defence) Modes.PrepareDefence();
+                    if (cycle == BrainModes.Cycle.Defence && AutopilotState.DangerPauseHold) Modes.PrepareDefence();
                     job.DangerRevision = AutopilotState.DangerRevision;
                     job.ReasoningEffort = (s != null && !s.autopilotAdaptiveEffort) ? null : cycle == BrainModes.Cycle.Defence || cycle == BrainModes.Cycle.Orientation ? "low" : "medium";
-                    job.DeadlineSeconds = Math.Max(60, Math.Min(s?.autopilotTurnSeconds ?? 300, cycle == BrainModes.Cycle.Defence ? 180 : 600));
+                    job.DeadlineSeconds = Math.Max(60, Math.Min(s?.autopilotTurnSeconds ?? 300, 300));
                     // Enough room to really play: a turn may make many changes (parallel tool calls), and taking stock or
                     // reviewing needs many reads first. Big reasoning models also need output room for their thinking.
                     job.MaxActions = cycle == BrainModes.Cycle.Orientation || cycle == BrainModes.Cycle.Review ? 45 : 30;
@@ -431,6 +432,7 @@ namespace Rimling.Brain
         void Launch(TurnJob job)
         {
             active = job;
+            if (job.Kind == TurnKind.Autopilot) AutopilotState.SetActiveTurn(job.Id, job.Cycle.ToString());
             LogTurnStart(job);
             // In-process tool calls carry the job's rules to ToolRegistry (policy, action budget, tier cap) and tell
             // Brain tools that Rimling's own brain is calling (start_temporary_autopilot, secret_prank).
@@ -660,6 +662,7 @@ namespace Rimling.Brain
 
         void OnJobFinished(TurnJob job, TurnOutcome o)
         {
+            AutopilotState.ClearActiveTurn(job?.Id ?? 0);
             LogTurnEnd(job, o);
             EndAgentTurn(job);   // also drops the "do all of it" trust of this turn only (never a newer turn's)
             if (job.Kind == TurnKind.Autopilot && job.Cycle == BrainModes.Cycle.Defence && job == active)
@@ -835,19 +838,44 @@ namespace Rimling.Brain
         }
 
         bool resumedForOrientation;
-        // MAIN THREAD: the orientation turn made its first useful change -> resume a calm game that nobody paused on purpose.
+        string lastOrientationBlock;
+        // MAIN THREAD: take over the one setup/start pause present when autopilot was explicitly started. Later player
+        // pauses are never owned. A mature colony resumes immediately; a fresh start resumes after a real game action
+        // package and in every case no later than 30 real seconds when safe.
         internal void ResumeAfterFirstOrientationAction()
         {
             var job = active;
-            if (job == null || job.Kind != TurnKind.Autopilot || job.Cycle != BrainModes.Cycle.Orientation) { resumedForOrientation = false; return; }
+            if (job == null || job.Kind != TurnKind.Autopilot || job.Cycle != BrainModes.Cycle.Orientation) { resumedForOrientation = false; lastOrientationBlock = null; return; }
             if (resumedForOrientation) return;
-            if ((job.AgentTurn?.UsefulActions ?? job.LocalTurn?.UsefulActions ?? 0) == 0) return;
-            if (AutopilotState.PlayerPaused || AutopilotState.DangerPauseHold || CombatWatcher.AnyFight) return;
-            resumedForOrientation = true;
+            if (!AutopilotState.OrientationOwnsPause) return;
+            int useful = job.AgentTurn?.UsefulGameActions ?? job.LocalTurn?.UsefulGameActions ?? 0;
+            double now = PlanBroker.RealtimeApprox();
+            if (useful == 0 && now < AutopilotState.OrientationResumeDeadline) return;
+            string block = null;
             try
             {
                 var tm = Find.TickManager;
-                if (tm != null && tm.Paused) { tm.CurTimeSpeed = TimeSpeed.Normal; SessionLog.Write("orientation_resume", o => o.Set("turn", job.Id)); }
+                if (LongEventHandler.AnyEventNowOrWaiting || ToolRegistry.GameBusy()) block = "game_loading";
+                else if (AutopilotState.PlayerPaused) block = "player_pause";
+                else if (AutopilotState.DangerPauseHold || CombatWatcher.AnyFight) block = "acute_danger";
+                else if (tm == null) block = "no_tick_manager";
+                else if (GameCompat.ForcePaused(tm)) block = "blocking_dialog_or_game_state";
+                if (block != null)
+                {
+                    AutopilotState.SetOrientationBlock(block);
+                    if (block != lastOrientationBlock)
+                    {
+                        lastOrientationBlock = block;
+                        SessionLog.Write("orientation_resume_blocked", o => o.Set("turn", job.Id).Set("reason", block)
+                            .Set("usefulGameActions", useful).Set("deadlineReached", now >= AutopilotState.OrientationResumeDeadline));
+                    }
+                    return;
+                }
+                resumedForOrientation = true;
+                AutopilotState.FinishOrientationResume();
+                if (tm.Paused) tm.CurTimeSpeed = TimeSpeed.Normal;
+                SessionLog.Write("orientation_resume", o => o.Set("turn", job.Id).Set("reason", useful > 0 ? "useful_action_package" : "deadline")
+                    .Set("usefulGameActions", useful).Set("seconds", Math.Round(now - AutopilotState.OrientationStartedAt, 1)));
             }
             catch { }
         }
@@ -863,6 +891,16 @@ namespace Rimling.Brain
             {
                 active.CancelReason = "first_action_deadline";
                 active.LocalTurn?.RevokeMutations(); active.AgentTurn?.RevokeMutations(); active.Cts?.Cancel();
+            }
+            if (active?.Kind == TurnKind.Autopilot && active.Cycle == BrainModes.Cycle.Defence && !active.SlowHintQueued &&
+                !active.Token.IsCancellationRequested && (active.AgentTurn?.UsefulGameActions ?? active.LocalTurn?.UsefulGameActions ?? 0) == 0 &&
+                PlanBroker.RealtimeApprox() - active.StartedAt >= 120)
+            {
+                active.SlowHintQueued = true;
+                const string hint = "[DEFENCE CHECK] The game may continue under safe existing orders. Re-read the concrete halt reason before changing anything; do not restart valid jobs or claim a resolved danger without live evidence.";
+                active.LocalTurn?.RequestHint(hint);
+                active.AgentTurn?.RequestHint(hint);
+                SessionLog.Write("turn_hint_pending", o => o.Set("turn", active.Id).Set("cycle", "Defence").Set("afterSeconds", 120));
             }
             try { CombatWatcher.Poll(); } catch (Exception e) { BrainLog.Exception("combat watch", e); }
             try { Modes.SlowUpdate(); } catch (Exception e) { BrainLog.Exception("modes", e); }

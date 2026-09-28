@@ -35,6 +35,7 @@ namespace Rimling.Core
         public int DangerRevision;
         public int MapId = -1, GameGeneration = -1;
         public int UsefulActions;
+        public int UsefulGameActions;
         public int CombatOrders;
         public int FailedCalls;
         public int NoProgressCalls;
@@ -69,8 +70,14 @@ namespace Rimling.Core
 
         // Any thread. From now on the turn may only look and answer (e.g. its temporary autopilot ended mid-turn).
         volatile bool mutationsRevoked;
+        string pendingHint;
         public bool MutationsRevoked => mutationsRevoked;
         public void RevokeMutations() { mutationsRevoked = true; }
+        public void RequestHint(string text)
+        {
+            if (!string.IsNullOrEmpty(text)) Interlocked.CompareExchange(ref pendingHint, text, null);
+        }
+        public string TakeHint() => Interlocked.Exchange(ref pendingHint, null);
 
         // Any thread. Would the turn's policy allow a real (non-dry-run) change with this tool at all? null = yes.
         // apply_actions itself is only a container: its items are checked one by one.
@@ -123,7 +130,12 @@ namespace Rimling.Core
         {
             if (def == null || !def.Mutates || def.Name == BatchTool) return;
             if (result == null || !result.Ok || !result.Changed) Interlocked.Decrement(ref actionsDone);
-            else if (def.Name != "set_time_speed" && def.Name != "camera_focus" && def.Name != "highlight") Interlocked.Increment(ref UsefulActions);
+            else if (def.Name != "set_time_speed" && def.Name != "camera_focus" && def.Name != "highlight")
+            {
+                Interlocked.Increment(ref UsefulActions);
+                if (def.Name != "notebook" && def.Name != "schedule_wakeup" && def.Name != RememberTool && def.Name != "stop_temporary_autopilot")
+                    Interlocked.Increment(ref UsefulGameActions);
+            }
             if (result?.Ok == true && result.Changed && result.Status == "accepted" &&
                 (def.Name == "order_pawn" || def.Name == "attack" || def.Name == "move_to" || def.Name == "take_cover" || def.Name == "retreat_to"))
                 Interlocked.Increment(ref CombatOrders);

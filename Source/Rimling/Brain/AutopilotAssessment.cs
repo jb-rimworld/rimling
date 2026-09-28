@@ -22,6 +22,24 @@ namespace Rimling.Brain
         static int generation = -1;
         internal static void Reset() { previous.Clear(); generation = AgentTurnContext.GameGeneration; }
 
+        // A mature colony must not be treated like a fresh landing. This deliberately uses several independent
+        // live signals instead of the calendar alone: the mid-game test fixture has armed residents, power,
+        // growing zones and a workshop.
+        internal static bool IsEstablishedColony(Map map)
+        {
+            if (map == null) return false;
+            try
+            {
+                var pawns = map.mapPawns.FreeColonistsSpawned;
+                int armed = pawns.Count(p => p.equipment?.Primary != null);
+                bool workshop = map.listerBuildings.allBuildingsColonist.Any(b => b is Building_WorkTable);
+                bool powered = map.listerBuildings.allBuildingsColonist.Any(b => b.TryGetComp<CompPowerTrader>() != null);
+                bool fields = map.zoneManager.AllZones.Any(z => z is Zone_Growing);
+                return GenDate.DaysPassed >= 3 || (pawns.Count >= 4 && armed >= Math.Max(3, pawns.Count / 2) && workshop && powered && fields);
+            }
+            catch { return false; }
+        }
+
         // Once per turn, not per tool read. Concrete deltas drive a short check shared by CLI and API backends.
         public static string OutcomeCheck(Map map)
         {
