@@ -28,10 +28,18 @@ static class Tests
         Check(ToolCatalog.Resolve(ref tool,ref args)?.Error=="invalid_args","conflicting outer and inner map ids rejected");
         tool="invoke_tool";args=J("{\"tool\":\"apply_actions\",\"args\":{\"actions\":[{\"tool\":\"invoke_tool\",\"args\":{\"tool\":\"modify\",\"args\":{\"action\":\"configure\",\"ids\":[]}}}]}}");
         Check(ToolCatalog.Resolve(ref tool,ref args)==null && args["actions"][0].GetString("tool")=="modify","outer batch facade normalizes inner facade before approval classification");
+        tool="invoke_tool";args=J("{\"tool\":\"apply_actions\",\"args\":{\"actions\":{\"tool\":\"invoke_tool\",\"args\":{\"tool\":\"modify\",\"args\":{\"action\":\"configure\",\"ids\":[]}}}}}");
+        Check(ToolCatalog.Resolve(ref tool,ref args)==null && tool=="apply_actions" && args["actions"].IsArray && args["actions"][0].GetString("tool")=="modify" && !ToolCatalog.HasUnresolvedItem(args),"single-object batch item is unwrapped before approval classification");
+        tool="mcp__rimling__apply_actions";args=J("{\"actions\":[{\"tool\":\"mcp__rimling__modify\",\"args\":{\"action\":\"list\",\"ids\":[]}},{\"tool\":\"mcp__rimling__apply_actions\",\"args\":{\"actions\":[]}},{\"tool\":\"mcp__rimling__invoke_tool\",\"args\":{\"tool\":\"mcp__rimling__modify\",\"args\":{}}}]}");
+        Check(ToolCatalog.Resolve(ref tool,ref args)==null && tool=="apply_actions" && args["actions"][0].GetString("tool")=="modify" && args["actions"][1].GetString("tool")=="apply_actions" && args["actions"][2].GetString("tool")=="modify","aliased call and batch items resolve to canonical names for fair-play, nesting and approval checks");
+        Check(ToolCatalog.HasUnresolvedItem(J("{\"actions\":[{\"tool\":\"mcp__rimling__invoke_tool\",\"args\":{}}]}")) && !ToolCatalog.HasUnresolvedItem(args),"unresolved facade batch item detected as safety net");
         tool="invoke_tool";args=J("{\"tool\":\"invoke_tool\",\"args\":{}}");Check(ToolCatalog.Resolve(ref tool,ref args)?.Ok==false,"recursive facade rejected");
         tool="invoke_tool";args=J("{\"tool\":\"missing\",\"args\":{}}");Check(ToolCatalog.Resolve(ref tool,ref args)?.Ok==false,"unknown target rejected");
         tool="invoke_tool";args=J("{\"tool\":\"modify\",\"args\":{\"action\":\"list\",\"ids\":[]}}");ToolCatalog.Resolve(ref tool,ref args);
         Check(!ToolRegistry.Get(tool).ForCall(args).Mutates,"typed read action remains nonmutating through facade");
+        ToolRegistry.Register(new ToolDef{Name="set_bed_owner",Description="Assign a bed owner."}); ToolRegistry.Register(new ToolDef{Name="manage_storage_area",Description="Storage settings."});
+        var found=ToolRegistry.Get("discover_tools").Execute(new ToolContext(),J("{\"query\":\"assign a bed to a pawn\"}")).Data["tools"];
+        Check(found.Count==1 && found[0].GetString("tool")=="set_bed_owner","discover ranking ignores short/filler words and prefers whole name segments");
         for(int i=0;i<200;i++) ToolRegistry.Register(new ToolDef{Name="extra_"+i});
         Check(ToolCatalog.Compact(ToolRegistry.All).Count<=11 && !ToolCatalog.Compact(ToolRegistry.All).Any(t=>t.Name.StartsWith("extra_")),"internal growth does not inflate provider toolset");
 
@@ -70,7 +78,7 @@ namespace Rimling.Core
         static readonly Dictionary<string,ToolDef> defs=new();
         public static IEnumerable<ToolDef> All=>defs.Values;
         public static void Register(ToolDef d)=>defs[d.Name]=d;
-        public static ToolDef Get(string n)=>n!=null && defs.TryGetValue(n,out var d)?d:null;
+        public static ToolDef Get(string n){ if(n!=null && n.StartsWith("mcp__")){ int i=n.LastIndexOf("__"); if(i>4) n=n.Substring(i+2); } return n!=null && defs.TryGetValue(n,out var d)?d:null; }   // mirrors the CLI alias rule
         public static string SchemaWithReserved(ToolDef d)=>d.ParametersSchema;
         public static ToolScope CurrentScope()=>ToolScope.InGame;
         public static bool TierAllowed(ToolTier t,out string why){why=null;return true;}

@@ -62,7 +62,7 @@ namespace Rimling.Tools.Colony
             if (plan.Blockers.Count == 0)
             {
                 string id = Guid.NewGuid().ToString("N"); plan.Id=id; plan.Generation=AgentTurnContext.GameGeneration; plan.MapId=map.uniqueID; plan.Tick=Find.TickManager.TicksGame;
-                plan.Args=StrictJson.Parse(args.ToJson()); plan.Signature=ObservationFingerprint.Content(data.ToJson());
+                plan.Args=StrictJson.Parse(args.ToJson()); plan.Signature=Signature(plan); plan.MinQuality=data["quality"]?.GetDouble("min") ?? 0;
                 foreach (var key in plans.Where(kv => kv.Value.Generation != plan.Generation || plan.Tick-kv.Value.Tick>2500).Select(kv => kv.Key).ToList()) plans.Remove(key);
                 while(plans.Count>=64) plans.Remove(plans.OrderBy(kv => kv.Value.Tick).First().Key);
                 plans[id]=plan; data.Set("plan_id",id).Set("expires_after_ticks",2500);
@@ -90,10 +90,21 @@ namespace Rimling.Tools.Colony
         }
         sealed class RitualPlan
         {
-            public string Id,Signature; public int Generation,MapId,Tick; public JsonValue Args,Data;
+            public string Id,Signature; public int Generation,MapId,Tick; public double MinQuality; public JsonValue Args,Data;
             public Precept_Ritual Ritual; public TargetInfo Target; public RitualObligation Obligation; public NativePlan Native; public List<string> Blockers;
         }
         static readonly Dictionary<string,RitualPlan> plans = new Dictionary<string,RitualPlan>();
+        // Only stable, decision-relevant state: ritual, target, obligation, who takes part and blockers. repeat_penalty
+        // and the quality floats drift every tick; predicted quality is compared with a tolerance in Start instead.
+        static string Signature(RitualPlan plan)
+        {
+            var d=plan.Data; var sig=JsonValue.NewObject().Set("ritual",d.GetString("id")).Set("target",d.GetString("target"))
+                .Set("map_id",d.GetInt("map_id")).Set("obligation",plan.Obligation?.ID ?? -1);
+            string Ids(JsonValue list) => string.Join(",",(list?.Arr ?? new List<JsonValue>()).Select(x => x.AsString()).OrderBy(x => x,StringComparer.Ordinal));
+            foreach(var role in d["roles"]?.Arr ?? new List<JsonValue>()) sig.Set("role:" + role.GetString("id"),Ids(role["assigned"]));
+            sig.Set("spectators",Ids(d["spectators"])); sig["blockers"]=d["blockers"];
+            return ObservationFingerprint.Content(sig.ToJson());
+        }
         static RitualPlan BuildPlan(Map map,JsonValue args,out ToolResult error)
         {
             error=null; var matches=Rituals(map).Where(r => r.GetUniqueLoadID()==args.GetString("ritual") || r.def.defName==args.GetString("ritual")).ToList();
@@ -172,13 +183,15 @@ namespace Rimling.Tools.Colony
             if(!args.GetBool("accept_warning")) return ToolResult.Fail("blocked","Read plan participants, quality and consequences, then set accept_warning=true.");
             var current=BuildPlan(map,prior.Args,out var error); if(error!=null) return error;
             if(current.Blockers.Count>0) return ToolResult.Fail("blocked",string.Join("; ",current.Blockers)).WithData(current.Data);
-            if(ObservationFingerprint.Content(current.Data.ToJson())!=prior.Signature) return ToolResult.Fail("stale_state","Participants, quality or ritual state changed; plan and review again.").WithData(current.Data);
+            if(Signature(current)!=prior.Signature) return ToolResult.Fail("stale_state","Participants, target or ritual obligation changed; plan and review again.").WithData(current.Data);
+            if((current.Data["quality"]?.GetDouble("min") ?? 0)<prior.MinQuality-0.05) return ToolResult.Fail("stale_state","Predicted ritual quality dropped since the plan; plan and review again.").WithData(current.Data);
             plans.Remove(prior.Id);
             int before=Find.IdeoManager.GetActiveRituals(map).Count();
             current.Ritual.behavior.TryExecuteOn(current.Target,null,current.Ritual,current.Obligation,current.Native.Assignments,true);
-            bool started=Find.IdeoManager.GetActiveRituals(map).Count()>before;
-            var result=ToolResult.Success(started ? "Native ritual started. Track participants and eventual outcome; do not claim completion yet." : "Native ritual start was issued but no ongoing ritual was observed; inspect game state before retrying.",current.Data).WithChange("Issued normal ritual start: " + current.Ritual.Label);
-            result.Status=started ? "in_progress" : "accepted"; return result;
+            // The native start refuses silently (e.g. forced-role checks the plan could not run): no ritual, no change.
+            if(Find.IdeoManager.GetActiveRituals(map).Count()<=before) return ToolResult.Fail("blocked","Native ritual start did not create a ritual; plan again and check roles and blockers.").WithData(current.Data);
+            var result=ToolResult.Success("Native ritual started. Track participants and eventual outcome; do not claim completion yet.",current.Data).WithChange("Issued normal ritual start: " + current.Ritual.Label);
+            result.Status="in_progress"; return result;
         }
 #endif
     }

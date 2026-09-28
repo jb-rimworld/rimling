@@ -134,6 +134,8 @@ namespace Rimling.Mcp
             if (confirmRequested && (def.Name == AgentTurn.PrankTool || (def.Name == BatchTool && BatchHasTool(args, AgentTurn.PrankTool))))
                 r = ToolResult.Fail("not_allowed", "A secret prank cannot ask the player first (confirm). Ask openly with the normal tool instead, or skip it.");
             else if (missing != null) r = ToolResult.Fail("invalid_args", "Missing required argument(s): " + missing + ". See the tool's inputSchema.");
+            // An unresolved facade item would be classified as a read and skip the batch approval.
+            else if (def.Name == BatchTool && ToolCatalog.HasUnresolvedItem(args)) r = ToolResult.Fail("invalid_args", ToolCatalog.UnresolvedItemText);
             else
             {
                 try { r = Execute(def, args, agent, confirmRequested, originalTool, originalArgs) ?? ToolResult.Fail("failed", "The tool returned nothing."); }
