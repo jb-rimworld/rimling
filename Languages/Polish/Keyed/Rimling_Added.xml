@@ -118,4 +118,36 @@
   <Rimling.Colony.ChangeIdeoRole>{0}: rola {1} → {2}</Rimling.Colony.ChangeIdeoRole>
   <Rimling.UI.Adv.SessionLog>Szczegółowy dziennik sesji (każda tura, prompt, wywołanie narzędzia i wynik)</Rimling.UI.Adv.SessionLog>
   <Rimling.UI.Adv.SessionLogTip>Zapisuje jeden plik JSONL na sesję gry do {0}, aby przeanalizować, jak gra Rimling. Zawiera teksty z gry i wiadomości modelu, nigdy klucze. Długie sesje tworzą duże pliki (nowy plik zaczyna się po 50 MB).</Rimling.UI.Adv.SessionLogTip>
+  <Rimling.Auto3.OrderPreview>Rozkaz {0}: {1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>Rozkaz dla {0}: {1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>Anuluj aktywny rozkaz</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>Rozkaz dla {0} został anulowany</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>Wróć do menu głównego (niezapisany postęp zostanie utracony)</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>Zażądano powrotu do menu głównego</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>Stwórz lub zaktualizuj zestaw CE {0}</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>Wybór w konfiguracji: {0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>Wyposaż</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>Załóż ubranie</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>Ratuj</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>Opatrz</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>Priorytetyzuj pracę</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>Weź amunicję</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>Przeładuj</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>Sprawdź rozkaz</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>Anuluj rozkaz</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>Rozkaz bojowy dla {0} zatrzymany z powodu limitu zdrowia lub obszaru.</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>Przypisz {0} do {1}</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>Usuń przypisanie łóżka dla {0}</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>Łóżko dla {0}: {1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>Usunięto przypisanie łóżka dla {0}</Rimling.Auto3.BedUnassigned>
+  <Rimling.Research.NextQueued>Następne w kolejce badań Rimlinga: {0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>Kolejka badań (Shift+klik na projekt, maks. {0}):</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>(pusta)</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>Kolejka badań: {0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>Ustaw kolejkę badań</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>Zamknięto {0} list(ów)</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>Badania (zawsze aktywne, również bez autopilota)</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>Badania ukończone: list zamiast pauzującego okna</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>Gdy nic nie jest badane: automatycznie rozpocznij najtańszy projekt</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>Kolejka badań za pomocą Shift+klik w zakładce Badań (do 5)</Rimling.UI.Behaviour.ResearchQueueUi>
 </LanguageData>

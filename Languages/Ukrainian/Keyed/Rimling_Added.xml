@@ -118,4 +118,36 @@
   <Rimling.Colony.ChangeIdeoRole>{0}: роль {1} → {2}</Rimling.Colony.ChangeIdeoRole>
   <Rimling.UI.Adv.SessionLog>Детальний журнал сесії (кожен хід, промпт, виклик інструменту та результат)</Rimling.UI.Adv.SessionLog>
   <Rimling.UI.Adv.SessionLogTip>Записує один файл JSONL за кожну ігрову сесію до {0}, щоб аналізувати, як грає Rimling. Містить ігрові тексти та повідомлення моделі, але ніколи — ключі. Тривалі сесії створюють великі файли (новий файл починається після 50 МБ).</Rimling.UI.Adv.SessionLogTip>
+  <Rimling.Auto3.OrderPreview>Наказ {0}: {1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>Наказ для {0}: {1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>Скасувати активний наказ</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>Наказ для {0} скасовано</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>Повернутися до головного меню (незбережений прогрес буде втрачено)</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>Запит на повернення до головного меню</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>Створити або оновити спорядження CE {0}</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>Вибір у налаштуваннях: {0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>Екіпірувати</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>Одягти</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>Врятувати</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>Лікувати</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>Пріоритезувати роботу</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>Взяти боєприпаси</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>Перезарядити</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>Перевірити наказ</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>Скасувати наказ</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>Бойовий наказ для {0} зупинено через стан здоров'я або обмеження зони.</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>Призначити {0} до {1}</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>Скасувати призначення ліжка для {0}</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>Ліжко для {0}: {1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>Призначення ліжка для {0} скасовано</Rimling.Auto3.BedUnassigned>
+  <Rimling.Research.NextQueued>Наступне в черзі досліджень Rimling: {0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>Черга досліджень (Shift+клік по проєкту, макс. {0}):</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>(порожньо)</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>Черга досліджень: {0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>Встановити чергу досліджень</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>Закрито {0} лист(ів)</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>Дослідження (завжди активні, навіть без автопілота)</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>Дослідження завершено: лист замість вікна з паузою</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>Нічого не досліджується: автоматично починати найдешевший проєкт</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>Черга досліджень через Shift+клік у вкладці «Дослідження» (до 5)</Rimling.UI.Behaviour.ResearchQueueUi>
 </LanguageData>

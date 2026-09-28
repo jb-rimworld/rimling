@@ -118,4 +118,36 @@
   <Rimling.Colony.ChangeIdeoRole>{0}: роль {1} → {2}</Rimling.Colony.ChangeIdeoRole>
   <Rimling.UI.Adv.SessionLog>Подробный журнал сессии (каждый ход, промпт, вызов инструмента и результат)</Rimling.UI.Adv.SessionLog>
   <Rimling.UI.Adv.SessionLogTip>Записывает по одному JSONL-файлу за игровую сессию в {0}, чтобы анализировать, как играет Rimling. Содержит игровые тексты и сообщения модели, но никогда — ключи. Долгие сессии создают большие файлы (новый файл начинается после 50 МБ).</Rimling.UI.Adv.SessionLogTip>
+  <Rimling.Auto3.OrderPreview>Приказ {0}: {1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>Приказ для {0}: {1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>Отменить текущий приказ</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>Приказ для {0} отменён</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>Вернуться в главное меню (несохранённый прогресс будет потерян)</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>Запрошен возврат в главное меню</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>Создать или обновить набор снаряжения CE {0}</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>Выбор при настройке: {0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>Экипировать</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>Надеть одежду</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>Спасти</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>Лечить</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>Приоритетная работа</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>Взять боеприпасы</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>Перезарядить</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>Проверить приказ</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>Отменить приказ</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>Боевой приказ для {0} остановлен из-за предела здоровья или зоны.</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>Назначить {0} кровать {1}</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>Убрать назначение кровати для {0}</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>Кровать для {0}: {1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>Назначение кровати для {0} снято</Rimling.Auto3.BedUnassigned>
+  <Rimling.Research.NextQueued>Следующее в очереди исследований Rimling: {0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>Очередь исследований (Shift+клик по проекту, макс. {0}):</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>(пусто)</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>Очередь исследований: {0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>Задать очередь исследований</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>Закрыто писем: {0}</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>Исследования (всегда включено, даже без автопилота)</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>Исследование завершено: письмо вместо окна с паузой</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>Ничего не исследуется: автоматически начинать самый дешёвый проект</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>Очередь исследований через Shift+клик во вкладке исследований (до 5)</Rimling.UI.Behaviour.ResearchQueueUi>
 </LanguageData>

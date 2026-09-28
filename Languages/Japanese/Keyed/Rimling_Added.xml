@@ -118,4 +118,36 @@
   <Rimling.Colony.ChangeIdeoRole>{0}: 役職 {1} → {2}</Rimling.Colony.ChangeIdeoRole>
   <Rimling.UI.Adv.SessionLog>詳細なセッションログ（全ターン、プロンプト、ツール呼び出しと結果）</Rimling.UI.Adv.SessionLog>
   <Rimling.UI.Adv.SessionLogTip>Rimlingがどうプレイしているかを分析するために、ゲームセッションごとに1つのJSONLファイルを{0}に書き出すよ。ゲーム内のテキストやモデルのメッセージが含まれるけど、APIキーは絶対に含まれないよ。長時間のセッションではファイルが大きくなるよ（50 MBを超えると新しいファイルに切り替わるよ）。</Rimling.UI.Adv.SessionLogTip>
+  <Rimling.Auto3.OrderPreview>指示 {0}: {1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>{0}への指示: {1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>実行中の指示をキャンセル</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>{0}への指示をキャンセルしたよ</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>メインメニューに戻る（保存していない進行状況は失われるよ）</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>メインメニューへの復帰を要求</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>CE装備セット {0} を作成または更新</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>新規ゲーム設定の選択: {0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>装備</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>衣服を着用</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>救助</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>手当て</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>作業を優先</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>弾薬を拾う</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>リロード</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>指示を確認</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>指示をキャンセル</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>{0}の戦闘指示は、体力や活動エリアの限界により停止したよ。</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>{0}を{1}に割り当てる</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>{0}のベッド割り当てを解除する</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>{0}のベッド: {1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>{0}のベッド割り当てを解除したよ</Rimling.Auto3.BedUnassigned>
+  <Rimling.Research.NextQueued>Rimlingの研究キューの次: {0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>研究キュー (Shift+クリックでプロジェクト追加、最大{0}件):</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>(空)</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>研究キュー: {0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>研究キューを設定</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>{0}件の通知を閉じたよ</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>研究 (オートパイロット無効時も含め常時有効)</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>研究完了時: 一時停止ウィンドウの代わりに通知を表示</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>何も研究していない時: コストが最も低いプロジェクトを自動で開始</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>研究タブでShift+クリックによる研究キュー (最大5件)</Rimling.UI.Behaviour.ResearchQueueUi>
 </LanguageData>

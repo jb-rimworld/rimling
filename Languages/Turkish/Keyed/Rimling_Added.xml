@@ -118,4 +118,36 @@
   <Rimling.Colony.ChangeIdeoRole>{0}: rol {1} → {2}</Rimling.Colony.ChangeIdeoRole>
   <Rimling.UI.Adv.SessionLog>Ayrıntılı oturum günlüğü (her tur, istem, araç çağrısı ve sonuç)</Rimling.UI.Adv.SessionLog>
   <Rimling.UI.Adv.SessionLogTip>Rimling'in nasıl oynadığını analiz etmek için her oyun oturumu başına {0} konumuna bir JSONL dosyası yazar. Oyun metinlerini ve modelin mesajlarını içerir, asla anahtarları içermez. Uzun oturumlar büyük dosyalar oluşturur (50 MB'tan sonra yeni bir dosya başlar).</Rimling.UI.Adv.SessionLogTip>
+  <Rimling.Auto3.OrderPreview>Emir {0}: {1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>{0} için emir: {1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>Aktif emri iptal et</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>{0} için emir iptal edildi</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>Ana menüye dön (kaydedilmemiş ilerleme kaybolacak)</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>Ana menüye dönüş istendi</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>CE teçhizatı {0} oluştur veya güncelle</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>Kurulum seçimi: {0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>Kuşan</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>Giysi giy</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>Kurtar</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>Tedavi et</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>İşe öncelik ver</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>Mühimmat al</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>Doldur</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>Emri kontrol et</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>Emri iptal et</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>{0} için savaş emri sağlık veya bölge sınırında durduruldu.</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>{0} kişisini {1} yatağına ata</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>{0} için yatak atamasını kaldır</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>{0} için yatak: {1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>{0} için yatak ataması kaldırıldı</Rimling.Auto3.BedUnassigned>
+  <Rimling.Research.NextQueued>Rimling'in araştırma kuyruğundaki sıradaki: {0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>Araştırma kuyruğu (Projeye Shift+tıkla, en fazla {0}):</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>(boş)</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>Araştırma kuyruğu: {0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>Araştırma kuyruğunu belirle</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>{0} mektup kapatıldı</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>Araştırma (her zaman açık, otopilot olmadan da)</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>Araştırma tamamlandı: oyunu durduran pencere yerine mektup</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>Hiçbir şey araştırılmıyorken: en ucuz projeyi otomatik olarak başlat</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>Araştırma sekmesinde Shift+tıkla araştırma kuyruğu (en fazla 5)</Rimling.UI.Behaviour.ResearchQueueUi>
 </LanguageData>

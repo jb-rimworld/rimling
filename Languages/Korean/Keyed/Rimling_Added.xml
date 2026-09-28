@@ -118,4 +118,36 @@
   <Rimling.Colony.ChangeIdeoRole>{0}: 역할 {1} → {2}</Rimling.Colony.ChangeIdeoRole>
   <Rimling.UI.Adv.SessionLog>상세 세션 로그 (모든 턴, 프롬프트, 도구 호출과 결과)</Rimling.UI.Adv.SessionLog>
   <Rimling.UI.Adv.SessionLogTip>Rimling이 어떻게 플레이하는지 분석할 수 있도록 게임 세션마다 {0}에 JSONL 파일을 하나씩 기록해. 게임 텍스트와 모델의 메시지가 포함되며, 키는 절대 포함되지 않아. 세션이 길어지면 파일이 커져 (50MB가 넘으면 새 파일이 시작돼).</Rimling.UI.Adv.SessionLogTip>
+  <Rimling.Auto3.OrderPreview>명령 {0}: {1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>{0}의 명령: {1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>진행 중인 명령 취소</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>{0}의 명령 취소됨</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>메인 메뉴로 돌아가기 (저장되지 않은 진행 상황은 사라져)</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>메인 메뉴 복귀 요청됨</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>CE 군장 {0} 생성 또는 변경</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>시작 설정 선택: {0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>장착</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>의류 착용</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>구조</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>치료</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>작업 우선순위 지정</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>탄약 챙기기</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>재장전</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>명령 확인</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>명령 취소</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>{0}의 전투 명령이 건강 또는 구역 한계에 도달해 중단되었어.</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>{0}을(를) {1} 침대에 배정</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>{0}의 침대 배정 해제</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>{0}의 침대: {1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>{0}의 침대 배정 해제됨</Rimling.Auto3.BedUnassigned>
+  <Rimling.Research.NextQueued>Rimling의 다음 연구 대기열: {0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>연구 대기열 (프로젝트 Shift+클릭, 최대 {0}개):</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>(비어 있음)</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>연구 대기열: {0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>연구 대기열 설정</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>편지 {0}개 닫음</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>연구 (자동 조종 없이도 항상 켜짐)</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>연구 완료: 일시정지 창 대신 편지로 알림</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>연구 중인 항목 없음: 가장 저렴한 프로젝트 자동 시작</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>연구 탭에서 Shift+클릭으로 연구 대기열 추가 (최대 5개)</Rimling.UI.Behaviour.ResearchQueueUi>
 </LanguageData>

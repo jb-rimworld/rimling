@@ -118,4 +118,36 @@
   <Rimling.Colony.ChangeIdeoRole>{0}：职位 {1} → {2}</Rimling.Colony.ChangeIdeoRole>
   <Rimling.UI.Adv.SessionLog>详细会话日志（记录每回合、提示词、工具调用与结果）</Rimling.UI.Adv.SessionLog>
   <Rimling.UI.Adv.SessionLogTip>每次游戏会话都会在 {0} 写入一个 JSONL 文件，用来分析 Rimling 的表现。内容包含游戏文本和模型消息，绝不会包含密钥。长时间游玩会产生较大的文件（超过 50 MB 时会自动开启新文件）。</Rimling.UI.Adv.SessionLogTip>
+  <Rimling.Auto3.OrderPreview>指令 {0}：{1} → {2}</Rimling.Auto3.OrderPreview>
+  <Rimling.Auto3.OrderChanged>给 {0} 的指令：{1}</Rimling.Auto3.OrderChanged>
+  <Rimling.Auto3.CancelOrder>取消当前指令</Rimling.Auto3.CancelOrder>
+  <Rimling.Auto3.OrderCancelled>已取消给 {0} 的指令</Rimling.Auto3.OrderCancelled>
+  <Rimling.Auto3.MainMenuPreview>返回主菜单（未保存的进度将会丢失）</Rimling.Auto3.MainMenuPreview>
+  <Rimling.Auto3.MainMenuChanged>已请求返回主菜单</Rimling.Auto3.MainMenuChanged>
+  <Rimling.Auto3.LoadoutChanged>创建或更新 CE 装备方案 {0}</Rimling.Auto3.LoadoutChanged>
+  <Rimling.Auto3.SetupSelectionChanged>开局选择：{0}</Rimling.Auto3.SetupSelectionChanged>
+  <Rimling.Auto3.Action.equip>装备</Rimling.Auto3.Action.equip>
+  <Rimling.Auto3.Action.wear>穿上衣物</Rimling.Auto3.Action.wear>
+  <Rimling.Auto3.Action.rescue>救援</Rimling.Auto3.Action.rescue>
+  <Rimling.Auto3.Action.tend>包扎</Rimling.Auto3.Action.tend>
+  <Rimling.Auto3.Action.prioritize_work>优先工作</Rimling.Auto3.Action.prioritize_work>
+  <Rimling.Auto3.Action.take>拾取弹药</Rimling.Auto3.Action.take>
+  <Rimling.Auto3.Action.reload>装填</Rimling.Auto3.Action.reload>
+  <Rimling.Auto3.Action.status>检查指令</Rimling.Auto3.Action.status>
+  <Rimling.Auto3.Action.cancel>取消指令</Rimling.Auto3.Action.cancel>
+  <Rimling.Auto3.CombatStopped>{0} 的战斗指令因生命值或区域限制已停止。</Rimling.Auto3.CombatStopped>
+  <Rimling.Auto3.BedPreview>将 {0} 分配至 {1}</Rimling.Auto3.BedPreview>
+  <Rimling.Auto3.BedUnassignPreview>取消分配 {0} 的床铺</Rimling.Auto3.BedUnassignPreview>
+  <Rimling.Auto3.BedChanged>{0} 的床铺：{1}</Rimling.Auto3.BedChanged>
+  <Rimling.Auto3.BedUnassigned>已取消分配 {0} 的床铺</Rimling.Auto3.BedUnassigned>
+  <Rimling.Research.NextQueued>Rimling 研究队列中的下一项：{0}</Rimling.Research.NextQueued>
+  <Rimling.Research.QueueTitle>研究队列（Shift+点击项目，最多 {0} 项）：</Rimling.Research.QueueTitle>
+  <Rimling.Research.QueueEmpty>（空）</Rimling.Research.QueueEmpty>
+  <Rimling.Colony.ChangeResearchQueue>研究队列：{0}</Rimling.Colony.ChangeResearchQueue>
+  <Rimling.Colony.PreviewResearchQueue>设定研究队列</Rimling.Colony.PreviewResearchQueue>
+  <Rimling.Colony.ChangeLettersClosed>已关闭 {0} 封信件</Rimling.Colony.ChangeLettersClosed>
+  <Rimling.UI.Behaviour.ResearchTitle>研究（常开，未启用自动驾驶时也生效）</Rimling.UI.Behaviour.ResearchTitle>
+  <Rimling.UI.Behaviour.ResearchPopup>研究完成：发送信件而非弹出暂停窗口</Rimling.UI.Behaviour.ResearchPopup>
+  <Rimling.UI.Behaviour.ResearchAutoPick>空闲无研究时：自动开始研发消耗最低的项目</Rimling.UI.Behaviour.ResearchAutoPick>
+  <Rimling.UI.Behaviour.ResearchQueueUi>在研究标签页通过 Shift+点击添加队列（最多 5 项）</Rimling.UI.Behaviour.ResearchQueueUi>
 </LanguageData>
