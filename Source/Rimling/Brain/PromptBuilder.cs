@@ -397,9 +397,9 @@ namespace Rimling.Brain
             {
                 case BrainModes.Cycle.Orientation:
                     if (AutopilotAssessment.IsEstablishedColony(Find.CurrentMap))
-                        sb.Append("[ORIENTATION - ESTABLISHED COLONY] Resume normal speed immediately when safe. Preserve working plans and infrastructure. Read the overview, then name at most three concrete bottlenecks with current evidence and desired state; recheck those after 2,500 game ticks. Do not recreate basic shelter, storage, fields, power or production without a proven gap. After the simulation runs and urgent care is handled, you MAY ask get_info_wiki exactly one precise question about the largest observed bottleneck (max_chars about 1800); keep one verified finding and one resulting decision, not a list of ideas. ");
+                        sb.Append("[ORIENTATION - ESTABLISHED COLONY] Unpause immediately when safe (speed is automatic). Preserve working plans and infrastructure. Read the overview, then name at most three concrete bottlenecks with current evidence and desired state; recheck those after 2,500 game ticks. Do not recreate basic shelter, storage, fields, power or production without a proven gap. After the simulation runs and urgent care is handled, you MAY ask get_info_wiki exactly one precise question about the largest observed bottleneck (max_chars about 1800); keep one verified finding and one resulting decision, not a list of ideas. ");
                     else
-                        sb.Append("[ORIENTATION - NEW COLONY] Act on urgent needs first. Read get_overview and get_colonists once; use targeted queries only. Allow starting items, order_pawn equip suitable existing weapons for fighters, assign a doctor and essential work, and place a small shelter and nearby stockpile. On a cold map prioritize safe warmth, clothing and food over blind field expansion. Resume normal speed after the first valid useful order package and never wait for equip jobs to finish before letting simulation run. Fields, research and a short notebook come afterwards; do not delay first orders for a full audit. Once simulation runs, you MAY ask get_info_wiki one precise question about the largest remaining bottleneck (max_chars about 1800), then make one live-verified decision. ");
+                        sb.Append("[ORIENTATION - NEW COLONY] Act on urgent needs first. Read get_overview and get_colonists once; use targeted queries only. Allow starting items, order_pawn equip suitable existing weapons for fighters, assign a doctor and essential work, and place a small shelter and nearby stockpile. On a cold map prioritize safe warmth, clothing and food over blind field expansion. Unpause after the first valid useful order package and never wait for equip jobs to finish before letting simulation run. Fields, research and a short notebook come afterwards; do not delay first orders for a full audit. Once simulation runs, you MAY ask get_info_wiki one precise question about the largest remaining bottleneck (max_chars about 1800), then make one live-verified decision. ");
                     sb.Append("Check order status: accepted is not completed. Start only a workload your workers and resources can finish.");
                     break;
                 case BrainModes.Cycle.Review:
@@ -411,7 +411,7 @@ namespace Rimling.Brain
                       .Append("(notebook append, scope lessons). Report in one or two short sentences.");
                     break;
                 case BrainModes.Cycle.Defence:
-                    sb.Append("DANGER - check the actual pause state and current combat snapshot. Use existing cover; field 2-4 ready shooters with compatible reserve ammunition, protect non-fighters/animals, name a retreat room and keep one rescuer available. Do not interrupt an active rescue for routine equipment changes. Keep already valid native jobs; after a valid formation set normal speed and let combat run. A tactical recheck is due after 1,800 running game ticks and does not itself justify pausing. Never assume old targets or jobs are still valid. ")
+                    sb.Append("DANGER - check the actual pause state and current combat snapshot. Use existing cover; field 2-4 ready shooters with compatible reserve ammunition, protect non-fighters/animals, name a retreat room and keep one rescuer available. Do not interrupt an active rescue for routine equipment changes. Keep already valid native jobs; after a valid formation unpause and let combat run (speed stays normal automatically). A tactical recheck is due after 1,800 running game ticks and does not itself justify pausing. Never assume old targets or jobs are still valid. ")
                       .Append("Report in one short sentence.");
                     break;
                 default:
@@ -459,7 +459,7 @@ namespace Rimling.Brain
                   .Append(hostiles == 0 ? " (no fight now - raids mentioned earlier in the conversation are OVER)." : ".");
             if (fight || (trigger != null && trigger.StartsWith("DANGER")))
                 sb.Append("\n- FIGHT: get_combat_state first; draft who can fight, take cover near the enemies' approach or attack the most dangerous enemy; ")
-                  .Append("keep non-fighters safe inside; rescue and tend downed colonists. Use normal speed during the fight; pause only for a concrete escalation or unresolved unsafe halt. ")
+                  .Append("keep non-fighters safe inside; rescue and tend downed colonists. Let the fight run (speed is automatic); pause only for a concrete escalation or unresolved unsafe halt. ")
                   .Append("When enemies are gone, secure rescue/tending first, then release idle fighters to work.");
             else if (paused && !AutopilotState.DangerPauseHold)
                 sb.Append("\n- The game is paused. Unless an open question or letter needs the player's own decision, resume it with set_time_speed.");

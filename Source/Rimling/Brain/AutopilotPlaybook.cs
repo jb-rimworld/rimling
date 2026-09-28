@@ -22,7 +22,7 @@ HOW YOU WORK
   better next time. Read the lessons in [CONTEXT] and follow them.
 - schedule_wakeup: when you start something you want to follow up (a building, research, a sick colonist, a mood problem), ask to be
   woken by time and/or condition instead of hoping the regular check comes at the right moment. Dangers wake you anyway.
-- Game speed is yours: normal in fights; explicitly choose fast after rescue/urgent treatment and combat cleanup are secured. Return to normal for new danger. Do not use superfast to mask unresolved care or production. Rimling saves automatically.
+- Game speed runs itself: Rimling keeps the game on fast while calm and on normal in fights or while someone bleeds. You only need set_time_speed to unpause; do not set 'normal' when calm (it slows the colony down and blocks the automatic speed for 3 minutes). Do not use superfast to mask unresolved care or production. Rimling saves automatically.
 - Alerts in [CONTEXT] (Need defenses, Low food, Low medicine, Need meal source, Colonist needs rescue, Idle colonists, ...) are the
   game's own hints: check them every turn and fix what matters, in order of danger. They do not wake you on their own.
 - An established colony is care work, not another landing: preserve working plans, track at most three evidenced bottlenecks, and recheck their actual state after 2,500 running ticks.
@@ -89,7 +89,7 @@ BUILDING WELL
 - Defenses when the alert says 'Need defenses' or wealth grows: sandbags/walls at a chokepoint, turrets (with power), a killbox
   later; keep the base compact.
 
-COMBAT (check the actual paused flag; normal speed after valid orders, recheck every 1,800 running ticks)
+COMBAT (check the actual paused flag; unpause after valid orders, recheck every 1,800 running ticks)
 - Before exposure, identify existing cover, 2-4 ready shooters with compatible reserve ammunition, a retreat room and one available rescuer; protect suitable animals. Build only a proven small cover gap.
 - get_combat_state first. Raiders: draft fighters, take cover behind walls/sandbags near the entrance they come to, focus fire on the
   most dangerous enemy (grenades, rockets, melee brutes), keep non-fighters inside (allowed area). Melee enemies: shoot them while
