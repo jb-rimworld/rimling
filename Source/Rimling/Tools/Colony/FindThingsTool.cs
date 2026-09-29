@@ -64,6 +64,8 @@ namespace Rimling.Tools.Colony
             return Enumerable.Empty<Thing>();
         }
 
+        static readonly System.Collections.Generic.HashSet<string> ConstructionWords = new System.Collections.Generic.HashSet<string> { "blueprint", "blueprints", "frame", "frames", "construction", "construction site", "construction sites", "site", "sites" };
+
         static ToolResult Find_(JsonValue a)
         {
             if (!RequireMap(out var map, out var fail)) return fail;
@@ -72,16 +74,26 @@ namespace Rimling.Tools.Colony
             string defQ = a.GetString("def");
             string cat = a.GetString("category")?.Trim().ToLowerInvariant();
             string query = a.GetString("query")?.Trim();
+            string nameFilter = null;
             if (!string.IsNullOrEmpty(query))
             {
-                if (!string.IsNullOrEmpty(defQ) || !string.IsNullOrEmpty(cat)) return Invalid("Use either query or def/category. Example: {category: weapons}.");
-                if (Categories.Contains(query.ToLowerInvariant())) cat = query.ToLowerInvariant();
+                // query together with def/category: the query only narrows a category by name (models often send both).
+                if (!string.IsNullOrEmpty(defQ)) { }
+                else if (!string.IsNullOrEmpty(cat)) nameFilter = query.ToLowerInvariant();
+                else if (Categories.Contains(query.ToLowerInvariant())) cat = query.ToLowerInvariant();
                 else defQ = query; // the existing resolver rejects ambiguous names and lists candidates
             }
 
             IEnumerable<Thing> source;
             string what;
-            if (!string.IsNullOrEmpty(defQ))
+            if (!string.IsNullOrEmpty(defQ) && ConstructionWords.Contains(defQ.Trim().ToLowerInvariant()))
+            {
+                // planned or half-built construction: blueprints and frames of the colony
+                source = map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint).Concat(map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame))
+                    .Where(t => t.Faction == Faction.OfPlayer);
+                what = "construction sites (blueprints and frames)";
+            }
+            else if (!string.IsNullOrEmpty(defQ))
             {
                 var def = Refs.FindDef<ThingDef>(defQ, d => d.category != ThingCategory.Mote && d.category != ThingCategory.Ethereal && d.category != ThingCategory.Projectile, out var err, "thing");
                 if (def == null) return NotFound(err);
@@ -121,6 +133,7 @@ namespace Rimling.Tools.Colony
             foreach (var t in source.ToList())
             {
                 if (t == null || t.Destroyed || !t.Spawned || t.Map != map) continue;
+                if (nameFilter != null && (t.def.defName ?? "").ToLowerInvariant().IndexOf(nameFilter, StringComparison.Ordinal) < 0 && (t.def.label ?? "").ToLowerInvariant().IndexOf(nameFilter, StringComparison.Ordinal) < 0) continue;
                 if (t.Position.Fogged(map)) continue;
                 if (!inclForbidden && t.IsForbidden(Faction.OfPlayer)) continue;
                 list.Add(t);

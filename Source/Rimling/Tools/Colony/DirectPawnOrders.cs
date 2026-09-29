@@ -118,8 +118,12 @@ namespace Rimling.Tools.Colony
                     }
                     break;
                 case "prioritize_work":
-                    var wt = DefDatabase<WorkTypeDef>.GetNamedSilentFail(a.GetString("work_type", ""));
-                    if (wt == null) return Invalid("Give an exact work_type defName, e.g. Construction, Growing, Hauling.");
+                    string wtName = (a.GetString("work_type", "") ?? "").Trim();
+                    var wt = DefDatabase<WorkTypeDef>.GetNamedSilentFail(wtName)
+                        ?? DefDatabase<WorkTypeDef>.AllDefsListForReading.FirstOrDefault(d => string.Equals(d.defName, wtName, System.StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(d.labelShort, wtName, System.StringComparison.OrdinalIgnoreCase) || string.Equals(d.gerundLabel, wtName, System.StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(d.pawnLabel, wtName, System.StringComparison.OrdinalIgnoreCase));
+                    if (wt == null) return Invalid("Give a work_type (defName or name), e.g. Construction, Growing, Hauling, Cooking.");
                     if (p.WorkTypeIsDisabled(wt) || p.workSettings == null || p.workSettings.GetPriority(wt) == 0) return Block("Work type is disabled or unassigned.");
                     foreach (var def in wt.workGiversByPriority)
                     {

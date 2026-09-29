@@ -83,7 +83,8 @@ namespace Rimling.Tools.Colony
         {
             if (!RequireMap(out var map, out var fail)) return fail;
             var refs = new Refs(map);
-            bool needs = string.Equals(a.GetString("detail", "full"), "needs", System.StringComparison.OrdinalIgnoreCase);
+            // several pawns are always the compact needs comparison (detail is optional then)
+            bool needs = a.Has("pawns") || string.Equals(a.GetString("detail", "full"), "needs", System.StringComparison.OrdinalIgnoreCase);
             if (a.Has("pawns"))
             {
                 if (!needs) return Invalid("Several pawns require detail=needs so the comparison stays compact; use pawn for one full snapshot.");
