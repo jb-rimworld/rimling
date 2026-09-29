@@ -130,6 +130,7 @@ namespace Rimling.Brain
             threatHold = false;
             urgentTrigger = null;
             followUpTrigger = null;
+            silentStreak = 0;
             orientedThisRun = false;
             wasFight = false;
             incidentOpen = false;
@@ -565,7 +566,7 @@ namespace Rimling.Brain
                 else if (unpaused || (!tempActive && !threatHold && s.autopilotWhilePaused))
                 {
                     // Full autopilot can wake while paused at the same effort-derived cadence.
-                    float interval = CycleInterval(s);
+                    float interval = CycleInterval(s) * SilentFactor();
                     if (CombatWatcher.AnyFight) interval = Math.Min(interval, 25f);
                     // A requested quiet period ends for a profile-derived review, never suppressing combat.
                     if (WakeupEngine.QuietUntil && !CombatWatcher.AnyFight)
@@ -824,6 +825,11 @@ namespace Rimling.Brain
         bool backoffNoticePending;
         string backoffNoticeDetail;
 
+        // Regular turns that changed nothing ([silent]) stretch the regular cadence (up to 5x) so an idle colony does not burn a turn
+        // every 30 s; any real action, danger, event, wake-up or other cycle resets it.
+        int silentStreak;
+        float SilentFactor() => CombatWatcher.AnyFight ? 1f : 1f + Math.Min(silentStreak, 4);
+
         internal bool BackingOff => AutopilotRunning && backoff.Active(PlanBroker.RealtimeApprox());
 
         // MAIN THREAD (BrainService.OnJobFinished, turns of the current conversation). true = this autopilot error belongs
@@ -833,6 +839,11 @@ namespace Rimling.Brain
             if (job == null || o == null || !AutopilotRunning) return false;
             bool autopilot = job.Kind == TurnKind.Autopilot;
             if (!autopilot && job.Kind != TurnKind.Chat) return false;
+            if (autopilot)
+            {
+                bool quiet = job.Cycle == Cycle.Normal && o.Kind == OutcomeKind.Done && (job.Actions == null || job.Actions.Count == 0);
+                if (quiet) silentStreak++; else silentStreak = 0;
+            }
             double now = PlanBroker.RealtimeApprox();
             var result = o.Kind == OutcomeKind.Done || o.Kind == OutcomeKind.AwaitingPlan ? BackoffTurnResult.Good
                 : o.Kind == OutcomeKind.Error ? BackoffTurnResult.Error : BackoffTurnResult.Other;
