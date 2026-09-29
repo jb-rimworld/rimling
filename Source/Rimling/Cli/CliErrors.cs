@@ -14,18 +14,27 @@ namespace Rimling.Cli
             {
                 // Another provider's endpoint: "not signed in" means the key (or address) was not accepted.
                 string provider = CliCompat.ProviderName(RimlingMod.Settings);
-                if (IsLimit(low)) return CliText.T("Rimling.Cli.Err.CompatLimit", provider);
+                if (IsLimit(low)) return WithRetryHint(CliText.T("Rimling.Cli.Err.CompatLimit", provider), raw);
                 if (IsModel(low)) return CliText.T("Rimling.Cli.Err.CompatModel", provider, model ?? "?");
                 if (IsAuth(low) || low.Contains(" 403") || low.Contains("forbidden")) return CliText.T("Rimling.Cli.Err.CompatKey", provider);
                 return CliText.T("Rimling.Cli.Err.Failed", name, Short(raw));
             }
-            if (IsLimit(low)) return CliText.T("Rimling.Cli.Err.Limit", name);
+            if (IsLimit(low)) return WithRetryHint(CliText.T("Rimling.Cli.Err.Limit", name), raw);
             if (IsModel(low)) return CliText.T("Rimling.Cli.Err.Model", name, model ?? "?");
             // Qwen Code: no provider chosen yet ("no auth type selected", missing API key, …).
             if (kind == CliKind.QwenCode && (IsAuth(low) || low.Contains("auth type") || low.Contains("api key") || low.Contains("api_key")))
                 return CliText.T("Rimling.Cli.Err.QwenNotSetUp", name);
             if (IsAuth(low)) return CliText.T("Rimling.Cli.Err.NotSignedIn", name);
             return CliText.T("Rimling.Cli.Err.Failed", name, Short(raw));
+        }
+
+        // The provider's own "try again at/in …" phrase stays next to the translated limit message: the player sees when
+        // the plan resets, and the autopilot backoff (AutopilotBackoff) reads it from the turn's error.
+        static string WithRetryHint(string friendly, string raw)
+        {
+            string hint = null;
+            try { hint = AutopilotBackoff.HintPhrase(raw, DateTime.UtcNow, AutopilotBackoff.LocalZone()); } catch (Exception) { }
+            return string.IsNullOrEmpty(hint) ? friendly : friendly + " (" + RedactAll(hint) + ")";
         }
 
         // RLog.Redact plus the Claude-compatible provider key (a Cli-only secret Core does not know about yet).

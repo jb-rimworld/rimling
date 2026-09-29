@@ -59,6 +59,13 @@
   <Rimling.Brain.AutopilotDidN>Ich habe {0} Änderung(en) gemacht.</Rimling.Brain.AutopilotDidN>
   <Rimling.Brain.AutopilotCap>Der Autopilot macht Pause: Er hat sein Budget von {0} für diese Stunde verbraucht. Später macht er von selbst weiter.</Rimling.Brain.AutopilotCap>
   <Rimling.Brain.AutopilotCapBubble>Der Autopilot macht kurz Pause.</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotBackoff.Limit>Autopilot pausiert: Das Nutzungslimit der KI ist erreicht. Ich versuche es {0} wieder. Das Spiel läuft weiter.</Rimling.Brain.AutopilotBackoff.Limit>
+  <Rimling.Brain.AutopilotBackoff.LimitBubble>Das Limit meiner KI ist aufgebraucht. Das Spiel läuft weiter.</Rimling.Brain.AutopilotBackoff.LimitBubble>
+  <Rimling.Brain.AutopilotBackoff.Errors>Autopilot pausiert: Meine letzten Züge sind sofort gescheitert. Ich versuche es {0} wieder. Das Spiel läuft weiter.</Rimling.Brain.AutopilotBackoff.Errors>
+  <Rimling.Brain.AutopilotBackoff.ErrorsBubble>Irgendwas klappt gerade nicht. Ich warte kurz.</Rimling.Brain.AutopilotBackoff.ErrorsBubble>
+  <Rimling.Brain.AutopilotBackoff.InSeconds>in {0} Sekunden</Rimling.Brain.AutopilotBackoff.InSeconds>
+  <Rimling.Brain.AutopilotBackoff.InMinutes>in {0} Minute(n)</Rimling.Brain.AutopilotBackoff.InMinutes>
+  <Rimling.Brain.AutopilotBackoff.At>am {0} um {1} Uhr</Rimling.Brain.AutopilotBackoff.At>
   <Rimling.Brain.AutopilotNoBackend>Der Autopilot kann nicht starten, weil noch kein Gehirn verbunden ist. Richte bitte eins in den Rimling-Einstellungen ein.</Rimling.Brain.AutopilotNoBackend>
   <Rimling.Brain.AutopilotThreat>Gefahr: {0}! Ich habe das Spiel pausiert, damit du übernehmen kannst. Der Autopilot macht weiter, sobald du die Pause beendest.</Rimling.Brain.AutopilotThreat>
   <Rimling.Brain.AutopilotThreatBubble>Gefahr! Ich habe das Spiel pausiert.</Rimling.Brain.AutopilotThreatBubble>

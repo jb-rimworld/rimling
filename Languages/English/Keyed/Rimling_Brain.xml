@@ -59,6 +59,13 @@
   <Rimling.Brain.AutopilotDidN>I made {0} change(s).</Rimling.Brain.AutopilotDidN>
   <Rimling.Brain.AutopilotCap>Autopilot is taking a break: it has used its budget of {0} for this hour. It continues on its own later.</Rimling.Brain.AutopilotCap>
   <Rimling.Brain.AutopilotCapBubble>Autopilot is taking a short break.</Rimling.Brain.AutopilotCapBubble>
+  <Rimling.Brain.AutopilotBackoff.Limit>Autopilot paused: the AI's usage limit is reached. I will try again {0}. The game keeps running.</Rimling.Brain.AutopilotBackoff.Limit>
+  <Rimling.Brain.AutopilotBackoff.LimitBubble>My AI's limit is used up. The game keeps running.</Rimling.Brain.AutopilotBackoff.LimitBubble>
+  <Rimling.Brain.AutopilotBackoff.Errors>Autopilot paused: my last turns failed right away. I will try again {0}. The game keeps running.</Rimling.Brain.AutopilotBackoff.Errors>
+  <Rimling.Brain.AutopilotBackoff.ErrorsBubble>Something keeps failing. I'll wait a moment.</Rimling.Brain.AutopilotBackoff.ErrorsBubble>
+  <Rimling.Brain.AutopilotBackoff.InSeconds>in {0} seconds</Rimling.Brain.AutopilotBackoff.InSeconds>
+  <Rimling.Brain.AutopilotBackoff.InMinutes>in {0} minute(s)</Rimling.Brain.AutopilotBackoff.InMinutes>
+  <Rimling.Brain.AutopilotBackoff.At>on {0} at {1}</Rimling.Brain.AutopilotBackoff.At>
   <Rimling.Brain.AutopilotNoBackend>Autopilot can't start because no brain is connected yet. Please set one up in the Rimling settings.</Rimling.Brain.AutopilotNoBackend>
   <Rimling.Brain.AutopilotThreat>Danger: {0}! I paused the game so you can take over. Autopilot continues when you unpause.</Rimling.Brain.AutopilotThreat>
   <Rimling.Brain.AutopilotThreatBubble>Danger! I paused the game.</Rimling.Brain.AutopilotThreatBubble>

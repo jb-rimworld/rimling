@@ -18,6 +18,10 @@ static class TraceChecks
         Check(!Clean("cli_text", JsonValue.NewObject().Set("text", "hello <analysis>HIDDEN unclosed")).Contains("HIDDEN"), "unclosed private tagged output removed");
         Check(!Clean("model_input", JsonValue.NewObject().Set("messages", StrictJson.Parse("[{\"role\":\"assistant\",\"channel\":\"analysis\",\"text\":\"HIDDEN\"},{\"role\":\"assistant\",\"channel\":\"final\",\"text\":\"public\"}]")).Set("text", "public")).Contains("HIDDEN"), "assistant role cannot hide a private analysis channel");
         Check(Clean("tool", JsonValue.NewObject().Set("originalTool", "invoke_tool").Set("originalArgs", JsonValue.NewObject().Set("tool", "manage_storage"))).Contains("originalTool"), "original facade request retained alongside native arguments");
+        string backoff = Clean("autopilot_backoff", JsonValue.NewObject().Set("kind", "provider_limit").Set("reason", "usage limit").Set("seconds", 300.0)
+            .Set("untilUtc", "2026-10-04T10:30:00.0000000Z").Set("phase", "start").Set("source", "provider_hint").Set("step", 1).Set("turn", 7).Set("cycle", "Defence"));
+        Check(backoff != null && backoff.Contains("untilUtc") && backoff.Contains("\"step\"") && !backoff.Contains("schemaOmittedFields")
+            && Clean("autopilot_backoff_end", JsonValue.NewObject().Set("kind", "provider_limit").Set("reason", "expired").Set("seconds", 300.0)) != null, "autopilot backoff events keep all their fields");
         string bigText = new string('漢', 12000);
         Check(Clean("tool", JsonValue.NewObject().Set("result", bigText)).Contains(bigText), "ordinary long output preserved without truncation");
         string root = Path.Combine(Path.GetTempPath(), "rimling-trace-test-" + Id());

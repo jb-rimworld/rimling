@@ -99,6 +99,10 @@ static class Tests
         Check(NativeOrderRules.EndStatus(true, false) == "completed" && NativeOrderRules.EndStatus(false, true) == "superseded" && NativeOrderRules.EndStatus(false, false) == "blocked", "native end conditions preserve distinct outcomes");
         Check(!NativeOrderRules.FollowUpAllowed(true, 4, 5, true) && !NativeOrderRules.FollowUpAllowed(false, 4, 4, true), "delayed follow-ups reject reload and different game");
         Check(!NativeOrderRules.FollowUpAllowed(true, 4, 4, false) && NativeOrderRules.FollowUpAllowed(true, 4, 4, true), "follow-up requires available pawn in original game");
+        var limited = new ChatWire.Parsed(); ChatWire.MapError(limited, 429, "Rate limit exceeded. Please retry in 20s.", true);
+        Check(!limited.Response.Ok && limited.Retryable && limited.Response.Error.StartsWith("Rimling.Llm.Err.RateLimited") && limited.Response.Error.Contains("(retry in 20s)"), "429 keeps the provider's retry hint for the autopilot backoff");
+        var plain = new ChatWire.Parsed(); ChatWire.MapError(plain, 429, "Rate limit exceeded: free-models-per-day.", true);
+        Check(plain.Response.Error == "Rimling.Llm.Err.RateLimited" && plain.Retryable, "429 without hint keeps the plain text; the backup model is still tried");
         Console.WriteLine(count + " runtime checks passed; no game process or provider calls.");
     }
 }

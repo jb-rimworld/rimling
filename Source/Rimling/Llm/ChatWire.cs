@@ -399,6 +399,14 @@ namespace Rimling.Llm
             p.Retryable = retryable;
         }
 
+        // A provider's "retry in 20s" / "try again at …" stays next to the translated rate-limit text (autopilot backoff).
+        static string WithRetryHint(string friendly, string providerMsg)
+        {
+            string hint = null;
+            try { hint = AutopilotBackoff.HintPhrase(providerMsg, DateTime.UtcNow, AutopilotBackoff.LocalZone()); } catch (Exception) { }
+            return string.IsNullOrEmpty(hint) ? friendly : friendly + " (" + RLog.Redact(hint) + ")";
+        }
+
         // Plain-language error for an HTTP status + provider message.
         public static void MapError(Parsed p, int status, string providerMsg, bool openRouter)
         {
@@ -417,7 +425,7 @@ namespace Rimling.Llm
                 case 403: Fail(p, LlmText.Get("Rimling.Llm.Err.Forbidden", detail), true); return;
                 case 408: Fail(p, LlmText.Get("Rimling.Llm.Err.Timeout"), true); return;
                 case 413: Fail(p, LlmText.Get("Rimling.Llm.Err.TooLong"), true); return;
-                case 429: Fail(p, LlmText.Get("Rimling.Llm.Err.RateLimited"), true); return;
+                case 429: Fail(p, WithRetryHint(LlmText.Get("Rimling.Llm.Err.RateLimited"), providerMsg), true); return;
             }
             if (status == 400 || status == 404 || status == 422)
             {

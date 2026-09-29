@@ -16,6 +16,10 @@ Never overwrite a running user's save or launch RimWorld outside Steam to test.
   turn itself (never global MCP traffic) and observed repetition still stop work; every CLI
   turn has a generous backstop (`EffortProfile.TurnBackstopSeconds`) and Defence turns keep
   a short deadline, so a danger hold cannot outlive `DangerHoldTurnLimitSeconds`.
+- `Core/AutopilotBackoff.cs` (pure) + `BrainModes`: a provider limit (after any fallback failed; provider
+  "try again at/in" hints honoured, else 5/10/20/60 min) or 3 autopilot turns failing within 3 s (30 s/2 min/5 min)
+  start a backoff: no autopilot turn of any kind, no danger hold or urgent trigger, one notice per episode; chat
+  still runs, a good turn resets the ladders. Events `autopilot_backoff` / `autopilot_backoff_end`.
 - `ContextBudget` keeps the original task and complete open call/result pairs; large
   old public results are archived through `ToolResultPages`. Never silently truncate JSON.
 - `GameComponent_Rimling` persists save lineage, operation/event ledgers and native

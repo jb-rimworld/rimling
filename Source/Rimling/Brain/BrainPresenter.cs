@@ -240,6 +240,16 @@ namespace Rimling.Brain
             Rest();
         }
 
+        // The autopilot backs off because no brain can answer (BrainModes): said once per episode, not per failed turn.
+        public void AutopilotBackingOff(bool limit, string when, string detail)
+        {
+            string key = limit ? "Rimling.Brain.AutopilotBackoff.Limit" : "Rimling.Brain.AutopilotBackoff.Errors";
+            Entry("error", key.Translate(when ?? "").Resolve(), string.IsNullOrEmpty(detail) ? null : BrainText.Trunc(RLog.Redact(detail), 400));
+            Bubble((limit ? "Rimling.Brain.AutopilotBackoff.LimitBubble" : "Rimling.Brain.AutopilotBackoff.ErrorsBubble").Translate().Resolve(), 6f);
+            React(CreatureMood.Sad, 2f);
+            if (!brain.Busy) Rest();
+        }
+
         public void AutopilotNoBackend()
         {
             Entry("error", "Rimling.Brain.AutopilotNoBackend".Translate().Resolve());

@@ -1,8 +1,10 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using Rimling.Core;
+using Rimling.Core.Compat;
 using Verse;
 using RimWorld;
 
@@ -82,6 +84,7 @@ namespace Rimling.Brain
             autopilotAccum = 0f;
             tempKick = true;                    // first cycle as soon as the brain is free
             orientedThisRun = false;            // take stock first (a short orientation)
+            EndBackoff("player_restart");       // the player asked explicitly: try the brain again now
             BeginOrientationOwnership();
             brain.Presenter.TempAutopilotStarted(minutes, string.IsNullOrWhiteSpace(displayGoal) ? tempGoal : displayGoal.Trim());
         }
@@ -139,6 +142,7 @@ namespace Rimling.Brain
             tempKick = tempActive;
             lastDefendNotice = -999f;
             startupKick = AutopilotRunning;
+            EndBackoff("reset");
             WakeupEngine.Reset();
             CombatWatcher.RefreshGame();
             AutopilotAssessment.Reset();
@@ -290,6 +294,7 @@ namespace Rimling.Brain
         // The defence turn is over (BrainService): end the hold; if the model forgot to resume, resume at normal speed.
         internal void DefenceTurnEnded(TurnJob job, TurnOutcome outcome)
         {
+            if (BackingOff) return;   // nobody can answer: the backoff already released the hold (EnterBackoff)
             if (job.DangerRevision != AutopilotState.DangerRevision) return;
             // Release is evidence-based, not action-count based: an already valid formation or meaningful wait counts.
             string why = null;
@@ -309,6 +314,8 @@ namespace Rimling.Brain
 
         bool QueueDanger(GameSignal sig)
         {
+            // Backing off: no hold and no defence turn (nobody can answer); the event stays in the saved inbox.
+            if (BackingOff) return false;
             if (!brain.AutopilotBackendReady()) { NotifyNoBackend(); return false; }
             // Raid letter + first CombatStarted describe the same incident, not two independent turns.
             var map = sig.Target.Thing?.MapHeld ?? Find.CurrentMap;
@@ -479,6 +486,7 @@ namespace Rimling.Brain
             if (s.mode == CompanionMode.Autopilot || tempActive)
             {
                 AutoSave(s, dt);
+                bool backingOff = UpdateBackoff();
                 EnforceDangerPause(dt);
                 AutoSpeed(s);
                 UndraftAfterFight();
@@ -511,6 +519,9 @@ namespace Rimling.Brain
                     SessionLog.Write("incident", o => o.Set("incident", incident).Set("phase", "recovery"));
                 }
                 wasFight = fightNow;
+                // Backing off (provider limit or failing turns): no turn starts and no urgent trigger waits for one. Speed
+                // control, auto-undraft and saving above keep working; the model's own wake-ups stay pending.
+                if (backingOff) { EnterBackoff(); return; }
                 if (AutopilotState.DangerBlocked && Find.TickManager != null && Find.TickManager.Paused) return;
                 // The model's own wake-ups (time or conditions).
                 string wake = null;
@@ -715,7 +726,7 @@ namespace Rimling.Brain
                 buffer.Clear();
                 var c = brain.Store.Component;
                 int pending = PlanningRules.PendingSeverity(c?.agentEvents);
-                if (pending < 2 || !CanWakeNow() || threatHold || AutopilotState.DangerPauseHold || urgentTrigger != null || followUpTrigger != null
+                if (pending < 2 || !CanWakeNow() || threatHold || AutopilotState.DangerPauseHold || urgentTrigger != null || followUpTrigger != null || BackingOff
                     || (Find.TickManager?.Paused == true && (tempActive || !s.autopilotWhilePaused)))
                 { inboxIdleSince = -1f; return; }
                 if (inboxIdleSince < 0f) inboxIdleSince = now;
@@ -802,6 +813,156 @@ namespace Rimling.Brain
             if (capNotified) return;
             capNotified = true;
             brain.Presenter.AutopilotCap();
+        }
+
+        // ---------- backoff (no brain can answer) ----------
+        // A provider limit (usage/rate limit, quota - after any configured fallback failed too) or autopilot turns that
+        // fail at once (Core/AutopilotBackoff): until the backoff ends no autopilot turn of any kind starts, no danger
+        // hold keeps the game paused and nothing is queued for a brain. The player's chat still works.
+        readonly AutopilotBackoffState backoff = new AutopilotBackoffState();
+        string backoffBackend;           // the AI when the backoff started: choosing another one ends it
+        bool backoffNoticePending;
+        string backoffNoticeDetail;
+
+        internal bool BackingOff => AutopilotRunning && backoff.Active(PlanBroker.RealtimeApprox());
+
+        // MAIN THREAD (BrainService.OnJobFinished, turns of the current conversation). true = this autopilot error belongs
+        // to a backoff: the player gets one backoff notice per episode instead of an error entry per failed turn.
+        internal bool NoteTurnFinished(TurnJob job, TurnOutcome o)
+        {
+            if (job == null || o == null || !AutopilotRunning) return false;
+            bool autopilot = job.Kind == TurnKind.Autopilot;
+            if (!autopilot && job.Kind != TurnKind.Chat) return false;
+            double now = PlanBroker.RealtimeApprox();
+            var result = o.Kind == OutcomeKind.Done || o.Kind == OutcomeKind.AwaitingPlan ? BackoffTurnResult.Good
+                : o.Kind == OutcomeKind.Error ? BackoffTurnResult.Error : BackoffTurnResult.Other;
+            bool limit = result == BackoffTurnResult.Error && BrainText.Classify(o.Error) == ErrorKind.RateLimit;
+            double? hint = limit ? AutopilotBackoff.RetryDelaySeconds(o.Error, DateTime.UtcNow, AutopilotBackoff.LocalZone()) : null;
+            bool wasActive = backoff.Active(now);
+            var change = backoff.OnTurnEnd(autopilot, result, now - job.StartedAt, limit, hint, now);
+            if (change == BackoffChange.Ended) { LogBackoffEnd("good_turn"); return false; }
+            if (change == BackoffChange.None) return autopilot && result == BackoffTurnResult.Error && wasActive;
+            backoffBackend = BackendIdentity();
+            EnterBackoff();
+            string kind = backoff.Kind, phase = change == BackoffChange.Started ? "start" : "extend", source = backoff.FromHint ? "provider_hint" : "ladder";
+            double seconds = Math.Round(backoff.LastSeconds, 1);
+            int step = kind == AutopilotBackoff.LimitKind ? backoff.LimitStep : backoff.SpinStep;
+            string until = DateTime.UtcNow.AddSeconds(backoff.Until - now).ToString("o", CultureInfo.InvariantCulture);
+            string reason = BrainText.OneLine(o.Error ?? "", 300);
+            SessionLog.Write("autopilot_backoff", x => x.Set("kind", kind).Set("reason", reason).Set("seconds", seconds).Set("untilUtc", until)
+                .Set("phase", phase).Set("source", source).Set("step", step).Set("turn", job.Id).Set("cycle", autopilot ? job.Cycle.ToString() : "Chat"));
+            if (!backoff.Notified)
+            {
+                backoff.Notified = true;   // once per episode (until a good turn), shown on the next slow update
+                backoffNoticePending = true;
+                backoffNoticeDetail = o.Error;
+            }
+            return autopilot;
+        }
+
+        // MAIN THREAD, every slow update while an autopilot runs. true = backing off.
+        bool UpdateBackoff()
+        {
+            if (backoff.Until <= 0) return false;
+            double now = PlanBroker.RealtimeApprox();
+            // Another AI was chosen, or the time is over: the next regular cycle (the probe) is due at once, under the
+            // usual pause rules.
+            if (backoffBackend != null && BackendIdentity() != backoffBackend) { EndBackoff("backend_changed"); autopilotAccum = Math.Max(autopilotAccum, CycleInterval(S)); return false; }
+            if (backoff.Expire(now))
+            {
+                LogBackoffEnd("expired");
+                backoffNoticePending = false;
+                autopilotAccum = Math.Max(autopilotAccum, CycleInterval(S));
+                return false;
+            }
+            EnterBackoff();
+            if (backoffNoticePending)
+            {
+                backoffNoticePending = false;
+                brain.Presenter.AutopilotBackingOff(backoff.Kind == AutopilotBackoff.LimitKind, WhenText(backoff.Until - now), backoffNoticeDetail);
+                backoffNoticeDetail = null;
+            }
+            return true;
+        }
+
+        // Nobody can answer: drop the urgent triggers and never keep the game paused for a turn. A calm follow-up (the fight
+        // is over, with its settings-restore note) stays pending: it becomes the first turn after the backoff.
+        void EnterBackoff()
+        {
+            urgentTrigger = null;
+            pendingWoundCheck = null;
+            try
+            {
+                var tm = Find.TickManager;
+                if (AutopilotState.DangerPauseHold)
+                {
+                    int rev = AutopilotState.DangerRevision;
+                    string kind = backoff.Kind ?? "backoff";
+                    // Only a pause Rimling owns (or adopted from an event letter) is lifted; a player pause stays the player's.
+                    if (AutopilotState.ResumeWindow(rev, tm?.TicksGame ?? 0, "autopilot_backoff"))
+                    {
+                        if (tm != null) { tm.CurTimeSpeed = TimeSpeed.Normal; AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Normal, "autopilot_backoff"); }
+                    }
+                    else AutopilotState.ReleaseDangerPause();
+                    SessionLog.Write("danger_pause", o => o.Set("state", "backoff_release").Set("revision", rev).Set("reason", kind));
+                }
+                if (AutopilotState.CombatRecheckAtTick > 0) AutopilotState.EndCombatWindow();
+                // The start pause the orientation adopted would wait for a turn that cannot come.
+                if (AutopilotState.OrientationOwnsPause && !AutopilotState.PlayerPaused && tm != null && tm.Paused
+                    && !LongEventHandler.AnyEventNowOrWaiting && !ToolRegistry.GameBusy() && !GameCompat.ForcePaused(tm))
+                {
+                    AutopilotState.FinishOrientationResume();
+                    tm.CurTimeSpeed = TimeSpeed.Normal;
+                    AutopilotTelemetry.NoteRequestedSpeed(TimeSpeed.Normal, "autopilot_backoff");
+                    SessionLog.Write("orientation_resume", o => o.Set("reason", "autopilot_backoff"));
+                }
+            }
+            catch (Exception e) { BrainLog.Exception("autopilot backoff", e); }
+        }
+
+        void EndBackoff(string reason)
+        {
+            if (backoff.Until > 0) LogBackoffEnd(reason);
+            backoff.Reset();
+            backoffBackend = null;
+            backoffNoticePending = false;
+            backoffNoticeDetail = null;
+        }
+
+        void LogBackoffEnd(string reason)
+        {
+            string kind = backoff.Kind ?? "";
+            double lasted = backoff.StartedAt > 0 ? Math.Round(PlanBroker.RealtimeApprox() - backoff.StartedAt, 1) : 0;
+            SessionLog.Write("autopilot_backoff_end", o => o.Set("kind", kind).Set("reason", reason).Set("seconds", lasted));
+        }
+
+        static string BackendIdentity()
+        {
+            var s = S;
+            if (s == null) return "";
+            try
+            {
+                switch (s.billingPath)
+                {
+                    case BillingPath.Cli: return "cli|" + s.cliKind + "|" + s.CliModelFor(s.cliKind);
+                    case BillingPath.OpenRouter: return "openrouter|" + s.orTextModel + "|" + s.orTextFallback;
+                    default: return s.billingPath + "|" + s.customTextModel;
+                }
+            }
+            catch { return ""; }
+        }
+
+        // "in 30 seconds" / "in 20 minutes" / "on 2026-10-04 at 12:30" (the player's local time). MAIN THREAD.
+        static string WhenText(double seconds)
+        {
+            try
+            {
+                if (seconds < 120) return "Rimling.Brain.AutopilotBackoff.InSeconds".Translate(Math.Max(1, (int)Math.Ceiling(seconds))).Resolve();
+                if (seconds < 2 * 3600) return "Rimling.Brain.AutopilotBackoff.InMinutes".Translate((int)Math.Ceiling(seconds / 60)).Resolve();
+                var at = DateTime.Now.AddSeconds(seconds);
+                return "Rimling.Brain.AutopilotBackoff.At".Translate(at.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), at.ToString("HH:mm", CultureInfo.InvariantCulture)).Resolve();
+            }
+            catch { return ""; }
         }
 
         public void NotifyNoBackend()

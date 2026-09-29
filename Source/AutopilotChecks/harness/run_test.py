@@ -122,6 +122,26 @@ def dev(lines, timeout=30):
     raise RuntimeError("Dev channel did not acknowledge commands; enable devChannelEnabled, debugLog and sessionLog"
                        + " (trace folders read: " + ", ".join(str(r) for r in trace_roots()) + ").")
 
+# Provider/plan limit wording in turn errors: raw provider text and Rimling's EN/DE limit messages.
+LIMIT_TEXT = re.compile(r"usage limit|rate.?limit|quota|\b429\b|too many requests|limit (?:reached|exceeded)|"
+                        r"limit (?:for|at) .{1,60}? (?:is )?used up|nutzungslimit|limit deines|kontingent", re.I)
+
+def provider_limit(events, run_id):
+    """Evidence that this run's brain cannot answer because of a provider limit: an autopilot_backoff of kind provider_limit,
+    or 3 autopilot turns in a row that ended with an Error mentioning a limit/quota. Returns a short reason or None.
+    A spin backoff (turns failing fast for other reasons) is not a provider limit and does not stop the run."""
+    streak = 0
+    for e in events or []:
+        if e.get("runId") != run_id: continue
+        if e.get("ev") == "autopilot_backoff" and e.get("kind", "provider_limit") == "provider_limit":
+            return "autopilot_backoff: " + str(e.get("reason", ""))[:200]
+        if e.get("ev") == "turn_end" and e.get("kind") == "Autopilot":
+            if e.get("outcome") == "Error" and LIMIT_TEXT.search(str(e.get("error", ""))):
+                streak += 1
+                if streak >= 3: return str(streak) + " autopilot turns in a row failed with a provider limit: " + str(e.get("error", ""))[:200]
+            else: streak = 0
+    return None
+
 def mcp(tool, args=None):
     helper = os.environ.get("RIMLING_RC")
     if not helper or not pathlib.Path(helper).is_file(): raise RuntimeError("Set RIMLING_RC to the existing rc helper (no game is launched).")
@@ -268,9 +288,15 @@ def main(argv=None):
         while time.monotonic() - t0 < args.minutes * 60:
             if time.monotonic() - last_read >= 30:
                 # Consume every segment long before retention can prune it, and surface trace gaps while the run is still going.
-                last_read = time.monotonic()
-                try: read_events()
+                last_read = time.monotonic(); fresh = None
+                try: fresh = read_events()
                 except Exception as exc: rec["traceReadErrors"] = rec.get("traceReadErrors", 0) + 1; print("[harness] trace read failed: " + repr(exc)[:200], file=sys.stderr)
+                # A provider/plan limit leaves the colony without a brain: stop early, the run says nothing about play quality.
+                limit = provider_limit(fresh, run_id)
+                if limit:
+                    rec["stoppedBy"] = "provider_limit"; rec["providerLimit"] = True; rec["providerLimitEvidence"] = limit
+                    print("[harness] provider limit reached, stopping early: " + limit, file=sys.stderr)
+                    break
             if time.monotonic() - last_check >= 10:
                 advanced = game_hours() - start_hours; last_check = time.monotonic()
                 if args.game_hours and advanced >= args.game_hours: rec["stoppedBy"] = "game_hours"; break

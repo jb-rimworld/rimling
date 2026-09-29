@@ -84,6 +84,62 @@ Put("newer", 3, 1200);
 Check(newer.deliveredTick == -1 && newer.shownTurns == 0, "New evidence is news again and restarts acknowledgement.");
 acked = PlanningRules.AutoAcknowledge(inbox, 2900, 2500, false);
 Check(acked.Count == 1 && acked[0] == older && !newer.acknowledged, "Listed events expire after the recheck period once the turn ended.");
+// Autopilot backoff: provider retry hints and the two ladders (Core/AutopilotBackoff.cs).
+var utc = TimeZoneInfo.Utc;
+var berlin = TimeZoneInfo.CreateCustomTimeZone("test+2", TimeSpan.FromHours(2), "test+2", "test+2");
+var nowUtc = new DateTime(2026, 9, 29, 22, 0, 0, DateTimeKind.Utc);   // 30 Sep 00:00 at +2
+double? Hint(string text, TimeZoneInfo zone = null) => AutopilotBackoff.RetryDelaySeconds(text, nowUtc, zone ?? utc);
+bool Near(double? value, double expected) => value.HasValue && Math.Abs(value.Value - expected) < 1;
+const string codex = "Error running remote compact task: You've hit your usage limit. Upgrade to Pro (https://openai.com/chatgpt/pricing) or try again at Oct 4th, 2026 12:30 PM.";
+Check(Near(Hint(codex), (new DateTime(2026, 10, 4, 12, 30, 0, DateTimeKind.Utc) - nowUtc).TotalSeconds), "Codex 'try again at <date time>' is parsed.");
+Check(Near(Hint(codex, berlin), (new DateTime(2026, 10, 4, 10, 30, 0, DateTimeKind.Utc) - nowUtc).TotalSeconds), "A hint without zone is the player's local time.");
+Check(AutopilotBackoff.HintPhrase(codex, nowUtc, utc) == "try again at Oct 4th, 2026 12:30 PM", "The provider's retry phrase is kept for display.");
+Check(Near(Hint("Rate limit reached for gpt-5. Please try again in 20s."), 20), "Relative seconds.");
+Check(Near(Hint("usage limit: try again in 3 days 4 hours"), 3 * 86400 + 4 * 3600), "Relative days and hours.");
+Check(Near(Hint("Your quota will reset after 1h13m38s."), 3600 + 13 * 60 + 38), "Compact relative duration.");
+Check(Near(Hint("Quota exceeded. Please retry in 23.456s."), 23.456), "Fractional retry seconds.");
+Check(Near(Hint("429 Too Many Requests, Retry-After: 30"), 30), "Retry-After seconds without unit.");
+Check(Near(Hint("5-hour limit reached - resets 3am"), 5 * 3600), "A clock time alone is the next occurrence.");
+long epochNow = (long)(nowUtc - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds;
+Check(Near(Hint("Claude AI usage limit reached|" + (epochNow + 3600)), 3600) && Hint("Claude AI usage limit reached|" + (epochNow - 60)) == null, "Epoch reset of Claude Code.");
+Check(Near(Hint("limit reached, resets at 2026-09-30T01:00:00Z"), 3 * 3600), "ISO time with zone.");
+Check(Near(Hint("Your plan's limit for Codex is used up for now. Try again later, or pick another AI in the settings. (try again in 5 minutes)"), 300), "A failed 'try again later' does not hide the later hint.");
+Check(Hint("Try again later, or pick another AI in the settings.") == null, "No hint: null (the ladder decides).");
+Check(Hint("try again at 9:55 PM") == null, "A clock time just passed is stale, not tomorrow.");
+Check(Hint("try again at Sep 1st, 2026 10:00 AM") == null && Hint("try again in 30 days") == null, "Past or implausibly far hints are ignored.");
+Check(Hint("try again at 25:99") == null && Hint("resets at Feb 31st") == null && Hint(null) == null && Hint("retry") == null, "Unparsable hints are ignored without errors.");
+
+var bo = new AutopilotBackoffState(); double t = 1000;
+Check(bo.OnTurnEnd(true, BackoffTurnResult.Error, 1, true, null, t) == BackoffChange.Started && bo.Kind == AutopilotBackoff.LimitKind && Near(bo.Until - t, 300), "Limit without hint: 5 minutes.");
+Check(bo.Active(t + 299) && !bo.Active(t + 300), "The backoff lasts its seconds.");
+Check(bo.OnTurnEnd(false, BackoffTurnResult.Error, 1, true, null, t + 10) == BackoffChange.None && Near(bo.Until - t, 300), "A chat limit error while waiting does not climb the ladder.");
+Check(bo.OnTurnEnd(false, BackoffTurnResult.Error, 1, true, 3600, t + 20) == BackoffChange.Extended && Near(bo.Until - (t + 20), 3600) && bo.FromHint, "A later provider hint extends the backoff.");
+Check(bo.Expire(t + 3620) && !bo.Active(t + 3620) && bo.EndReason == "expired", "Expiry ends the backoff; the next turn is the probe.");
+Check(bo.OnTurnEnd(true, BackoffTurnResult.Error, 1, true, null, t + 4000) == BackoffChange.Started && Near(bo.LastSeconds, 600), "Second limit: 10 minutes.");
+bo.Expire(t + 5000); bo.OnTurnEnd(true, BackoffTurnResult.Error, 1, true, null, t + 5000);
+Check(Near(bo.LastSeconds, 1200), "Third limit: 20 minutes.");
+for (int i = 0; i < 3; i++) { bo.Expire(t + 10000 * (i + 1)); bo.OnTurnEnd(true, BackoffTurnResult.Error, 1, true, null, t + 10000 * (i + 1)); }
+Check(Near(bo.LastSeconds, 3600), "The limit ladder stops at 60 minutes.");
+Check(bo.OnTurnEnd(false, BackoffTurnResult.Good, 5, false, null, t + 30010) == BackoffChange.Ended && bo.LimitStep == 0 && !bo.Notified, "A good chat turn ends a limit backoff and resets the ladder.");
+Check(bo.OnTurnEnd(true, BackoffTurnResult.Error, 1, true, 5, t + 40000) == BackoffChange.Started && Near(bo.LastSeconds, AutopilotBackoff.MinHintSeconds), "A tiny provider hint never spins faster than the minimum.");
+
+var spin = new AutopilotBackoffState(); t = 0;
+Check(spin.OnTurnEnd(true, BackoffTurnResult.Error, 1, false, null, t) == BackoffChange.None && spin.OnTurnEnd(true, BackoffTurnResult.Error, 2, false, null, t + 20) == BackoffChange.None, "Two fast errors do not back off yet.");
+Check(spin.OnTurnEnd(true, BackoffTurnResult.Error, 1, false, null, t + 40) == BackoffChange.Started && spin.Kind == AutopilotBackoff.SpinKind && Near(spin.LastSeconds, 30), "Three fast errors in a row: 30 s.");
+spin.Expire(t + 70);
+Check(spin.OnTurnEnd(true, BackoffTurnResult.Error, 1, false, null, t + 71) == BackoffChange.Started && Near(spin.LastSeconds, 120), "The next immediate failure: 2 minutes.");
+spin.Expire(t + 200); spin.OnTurnEnd(true, BackoffTurnResult.Error, 1, false, null, t + 200);
+Check(Near(spin.LastSeconds, 300), "Then 5 minutes.");
+spin.Expire(t + 600); spin.OnTurnEnd(true, BackoffTurnResult.Error, 1, false, null, t + 600);
+Check(Near(spin.LastSeconds, 300), "The spin ladder stops at 5 minutes.");
+Check(spin.OnTurnEnd(false, BackoffTurnResult.Good, 3, false, null, t + 610) == BackoffChange.None && spin.Active(t + 610), "A good chat turn does not end a spin backoff of the autopilot.");
+spin.Expire(t + 1000);
+Check(spin.OnTurnEnd(true, BackoffTurnResult.Good, 30, false, null, t + 1000) == BackoffChange.None && spin.SpinStep == 0 && spin.FastErrors == 0, "A good autopilot turn resets the spin ladder.");
+spin.OnTurnEnd(true, BackoffTurnResult.Error, 1, false, null, t + 1100); spin.OnTurnEnd(true, BackoffTurnResult.Error, 10, false, null, t + 1200);
+Check(spin.OnTurnEnd(true, BackoffTurnResult.Error, 1, false, null, t + 1300) == BackoffChange.None && spin.FastErrors == 1, "A slow error breaks the streak.");
+spin.OnTurnEnd(true, BackoffTurnResult.Other, 0, false, null, t + 1400);
+Check(spin.FastErrors == 0, "A cancelled turn breaks the streak.");
+Check(spin.OnTurnEnd(false, BackoffTurnResult.Error, 0.5, false, null, t + 1500) == BackoffChange.None && spin.FastErrors == 0, "Chat errors never count as autopilot spin.");
 Console.WriteLine($"{passed} planning checks passed.");
 
 namespace Verse

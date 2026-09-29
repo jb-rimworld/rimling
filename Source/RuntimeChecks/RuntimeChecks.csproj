@@ -12,6 +12,7 @@
     <Compile Include="../Rimling/Core/NativeOrderRules.cs" Link="NativeOrderRules.cs" />
     <Compile Include="../Rimling/Core/ObservationFingerprint.cs" Link="ObservationFingerprint.cs" />
     <Compile Include="../Rimling/Core/ToolResultPages.cs" Link="ToolResultPages.cs" />
+    <Compile Include="../Rimling/Core/AutopilotBackoff.cs" Link="AutopilotBackoff.cs" />
     <Compile Include="../Rimling/Llm/ChatWire.cs" Link="ChatWire.cs" />
     <Compile Include="../Rimling/Llm/ChatStream.cs" Link="ChatStream.cs" />
     <Compile Include="../Rimling/Cli/CliPrompt.cs" Link="CliPrompt.cs" />

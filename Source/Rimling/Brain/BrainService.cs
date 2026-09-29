@@ -304,6 +304,7 @@ namespace Rimling.Brain
         {
             SyncContext();
             if (Busy || planJob != null || CurrentPlan != null) return;
+            if (reason == WakeReason.Autopilot && Modes.BackingOff) return;   // no brain can answer now (BrainModes backoff)
             if (!Store.InGame && reason != WakeReason.Signal) return;   // modes only run inside a colony
             var backend = ResolveBackend(out var fallback, out _);
             if (backend == null)
@@ -681,6 +682,12 @@ namespace Rimling.Brain
             AutopilotState.ClearActiveTurn(job?.Id ?? 0);
             LogTurnEnd(job, o);
             EndAgentTurn(job);   // also drops the "do all of it" trust of this turn only (never a newer turn's)
+            // Provider limit / turns failing at once: the backoff is decided before the defence hold is judged.
+            bool absorbed = false;
+            if (job == active && ReferenceEquals(job.ContextKey, Store.ContextKey))
+            {
+                try { absorbed = Modes.NoteTurnFinished(job, o); } catch (Exception e) { BrainLog.Exception("autopilot backoff", e); }
+            }
             if (job.Kind == TurnKind.Autopilot && job.Cycle == BrainModes.Cycle.Defence && job == active)
             {
                 try { Modes.DefenceTurnEnded(job, o); } catch (Exception e) { BrainLog.Exception("defence end", e); }
@@ -701,7 +708,7 @@ namespace Rimling.Brain
                     case OutcomeKind.Cancelled: Presenter.Cancelled(job); break;
                     case OutcomeKind.Budget: Presenter.Budget(job, o.Error); break;
                     case OutcomeKind.AutopilotCap: Modes.OnAutopilotCapReached(); Presenter.Rest(); break;
-                    case OutcomeKind.Error: Presenter.Error(job, o.Error); break;
+                    case OutcomeKind.Error: if (absorbed) Presenter.Rest(); else Presenter.Error(job, o.Error); break;
                     default:
                         if (job.Kind == TurnKind.Chat) Presenter.ChatReply(job, o.Text);
                         else if (job.Kind == TurnKind.Autopilot) Presenter.AutopilotReply(job, o.Text);

@@ -137,6 +137,7 @@ def analyze(events, rec):
         apiEffortSent=dict(collections.Counter(e.get("effortSent") for e in events if e.get("ev") == "model_request" and e.get("purpose") == "autopilot")),
         httpFailures=[{k: e.get(k) for k in ("phase", "ms", "error")} for e in events if e.get("ev") == "http_request" and not e.get("ok")],
         toolHistogram=dict(collections.Counter(e.get("tool") for e in tools)),
+        autopilotBackoffs=dict(collections.Counter(e.get("kind") for e in events if e.get("ev") == "autopilot_backoff")), providerLimit=bool(rec.get("providerLimit")),
         measurementNotes=["Armament/health sampling interval about 2 s; absence is unknown, not death.", "Health loss is sampled summary-health change, not exact combat damage or shooter credit.", "Coverage records accepted work, not completed buildings; suitable_crop requires manual review."])
     result["errorRate"] = len(errors) / len(tools) if tools else None
     successful_mutations = [e for e in mutations if e.get("ok")]
@@ -173,6 +174,7 @@ def fixture_issues(rec, reference=None, *, require_raid=True):
 def verdict(rec, result):
     reasons = []
     if rec.get("status") != "complete": return "invalid", ["runner incomplete"]
+    if rec.get("providerLimit"): return "invalid", ["provider limit reached (not a colony result)"]
     if not result.get("traceComplete", True): return "invalid", ["trace has gaps or pruned records"]
     if rec.get("comparisonIssues"): return "invalid", list(rec["comparisonIssues"])
     required = ("originalSurvivors", "originalDeaths", "originalDowned", "bleedingOriginalsAtEnd", "draftedOriginalsAtEnd")
