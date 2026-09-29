@@ -151,7 +151,7 @@ namespace Rimling.Core
         // debugLog it opens the local test channel (DevChannel: dev-inbox.txt / dev-outbox.txt), which can approve
         // plans and change permissions. The normal "debug log" toggle alone never opens it.
         public bool devChannelEnabled = false;
-        public bool sessionLog = true;                // detailed JSONL protocol of turns and tool calls (<SaveData>/Rimling/logs)
+        public bool sessionLog = false;               // detailed JSONL protocol (off by default: up to 2.5 GiB of files; switch on for bug reports/tests) of turns and tool calls (<SaveData>/Rimling/logs)
 
         // ---- caches (not user facing) ----
         public string catalogCacheJson = "";
@@ -364,7 +364,7 @@ namespace Rimling.Core
             Scribe_Values.Look(ref hideBridgeTpsCounter, "hideBridgeTpsCounter", true);
             Scribe_Values.Look(ref mcpWriteConnectionFile, "mcpWriteConnectionFile", false);
             Scribe_Values.Look(ref devChannelEnabled, "devChannelEnabled", false);
-            Scribe_Values.Look(ref sessionLog, "sessionLog", true);
+            Scribe_Values.Look(ref sessionLog, "sessionLog", false);
             Scribe_Values.Look(ref catalogCacheJson, "catalogCacheJson", "");
             Scribe_Values.Look(ref catalogCachedAtUnix, "catalogCachedAtUnix", 0L);
             if (Scribe.mode == LoadSaveMode.LoadingVars) AfterLoad();

@@ -1,0 +1,13 @@
+Rimling - third-party notices
+
+RimWorld Wiki text (Wiki/wiki.json.gz)
+  Source: https://rimworldwiki.com (MediaWiki API)
+  License: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/
+  Used for offline reference lookups only. The file was reformatted (JSON, gzip) and keeps this license; see Wiki/LICENSE-wiki.txt.
+  Text is (c) the RimWorld Wiki contributors.
+
+Harmony (required dependency, not included)
+  https://github.com/pardeike/HarmonyRimWorld - MIT License, (c) Andreas Pardeike.
+
+RimWorld is (c) Ludeon Studios. Rimling is an unofficial fan mod and is not affiliated with Ludeon Studios.
+Claude, ChatGPT/Codex, Gemini/Antigravity, Qwen, OpenRouter and other names are trademarks of their owners; Rimling only talks to the programs and services you install or configure yourself.

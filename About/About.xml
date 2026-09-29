@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Rimling — AI Companion</name>
+  <name>Rimling - Your AI Companion</name>
   <author>juliusberger00</author>
   <packageId>juliusberger00.rimling</packageId>
   <modVersion>0.2.0</modVersion>
@@ -23,7 +23,9 @@ WHAT RIMLING CAN DO
 - Set up a new game with you by chat: scenario, storyteller, world, landing site, ideoligion, xenotype and colonists.
 - Look at an in-game screenshot when it needs to. This is never automatic, and you can switch it off.
 - Know your mods: notes and play guides for almost 1,000 popular mods (Combat Extended, RimFactory, Vanilla Expanded and more). For any other mod it reads what it adds, its settings and its buttons live.
-- Zoning, speed and saving on its own in autopilot, and it defends the colony when raiders come.
+- Autopilot: it plays your colony when you let it - long-running plans, follow-ups, building, research queue, animals, and it defends the colony when raiders come. It plays fair (no cheating) unless you allow it.
+- Research helper built in: no more pausing pop-up, a queue of up to 5 projects, and the cheapest project starts by itself when nothing is running.
+- Look things up in an offline copy of the RimWorld wiki.
 - Remember your colony's story across the save.
 
 YOU STAY IN CHARGE
@@ -35,7 +37,7 @@ YOU STAY IN CHARGE
 
 THREE WAYS TO POWER ITS BRAIN
 - OpenRouter: one prepaid key for thinking, listening and speaking. A normal answer usually costs a fraction of a cent, with hourly and daily caps.
-- Your existing subscription: Claude Code, Codex (ChatGPT), Google Antigravity or Qwen Code installed on your computer. Claude Code also works with Claude-compatible providers (GLM, MiniMax, DeepSeek, Kimi).
+- Your existing subscription: Claude Code, Codex (ChatGPT), Google Antigravity or Qwen Code installed on your computer. Rimling starts the newest model your program offers, unless you pick an older one. Claude Code also works with Claude-compatible providers (GLM, MiniMax, DeepSeek, Kimi).
 - Your own OpenAI-compatible providers, including local models.
 Without any AI it is still a pet.
 
@@ -43,7 +45,8 @@ CREATURES
 Pip the archotech fragment, Muffy the muffalo calf, Scuttle the scrap crab, Boomy the boomalope calf, Blip the mechanoid drone and Thrumble the thrumbo calf. Other mods can add more (CompanionSkinDef).
 
 NOTES
-- Your colony data only goes to the AI service you choose. There is no telemetry. Keys stay in RimWorld's config folder on your computer.
+- Your colony data only goes to the AI service you choose. There is no telemetry. Keys stay in RimWorld's config folder on your computer. An optional local log (off by default) can record what Rimling did, never its private reasoning.
+- The autopilot works a lot: with a subscription it uses your plan's allowance, with OpenRouter it costs money. Caps and a stop button are built in.
 - On macOS RimWorld cannot use the microphone, so you type.
 - Optional: RimBridgeServer lets Rimling operate modded windows it has no tool for.
 - Interface in English and German, plus machine translations: French, Spanish, Russian, Chinese (Simplified, Traditional), Japanese, Korean, Polish, Portuguese (Brazil), Italian, Turkish, Ukrainian.

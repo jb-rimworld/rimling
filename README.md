@@ -166,6 +166,6 @@ Active **only while the hidden `devChannelEnabled` switch (settings file only) a
 
 ## License
 
-Not chosen yet; to be decided before the Workshop release. Parts of the cheat tool layer are ported from the author's own mod *Majestas*.
+MIT (see `LICENSE`), (c) 2026 juliusberger00. Parts of the cheat tool layer are ported from the author's own mod *Majestas*. Third-party material: `THIRD_PARTY_NOTICES.txt`.
 
 The offline wiki file `Wiki/wiki.json.gz` contains text from the RimWorld Wiki (https://rimworldwiki.com), licensed under CC BY-SA 3.0; it is used for reference lookups only and keeps that license.
