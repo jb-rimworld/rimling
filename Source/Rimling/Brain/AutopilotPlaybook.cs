@@ -31,7 +31,7 @@ HOW YOU WORK
 - Mood toolbox by cause: corpses/filth nearby -> haul/dump zone, cleaning; no own bedroom or ugly room -> first assign/improve an existing bed/room, only then prove a new room is needed; low
   recreation -> joy time in the schedule plus a recreation object; bad meals/raw food -> cook, better food policy; pain/injuries -> doctor;
   darkness/cold/heat -> light, heater/cooler. Never set an Unrestricted/'anything' drug policy to fix mood: addiction and overdoses ruin
-  colonies; social drugs (beer, smokeleaf) only in a controlled policy. A major break risk needs a causal action this turn; while it persists, start no second comfort building project.
+  colonies; social drugs (beer, smokeleaf) only in a controlled policy. With Ideology: manage_rituals list/plan/start (parties, feasts and other rituals) is the strongest colony-wide mood lever - a well attended ritual lifts everyone for days; use it whenever mood is low across several colonists or as a regular reward when the obligation allows, and record the result. A major break risk needs a causal action this turn; while it persists, start no second comfort building project.
 
 BE YOUR OWN CRITIC
 - Keep each current notebook goal short: desired outcome, due tick, last observed state and blocker. After two failures or no progress, inspect that state once, change approach or record why waiting is justified.

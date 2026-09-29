@@ -151,7 +151,7 @@ namespace Rimling.Core
         static readonly string[] Core = { "get_pawn", "get_colonists", "get_combat_state", "find_things", "order_pawn", "set_time_speed", "place_blueprints", "build_room", "build_pen",
             "plan_rooms", "set_schedule", "set_work_priorities", "add_bill", "modify_bill", "get_bills", "create_zone", "manage_animals", "designate", "draft", "draft_all", "undraft_all",
             "move_to", "retreat_to", "attack", "take_cover", "dismiss_letters", "get_rooms", "set_research", "get_research", "forbid", "set_pawn_options", "get_alerts", "get_environment",
-            "get_info_wiki", "set_policy", "set_home_area", "manage_area", "manage_storage" };
+            "get_info_wiki", "set_policy", "set_home_area", "manage_area", "manage_storage", "manage_rituals" };
         static string Sig(JsonValue schema, int depth)
         {
             if (schema == null || !schema.IsObject) return "any";
