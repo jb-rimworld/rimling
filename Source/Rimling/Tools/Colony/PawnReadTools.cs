@@ -39,7 +39,7 @@ namespace Rimling.Tools.Colony
                 ParametersSchema = Schema.Object()
                     .Prop("pawn", Schema.Ref("One pawn"))
                     .Prop("pawns", Schema.Array(Schema.Ref("Pawn"), "Several affected pawns (max 12).", 12))
-                    .Prop("detail", Schema.Enum("full (default) or needs.", "full", "needs"))
+                    .Prop("detail", Schema.Enum("full (default; health, gear, skills and schedule are part of it and return the same snapshot) or needs.", "full", "health", "gear", "skills", "schedule", "needs"))
                     .ToJson(),
                 Tier = ToolTier.Observe,
                 Scope = ToolScope.InGame,
