@@ -17,7 +17,7 @@ Rimling is a little companion creature that lives on your screen, from the main 
 Under the fluff (or the metal plating) sits a real AI that reads your colony directly from the game. Unlike your colonists, it can actually tell you why everyone is starving while the freezer is full.
 
 == WHAT RIMLING CAN DO ==
-- Chat by text, and by push-to-talk on Windows and Linux. It answers in babble, with your computer's voice, or with a real AI voice.
+- Chat by text, and (RimWorld 1.6 and older, Windows and Linux) by push-to-talk. It answers in babble, with your computer's voice, or with a real AI voice.
 - Explain your colony: "Why is everyone starving when the freezer is full?"
 - Do the busywork you ask for: work priorities, bills, research, zones, stockpiles, compact buildings, drafting and policies.
 - Help with trade, caravans, quests, operations and fights. It offers help when the moment comes, and you confirm.
@@ -28,6 +28,7 @@ Under the fluff (or the metal plating) sits a real AI that reads your colony dir
 - Research helper built in: no more pausing pop-up, a queue of up to 5 projects, and the cheapest project starts by itself when nothing is running.
 - Look things up in an offline copy of the RimWorld wiki.
 - Remember your colony's story across the save.
+- Setup help: a "Test connection" button that says in plain words what is wrong (bad key, no credit, model missing, not reachable, not signed in). It only runs when you press it.
 
 == YOU STAY IN CHARGE ==
 - Permissions: Watch only, Help (default), Cheat powers, or Cheat plus dangerous powers (locked until you unlock them). Enforced in code, not by politely asking the AI.
@@ -39,7 +40,7 @@ Under the fluff (or the metal plating) sits a real AI that reads your colony dir
 == THREE WAYS TO POWER ITS BRAIN ==
 - OpenRouter: one prepaid key for thinking, listening and speaking. A normal answer usually costs a fraction of a cent, with hourly and daily caps.
 - Your existing subscription: Claude Code, Codex (ChatGPT), Google Antigravity or Qwen Code installed on your computer. Rimling starts the newest model your program offers, unless you pick an older one. Claude Code also works with Claude-compatible providers (GLM, MiniMax, DeepSeek, Kimi).
-- Your own OpenAI-compatible providers, including local models.
+- Your own OpenAI-compatible providers, including free local models: Ollama and LM Studio are found on your computer by themselves, with presets for OpenAI, DeepSeek, Groq and Mistral.
 Without any AI it is still a pet. A very well-animated, mostly useless pet.
 
 == CREATURES ==
@@ -51,7 +52,7 @@ Pip the archotech fragment, Muffy the muffalo calf, Scuttle the scrap crab, Boom
 - On macOS RimWorld cannot use the microphone, so you type.
 - Optional: RimBridgeServer lets Rimling operate modded windows it has no tool for.
 - Interface in English and German, plus machine translations: French, Spanish, Russian, Chinese (Simplified, Traditional), Japanese, Korean, Polish, Portuguese (Brazil), Italian, Turkish, Ukrainian.
-- RimWorld 1.6 and 1.7 (the new engine): on 1.7 there is no microphone support yet, so you type; everything else works. Builds for 1.5 and 1.4 are included but less tested.
+- RimWorld 1.6 and 1.7 (the new engine): on 1.7 there is no microphone support, so you type; everything else works. Builds for 1.5 and 1.4 are included but less tested.
 - Safe to add to existing saves. Requires Harmony.
 - Replaces the mods Auto Close Research Pop-Up, Research Anything and Vanilla Research Panel - Queue, if you were running those for the research comfort.
 - The offline wiki text comes from the RimWorld Wiki contributors (CC BY-SA 3.0).

@@ -1,9 +1,24 @@
 # Rimling architecture and verification
 
-This is its own Git repository. Build with `Source/build-all.sh` for RimWorld 1.6,
-1.5 and 1.4. The normal checkout is Steam-symlinked: updating its versioned DLLs
+This is its own Git repository. Build with `Source/build-all.sh` for RimWorld 1.7,
+1.6, 1.5 and 1.4 (1.7 targets net10.0 and has no microphone: `VoiceService.MicSupported` is false there). The normal checkout is Steam-symlinked: updating its versioned DLLs
 affects the next game start, not the assembly already loaded by a running game.
 Never overwrite a running user's save or launch RimWorld outside Steam to test.
+
+## Start-up, status and setup help (24.11.2026)
+
+- `RimlingMod.PatchClassByClass` patches every `[HarmonyPatch]` class on its own on all versions; results, module
+  starts and failed core steps go to `Core/StartupReport.cs` (Advanced tab → Status, support report). The
+  `RimlingBootstrap` type initializer must never throw: wrap new start-up steps in `Step(...)`.
+- `Core/SupportReport.cs` builds the redacted report (no keys, no paths with the user name, no chat text). When
+  adding fields to it, report yes/no or an enum, never a value that can hold a secret or a path.
+- `Core/CliHealth.cs` holds the last known state of the subscription program; `HasChatBackendConfigured()` and the
+  status line read it. Detection spawns the program, so it only runs while a window that shows it is drawn.
+- `UI/ConnectionTest.cs`: the "Test connection" button. It must never run by itself (it can cost a fraction of a
+  cent); the CLI variant never asks the AI. `Llm/LocalAiProbe.cs` only talks to 127.0.0.1 and only while the settings
+  or the setup assistant are on screen.
+- `UI/SettingsReset.cs` lists the fields per tab; a new setting must be added to one tab group (or to `Kept`), the
+  check `SettingsReset.SettingsResetCheck()` / `Unassigned()` shows what is missing.
 
 ## Agent runtime
 
