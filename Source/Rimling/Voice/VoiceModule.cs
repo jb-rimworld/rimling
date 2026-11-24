@@ -46,7 +46,7 @@ namespace Rimling.Voice
                 if (VoiceService.MicSupported || s == null || !s.voiceInputEnabled) return;
                 s.voiceInputEnabled = false;
                 RimlingMod.SaveSettings();
-                RLog.Msg("[Voice] voice input switched off: there is no microphone support on macOS");
+                RLog.Msg("[Voice] voice input switched off: " + (VoiceService.MicBlockedByGameEngine ? "this game version has no microphone support" : "there is no microphone support on macOS"));
             }
             catch (Exception e) { VoiceLog.Exception("mac-mic", "switching voice input off on macOS", e); }
         }
@@ -103,8 +103,9 @@ namespace Rimling.Voice
                 // RimWorld's keyboard menu lists every binding (devModeOnly is not filtered there), so on macOS the
                 // label says that the key does nothing on this platform.
                 bool mac = !VoiceService.MicSupported;
-                string labelKey = mac ? "Rimling.Voice.PushToTalkLabelMac" : "Rimling.Voice.PushToTalkLabel";
-                string descKey = mac ? "Rimling.Voice.PushToTalkDescMac" : "Rimling.Voice.PushToTalkDesc";
+                string noMic = VoiceService.MicBlockedByGameEngine ? "Engine" : "Mac";
+                string labelKey = mac ? "Rimling.Voice.PushToTalkLabel" + noMic : "Rimling.Voice.PushToTalkLabel";
+                string descKey = mac ? "Rimling.Voice.PushToTalkDesc" + noMic : "Rimling.Voice.PushToTalkDesc";
                 if (labelKey.CanTranslate()) key.label = labelKey.Translate();
                 if (descKey.CanTranslate()) key.description = descKey.Translate();
                 key.ClearCachedData();

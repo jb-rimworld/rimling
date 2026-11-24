@@ -154,7 +154,16 @@ namespace Rimling.Voice
         // macOS silently delivers zeros); the UI hides voice input there. Windows/Linux keep push-to-talk.
         // No real-time voice conversation on any platform.
         public bool MicrophoneSupportedOnThisPlatform => MicSupported;
+        // RimWorld 1.7 (new engine) has no UnityEngine.Microphone at all: no voice input there on any platform.
+#if RW17
+        public static bool MicSupported => false;
+        public const bool MicBlockedByGameEngine = true;
+#else
         public static bool MicSupported => SystemTts.Os != SystemTts.HostOs.Mac;   // Os is detected in VoiceModule.Init
+        public const bool MicBlockedByGameEngine = false;
+#endif
+        // Why there is no microphone here: the translated sentence for the game version (1.7) or for macOS.
+        public static string NoMicWhy => (MicBlockedByGameEngine ? "Rimling.Voice.Why.NoMicEngine" : "Rimling.Voice.Why.MacNoMic").Translate();
 
         public void TestSpeech(string text, Action<bool, string> onDone)
         {
@@ -263,7 +272,7 @@ namespace Rimling.Voice
         public bool CanListen(out string whyNot)
         {
             whyNot = null;
-            if (!MicSupported) { whyNot = "Rimling.Voice.Why.MacNoMic".Translate(); return false; }
+            if (!MicSupported) { whyNot = NoMicWhy; return false; }
             var s = S;
             if (s == null || !s.voiceInputEnabled) { whyNot = "Rimling.Voice.Why.InputOff".Translate(); return false; }
             if (s.micUnavailable) { whyNot = (SystemTts.Os == SystemTts.HostOs.Mac ? "Rimling.Voice.Why.MacMic" : "Rimling.Voice.Why.MicBroken").Translate(); return false; }
@@ -475,7 +484,7 @@ namespace Rimling.Voice
             try
             {
                 var s = S;
-                if (!MicSupported) { cb(false, "Rimling.Voice.Why.MacNoMic".Translate()); return; }
+                if (!MicSupported) { cb(false, NoMicWhy); return; }
                 if (micMode != MicMode.None || transcribing) { cb(false, "Rimling.Voice.ProbeBusy".Translate()); return; }
                 if (s == null || !s.micConsentGiven) { cb(false, "Rimling.Voice.Why.NoConsent".Translate()); return; }
                 if (MicRecorder.Devices.Length == 0) { cb(false, "Rimling.Voice.Why.NoDevice".Translate()); return; }

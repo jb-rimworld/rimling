@@ -546,6 +546,9 @@ namespace Rimling.UI
             {
                 if (voice != null) return voice.MicrophoneSupportedOnThisPlatform;
                 var pf = Application.platform;
+#if RW17
+                return false;
+#else
                 return pf != RuntimePlatform.OSXPlayer && pf != RuntimePlatform.OSXEditor;
             }
             catch { return false; }

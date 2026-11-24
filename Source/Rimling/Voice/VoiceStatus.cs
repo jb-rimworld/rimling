@@ -114,7 +114,7 @@ namespace Rimling.Voice
 
         static string BuildHearingLabel(RimlingSettings s)
         {
-            if (!VoiceService.MicSupported) return "Rimling.Voice.Label.HearMac".Translate();
+            if (!VoiceService.MicSupported) return (VoiceService.MicBlockedByGameEngine ? "Rimling.Voice.Label.HearEngine" : "Rimling.Voice.Label.HearMac").Translate();
             if (s == null || !s.voiceInputEnabled || s.hearingProvider == HearingProvider.Off) return "Rimling.Voice.Label.HearOff".Translate();
             if (s.micUnavailable) return "Rimling.Voice.Label.HearMicSilent".Translate();
             switch (VoiceEngines.HearingRoute(s, out _))
@@ -168,7 +168,7 @@ namespace Rimling.Voice
                     var engine = VoiceEngines.ResolveTts(s, LanguageCodes.CurrentLocale(), out _, out var reason);
                     LogSpeech(engine != null ? engine.LogName : "babble sounds (no voice available)", reason);
                 }
-                if (!VoiceService.MicSupported) LogHearing("nothing", "no microphone on macOS");
+                if (!VoiceService.MicSupported) LogHearing("nothing", VoiceService.MicBlockedByGameEngine ? "no microphone support in this game version" : "no microphone on macOS");
                 else if (!s.voiceInputEnabled) LogHearing("nothing", "voice input is off");
                 else
                 {

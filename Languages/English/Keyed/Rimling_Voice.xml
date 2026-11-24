@@ -8,10 +8,13 @@
   <Rimling.Voice.PushToTalkDesc>Hold this key and speak. Let go to send what you said to Rimling.</Rimling.Voice.PushToTalkDesc>
   <Rimling.Voice.PushToTalkLabelMac>talk to Rimling (hold) – not available on a Mac</Rimling.Voice.PushToTalkLabelMac>
   <Rimling.Voice.PushToTalkDescMac>Voice input doesn't work on a Mac, because macOS doesn't let RimWorld use the microphone. Just type in Rimling's chat instead.</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.PushToTalkLabelEngine>talk to Rimling (hold) – not available in RimWorld 1.7</Rimling.Voice.PushToTalkLabelEngine>
+  <Rimling.Voice.PushToTalkDescEngine>RimWorld 1.7 has no microphone support yet, so this key does nothing. Just type in Rimling's chat instead.</Rimling.Voice.PushToTalkDescEngine>
 
   <!-- Why voice input can't be used right now -->
   <Rimling.Voice.Why.InputOff>Voice input is turned off. You can switch it on in the Rimling settings.</Rimling.Voice.Why.InputOff>
   <Rimling.Voice.Why.MacNoMic>Talking to me by voice doesn't work on a Mac, because macOS doesn't let RimWorld use the microphone. Just type to me instead!</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.NoMicEngine>Talking to me by voice doesn't work in RimWorld 1.7, because the new game engine has no microphone support yet. Just type to me instead!</Rimling.Voice.Why.NoMicEngine>
   <Rimling.Voice.Why.MacMic>macOS doesn't give RimWorld microphone access – please type instead.</Rimling.Voice.Why.MacMic>
   <Rimling.Voice.Why.MicBroken>Your microphone only sent silence last time. Check that it isn't muted and test it again in the Rimling settings – or just type.</Rimling.Voice.Why.MicBroken>
   <Rimling.Voice.Why.NoConsent>Please allow microphone use in the Rimling settings first.</Rimling.Voice.Why.NoConsent>
@@ -65,6 +68,7 @@
   <Rimling.Voice.Label.NoVoice>No voice set up – babbling instead</Rimling.Voice.Label.NoVoice>
   <Rimling.Voice.Label.CapBabble>{0} – spending limit reached, babbling for now</Rimling.Voice.Label.CapBabble>
   <Rimling.Voice.Label.HearMac>Not available on a Mac – you type</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearEngine>Not available in RimWorld 1.7 – you type</Rimling.Voice.Label.HearEngine>
   <Rimling.Voice.Label.HearOff>Off – you type</Rimling.Voice.Label.HearOff>
   <Rimling.Voice.Label.HearCustom>Your own speech recognition</Rimling.Voice.Label.HearCustom>
   <Rimling.Voice.Label.HearNotSetUp>Not set up – needs an OpenRouter key</Rimling.Voice.Label.HearNotSetUp>

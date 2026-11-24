@@ -26,7 +26,9 @@ namespace Rimling.Core.Compat
 #endif
         }
 
-#if RW16
+#if RW17
+        public const string GameVersion = "1.7";
+#elif RW16
         public const string GameVersion = "1.6";
 #elif RW15
         public const string GameVersion = "1.5";

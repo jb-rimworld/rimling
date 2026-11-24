@@ -129,7 +129,11 @@ namespace Rimling.UI
                 {
                     var v = RimlingServices.Voice;
                     if (v != null) return v.MicrophoneSupportedOnThisPlatform;
+#if RW17
+                    return false;
+#else
                     return Application.platform != RuntimePlatform.OSXPlayer && Application.platform != RuntimePlatform.OSXEditor;
+#endif
                 }
                 catch { return false; }
             }

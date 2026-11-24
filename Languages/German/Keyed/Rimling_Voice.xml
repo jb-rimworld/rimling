@@ -8,10 +8,13 @@
   <Rimling.Voice.PushToTalkDesc>Halte die Taste gedrückt und sprich. Wenn du loslässt, bekommt Rimling, was du gesagt hast.</Rimling.Voice.PushToTalkDesc>
   <Rimling.Voice.PushToTalkLabelMac>Mit Rimling sprechen (gedrückt halten) – auf dem Mac nicht verfügbar</Rimling.Voice.PushToTalkLabelMac>
   <Rimling.Voice.PushToTalkDescMac>Spracheingabe geht auf dem Mac nicht, weil macOS RimWorld nicht ans Mikrofon lässt. Schreib Rimling einfach im Chat.</Rimling.Voice.PushToTalkDescMac>
+  <Rimling.Voice.PushToTalkLabelEngine>Mit Rimling sprechen (gedrückt halten) – in RimWorld 1.7 nicht verfügbar</Rimling.Voice.PushToTalkLabelEngine>
+  <Rimling.Voice.PushToTalkDescEngine>RimWorld 1.7 unterstützt noch kein Mikrofon, deshalb tut diese Taste nichts. Schreib Rimling einfach im Chat.</Rimling.Voice.PushToTalkDescEngine>
 
   <!-- Warum die Spracheingabe gerade nicht geht -->
   <Rimling.Voice.Why.InputOff>Die Spracheingabe ist aus. Du kannst sie in den Rimling-Einstellungen einschalten.</Rimling.Voice.Why.InputOff>
   <Rimling.Voice.Why.MacNoMic>Auf dem Mac kannst du nicht mit mir sprechen, weil macOS RimWorld nicht ans Mikrofon lässt. Schreib mir einfach!</Rimling.Voice.Why.MacNoMic>
+  <Rimling.Voice.Why.NoMicEngine>In RimWorld 1.7 kannst du nicht mit mir sprechen, weil die neue Spiel-Engine noch kein Mikrofon unterstützt. Schreib mir einfach!</Rimling.Voice.Why.NoMicEngine>
   <Rimling.Voice.Why.MacMic>macOS lässt RimWorld nicht ans Mikrofon – schreib mir bitte stattdessen.</Rimling.Voice.Why.MacMic>
   <Rimling.Voice.Why.MicBroken>Dein Mikrofon hat beim letzten Mal nur Stille geschickt. Schau, ob es stummgeschaltet ist, und teste es in den Rimling-Einstellungen nochmal – oder schreib einfach.</Rimling.Voice.Why.MicBroken>
   <Rimling.Voice.Why.NoConsent>Erlaube zuerst in den Rimling-Einstellungen, dass ich das Mikrofon benutzen darf.</Rimling.Voice.Why.NoConsent>
@@ -65,6 +68,7 @@
   <Rimling.Voice.Label.NoVoice>Keine Stimme eingerichtet – ich brabble stattdessen</Rimling.Voice.Label.NoVoice>
   <Rimling.Voice.Label.CapBabble>{0} – Ausgabenlimit erreicht, ich brabble gerade</Rimling.Voice.Label.CapBabble>
   <Rimling.Voice.Label.HearMac>Auf dem Mac nicht verfügbar – du schreibst</Rimling.Voice.Label.HearMac>
+  <Rimling.Voice.Label.HearEngine>In RimWorld 1.7 nicht verfügbar – du schreibst</Rimling.Voice.Label.HearEngine>
   <Rimling.Voice.Label.HearOff>Aus – du schreibst</Rimling.Voice.Label.HearOff>
   <Rimling.Voice.Label.HearCustom>Deine eigene Spracherkennung</Rimling.Voice.Label.HearCustom>
   <Rimling.Voice.Label.HearNotSetUp>Nicht eingerichtet – braucht einen OpenRouter-Schlüssel</Rimling.Voice.Label.HearNotSetUp>
