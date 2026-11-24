@@ -48,6 +48,15 @@
     <DefineConstants>$(DefineConstants);RW14</DefineConstants>
   </PropertyGroup>
 
+  <!-- Fallbacks when the older game installs are gone from this machine: the 1.6 reference pack from NuGet, and the
+       Harmony build for the version being compiled. -->
+  <PropertyGroup Condition="'$(RimVersion)' == '1.6' And !Exists('$(RimManaged)/Assembly-CSharp.dll')">
+    <RimManaged>$(HOME)/.nuget/packages/krafs.rimworld.ref/1.6.4871/ref/net472</RimManaged>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RimVersion)' != '1.7' And !Exists('$(HarmonyDll)')">
+    <HarmonyDll>$(HOME)/Library/Application Support/Steam/steamapps/workshop/content/294100/2009463077/$(RimVersion)/Assemblies/0Harmony.dll</HarmonyDll>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(RimVersion)' == '1.7'">
     <TargetFramework>net10.0</TargetFramework>
     <RimManaged>$(HOME)/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Contents/MacOS</RimManaged>

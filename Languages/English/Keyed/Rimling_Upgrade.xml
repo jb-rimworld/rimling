@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Rimling.Fail.Title>Rimling did not start properly</Rimling.Fail.Title>
+  <Rimling.Fail.Body>Part of Rimling failed while the game was loading. The rest of your game is not affected. Copy the report below into a bug report: it contains no keys, no chat text and no personal file paths.</Rimling.Fail.Body>
+  <Rimling.Fail.Copy>Copy support report</Rimling.Fail.Copy>
+  <Rimling.Fail.Copied>Copied.</Rimling.Fail.Copied>
+  <Rimling.Up.Status.CliMissing>{0} was not found on this computer. Install it or set its location on the Subscription tab.</Rimling.Up.Status.CliMissing>
+  <Rimling.Up.Status.CliLogin>{0} is installed but not signed in yet. Use its Log in button on the Subscription tab.</Rimling.Up.Status.CliLogin>
+  <Rimling.Up.Status.CliKey>{0}: the provider address or key is missing (Subscription tab).</Rimling.Up.Status.CliKey>
+  <Rimling.Up.Status.CliConsent>{0} needs your OK first (checkbox on the Subscription tab).</Rimling.Up.Status.CliConsent>
+  <Rimling.Up.Status.CliChecking>(looking at the program...)</Rimling.Up.Status.CliChecking>
+  <Rimling.Up.Status.CliUnchecked>(not checked yet)</Rimling.Up.Status.CliUnchecked>
+  <Rimling.Up.Status.CoreFailed>Part of Rimling failed to start. See the Advanced tab.</Rimling.Up.Status.CoreFailed>
+  <Rimling.Up.Test.Button>Test connection</Rimling.Up.Test.Button>
+  <Rimling.Up.Test.Running>Testing...</Rimling.Up.Test.Running>
+  <Rimling.Up.Test.NoteApi>Sends one tiny message to the AI. On OpenRouter or another paid service that costs a fraction of a cent. It never runs by itself.</Rimling.Up.Test.NoteApi>
+  <Rimling.Up.Test.NoteLocal>Sends one tiny message to the AI on this computer. Free. It never runs by itself.</Rimling.Up.Test.NoteLocal>
+  <Rimling.Up.Test.NoteCli>Only checks that the program is installed and signed in. Asks the AI nothing, so it costs nothing. It never runs by itself.</Rimling.Up.Test.NoteCli>
+  <Rimling.Up.Test.Ok>It works. {0} answered in {1} seconds.</Rimling.Up.Test.Ok>
+  <Rimling.Up.Test.OkNoModel>It works. The AI answered in {0} seconds.</Rimling.Up.Test.OkNoModel>
+  <Rimling.Up.Test.OkEmpty>Connected, but the model sent an empty or cut-off reply. If chat stays silent, pick another model.</Rimling.Up.Test.OkEmpty>
+  <Rimling.Up.Test.NoKey>No key yet. Connect to OpenRouter or paste a key above.</Rimling.Up.Test.NoKey>
+  <Rimling.Up.Test.NoModel>No model chosen yet. Use &quot;Find models for me&quot;, or choose one by hand.</Rimling.Up.Test.NoModel>
+  <Rimling.Up.Test.NotSetUp>Choose first how Rimling should think.</Rimling.Up.Test.NotSetUp>
+  <Rimling.Up.Test.CustomIncomplete>Your own provider needs an address and a model name first.</Rimling.Up.Test.CustomIncomplete>
+  <Rimling.Up.Test.BadKey>The service rejected the key (401). Connect again or paste the key again: it may have a typo or may have been deleted.</Rimling.Up.Test.BadKey>
+  <Rimling.Up.Test.NoCredit>The account has no credit left (402). Add credit, or pick a free model.</Rimling.Up.Test.NoCredit>
+  <Rimling.Up.Test.ModelMissing>The service does not know this model (404). Pick another model, or check the address if this is your own server.</Rimling.Up.Test.ModelMissing>
+  <Rimling.Up.Test.Unreachable>Could not reach the service. Check your internet connection.</Rimling.Up.Test.Unreachable>
+  <Rimling.Up.Test.UnreachableLocal>Nothing answered at {0}. Is the program running, with a model loaded?</Rimling.Up.Test.UnreachableLocal>
+  <Rimling.Up.Test.Timeout>The service took longer than {0} seconds. A model on this computer may still be loading: try again in a minute.</Rimling.Up.Test.Timeout>
+  <Rimling.Up.Test.RateLimited>The service says there were too many requests (429). Wait a moment and try again.</Rimling.Up.Test.RateLimited>
+  <Rimling.Up.Test.BudgetReached>The spending cap in the settings is reached, so no test message was sent.</Rimling.Up.Test.BudgetReached>
+  <Rimling.Up.Test.CliMissing>{0} was not found on this computer. Install it, or set its location below.</Rimling.Up.Test.CliMissing>
+  <Rimling.Up.Test.CliLogin>{0} is installed but not signed in. Use its Log in button.</Rimling.Up.Test.CliLogin>
+  <Rimling.Up.Test.CliKey>{0}: the provider address or key is missing.</Rimling.Up.Test.CliKey>
+  <Rimling.Up.Test.CliConsent>{0} needs your OK first (checkbox under its card).</Rimling.Up.Test.CliConsent>
+  <Rimling.Up.Test.CliOk>{0} is installed and signed in. Nothing was sent to the AI.</Rimling.Up.Test.CliOk>
+  <Rimling.Up.Test.CliOkUnknown>{0} is installed. Whether it is signed in could not be read; the first message will show it.</Rimling.Up.Test.CliOkUnknown>
+  <Rimling.Up.Test.CliOkKey>{0} is installed and a provider key is set. The key itself is only checked when you chat.</Rimling.Up.Test.CliOkKey>
+  <Rimling.Up.Test.Other>The test failed: {0}</Rimling.Up.Test.Other>
+  <Rimling.Up.OR.Ready>Ready: {0}, {1}.</Rimling.Up.OR.Ready>
+  <Rimling.Up.Local.Title>Run it on my computer (free)</Rimling.Up.Local.Title>
+  <Rimling.Up.Local.Looking>Looking...</Rimling.Up.Local.Looking>
+  <Rimling.Up.Local.LookAgain>Look again</Rimling.Up.Local.LookAgain>
+  <Rimling.Up.Local.GetOllama>Get Ollama</Rimling.Up.Local.GetOllama>
+  <Rimling.Up.Local.GetLmStudio>Get LM Studio</Rimling.Up.Local.GetLmStudio>
+  <Rimling.Up.Local.DescLooking>Looking for Ollama or LM Studio on this computer...</Rimling.Up.Local.DescLooking>
+  <Rimling.Up.Local.DescNone>Nothing found. Install Ollama or LM Studio, start it and load a model: this card finds it by itself. Nothing leaves your computer and nothing costs money, but small local models are slower and weaker than the big services.</Rimling.Up.Local.DescNone>
+  <Rimling.Up.Local.FoundNoModel>Found {0}, but no model is loaded.</Rimling.Up.Local.FoundNoModel>
+  <Rimling.Up.Local.FoundModels>Found {0} with the models {1}.</Rimling.Up.Local.FoundModels>
+  <Rimling.Up.Local.DescFound>Click to use it. Free, and nothing leaves your computer.</Rimling.Up.Local.DescFound>
+  <Rimling.Up.Preset.Button>Fill in a provider...</Rimling.Up.Preset.Button>
+  <Rimling.Up.Preset.Note>Fills in the address only. The key and the model name stay yours.</Rimling.Up.Preset.Note>
+  <Rimling.Up.Preset.ollama>Ollama (this computer)</Rimling.Up.Preset.ollama>
+  <Rimling.Up.Preset.lmstudio>LM Studio (this computer)</Rimling.Up.Preset.lmstudio>
+  <Rimling.Up.Preset.openai>OpenAI</Rimling.Up.Preset.openai>
+  <Rimling.Up.Preset.deepseek>DeepSeek</Rimling.Up.Preset.deepseek>
+  <Rimling.Up.Preset.groq>Groq</Rimling.Up.Preset.groq>
+  <Rimling.Up.Preset.mistral>Mistral</Rimling.Up.Preset.mistral>
+  <Rimling.Up.Reset.Button>Reset this tab</Rimling.Up.Reset.Button>
+  <Rimling.Up.Reset.Title>Reset this tab</Rimling.Up.Reset.Title>
+  <Rimling.Up.Reset.Confirm>Put the settings of this tab back to their defaults? Your keys and your chosen connection stay.</Rimling.Up.Reset.Confirm>
+  <Rimling.Up.Reset.Note>Keys, the chosen connection and the setup assistant's state are never reset here.</Rimling.Up.Reset.Note>
+  <Rimling.Up.Diag.Title>Status</Rimling.Up.Diag.Title>
+  <Rimling.Up.Diag.Patches>Game hooks: {0} of {1} applied ({2} methods).</Rimling.Up.Diag.Patches>
+  <Rimling.Up.Diag.Modules>Parts started: {0} of {1}.</Rimling.Up.Diag.Modules>
+  <Rimling.Up.Diag.More>   ...and more. The support report lists them all.</Rimling.Up.Diag.More>
+  <Rimling.Up.Diag.AllFine>Everything started.</Rimling.Up.Diag.AllFine>
+  <Rimling.Up.Diag.ReportNote>The support report holds versions, what started and what is set up as yes/no. No keys, no chat text, no personal file paths.</Rimling.Up.Diag.ReportNote>
+  <Rimling.Up.Diag.Copy>Copy support report</Rimling.Up.Diag.Copy>
+  <Rimling.Up.Diag.Copied>Copied to the clipboard.</Rimling.Up.Diag.Copied>
+  <Rimling.Up.Wizard.DontAsk>Do not ask again at game start</Rimling.Up.Wizard.DontAsk>
+  <Rimling.Up.Setup.PathOpenRouter.DescNoMic>You load prepaid credit at OpenRouter (for example 5 USD, which lasts a long time) and only pay for what you use. One key covers thinking and speaking.</Rimling.Up.Setup.PathOpenRouter.DescNoMic>
+
+</LanguageData>

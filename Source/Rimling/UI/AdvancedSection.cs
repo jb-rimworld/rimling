@@ -78,6 +78,8 @@ namespace Rimling.UI
             l.CheckboxLabeled(T("Rimling.UI.Adv.HideTps"), ref tps, T("Rimling.UI.Adv.HideTpsTip"));
             if (tps != s.hideBridgeTpsCounter) { s.hideBridgeTpsCounter = tps; SettingsApplier.MarkSave(); }
 
+            DiagnosticsSection.Draw(l, s);
+
             SubHeader(l, T("Rimling.UI.Adv.ResetTitle"));
             Note(l, T("Rimling.UI.Adv.ResetNote"));
             if (Widgets.ButtonText(l.GetRect(30f).LeftPart(0.4f), T("Rimling.UI.Adv.Reset")))

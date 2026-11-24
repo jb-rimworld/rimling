@@ -36,6 +36,7 @@ namespace Rimling.Core
 
         // ---- setup ----
         public bool firstRunDone = false;
+        public bool wizardDismissed = false;          // "Do not ask again": the setup assistant no longer opens by itself at game start
         public BillingPath billingPath = BillingPath.None;
 
         // ---- OpenRouter (one key for everything) ----
@@ -162,7 +163,11 @@ namespace Rimling.Core
             switch (billingPath)
             {
                 case BillingPath.OpenRouter: return !string.IsNullOrEmpty(openRouterKey);
-                case BillingPath.Cli: return true;
+                case BillingPath.Cli:
+                    // Not "true" any more: a program that was not found, a missing login, or a missing key/OK is known
+                    // not to work. Unknown (not looked at yet) still counts as usable.
+                    var cs = CliHealth.StateFor(this);
+                    return cs == CliState.Unknown || cs == CliState.Ready;
                 case BillingPath.Custom: return !string.IsNullOrEmpty(customTextBaseUrl) && !string.IsNullOrEmpty(customTextModel);
                 default: return false;
             }
@@ -250,6 +255,7 @@ namespace Rimling.Core
             if (Scribe.mode == LoadSaveMode.Saving) CleanTextsForXml();
             Scribe_Values.Look(ref settingsVersion, "settingsVersion", 0, forceSave: true);   // missing = a file from before round 2
             Scribe_Values.Look(ref firstRunDone, "firstRunDone", false);
+            Scribe_Values.Look(ref wizardDismissed, "wizardDismissed", false);
             Scribe_Values.Look(ref billingPath, "billingPath", BillingPath.None);
             Scribe_Values.Look(ref openRouterKey, "openRouterKey", "");
             Scribe_Values.Look(ref orTextModel, "orTextModel", "");

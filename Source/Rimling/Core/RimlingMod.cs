@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
@@ -19,19 +20,39 @@ namespace Rimling.Core
             Content = content;
             Settings = GetSettings<RimlingSettings>();
             Harmony = new Harmony("juliusberger00.rimling");
-#if RW16
-            try { Harmony.PatchAll(Assembly.GetExecutingAssembly()); }
-            catch (Exception e) { RLog.Error("Harmony patching failed: " + e); }
-#else
-            // Older game versions: patch class by class, so one target that differs in this version cannot stop the others.
-            foreach (var t in AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly()))
-            {
-                if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
-                try { Harmony.CreateClassProcessor(t).Patch(); }
-                catch (Exception e) { RLog.Warn("Harmony patch " + t.Name + " skipped on RimWorld " + Compat.GameCompat.GameVersion + ": " + e.Message); }
-            }
-#endif
+            // Class by class on every game version: one target that changed in this game version cannot stop the others.
+            PatchClassByClass();
             RLog.Msg("A small creature stirs. (v" + typeof(RimlingMod).Assembly.GetName().Version + ")");
+        }
+
+        static void PatchClassByClass()
+        {
+            Type[] types;
+            try { types = AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly()).ToArray(); }
+            catch (Exception e)
+            {
+                StartupReport.Fail(StartupReport.AreaPatch, "(type scan)", e);
+                RLog.Warn("Harmony patching could not scan the mod: " + e.Message);
+                return;
+            }
+            foreach (var t in types)
+            {
+                try { if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue; }
+                catch { continue; }
+                try
+                {
+                    var patched = Harmony.CreateClassProcessor(t).Patch();
+                    StartupReport.PatchApplied(t.Name, patched?.Count ?? 0);
+                }
+                catch (Exception e)
+                {
+                    StartupReport.Fail(StartupReport.AreaPatch, t.Name, e);
+                    RLog.Warn("Harmony patch " + t.Name + " skipped on RimWorld " + Compat.GameCompat.GameVersion + ": " + e.Message);
+                }
+            }
+            int ok = StartupReport.Count(StartupReport.AreaPatch, true), bad = StartupReport.Count(StartupReport.AreaPatch, false);
+            RLog.Msg("patches: " + ok + " of " + (ok + bad) + " patch classes applied (" + StartupReport.PatchMethodsApplied + " methods)" +
+                     (bad > 0 ? "; " + bad + " skipped, see the Advanced tab of the settings" : "") + ".");
         }
 
         public override string SettingsCategory() => "Rimling";
@@ -39,7 +60,16 @@ namespace Rimling.Core
         public override void DoSettingsWindowContents(Rect inRect)
         {
             // Implemented by the UI module (Rimling.UI.SettingsUI.Draw(Rect, RimlingSettings)); resolved lazily.
-            RimlingBootstrap.DrawSettings(inRect, Settings);
+            // Whatever goes wrong while starting or drawing, the player gets a page that says so (and can copy a report).
+            try
+            {
+                RimlingBootstrap.DrawSettings(inRect, Settings);
+            }
+            catch (Exception e)
+            {
+                StartupFailurePage.Note("settings window", e);
+                try { StartupFailurePage.Draw(inRect, Settings); } catch { }
+            }
         }
 
         // Settings go through RimWorld's global Scribe. While a save loads (on the long-event thread), is written, or
