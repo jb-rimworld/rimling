@@ -4,6 +4,21 @@ using UnityEngine;
 
 namespace Rimling.Voice
 {
+#if RW17
+    // RimWorld 1.7 runs on the new Waylith engine, which has no UnityEngine.Microphone. Voice input is therefore
+    // unavailable there: Devices stays empty, Start() reports "no microphone" and the player keeps text input.
+    public sealed class MicRecorder
+    {
+        public const int TargetRate = 16000;
+        public const int BufferSeconds = 30;
+        public bool Recording => false;
+        public float Elapsed => 0f;
+        public static string[] Devices => new string[0];
+        public bool Start(string preferredDevice, out string error) { error = "no microphone"; return false; }
+        public float[] StopAndRead(out int sampleRate, out int channels) { sampleRate = TargetRate; channels = 1; return new float[0]; }
+        public void Abort() { }
+    }
+#else
     // Thin wrapper around UnityEngine.Microphone. MAIN THREAD ONLY.
     //
     // Platform notes (in-game spike 24.09.2026, Unity 2022.3.35f1):
@@ -123,4 +138,5 @@ namespace Rimling.Voice
             Recording = false;
         }
     }
+#endif
 }

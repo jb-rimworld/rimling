@@ -1,4 +1,5 @@
 using System;
+using Rimling.Voice;
 using System.Collections.Generic;
 using Rimling.Core;
 using UnityEngine;
@@ -169,7 +170,7 @@ namespace Rimling.UI
                     new FloatMenuOption(T("Rimling.UI.Voice.DeviceDefault"), () => { s.micDevice = ""; SettingsApplier.MarkSave(); })
                 };
                 string[] devices = null;
-                try { devices = Microphone.devices; } catch (Exception e) { UiLog.Warn("mic devices", e); }
+                try { devices = MicRecorder.Devices; } catch (Exception e) { UiLog.Warn("mic devices", e); }
                 if (devices != null)
                     foreach (var d in devices)
                     {

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Game version to build for: 1.6 (default), 1.5 or 1.4. -p:RimVersion=1.5 selects the reference assemblies,
+  <!-- Game version to build for: 1.6 (default), 1.7, 1.5 or 1.4. -p:RimVersion=1.5 selects the reference assemblies,
        the RW* define symbols and the output folder <mod>/<RimVersion>/Assemblies (see LoadFolders.xml). -->
   <PropertyGroup>
     <RimVersion Condition="'$(RimVersion)' == ''">1.6</RimVersion>
@@ -23,6 +23,7 @@
     <IntermediateOutputPath>obj/$(Configuration)/$(RimVersion)/</IntermediateOutputPath>
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
@@ -47,15 +48,30 @@
     <DefineConstants>$(DefineConstants);RW14</DefineConstants>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(RimVersion)' == '1.7'">
+    <TargetFramework>net10.0</TargetFramework>
+    <RimManaged>$(HOME)/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Contents/MacOS</RimManaged>
+    <HarmonyDll>$(HOME)/Library/Application Support/Steam/steamapps/workshop/content/294100/2009463077/1.7/Assemblies/0Harmony.dll</HarmonyDll>
+    <DefineConstants>$(DefineConstants);RW17;RW17_OR_NEWER;RW16;RW16_OR_NEWER;RW15_OR_NEWER</DefineConstants>
+  </PropertyGroup>
+
   <Target Name="RimlingCheckRimVersion" BeforeTargets="BeforeBuild">
-    <Error Condition="'$(RimVersion)' != '1.6' And '$(RimVersion)' != '1.5' And '$(RimVersion)' != '1.4'" Text="RimVersion must be 1.4, 1.5 or 1.6 (got '$(RimVersion)')." />
+    <Error Condition="'$(RimVersion)' != '1.7' And '$(RimVersion)' != '1.6' And '$(RimVersion)' != '1.5' And '$(RimVersion)' != '1.4'" Text="RimVersion must be 1.4, 1.5, 1.6 or 1.7 (got '$(RimVersion)')." />
   </Target>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(RimVersion)' != '1.7'">
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 
-  <ItemGroup>
+  <!-- 1.7 runs on CoreCLR with a new engine: Unity assemblies are replaced by UnityStubs/Waylith.UnityCompat. -->
+  <ItemGroup Condition="'$(RimVersion)' == '1.7'">
+    <Reference Include="Assembly-CSharp"><HintPath>$(RimManaged)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>$(RimManaged)/UnityStubs.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Waylith.UnityCompat"><HintPath>$(RimManaged)/Waylith.UnityCompat.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(HarmonyDll)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RimVersion)' != '1.7'">
     <Reference Include="Assembly-CSharp"><HintPath>$(RimManaged)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(RimManaged)/Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine"><HintPath>$(RimManaged)/UnityEngine.dll</HintPath><Private>false</Private></Reference>

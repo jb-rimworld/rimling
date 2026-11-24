@@ -91,6 +91,9 @@ namespace Rimling.Voice
                 ApplyVolumes();
                 voice.clip = clip;
                 voice.Play();
+#if RW17
+                voicePlayStartedAt = Time.realtimeSinceStartup;
+#endif
                 return true;
             }
             catch (Exception e)
@@ -134,6 +137,10 @@ namespace Rimling.Voice
             catch (Exception e) { VoiceLog.Exception("audio-sfx", "playing sfx '" + id + "' failed", e); }
         }
 
+#if RW17
+        float voicePlayStartedAt;
+#endif
+
         // Per frame: follow the playing clip's loudness (for mouth animation) and free finished clips.
         public void Tick(float dt)
         {
@@ -143,7 +150,12 @@ namespace Rimling.Voice
                 if (voice.isPlaying && voice.clip != null)
                 {
                     int rate = voice.clip.frequency;
+#if RW17
+                    // The 1.7 engine's AudioSource has no timeSamples: estimate the playhead from the play start.
+                    int frame = (int)((Time.realtimeSinceStartup - voicePlayStartedAt) * rate);
+#else
                     int frame = voice.timeSamples;
+#endif
                     int window = Math.Max(64, rate / 40);            // ~25 ms
                     int start = (frame - window / 2) * currentChannels;
                     float rms = AudioUtil.Rms(currentSamples, start, window * currentChannels);
