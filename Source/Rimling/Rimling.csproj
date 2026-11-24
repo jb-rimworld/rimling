@@ -64,6 +64,12 @@
     <DefineConstants>$(DefineConstants);RW17;RW17_OR_NEWER;RW16;RW16_OR_NEWER;RW15_OR_NEWER</DefineConstants>
   </PropertyGroup>
 
+  <!-- Test builds for the in-game probe (Source/InGameProbe/tools/run_probe.sh, through JBFramework/tools/jbmod with
+       JB_MSBUILD_ARGS="-p:RimlingProbe=true"). Compiles Core/InGameProbe.cs (the driver) and a deliberately failing Harmony patch class. Never part of a release build. -->
+  <PropertyGroup Condition="'$(RimlingProbe)' == 'true'">
+    <DefineConstants>$(DefineConstants);RIMLING_PROBE</DefineConstants>
+  </PropertyGroup>
+
   <Target Name="RimlingCheckRimVersion" BeforeTargets="BeforeBuild">
     <Error Condition="'$(RimVersion)' != '1.7' And '$(RimVersion)' != '1.6' And '$(RimVersion)' != '1.5' And '$(RimVersion)' != '1.4'" Text="RimVersion must be 1.4, 1.5, 1.6 or 1.7 (got '$(RimVersion)')." />
   </Target>

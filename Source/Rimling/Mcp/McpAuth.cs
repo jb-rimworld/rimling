@@ -1,3 +1,4 @@
+#pragma warning disable SYSLIB0023 // RNGCryptoServiceProvider is what the net472 builds share
 using System;
 using System.Security.Cryptography;
 using System.Text;

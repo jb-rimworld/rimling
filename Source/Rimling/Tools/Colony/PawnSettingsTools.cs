@@ -233,7 +233,7 @@ namespace Rimling.Tools.Colony
             catch (Exception e) { LogOnce("delete policy", e); }
         }
 
-        const bool CanCreatePolicies = true;
+        static readonly bool CanCreatePolicies = true;
 #else
         // 1.4: Outfit, FoodRestriction and DrugPolicy share no base class (1.5 added Policy); wrapped for this tool.
         sealed class Policy : IEquatable<Policy>
@@ -275,7 +275,7 @@ namespace Rimling.Tools.Colony
 
         static Policy MakeNew(string kind) => null;
         static void TryDeletePolicy(string kind, Policy pol) { }
-        const bool CanCreatePolicies = false;
+        static readonly bool CanCreatePolicies = false;
 #endif
 
         static bool Supports(Pawn p, string kind)

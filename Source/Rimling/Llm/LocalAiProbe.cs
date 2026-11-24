@@ -19,8 +19,9 @@ namespace Rimling.Llm
     // those windows and does nothing otherwise. One probe at a time, at most one every 10 seconds.
     public static class LocalAiProbe
     {
-        sealed class Target { public string Name, BaseUrl; }
-        static readonly Target[] Targets =
+        internal sealed class Target { public string Name, BaseUrl; }
+        // Internal and not readonly only so the in-game probe can point the search at a fake server (test builds).
+        internal static Target[] Targets =
         {
             new Target { Name = "Ollama", BaseUrl = "http://127.0.0.1:11434/v1" },
             new Target { Name = "LM Studio", BaseUrl = "http://127.0.0.1:1234/v1" }

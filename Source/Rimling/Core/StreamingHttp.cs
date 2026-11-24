@@ -1,3 +1,4 @@
+#pragma warning disable SYSLIB0014 // WebRequest is obsolete on net10 but is what the 1.4-1.6 builds share
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -37,9 +37,9 @@ namespace Rimling.UI
             x += 158f;
             if (found.Count == 0)
             {
-                if (Widgets.ButtonText(new Rect(x, br.y, 150f, 24f), T("Rimling.Up.Local.GetOllama"), false)) OpenUrl(OllamaUrl);
+                if (Widgets.ButtonText(new Rect(x, br.y, 150f, 24f), T("Rimling.Up.Local.GetOllama"))) OpenUrl(OllamaUrl);
                 x += 158f;
-                if (Widgets.ButtonText(new Rect(x, br.y, 150f, 24f), T("Rimling.Up.Local.GetLmStudio"), false)) OpenUrl(LmStudioUrl);
+                if (Widgets.ButtonText(new Rect(x, br.y, 150f, 24f), T("Rimling.Up.Local.GetLmStudio"))) OpenUrl(LmStudioUrl);
             }
             l.Gap(4f);
         }

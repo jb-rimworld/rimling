@@ -20,6 +20,13 @@ Never overwrite a running user's save or launch RimWorld outside Steam to test.
 - `UI/SettingsReset.cs` lists the fields per tab; a new setting must be added to one tab group (or to `Kept`), the
   check `SettingsReset.SettingsResetCheck()` / `Unassigned()` shows what is missing.
 
+## In-game probe (24.11.2026)
+
+`Source/InGameProbe/` holds `tools/run_probe.sh` (runs the game through `JBFramework/tools/jbmod`, isolated, offscreen) and
+`tools/fake_ai_server.py` (127.0.0.1 only). The driver `Core/InGameProbe.cs` and `Core/ProbePatches.cs` compile only with
+`-p:RimlingProbe=true` (`#if RIMLING_PROBE`), never in `build-all.sh`. No AI provider is ever contacted. Results and what is proven:
+`_Planung_Upgrade_2026-11-24/handoff/Rimling.md` section 6. Rimling builds must stay at 0 warnings on all four versions.
+
 ## Agent runtime
 
 - `Core/EffortProfile.cs` is the shared operating profile. User-selected CLI effort

@@ -129,10 +129,12 @@ namespace Rimling.UI
                     var resp = backend.Complete(req);
                     double secs = sw.Elapsed.TotalSeconds;
                     if (resp != null && resp.Ok) { Finish(id, TestOutcome.Ok, resp.ModelUsed, secs, path); return; }
+                    // The only thing that cancels this request is our own 45 s timer: say "too slow", not "Cancelled".
+                    if (cts.IsCancellationRequested) { Finish(id, TestOutcome.Timeout, null, secs, path); return; }
                     string err = resp?.Error ?? "";
                     Finish(id, Classify(err, out string detail), detail, secs, path);
                 }
-                catch (Exception e) { Finish(id, TestOutcome.Other, Short(e.Message), sw.Elapsed.TotalSeconds, path); }
+                catch (Exception e) { Finish(id, cts.IsCancellationRequested ? TestOutcome.Timeout : TestOutcome.Other, cts.IsCancellationRequested ? null : Short(e.Message), sw.Elapsed.TotalSeconds, path); }
                 finally { cts.Dispose(); }
             });
         }

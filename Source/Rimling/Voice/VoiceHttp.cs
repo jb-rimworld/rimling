@@ -1,3 +1,4 @@
+#pragma warning disable SYSLIB0014 // ServicePointManager is what the net472 builds share
 using System;
 using System.Collections.Generic;
 using System.IO;

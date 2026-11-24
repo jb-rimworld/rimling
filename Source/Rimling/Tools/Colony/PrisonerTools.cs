@@ -215,6 +215,16 @@ namespace Rimling.Tools.Colony
                    ?? all.FirstOrDefault(d => n.Length >= 4 && Norm(d.label).Contains(n));
         }
 
+        // 1.5+ deprecates HasGene in favour of HasActiveGene (same question for this use).
+        static bool HasGeneNow(Pawn p, GeneDef g)
+        {
+#if RW15_OR_NEWER
+            return p.genes.HasActiveGene(g);
+#else
+            return p.genes.HasGene(g);
+#endif
+        }
+
         // Mirrors ITab_Pawn_Visitor's CanUsePrisonerInteractionMode (which modes the prisoner tab shows).
         static bool CanUse(Pawn p, PrisonerInteractionModeDef m)
         {
@@ -223,7 +233,7 @@ namespace Rimling.Tools.Colony
                 if (!p.guest.Recruitable && m.hideIfNotRecruitable) return false;
                 if (p.IsWildMan() && !m.allowOnWildMan) return false;
                 if (m.hideIfNoBloodfeeders && p.MapHeld != null && !(ModsConfig.BiotechActive && p.MapHeld.mapPawns.FreeColonistsAndPrisonersSpawned.Any(x => x.IsBloodfeeder()))) return false;
-                if (m.hideOnHemogenicPawns && ModsConfig.BiotechActive && p.genes != null && p.genes.HasGene(GeneDefOf.Hemogenic)) return false;
+                if (m.hideOnHemogenicPawns && ModsConfig.BiotechActive && p.genes != null && HasGeneNow(p, GeneDefOf.Hemogenic)) return false;
                 if (!m.allowInClassicIdeoMode && Find.IdeoManager.classicMode) return false;
 #if RW15_OR_NEWER
                 if (ModsConfig.AnomalyActive)
