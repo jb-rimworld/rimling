@@ -87,8 +87,12 @@ namespace Rimling.UI
             Widgets.Label(new Rect(0f, 0f, inRect.width - 30f, 34f), StepTitle(step));
             Text.Font = GameFont.Tiny;
             GUI.color = Grey;
-            Widgets.Label(new Rect(0f, 34f, inRect.width, 18f), T("Rimling.UI.Setup.StepOf", index + 1, steps.Count));
+            Widgets.Label(new Rect(0f, 34f, inRect.width - 340f, 18f), T("Rimling.UI.Setup.StepOf", index + 1, steps.Count));
             GUI.color = Color.white;
+            // "Do not ask again": the assistant stays reachable from the settings and the chat, it just stops opening by itself.
+            bool dismissed = s.wizardDismissed;
+            Widgets.CheckboxLabeled(new Rect(inRect.width - 340f, 30f, 336f, 22f), T("Rimling.Up.Wizard.DontAsk"), ref dismissed);
+            if (dismissed != s.wizardDismissed) { s.wizardDismissed = dismissed; SettingsApplier.MarkSave(); }
             Text.Font = GameFont.Small;
             float segW = (inRect.width - (steps.Count - 1) * 4f) / steps.Count;
             for (int i = 0; i < steps.Count; i++)
@@ -228,10 +232,11 @@ namespace Rimling.UI
                 PathCard(new Rect(rr.x + w + gap, rr.y, w, h), b, s);
                 l.Gap(gap);
             }
+            LocalAiCard.Draw(l, s);
         }
 
         static string PathTitle(BillingPath p) => T("Rimling.UI.Setup.Path" + p);
-        static string PathDesc(BillingPath p) => T("Rimling.UI.Setup.Path" + p + ".Desc");
+        static string PathDesc(BillingPath p) => p == BillingPath.OpenRouter && !MicSupported ? T("Rimling.Up.Setup.PathOpenRouter.DescNoMic") : T("Rimling.UI.Setup.Path" + p + ".Desc");
 
         void PathCard(Rect r, BillingPath p, RimlingSettings s)
         {

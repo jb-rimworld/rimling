@@ -65,7 +65,10 @@ namespace Rimling.UI
                 if (Widgets.ButtonText(new Rect(top.xMax - 220f, top.y, 220f, 30f), T("Rimling.UI.Settings.RunWizard")))
                     Find.WindowStack.Add(new Dialog_RimlingSetup());
                 Text.Anchor = TextAnchor.MiddleLeft;
-                LabelColored(new Rect(top.x, top.y, top.width - 230f, 30f), StatusLine(s), s.HasChatBackendConfigured() ? Good : Warn);
+                CliHealth.Touch(s);   // looks at the subscription program while this window is open (throttled)
+                string statusText = ConnectionStatus.Line(s, StatusLine(s));
+                if (StartupReport.CoreFailed) statusText += "  " + T("Rimling.Up.Status.CoreFailed");
+                LabelColored(new Rect(top.x, top.y, top.width - 230f, 30f), statusText, StartupReport.CoreFailed ? Bad : ConnectionStatus.ColorFor(s));
                 Text.Anchor = TextAnchor.UpperLeft;
 
                 // second row, same on every tab: "Thinking: … · Listening: … · Speaking: …"
@@ -180,6 +183,21 @@ namespace Rimling.UI
                     AdvancedSection.Draw(l, s);
                     break;
             }
+            SettingsReset.DrawRow(l, s, ResetGroup(tab));
+        }
+
+        static SettingsReset.Group ResetGroup(Tab t)
+        {
+            switch (t)
+            {
+                case Tab.Subscription: return SettingsReset.Group.Subscription;
+                case Tab.Custom: return SettingsReset.Group.Custom;
+                case Tab.Voice: return SettingsReset.Group.Voice;
+                case Tab.Behaviour: return SettingsReset.Group.Behaviour;
+                case Tab.Creature: return SettingsReset.Group.Creature;
+                case Tab.Advanced: return SettingsReset.Group.Advanced;
+                default: return SettingsReset.Group.Connection;
+            }
         }
 
         static void DrawPathChooser(Listing_Standard l, RimlingSettings s)
@@ -195,6 +213,8 @@ namespace Rimling.UI
                     if (p == BillingPath.Cli) CliSection.DetectAll();
                 }
             }
+            l.Gap(4f);
+            LocalAiCard.Draw(l, s);
             if (s.billingPath == BillingPath.Cli) Note(l, T("Rimling.UI.Settings.SeeCliTab"), Accent);
             if (s.billingPath == BillingPath.Custom) Note(l, T("Rimling.UI.Settings.SeeCustomTab"), Accent);
         }

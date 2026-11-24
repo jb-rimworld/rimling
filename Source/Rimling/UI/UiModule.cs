@@ -46,7 +46,7 @@ namespace Rimling.UI
         static void MaybeShowFirstRunWizard()
         {
             var s = RimlingMod.Settings;
-            if (s == null || s.firstRunDone || wizardShownThisSession) { entrySince = -1f; return; }
+            if (s == null || s.firstRunDone || s.wizardDismissed || wizardShownThisSession) { entrySince = -1f; return; }
             if (Current.ProgramState != ProgramState.Entry || LongEventHandler.AnyEventNowOrWaiting) { entrySince = -1f; return; }
             WindowStack st;
             try { st = Find.WindowStack; } catch { st = null; }

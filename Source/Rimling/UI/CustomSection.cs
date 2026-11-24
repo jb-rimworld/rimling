@@ -15,6 +15,7 @@ namespace Rimling.UI
         {
             l.Label(T("Rimling.UI.Custom.Intro"));
             Note(l, T("Rimling.UI.Custom.Examples"));
+            CustomPresets.DrawRow(l, s);
 
             // Thinking: changes reset the chat backend. Listening/speaking: voice only, the chat keeps running.
             SubHeader(l, T("Rimling.UI.Custom.TextTitle"));
@@ -32,6 +33,7 @@ namespace Rimling.UI
                 { s.customReasoningParameter = parameter; SettingsApplier.MarkApi(); }
             if (string.IsNullOrEmpty(s.customTextBaseUrl) || string.IsNullOrEmpty(s.customTextModel))
                 Note(l, T("Rimling.UI.Custom.TextMissing"), Warn);
+            ConnectionTest.DrawRow(l, s, BillingPath.Custom);
 
             // Listening only matters with a microphone (none on macOS).
             if (MicSupported)

@@ -507,6 +507,7 @@ namespace Rimling.UI
             const float inputH = 32f;
             var plan = PlanBroker.Current;
             float planH = PlanCardDrawer.IsPending(plan) ? PlanCardDrawer.Height(plan, r.width, r.height * 0.55f) : 0f;
+            CliHealth.Touch(s);   // a missing program or login shows up here instead of after the first message
             bool ready = brain != null && s.HasChatBackendConfigured();
             float bottom = (ready ? inputH + 6f : 0f) + (planH > 0f ? planH + 6f : 0f);
             var top = new Rect(r.x, r.y, r.width, r.height - bottom);
@@ -528,8 +529,8 @@ namespace Rimling.UI
             float y = r.y + 20f;
             if (tex != null) { GUI.DrawTexture(new Rect(r.center.x - 48f, y, 96f, 96f), tex, ScaleMode.ScaleToFit); y += 104f; }
             string text = noBrain ? T("Rimling.UI.Chat.NoBrainLong")
-                : s.firstRunDone && s.billingPath == BillingPath.None ? T("Rimling.UI.Chat.PetMode")
-                : T("Rimling.UI.Chat.NotSetUp");
+                : (s.firstRunDone || s.wizardDismissed) && s.billingPath == BillingPath.None ? T("Rimling.UI.Chat.PetMode")
+                : ConnectionStatus.CliProblem(s) ?? T("Rimling.UI.Chat.NotSetUp");
             Text.Anchor = TextAnchor.UpperCenter;
             float th = Text.CalcHeight(text, r.width - 40f);
             Widgets.Label(new Rect(r.x + 20f, y, r.width - 40f, th), text);
@@ -545,11 +546,12 @@ namespace Rimling.UI
             try
             {
                 if (voice != null) return voice.MicrophoneSupportedOnThisPlatform;
-                var pf = Application.platform;
 #if RW17
                 return false;
 #else
+                var pf = Application.platform;
                 return pf != RuntimePlatform.OSXPlayer && pf != RuntimePlatform.OSXEditor;
+#endif
             }
             catch { return false; }
         }

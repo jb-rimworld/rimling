@@ -295,7 +295,7 @@
   <Rimling.UI.Setup.Hello>Hallo, ich bin Rimling!</Rimling.UI.Setup.Hello>
   <Rimling.UI.Setup.HintFindModels>Tipp: Drück auf "Modelle für mich finden", dann sucht Rimling gute aus.</Rimling.UI.Setup.HintFindModels>
   <Rimling.UI.Setup.Later>Später</Rimling.UI.Setup.Later>
-  <Rimling.UI.Setup.LaterTip>Erstmal schließen. Ich frage beim nächsten Spielstart noch einmal. Du kannst die Einrichtung auch in den Mod-Einstellungen starten.</Rimling.UI.Setup.LaterTip>
+  <Rimling.UI.Setup.LaterTip>Erstmal schließen. Ich frage beim nächsten Spielstart noch einmal, außer du setzt das Häkchen „Beim Spielstart nicht mehr fragen“. Du kannst die Einrichtung auch in den Mod-Einstellungen starten.</Rimling.UI.Setup.LaterTip>
   <Rimling.UI.Setup.Next>Weiter</Rimling.UI.Setup.Next>
   <Rimling.UI.Setup.OrIntro>OpenRouter ist ein Dienst, der viele KI-Modelle über ein einziges Konto anbietet. Rimling braucht nur winzige Mengen: Eine normale Antwort kostet meist nur einen Bruchteil eines Cents.</Rimling.UI.Setup.OrIntro>
   <Rimling.UI.Setup.PathCli>Mein bestehendes KI-Abo nutzen</Rimling.UI.Setup.PathCli>

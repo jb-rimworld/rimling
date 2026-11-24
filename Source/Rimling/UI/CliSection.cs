@@ -53,16 +53,18 @@ namespace Rimling.UI
             if (cli == null) return;
             if (detecting.Contains(k)) { redetect.Add(k); return; }
             detecting.Add(k);
+            CliHealth.SetBusy(k, true);
             try
             {
                 cli.DetectAsync(k, st =>
                 {
                     detecting.Remove(k);
-                    if (st != null) status[k] = st;
+                    CliHealth.SetBusy(k, false);
+                    if (st != null) { status[k] = st; CliHealth.Set(st); }
                     if (redetect.Remove(k)) Detect(k);
                 });
             }
-            catch (Exception e) { detecting.Remove(k); redetect.Remove(k); UiLog.Warn("cli detect", e); }
+            catch (Exception e) { detecting.Remove(k); redetect.Remove(k); CliHealth.SetBusy(k, false); UiLog.Warn("cli detect", e); }
         }
 
         public static bool AnyFound()
@@ -89,6 +91,7 @@ namespace Rimling.UI
             bool busy = detecting.Count > 0;
             if (Button(r.LeftPart(0.4f), busy ? T("Rimling.UI.Cli.Searching") : T("Rimling.UI.Cli.Recheck"), !busy)) DetectAll();
             if (detectedOnce && !busy && !AnyFound()) Note(l, T("Rimling.UI.Cli.NoneFound"), Warn);
+            ConnectionTest.DrawRow(l, s, BillingPath.Cli);
 
             // Model and effort of the chosen program (the wizard only shows it once a program is picked).
             if (!wizard || s.billingPath == BillingPath.Cli)

@@ -295,7 +295,7 @@
   <Rimling.UI.Setup.Hello>Hi, I'm Rimling!</Rimling.UI.Setup.Hello>
   <Rimling.UI.Setup.HintFindModels>Tip: press "Find models for me" and Rimling picks good ones.</Rimling.UI.Setup.HintFindModels>
   <Rimling.UI.Setup.Later>Later</Rimling.UI.Setup.Later>
-  <Rimling.UI.Setup.LaterTip>Close for now. I'll ask again next time you start the game. You can also start the setup from the mod settings.</Rimling.UI.Setup.LaterTip>
+  <Rimling.UI.Setup.LaterTip>Close for now. I'll ask again next time you start the game, unless you tick "Do not ask again". You can also start the setup from the mod settings.</Rimling.UI.Setup.LaterTip>
   <Rimling.UI.Setup.Next>Next</Rimling.UI.Setup.Next>
   <Rimling.UI.Setup.OrIntro>OpenRouter is a service that offers many AI models with one account. Rimling only needs tiny amounts: a normal answer usually costs a fraction of a cent.</Rimling.UI.Setup.OrIntro>
   <Rimling.UI.Setup.PathCli>Use my existing AI subscription</Rimling.UI.Setup.PathCli>

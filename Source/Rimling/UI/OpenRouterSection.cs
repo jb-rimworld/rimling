@@ -88,6 +88,7 @@ namespace Rimling.UI
             if (Button(r2.RightPart(0.49f), checking ? T("Rimling.UI.OR.Checking") : T("Rimling.UI.OR.CheckCredit"), !checking && HasKey(s) && auth != null)) CheckBalance(s);
             Note(l, T("Rimling.UI.OR.CreditExplain"));
             if (!string.IsNullOrEmpty(balanceMsg)) Note(l, balanceMsg, balanceOk ? Good : Bad);
+            ConnectionTest.DrawRow(l, s, BillingPath.OpenRouter);
         }
 
         static void StartConnect(RimlingSettings s)
@@ -110,6 +111,7 @@ namespace Rimling.UI
                             connectOk = true;
                             connectMsg = T("Rimling.UI.OR.Connected");
                             CheckBalance(s);
+                            AutoFindModels(s);
                         }
                         else
                         {
@@ -123,6 +125,36 @@ namespace Rimling.UI
                 });
             }
             catch (Exception e) { connectOk = false; connectMsg = T("Rimling.UI.OR.ConnectFailed", e.Message); UiLog.Warn("or connect", e); }
+        }
+
+        // Right after a successful connect: loads the model list (free: no live model tests, those stay behind the
+        // "Find models" button) and, when no model is chosen yet, takes the suggestion, so the player ends the
+        // connect step with a working setup and one line saying which model and what an answer costs.
+        static void AutoFindModels(RimlingSettings s)
+        {
+            var cat = RimlingServices.Catalog;
+            if (cat == null || cat.Loading) return;
+            findMsg = null; appliedMsg = null;
+            try
+            {
+                cat.Refresh(false, ok =>
+                {
+                    try
+                    {
+                        findOk = ok;
+                        if (!ok) { findMsg = T("Rimling.UI.OR.FindFailed"); return; }
+                        RefreshSuggestions(s, true);
+                        if (string.IsNullOrEmpty(s.orTextModel) && HasSuggestions) ApplySuggestions(s);
+                        var main = sug[0]?.Main;
+                        string model = !string.IsNullOrEmpty(s.orTextModel) ? s.orTextModel : main?.Id;
+                        if (string.IsNullOrEmpty(model)) { findMsg = T("Rimling.UI.OR.FindDone"); return; }
+                        var info = cat.Find(model) ?? main;
+                        findMsg = T("Rimling.Up.OR.Ready", SafeText(string.IsNullOrEmpty(info?.Name) ? model : info.Name), info == null ? "?" : CostPerUse(info, ModelKind.Text));
+                    }
+                    catch (Exception e) { UiLog.Warn("auto find models", e); }
+                });
+            }
+            catch (Exception e) { findOk = false; findMsg = T("Rimling.UI.OR.FindFailed"); UiLog.Warn("auto catalog refresh", e); }
         }
 
         public static void CheckBalance(RimlingSettings s)

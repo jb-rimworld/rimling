@@ -12,9 +12,9 @@ namespace Rimling.UI
         static float lastEdit;
 
         // Key, models or address of OpenRouter / the custom provider for THINKING (or the billing path) changed.
-        public static void MarkApi() { apiDirty = true; saveDirty = true; lastEdit = Now; }
+        public static void MarkApi() { apiDirty = true; saveDirty = true; lastEdit = Now; ConnectionTest.Invalidate(); }
         // Program, path or model of the subscription (CLI) path changed.
-        public static void MarkCli() { cliDirty = true; saveDirty = true; lastEdit = Now; }
+        public static void MarkCli() { cliDirty = true; saveDirty = true; lastEdit = Now; ConnectionTest.Invalidate(); }
         public static void MarkSave() { saveDirty = true; lastEdit = Now; }
         // Voice-only settings (speech/hearing provider, voice models, voice name, custom voice services): the voice
         // engines read the settings on every use, so nothing is reset and a running chat is never interrupted.
