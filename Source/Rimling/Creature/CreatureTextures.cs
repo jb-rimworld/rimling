@@ -7,6 +7,7 @@ namespace Rimling.Creature
     // Shared textures: emote icons, the ground shadow and two small procedural textures
     // (a rounded panel for bubbles/chips and an ellipse ring for the listening indicator).
     // Everything is created lazily on the main thread.
+    [StaticConstructorOnStartup]   // Texture2D fields: RimWorld warns at startup without it (textures are still created lazily)
     internal static class CreatureTextures
     {
         public static readonly string[] KnownEmotes = { "heart", "exclaim", "question", "zzz", "sweat", "tear", "gear", "note", "sparkle" };
