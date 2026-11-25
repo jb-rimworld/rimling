@@ -3,6 +3,7 @@
   <name>Rimling - Your AI Companion</name>
   <author>juliusberger00</author>
   <packageId>juliusberger00.rimling</packageId>
+  <url>https://github.com/jb-rimworld/rimling</url>
   <modVersion>0.2.0</modVersion>
   <supportedVersions>
     <li>1.4</li>
@@ -61,7 +62,8 @@ Pip the archotech fragment, Muffy the muffalo calf, Scuttle the scrap crab, Boom
 LLM, chatbot, assistant, agent, Gemini, Ollama, local LLM, Anthropic, text to speech, mod helper
 
 == TRANSPARENCY ==
-This mod was built with the help of Claude Code, which is slightly awkward for a mod about an AI that plays your colony. Copyright belongs to Julius Berger. The code is MIT licensed and free for you to use: do whatever you want with it. Credit and a mention are welcome, but not required. Third-party material (Harmony, the wiki text) keeps its own license, see THIRD_PARTY_NOTICES.txt.</description>
+This mod was built with the help of Claude Code, which is slightly awkward for a mod about an AI that plays your colony. Copyright belongs to Julius Berger. The code is MIT licensed and free for you to use: do whatever you want with it. Credit and a mention are welcome, but not required. Third-party material (Harmony, the wiki text) keeps its own license, see THIRD_PARTY_NOTICES.txt.
+Source: https://github.com/jb-rimworld/rimling (MIT).</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

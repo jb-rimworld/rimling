@@ -1,5 +1,7 @@
 # Rimling: AI Companion for RimWorld 1.7, 1.6, 1.5 and 1.4
 
+Source: https://github.com/jb-rimworld/rimling (MIT, see `LICENSE`).
+
 Rimling is a small animated creature that lives on your screen from the main menu to the end game. It wanders along the screen edges and stays clear of buttons and windows. It also naps, runs from a fast mouse and reacts to raids, deaths and finished research. None of this needs an AI.
 
 When you talk to it, a language model answers. A compact catalogue of at most 11 exposed tools gives it access to the complete typed game-action registry through discovery, exact schemas and invocation. It can take an in-game screenshot when seeing helps (on by default, can be switched off). It can explain your colony, do the busywork you ask for, and build a whole new game from one sentence: scenario, storyteller, world, landing site, ideoligion, xenotype and starting colonists.
