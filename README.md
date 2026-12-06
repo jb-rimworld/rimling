@@ -6,9 +6,9 @@ Rimling is a small animated creature that lives on your screen from the main men
 
 When you talk to it, a language model answers. A compact catalogue of at most 11 exposed tools gives it access to the complete typed game-action registry through discovery, exact schemas and invocation. It can take an in-game screenshot when seeing helps (on by default, can be switched off). It can explain your colony, do the busywork you ask for, and build a whole new game from one sentence: scenario, storyteller, world, landing site, ideoligion, xenotype and starting colonists.
 
-Status: **v0.2.0**, on the Steam Workshop (id 3810387608). Builds for RimWorld 1.7 (the new engine), 1.6, 1.5 and 1.4; 1.6 is the most tested, macOS-first. **On 1.7 there is no microphone support** (the new engine has no `Microphone` class), so you type there; everything else works.
+Status: **v0.2.1**, on the Steam Workshop (id 3810387608). Builds for RimWorld 1.7 (the new engine), 1.6, 1.5 and 1.4; 1.6 is the most tested, macOS-first. **On 1.7 there is no microphone support** (the new engine has no `Microphone` class), so you type there; everything else works.
 
-Detailed German change report: [Rimling 0.2.0](UPDATE_0.2.0.md).
+Detailed German change report: [Rimling 0.2.0](UPDATE_0.2.0.md). Short notes for later versions: [CHANGELOG](CHANGELOG.md).
 
 ## Features
 

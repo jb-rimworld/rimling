@@ -19,6 +19,8 @@
   <Rimling.Cli.Status.Looking>Looking for {0} on this computer…</Rimling.Cli.Status.Looking>
   <Rimling.Cli.Status.NotFound>{0} isn't installed on this computer, or Rimling can't find it. Install it, or enter where it is in the settings.</Rimling.Cli.Status.NotFound>
   <Rimling.Cli.Status.OverrideMissing>The location you entered for {0} doesn't exist.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.OverrideIgnored>The path you entered for {0} no longer exists. Rimling ignored it and is using the program it found instead. Clear the field, or enter the new location.</Rimling.Cli.Status.OverrideIgnored>
+  <Rimling.Cli.Status.OverrideStale>The path you entered for {0} points to an older install, and a newer version is installed next to it. Clear the field, or enter the new location.</Rimling.Cli.Status.OverrideStale>
   <Rimling.Cli.Status.NoAnswer>{0} was found, but it didn't answer. Try again, or reinstall it.</Rimling.Cli.Status.NoAnswer>
   <Rimling.Cli.Status.Ready>{0} {1} is ready and signed in.</Rimling.Cli.Status.Ready>
   <Rimling.Cli.Status.ReadyPlan>{0} {1} is ready and signed in ({2}).</Rimling.Cli.Status.ReadyPlan>

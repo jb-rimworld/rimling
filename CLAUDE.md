@@ -112,3 +112,11 @@ they are not a Unity/Mono save-load or gameplay simulation. All three DLL builds
 are required. Live acceptance separately covers a reload mid-order, two-map routing,
 storage filters/groups, ability costs, permit warnings, ritual roles, pause ownership
 and trace rotation. Report whether those in-game checks actually ran.
+
+## CLI program path override (0.2.1, 06.12.2026)
+
+`CliLocator.OverrideState(kind, out resolved)` classifies the "Program path" field (None/Ok/Missing/Stale; pure rules in
+`Cli/CliOverrideRules.cs`, checked in `RuntimeChecks`). Missing still falls back to discovery; `CliService.Detect` and
+`UI/CliSection.DrawOverrideWarning` (settings and wizard) say so and offer "Clear path", never clearing by themselves.
+The support report carries only the state word. Windows Store candidates for Codex (`WindowsApps\OpenAI.Codex_*`, alias) are
+UNVERIFIED on a real Windows machine.

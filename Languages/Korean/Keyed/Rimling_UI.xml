@@ -106,6 +106,7 @@
   <Rimling.UI.Cli.NotFound>이 컴퓨터에서 찾을 수 없음</Rimling.UI.Cli.NotFound>
   <Rimling.UI.Cli.PathOverride>프로그램 경로</Rimling.UI.Cli.PathOverride>
   <Rimling.UI.Cli.PathOverrideNote>비워두면 Rimling이 프로그램을 알아서 찾아요.</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.ClearPath>경로 지우기</Rimling.UI.Cli.ClearPath>
   <Rimling.UI.Cli.Ready>프로그램을 찾았고 로그인되어 있어요. 준비 완료!</Rimling.UI.Cli.Ready>
   <Rimling.UI.Cli.Recheck>다시 검색</Rimling.UI.Cli.Recheck>
   <Rimling.UI.Cli.Searching>검색 중...</Rimling.UI.Cli.Searching>

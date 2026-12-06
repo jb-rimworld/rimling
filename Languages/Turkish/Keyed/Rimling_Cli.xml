@@ -14,6 +14,8 @@
   <Rimling.Cli.Status.Looking>Bu bilgisayarda {0} aranıyor…</Rimling.Cli.Status.Looking>
   <Rimling.Cli.Status.NotFound>{0} bu bilgisayarda yüklü değil veya Rimling onu bulamıyor. Yükle ya da ayarlardan nerede olduğunu gir.</Rimling.Cli.Status.NotFound>
   <Rimling.Cli.Status.OverrideMissing>{0} için girdiğin konum mevcut değil.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.OverrideIgnored>{0} için girdiğin yol artık mevcut değil. Rimling onu yok saydı ve bulduğu programı kullanıyor. Alanı temizle ya da yeni konumu gir.</Rimling.Cli.Status.OverrideIgnored>
+  <Rimling.Cli.Status.OverrideStale>{0} için girdiğin yol eski bir kurulumu gösteriyor ve yanında daha yeni bir sürüm kurulu. Alanı temizle ya da yeni konumu gir.</Rimling.Cli.Status.OverrideStale>
   <Rimling.Cli.Status.NoAnswer>{0} bulundu ama yanıt vermedi. Tekrar dene veya yeniden yükle.</Rimling.Cli.Status.NoAnswer>
   <Rimling.Cli.Status.Ready>{0} {1} hazır ve giriş yapıldı.</Rimling.Cli.Status.Ready>
   <Rimling.Cli.Status.ReadyPlan>{0} {1} hazır ve giriş yapıldı ({2}).</Rimling.Cli.Status.ReadyPlan>

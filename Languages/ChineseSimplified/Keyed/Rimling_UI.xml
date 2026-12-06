@@ -106,6 +106,7 @@
   <Rimling.UI.Cli.NotFound>未在此电脑上找到</Rimling.UI.Cli.NotFound>
   <Rimling.UI.Cli.PathOverride>程序路径</Rimling.UI.Cli.PathOverride>
   <Rimling.UI.Cli.PathOverrideNote>留空即可，Rimling 会自动查找该程序。</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.ClearPath>清除路径</Rimling.UI.Cli.ClearPath>
   <Rimling.UI.Cli.Ready>已找到并登录。准备就绪！</Rimling.UI.Cli.Ready>
   <Rimling.UI.Cli.Recheck>重新搜索</Rimling.UI.Cli.Recheck>
   <Rimling.UI.Cli.Searching>正在搜索……</Rimling.UI.Cli.Searching>

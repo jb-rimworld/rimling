@@ -106,6 +106,7 @@
   <Rimling.UI.Cli.NotFound>Не знайдено на цьому комп'ютері</Rimling.UI.Cli.NotFound>
   <Rimling.UI.Cli.PathOverride>Шлях до програми</Rimling.UI.Cli.PathOverride>
   <Rimling.UI.Cli.PathOverrideNote>Залиш порожнім, і Rimling знайде програму самостійно.</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.ClearPath>Очистити шлях</Rimling.UI.Cli.ClearPath>
   <Rimling.UI.Cli.Ready>Знайдено та виконано вхід. Готово!</Rimling.UI.Cli.Ready>
   <Rimling.UI.Cli.Recheck>Шукати знову</Rimling.UI.Cli.Recheck>
   <Rimling.UI.Cli.Searching>Шукаємо...</Rimling.UI.Cli.Searching>

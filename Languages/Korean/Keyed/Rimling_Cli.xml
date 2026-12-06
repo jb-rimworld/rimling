@@ -14,6 +14,8 @@
   <Rimling.Cli.Status.Looking>이 컴퓨터에서 {0} 찾는 중…</Rimling.Cli.Status.Looking>
   <Rimling.Cli.Status.NotFound>이 컴퓨터에 {0}이(가) 설치되어 있지 않거나 Rimling이 찾지 못했어요. 직접 설치하거나 설정에서 위치를 입력해 주세요.</Rimling.Cli.Status.NotFound>
   <Rimling.Cli.Status.OverrideMissing>{0}의 위치로 입력한 경로가 존재하지 않아요.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.OverrideIgnored>{0}에 입력한 경로가 더 이상 존재하지 않아요. Rimling은 그 경로를 무시하고 직접 찾은 프로그램을 쓰고 있어요. 입력란을 비우거나 새 위치를 입력해 주세요.</Rimling.Cli.Status.OverrideIgnored>
+  <Rimling.Cli.Status.OverrideStale>{0}에 입력한 경로가 예전 설치본을 가리키고 있고, 그 옆에 더 새로운 버전이 설치되어 있어요. 입력란을 비우거나 새 위치를 입력해 주세요.</Rimling.Cli.Status.OverrideStale>
   <Rimling.Cli.Status.NoAnswer>{0}을(를) 찾았지만 응답이 없어요. 다시 시도하거나 재설치해 보세요.</Rimling.Cli.Status.NoAnswer>
   <Rimling.Cli.Status.Ready>{0} {1} 준비가 완료되었고 로그인되어 있어요.</Rimling.Cli.Status.Ready>
   <Rimling.Cli.Status.ReadyPlan>{0} {1} 준비가 완료되었고 로그인되어 있어요 ({2}).</Rimling.Cli.Status.ReadyPlan>

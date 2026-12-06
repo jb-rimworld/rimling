@@ -29,7 +29,8 @@ namespace Rimling.Cli
             try
             {
                 string exe = CliLocator.Find(kind, refresh: true);
-                bool badOverride = CliLocator.OverrideInvalid(kind);
+                var ovState = CliLocator.OverrideState(kind, out _);
+                bool badOverride = ovState == CliOverrideState.Missing;
                 if (exe == null)
                 {
                     st.Message = CliText.T("Rimling.Cli.Status.NotFound", prog);
@@ -110,7 +111,9 @@ namespace Rimling.Cli
                 else if (st.LoggedIn == true)
                     st.Message = string.IsNullOrEmpty(plan) ? CliText.T("Rimling.Cli.Status.Ready", name, v) : CliText.T("Rimling.Cli.Status.ReadyPlan", name, v, PlanLabel(plan));
                 else st.Message = CliText.T("Rimling.Cli.Status.SignInUnknown", name, v);
-                if (badOverride) st.Message = CliText.T("Rimling.Cli.Status.OverrideMissing", prog) + " " + st.Message;
+                // Found anyway: say that the entered path was ignored (never clear it silently).
+                if (badOverride) st.Message = CliText.T("Rimling.Cli.Status.OverrideIgnored", prog) + " " + st.Message;
+                else if (ovState == CliOverrideState.Stale) st.Message = CliText.T("Rimling.Cli.Status.OverrideStale", prog) + " " + st.Message;
                 st.Message = st.Message.Replace("  ", " ").Replace(" .", ".");
             }
             catch (Exception e)

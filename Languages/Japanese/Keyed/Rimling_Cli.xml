@@ -14,6 +14,8 @@
   <Rimling.Cli.Status.Looking>このコンピューターで{0}を探しているよ…</Rimling.Cli.Status.Looking>
   <Rimling.Cli.Status.NotFound>{0}はこのコンピューターにインストールされていないか、Rimlingが見つけられないみたい。インストールするか、設定で場所を指定してみてね。</Rimling.Cli.Status.NotFound>
   <Rimling.Cli.Status.OverrideMissing>{0}に指定した場所が存在しないみたい。</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.OverrideIgnored>{0}に指定したパスはもう存在しないよ。Rimlingはそれを無視して、見つけたプログラムを使っているよ。欄を空にするか、新しい場所を入力してね。</Rimling.Cli.Status.OverrideIgnored>
+  <Rimling.Cli.Status.OverrideStale>{0}に指定したパスは古いインストールを指していて、その隣に新しいバージョンがインストールされているよ。欄を空にするか、新しい場所を入力してね。</Rimling.Cli.Status.OverrideStale>
   <Rimling.Cli.Status.NoAnswer>{0}は見つかったけれど応答がないよ。もう一度試すか、再インストールしてみてね。</Rimling.Cli.Status.NoAnswer>
   <Rimling.Cli.Status.Ready>{0} {1}の準備が完了して、ログイン中だよ。</Rimling.Cli.Status.Ready>
   <Rimling.Cli.Status.ReadyPlan>{0} {1}の準備が完了して、ログイン中だよ ({2})。</Rimling.Cli.Status.ReadyPlan>

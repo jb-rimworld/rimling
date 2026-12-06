@@ -14,6 +14,8 @@
   <Rimling.Cli.Status.Looking>正在這台電腦上尋找 {0}…</Rimling.Cli.Status.Looking>
   <Rimling.Cli.Status.NotFound>{0} 沒有安裝在這台電腦上，或是 Rimling 找不到它。請先安裝，或是在設定裡輸入它的位置。</Rimling.Cli.Status.NotFound>
   <Rimling.Cli.Status.OverrideMissing>你為 {0} 輸入的位置不存在。</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.OverrideIgnored>你為 {0} 輸入的位置已不存在。Rimling 已忽略它，改用自己找到的程式。請清空該輸入框，或輸入新的位置。</Rimling.Cli.Status.OverrideIgnored>
+  <Rimling.Cli.Status.OverrideStale>你為 {0} 輸入的位置指向舊的安裝，旁邊已安裝了更新的版本。請清空該輸入框，或輸入新的位置。</Rimling.Cli.Status.OverrideStale>
   <Rimling.Cli.Status.NoAnswer>已找到 {0}，但它沒有回應。再試一次，或是重新安裝。</Rimling.Cli.Status.NoAnswer>
   <Rimling.Cli.Status.Ready>{0} {1} 已就緒且已登入。</Rimling.Cli.Status.Ready>
   <Rimling.Cli.Status.ReadyPlan>{0} {1} 已就緒且已登入（{2}）。</Rimling.Cli.Status.ReadyPlan>

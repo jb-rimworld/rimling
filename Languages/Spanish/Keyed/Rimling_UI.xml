@@ -106,6 +106,7 @@
   <Rimling.UI.Cli.NotFound>No encontrado en este equipo</Rimling.UI.Cli.NotFound>
   <Rimling.UI.Cli.PathOverride>Ruta del programa</Rimling.UI.Cli.PathOverride>
   <Rimling.UI.Cli.PathOverrideNote>Déjalo vacío y Rimling buscará el programa automáticamente.</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.ClearPath>Borrar ruta</Rimling.UI.Cli.ClearPath>
   <Rimling.UI.Cli.Ready>¡Encontrado y con sesión iniciada. ¡Listo!</Rimling.UI.Cli.Ready>
   <Rimling.UI.Cli.Recheck>Buscar de nuevo</Rimling.UI.Cli.Recheck>
   <Rimling.UI.Cli.Searching>Buscando...</Rimling.UI.Cli.Searching>

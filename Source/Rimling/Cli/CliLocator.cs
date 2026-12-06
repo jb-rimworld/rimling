@@ -33,15 +33,61 @@ namespace Rimling.Cli
         // True when the player entered a path for this CLI that does not exist.
         public static bool OverrideInvalid(CliKind k)
         {
+            return OverrideState(k, out _) == CliOverrideState.Missing;
+        }
+
+        // State of the "Program path" field; `resolved` is the file it points at (Ok/Stale). Cached for 2 s
+        // because the settings window asks every frame. A Missing or Stale path is logged once per distinct path.
+        static readonly Dictionary<string, KeyValuePair<DateTime, KeyValuePair<CliOverrideState, string>>> stateCache =
+            new Dictionary<string, KeyValuePair<DateTime, KeyValuePair<CliOverrideState, string>>>();
+        static readonly HashSet<string> warnedPaths = new HashSet<string>();
+
+        public static CliOverrideState OverrideState(CliKind k, out string resolved)
+        {
+            resolved = null;
             string o = OverrideFor(k);
-            return o != null && ResolveOverride(o, k) == null;
+            if (o == null) return CliOverrideState.None;
+            string key = k + "|" + o;
+            lock (gate)
+            {
+                if (stateCache.TryGetValue(key, out var hit) && (DateTime.UtcNow - hit.Key).TotalSeconds < 2)
+                {
+                    resolved = hit.Value.Value;
+                    return hit.Value.Key;
+                }
+            }
+            string r = ResolveOverride(o, k);
+            bool stale = r != null && CliPaths.IsWindows && IsStaleStore(r);
+            var st = CliOverrideRules.Classify(o, r, stale);
+            bool first;
+            lock (gate)
+            {
+                stateCache[key] = new KeyValuePair<DateTime, KeyValuePair<CliOverrideState, string>>(DateTime.UtcNow, new KeyValuePair<CliOverrideState, string>(st, r));
+                first = (st == CliOverrideState.Missing || st == CliOverrideState.Stale) && warnedPaths.Add(st + "|" + key);
+            }
+            if (first)
+                RLog.Warn("cli: the program path entered for " + CliKinds.Binary(k) + " is " + CliOverrideRules.Word(st) + " (" + o + ")"
+                    + (st == CliOverrideState.Missing ? "; ignoring it and searching for the program instead" : "; a newer install exists next to it"));
+            resolved = r;
+            return st;
+        }
+
+        static bool IsStaleStore(string resolved)
+        {
+            try
+            {
+                if (!CliOverrideRules.TryStorePackage(resolved, out string root, out _) || !Directory.Exists(root)) return false;
+                var names = Directory.GetDirectories(root).Select(Path.GetFileName).ToList();
+                return CliOverrideRules.IsStale(resolved, names);
+            }
+            catch (Exception) { return false; }
         }
 
         public static bool ShellSearchDone(CliKind k) { lock (gate) return shellSearched.Contains(k); }
 
         public static void Forget(CliKind k)
         {
-            lock (gate) { cache.Remove(k); shellSearched.Remove(k); }
+            lock (gate) { cache.Remove(k); shellSearched.Remove(k); stateCache.Clear(); }
         }
 
         // Cheap: override + cache + known file locations. Safe on the main thread.
@@ -112,23 +158,8 @@ namespace Rimling.Cli
 
         static string ResolveOverride(string o, CliKind k)
         {
-            try
-            {
-                if (o.StartsWith("~", StringComparison.Ordinal)) o = CliPaths.UserHome + o.Substring(1);
-                if (IsFile(o)) return o;
-                if (Directory.Exists(o))
-                {
-                    foreach (var name in Names(CliKinds.Binary(k)))
-                    {
-                        string p = Path.Combine(o, name);
-                        if (IsFile(p)) return p;
-                    }
-                }
-                if (CliPaths.IsWindows && Path.GetExtension(o) == "")
-                    foreach (var ext in new[] { ".exe", ".cmd" }) if (IsFile(o + ext)) return o + ext;
-            }
-            catch (Exception) { }
-            return null;
+            return CliOverrideRules.Resolve(o, CliPaths.UserHome, CliPaths.IsWindows, Names(CliKinds.Binary(k)),
+                IsFile, p => { try { return Directory.Exists(p); } catch (Exception) { return false; } });
         }
 
         static bool IsFile(string p)
@@ -167,6 +198,15 @@ namespace Rimling.Cli
                     try { if (Directory.Exists(programs)) sub = Directory.GetDirectories(programs); } catch (Exception) { }
                     foreach (var d in sub) yield return Path.Combine(d, bin + ".exe");
                 }
+                if (k == CliKind.Codex)
+                {
+                    // Microsoft Store install of Codex. UNVERIFIED on a real Windows machine: the folder name
+                    // (OpenAI.Codex_<version>_x64__<publisher>) and the layout below it are best guesses, so
+                    // several likely sub-paths are tried. Listing WindowsApps may be denied: then `where` finds it.
+                    foreach (var f in StoreCandidates(bin)) yield return f;
+                    // Per-user app execution alias (always points at the installed version).
+                    if (!string.IsNullOrEmpty(local)) yield return Path.Combine(local, "Microsoft", "WindowsApps", bin + ".exe");
+                }
                 yield break;
             }
 
@@ -192,6 +232,30 @@ namespace Rimling.Cli
                 }
                 if (k == CliKind.Codex) yield return "/Applications/ChatGPT.app/Contents/Resources/codex";
             }
+        }
+
+        static IEnumerable<string> StoreCandidates(string bin)
+        {
+            var result = new List<string>();
+            try
+            {
+                string pf = Environment.GetEnvironmentVariable("ProgramFiles");
+                if (string.IsNullOrEmpty(pf)) pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+                if (string.IsNullOrEmpty(pf)) return result;
+                string root = Path.Combine(pf, CliOverrideRules.StoreFolder);
+                if (!Directory.Exists(root)) return result;
+                var names = Directory.GetDirectories(root).Select(Path.GetFileName).ToList();
+                foreach (var pkg in CliOverrideRules.NewestFirst(names, "OpenAI.Codex"))
+                {
+                    string d = Path.Combine(root, pkg);
+                    result.Add(Path.Combine(d, "app", "resources", bin + ".exe"));
+                    result.Add(Path.Combine(d, "app", bin + ".exe"));
+                    result.Add(Path.Combine(d, "resources", bin + ".exe"));
+                    result.Add(Path.Combine(d, bin + ".exe"));
+                }
+            }
+            catch (Exception) { }
+            return result;
         }
 
         static Version ParseVersion(string s)

@@ -106,6 +106,7 @@
   <Rimling.UI.Cli.NotFound>このPCでは見つからないよ</Rimling.UI.Cli.NotFound>
   <Rimling.UI.Cli.PathOverride>プログラムのパス</Rimling.UI.Cli.PathOverride>
   <Rimling.UI.Cli.PathOverrideNote>空欄にしておけば、Rimlingが自動でプログラムを見つけるよ。</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.ClearPath>パスをクリア</Rimling.UI.Cli.ClearPath>
   <Rimling.UI.Cli.Ready>検出＆ログイン済み。準備完了！</Rimling.UI.Cli.Ready>
   <Rimling.UI.Cli.Recheck>再検索</Rimling.UI.Cli.Recheck>
   <Rimling.UI.Cli.Searching>検索中…</Rimling.UI.Cli.Searching>

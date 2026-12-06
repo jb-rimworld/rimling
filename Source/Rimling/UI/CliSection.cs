@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Rimling.Cli;
 using Rimling.Core;
 using UnityEngine;
 using Verse;
@@ -106,9 +107,11 @@ namespace Rimling.UI
                 SubHeader(l, T("Rimling.UI.Cli.AdvancedTitle"));
                 if (TrimmedTextRow(l, "cli.path", T("Rimling.UI.Cli.PathOverride"), ref s.cliPathOverride)) SettingsApplier.MarkCli();
                 Note(l, T("Rimling.UI.Cli.PathOverrideNote"));
+                DrawOverrideWarning(l, s);
             }
             else if (detectedOnce && !busy)
             {
+                DrawOverrideWarning(l, s);
                 // The wizard hides the path field: tell the player where it is if Rimling can't find the program.
                 var sel = StatusOf(s.cliKind);
                 if (!AnyFound() || (s.billingPath == BillingPath.Cli && sel != null && !sel.Found))
@@ -120,6 +123,28 @@ namespace Rimling.UI
             string nk = SecretRow(l, T("Rimling.UI.OR.Key"), s.openRouterKey, ref showOrKey, 0.22f);
             if (nk != (s.openRouterKey ?? "")) { s.openRouterKey = nk; SettingsApplier.MarkApi(); }
             if (Widgets.ButtonText(l.GetRect(26f).LeftPart(0.5f), T("Rimling.UI.OR.GetKeyPage"), false)) OpenUrl(OpenRouterSection.KeysUrl);
+        }
+
+        // A "Program path" that points nowhere (or at an older Store install): say so, name what Rimling does
+        // instead, and offer to clear the field. Never clears it by itself.
+        static void DrawOverrideWarning(Listing_Standard l, RimlingSettings s)
+        {
+            var state = CliLocator.OverrideState(s.cliKind, out _);
+            if (state != CliOverrideState.Missing && state != CliOverrideState.Stale) return;
+            string prog = CliKinds.UsesClaudeBinary(s.cliKind) ? CliKinds.DisplayName(CliKind.ClaudeCode) : CliKinds.DisplayName(s.cliKind);
+            string text;
+            if (state == CliOverrideState.Stale) text = T("Rimling.Cli.Status.OverrideStale", prog);
+            else
+            {
+                var st = StatusOf(s.cliKind);
+                text = st != null && st.Found ? T("Rimling.Cli.Status.OverrideIgnored", prog) : T("Rimling.Cli.Status.OverrideMissing", prog);
+            }
+            Note(l, text, Warn);
+            if (Button(l.GetRect(26f).LeftPart(0.4f), T("Rimling.UI.Cli.ClearPath")))
+            {
+                s.cliPathOverride = "";
+                SettingsApplier.MarkCli();
+            }
         }
 
         static void DrawKind(Listing_Standard l, RimlingSettings s, ICliService cli, CliKind k)

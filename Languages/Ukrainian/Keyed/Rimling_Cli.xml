@@ -14,6 +14,8 @@
   <Rimling.Cli.Status.Looking>Шукаю {0} на цьому комп'ютері…</Rimling.Cli.Status.Looking>
   <Rimling.Cli.Status.NotFound>{0} не встановлено на цьому комп'ютері, або Rimling не може його знайти. Встанови його або вкажи шлях до нього в налаштуваннях.</Rimling.Cli.Status.NotFound>
   <Rimling.Cli.Status.OverrideMissing>Шлях, який ти вказав для {0}, не існує.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.OverrideIgnored>Шлях, який ти вказав для {0}, більше не існує. Rimling проігнорував його й використовує програму, яку знайшов сам. Очисти поле або вкажи нове розташування.</Rimling.Cli.Status.OverrideIgnored>
+  <Rimling.Cli.Status.OverrideStale>Шлях, який ти вказав для {0}, веде до старої інсталяції, а поруч установлена новіша версія. Очисти поле або вкажи нове розташування.</Rimling.Cli.Status.OverrideStale>
   <Rimling.Cli.Status.NoAnswer>{0} знайдено, але відповіді немає. Спробуй ще раз або перевстанови.</Rimling.Cli.Status.NoAnswer>
   <Rimling.Cli.Status.Ready>{0} {1} готовий, вхід виконано.</Rimling.Cli.Status.Ready>
   <Rimling.Cli.Status.ReadyPlan>{0} {1} готовий, вхід виконано ({2}).</Rimling.Cli.Status.ReadyPlan>

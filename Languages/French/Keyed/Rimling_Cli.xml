@@ -14,6 +14,8 @@
   <Rimling.Cli.Status.Looking>Recherche de {0} sur cet ordinateur…</Rimling.Cli.Status.Looking>
   <Rimling.Cli.Status.NotFound>{0} n'est pas installé sur cet ordinateur, ou Rimling ne le trouve pas. Installe-le ou indique son emplacement dans les paramètres.</Rimling.Cli.Status.NotFound>
   <Rimling.Cli.Status.OverrideMissing>L'emplacement que tu as indiqué pour {0} n'existe pas.</Rimling.Cli.Status.OverrideMissing>
+  <Rimling.Cli.Status.OverrideIgnored>Le chemin que tu as indiqué pour {0} n'existe plus. Rimling l'a ignoré et utilise à la place le programme qu'il a trouvé. Vide le champ ou indique le nouvel emplacement.</Rimling.Cli.Status.OverrideIgnored>
+  <Rimling.Cli.Status.OverrideStale>Le chemin que tu as indiqué pour {0} mène à une ancienne installation, et une version plus récente est installée à côté. Vide le champ ou indique le nouvel emplacement.</Rimling.Cli.Status.OverrideStale>
   <Rimling.Cli.Status.NoAnswer>{0} a été trouvé, mais ne répond pas. Réessaie ou réinstalle-le.</Rimling.Cli.Status.NoAnswer>
   <Rimling.Cli.Status.Ready>{0} {1} est prêt et connecté.</Rimling.Cli.Status.Ready>
   <Rimling.Cli.Status.ReadyPlan>{0} {1} est prêt et connecté ({2}).</Rimling.Cli.Status.ReadyPlan>

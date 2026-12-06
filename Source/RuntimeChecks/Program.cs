@@ -8,6 +8,32 @@ static class Tests
     static void Check(bool value, string name) { if (!value) throw new Exception(name); count++; }
     static ChatWire.Parsed Parse(string content, string finish, string calls = "") => ChatWire.Parse(new HttpResult
     { Status = 200, Body = "{\"choices\":[{\"finish_reason\":\"" + finish + "\",\"message\":{\"content\":" + JsonValue.Of(content).ToJson() + calls + "}}]}" }, true);
+    static void OverrideChecks()
+    {
+        var files = new HashSet<string> { "/opt/codex", "/home/u/bin/codex", @"C:\Tools\codex.exe", "/old/OpenAI.Codex_1.0.0.0_x64__abc/app/codex.exe" };
+        var dirs = new HashSet<string> { "/home/u/bin", @"C:\Tools", "/empty" };
+        Func<string, bool> isFile = files.Contains, isDir = dirs.Contains;
+        var names = new[] { "codex" };
+        Check(CliOverrideRules.Clean("  \"/opt/codex\" ") == "/opt/codex" && CliOverrideRules.Clean("   ") == null && CliOverrideRules.Clean(null) == null, "override text is trimmed and unquoted");
+        Check(CliOverrideRules.Resolve("/opt/codex", "/home/u", false, names, isFile, isDir) == "/opt/codex", "override file resolves");
+        Check(CliOverrideRules.Resolve("~/bin", "/home/u", false, names, isFile, isDir) == Path.Combine("/home/u/bin", "codex"), "override folder with ~ resolves to the program inside");
+        Check(CliOverrideRules.Resolve("/gone/codex", "/home/u", false, names, isFile, isDir) == null, "missing override file resolves to nothing");
+        Check(CliOverrideRules.Resolve("/empty", "/home/u", false, names, isFile, isDir) == null, "override folder without the program resolves to nothing");
+        Check(CliOverrideRules.Resolve(@"C:\Tools\codex", "/home/u", true, names, isFile, isDir) == @"C:\Tools\codex.exe", "Windows override without extension finds .exe");
+        Check(CliOverrideRules.Classify(null, null, false) == CliOverrideState.None, "empty override is none");
+        Check(CliOverrideRules.Classify("/gone", null, false) == CliOverrideState.Missing, "unresolved override is missing");
+        Check(CliOverrideRules.Classify("/opt/codex", "/opt/codex", false) == CliOverrideState.Ok, "resolved override is ok");
+        Check(CliOverrideRules.Classify("/x", "/x", true) == CliOverrideState.Stale, "stale flag gives stale");
+        var siblings = new[] { "OpenAI.Codex_1.0.0.0_x64__abc", "OpenAI.Codex_1.10.0.0_x64__abc", "OpenAI.Codex_1.9.0.0_x64__abc", "Other.App_9.0.0.0_x64__x", "junk" };
+        string old = @"C:\Program Files\WindowsApps\OpenAI.Codex_1.9.0.0_x64__abc\app\codex.exe";
+        Check(CliOverrideRules.TryStorePackage(old, out string root, out string pkg) && root == @"C:\Program Files\WindowsApps" && pkg == "OpenAI.Codex_1.9.0.0_x64__abc", "Store package folder is parsed");
+        Check(CliOverrideRules.IsStale(old, siblings), "older Store folder with a newer sibling is stale (1.9 < 1.10)");
+        Check(!CliOverrideRules.IsStale(@"C:\Program Files\WindowsApps\OpenAI.Codex_1.10.0.0_x64__abc\app\codex.exe", siblings), "newest Store folder is not stale");
+        Check(!CliOverrideRules.IsStale(@"C:\Tools\codex.exe", siblings) && !CliOverrideRules.IsStale("/opt/codex", siblings), "paths outside the Store are never stale");
+        var order = CliOverrideRules.NewestFirst(siblings, "OpenAI.Codex");
+        Check(order.Count == 3 && order[0].StartsWith("OpenAI.Codex_1.10") && order[2].StartsWith("OpenAI.Codex_1.0"), "Store folders are listed newest first, other apps skipped");
+        Check(CliOverrideRules.Word(CliOverrideState.Missing) == "missing" && CliOverrideRules.Word(CliOverrideState.Stale) == "stale" && CliOverrideRules.Word(CliOverrideState.Ok) == "ok" && CliOverrideRules.Word(CliOverrideState.None) == "none", "support report words carry no path");
+    }
     static void Main()
     {
         var settings = new RimlingSettings { agentEffort = "high" };
@@ -103,6 +129,7 @@ static class Tests
         Check(!limited.Response.Ok && limited.Retryable && limited.Response.Error.StartsWith("Rimling.Llm.Err.RateLimited") && limited.Response.Error.Contains("(retry in 20s)"), "429 keeps the provider's retry hint for the autopilot backoff");
         var plain = new ChatWire.Parsed(); ChatWire.MapError(plain, 429, "Rate limit exceeded: free-models-per-day.", true);
         Check(plain.Response.Error == "Rimling.Llm.Err.RateLimited" && plain.Retryable, "429 without hint keeps the plain text; the backup model is still tried");
+        OverrideChecks();
         Console.WriteLine(count + " runtime checks passed; no game process or provider calls.");
     }
 }

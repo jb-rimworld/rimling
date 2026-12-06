@@ -42,7 +42,7 @@ namespace Rimling.Core
             sb.AppendLine("setup assistant: " + (s.firstRunDone ? "finished" : s.wizardDismissed ? "dismissed" : "not finished"));
             sb.AppendLine("OpenRouter key: " + YesNo(s.HasOpenRouterKey) + ", text model: " + Model(s.orTextModel) + ", backup: " + Model(s.orTextFallback));
             sb.AppendLine("own provider: address " + YesNo(!string.IsNullOrWhiteSpace(s.customTextBaseUrl)) + " (" + DescribeUrl(s.customTextBaseUrl) + "), key " + YesNo(!string.IsNullOrWhiteSpace(s.customTextKey)) + ", model: " + Model(s.customTextModel));
-            sb.AppendLine("CLI program path override: " + YesNo(!string.IsNullOrWhiteSpace(s.cliPathOverride)) + ", model: " + Model(s.CliModelFor(s.cliKind)));
+            sb.AppendLine("CLI program path override: " + YesNo(!string.IsNullOrWhiteSpace(s.cliPathOverride)) + " (state: " + Cli.CliOverrideRules.Word(Cli.CliLocator.OverrideState(s.cliKind, out _)) + "), model: " + Model(s.CliModelFor(s.cliKind)));
             sb.AppendLine("Claude-compatible provider key: " + YesNo(!string.IsNullOrWhiteSpace(s.cliCompatKey)) + ", preset: " + Model(s.cliCompatPreset));
             sb.AppendLine("mode: " + s.mode + ", approval: " + s.approvalMode + ", permissions: " + s.maxTier + ", personality: " + s.personality);
             sb.AppendLine("voice output: " + s.voiceOutput + ", microphone supported here: " + YesNo(Voice.VoiceService.MicSupported));

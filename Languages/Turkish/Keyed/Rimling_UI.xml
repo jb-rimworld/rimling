@@ -106,6 +106,7 @@
   <Rimling.UI.Cli.NotFound>Bu bilgisayarda bulunamadı</Rimling.UI.Cli.NotFound>
   <Rimling.UI.Cli.PathOverride>Program yolu</Rimling.UI.Cli.PathOverride>
   <Rimling.UI.Cli.PathOverrideNote>Boş bırakırsan Rimling programı kendisi bulur.</Rimling.UI.Cli.PathOverrideNote>
+  <Rimling.UI.Cli.ClearPath>Yolu temizle</Rimling.UI.Cli.ClearPath>
   <Rimling.UI.Cli.Ready>Bulundu ve giriş yapıldı. Hazır!</Rimling.UI.Cli.Ready>
   <Rimling.UI.Cli.Recheck>Yeniden ara</Rimling.UI.Cli.Recheck>
   <Rimling.UI.Cli.Searching>Aranıyor...</Rimling.UI.Cli.Searching>
