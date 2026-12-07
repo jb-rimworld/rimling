@@ -48,7 +48,7 @@ namespace Rimling.Probe
         public override void DoWindowContents(Rect inRect) { StartupFailurePage.Draw(inRect, RimlingMod.Settings); }
     }
 
-    public sealed class Driver : MonoBehaviour
+    public sealed partial class Driver : MonoBehaviour
     {
         static readonly object gate = new object();
         static readonly List<string> issues = new List<string>();   // red errors and Rimling warnings, in order
@@ -202,6 +202,8 @@ namespace Rimling.Probe
             if (Want("report")) foreach (var w in StepReport()) yield return w;
             if (Want("failpage")) foreach (var w in StepFailPage()) yield return w;
             if (Want("wizardpersist")) foreach (var w in StepWizardPersist()) yield return w;
+            if (Want("gallery")) foreach (var w in StepGallery()) yield return w;
+            if (Want("clip")) foreach (var w in StepClip()) yield return w;
         }
 
         // ---- start-up report, patch isolation -------------------------------------------------------------------------
