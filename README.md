@@ -170,6 +170,14 @@ Active **only while the hidden `devChannelEnabled` switch (settings file only) a
 - OpenRouter requests are tagged `HTTP-Referer: https://github.com/juliusberger00/rimling` and `X-Title: Rimling`.
 - Rimling can be added to existing saves. Removing it leaves two orphaned game components in the save (history, memory, pending pacts). RimWorld should skip them with a one-time log error about the missing classes; this is still to be verified in-game.
 
+<!-- github-only:start · shown on GitHub only; the release tools strip this block from the Workshop package -->
+## Support
+
+[![Like the mods? Feed the modder.](https://mods.jberger.de/kofi.png)](https://ko-fi.com/jbmods)
+
+The mods are free and stay free. The tip jar is optional: [ko-fi.com/jbmods](https://ko-fi.com/jbmods). Missing a feature or a whole mod? [Commissions are open](https://ko-fi.com/jbmods/commissions), and whatever gets built is released for everyone.
+<!-- github-only:end -->
+
 ## License
 
 MIT (see `LICENSE`), (c) 2026 juliusberger00. Parts of the cheat tool layer are ported from the author's own mod *Majestas*. Third-party material: `THIRD_PARTY_NOTICES.txt`.
