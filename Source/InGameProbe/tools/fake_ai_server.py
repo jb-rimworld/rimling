@@ -9,10 +9,15 @@
                                  ctx-overflow      400 "tokens to keep ... greater than the context length" (LM Studio wording)
                                  ctx-small         like tools-structured, but /api/v0/models says 8192 tokens are loaded
                                  notools           400 "... does not support tools" (Ollama wording)
+                                 ollama-cold       like tools-structured; not in /api/v0/models, but Ollama's /api/show knows it
+                                                   and /api/ps lists nothing (not loaded yet / unloaded after keep-alive)
+                               tools-never answers small talk to "hello"/"thanks" and otherwise writes a call of a tool
+                               that was not offered (build_wall), which Rimling cannot run.
                                A tool mode calls rimling_ping when it is offered (Test connection), else
                                invoke_tool {tool: set_time_speed, args: {speed: fast|superfast|normal}}; once a tool result is
                                in the conversation it answers in words.
   GET  /api/v0/models          LM Studio style model list with loaded_context_length and capabilities
+  POST /api/show, GET /api/ps  Ollama style facts for the ollama-* models (404 for the others, empty /api/ps)
   GET  /__log                  JSON list of the requests so far (not logged itself)
   GET  /__reset                clears the log
 
@@ -23,7 +28,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOG = []
 LOCK = threading.Lock()
-TOOL_MODES = ["tools-structured", "tools-hermes", "tools-gemma", "tools-never", "ctx-overflow", "ctx-small", "notools"]
+TOOL_MODES = ["tools-structured", "tools-hermes", "tools-gemma", "tools-never", "ctx-overflow", "ctx-small", "notools", "ollama-cold"]
+LMSTUDIO_LISTED = [m for m in TOOL_MODES if not m.startswith("ollama-")]
 
 
 def text_of(m):
@@ -96,16 +102,21 @@ class H(BaseHTTPRequestHandler):
         offered = [t.get("function", {}).get("name") for t in body.get("tools") or []]
         msgs = body.get("messages") or []
         answered = any(m.get("role") == "tool" or (m.get("role") == "user" and "<tool_response" in text_of(m)) for m in msgs)
-        if model == "tools-never" or answered or not offered:
-            return self._reply(model, "Sure, I'll keep an eye on things." if model == "tools-never" else "Done. The game runs at the new speed now.")
+        if model == "tools-never":
+            last = text_of(next((m for m in reversed(msgs) if m.get("role") == "user"), {})).lower()
+            if "hello" in last or "thanks" in last:
+                return self._reply(model, "Hello! The colony looks calm right now.")
+            return self._reply(model, "I'll do that now.\n<tool_call>\n" + json.dumps({"name": "build_wall", "arguments": {"around": "base"}}) + "\n</tool_call>")
+        if answered or not offered:
+            return self._reply(model, "Done. The game runs at the new speed now.")
         if "rimling_ping" in offered:
             name, args = "rimling_ping", {"text": "ok"}
         elif "invoke_tool" in offered:
-            speed = {"tools-structured": "fast", "ctx-small": "fast", "tools-hermes": "superfast", "tools-gemma": "normal"}[model]
+            speed = {"tools-structured": "fast", "ctx-small": "fast", "ollama-cold": "fast", "tools-hermes": "superfast", "tools-gemma": "normal"}[model]
             name, args = "invoke_tool", {"tool": "set_time_speed", "args": {"speed": speed}}
         else:
             return self._reply(model, "I have no tool for that.")
-        if model in ("tools-structured", "ctx-small"):
+        if model in ("tools-structured", "ctx-small", "ollama-cold"):
             return self._reply(model, "", [{"id": "call_fake_1", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}])
         if model == "tools-hermes":
             return self._reply(model, "On it.\n<tool_call>\n" + json.dumps({"name": name, "arguments": args}) + "\n</tool_call>")
@@ -126,9 +137,11 @@ class H(BaseHTTPRequestHandler):
                 {"id": "fake-chat-small", "object": "model"},
                 {"id": "fake-chat-large", "object": "model"},
                 {"id": "fake-embed-text", "object": "model"}]})
+        if self.path.rstrip("/").endswith("/api/ps"):
+            return self._send(200, {"models": []})
         if self.path.rstrip("/").endswith("/api/v0/models"):
             data = []
-            for name in TOOL_MODES:
+            for name in LMSTUDIO_LISTED:
                 data.append({"id": name, "object": "model", "type": "llm", "state": "loaded",
                              "max_context_length": 131072, "loaded_context_length": 8192 if name == "ctx-small" else 131072,
                              "capabilities": [] if name in ("tools-never", "notools") else ["tool_use"]})
@@ -144,6 +157,11 @@ class H(BaseHTTPRequestHandler):
         except Exception:
             body, model = {}, ""
         self._note(model, measure(raw, body))
+        if self.path.rstrip("/").endswith("/api/show"):
+            if not model.startswith("ollama-"):
+                return self._send(404, {"error": "model '%s' not found" % model})
+            return self._send(200, {"capabilities": ["completion", "tools"], "parameters": "temperature 1",
+                                    "model_info": {"general.architecture": "gemma3", "gemma3.context_length": 131072}})
         if not self.path.rstrip("/").endswith("/chat/completions"):
             return self._send(404, {"error": {"message": "not found"}})
         if model in TOOL_MODES:

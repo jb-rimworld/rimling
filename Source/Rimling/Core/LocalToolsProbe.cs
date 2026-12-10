@@ -105,20 +105,39 @@ namespace Rimling.Probe
             }
             Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
 
-            // ---- 2. a model that never uses a tool: one notice, once -----------------------------------------------------
+            // ---- 2. a model that never uses a tool: small talk never counts, three action turns give one notice ----------
             s.customTextModel = "tools-never";
             FakeReset();
             string notice = "Rimling.Brain.NeverActs".Translate("tools-never").Resolve();
             int nm = Brn0.Entries.Count;
+            for (int k = 1; k <= 4; k++)
+            {
+                foreach (var w in Turn((k % 2 == 0 ? "Thanks" : "Hello") + " there (" + k + ").", 60f)) yield return w;
+                Check(Brn0.Entries.Skip(nm).Count(e => e.Text == notice) == 0, "never acts, small talk " + k + ": no notice (a turn without an expected action does not count)");
+            }
             for (int k = 1; k <= 5; k++)
             {
                 foreach (var w in Turn("Build a wall around the base, please (" + k + ").", 60f)) yield return w;
                 int seen = Brn0.Entries.Skip(nm).Count(e => e.Text == notice);
-                if (k <= 2) Check(seen == 0, "never acts, turn " + k + ": no notice yet");
-                else Check(seen == 1, "never acts, turn " + k + ": exactly one notice (" + seen + ")");
-                if (k == 3) { foreach (var w in Frames(3)) yield return w; RimlingServices.Chat?.Open(); foreach (var w in Frames(6)) yield return w; Shot("never_acts_chat"); foreach (var w in Frames(3)) yield return w; RimlingServices.Chat?.Close(); }
+                if (k <= 2) Check(seen == 0, "never acts, action turn " + k + ": no notice yet");
+                else Check(seen == 1, "never acts, action turn " + k + ": exactly one notice (" + seen + ")");
+                if (k == 3) { foreach (var w in Frames(10)) yield return w; Shot("never_acts_bubble"); RimlingServices.Chat?.Open(); foreach (var w in Frames(6)) yield return w; Shot("never_acts_chat"); foreach (var w in Frames(3)) yield return w; RimlingServices.Chat?.Close(); }
             }
-            Note("never-acts notice text: " + notice);
+            Note("never-acts notice text: " + notice + " / bubble: " + "Rimling.Brain.NeverActsBubble".Translate().Resolve());
+
+            // ---- 2b. Ollama model that is not loaded (/api/show knows it, /api/ps lists nothing): context unknown, the
+            //          request is still sent (0.3.0 review: a 4096 guess blocked every request before the model could load)
+            s.customTextModel = "ollama-cold";
+            FakeReset();
+            var cold = LocalServerCheck.Fetch("http://127.0.0.1:" + fakePort, "ollama-cold");
+            Check(cold != null && cold.Found && cold.Server == "Ollama" && cold.Loaded == false && LocalModelInfo.RunningContext(cold) == 0
+                  && LocalModelInfo.Judge(cold, LocalServerCheck.NeedFor(s)) == ContextVerdict.Unknown && LocalServerCheck.EffectiveContext(s, cold) == s.customContextTokens,
+                "Ollama, model not loaded: facts read, running context unknown, budget keeps " + s.customContextTokens + " (" + (cold == null ? "none" : cold.Server + " loaded=" + cold.Loaded + " ctx=" + cold.LoadedContext) + ")");
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
+            int cm = Brn0.Entries.Count;
+            foreach (var w in Turn("Please set the game speed.", 90f)) yield return w;
+            Check(ChatPosts("ollama-cold").Count >= 2 && Find.TickManager.CurTimeSpeed == TimeSpeed.Fast, "Ollama, model not loaded: the chat request is sent and the tool runs (" + ChatPosts("ollama-cold").Count + " requests, speed " + Find.TickManager.CurTimeSpeed + "): " + Show(EntriesSince(cm)));
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
 
             // ---- 3. Test connection: tool check, server facts, context lines ---------------------------------------------
             var dlg = OpenSettings();
@@ -133,6 +152,7 @@ namespace Rimling.Probe
                 new { Model = "ctx-small", Outcome = TestOutcome.Ok, Tools = ToolProbe.Structured },
                 new { Model = "notools", Outcome = TestOutcome.NoTools, Tools = ToolProbe.None },
                 new { Model = "ctx-overflow", Outcome = TestOutcome.ContextTooSmall, Tools = ToolProbe.None },
+                new { Model = "ollama-cold", Outcome = TestOutcome.Ok, Tools = ToolProbe.Structured },
             };
             foreach (var t in tests)
             {
@@ -153,6 +173,9 @@ namespace Rimling.Probe
                     Check(f != null && f.Found && f.LoadedContext == 8192 && extras.Any(x => x.Contains("8192")), "Test connection 'ctx-small': LM Studio's 8192 loaded tokens give the context warning");
                 if (t.Model == "tools-structured")
                     Check(f != null && f.Found && f.Server == "LM Studio" && f.Tools == true && extras.Count == 2, "Test connection 'tools-structured': tools OK line and context OK line (" + extras.Count + " lines)");
+                if (t.Model == "ollama-cold")
+                    Check(f != null && f.Server == "Ollama" && LocalModelInfo.Judge(f, ConnectionTest.Need) == ContextVerdict.Unknown && extras.Any(x => x.Contains("not loaded")) && !extras.Any(x => x.Contains("runs this model with a context")),
+                        "Test connection 'ollama-cold': only the soft 'not loaded yet' hint, no hard context warning");
                 if (t.Model == "tools-never")
                     Check(extras.Any(x => x.Contains("LM Studio")) && extras.Count >= 2, "Test connection 'tools-never': not-called line plus 'LM Studio reports no tool support'");
                 foreach (var w in Frames(4)) yield return w;
