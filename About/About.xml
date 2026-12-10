@@ -4,7 +4,7 @@
   <author>juliusberger00</author>
   <packageId>juliusberger00.rimling</packageId>
   <url>https://github.com/jb-rimworld/rimling</url>
-  <modVersion>0.2.1</modVersion>
+  <modVersion>0.3.0</modVersion>
   <supportedVersions>
     <li>1.4</li>
     <li>1.5</li>
@@ -42,6 +42,7 @@ Under the fluff (or the metal plating) sits a real AI that reads your colony dir
 - OpenRouter: one prepaid key for thinking, listening and speaking. A normal answer usually costs a fraction of a cent, with hourly and daily caps.
 - Your existing subscription: Claude Code, Codex (ChatGPT), Google Antigravity or Qwen Code installed on your computer. Rimling starts the newest model your program offers, unless you pick an older one. Claude Code also works with Claude-compatible providers (GLM, MiniMax, DeepSeek, Kimi).
 - Your own OpenAI-compatible providers, including free local models: Ollama and LM Studio are found on your computer by themselves, with presets for OpenAI, DeepSeek, Groq and Mistral.
+- Local models work better now: Rimling also understands tool calls a model writes as text, checks the model's context and tool support, and tells you in plain words when the model is too small for the job.
 Without any AI it is still a pet. A very well-animated, mostly useless pet.
 
 == CREATURES ==

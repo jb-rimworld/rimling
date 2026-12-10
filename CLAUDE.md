@@ -120,3 +120,25 @@ and trace rotation. Report whether those in-game checks actually ran.
 `UI/CliSection.DrawOverrideWarning` (settings and wizard) say so and offer "Clear path", never clearing by themselves.
 The support report carries only the state word. Windows Store candidates for Codex (`WindowsApps\OpenAI.Codex_*`, alias) are
 UNVERIFIED on a real Windows machine.
+
+## Models on the player's computer (0.3.0, 10.12.2026)
+
+- `Llm/TextToolCalls.cs` (pure): turns tool calls a model WROTE into its text (Hermes `<tool_call>`, Qwen XML, LM Studio
+  `[TOOL_REQUEST]`, Mistral `[TOOL_CALLS]`, Llama `<|python_tag|>`, ```` ```tool_code ```` Python, bare/fenced JSON) into
+  real `LlmToolCall`s (`FromText`, `RawText`), only for names that were offered. `OpenAiCompatBackend.ToolCallsFromText`
+  applies it to any OpenAI-compatible reply without structured calls. `ChatWire.BuildMessages` sends such calls back as
+  assistant text plus ONE user message with `<tool_response>` blocks (no role `tool`), because templates of these
+  models often cannot render tool messages. Permissions/approval are unchanged (normal `ToolRunner` path).
+- `Core/ToolUseWatch.cs` (pure) + `BrainService.LocalModelNotices`: custom path, 3 finished turns in a row with tools
+  offered and no call → one "never acts" notice per model and session (`Rimling.Brain.NeverActs`).
+- `Llm/LocalModelFacts.cs` (pure parsers for LM Studio `/api/v0/models` and Ollama `/api/show` + `/api/ps`) and
+  `Llm/LocalServerCheck.cs` (loopback only, 1.2 s timeout, cached): the custom backend clamps its context budget to the
+  loaded context and maps overflow errors to `Rimling.Llm.Err.LocalContext*` (BrainText kind `ContextTooSmall`; the
+  autopilot backoff shows that sentence instead of the generic retry notice). Need = largest measured base (instructions +
+  tools) + min(output, 8192) + 12000, rounded up to 1024. Measured base: chat 5737, autopilot 10822 tokens (bytes/3).
+- `UI/ConnectionTest.cs`: on the custom path the single test request also offers the dummy tool `rimling_ping`
+  (`ToolProbe` Structured/Text/NotCalled) and, for a local server, reads its facts (`Extras()` lines).
+- In-game probe step `localtools` (`Core/LocalToolsProbe.cs`) with the fake server's tool modes
+  (`tools-structured|tools-hermes|tools-gemma|tools-never|ctx-overflow|ctx-small|notools`). Do not combine it with
+  `gallery`/`clip` (those patch turn launching out). It runs after `cli` and before `wizardpersist` (which leaves the game);
+  `localai` and `conn` rely on the earlier steps of the list. Full run 10.12.2026: 201 checks, 0 failures.

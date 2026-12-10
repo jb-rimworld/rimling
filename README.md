@@ -6,7 +6,7 @@ Rimling is a small animated creature that lives on your screen from the main men
 
 When you talk to it, a language model answers. A compact catalogue of at most 11 exposed tools gives it access to the complete typed game-action registry through discovery, exact schemas and invocation. It can take an in-game screenshot when seeing helps (on by default, can be switched off). It can explain your colony, do the busywork you ask for, and build a whole new game from one sentence: scenario, storyteller, world, landing site, ideoligion, xenotype and starting colonists.
 
-Status: **v0.2.1**, on the Steam Workshop (id 3810387608). Builds for RimWorld 1.7 (the new engine), 1.6, 1.5 and 1.4; 1.6 is the most tested, macOS-first. **On 1.7 there is no microphone support** (the new engine has no `Microphone` class), so you type there; everything else works.
+Status: **v0.3.0**, on the Steam Workshop (id 3810387608). Builds for RimWorld 1.7 (the new engine), 1.6, 1.5 and 1.4; 1.6 is the most tested, macOS-first. **On 1.7 there is no microphone support** (the new engine has no `Microphone` class), so you type there; everything else works.
 
 Detailed German change report: [Rimling 0.2.0](UPDATE_0.2.0.md). Short notes for later versions: [CHANGELOG](CHANGELOG.md).
 
@@ -50,6 +50,19 @@ Detailed German change report: [Rimling 0.2.0](UPDATE_0.2.0.md). Short notes for
 | **Custom providers** | Any OpenAI-compatible endpoint, set separately for text, STT and TTS | For example OpenAI, DeepSeek, Mistral, Groq, LM Studio or Ollama (`http://localhost:11434/v1`). |
 
 Without any of these, Rimling is a pet: it still animates and reacts, but it cannot talk.
+
+## Using a model on your own computer (LM Studio / Ollama)
+
+Free and private, but the model has to fit Rimling's job: it must support tools, and it needs enough context.
+
+1. **Install and load a tool-capable model.** In LM Studio, pick a model with the hammer icon (tool use) and load it; start the server under Developer (default address `http://localhost:1234/v1`). In Ollama, pull a model tagged `tools` (default address `http://localhost:11434/v1`). Good starting points: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 with a tool-capable chat template. Small models (under ~8B) chat fine but act unreliably.
+2. **Give it enough context: at least 32768 tokens (32k), more is better.** Rimling's instructions and tool list alone take about 6,000 tokens in chat and about 11,000 on autopilot (measured: 17 KB and 32 KB, 11 tools). With room for the answer, the conversation and tool results, Rimling asks for about 28,000 to 32,000. With 25k, chat may still work, but the autopilot runs out of room. A model with less context forgets its instructions: it writes `[Name]` instead of names, gets counts wrong and its actions keep failing. LM Studio: raise "Context Length" in the model's load settings and load it again. Ollama: raise "Context length" in its settings or set `OLLAMA_CONTEXT_LENGTH`, then load the model again (its default is only 4096).
+3. **Connect Rimling.** Settings → Custom (or the setup assistant): Rimling finds LM Studio and Ollama on this computer by itself. Otherwise enter the address and the exact model name; no key is needed.
+4. **Press "Test connection".** On this path the one test request also offers a dummy tool, so you see three things: whether the server answers, whether the model calls tools ("Tools: OK", "wrote the call as text, Rimling understands it", or "did not call the test tool: Rimling will chat but not act"), and what LM Studio or Ollama report about the loaded model (its context, and whether they list tool support). It is free on your own computer and never runs by itself.
+5. **Read the warnings.** The Custom page shows a red line when the server runs the model with less context than Rimling needs, and a yellow one when the server lists no tool support. If a model answers but uses no tool in three turns in a row, Rimling says so once in the chat. When the server rejects a request as too long, the chat says that in plain words instead of a general error.
+6. **Start small.** The defaults stay in force on this path: permission "Help", approval "Rimling decides". Try a few requests by chat before you switch on the autopilot; the autopilot sends long requests all the time and is the first thing to suffer from a small model or a small context.
+
+Some models write their tool calls into the answer text instead of using the tool interface (Hermes `<tool_call>`, LM Studio `[TOOL_REQUEST]`, Mistral `[TOOL_CALLS]`, Llama `<|python_tag|>`, Gemma `tool_code` blocks, plain JSON). Rimling recognises these when they name one of the tools it offered and runs them as real calls, under the same permissions and approval cards. Anything else stays text.
 
 ## Requirements
 
