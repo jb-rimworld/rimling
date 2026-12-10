@@ -198,6 +198,7 @@ namespace Rimling.Probe
             if (Want("localai")) foreach (var w in StepLocalAi()) yield return w;
             if (Want("conn")) foreach (var w in StepConn()) yield return w;
             if (Want("cli")) foreach (var w in StepCli()) yield return w;
+            if (Want("localtools")) foreach (var w in StepLocalTools()) yield return w;
             if (Want("reset")) foreach (var w in StepReset()) yield return w;
             if (Want("report")) foreach (var w in StepReport()) yield return w;
             if (Want("failpage")) foreach (var w in StepFailPage()) yield return w;
