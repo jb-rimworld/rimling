@@ -8,7 +8,7 @@ using Verse;
 
 namespace Rimling.Brain
 {
-    internal enum ErrorKind { Cancelled, Timeout, Auth, Credits, RateLimit, Network, ModelUnavailable, Other }
+    internal enum ErrorKind { Cancelled, Timeout, Auth, Credits, RateLimit, Network, ModelUnavailable, ContextTooSmall, Other }
 
     // Pure string helpers (thread-safe, no Verse/Unity calls) - except RefreshErrorSignatures, which reads the
     // translations on the main thread.
@@ -195,6 +195,7 @@ namespace Rimling.Brain
                 case "RateLimited": case "Limit": return ErrorKind.RateLimit;
                 case "Network": return ErrorKind.Network;
                 case "ModelUnavailable": case "Model": return ErrorKind.ModelUnavailable;
+                case "LocalContext": case "LocalContextUnknown": return ErrorKind.ContextTooSmall;
                 default: return ErrorKind.Other;
             }
         }

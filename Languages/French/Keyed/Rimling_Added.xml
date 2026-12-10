@@ -150,4 +150,11 @@
   <Rimling.UI.Behaviour.ResearchPopup>Recherche terminée : lettre au lieu d'une fenêtre qui met en pause</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>Rien en cours de recherche : lancer automatiquement le projet le moins cher</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>File de recherche avec Maj+clic dans l'onglet Recherche (jusqu'à 5)</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.Up.Test.ToolsOk>Outils : OK. Le modèle appelle les outils de Rimling, Rimling peut donc agir.</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>Outils : le modèle a écrit l'appel sous forme de texte au lieu d'utiliser l'interface d'outils. Rimling le comprend (solution de repli) et peut donc agir.</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>Outils : le modèle n'a pas appelé l'outil de test. Rimling pourra discuter, mais pas agir.</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>Le serveur d'IA a refusé la liste d'outils de Rimling : ce modèle n'y gère pas les outils, Rimling ne peut donc pas l'utiliser.</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>Dans LM Studio, choisissez un modèle avec prise en charge des outils (icône marteau) ; dans Ollama, un modèle marqué « tools ». Exemples : Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 avec un modèle de chat compatible outils.</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} indique que ce modèle ne prend pas en charge les outils.</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>Contexte : {0} exécute le modèle avec {1} tokens, assez pour Rimling (besoin d'environ {2}).</Rimling.Up.Test.ContextOk>
 </LanguageData>

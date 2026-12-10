@@ -84,6 +84,8 @@ namespace Rimling.Brain
                 var resp = Call(job, MakeRequest(job, job.Messages, pre.Tools));
                 if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
                 if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
+                if (pre.Tools != null && pre.Tools.Count > 0) job.ToolsOffered = true;
+                job.ModelToolCalls += resp.ToolCalls?.Count ?? 0;
                 if (resp.ContinuationRequired && (resp.ToolCalls == null || resp.ToolCalls.Count == 0))
                 {
                     // A length-limited answer is not task completion. This is a new continuation, not

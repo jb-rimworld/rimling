@@ -150,4 +150,11 @@
   <Rimling.UI.Behaviour.ResearchPopup>Badania ukończone: list zamiast pauzującego okna</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>Gdy nic nie jest badane: automatycznie rozpocznij najtańszy projekt</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>Kolejka badań za pomocą Shift+klik w zakładce Badań (do 5)</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.Up.Test.ToolsOk>Narzędzia: OK. Model wywołuje narzędzia Rimlinga, więc Rimling może działać.</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>Narzędzia: model zapisał wywołanie jako tekst zamiast użyć interfejsu narzędzi. Rimling to rozumie (tryb zapasowy), więc może działać.</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>Narzędzia: model nie wywołał narzędzia testowego. Rimling będzie mógł rozmawiać, ale nie działać.</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>Serwer AI odrzucił listę narzędzi Rimlinga: ten model nie obsługuje tam narzędzi, więc Rimling nie może go używać.</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>W LM Studio wybierz model z obsługą narzędzi (ikona młotka), w Ollamie model z tagiem „tools”. Przykłady: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 z szablonem obsługującym narzędzia.</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} zgłasza, że ten model nie obsługuje narzędzi.</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>Kontekst: {0} uruchamia model z {1} tokenami, to wystarczy dla Rimlinga (potrzeba około {2}).</Rimling.Up.Test.ContextOk>
 </LanguageData>

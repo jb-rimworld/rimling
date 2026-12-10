@@ -84,4 +84,8 @@
   <Rimling.Llm.Key.OkNoLimit>キーは有効だよ。これまでの使用額: {0}。このキー自体には利用上限が設定されていないよ。</Rimling.Llm.Key.OkNoLimit>
   <Rimling.Llm.Key.Failed>キーを確認できなかったよ: {0}</Rimling.Llm.Key.Failed>
   <Rimling.Llm.Cli.ClaudeCompatible>Claude Code（他プロバイダー）</Rimling.Llm.Cli.ClaudeCompatible>
+  <Rimling.Llm.Err.LocalContext>{0} はこのモデルを {1} トークンのコンテキストでしか動かしていませんが、Rimling のリクエストには約 {2} 必要です。コンテキスト長を増やしてモデルを読み込み直してください（LM Studio：モデルの読み込み設定の「Context Length」、Ollama：設定の「Context length」または環境変数 OLLAMA_CONTEXT_LENGTH）。</Rimling.Llm.Err.LocalContext>
+  <Rimling.Llm.Err.LocalContextUnknown>モデルのコンテキストウィンドウが Rimling のリクエストには小さすぎます（約 {0} トークン必要）。AI サーバーでコンテキスト長を増やし、モデルを読み込み直してください（LM Studio：読み込み設定の「Context Length」、Ollama：設定の「Context length」または OLLAMA_CONTEXT_LENGTH）。</Rimling.Llm.Err.LocalContextUnknown>
+  <Rimling.Llm.Local.ContextNotice>{0} はこのモデルを {1} トークンのコンテキストで動かしていますが、Rimling には約 {2} 必要です。コンテキストが足りないとモデルは指示を忘れます：名前の代わりに「[Name]」、間違った数量、何度も失敗する操作。モデルの読み込み設定の「Context Length」（LM Studio）または Ollama の設定の「Context length」を増やし、モデルを読み込み直してください。</Rimling.Llm.Local.ContextNotice>
+  <Rimling.Llm.Local.ContextDefaultNotice>{0} はこのモデルを既定のコンテキスト（多くの場合わずか {1} トークン）で動かしていますが、Rimling には約 {2} 必要です。コンテキストが足りないとモデルは指示を忘れます：名前の代わりに「[Name]」、間違った数量、何度も失敗する操作。Ollama の設定の「Context length」を増やして（または OLLAMA_CONTEXT_LENGTH を設定して）から、モデルを読み込み直してください。</Rimling.Llm.Local.ContextDefaultNotice>
 </LanguageData>

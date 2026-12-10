@@ -31,13 +31,36 @@ namespace Rimling.Llm
             var list = Sanitize(input);
             var keep = ImageMessagesToKeep(list, imagesAllowed);
             var toolImages = new List<LlmMessage>();
+            // Calls the model WROTE as text (TextToolCalls) go back as text: the assistant message keeps the written call,
+            // and their results follow in one user message. Models without tool support in their chat template (the only
+            // ones that write calls) often cannot render role "tool" or structured tool_calls at all.
+            var textCallIds = new HashSet<string>();
+            var textResults = new List<LlmMessage>();
             foreach (var m in list)
             {
                 string role = string.IsNullOrEmpty(m.Role) ? "user" : m.Role;
+                if (role == "tool" && textCallIds.Contains(m.ToolCallId ?? "")) { textResults.Add(m); continue; }
+                if (textResults.Count > 0) { arr.Add(TextResultsMessage(textResults, keep, imagesAllowed)); textResults.Clear(); }
                 if (role != "tool" && toolImages.Count > 0) { arr.Add(ToolImagesMessage(toolImages)); toolImages.Clear(); }
                 var o = JsonValue.NewObject();
                 o.Set("role", role);
-                if (role == "assistant" && m.ToolCalls != null && m.ToolCalls.Count > 0)
+                if (role == "assistant" && m.ToolCalls != null && m.ToolCalls.Count > 0 && m.ToolCalls.TrueForAll(c => c == null || c.FromText))
+                {
+                    var sb = new StringBuilder(m.Content ?? "");
+                    foreach (var c in m.ToolCalls)
+                    {
+                        if (c == null) continue;
+                        textCallIds.Add(c.Id ?? "");
+                        string written = !string.IsNullOrEmpty(c.RawText) ? c.RawText
+                            : m.ToolCalls.Exists(x => x != null && !string.IsNullOrEmpty(x.RawText)) ? null
+                            : "<tool_call>" + JsonValue.NewObject().Set("name", c.Name ?? "").Set("arguments", JsonValue.ParseOrNull(c.ArgumentsJson) ?? JsonValue.NewObject()).ToJson() + "</tool_call>";
+                        if (written == null) continue;
+                        if (sb.Length > 0) sb.Append('\n');
+                        sb.Append(written);
+                    }
+                    o.Set("content", sb.ToString());
+                }
+                else if (role == "assistant" && m.ToolCalls != null && m.ToolCalls.Count > 0)
                 {
                     o["content"] = string.IsNullOrEmpty(m.Content) ? JsonValue.Null() : JsonValue.Of(m.Content);
                     var calls = JsonValue.NewArray();
@@ -75,8 +98,31 @@ namespace Rimling.Llm
                 else o.Set("content", m.Content ?? "");
                 arr.Add(o);
             }
+            if (textResults.Count > 0) arr.Add(TextResultsMessage(textResults, keep, imagesAllowed));
             if (toolImages.Count > 0) arr.Add(ToolImagesMessage(toolImages));
             return arr;
+        }
+
+        // The results of calls the model wrote as text, as ONE user message (Hermes-style <tool_response> blocks).
+        static JsonValue TextResultsMessage(List<LlmMessage> results, HashSet<LlmMessage> keep, bool imagesAllowed)
+        {
+            var sb = new StringBuilder("[Automatic message, not from the player] Results of the tool calls you wrote:");
+            var images = new List<LlmImage>();
+            foreach (var t in results)
+            {
+                string text = string.IsNullOrEmpty(t.Content) ? "(no output)" : t.Content;
+                if (t.HasImages)
+                {
+                    if (keep.Contains(t)) { images.AddRange(t.Images); text += "\n[" + CountValid(t.Images) + " image(s) of this result are attached.]"; }
+                    else text += "\n" + (imagesAllowed ? ImagesOldNote : ImagesOmittedNote);
+                }
+                sb.Append("\n<tool_response name=\"").Append(t.Name ?? "").Append("\">\n").Append(text).Append("\n</tool_response>");
+            }
+            sb.Append("\nContinue with the player's request. Call more tools in the same way if needed, or answer the player.");
+            var o = JsonValue.NewObject().Set("role", "user");
+            if (images.Count > 0) o["content"] = ContentParts(sb.ToString(), images);
+            else o.Set("content", sb.ToString());
+            return o;
         }
 
         // The newest MaxImageMessages messages that carry valid images (none when images are not allowed).

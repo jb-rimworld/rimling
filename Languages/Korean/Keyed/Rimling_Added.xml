@@ -150,4 +150,11 @@
   <Rimling.UI.Behaviour.ResearchPopup>연구 완료: 일시정지 창 대신 편지로 알림</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>연구 중인 항목 없음: 가장 저렴한 프로젝트 자동 시작</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>연구 탭에서 Shift+클릭으로 연구 대기열 추가 (최대 5개)</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.Up.Test.ToolsOk>도구: OK. 모델이 Rimling의 도구를 호출하므로 Rimling이 행동할 수 있습니다.</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>도구: 모델이 도구 인터페이스 대신 호출을 텍스트로 썼습니다. Rimling이 이를 이해하므로(대체 경로) 행동할 수 있습니다.</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>도구: 모델이 테스트 도구를 호출하지 않았습니다. Rimling은 대화는 할 수 있지만 행동은 할 수 없습니다.</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>AI 서버가 Rimling의 도구 목록을 거부했습니다: 이 모델은 그곳에서 도구를 지원하지 않으므로 Rimling이 사용할 수 없습니다.</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>LM Studio에서는 도구를 지원하는 모델(망치 아이콘)을, Ollama에서는 "tools" 태그가 붙은 모델을 고르세요. 예: Qwen 3, Llama 3.1 / 3.3, Mistral Small, 도구 지원 템플릿을 쓴 Gemma 3 / 4.</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0}은(는) 이 모델이 도구를 지원하지 않는다고 알립니다.</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>컨텍스트: {0}이(가) 모델을 {1} 토큰으로 실행 중이며 Rimling에 충분합니다(약 {2} 필요).</Rimling.Up.Test.ContextOk>
 </LanguageData>

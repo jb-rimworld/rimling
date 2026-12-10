@@ -715,10 +715,36 @@ namespace Rimling.Brain
                         else Presenter.WakeReply(job, o.Text);
                         break;
                 }
+                LocalModelNotices(job, o);
             }
             catch (Exception e) { BrainLog.Exception("finish turn", e); Presenter.Rest(); }
             RaiseChanged();
             StartQueued();
+        }
+
+        // Own-provider path only: a model on this computer with too little context (Llm/LocalServerCheck) and a model that
+        // answers but never uses a tool (Core/ToolUseWatch). Each is said once, in plain words, in the chat.
+        readonly ToolUseWatch toolUseWatch = new ToolUseWatch();
+
+        void LocalModelNotices(TurnJob job, TurnOutcome o)
+        {
+            try
+            {
+                if (job?.Backend == null || job.Backend.Id != "custom") return;
+                string ctx = LocalModelNotice.Take();
+                if (!string.IsNullOrEmpty(ctx)) Presenter.SystemEntryText(ctx);
+                var s = RimlingMod.Settings;
+                bool applies = job.ToolsOffered && (job.Kind == TurnKind.Chat || job.Kind == TurnKind.Autopilot)
+                               && (o.Kind == OutcomeKind.Done || o.Kind == OutcomeKind.AwaitingPlan);
+                string key = (s?.customTextBaseUrl ?? "").Trim() + "|" + (s?.customTextModel ?? "").Trim();
+                if (toolUseWatch.NoteTurn(applies, key, job.ModelToolCalls))
+                {
+                    BrainLog.Warn("never-acts", "The own-provider model answered " + ToolUseWatch.Threshold + " turns in a row without using any tool.");
+                    Presenter.SystemEntryText("Rimling.Brain.NeverActs".Translate((s?.customTextModel ?? "").Trim()).Resolve());
+                    Presenter.Bubble("Rimling.Brain.NeverActsBubble".Translate().Resolve(), 8f);
+                }
+            }
+            catch (Exception e) { BrainLog.Exception("local model notices", e); }
         }
 
         void StartQueued()

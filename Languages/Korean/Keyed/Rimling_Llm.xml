@@ -84,4 +84,8 @@
   <Rimling.Llm.Key.OkNoLimit>키가 정상 작동해요. 지금까지 사용한 금액: {0}. 이 키에는 자체 지출 한도가 설정되어 있지 않아요.</Rimling.Llm.Key.OkNoLimit>
   <Rimling.Llm.Key.Failed>키를 확인할 수 없었어요: {0}</Rimling.Llm.Key.Failed>
   <Rimling.Llm.Cli.ClaudeCompatible>Claude Code (다른 제공자)</Rimling.Llm.Cli.ClaudeCompatible>
+  <Rimling.Llm.Err.LocalContext>{0}이(가) 이 모델을 {1} 토큰의 컨텍스트로만 실행하고 있지만, Rimling의 요청에는 약 {2}이(가) 필요합니다. 컨텍스트 길이를 늘리고 모델을 다시 불러오세요(LM Studio: 모델 로드 설정의 "Context Length", Ollama: 설정의 "Context length" 또는 OLLAMA_CONTEXT_LENGTH 변수).</Rimling.Llm.Err.LocalContext>
+  <Rimling.Llm.Err.LocalContextUnknown>모델의 컨텍스트 창이 Rimling의 요청에 비해 너무 작습니다(약 {0} 토큰 필요). AI 서버에서 컨텍스트 길이를 늘리고 모델을 다시 불러오세요(LM Studio: 로드 설정의 "Context Length", Ollama: 설정의 "Context length" 또는 OLLAMA_CONTEXT_LENGTH).</Rimling.Llm.Err.LocalContextUnknown>
+  <Rimling.Llm.Local.ContextNotice>{0}이(가) 이 모델을 {1} 토큰의 컨텍스트로 실행하고 있지만, Rimling에는 약 {2}이(가) 필요합니다. 컨텍스트가 부족하면 모델이 지시를 잊어버립니다: 이름 대신 "[Name]", 틀린 수량, 계속 실패하는 행동. 모델 로드 설정의 "Context Length"(LM Studio) 또는 Ollama 설정의 "Context length"를 늘리고 모델을 다시 불러오세요.</Rimling.Llm.Local.ContextNotice>
+  <Rimling.Llm.Local.ContextDefaultNotice>{0}이(가) 이 모델을 기본 컨텍스트(대개 {1} 토큰뿐)로 실행하고 있지만, Rimling에는 약 {2}이(가) 필요합니다. 컨텍스트가 부족하면 모델이 지시를 잊어버립니다: 이름 대신 "[Name]", 틀린 수량, 계속 실패하는 행동. Ollama 설정의 "Context length"를 늘리고(또는 OLLAMA_CONTEXT_LENGTH 설정) 모델을 다시 불러오세요.</Rimling.Llm.Local.ContextDefaultNotice>
 </LanguageData>

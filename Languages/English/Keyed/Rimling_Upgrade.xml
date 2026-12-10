@@ -74,4 +74,11 @@
   <Rimling.Up.Wizard.DontAsk>Do not ask again at game start</Rimling.Up.Wizard.DontAsk>
   <Rimling.Up.Setup.PathOpenRouter.DescNoMic>You load prepaid credit at OpenRouter (for example 5 USD, which lasts a long time) and only pay for what you use. One key covers thinking and speaking.</Rimling.Up.Setup.PathOpenRouter.DescNoMic>
 
+  <Rimling.Up.Test.ToolsOk>Tools: OK. The model calls Rimling's tools, so Rimling can act.</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>Tools: the model wrote the call as text instead of using the tool interface. Rimling understands that (fallback), so it can act.</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>Tools: the model did not call the test tool. Rimling will be able to chat, but not act.</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>The AI server refused Rimling's tool list: this model has no tool support there, so Rimling cannot use it.</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>In LM Studio pick a model with tool support (hammer icon); in Ollama a model tagged "tools". Examples: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 with a tool-capable template.</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} reports no tool support for this model.</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>Context: {0} runs the model with {1} tokens, enough for Rimling (needs about {2}).</Rimling.Up.Test.ContextOk>
 </LanguageData>

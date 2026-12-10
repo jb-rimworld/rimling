@@ -74,4 +74,11 @@
   <Rimling.Up.Wizard.DontAsk>Beim Spielstart nicht mehr fragen</Rimling.Up.Wizard.DontAsk>
   <Rimling.Up.Setup.PathOpenRouter.DescNoMic>Du lädst bei OpenRouter ein Guthaben auf (zum Beispiel 5 USD, das reicht lange) und zahlst nur, was du wirklich nutzt. Ein Schlüssel reicht für Denken und Sprechen.</Rimling.Up.Setup.PathOpenRouter.DescNoMic>
 
+  <Rimling.Up.Test.ToolsOk>Werkzeuge: OK. Das Modell ruft Rimlings Werkzeuge auf, Rimling kann also handeln.</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>Werkzeuge: Das Modell hat den Aufruf als Text geschrieben statt über die Werkzeug-Schnittstelle. Rimling versteht das (Ersatzweg) und kann also handeln.</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>Werkzeuge: Das Modell hat das Testwerkzeug nicht aufgerufen. Rimling kann dann reden, aber nicht handeln.</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>Der KI-Server hat Rimlings Werkzeugliste abgelehnt: Dieses Modell kann dort keine Werkzeuge, darum kann Rimling es nicht benutzen.</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>Wähl in LM Studio ein Modell mit Werkzeug-Unterstützung (Hammer-Symbol), in Ollama eines mit dem Merkmal „tools“. Beispiele: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 mit werkzeugfähiger Vorlage.</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} meldet für dieses Modell keine Werkzeug-Unterstützung.</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>Kontext: {0} führt das Modell mit {1} Tokens aus, genug für Rimling (braucht etwa {2}).</Rimling.Up.Test.ContextOk>
 </LanguageData>

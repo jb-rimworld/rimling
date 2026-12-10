@@ -150,4 +150,11 @@
   <Rimling.UI.Behaviour.ResearchPopup>研究完成：以信件通知代替暫停視窗</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>目前無研究項目：自動開始成本最低的研究</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>在研究分頁中使用 Shift+點擊排入隊列（最多 5 個）</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.Up.Test.ToolsOk>工具：正常。模型會呼叫 Rimling 的工具，所以 Rimling 可以行動。</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>工具：模型把呼叫寫成了文字，而沒有使用工具介面。Rimling 能理解（備用方式），所以可以行動。</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>工具：模型沒有呼叫測試工具。Rimling 能聊天，但不能行動。</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>AI 伺服器拒絕了 Rimling 的工具清單：這個模型在那裡不支援工具，所以 Rimling 無法使用它。</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>在 LM Studio 中請選擇支援工具的模型（錘子圖示）；在 Ollama 中選擇帶「tools」標籤的模型。例如：Qwen 3、Llama 3.1 / 3.3、Mistral Small、使用支援工具範本的 Gemma 3 / 4。</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} 回報這個模型不支援工具。</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>上下文：{0} 用 {1} 個 token 執行模型，對 Rimling 足夠（需要約 {2} 個）。</Rimling.Up.Test.ContextOk>
 </LanguageData>

@@ -150,4 +150,11 @@
   <Rimling.UI.Behaviour.ResearchPopup>Araştırma tamamlandı: oyunu durduran pencere yerine mektup</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>Hiçbir şey araştırılmıyorken: en ucuz projeyi otomatik olarak başlat</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>Araştırma sekmesinde Shift+tıkla araştırma kuyruğu (en fazla 5)</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.Up.Test.ToolsOk>Araçlar: Tamam. Model Rimling'in araçlarını çağırıyor, Rimling harekete geçebilir.</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>Araçlar: model, araç arayüzünü kullanmak yerine çağrıyı metin olarak yazdı. Rimling bunu anlıyor (yedek yol), yani harekete geçebilir.</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>Araçlar: model test aracını çağırmadı. Rimling sohbet edebilecek ama harekete geçemeyecek.</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>Yapay zekâ sunucusu Rimling'in araç listesini reddetti: bu modelin orada araç desteği yok, bu yüzden Rimling onu kullanamaz.</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>LM Studio'da araç destekli bir model seçin (çekiç simgesi); Ollama'da "tools" etiketli bir model. Örnekler: Qwen 3, Llama 3.1 / 3.3, Mistral Small, araç destekli şablonla Gemma 3 / 4.</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} bu model için araç desteği bildirmiyor.</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>Bağlam: {0} modeli {1} token ile çalıştırıyor, Rimling için yeterli (yaklaşık {2} gerekiyor).</Rimling.Up.Test.ContextOk>
 </LanguageData>

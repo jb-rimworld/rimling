@@ -84,4 +84,8 @@
   <Rimling.Llm.Key.OkNoLimit>密钥有效。目前已用：{0}。该密钥本身没有支出限额。</Rimling.Llm.Key.OkNoLimit>
   <Rimling.Llm.Key.Failed>无法验证密钥：{0}</Rimling.Llm.Key.Failed>
   <Rimling.Llm.Cli.ClaudeCompatible>Claude Code（其他提供商）</Rimling.Llm.Cli.ClaudeCompatible>
+  <Rimling.Llm.Err.LocalContext>{0} 只用 {1} 个 token 的上下文运行这个模型，但 Rimling 的请求需要约 {2} 个。请增大上下文长度并重新加载模型（LM Studio：模型的加载设置中的“Context Length”；Ollama：设置中的“Context length”，或环境变量 OLLAMA_CONTEXT_LENGTH）。</Rimling.Llm.Err.LocalContext>
+  <Rimling.Llm.Err.LocalContextUnknown>模型的上下文窗口对 Rimling 的请求来说太小（需要约 {0} 个 token）。请在你的 AI 服务器上增大上下文长度并重新加载模型（LM Studio：加载设置中的“Context Length”；Ollama：设置中的“Context length”，或 OLLAMA_CONTEXT_LENGTH）。</Rimling.Llm.Err.LocalContextUnknown>
+  <Rimling.Llm.Local.ContextNotice>{0} 用 {1} 个 token 的上下文运行这个模型，但 Rimling 需要约 {2} 个。上下文太小，模型会忘记指令：用“[Name]”代替名字、数量出错、操作屡屡失败。请在模型的加载设置中增大“Context Length”（LM Studio），或在 Ollama 设置中增大“Context length”，然后重新加载模型。</Rimling.Llm.Local.ContextNotice>
+  <Rimling.Llm.Local.ContextDefaultNotice>{0} 用默认上下文运行这个模型（通常只有 {1} 个 token），但 Rimling 需要约 {2} 个。上下文太小，模型会忘记指令：用“[Name]”代替名字、数量出错、操作屡屡失败。请在 Ollama 设置中增大“Context length”（或设置 OLLAMA_CONTEXT_LENGTH），然后重新加载模型。</Rimling.Llm.Local.ContextDefaultNotice>
 </LanguageData>

@@ -150,4 +150,11 @@
   <Rimling.UI.Behaviour.ResearchPopup>Дослідження завершено: лист замість вікна з паузою</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>Нічого не досліджується: автоматично починати найдешевший проєкт</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>Черга досліджень через Shift+клік у вкладці «Дослідження» (до 5)</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.Up.Test.ToolsOk>Інструменти: OK. Модель викликає інструменти Rimling, тож Rimling може діяти.</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>Інструменти: модель написала виклик текстом, а не через інтерфейс інструментів. Rimling це розуміє (запасний шлях), тож може діяти.</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>Інструменти: модель не викликала тестовий інструмент. Rimling зможе спілкуватися, але не діяти.</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>ШІ-сервер відхилив список інструментів Rimling: ця модель там не підтримує інструменти, тож Rimling не може її використовувати.</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>У LM Studio виберіть модель із підтримкою інструментів (значок молотка), в Ollama — модель із міткою «tools». Приклади: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 із шаблоном, що підтримує інструменти.</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} повідомляє, що ця модель не підтримує інструменти.</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>Контекст: {0} запускає модель із {1} токенами, цього достатньо для Rimling (потрібно близько {2}).</Rimling.Up.Test.ContextOk>
 </LanguageData>

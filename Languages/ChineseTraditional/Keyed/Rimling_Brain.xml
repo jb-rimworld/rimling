@@ -70,4 +70,6 @@
   <Rimling.Brain.Offer.TooLate>視窗已經關閉了，那我先不管囉。</Rimling.Brain.Offer.TooLate>
   <Rimling.Brain.PrankReveal>嘿嘿，還記得這個嗎？{0} 那是我做的！</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>先前偷偷完成的：{0}</Rimling.Brain.PrankRevealAction>
+  <Rimling.Brain.NeverActs>你的模型（{0}）會回答，但連續三輪都沒有使用 Rimling 的任何工具，所以我只能說話，不能行動。通常是模型或其聊天範本不支援工具。在 LM Studio 中請選擇支援工具的模型（錘子圖示）；在 Ollama 中選擇帶「tools」標籤的模型。例如：Qwen 3、Llama 3.1 / 3.3、Mistral Small、使用支援工具範本的 Gemma 3 / 4。設定中的「測試連線」可以檢查這一點。</Rimling.Brain.NeverActs>
+  <Rimling.Brain.NeverActsBubble>我能說話，但我的模型不讓我行動。詳情見聊天。</Rimling.Brain.NeverActsBubble>
 </LanguageData>

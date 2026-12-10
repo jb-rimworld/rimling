@@ -150,4 +150,11 @@
   <Rimling.UI.Behaviour.ResearchPopup>研究完了時: 一時停止ウィンドウの代わりに通知を表示</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>何も研究していない時: コストが最も低いプロジェクトを自動で開始</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>研究タブでShift+クリックによる研究キュー (最大5件)</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.Up.Test.ToolsOk>ツール：OK。モデルが Rimling のツールを呼び出すので、Rimling は行動できます。</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>ツール：モデルはツールのインターフェースを使わず、呼び出しをテキストで書きました。Rimling はそれを理解できる（代替手段）ので、行動できます。</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>ツール：モデルはテスト用ツールを呼び出しませんでした。Rimling は会話はできますが、行動はできません。</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>AI サーバーが Rimling のツール一覧を拒否しました：このモデルはそこでツールに対応していないため、Rimling は使えません。</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>LM Studio ではツール対応のモデル（ハンマーのアイコン）を、Ollama では「tools」タグ付きのモデルを選んでください。例：Qwen 3、Llama 3.1 / 3.3、Mistral Small、ツール対応テンプレートの Gemma 3 / 4。</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} はこのモデルがツールに対応していないと報告しています。</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>コンテキスト：{0} はモデルを {1} トークンで動かしています。Rimling には十分です（約 {2} 必要）。</Rimling.Up.Test.ContextOk>
 </LanguageData>

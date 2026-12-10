@@ -15,6 +15,9 @@
     <Compile Include="../Rimling/Core/AutopilotBackoff.cs" Link="AutopilotBackoff.cs" />
     <Compile Include="../Rimling/Llm/ChatWire.cs" Link="ChatWire.cs" />
     <Compile Include="../Rimling/Llm/ChatStream.cs" Link="ChatStream.cs" />
+    <Compile Include="../Rimling/Llm/TextToolCalls.cs" Link="TextToolCalls.cs" />
+    <Compile Include="../Rimling/Llm/LocalModelFacts.cs" Link="LocalModelFacts.cs" />
+    <Compile Include="../Rimling/Core/ToolUseWatch.cs" Link="ToolUseWatch.cs" />
     <Compile Include="../Rimling/Cli/CliPrompt.cs" Link="CliPrompt.cs" />
     <Compile Include="../Rimling/Cli/CliOverrideRules.cs" Link="CliOverrideRules.cs" />
     <Compile Include="../Rimling/Cli/CliSessionSpec.cs" Link="CliSessionSpec.cs" />

@@ -14,7 +14,7 @@ namespace Rimling.Llm
     {
         static int RequestMs(int seconds) => Math.Max(5, Math.Min(600, seconds)) * 1000;
 
-        sealed class Quirks { public bool MaxCompletionTokens, NoTemperature, NoToolChoice, NoReasoningEffort; }
+        sealed class Quirks { public bool MaxCompletionTokens, NoTemperature, NoToolChoice, NoReasoningEffort; public int ContextLimit = -1; }
 
         readonly CompatFlavor flavor;
         readonly object gate = new object();
@@ -158,16 +158,50 @@ namespace Rimling.Llm
             string model = !string.IsNullOrWhiteSpace(req.Model) ? req.Model.Trim() : s.customTextModel.Trim();
             Quirks q;
             lock (gate) { if (!quirks.TryGetValue(url + "|" + model, out q)) quirks[url + "|" + model] = q = new Quirks(); }
+            // A model on this computer: ask its server (LM Studio / Ollama) how much context it really runs with, so the
+            // budget below never plans with more room than the model has. Best effort, at most every 2 minutes.
+            LocalModelFacts local = LocalServerCheck.Refresh(s.customTextBaseUrl, model);
+            q.ContextLimit = LocalServerCheck.EffectiveContext(s, local);
+            bool chatRequest = req.Tools != null && req.Tools.Count > 0 && req.Purpose != "probe";
+            if (chatRequest) LocalServerCheck.NoteBase(BaseTokens(req));
             ChatWire.Parsed p = null;
             for (int attempt = 0; attempt < 4; attempt++)
             {
                 p = SendWithRoom(url, headers, req, s, model, null, q);
-                if (p.Response.Ok) return Finish(p, req, model);
+                if (p.Response.Ok)
+                {
+                    int need = LocalServerCheck.NeedFor(s);
+                    if (chatRequest && LocalModelInfo.Judge(local, need) == ContextVerdict.TooSmall) LocalServerCheck.NoteTooSmall(local, need);
+                    return Finish(p, req, model);
+                }
                 if ((p.Status == 400 || p.Status == 422) && Adapt(q, p.ProviderMessage)) { RLog.Debug("custom provider: adapting request parameters and retrying"); continue; }
                 break;
             }
             WarnLimited("custom provider request failed (" + model + "): " + p?.Response.Error);
+            if (p != null && !p.Response.Ok && (IsContextError(p) || (p.Status >= 400 && LocalServerCheck.IsOverflowMessage(p.ProviderMessage))))
+                p.Response.Error = ContextTooSmallText(s, local);
+            // Rimling's own budget refused before sending because the server runs the model with less context than set here
+            else if (p != null && !p.Response.Ok && p.Status == 0 && (p.Response.Error ?? "").StartsWith("context_limit", StringComparison.Ordinal)
+                     && q.ContextLimit > 0 && q.ContextLimit < s.customContextTokens)
+                p.Response.Error = ContextTooSmallText(s, local);
             return p?.Response ?? Fail(LlmText.Get("Rimling.Llm.Err.Unexpected", "no response"));
+        }
+
+        // Instructions (system messages) + tool list of a request, in Rimling's own token estimate.
+        static int BaseTokens(LlmRequest req)
+        {
+            int n = ContextBudget.ToolTokens(req.Tools);
+            if (req.Messages != null) foreach (var m in req.Messages) if (m != null && m.Role == "system") n += ContextBudget.Estimate(m.Content);
+            return n;
+        }
+
+        // Plain words for "the request does not fit the model's window" on the own-provider path.
+        static string ContextTooSmallText(RimlingSettings s, LocalModelFacts local)
+        {
+            int need = LocalServerCheck.NeedFor(s);
+            int running = LocalModelInfo.RunningContext(local);
+            if (running > 0 && running < need) return LlmText.Get("Rimling.Llm.Err.LocalContext", local.Server, running, need);
+            return LlmText.Get("Rimling.Llm.Err.LocalContextUnknown", need);
         }
 
         static bool Adapt(Quirks q, string providerMsg)
@@ -187,7 +221,7 @@ namespace Rimling.Llm
         ChatWire.Parsed SendWithRoom(string url, Dictionary<string, string> headers, LlmRequest req, RimlingSettings s, string model, string serverFallback, Quirks q)
         {
             var info = CapabilitiesFor(s, model);
-            int contextLimit = IsOpenRouter ? info?.ContextLength ?? 0 : s.customContextTokens;
+            int contextLimit = IsOpenRouter ? info?.ContextLength ?? 0 : q != null && q.ContextLimit >= 0 ? q.ContextLimit : s.customContextTokens;
             int outputLimit = IsOpenRouter ? info?.MaxOutputTokens ?? 0 : s.customMaxOutputTokens;
             int output = ContextBudget.OutputAllowance(req.MaxTokens, outputLimit, contextLimit);
             if (!ContextBudget.Prepare(req, contextLimit, output, out string contextError))
@@ -260,7 +294,8 @@ namespace Rimling.Llm
             }
             if (q == null || !q.NoTemperature) body.Set("temperature", Math.Round((double)req.Temperature, 2));
             var info = CapabilitiesFor(s, model);
-            int maxTokens = ContextBudget.OutputAllowance(maxTokensOverride > 0 ? maxTokensOverride : req.MaxTokens, IsOpenRouter ? info?.MaxOutputTokens ?? 0 : s.customMaxOutputTokens, IsOpenRouter ? info?.ContextLength ?? 0 : s.customContextTokens);
+            int maxTokens = ContextBudget.OutputAllowance(maxTokensOverride > 0 ? maxTokensOverride : req.MaxTokens, IsOpenRouter ? info?.MaxOutputTokens ?? 0 : s.customMaxOutputTokens,
+                IsOpenRouter ? info?.ContextLength ?? 0 : q != null && q.ContextLimit >= 0 ? q.ContextLimit : s.customContextTokens);
             if (q != null && q.MaxCompletionTokens) body.Set("max_completion_tokens", maxTokens);
             else body.Set("max_tokens", maxTokens);
             body.Set("stream", IsOpenRouter);
@@ -357,7 +392,8 @@ namespace Rimling.Llm
                 r.CostIsEstimate = r.CostUsd > 0;
             }
             if (r.CostUsd > 0) LlmService.Instance?.RecordSpend(r.CostUsd, req.Purpose);
-            if (p.ReasoningDetails != null && r.ToolCalls.Count > 0)
+            ToolCallsFromText(r, req);
+            if (p.ReasoningDetails != null && r.ToolCalls.Count > 0 && r.TextToolCallFormat == null)
             {
                 string producer = !string.IsNullOrEmpty(r.ModelUsed) ? r.ModelUsed : model;
                 StoreReplay(r.ToolCalls[0].Id, producer, p.ReasoningDetails);
@@ -365,6 +401,23 @@ namespace Rimling.Llm
             RLog.Debug("chat ← " + r.ModelUsed + " " + (int)r.LatencyMs + " ms, in " + r.InputTokens + " (cached " + r.CachedTokens + "), out " + r.OutputTokens +
                        ", tools " + r.ToolCalls.Count + ", $" + r.CostUsd.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture) + (r.CostIsEstimate ? " (est.)" : ""));
             return r;
+        }
+
+        // No structured tool_calls, but the answer contains a written call of an offered tool (local models whose chat
+        // template has no tool support): turn it into real calls with generated ids and drop it from the visible text. The
+        // calls then go through exactly the same permission/approval checks as structured ones.
+        internal static void ToolCallsFromText(LlmResponse r, LlmRequest req)
+        {
+            if (r == null || !r.Ok || r.ContinuationRequired || r.ToolCalls.Count > 0 || string.IsNullOrWhiteSpace(r.Text)) return;
+            if (req?.Tools == null || req.Tools.Count == 0) return;
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var t in req.Tools) if (t != null && !string.IsNullOrEmpty(t.Name)) names.Add(t.Name);
+            var found = TextToolCalls.Extract(r.Text, names);
+            if (found == null || found.Calls.Count == 0) return;
+            r.ToolCalls.AddRange(found.Calls);
+            r.Text = found.Visible;
+            r.TextToolCallFormat = found.Format;
+            RLog.Debug("model wrote " + found.Calls.Count + " tool call(s) as text (" + found.Format + "); executing them as tool calls");
         }
 
         static double EstimateCost(LlmResponse r, string model)

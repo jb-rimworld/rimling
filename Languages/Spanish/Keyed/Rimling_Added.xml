@@ -150,4 +150,11 @@
   <Rimling.UI.Behaviour.ResearchPopup>Investigación completada: carta en vez de ventana emergente con pausa</Rimling.UI.Behaviour.ResearchPopup>
   <Rimling.UI.Behaviour.ResearchAutoPick>Si no se investiga nada: iniciar automáticamente el proyecto más barato</Rimling.UI.Behaviour.ResearchAutoPick>
   <Rimling.UI.Behaviour.ResearchQueueUi>Cola de investigación con Mayús+clic en la pestaña de investigación (hasta 5)</Rimling.UI.Behaviour.ResearchQueueUi>
+  <Rimling.Up.Test.ToolsOk>Herramientas: OK. El modelo llama a las herramientas de Rimling, así que Rimling puede actuar.</Rimling.Up.Test.ToolsOk>
+  <Rimling.Up.Test.ToolsText>Herramientas: el modelo escribió la llamada como texto en lugar de usar la interfaz de herramientas. Rimling lo entiende (alternativa), así que puede actuar.</Rimling.Up.Test.ToolsText>
+  <Rimling.Up.Test.ToolsNone>Herramientas: el modelo no llamó a la herramienta de prueba. Rimling podrá charlar, pero no actuar.</Rimling.Up.Test.ToolsNone>
+  <Rimling.Up.Test.NoTools>El servidor de IA rechazó la lista de herramientas de Rimling: este modelo no admite herramientas ahí, así que Rimling no puede usarlo.</Rimling.Up.Test.NoTools>
+  <Rimling.Up.Test.ToolAdvice>En LM Studio elige un modelo con soporte de herramientas (icono de martillo); en Ollama, uno con la etiqueta «tools». Ejemplos: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 con una plantilla compatible con herramientas.</Rimling.Up.Test.ToolAdvice>
+  <Rimling.Up.Test.ServerNoTools>{0} indica que este modelo no admite herramientas.</Rimling.Up.Test.ServerNoTools>
+  <Rimling.Up.Test.ContextOk>Contexto: {0} ejecuta el modelo con {1} tokens, suficiente para Rimling (necesita unos {2}).</Rimling.Up.Test.ContextOk>
 </LanguageData>

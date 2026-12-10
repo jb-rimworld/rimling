@@ -27,6 +27,7 @@ namespace Rimling.UI
             l.TextFieldNumericLabeled(T("Rimling.UI.Custom.OutputTokens"), ref output, ref outputBuffer, 256, 1000000);
             if (context != s.customContextTokens || output != s.customMaxOutputTokens)
             { s.customContextTokens = context; s.customMaxOutputTokens = output; SettingsApplier.MarkApi(); }
+            DrawLocalModelFacts(l, s);
             Note(l, T("Rimling.UI.Custom.ReasoningParameter"));
             foreach (string parameter in new[] { "", "reasoning_effort", "reasoning" })
                 if (l.RadioButton(parameter.Length == 0 ? T("Rimling.UI.Custom.NoReasoningParameter") : parameter, s.customReasoningParameter == parameter) && s.customReasoningParameter != parameter)
@@ -51,6 +52,22 @@ namespace Rimling.UI
             Secret(l, ref s.customTtsKey, ref showTtsKey, true);
             Field(l, "custom.tts.model", T("Rimling.UI.Custom.Model"), ref s.customTtsModel, "tts-1", true);
             Field(l, "custom.tts.voice", T("Rimling.UI.Custom.Voice"), ref s.customTtsVoice, "alloy", true);
+        }
+
+        // A model on this computer: what its server (LM Studio / Ollama) says, refreshed while this section is drawn
+        // (loopback only, at most every 15 s). Only problems are shown: too little context, no tool support.
+        static void DrawLocalModelFacts(Listing_Standard l, RimlingSettings s)
+        {
+            if (Llm.LocalServerCheck.LocalRoot(s.customTextBaseUrl) == null || string.IsNullOrWhiteSpace(s.customTextModel)) return;
+            Llm.LocalServerCheck.Touch(s);
+            var f = Llm.LocalServerCheck.Cached(s);
+            if (f == null || !f.Found) return;
+            int need = Llm.LocalServerCheck.NeedFor(s);
+            if (Llm.LocalModelInfo.Judge(f, need) == Llm.ContextVerdict.TooSmall)
+                Note(l, f.ContextIsServerDefault && f.LoadedContext <= 0
+                    ? T("Rimling.Llm.Local.ContextDefaultNotice", f.Server, Llm.LocalModelInfo.RunningContext(f), need)
+                    : T("Rimling.Llm.Local.ContextNotice", f.Server, Llm.LocalModelInfo.RunningContext(f), need), Bad);
+            if (f.Tools == false) Note(l, T("Rimling.Up.Test.ServerNoTools", f.Server) + " " + T("Rimling.Up.Test.ToolAdvice"), Warn);
         }
 
         static void Mark(bool voiceOnly)

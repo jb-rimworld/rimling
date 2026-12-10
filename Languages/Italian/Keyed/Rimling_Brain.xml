@@ -70,4 +70,6 @@
   <Rimling.Brain.Offer.TooLate>La finestra è già chiusa, quindi lascio stare per ora.</Rimling.Brain.Offer.TooLate>
   <Rimling.Brain.PrankReveal>Eheh, ti ricordi questo? {0} Sono stato io!</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>Fatto di nascosto prima: {0}</Rimling.Brain.PrankRevealAction>
+  <Rimling.Brain.NeverActs>Il tuo modello ({0}) risponde, ma in tre turni non ha usato nessuno strumento di Rimling: posso solo parlare, non agire. Di solito il modello o il suo template di chat non supporta gli strumenti. In LM Studio scegli un modello con supporto agli strumenti (icona del martello); in Ollama uno con il tag "tools". Esempi: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 con un template che supporta gli strumenti. "Prova connessione" nelle impostazioni lo verifica.</Rimling.Brain.NeverActs>
+  <Rimling.Brain.NeverActsBubble>Posso parlare, ma il mio modello non mi lascia agire. Dettagli nella chat.</Rimling.Brain.NeverActsBubble>
 </LanguageData>

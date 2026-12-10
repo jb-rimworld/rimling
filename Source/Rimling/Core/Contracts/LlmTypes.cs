@@ -3,7 +3,10 @@ using System.Threading;
 
 namespace Rimling.Core
 {
-    public sealed class LlmToolCall { public string Id; public string Name; public string ArgumentsJson; }
+    // FromText: the model wrote this call into its answer instead of returning a structured call (Llm/TextToolCalls,
+    // local models without tool support in their template). RawText is that written call (on the first call of a written
+    // block only); the wire code sends such calls and their results back as plain text, which every chat template accepts.
+    public sealed class LlmToolCall { public string Id; public string Name; public string ArgumentsJson; public bool FromText; public string RawText; }
 
     // An image for the model (e.g. an in-game screenshot). Base64 WITHOUT the "data:" prefix.
     public sealed class LlmImage
@@ -81,6 +84,7 @@ namespace Rimling.Core
         public string FinishReason;
         public bool ContinuationRequired;    // complete public text, but provider stopped at output limit
         public string SessionId;             // CLI backends
+        public string TextToolCallFormat;    // non-null: the tool calls were written as text and recognised (TextToolCalls)
     }
 
     public interface ILlmSteerable

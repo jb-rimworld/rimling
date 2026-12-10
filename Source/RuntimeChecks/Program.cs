@@ -34,6 +34,107 @@ static class Tests
         Check(order.Count == 3 && order[0].StartsWith("OpenAI.Codex_1.10") && order[2].StartsWith("OpenAI.Codex_1.0"), "Store folders are listed newest first, other apps skipped");
         Check(CliOverrideRules.Word(CliOverrideState.Missing) == "missing" && CliOverrideRules.Word(CliOverrideState.Stale) == "stale" && CliOverrideRules.Word(CliOverrideState.Ok) == "ok" && CliOverrideRules.Word(CliOverrideState.None) == "none", "support report words carry no path");
     }
+    static readonly string[] Offered = { "get_overview", "invoke_tool", "discover_tools" };
+    static TextToolCalls.Found X(string text) => TextToolCalls.Extract(text, Offered);
+    static bool One(TextToolCalls.Found f, string name, string argsJson, string format = null) =>
+        f != null && f.Calls.Count == 1 && f.Calls[0].Name == name && f.Calls[0].FromText && f.Calls[0].Id.StartsWith("call_txt_")
+        && JsonValue.Parse(f.Calls[0].ArgumentsJson).ToJson() == JsonValue.Parse(argsJson).ToJson() && (format == null || f.Format == format);
+
+    static void TextCallChecks()
+    {
+        const string speed = "{\"tool\":\"set_time_speed\",\"args\":{\"speed\":\"fast\"}}";
+        // the formats
+        var hermes = X("Let me look.\n<tool_call>\n{\"name\": \"invoke_tool\", \"arguments\": " + speed + "}\n</tool_call>");
+        Check(One(hermes, "invoke_tool", speed, "hermes") && hermes.Visible == "Let me look.", "Hermes <tool_call> becomes a call, visible text keeps only the prose");
+        Check(One(X("<tool_call>{\"name\":\"get_overview\",\"arguments\":{}}"), "get_overview", "{}", "hermes"), "Hermes without closing tag");
+        Check(One(X("<tool_call><function=invoke_tool><parameter=tool>set_time_speed</parameter><parameter=args>{\"speed\":\"fast\"}</parameter></function></tool_call>"), "invoke_tool", speed, "qwen_xml"), "Qwen3-Coder XML call");
+        Check(One(X("[TOOL_REQUEST]{\"name\":\"get_overview\",\"arguments\":{}}[END_TOOL_REQUEST]"), "get_overview", "{}", "lmstudio"), "LM Studio [TOOL_REQUEST] block");
+        var argString = X("{\"name\":\"invoke_tool\",\"arguments\":" + JsonValue.Of(speed).ToJson() + "}");
+        Check(One(argString, "invoke_tool", speed, "json") && argString.Visible == "", "bare JSON with arguments as a JSON string");
+        Check(One(X("Sure:\n```json\n{\"name\": \"get_overview\", \"parameters\": {}}\n```\nDone soon."), "get_overview", "{}", "json"), "fenced JSON with parameters");
+        var arr = X("```json\n[{\"name\":\"get_overview\",\"arguments\":{}},{\"name\":\"invoke_tool\",\"arguments\":" + speed + "}]\n```");
+        Check(arr != null && arr.Calls.Count == 2 && arr.Calls[1].Name == "invoke_tool" && arr.Calls[0].Id != arr.Calls[1].Id && arr.Calls[0].RawText != null && arr.Calls[1].RawText == null, "JSON array: two calls, distinct ids, the written block kept once");
+        Check(One(X("[TOOL_CALLS][{\"name\":\"get_overview\",\"arguments\":{}}]"), "get_overview", "{}", "mistral"), "Mistral [TOOL_CALLS] JSON array");
+        Check(One(X("[TOOL_CALLS]invoke_tool[ARGS]" + speed), "invoke_tool", speed, "mistral"), "Mistral [TOOL_CALLS]name[ARGS]{...}");
+        Check(One(X("<|python_tag|>{\"name\": \"get_overview\", \"parameters\": {}}<|eom_id|>"), "get_overview", "{}", "llama"), "Llama <|python_tag|> JSON");
+        var gemma = X("I will speed up the game.\n```tool_code\nprint(default_api.invoke_tool(tool='set_time_speed', args={'speed': \"fast\"}))\n```");
+        Check(One(gemma, "invoke_tool", speed, "python") && gemma.Visible == "I will speed up the game.", "Gemma tool_code with print(default_api...) and a dict literal");
+        Check(One(X("```tool_code\ndiscover_tools(query=\"food\", limit=5, offset=0)\n```"), "discover_tools", "{\"query\":\"food\",\"limit\":5,\"offset\":0}"), "Python call with string and number literals");
+        var lits = X("```tool_code\ninvoke_tool(tool=\"x\", args={\"a\": [1, -2.5, True, None, 'q\\'s'], \"b\": (False,)},)\n```");
+        Check(lits != null && lits.Calls.Count == 1 && lits.Calls[0].ArgumentsJson.Contains("[1,-2.5,true,null,\"q's\"]") && lits.Calls[0].ArgumentsJson.Contains("\"b\":[false]"), "Python literals: list, negative float, True, None, escaped quote, tuple, trailing comma");
+        Check(X("[get_overview(), discover_tools(query=\"beds\")]")?.Calls.Count == 2, "pythonic list of calls as the whole answer");
+        // negatives
+        Check(X("Your colony has 5 colonists and {lots} of food. I can call get_overview() later if you want.") == null, "ordinary prose with braces and a call-like phrase is no call");
+        Check(X("{\"name\":\"set_time_speed\",\"arguments\":{\"speed\":\"fast\"}}") == null, "JSON naming a tool that was not offered is no call");
+        Check(X("{\"name\":\"Mara\",\"mood\":0.6}") == null, "JSON data with a name field is no call");
+        Check(X("Here is a pawn: {\"name\":\"get_overview\"}") == null, "bare JSON without arguments key is no call");
+        Check(X("<tool_call>{\"name\":\"get_overview\",\"arguments\":{}</tool_call>") == null, "malformed JSON in tags is no call");
+        Check(X("<tool_call>{\"name\":\"invoke_tool\",\"arguments\":\"{not json\"}</tool_call>") == null, "arguments string that is not a JSON object is no call");
+        Check(X("```tool_code\nget_overview(colonist_name)\n```") == null, "positional Python argument is no call");
+        Check(X("```tool_code\ninvoke_tool(tool=some_variable)\n```") == null, "Python variable instead of a literal is no call");
+        Check(X("```python\nprint('hello')\n```") == null, "plain Python code is no call");
+        Check(X("```csharp\n{\"name\":\"get_overview\",\"arguments\":{}}\n```") == null, "JSON inside a code fence of another language is no call");
+        Check(TextToolCalls.Extract("<tool_call>{\"name\":\"get_overview\",\"arguments\":{}}</tool_call>", new string[0]) == null, "nothing offered: nothing converted");
+        var mixed = X("```json\n[{\"name\":\"get_overview\",\"arguments\":{}},{\"name\":\"nuke_colony\",\"arguments\":{}}]\n```");
+        Check(mixed != null && mixed.Calls.Count == 1 && mixed.Calls[0].Name == "get_overview", "array: only offered tools become calls");
+        // wire: text calls and their results go back as text the next request (any chat template accepts it)
+        var asst = LlmMessage.Assistant(hermes.Visible, hermes.Calls);
+        var msgs = new List<LlmMessage> { LlmMessage.System("rules"), LlmMessage.User("speed up"), asst, LlmMessage.Tool(hermes.Calls[0].Id, "invoke_tool", "{\"ok\":true}"), LlmMessage.User("[SELF-CHECK] go on") };
+        var wire = ChatWire.BuildMessages(msgs, null);
+        bool noTool = true; foreach (var m in wire.Arr) if (m.GetString("role") == "tool" || m.Has("tool_calls")) noTool = false;
+        Check(wire.Count == 5 && noTool && wire[2].GetString("role") == "assistant" && wire[2].GetString("content").Contains("<tool_call>") && wire[2].GetString("content").StartsWith("Let me look.")
+              && wire[3].GetString("role") == "user" && wire[3].GetString("content").Contains("<tool_response name=\"invoke_tool\">") && wire[3].GetString("content").Contains("{\"ok\":true}"),
+              "written call and its result are sent back as assistant text + one user message, no role tool");
+        var structured = new LlmToolCall { Id = "s1", Name = "get_overview", ArgumentsJson = "{}" };
+        var wire2 = ChatWire.BuildMessages(new List<LlmMessage> { LlmMessage.User("x"), LlmMessage.Assistant("", new List<LlmToolCall> { structured }), LlmMessage.Tool("s1", "get_overview", "{}") }, null);
+        Check(wire2[1].Has("tool_calls") && wire2[2].GetString("role") == "tool", "structured calls keep the normal tool wire format");
+    }
+
+    static void NeverActsChecks()
+    {
+        var w = new ToolUseWatch();
+        Check(!w.NoteTurn(true, "m1", 0) && !w.NoteTurn(true, "m1", 0) && w.NoteTurn(true, "m1", 0), "third turn in a row without any tool call raises the notice");
+        Check(!w.NoteTurn(true, "m1", 0) && !w.NoteTurn(true, "m1", 0) && !w.NoteTurn(true, "m1", 0), "the notice comes once per model and session");
+        var v = new ToolUseWatch();
+        v.NoteTurn(true, "m", 0); v.NoteTurn(true, "m", 0);
+        Check(!v.NoteTurn(true, "m", 2) && v.Streak == 0, "a tool call resets the count");
+        Check(!v.NoteTurn(true, "m", 0) && !v.NoteTurn(true, "m", 0) && !v.NoteTurn(true, "m", 0) && !v.NoteTurn(true, "m", 0), "a model that has acted is never told it never acts");
+        Check(!v.NoteTurn(false, "m", 0) && !v.NoteTurn(false, "m", 0), "turns that do not apply (other path, no tools offered) never count");
+        var u = new ToolUseWatch();
+        u.NoteTurn(true, "a", 0); u.NoteTurn(true, "a", 0); u.NoteTurn(true, "a", 0);
+        Check(!u.NoteTurn(true, "b", 0) && !u.NoteTurn(true, "b", 0) && u.NoteTurn(true, "b", 0), "another model starts over and may be told once");
+        var z = new ToolUseWatch();
+        Check(!z.NoteTurn(true, "m", 0) && !z.NoteTurn(false, "m", 0) && !z.NoteTurn(true, "m", 0) && z.NoteTurn(true, "m", 0), "non-applying turns neither count nor break the streak");
+    }
+
+    static void LocalFactsChecks()
+    {
+        const string lm = "{\"object\":\"list\",\"data\":[{\"id\":\"qwen3-8b\",\"type\":\"llm\",\"state\":\"loaded\",\"max_context_length\":40960,\"loaded_context_length\":25000,\"capabilities\":[\"tool_use\"]},"
+            + "{\"id\":\"google/gemma-3-12b\",\"type\":\"vlm\",\"state\":\"loaded\",\"max_context_length\":131072,\"loaded_context_length\":131072,\"capabilities\":[]},"
+            + "{\"id\":\"other\",\"type\":\"llm\",\"state\":\"not-loaded\",\"max_context_length\":32768}]}";
+        var q = LocalModelInfo.ParseLmStudio(lm, "qwen3-8b");
+        Check(q.Found && q.Server == "LM Studio" && q.Loaded == true && q.LoadedContext == 25000 && q.MaxContext == 40960 && q.Tools == true, "LM Studio: loaded context, max context and tool_use read");
+        var g = LocalModelInfo.ParseLmStudio(lm, "gemma-3-12b");
+        Check(g.Found && g.LoadedContext == 131072 && g.Tools == false, "LM Studio: publisher prefix matched, empty capabilities = no tool support");
+        var o = LocalModelInfo.ParseLmStudio(lm, "other");
+        Check(o.Found && o.Loaded == false && o.LoadedContext == 0 && o.Tools == null, "LM Studio: not loaded = running context unknown, no capabilities key = tools unknown");
+        Check(!LocalModelInfo.ParseLmStudio(lm, "missing").Found && LocalModelInfo.ParseLmStudio("<html>", "x") == null, "LM Studio: unknown model / unreadable answer");
+        var v1 = LocalModelInfo.ParseLmStudio("{\"models\":[{\"key\":\"m\",\"max_context_length\":8192,\"capabilities\":{\"trained_for_tool_use\":true},\"loaded_instances\":[{\"config\":{\"context_length\":4096}}]}]}", "m");
+        Check(v1.Found && v1.Loaded == true && v1.LoadedContext == 4096 && v1.Tools == true, "LM Studio newer /api/v1 shape");
+        int need = LocalModelInfo.Need(14000, 4096);
+        Check(need >= 14000 + 4096 + LocalModelInfo.ConversationRoom && need % 1024 == 0, "need = instructions + tools + answer + conversation room, rounded up (" + need + ")");
+        Check(LocalModelInfo.Judge(q, need) == ContextVerdict.TooSmall && LocalModelInfo.Judge(g, need) == ContextVerdict.Enough && LocalModelInfo.Judge(o, need) == ContextVerdict.Unknown, "LM Studio verdicts: 25000 too small, 131072 enough, not loaded unknown");
+        const string show = "{\"capabilities\":[\"completion\",\"vision\"],\"model_info\":{\"general.architecture\":\"gemma3\",\"gemma3.context_length\":131072},\"parameters\":\"stop \\\"<end_of_turn>\\\"\\ntemperature 1\"}";
+        var og = LocalModelInfo.ParseOllama(show, "{\"models\":[]}", "gemma3");
+        Check(og.Found && og.Server == "Ollama" && og.Tools == false && og.MaxContext == 131072 && og.Loaded == false && og.ContextIsServerDefault && LocalModelInfo.RunningContext(og) == LocalModelInfo.OllamaDefaultContext, "Ollama: no 'tools' capability, model max read, no num_ctx = server default");
+        Check(LocalModelInfo.Judge(og, need) == ContextVerdict.TooSmall, "Ollama default context is too small for Rimling");
+        var ol = LocalModelInfo.ParseOllama("{\"capabilities\":[\"completion\",\"tools\"],\"parameters\":\"num_ctx 32768\"}", "{\"models\":[{\"name\":\"qwen3:latest\",\"model\":\"qwen3:latest\",\"context_length\":65536}]}", "qwen3");
+        Check(ol.Found && ol.Tools == true && ol.Loaded == true && ol.LoadedContext == 65536 && !ol.ContextIsServerDefault && LocalModelInfo.Judge(ol, need) == ContextVerdict.Enough, "Ollama: tools capability, loaded context from /api/ps wins over num_ctx, 'qwen3' = 'qwen3:latest'");
+        var onum = LocalModelInfo.ParseOllama("{\"capabilities\":[\"tools\"],\"parameters\":\"num_ctx 8192\"}", null, "x");
+        Check(onum.LoadedContext == 8192 && !onum.ContextIsServerDefault && LocalModelInfo.Judge(onum, need) == ContextVerdict.TooSmall, "Ollama: num_ctx from the Modelfile parameters");
+        Check(LocalModelInfo.ParseOllama(null, null, "x") == null, "Ollama: nothing answered = nothing known");
+    }
+
     static void Main()
     {
         var settings = new RimlingSettings { agentEffort = "high" };
@@ -130,6 +231,9 @@ static class Tests
         var plain = new ChatWire.Parsed(); ChatWire.MapError(plain, 429, "Rate limit exceeded: free-models-per-day.", true);
         Check(plain.Response.Error == "Rimling.Llm.Err.RateLimited" && plain.Retryable, "429 without hint keeps the plain text; the backup model is still tried");
         OverrideChecks();
+        TextCallChecks();
+        NeverActsChecks();
+        LocalFactsChecks();
         Console.WriteLine(count + " runtime checks passed; no game process or provider calls.");
     }
 }
