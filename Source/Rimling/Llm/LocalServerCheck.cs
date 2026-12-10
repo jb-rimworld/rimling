@@ -135,13 +135,7 @@ namespace Rimling.Llm
         }
 
         // The window Rimling's context budget may use: the configured value, but never more than the server says it runs.
-        public static int EffectiveContext(RimlingSettings s, LocalModelFacts f)
-        {
-            int configured = s?.customContextTokens ?? 0;
-            int running = LocalModelInfo.RunningContext(f);
-            if (running <= 0) return configured;
-            return configured > 0 ? Math.Min(configured, running) : running;
-        }
+        public static int EffectiveContext(RimlingSettings s, LocalModelFacts f) => LocalModelInfo.Effective(s?.customContextTokens ?? 0, f);
 
         // After a chat request on a local model whose loaded context is too small: one plain-words notice per model and
         // context size (taken by the Brain, which shows it in the chat).
@@ -149,12 +143,12 @@ namespace Rimling.Llm
         {
             if (f == null) return;
             int running = LocalModelInfo.RunningContext(f);
+            if (running <= 0) return;
             string key = f.Server + "|" + f.ModelId + "|" + running;
             lock (gate)
             {
                 if (!warned.Add(key)) return;
-                LocalModelNotice.Post(LlmText.Get(f.ContextIsServerDefault && f.LoadedContext <= 0 ? "Rimling.Llm.Local.ContextDefaultNotice" : "Rimling.Llm.Local.ContextNotice",
-                    f.Server, running, need));
+                LocalModelNotice.Post(LlmText.Get("Rimling.Llm.Local.ContextNotice", f.Server, running, need));
             }
         }
 

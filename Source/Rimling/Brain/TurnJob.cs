@@ -85,6 +85,7 @@ namespace Rimling.Brain
         public int ContinueNudges;             // self-check rounds used ("is anything still open?")
         public bool ToolsOffered;              // at least one model call of this turn offered tools
         public int ModelToolCalls;             // tool calls the model asked for in this turn (structured or written as text)
+        public HashSet<string> OfferedToolNames = new HashSet<string>();   // names of the tools offered in this turn
         public InputSource Source = InputSource.Text;
         public string Trigger;                 // signal text / wake detail (for history + entry detail)
         public string HistoryUserText;         // what goes into the saved history for this turn (user or event)

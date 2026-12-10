@@ -12,10 +12,13 @@ namespace Rimling.Llm
         public string ModelId = "";       // the id as the server knows it
         public bool Found;                // the server lists this model
         public bool? Loaded;              // null = unknown
-        public int LoadedContext;         // context the model runs with right now (0 = unknown)
+        public int LoadedContext;         // context the model runs with right now (0 = unknown). Only a loaded model counts:
+                                          // LM Studio "loaded_context_length", Ollama /api/ps "context_length".
+        public int ConfiguredContext;     // Ollama: num_ctx of the model file (a setting, not what runs; 0 = none)
         public int MaxContext;            // what the model could take (0 = unknown)
         public bool? Tools;               // the server says the model can / cannot use tools (null = it does not say)
-        public bool ContextIsServerDefault;   // Ollama without a num_ctx: it runs with its (small) default
+        public bool ContextIsServerDefault;   // Ollama, model not loaded, no num_ctx: it will load with the server's context
+                                              // (default often 4096, but OLLAMA_CONTEXT_LENGTH / the app may raise it). Hint only.
     }
 
     public enum ContextVerdict { Unknown, Enough, TooSmall }
@@ -43,18 +46,26 @@ namespace Rimling.Llm
         public static ContextVerdict Judge(LocalModelFacts f, int need)
         {
             if (f == null || !f.Found) return ContextVerdict.Unknown;
-            int ctx = f.LoadedContext > 0 ? f.LoadedContext : f.ContextIsServerDefault ? OllamaDefaultContext : 0;
+            int ctx = f.LoadedContext;   // only what a loaded model really runs with; never a guess
             if (ctx <= 0) return ContextVerdict.Unknown;
             return ctx < need ? ContextVerdict.TooSmall : ContextVerdict.Enough;
         }
 
-        // The context the model really runs with, or 0 when unknown.
-        public static int RunningContext(LocalModelFacts f)
+        // The context the model really runs with, or 0 when unknown (not loaded, or the server does not say).
+        public static int RunningContext(LocalModelFacts f) => f != null && f.Found && f.LoadedContext > 0 ? f.LoadedContext : 0;
+
+        // The window Rimling's budget may use: the configured value, never more than a loaded model really runs with.
+        // Unknown running context = the configured value, so a request is always sent (it is what makes a server load it).
+        public static int Effective(int configured, LocalModelFacts f)
         {
-            if (f == null || !f.Found) return 0;
-            if (f.LoadedContext > 0) return f.LoadedContext;
-            return f.ContextIsServerDefault ? OllamaDefaultContext : 0;
+            int running = RunningContext(f);
+            if (running <= 0) return configured;
+            return configured > 0 ? Math.Min(configured, running) : running;
         }
+
+        // A soft hint only (settings and Test connection, never a limit): an Ollama model that is not loaded and has no
+        // num_ctx will probably load with Ollama's default context.
+        public static bool DefaultContextHint(LocalModelFacts f) => f != null && f.Found && f.LoadedContext <= 0 && f.ContextIsServerDefault;
 
         static bool SameModel(string listed, string wanted)
         {
@@ -137,7 +148,7 @@ namespace Rimling.Llm
                 foreach (var line in parameters.Split('\n'))
                 {
                     var parts = line.Trim().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-                    if (parts.Length == 2 && parts[0] == "num_ctx" && int.TryParse(parts[1], out int n) && n > 0) f.LoadedContext = n;
+                    if (parts.Length == 2 && parts[0] == "num_ctx" && int.TryParse(parts[1], out int n) && n > 0) f.ConfiguredContext = n;
                 }
             }
             var models = ps?["models"];
@@ -153,7 +164,7 @@ namespace Rimling.Llm
                     if (ctx > 0) f.LoadedContext = ctx;
                 }
             }
-            if (f.Found && f.LoadedContext <= 0) f.ContextIsServerDefault = true;
+            if (f.Found && f.LoadedContext <= 0 && f.ConfiguredContext <= 0) f.ContextIsServerDefault = true;
             return f;
         }
     }

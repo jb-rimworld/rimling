@@ -71,5 +71,5 @@
   <Rimling.Brain.PrankReveal>Je, je, ¿te acuerdas de esto? {0} ¡Fui yo!</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>Hecho en secreto antes: {0}</Rimling.Brain.PrankRevealAction>
   <Rimling.Brain.NeverActs>Tu modelo ({0}) responde, pero no ha usado ninguna herramienta de Rimling en tres turnos, así que solo puedo hablar, no actuar. Normalmente el modelo o su plantilla de chat no admite herramientas. En LM Studio elige un modelo con soporte de herramientas (icono de martillo); en Ollama, uno con la etiqueta «tools». Ejemplos: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 con una plantilla compatible con herramientas. «Probar conexión» en los ajustes lo comprueba.</Rimling.Brain.NeverActs>
-  <Rimling.Brain.NeverActsBubble>Puedo hablar, pero mi modelo no me deja actuar. Detalles en el chat.</Rimling.Brain.NeverActsBubble>
+  <Rimling.Brain.NeverActsBubble>Puedo hablar, pero no actuar. Mira el chat.</Rimling.Brain.NeverActsBubble>
 </LanguageData>

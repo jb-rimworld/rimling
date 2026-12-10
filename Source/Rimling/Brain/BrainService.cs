@@ -734,10 +734,12 @@ namespace Rimling.Brain
                 string ctx = LocalModelNotice.Take();
                 if (!string.IsNullOrEmpty(ctx)) Presenter.SystemEntryText(ctx);
                 var s = RimlingMod.Settings;
-                bool applies = job.ToolsOffered && (job.Kind == TurnKind.Chat || job.Kind == TurnKind.Autopilot)
-                               && (o.Kind == OutcomeKind.Done || o.Kind == OutcomeKind.AwaitingPlan);
+                bool chat = job.Kind == TurnKind.Chat && job.Policy == ToolPolicy.Full, autopilot = job.Kind == TurnKind.Autopilot;
+                bool eligible = job.ToolsOffered && (chat || autopilot) && (o.Kind == OutcomeKind.Done || o.Kind == OutcomeKind.AwaitingPlan);
+                bool mustAct = autopilot && (job.Cycle == BrainModes.Cycle.Defence || job.Cycle == BrainModes.Cycle.Orientation);
+                bool expected = eligible && ToolUseWatch.ActionExpected(chat, autopilot, job.IsOffer, mustAct, o.Text, job.OfferedToolNames);
                 string key = (s?.customTextBaseUrl ?? "").Trim() + "|" + (s?.customTextModel ?? "").Trim();
-                if (toolUseWatch.NoteTurn(applies, key, job.ModelToolCalls))
+                if (toolUseWatch.NoteTurn(eligible, expected, key, job.ModelToolCalls))
                 {
                     BrainLog.Warn("never-acts", "The own-provider model answered " + ToolUseWatch.Threshold + " turns in a row without using any tool.");
                     Presenter.SystemEntryText("Rimling.Brain.NeverActs".Translate((s?.customTextModel ?? "").Trim()).Resolve());

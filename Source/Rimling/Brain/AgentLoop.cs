@@ -84,7 +84,11 @@ namespace Rimling.Brain
                 var resp = Call(job, MakeRequest(job, job.Messages, pre.Tools));
                 if (job.Token.IsCancellationRequested) return TurnOutcome.Of(OutcomeKind.Cancelled);
                 if (!resp.Ok) return TurnOutcome.Of(OutcomeKind.Error, null, RLog.Redact(resp.Error ?? "unknown error"));
-                if (pre.Tools != null && pre.Tools.Count > 0) job.ToolsOffered = true;
+                if (pre.Tools != null && pre.Tools.Count > 0)
+                {
+                    job.ToolsOffered = true;
+                    foreach (var t in pre.Tools) if (t?.Name != null) job.OfferedToolNames.Add(t.Name);
+                }
                 job.ModelToolCalls += resp.ToolCalls?.Count ?? 0;
                 if (resp.ContinuationRequired && (resp.ToolCalls == null || resp.ToolCalls.Count == 0))
                 {

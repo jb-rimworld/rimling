@@ -71,5 +71,5 @@
   <Rimling.Brain.PrankReveal>Héhé, tu te souviens de ça ? {0} C'était moi !</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>Fait en douce plus tôt : {0}</Rimling.Brain.PrankRevealAction>
   <Rimling.Brain.NeverActs>Votre modèle ({0}) répond, mais n'a utilisé aucun outil de Rimling en trois tours : je peux seulement parler, pas agir. En général, le modèle ou son modèle de chat ne gère pas les outils. Dans LM Studio, choisissez un modèle avec prise en charge des outils (icône marteau) ; dans Ollama, un modèle marqué « tools ». Exemples : Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 avec un modèle de chat compatible outils. « Tester la connexion » dans les réglages le vérifie.</Rimling.Brain.NeverActs>
-  <Rimling.Brain.NeverActsBubble>Je peux parler, mais mon modèle ne me laisse pas agir. Détails dans le chat.</Rimling.Brain.NeverActsBubble>
+  <Rimling.Brain.NeverActsBubble>Je peux parler, pas agir. Voir le chat.</Rimling.Brain.NeverActsBubble>
 </LanguageData>

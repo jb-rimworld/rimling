@@ -309,9 +309,10 @@ namespace Rimling.UI
                 {
                     case ContextVerdict.Enough: if (Outcome != TestOutcome.ContextTooSmall) res.Add(Pair(T("Rimling.Up.Test.ContextOk", f.Server, LocalModelInfo.RunningContext(f), Need), Good)); break;
                     case ContextVerdict.TooSmall:
-                        res.Add(Pair(f.ContextIsServerDefault && f.LoadedContext <= 0
-                            ? T("Rimling.Llm.Local.ContextDefaultNotice", f.Server, LocalModelInfo.RunningContext(f), Need)
-                            : T("Rimling.Llm.Local.ContextNotice", f.Server, LocalModelInfo.RunningContext(f), Need), Bad));
+                        res.Add(Pair(T("Rimling.Llm.Local.ContextNotice", f.Server, LocalModelInfo.RunningContext(f), Need), Bad));
+                        break;
+                    default:
+                        if (LocalModelInfo.DefaultContextHint(f)) res.Add(Pair(T("Rimling.Llm.Local.ContextDefaultNotice", f.Server, LocalModelInfo.OllamaDefaultContext, Need), Warn));
                         break;
                 }
             }

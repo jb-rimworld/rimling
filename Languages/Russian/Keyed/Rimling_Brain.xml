@@ -71,5 +71,5 @@
   <Rimling.Brain.PrankReveal>Хе-хе, помнишь это? {0} Это был я!</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>Втайне сделано ранее: {0}</Rimling.Brain.PrankRevealAction>
   <Rimling.Brain.NeverActs>Ваша модель ({0}) отвечает, но за три хода не использовала ни одного инструмента Rimling, поэтому я могу только говорить, но не действовать. Обычно модель или её шаблон чата не поддерживает инструменты. В LM Studio выберите модель с поддержкой инструментов (значок молотка), в Ollama — модель с меткой «tools». Примеры: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 с шаблоном, поддерживающим инструменты. Кнопка «Проверить соединение» в настройках это проверит.</Rimling.Brain.NeverActs>
-  <Rimling.Brain.NeverActsBubble>Говорить я могу, но моя модель не даёт мне действовать. Подробности в чате.</Rimling.Brain.NeverActsBubble>
+  <Rimling.Brain.NeverActsBubble>Говорить могу, действовать нет. См. чат.</Rimling.Brain.NeverActsBubble>
 </LanguageData>

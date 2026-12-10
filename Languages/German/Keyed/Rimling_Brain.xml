@@ -105,5 +105,5 @@
   <Rimling.Brain.AutopilotDefendingBubble>Gefahr! Überlass das mir!</Rimling.Brain.AutopilotDefendingBubble>
   <Rimling.Brain.Autopilot.Saved>Der Autopilot hat das Spiel als „{0}“ gespeichert.</Rimling.Brain.Autopilot.Saved>
   <Rimling.Brain.NeverActs>Dein Modell ({0}) antwortet, hat aber in drei Zügen keines von Rimlings Werkzeugen benutzt. Ich kann also nur reden, nicht handeln. Meist kann das Modell oder seine Chat-Vorlage keine Werkzeuge. Wähl in LM Studio ein Modell mit Werkzeug-Unterstützung (Hammer-Symbol), in Ollama eines mit dem Merkmal „tools“. Beispiele: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 mit werkzeugfähiger Vorlage. „Verbindung testen“ in den Einstellungen prüft das.</Rimling.Brain.NeverActs>
-  <Rimling.Brain.NeverActsBubble>Reden kann ich, aber mein Modell lässt mich nicht handeln. Mehr im Chat.</Rimling.Brain.NeverActsBubble>
+  <Rimling.Brain.NeverActsBubble>Ich kann reden, aber nicht handeln. Siehe Chat.</Rimling.Brain.NeverActsBubble>
 </LanguageData>

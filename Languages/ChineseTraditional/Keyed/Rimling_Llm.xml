@@ -87,5 +87,5 @@
   <Rimling.Llm.Err.LocalContext>{0} 只用 {1} 個 token 的上下文執行這個模型，但 Rimling 的請求需要約 {2} 個。請增加上下文長度並重新載入模型（LM Studio：模型載入設定中的「Context Length」；Ollama：設定中的「Context length」，或環境變數 OLLAMA_CONTEXT_LENGTH）。</Rimling.Llm.Err.LocalContext>
   <Rimling.Llm.Err.LocalContextUnknown>模型的上下文視窗對 Rimling 的請求來說太小（需要約 {0} 個 token）。請在你的 AI 伺服器上增加上下文長度並重新載入模型（LM Studio：載入設定中的「Context Length」；Ollama：設定中的「Context length」，或 OLLAMA_CONTEXT_LENGTH）。</Rimling.Llm.Err.LocalContextUnknown>
   <Rimling.Llm.Local.ContextNotice>{0} 用 {1} 個 token 的上下文執行這個模型，但 Rimling 需要約 {2} 個。上下文太小，模型會忘記指示：用「[Name]」代替名字、數量出錯、動作一再失敗。請在模型載入設定中增加「Context Length」（LM Studio），或在 Ollama 設定中增加「Context length」，然後重新載入模型。</Rimling.Llm.Local.ContextNotice>
-  <Rimling.Llm.Local.ContextDefaultNotice>{0} 用預設上下文執行這個模型（通常只有 {1} 個 token），但 Rimling 需要約 {2} 個。上下文太小，模型會忘記指示：用「[Name]」代替名字、數量出錯、動作一再失敗。請在 Ollama 設定中增加「Context length」（或設定 OLLAMA_CONTEXT_LENGTH），然後重新載入模型。</Rimling.Llm.Local.ContextDefaultNotice>
+  <Rimling.Llm.Local.ContextDefaultNotice>{0} 尚未載入這個模型，其模型檔也沒有設定上下文長度，因此很可能會用伺服器的預設上下文載入（通常只有 {1} 個 token）。Rimling 需要約 {2} 個。如果還沒做，請在 Ollama 設定中增加「Context length」（或設定 OLLAMA_CONTEXT_LENGTH）。</Rimling.Llm.Local.ContextDefaultNotice>
 </LanguageData>

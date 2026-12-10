@@ -105,5 +105,5 @@
   <Rimling.Brain.AutopilotDefendingBubble>Danger! Leave it to me!</Rimling.Brain.AutopilotDefendingBubble>
   <Rimling.Brain.Autopilot.Saved>Autopilot saved the game as "{0}".</Rimling.Brain.Autopilot.Saved>
   <Rimling.Brain.NeverActs>Your model ({0}) answers, but it has not used any of Rimling's tools in three turns, so I can only talk, not act. Usually the model or its chat template has no tool support. In LM Studio pick a model with tool support (hammer icon); in Ollama a model tagged "tools". Examples: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 with a tool-capable template. "Test connection" in the settings checks it.</Rimling.Brain.NeverActs>
-  <Rimling.Brain.NeverActsBubble>I can talk, but my model won't let me act. Details in the chat.</Rimling.Brain.NeverActsBubble>
+  <Rimling.Brain.NeverActsBubble>I can talk, but not act. See chat.</Rimling.Brain.NeverActsBubble>
 </LanguageData>

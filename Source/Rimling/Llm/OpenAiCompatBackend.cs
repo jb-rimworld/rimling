@@ -392,7 +392,9 @@ namespace Rimling.Llm
                 r.CostIsEstimate = r.CostUsd > 0;
             }
             if (r.CostUsd > 0) LlmService.Instance?.RecordSpend(r.CostUsd, req.Purpose);
-            ToolCallsFromText(r, req);
+            // Only the own-provider path: OpenRouter's hosted models return structured calls, and a quoted example in their
+            // text must never run.
+            if (!IsOpenRouter) ToolCallsFromText(r, req);
             if (p.ReasoningDetails != null && r.ToolCalls.Count > 0 && r.TextToolCallFormat == null)
             {
                 string producer = !string.IsNullOrEmpty(r.ModelUsed) ? r.ModelUsed : model;

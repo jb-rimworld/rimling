@@ -71,5 +71,5 @@
   <Rimling.Brain.PrankReveal>えへへ、これ覚えてる？ {0} 実は私の仕業だよ！</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>こっそり完了: {0}</Rimling.Brain.PrankRevealAction>
   <Rimling.Brain.NeverActs>あなたのモデル（{0}）は返答しますが、3 ターンの間 Rimling のツールを一度も使っていないため、私は話すことしかできず行動できません。たいていはモデルかそのチャットテンプレートがツールに対応していません。LM Studio ではツール対応のモデル（ハンマーのアイコン）を、Ollama では「tools」タグ付きのモデルを選んでください。例：Qwen 3、Llama 3.1 / 3.3、Mistral Small、ツール対応テンプレートの Gemma 3 / 4。設定の「接続をテスト」で確認できます。</Rimling.Brain.NeverActs>
-  <Rimling.Brain.NeverActsBubble>話すことはできますが、モデルのせいで行動できません。詳しくはチャットで。</Rimling.Brain.NeverActsBubble>
+  <Rimling.Brain.NeverActsBubble>話せるけど、行動できない。チャットを見てね。</Rimling.Brain.NeverActsBubble>
 </LanguageData>

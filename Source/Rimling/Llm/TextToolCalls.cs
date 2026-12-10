@@ -409,13 +409,16 @@ namespace Rimling.Llm
                 return s.Substring(a, Pos - a);
             }
 
-            public KeyValuePair<string, JsonValue> Call()
+            // One print( … ) wrapper is allowed (Gemma writes print(default_api.x(...))); a second one is no call. This also
+            // bounds the recursion: nested print( cannot run the stack out.
+            public KeyValuePair<string, JsonValue> Call(bool wrapped = false)
             {
                 string name = Ident();
                 if (name == "print")
                 {
+                    if (wrapped) throw new FormatException();
                     Need('(');
-                    var inner = Call();
+                    var inner = Call(true);
                     Need(')');
                     return inner;
                 }

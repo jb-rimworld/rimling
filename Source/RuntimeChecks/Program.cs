@@ -1,3 +1,4 @@
+using System.Linq;
 using Rimling.Core;
 using Rimling.Llm;
 using Rimling.Cli;
@@ -75,6 +76,15 @@ static class Tests
         Check(X("```python\nprint('hello')\n```") == null, "plain Python code is no call");
         Check(X("```csharp\n{\"name\":\"get_overview\",\"arguments\":{}}\n```") == null, "JSON inside a code fence of another language is no call");
         Check(TextToolCalls.Extract("<tool_call>{\"name\":\"get_overview\",\"arguments\":{}}</tool_call>", new string[0]) == null, "nothing offered: nothing converted");
+        Check(X("```tool_code\nprint(print(get_overview()))\n```") == null, "two print( wrappers are no call");
+        string deepPrint = "```tool_code\n" + string.Concat(Enumerable.Repeat("print(", 20000)) + "get_overview()" + new string(')', 20000) + "\n```";
+        Check(X(deepPrint) == null, "20000 nested print( neither crash nor convert");
+        string deepPy = "```tool_code\ninvoke_tool(tool=\"x\", args=" + new string('[', 20000) + new string(']', 20000) + ")\n```";
+        Check(X(deepPy) == null, "20000 nested Python lists neither crash nor convert");
+        string deepJson = "<tool_call>{\"name\":\"invoke_tool\",\"arguments\":" + string.Concat(Enumerable.Repeat("{\"a\":", 20000)) + "1" + new string('}', 20000) + "}</tool_call>";
+        var dj = X(deepJson);
+        Check(dj == null || dj.Calls.Count == 1, "20000 nested JSON objects do not crash");
+        Check(X(new string('[', 20000) + new string(']', 20000)) == null && X(new string('{', 20000)) == null, "20000 bare brackets do not crash");
         var mixed = X("```json\n[{\"name\":\"get_overview\",\"arguments\":{}},{\"name\":\"nuke_colony\",\"arguments\":{}}]\n```");
         Check(mixed != null && mixed.Calls.Count == 1 && mixed.Calls[0].Name == "get_overview", "array: only offered tools become calls");
         // wire: text calls and their results go back as text the next request (any chat template accepts it)
@@ -92,19 +102,34 @@ static class Tests
 
     static void NeverActsChecks()
     {
+        var names = new HashSet<string> { "get_overview", "invoke_tool", "notebook" };
+        // what counts as "an action was clearly expected"
+        Check(!ToolUseWatch.ActionExpected(true, false, false, false, "Hi! The colony looks calm today.", names), "a greeting / plain answer is not an action turn");
+        Check(!ToolUseWatch.ActionExpected(true, false, false, false, "Thanks! I keep notes in my notebook, by the way.", names), "the word 'notebook' in prose does not count");
+        Check(ToolUseWatch.ActionExpected(true, false, false, false, "On it.\n<tool_call>{\"name\":\"build_wall\",\"arguments\":{}}</tool_call>", names), "a written call Rimling could not run counts");
+        Check(ToolUseWatch.ActionExpected(true, false, false, false, "I will now use get_overview to check.", names), "naming an offered snake_case tool counts");
+        Check(ToolUseWatch.ActionExpected(true, false, false, false, "```tool_code\nbuild(x=1)\n```", names), "a tool_code block counts");
+        Check(ToolUseWatch.ActionExpected(true, false, true, false, "Sure!", names), "a turn the player started by accepting a help offer counts");
+        Check(!ToolUseWatch.ActionExpected(false, true, false, false, "All quiet, nothing to do.", names), "a quiet autopilot cycle does not count");
+        Check(ToolUseWatch.ActionExpected(false, true, false, true, "All quiet.", names), "an autopilot cycle that must act (defence/orientation) counts");
+        Check(!ToolUseWatch.ActionExpected(false, false, true, true, "<tool_call>", names), "other wakes never count");
+        // the counter
         var w = new ToolUseWatch();
-        Check(!w.NoteTurn(true, "m1", 0) && !w.NoteTurn(true, "m1", 0) && w.NoteTurn(true, "m1", 0), "third turn in a row without any tool call raises the notice");
-        Check(!w.NoteTurn(true, "m1", 0) && !w.NoteTurn(true, "m1", 0) && !w.NoteTurn(true, "m1", 0), "the notice comes once per model and session");
+        Check(!w.NoteTurn(true, true, "m1", 0) && !w.NoteTurn(true, true, "m1", 0) && w.NoteTurn(true, true, "m1", 0), "third action turn in a row without any tool call raises the notice");
+        Check(!w.NoteTurn(true, true, "m1", 0) && !w.NoteTurn(true, true, "m1", 0) && !w.NoteTurn(true, true, "m1", 0), "the notice comes once per model and session");
+        var c = new ToolUseWatch();
+        for (int i = 0; i < 10; i++) c.NoteTurn(true, false, "m", 0);
+        Check(c.Streak == 0 && !c.Shown, "ten chat-only turns never count");
         var v = new ToolUseWatch();
-        v.NoteTurn(true, "m", 0); v.NoteTurn(true, "m", 0);
-        Check(!v.NoteTurn(true, "m", 2) && v.Streak == 0, "a tool call resets the count");
-        Check(!v.NoteTurn(true, "m", 0) && !v.NoteTurn(true, "m", 0) && !v.NoteTurn(true, "m", 0) && !v.NoteTurn(true, "m", 0), "a model that has acted is never told it never acts");
-        Check(!v.NoteTurn(false, "m", 0) && !v.NoteTurn(false, "m", 0), "turns that do not apply (other path, no tools offered) never count");
+        v.NoteTurn(true, true, "m", 0); v.NoteTurn(true, true, "m", 0);
+        Check(!v.NoteTurn(true, false, "m", 2) && v.Streak == 0, "a tool call in any turn resets the count");
+        Check(!v.NoteTurn(true, true, "m", 0) && !v.NoteTurn(true, true, "m", 0) && !v.NoteTurn(true, true, "m", 0) && !v.NoteTurn(true, true, "m", 0), "a model that has acted is never told it never acts");
+        Check(!v.NoteTurn(false, true, "m", 0) && !v.NoteTurn(false, true, "m", 0), "turns that are not eligible (other path, no tools offered) never count");
         var u = new ToolUseWatch();
-        u.NoteTurn(true, "a", 0); u.NoteTurn(true, "a", 0); u.NoteTurn(true, "a", 0);
-        Check(!u.NoteTurn(true, "b", 0) && !u.NoteTurn(true, "b", 0) && u.NoteTurn(true, "b", 0), "another model starts over and may be told once");
+        u.NoteTurn(true, true, "a", 0); u.NoteTurn(true, true, "a", 0); u.NoteTurn(true, true, "a", 0);
+        Check(!u.NoteTurn(true, true, "b", 0) && !u.NoteTurn(true, true, "b", 0) && u.NoteTurn(true, true, "b", 0), "another model starts over and may be told once");
         var z = new ToolUseWatch();
-        Check(!z.NoteTurn(true, "m", 0) && !z.NoteTurn(false, "m", 0) && !z.NoteTurn(true, "m", 0) && z.NoteTurn(true, "m", 0), "non-applying turns neither count nor break the streak");
+        Check(!z.NoteTurn(true, true, "m", 0) && !z.NoteTurn(true, false, "m", 0) && !z.NoteTurn(false, true, "m", 0) && !z.NoteTurn(true, true, "m", 0) && z.NoteTurn(true, true, "m", 0), "small talk and other turns neither count nor break the streak");
     }
 
     static void LocalFactsChecks()
@@ -126,12 +151,18 @@ static class Tests
         Check(LocalModelInfo.Judge(q, need) == ContextVerdict.TooSmall && LocalModelInfo.Judge(g, need) == ContextVerdict.Enough && LocalModelInfo.Judge(o, need) == ContextVerdict.Unknown, "LM Studio verdicts: 25000 too small, 131072 enough, not loaded unknown");
         const string show = "{\"capabilities\":[\"completion\",\"vision\"],\"model_info\":{\"general.architecture\":\"gemma3\",\"gemma3.context_length\":131072},\"parameters\":\"stop \\\"<end_of_turn>\\\"\\ntemperature 1\"}";
         var og = LocalModelInfo.ParseOllama(show, "{\"models\":[]}", "gemma3");
-        Check(og.Found && og.Server == "Ollama" && og.Tools == false && og.MaxContext == 131072 && og.Loaded == false && og.ContextIsServerDefault && LocalModelInfo.RunningContext(og) == LocalModelInfo.OllamaDefaultContext, "Ollama: no 'tools' capability, model max read, no num_ctx = server default");
-        Check(LocalModelInfo.Judge(og, need) == ContextVerdict.TooSmall, "Ollama default context is too small for Rimling");
+        Check(og.Found && og.Server == "Ollama" && og.Tools == false && og.MaxContext == 131072 && og.Loaded == false && LocalModelInfo.RunningContext(og) == 0, "Ollama, model not loaded: no 'tools' capability, model max read, running context unknown (never the 4096 guess)");
+        Check(LocalModelInfo.Judge(og, need) == ContextVerdict.Unknown && LocalModelInfo.DefaultContextHint(og), "Ollama, model not loaded, no num_ctx: verdict unknown, only a soft hint");
+        Check(LocalModelInfo.Effective(65536, og) == 65536, "Ollama, model not loaded: the budget keeps the configured 65536, so a request is sent and loads the model");
+        var noPs = LocalModelInfo.ParseOllama(show, null, "gemma3");
+        Check(noPs.Found && noPs.Loaded == null && LocalModelInfo.RunningContext(noPs) == 0 && LocalModelInfo.Judge(noPs, need) == ContextVerdict.Unknown && LocalModelInfo.Effective(65536, noPs) == 65536, "Ollama /api/show without /api/ps (unloaded after keep-alive): unknown, the request is still sent");
+        var ps4k = LocalModelInfo.ParseOllama(show, "{\"models\":[{\"name\":\"gemma3:latest\",\"context_length\":4096}]}", "gemma3");
+        Check(ps4k.Loaded == true && LocalModelInfo.RunningContext(ps4k) == 4096 && LocalModelInfo.Judge(ps4k, need) == ContextVerdict.TooSmall && LocalModelInfo.Effective(65536, ps4k) == 4096 && !LocalModelInfo.DefaultContextHint(ps4k), "Ollama loaded with 4096 (from /api/ps): too small, the budget uses 4096");
+        Check(LocalModelInfo.Effective(65536, null) == 65536 && LocalModelInfo.Effective(65536, q) == 25000 && LocalModelInfo.Effective(16384, g) == 16384, "budget: unknown keeps the setting, a loaded model caps it, the smaller of both wins");
         var ol = LocalModelInfo.ParseOllama("{\"capabilities\":[\"completion\",\"tools\"],\"parameters\":\"num_ctx 32768\"}", "{\"models\":[{\"name\":\"qwen3:latest\",\"model\":\"qwen3:latest\",\"context_length\":65536}]}", "qwen3");
-        Check(ol.Found && ol.Tools == true && ol.Loaded == true && ol.LoadedContext == 65536 && !ol.ContextIsServerDefault && LocalModelInfo.Judge(ol, need) == ContextVerdict.Enough, "Ollama: tools capability, loaded context from /api/ps wins over num_ctx, 'qwen3' = 'qwen3:latest'");
+        Check(ol.Found && ol.Tools == true && ol.Loaded == true && ol.LoadedContext == 65536 && ol.ConfiguredContext == 32768 && !ol.ContextIsServerDefault && LocalModelInfo.Judge(ol, need) == ContextVerdict.Enough, "Ollama: tools capability, loaded context from /api/ps, 'qwen3' = 'qwen3:latest'");
         var onum = LocalModelInfo.ParseOllama("{\"capabilities\":[\"tools\"],\"parameters\":\"num_ctx 8192\"}", null, "x");
-        Check(onum.LoadedContext == 8192 && !onum.ContextIsServerDefault && LocalModelInfo.Judge(onum, need) == ContextVerdict.TooSmall, "Ollama: num_ctx from the Modelfile parameters");
+        Check(onum.ConfiguredContext == 8192 && onum.LoadedContext == 0 && !onum.ContextIsServerDefault && LocalModelInfo.Judge(onum, need) == ContextVerdict.Unknown && LocalModelInfo.Effective(65536, onum) == 65536, "Ollama: num_ctx of the model file is only a setting, never a hard limit");
         Check(LocalModelInfo.ParseOllama(null, null, "x") == null, "Ollama: nothing answered = nothing known");
     }
 

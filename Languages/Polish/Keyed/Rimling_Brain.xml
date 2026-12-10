@@ -71,5 +71,5 @@
   <Rimling.Brain.PrankReveal>Hehe, pamiętasz to? {0} To byłem ja!</Rimling.Brain.PrankReveal>
   <Rimling.Brain.PrankRevealAction>Zrobione po kryjomu: {0}</Rimling.Brain.PrankRevealAction>
   <Rimling.Brain.NeverActs>Twój model ({0}) odpowiada, ale przez trzy tury nie użył żadnego narzędzia Rimlinga, więc mogę tylko mówić, a nie działać. Zwykle model albo jego szablon czatu nie obsługuje narzędzi. W LM Studio wybierz model z obsługą narzędzi (ikona młotka), w Ollamie model z tagiem „tools”. Przykłady: Qwen 3, Llama 3.1 / 3.3, Mistral Small, Gemma 3 / 4 z szablonem obsługującym narzędzia. Sprawdzisz to przyciskiem „Testuj połączenie” w ustawieniach.</Rimling.Brain.NeverActs>
-  <Rimling.Brain.NeverActsBubble>Mogę mówić, ale mój model nie pozwala mi działać. Szczegóły w czacie.</Rimling.Brain.NeverActsBubble>
+  <Rimling.Brain.NeverActsBubble>Mogę mówić, ale nie działać. Zobacz czat.</Rimling.Brain.NeverActsBubble>
 </LanguageData>

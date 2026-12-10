@@ -64,9 +64,9 @@ namespace Rimling.UI
             if (f == null || !f.Found) return;
             int need = Llm.LocalServerCheck.NeedFor(s);
             if (Llm.LocalModelInfo.Judge(f, need) == Llm.ContextVerdict.TooSmall)
-                Note(l, f.ContextIsServerDefault && f.LoadedContext <= 0
-                    ? T("Rimling.Llm.Local.ContextDefaultNotice", f.Server, Llm.LocalModelInfo.RunningContext(f), need)
-                    : T("Rimling.Llm.Local.ContextNotice", f.Server, Llm.LocalModelInfo.RunningContext(f), need), Bad);
+                Note(l, T("Rimling.Llm.Local.ContextNotice", f.Server, Llm.LocalModelInfo.RunningContext(f), need), Bad);
+            else if (Llm.LocalModelInfo.DefaultContextHint(f))
+                Note(l, T("Rimling.Llm.Local.ContextDefaultNotice", f.Server, Llm.LocalModelInfo.OllamaDefaultContext, need), Warn);
             if (f.Tools == false) Note(l, T("Rimling.Up.Test.ServerNoTools", f.Server) + " " + T("Rimling.Up.Test.ToolAdvice"), Warn);
         }
 
